@@ -1,0 +1,381 @@
+/* The player: their face, their photo and the page where they choose both. */
+
+/* The photo, wherever it's shown. It heats up behind them as the time runs out. */
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--sky);
+  transition: background 0.5s;
+}
+
+.heat-1 {
+  background: var(--cab);
+}
+
+.heat-2 {
+  background: var(--orange);
+}
+
+.heat-3 {
+  background: var(--flame);
+}
+
+.photo-out {
+  background: var(--steel);
+}
+
+/* In the middle of the strip along the top, over the day so far. */
+
+.me {
+  position: absolute;
+  z-index: 1;
+  top: env(safe-area-inset-top);
+  left: 50%;
+  width: 62px;
+  margin-left: -31px;
+  padding: 3px 4px 5px;
+  border-radius: 0 0 var(--round) var(--round);
+  background: var(--field);
+}
+
+.me .photo {
+  border-radius: 6px;
+  animation: me 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* Nothing's happened. */
+.me .photo-fine {
+  animation: none;
+}
+
+@keyframes me {
+  from {
+    transform: scale(1.3);
+  }
+}
+
+.me .pips {
+  gap: 2px;
+  margin-top: 4px;
+  padding: 0;
+}
+
+.me .pip {
+  flex: 1;
+  width: auto;
+  height: 5px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--line);
+}
+
+.me .pip svg {
+  display: none;
+}
+
+.me .pip-now {
+  background: var(--ink);
+}
+
+.me .pip-kept {
+  background: var(--go);
+}
+
+/* Broken as well as red, for anyone who can't tell it from the green. */
+.me .pip-missed {
+  background: linear-gradient(115deg, var(--flame) 38%, #0000 0 62%, var(--flame) 0);
+}
+
+/* The more map there is, the more of it your face can have. With hardly any, it fits in the strip. */
+@container stage (min-height: 200px) {
+  .me {
+    width: 72px;
+    margin-left: -36px;
+  }
+}
+
+@container stage (max-height: 160px) {
+  .stage:not(:has(+ .view)) .me {
+    width: 48px;
+    margin-left: -24px;
+    padding: 2px 3px 3px;
+  }
+  .stage:not(:has(+ .view)) .me .pips {
+    margin-top: 2px;
+  }
+  .stage:not(:has(+ .view)) .me .pip {
+    height: 4px;
+  }
+}
+
+@container stage (max-height: 92px) {
+  .stage:not(:has(+ .view)) .me {
+    width: 40px;
+    margin-left: -20px;
+    padding: 1px 2px 2px;
+  }
+}
+
+/* In a car it hangs over the windscreen if it has to. The dice are what it's there for. */
+.stage:has(+ .view) {
+  z-index: 1;
+  overflow: visible;
+}
+
+/* At the end of a journey, with the verdict stamped on it, and at the end of the day */
+
+.results-title {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  align-content: center;
+  gap: 6px 14px;
+}
+
+.results-title .photo {
+  grid-row: 1 / 3;
+}
+
+.results-title h1 {
+  align-self: end;
+}
+
+.results-title .stamp {
+  position: absolute;
+  left: -3px;
+  bottom: -10px;
+  width: 110px;
+  padding-inline: 0;
+  text-align: center;
+}
+
+.results-title + .lead {
+  margin-top: 10px;
+}
+
+.over-top .photo {
+  width: 104px;
+}
+
+/* On the home screen, next to the level */
+
+.profile {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile .photo svg:last-child:not(.you) {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 7px 0 0;
+  background: var(--outline);
+  color: #fff;
+}
+
+/* Where it's chosen */
+
+.photo-top {
+  justify-content: space-between;
+}
+
+.photo-top strong {
+  font: italic 800 25px/1 var(--display);
+}
+
+.sheet-photo {
+  gap: 9px;
+}
+
+.photo-me {
+  display: grid;
+  grid-template-columns: clamp(96px, 20cqh - 14px, 170px) 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.photo-me p {
+  font-size: 17.5px;
+  text-wrap: pretty;
+}
+
+.photo-me strong {
+  display: block;
+  margin-bottom: 4px;
+  font: italic 800 32px/0.95 var(--display);
+}
+
+.photo-day {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  gap: 4px;
+}
+
+.photo-tabs button {
+  height: 44px;
+  border-radius: var(--round);
+  background: var(--card);
+  font: italic 800 20px/1 var(--display);
+}
+
+.photo-tabs .picked {
+  background: var(--field);
+  color: var(--ink);
+}
+
+.photo-options {
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: max-content;
+  gap: 7px;
+  padding-top: 4px;
+}
+
+/* The short lists get bigger pictures where there's the height for it, and short phones get smaller ones. */
+@container phone (min-height: 700px) {
+  .photo-few {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@container phone (max-height: 600px) {
+  .photo-options {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.photo-options [aria-pressed='true'] {
+  box-shadow: 0 0 0 4px var(--ink);
+}
+
+.photo-options .photo {
+  background: var(--card);
+}
+
+.photo-colours {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+
+.photo-colours button {
+  height: 40px;
+  border: 3px solid var(--card);
+  border-radius: var(--round);
+  background: var(--paint);
+}
+
+/* The face */
+
+.you {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.you-skin {
+  transition: fill 0.6s;
+}
+
+/* Only on things that move, as in art.css. */
+.you-bead,
+.you-spray,
+.you-tongue {
+  transform-box: fill-box;
+}
+
+.you-look {
+  animation: you-look 6.5s infinite;
+}
+
+/* A row of faces all looking the same way at once is unsettling. */
+:is(.photo-day, .photo-options) .you-look {
+  animation: none;
+}
+
+/* Left, right, and back to the front, in jumps. Nobody's eyes glide. */
+@keyframes you-look {
+  0%,
+  34%,
+  49%,
+  70%,
+  100% {
+    transform: none;
+  }
+  36%,
+  47% {
+    transform: translateX(-3.6px);
+  }
+  72%,
+  88% {
+    transform: translateX(3.6px);
+  }
+}
+
+.you-bead {
+  animation: you-bead 2.4s cubic-bezier(0.6, 0, 0.9, 0.6) infinite;
+}
+
+@keyframes you-bead {
+  0% {
+    transform: scale(0);
+  }
+  25% {
+    transform: none;
+  }
+  85% {
+    transform: translateY(20px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+}
+
+.you-spray {
+  animation: you-spray 0.85s ease-out infinite;
+}
+
+@keyframes you-spray {
+  from {
+    transform: translateY(12px) scale(0.2);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-12px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+.you-tongue {
+  transform-origin: top;
+  animation: you-tongue 0.5s ease-in-out infinite;
+}
+
+@keyframes you-tongue {
+  50% {
+    transform: scaleY(0.75);
+  }
+}

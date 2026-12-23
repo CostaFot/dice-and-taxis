@@ -11,7 +11,7 @@ import { browser, type Page, sleep } from './browser.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown and every driver on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, every driver and the photo on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  */
 const DAYS = Number(process.argv[2] ?? 3);
@@ -121,6 +121,26 @@ async function nerves(page: Page): Promise<void> {
   }
 }
 
+/** Every page of the photo, on every size of phone. */
+async function photo(page: Page): Promise<void> {
+  // A clean start, which the app would undo by saving on its way out.
+  await page.ask('localStorage.clear(); Storage.prototype.setItem = () => {}');
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    await page.go(HOME);
+    await page.ask(`document.querySelector('.where-to').click()`);
+    await sleep(80);
+    for (let tab = 0; tab < 5; tab++) {
+      await page.ask(`document.querySelectorAll('.photo-tabs button')[${tab}].click()`);
+      const options = await page.ask<number>(`document.querySelectorAll('.photo-options > .photo').length`);
+      for (let option = 0; option < options; option++) {
+        await page.ask(`document.querySelectorAll('.photo-options > .photo')[${option}].click()`);
+        await check(page, `${width}×${height}, photo`);
+      }
+    }
+  }
+}
+
 /** Presses one of these at random, if there are any. */
 const press = (page: Page, selector: string) =>
   page.ask<boolean>(`(() => {
@@ -146,6 +166,7 @@ async function play(page: Page, days: number): Promise<void> {
       throw new Error(`Stuck on ${screen}`);
     }
     if (screen === 'home') await press(page, '.where-to');
+    else if (screen === 'photo') await press(page, Math.random() < 0.8 ? '.photo-tabs button, .photo-options button, .photo-top button:last-child' : '.actions .button');
     else if (screen === 'encounter-setup') await press(page, '.choice');
     else if (screen.startsWith('perks')) await press(page, '.perk');
     else if (screen === 'booking') await press(page, Math.random() < 0.5 ? '.row:not(.row-empty)' : Math.random() < 0.85 ? '.button-offer' : '.ability');
@@ -162,7 +183,7 @@ try {
   await page.go(HOME);
   await nerves(page);
   await cast(page);
-  await page.ask('localStorage.clear()');
+  await photo(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of [PHONES[0], PHONES[2], PHONES[3]]) {
     await page.size(width, height);

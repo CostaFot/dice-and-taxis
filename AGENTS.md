@@ -26,8 +26,8 @@ For looking at rare things while developing:
 
 - `/?city=aliens,rain` starts days with those conditions, and `/?seed=7` repeats a day. Both
   apply when a day starts, so finish or forget the current one first.
-- `/gallery.html` has every drawing on one page. `?only=portraits`, `scenes`, `icons` or `map`
-  narrows it, `&scene=police,van` picks scenes, `&light=dusk` or `night` changes the time and
+- `/gallery.html` has every drawing on one page. `?only=portraits`, `you`, `scenes`, `icons` or
+  `map` narrows it, `&scene=police,van` picks scenes, `&light=dusk` or `night` changes the time and
   `&city=rain` the weather. It isn't part of the build.
 
 ## Hosting
@@ -55,14 +55,16 @@ pull request (Costa, 23 December 2026).
     and its encounters, `city.ts` the map, `progress.ts` what's kept between days.
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
+  - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
+    the rules looks at it. `you.ts` is who they are.
   - `tuning.ts` has every number that decides how hard it is.
-- `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks.
-  Data only.
+- `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
+  looks for the player. Data only.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone.
 - `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `countdown.css`
-  the time running out, `map.css` and `art.css` the drawings.
+  the time running out, `you.css` the player, `map.css` and `art.css` the drawings.
 - `scripts/`: the bots and the simulator, and the check that looks at the screens.
 
 Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types are erasable
@@ -77,6 +79,10 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   add one to `scenes.tsx` and `SceneId`.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, and
   an encounter that `needs` it. Give it an upside.
+- **Hair, clothes or anything else for the player:** its id in `types.ts`, an entry in `looks.ts` and
+  a drawing in `You.tsx`. It has to work at 36px, and with every beard.
+- **A look on the player's face:** its name in `Expression`, a pose in `You.tsx`, and when to pull it
+  in `feeling.ts`.
 - **An appointment:** an entry in `appointments.ts`. `tier` is which journey of the day it can be, 0 to 4.
 
 `npm test` catches the usual slips: text too long for a phone, a blank left in a sentence, a

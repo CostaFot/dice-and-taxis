@@ -8,7 +8,8 @@ import { advance, perform } from '../game/engine.ts';
 import { bank, loadoutFor, newSave, type Save, takePerk } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
 import { STEP } from '../game/tuning.ts';
-import type { Action, ConditionId, PerkId, Run } from '../game/types.ts';
+import type { Action, ConditionId, PerkId, Run, You } from '../game/types.ts';
+import { recognise } from '../game/you.ts';
 
 /**
  * The only place that holds state. The rules in `src/game` change a run directly, so they're
@@ -56,9 +57,11 @@ function playable(run: Run): boolean {
   return run.conditions.every(({ id }) => id in CONDITIONS);
 }
 
+// Anything added to a save since it was written starts out empty.
+const saved: Save = { ...newSave(), ...read<Save>(SAVE_KEY, (value) => value.version === 1) };
+
 let state: State = {
-  // Anything added to a save since it was written starts out empty.
-  save: { ...newSave(), ...read<Save>(SAVE_KEY, (value) => value.version === 1) },
+  save: { ...saved, you: recognise(saved.you) },
   run: read(RUN_KEY, playable),
   screen: 'home',
   finished: null,
@@ -145,7 +148,13 @@ export const game = {
     set({ save });
     write(SAVE_KEY, save);
   },
-  /** Everything: levels, perks, and who you've met. */
+  /** A new photo of the player. */
+  pose(you: You): void {
+    const save = { ...state.save, you };
+    set({ save });
+    write(SAVE_KEY, save);
+  },
+  /** Everything: levels, perks, who you've met and what you look like. */
   forget(): void {
     set({ save: newSave(), run: null, screen: 'home', finished: null });
     write(SAVE_KEY, null);

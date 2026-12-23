@@ -18,6 +18,19 @@ export function useShape(ref: RefObject<HTMLElement | null>): { width: number; h
   return shape;
 }
 
+/** The strip along the top of every screen but the first. `--strip-colour` in palette.css. */
+export const STRIP = '#1c060d';
+
+/** Colours in the phone's own status bar, to match whatever is at the top of the screen. */
+export function useStatusBar(colour: string): void {
+  useEffect(() => {
+    const bar = document.querySelector('meta[name="theme-color"]');
+    const was = bar?.getAttribute('content') ?? colour;
+    bar?.setAttribute('content', colour);
+    return () => bar?.setAttribute('content', was);
+  }, [colour]);
+}
+
 /** Props for a button that repeats while it's held down. */
 export function useHold(action: () => void) {
   const latest = useRef(action);

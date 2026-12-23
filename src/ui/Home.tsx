@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Logo } from '../art/Logo.tsx';
 import { Portrait } from '../art/portraits.tsx';
+import { YourFace } from '../art/You.tsx';
 import { appointment } from '../content/appointments.ts';
 import { DRIVERS, driver } from '../content/drivers.ts';
 import { PERK_LIST } from '../content/perks.ts';
+import { feelingOf } from '../game/feeling.ts';
 import { levelFor, perksOwed, type Save } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { DriverId, Run } from '../game/types.ts';
@@ -12,7 +14,21 @@ import { CityStage } from './CityStage.tsx';
 import { LevelCard, PerkPicker } from './DayOver.tsx';
 import { count, money, time } from './format.ts';
 import { Sheet, Speech, Stars, TraitLine } from './parts.tsx';
+import { Photo } from './Photo.tsx';
 import { game } from './store.ts';
+
+/** Who the app thinks you are. */
+function Profile({ save, run, onPhoto }: { save: Save; run: Run | null; onPhoto: () => void }) {
+  return (
+    <section className="profile">
+      <button type="button" className="photo" aria-label="Change your photo" onClick={onPhoto}>
+        {save.you ? <YourFace you={save.you} crop="face" wear={run ? feelingOf(run).wear : 0} /> : <span className="stranger">?</span>}
+        <Icon name="pencil" size={15} />
+      </button>
+      <LevelCard level={levelFor(save.points)} />
+    </section>
+  );
+}
 
 function People({ save }: { save: Save }) {
   const [open, setOpen] = useState<DriverId | null>(null);
@@ -104,7 +120,22 @@ function StartOver({ save }: { save: Save }) {
 export function Home({ save, run }: { save: Save; run: Run | null }) {
   const owed = perksOwed(save);
   const [picking, setPicking] = useState(false);
+  /** Having their photo taken, and what they were on their way to do. */
+  const [posing, setPosing] = useState<'start' | 'home' | null>(null);
   if (picking && owed > 0) return <PerkPicker save={save} />;
+  if (posing) {
+    return (
+      <Photo
+        you={save.you}
+        onBack={() => setPosing(null)}
+        onDone={(you) => {
+          game.pose(you);
+          if (posing === 'start') game.start();
+          else setPosing(null);
+        }}
+      />
+    );
+  }
   return (
     <>
       <CityStage>
@@ -125,13 +156,13 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
               <p className="lead">
                 {save.days === 0 ? 'You said yes to five things today. They’re all over the city, and you don’t drive.' : 'You’ve said yes to five more things.'}
               </p>
-              <button type="button" className="where-to" onClick={owed > 0 ? () => setPicking(true) : game.start}>
+              <button type="button" className="where-to" onClick={owed > 0 ? () => setPicking(true) : save.you ? game.start : () => setPosing('start')}>
                 <Icon name={owed > 0 ? 'plus' : 'search'} size={24} />
                 <strong>{owed > 0 ? 'Pick a perk' : 'Where to?'}</strong>
               </button>
             </>
           )}
-          {save.days > 0 && <LevelCard level={levelFor(save.points)} />}
+          {(save.you || save.days > 0) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} />}
           <People save={save} />
           <Perks save={save} />
           <StartOver save={save} />

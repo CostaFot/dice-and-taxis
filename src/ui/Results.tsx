@@ -7,7 +7,7 @@ import { JOURNEYS } from '../game/tuning.ts';
 import type { JourneyResult, Run } from '../game/types.ts';
 import { count, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Pips, SecretCard, Sheet, Stars } from './parts.tsx';
+import { Pips, SecretCard, Sheet, Stars, YourPhoto } from './parts.tsx';
 import { game } from './store.ts';
 
 function verdict(result: JourneyResult): string {
@@ -45,13 +45,14 @@ export function Results({ run }: { run: Run }) {
       <Sheet name="results" className="sheet-tall">
         <div className="scroll">
           <div className="results-title">
-            <h1>{went.title}</h1>
+            <YourPhoto run={run} />
             <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'}>{result.onTime ? 'On time' : 'Missed it'}</div>
+            <h1>{went.title}</h1>
+            <p className="results-stars">
+              <Stars n={result.stars} size={26} />
+              <span>{verdict(result)}</span>
+            </p>
           </div>
-          <p className="results-stars">
-            <Stars n={result.stars} size={26} />
-            <span>{verdict(result)}</span>
-          </p>
           <p className="lead">{result.onTime ? went.onTime : went.late}</p>
 
           <section className="receipt">

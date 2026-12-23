@@ -2,7 +2,7 @@ import { ABILITIES } from '../content/abilities.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { shuffled } from './rng.ts';
 import { levelCost, LIVES, MARKET, SCORE, START_MONEY } from './tuning.ts';
-import type { AbilityId, DriverId, Loadout, Perk, PerkId, Run } from './types.ts';
+import type { AbilityId, DriverId, Loadout, Perk, PerkId, Run, You } from './types.ts';
 
 /** What the player keeps between runs. */
 export interface Save {
@@ -16,9 +16,11 @@ export interface Save {
   heard: string[];
   days: number;
   best: number;
+  /** What they look like, once they've said. */
+  you: You | null;
 }
 
-export const newSave = (): Save => ({ version: 1, points: 0, perks: {}, known: [], met: [], heard: [], days: 0, best: 0 });
+export const newSave = (): Save => ({ version: 1, points: 0, perks: {}, known: [], met: [], heard: [], days: 0, best: 0, you: null });
 
 export interface Level {
   number: number;
