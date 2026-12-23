@@ -80,7 +80,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
 
   return (
     <div className="stage" ref={frame}>
-      <CityMap view={view} shape={shape} light={lightFor(run)} conditions={run.conditions} place={there} smooth={!riding}>
+      <CityMap view={view} shape={shape} light={lightFor(run)} conditions={run.conditions} place={there} focus={car ?? pickup ?? (arrived ? there : here)} smooth={!riding}>
         {phase === 'brief' &&
           journey.ways.map((way, i) => (i === journey.way ? null : <Route key={i} route={way.route} k={k} kind="other" />))}
         <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />

@@ -1,6 +1,7 @@
-import { type CSSProperties, memo, type ReactNode } from 'react';
+import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
+import { useOutside } from '../fx/outside.ts';
 import {
   AIRPORT,
   CITY_BOUNDS,
@@ -178,6 +179,7 @@ export function CityMap({
   light,
   conditions,
   place,
+  focus,
   smooth = true,
   children,
 }: {
@@ -188,6 +190,8 @@ export function CityMap({
   conditions: readonly ActiveCondition[];
   /** Where you're going. Its pin and its name are drawn here. */
   place?: Place;
+  /** You, or the car you're watching. Whatever's going on out there goes by this. */
+  focus?: Point;
   /** Glide to a new view. Off while following a car, which already moves smoothly. */
   smooth?: boolean;
   children?: ReactNode;
@@ -200,27 +204,25 @@ export function CityMap({
     className: `map-camera ${smooth ? 'map-camera-smooth' : ''} ${scale < 0.36 ? 'map-camera-far' : ''}`,
     style: { transform, '--name': `${nameSize(scale) / scale}px` } as CSSProperties,
   };
+  const city = useRef<SVGGElement>(null);
+  const { under, over } = useOutside(key, light, focus ?? place ?? view, place, city);
+  const paper = { width: '100%', height: '100%', viewBox: `0 0 ${shape.width} ${shape.height}`, preserveAspectRatio: 'xMidYMid slice' };
   return (
-    <svg className={`map map-${light}`} width="100%" height="100%" viewBox={`0 0 ${shape.width} ${shape.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g {...camera}>
-        <City conditions={key} unnamed={place ? covered(place, scale) : ''} />
-      </g>
-      {key.includes('fog') && <rect width={shape.width} height={shape.height} className="map-fog" />}
-      {key.includes('zombies') && <rect width={shape.width} height={shape.height} fill="var(--lime)" opacity={0.16} />}
-      {key.includes('rain') && (
-        <g className="rain" stroke="var(--blue)" strokeWidth={1.6} strokeLinecap="round" opacity={0.45}>
-          {Array.from({ length: 60 }, (_, i) => {
-            const x = (i * 83) % 460;
-            const y = (i * 137) % 640;
-            return <path key={i} d={`M${x} ${y - 200}l-4 14`} />;
-          })}
+    <div className={`map map-${light}`} aria-hidden="true">
+      <svg {...paper}>
+        <g {...camera} ref={city}>
+          <City conditions={key} unnamed={place ? covered(place, scale) : ''} />
         </g>
-      )}
-      <g {...camera}>
-        {children}
-        {place && <PinMarker place={place} k={1 / scale} />}
-      </g>
-    </svg>
+      </svg>
+      <canvas ref={under} />
+      <svg {...paper}>
+        <g {...camera}>
+          {children}
+          {place && <PinMarker place={place} k={1 / scale} />}
+        </g>
+      </svg>
+      <canvas ref={over} hidden />
+    </div>
   );
 }
 

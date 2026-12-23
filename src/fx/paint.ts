@@ -5,6 +5,7 @@ export type Paint =
   | 'flame'
   | 'orange'
   | 'sky'
+  | 'blue'
   | 'teal'
   | 'go'
   | 'lime'
@@ -17,7 +18,18 @@ export type Paint =
   | 'secret'
   | 'good'
   | 'bad'
-  | 'outline';
+  | 'outline'
+  // Only on the map.
+  | 'wet'
+  | 'rain'
+  | 'puddle'
+  | 'fog'
+  | 'fog-shade'
+  | 'undead'
+  | 'eerie'
+  | 'beam'
+  | 'foam'
+  | 'sucker';
 
 /** What a paint looks like at this spot. It depends on the time of day. */
 export function paints(element: Element): (name: Paint) => string {

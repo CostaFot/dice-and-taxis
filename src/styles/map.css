@@ -1,8 +1,18 @@
 /* The city map. Its colours are in palette.css. */
 
 .map {
-  display: block;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
   background: var(--land);
+}
+
+.map > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .map-land {
@@ -107,16 +117,6 @@
 
 .map-night .map-tag {
   fill: #fff1d9;
-}
-
-.map-fog {
-  fill: #fff4ee;
-  opacity: 0.55;
-}
-
-.map-night .map-fog {
-  fill: #b58ca3;
-  opacity: 0.34;
 }
 
 .map-camera {

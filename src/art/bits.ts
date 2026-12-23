@@ -103,6 +103,37 @@ const art = {
     ink('M-13-14h26V1h-26z', 'tint'),
     mark('M-6-10.5l12 8M6-10.5l-12 8', '#fff', 3.2),
   ],
+  /* A supporter, scarf up. */
+  fan: [
+    mark('M-3.5 7v7M3.5 7v7', 'outline', 5.6),
+    ink('M-7-1H7v10H-7z', 'tint', 2.4),
+    mark('M-6.5 1l-4.5-10M6.5 1L11-9', 'outline', 5.4),
+    mark('M-6.5 1l-4.5-10M6.5 1L11-9', '#F4C292', 2.4),
+    ink(circle(0, -5.4, 5.4), '#F4C292', 2.4),
+    ink('M-14-15.5h28v5.4h-28z', 'tint', 2.2),
+    mark('M-7.5-14.4v3.2M0-14.4v3.2M7.5-14.4v3.2', '#fff', 3),
+  ],
+  /* Somebody at the Festival of Lids, with theirs. */
+  reveller: [
+    mark('M-3.6 7.5v7M3.6 7.5v7', 'outline', 5.6),
+    ink('M-7 0H7v10H-7z', 'tint', 2.4),
+    mark('M-6 2.5L-11-8M6 2.5L11-8', 'outline', 5.6),
+    mark('M-6 2.5L-11-8M6 2.5L11-8', 'tint', 2.6),
+    ink(circle(0, -3.4, 5.4), '#D98F5C', 2.4),
+    ink('M-14-8.4a14 7.4 0 0 1 28 0z', 'steel', 2.4),
+    ink(circle(0, -16.2, 2.2), 'tint', 2),
+    mark('M-8.4-10.6c1.4-1.8 3.4-2.7 5.6-3', '#fff', 1.8),
+  ],
+  /* Somebody who'd normally be driving a bus. */
+  striker: [
+    mark('M-3.6 7v7M3.6 7v7', 'outline', 5.8),
+    ink('M-7.5-2h15V9.5h-15z', 'tint', 2.4),
+    mark('M-6 3.6H6', 'lime', 3.2),
+    mark('M6.4 1l5.4-6', 'outline', 5.4),
+    mark('M6.4 1l5.4-6', 'tint', 2.4),
+    ink(circle(0, -7.4, 5.8), '#E8AE7C', 2.4),
+    flat('M-6-8.4a6 6 0 0 1 12 0z', 'outline'),
+  ],
   zombie: [
     mark('M-4 7v7M4 7v7', 'outline', 6.4),
     mark('M-4 7v6M4 7v6', 'tarmac', 3),

@@ -108,6 +108,23 @@ on slightly too long, and the last thing to stop is the one you're watching.
 - **Anyone who's asked their phone for less movement** gets none of it. The boot is open and the
   three perks are there.
 
+## What's going on outside
+
+Costa's brother again, the same day: when it's raining, you should see it on the map. So everything
+that can be going on in the city is there to look at, and not only the weather.
+
+- **You can tell what it is without reading the card.** Rain and puddles, fog you can see one lamp
+  post through, a parade with lids, supporters walking to the ground, pickets at the junctions,
+  zombies on their way to you, ships helping themselves to things, and something in the harbour
+  that's watching.
+- **It's only for show.** None of it changes a rule or how long a road takes, and the rules don't know
+  it's there. A zombie you drive into gets up again.
+- **The taxi's in it too.** It splashes through puddles, pickets wave harder as it goes past, and one
+  of the ships follows it about.
+- **The map still has to work.** Your route, the cars and the pin are drawn over everything on the
+  ground. Ships are above them, so they keep off the pin and get out of the way of your taxi.
+- **Whoever's asked for less movement** gets the same picture, standing still.
+
 ## How it sounds
 
 Costa asked for a meme soundboard, and his brother for "ding ding ding, level up".

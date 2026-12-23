@@ -6,7 +6,8 @@ import { fit, paintAir, sharpness } from './canvas.ts';
 import { paints } from './paint.ts';
 
 /** Anyone who's asked their phone for less movement gets none of this. */
-export const still = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let calm: MediaQueryList | undefined;
+export const still = (): boolean => (calm ??= window.matchMedia('(prefers-reduced-motion: reduce)')).matches;
 
 const air: Bit[] = [];
 let canvas: HTMLCanvasElement | null = null;

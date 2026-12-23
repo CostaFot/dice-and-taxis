@@ -67,6 +67,9 @@ pull request (Costa, 23 December 2026).
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
   it moves, and `Burst.tsx` sets it off. It's all drawn on one canvas in front of the phone, which
   does nothing while there's nothing in the air.
+  - What's going on in the city is drawn on the map instead. `outside.ts` has an entry for each
+    condition and the loop that runs them, `weather.ts`, `crowds.ts` and `visitors.ts` are what
+    they do, and `ground.ts` is what they draw with. Places are in map units and sizes in pixels.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone.
 - `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `countdown.css`
@@ -95,8 +98,10 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   place, `onlyTrait` to a driver, and `specials` is where a trait beats the dice. Reuse a scene or
   add one to `scenes.tsx` and `SceneId`, with a second or two of sound in `sound/scenes.ts`. Without
   one it gets a surprised pizzicato.
-- **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, and
-  an encounter that `needs` it, and a sound in `NEWS_SOUNDS`. Give it an upside.
+- **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
+  encounter that `needs` it, a sound in `NEWS_SOUNDS`, and something to see on the map, in `OUTSIDE`
+  (`outside.ts`). Give it an upside. Look at the map with the whole city in view as well as close up,
+  because there's only room for a few of anything from up there.
 - **A sound:** a function in one of the files in `src/sound/`, then `npm run sounds` to set its level,
   and a line in `cues.ts` for when to play it. Buttons all click by themselves, and one that shouldn't
   has `data-sound`. Make it, don't download it: the repo and the game are public, and the famous ones

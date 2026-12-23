@@ -172,6 +172,18 @@
   --route-other: #a8785c;
   --route-pickup: var(--blue);
   --pin: var(--pink-deep);
+
+  /* What the weather and the visitors are made of. The first of each pair goes over everything. */
+  --wet: rgb(20 70 160 / 0.2);
+  --rain: #1f5fd6;
+  --puddle: #7fd0ff;
+  --fog: #fffaf0;
+  --fog-shade: #d9c7bd;
+  --undead: rgb(110 190 20 / 0.24);
+  --eerie: rgb(90 40 190 / 0.16);
+  --beam: #8dffb0;
+  --foam: #ffffff;
+  --sucker: #ffb3d9;
 }
 
 .map-dusk {
@@ -188,6 +200,14 @@
   --route-other: #a33c60;
   --route-pickup: #3a1fd1;
   --pin: var(--cab);
+  --wet: rgb(70 10 110 / 0.22);
+  --rain: #fff0f7;
+  --puddle: #c93c86;
+  --fog: #ffe3ea;
+  --fog-shade: #d77c9f;
+  --undead: rgb(110 170 0 / 0.26);
+  --eerie: rgb(70 10 160 / 0.2);
+  --foam: #ffb9d2;
 }
 
 .map-night {
@@ -206,4 +226,12 @@
   --route-other: #a0647f;
   --route-pickup: #5fd0ff;
   --pin: var(--pink);
+  --wet: rgb(30 40 170 / 0.24);
+  --rain: #a9b8ff;
+  --puddle: #4a35c4;
+  --fog: #a9849c;
+  --fog-shade: #5d3a56;
+  --undead: rgb(120 210 0 / 0.15);
+  --eerie: rgb(110 60 255 / 0.18);
+  --foam: #8f86ff;
 }
