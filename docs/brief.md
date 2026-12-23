@@ -335,62 +335,63 @@ during the ride form an enjoyable loop.
 
 ## Decisions already established
 
-  -----------------------------------------------------------------------
-  Area                                Decision
-  ----------------------------------- -----------------------------------
-  Genre                               Comedy roguelite
+  ---------------------------------------------------------------------
+  Area                               Decision
+  ---------------------------------- ----------------------------------
+  Genre                              Comedy roguelite
 
-  Platform                            Primarily mobile
+  Platform                           Primarily mobile
 
-  Run objective                       Complete a sequence of journeys
+  Run objective                      Complete a sequence of journeys
 
-  Booking model                       Hybrid: asking prices plus player
-                                      bids
+  Booking model                      Hybrid: asking prices plus player
+                                     bids
 
-  Economy                             Money persists across the run
+  Economy                            Money persists across the run
 
-  Driver tone                         Absurd, memorable personalities
+  Driver tone                        Absurd, memorable personalities
 
-  Driver roster                       Fixed cast of recurring characters
+  Driver roster                      Fixed cast of recurring characters
 
-  Driver rating                       One to three stars representing
-                                      quality/reliability
+  Driver rating                      One to three stars representing
+                                     quality/reliability
 
-  Marketplace                         Drivers appear/disappear over time;
-                                      mixed continuous arrivals and
-                                      refresh waves
+  Marketplace                        Drivers appear/disappear over
+                                     time; mixed continuous arrivals
+                                     and refresh waves
 
-  Booking pressure                    Waiting, inspecting, bidding, and
-                                      rerolling all consume deadline time
+  Booking pressure                   Waiting, inspecting, bidding, and
+                                     rerolling all consume deadline
+                                     time
 
-  Rerolls                             Can spend money or use abilities
+  Rerolls                            Can spend money or use abilities
 
-  Abilities                           Cooldowns
+  Abilities                          Cooldowns
 
-  Ride resolution                     Random encounters during the
-                                      journey
+  Ride resolution                    Random encounters during the
+                                     journey
 
-  Dice                                Automatic rolls,
-                                      modified/interpreted by driver
-                                      traits
+  Dice                               Automatic rolls,
+                                     modified/interpreted by driver
+                                     traits
 
-  Encounter UI                        Dialogue/illustration overlay on
-                                      top of the map
+  Encounter UI                       Dialogue/illustration overlay on
+                                     top of the map
 
-  Refunds                             Both full and partial refunds are
-                                      possible
+  Refunds                            Both full and partial refunds are
+                                     possible
 
-  Journey results                     Dedicated results screen
+  Journey results                    Dedicated results screen
 
-  Run end                             Final scoring followed by player
-                                      level-up/progression
+  Run end                            Final scoring followed by player
+                                     level-up/progression
 
-  Roguelite progression               Permanent upgrades, including
-                                      starting money and abilities
+  Roguelite progression              Permanent upgrades, including
+                                     starting money and abilities
 
-  Expected failure                    Players are expected to lose runs
-                                      and improve between attempts
-  -----------------------------------------------------------------------
+  Expected failure                   Players are expected to lose runs
+                                     and improve between attempts
+  ---------------------------------------------------------------------
 
 ## Open for agents to decide
 
@@ -407,3 +408,236 @@ framework.
 Agents should preserve the established decisions above, make reasonable
 prototype assumptions for open details, and document any major design
 changes rather than silently changing the core concept.
+
+## City conditions and global map state
+
+The city should feel alive and unpredictable. Each journey can be
+affected by one or more global **City Conditions**. These conditions are
+visible on the map/booking screen and influence the dice system,
+encounter selection, driver behaviour, marketplace, prices, and journey
+time.
+
+City conditions are not merely random penalties. They should create
+opportunities as well as problems, and encourage the player to consider
+the route, destination, driver traits, and current city state.
+
+### City condition categories
+
+#### Weather and environmental conditions
+
+-   **Heavy Rain:** Slower traffic, more mechanical incidents, and
+    greater risk for Speed Demon drivers. Flooded roads may create
+    unusual shortcuts.
+-   **Snowstorm:** Longer journeys, more accidents, some drivers refuse
+    bookings, and cautious drivers gain an advantage.
+-   **Heatwave:** More overheating incidents; air-conditioned drivers
+    may charge extra; drivers with poor vehicles may suffer.
+-   **Dense Fog:** Navigation becomes harder; GPS Hater is particularly
+    risky, while Local Expert is valuable.
+-   **Thunderstorm:** Traffic slows, electrical/mechanical incidents
+    become more likely, and traffic lights may fail.
+
+#### Citywide events
+
+-   **City Parade:** Roads close and traffic increases, but the taxi may
+    accidentally join the parade or receive help from participants.
+-   **Mass Protest:** Some streets become inaccessible; police
+    encounters increase; drivers may refuse destinations or join the
+    demonstration.
+-   **Football Derby:** Stadium-area congestion, excited or drunk
+    passengers, and special interactions with football-fan drivers.
+-   **City Marathon:** Main roads close; journey times increase; some
+    drivers know pedestrian shortcuts or try to race runners.
+-   **Power Outage:** Traffic lights and navigation systems may fail;
+    Local Expert drivers gain value.
+-   **Movie Production:** Streets are blocked by filming; celebrity
+    encounters become possible; Celebrity Hunter drivers may behave
+    unusually.
+
+#### Social and economic conditions
+
+-   **Tourist Season:** More tourists and confused passengers; fares and
+    demand may increase.
+-   **Public Transport Strike:** Taxi demand and asking prices increase;
+    driver availability may decrease.
+-   **Bank Holiday:** Fewer drivers may be available, but traffic is
+    lighter.
+-   **Payday:** Drivers may demand higher fares or be more willing to
+    take expensive trips.
+-   **Fuel Shortage:** Prices rise and fuel-related encounters become
+    more common.
+-   **Festival Night:** Street parties and intoxicated passengers
+    increase; unusual tips and passenger events become more likely.
+-   **Celebrity Visit:** Drivers may become selective about
+    destinations; celebrity-related events become more likely.
+-   **School Opening Day:** Traffic around schools increases.
+-   **Airport Chaos:** Airport-related journeys become unpredictable,
+    with delays and unusual passenger events.
+-   **Taxi Strike:** Fewer drivers are available, while rogue drivers
+    may charge substantially more.
+
+#### Rare and supernatural conditions
+
+These are intentionally very rare, memorable events. They can
+temporarily override ordinary city conditions or create special
+encounter chains. - **Alien Invasion:** UFOs block routes; traffic
+becomes chaotic; Conspiracy Nut drivers may become unexpectedly useful.
+Possible encounter: aliens request a taxi to a government building. -
+**The Deep One Awakens:** A huge tentacled creature emerges near the
+harbour; coastal routes become dangerous or unavailable; special harbour
+encounters appear. - **Zombie Outbreak:** Roads become obstructed;
+emergency encounters increase; drivers may demand hazard pay. A driver
+or passenger may turn out to be a zombie. - **Time Anomaly:** Journey
+time behaves unpredictably; dice effects may reverse; the player might
+arrive before booking the taxi. - **Giant Robot Attack:** Routes become
+unavailable; drivers may offer evacuation services or stop to take
+photographs. - **Ghost Town:** Streets become unnaturally empty; ghost
+passengers and supernatural driver reactions become possible.
+
+### City condition effects
+
+A condition can affect several systems at once. Agents should model
+effects as data-driven modifiers where practical, rather than hardcoding
+each condition into unrelated systems.
+
+Suggested effect channels: - **Traffic:** Journey duration, traffic
+rolls, route availability, and delay probability. - **Marketplace:**
+Driver arrival frequency, availability duration, acceptance behaviour,
+and asking prices. - **Encounters:** Encounter weights, event
+eligibility, special encounter chains, and outcome tables. - **Driver
+traits:** Trait bonuses, penalties, and unique reactions. - **Economy:**
+Fares, tips, fines, refunds, and other costs.
+
+Conditions should be able to add, remove, or modify encounter
+possibilities. For example, Heavy Rain increases breakdown encounters; a
+Football Derby adds stadium and fan encounters; Alien Invasion unlocks
+UFO encounters.
+
+### District-based map
+
+The city map should be divided into named districts. Districts give city
+conditions a location and make route choice meaningful without turning
+the game into a driving or navigation simulator.
+
+Illustrative districts: - **Downtown:** Central streets, offices, shops,
+busy intersections, and general traffic. - **Financial District:**
+Offices, business travellers, expensive destinations, rush-hour
+congestion. - **Old Town:** Narrow streets, tourists, pedestrian zones,
+confusing one-way systems, and local shortcuts. - **Stadium District:**
+Football matches, concerts, crowds, road closures, and intoxicated
+passengers. - **Harbour:** Port traffic, ferries, fish markets, coastal
+weather, and supernatural sea events. - **Airport:** Flight delays,
+luggage, tourists, airport queues, and expensive long-distance
+bookings. - **Industrial Zone:** Trucks, factories, roadworks, fuel
+depots, and mechanical incidents. - **Suburbs:** Residential streets,
+schools, local errands, quieter roads, and school traffic.
+
+Districts should have: - A recognisable name and visual identity on the
+map. - A small set of characteristic encounter tags. - Conditions that
+can affect the district specifically. - Possible route connections to
+neighbouring districts. - Optional district-specific driver preferences
+or trait interactions.
+
+The map should show the pickup district, destination district, route,
+and any relevant affected areas. The player should understand why a
+route is risky or attractive, but should not need to manually steer the
+taxi.
+
+### District-specific and citywide interactions
+
+A city condition can affect the whole city or only selected districts.
+Examples: - Football Derby primarily affects Stadium District and
+connecting roads. - The Deep One Awakens primarily affects Harbour and
+coastal routes. - School Opening Day affects Suburbs and roads near
+schools. - Movie Production affects one or more central streets. - Heavy
+Rain affects the whole city, with stronger effects in flood-prone
+districts. - Public Transport Strike affects the whole marketplace,
+while demand may be especially high downtown and at the airport.
+
+A journey should be affected by conditions along its route, not
+necessarily every condition anywhere on the map. Agents should determine
+a simple, readable rule for how route exposure is calculated.
+
+### Condition rarity, duration, and stacking
+
+Use rarity tiers as a starting point, not fixed balance: - **Common:**
+ordinary weather and everyday disruptions. - **Uncommon:** parades,
+protests, sports events, strikes, and outages. - **Rare:** unusual
+citywide incidents such as fuel shortages or zombie outbreaks. -
+**Legendary:** supernatural or science-fiction events such as alien
+invasion, The Deep One Awakens, time anomalies, and giant robot attacks.
+
+Initial probability targets per journey may be tuned around: - Common:
+30--40%. - Uncommon: 10--20%. - Rare: 2--5%. - Legendary: 0.1--0.5%.
+
+These probabilities must be reconciled with the number of active
+conditions and whether multiple conditions can coexist. Do not interpret
+them as independent probabilities that can produce an excessive number
+of simultaneous effects.
+
+Suggested initial rules: - Usually no more than two ordinary conditions
+active at once. - A new condition may replace an existing condition. -
+Conditions may last for one journey or persist across multiple
+journeys/a run. - Rare supernatural events may override normal
+conditions or temporarily become the dominant city event. - Some
+conditions should be mutually exclusive. - Conditions can combine to
+unlock special encounters.
+
+Example combination: - Heavy Rain + Mass Protest + Alien Invasion can
+unlock a unique encounter in which protesters are revealed to be aliens.
+A Conspiracy Nut driver may react with triumphant dialogue and a special
+outcome.
+
+### City-state UI
+
+The map/booking screen should visibly communicate active city conditions
+without overwhelming the mobile interface: - Compact condition icons or
+badges near the map header. - Short names and clear effects on tap or
+inspection. - A visual indication of affected districts and route
+segments. - A clear distinction between citywide and district-specific
+effects. - Rare events should receive a more dramatic visual treatment,
+but should not obscure booking controls.
+
+The encounter overlay should inherit relevant city-state context. For
+example, a police encounter during a protest should use the
+protest-specific variant, while a breakdown during a heatwave should use
+heat-related dialogue and outcomes.
+
+### Initial content shortlist
+
+For a first implementation, prioritise a representative set: - Heavy
+Rain - Heatwave - Dense Fog - City Parade - Football Derby - Public
+Transport Strike - Power Outage - Fuel Shortage - Zombie Outbreak -
+Alien Invasion - The Deep One Awakens - Time Anomaly
+
+The broader condition catalogue above is the idea pool; agents can
+select a smaller initial subset for the first playable build.
+
+## Additional established direction
+
+  ---------------------------------------------------------------------
+  Area                               Decision
+  ---------------------------------- ----------------------------------
+  City state                         Global and district-specific
+                                     conditions affect the map and
+                                     journey
+
+  Condition effects                  Conditions influence dice,
+                                     encounter availability, driver
+                                     traits, traffic, marketplace, and
+                                     economy
+
+  Districts                          City is divided into named
+                                     districts with distinct encounter
+                                     identities
+
+  Rare events                        Extremely rare
+                                     supernatural/science-fiction
+                                     events are part of the comedy tone
+
+  Condition combinations             Multiple conditions may combine to
+                                     unlock unique encounters
+
+  Design principle                   Conditions should create
+                                     opportunities as well as penalties
+  ---------------------------------------------------------------------
