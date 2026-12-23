@@ -4,9 +4,11 @@ import { Portrait } from '../art/portraits.tsx';
 import { type Level, levelFor, perkChoices, perksOwed, type Save, scoreRun } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
+import { BAR, barAt } from '../sound/cues.ts';
+import { hush } from '../sound/desk.ts';
 import { count } from './format.ts';
-import { Pips, Sheet } from './parts.tsx';
-import { game } from './store.ts';
+import { Pips, Sheet, SoundButton } from './parts.tsx';
+import { game, now } from './store.ts';
 
 const WORDS = {
   perfect: { title: `${JOURNEYS} out of ${JOURNEYS}`, text: 'Nobody’s ever done that. They’re checking the tapes.' },
@@ -23,10 +25,10 @@ function LevelBar({ from, to }: { from: number; to: number }) {
       setPoints(to);
       return;
     }
-    const start = performance.now() + 500;
-    let raf = requestAnimationFrame(function step(now) {
-      const share = Math.max(0, Math.min(1, (now - start) / 1400));
-      setPoints(Math.round(from + (to - from) * (1 - (1 - share) ** 3)));
+    const start = performance.now() + (now().sound.on ? BAR.loud : BAR.quiet) * 1000;
+    let raf = requestAnimationFrame(function step(time) {
+      const share = (time - start) / (BAR.fills * 1000);
+      setPoints(barAt(from, to, share));
       if (share < 1) raf = requestAnimationFrame(step);
     });
     return () => cancelAnimationFrame(raf);
@@ -54,6 +56,7 @@ export function PerkPicker({ save }: { save: Save }) {
   const level = levelFor(save.points);
   return (
     <Sheet name={`perks-${owed}`} className="sheet-page">
+      <SoundButton className="mute-float" />
       <div className="scroll perks">
         <p className="over">
           Level {level.number}, {level.name}
@@ -88,12 +91,17 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   const owed = perksOwed(save);
   const [picking, setPicking] = useState(false);
   if (picking && owed > 0) return <PerkPicker save={save} />;
+  const pick = () => {
+    hush();
+    setPicking(true);
+  };
   return (
     <Sheet name="over" className="sheet-page">
       <div className="scroll">
         <header className="results-top">
           <Pips run={run} />
           <span>{count(kept, 'appointment')} kept</span>
+          <SoundButton />
         </header>
         <div className="over-top">
           {last && <Portrait id={last} mood={run.ending === 'complete' ? 'good' : 'bad'} className="portrait-big" />}
@@ -121,7 +129,7 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
         <LevelBar from={picking ? save.points : before.points} to={save.points} />
       </div>
       <footer className="actions">
-        <button type="button" className="button" onClick={owed > 0 ? () => setPicking(true) : game.start}>
+        <button type="button" className="button" onClick={owed > 0 ? pick : game.start}>
           {owed > 0 ? 'Pick a perk' : 'Another day'}
         </button>
         <button type="button" className="link center" onClick={game.home}>

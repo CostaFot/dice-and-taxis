@@ -21,10 +21,19 @@ export interface State {
   screen: 'home' | 'day' | 'over' | 'broken';
   /** The day that just ended, and what the player had before it was counted. */
   finished: { run: Run; before: Save } | null;
+  sound: SoundChoice;
+}
+
+/** Belongs to the phone and not to the player's progress, so starting from scratch leaves it alone. */
+export interface SoundChoice {
+  /** Nobody's asked yet when it's null, and that's as good as no. */
+  on: boolean | null;
+  music: boolean;
 }
 
 const SAVE_KEY = 'dice-and-taxis:save';
 const RUN_KEY = 'dice-and-taxis:run';
+const SOUND_KEY = 'dice-and-taxis:sound';
 
 function read<T>(key: string, valid: (value: T) => boolean): T | null {
   try {
@@ -62,6 +71,7 @@ let state: State = {
   run: read(RUN_KEY, playable),
   screen: 'home',
   finished: null,
+  sound: read<SoundChoice>(SOUND_KEY, (value) => typeof value.on === 'boolean') ?? { on: null, music: true },
 };
 
 const listeners = new Set<() => void>();
@@ -71,12 +81,14 @@ function set(next: Partial<State>): void {
   for (const listener of listeners) listener();
 }
 
-const subscribe = (listener: () => void) => {
+export const now = (): State => state;
+
+export const subscribe = (listener: () => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
 
-export const useStore = (): State => useSyncExternalStore(subscribe, () => state);
+export const useStore = (): State => useSyncExternalStore(subscribe, now);
 
 const keep = () => write(RUN_KEY, state.run);
 
@@ -144,6 +156,11 @@ export const game = {
     const save = takePerk(state.save, id);
     set({ save });
     write(SAVE_KEY, save);
+  },
+  sound(change: Partial<SoundChoice>): void {
+    const sound = { ...state.sound, ...change };
+    set({ sound });
+    write(SOUND_KEY, sound);
   },
   /** Everything: levels, perks, and who you've met. */
   forget(): void {

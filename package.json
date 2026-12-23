@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "simulate": "node scripts/simulate.ts",
-    "screens": "node scripts/screens.ts"
+    "screens": "node scripts/screens.ts",
+    "sounds": "node scripts/sounds.ts"
   },
   "engines": {
     "node": ">=22.18"

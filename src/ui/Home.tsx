@@ -11,11 +11,12 @@ import { findRoute, nodeNear } from '../game/city.ts';
 import { levelFor, perksOwed, type Save } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { DriverId, Run } from '../game/types.ts';
+import { ring } from '../sound/desk.ts';
 import { LevelCard, PerkPicker } from './DayOver.tsx';
 import { count, money, time } from './format.ts';
 import { useShape } from './hooks.ts';
-import { Sheet, Speech, Stars, TraitLine } from './parts.tsx';
-import { game } from './store.ts';
+import { Sheet, SoundButton, Speech, Stars, TraitLine } from './parts.tsx';
+import { game, useStore } from './store.ts';
 
 const VIEW = { x: 560, y: 540, width: 620 };
 
@@ -55,6 +56,10 @@ function People({ save }: { save: Save }) {
   const [open, setOpen] = useState<DriverId | null>(null);
   const met = DRIVERS.filter((d) => save.met.includes(d.id));
   const chosen = open && save.met.includes(open) ? driver(open) : null;
+  const tap = (id: DriverId) => {
+    if (open !== id) ring(id);
+    setOpen(open === id ? null : id);
+  };
   return (
     <section className="people">
       <h2>
@@ -63,7 +68,7 @@ function People({ save }: { save: Save }) {
       <div className="people-grid">
         {DRIVERS.map((d) =>
           save.met.includes(d.id) ? (
-            <button key={d.id} type="button" aria-pressed={open === d.id} aria-label={d.name} onClick={() => setOpen(open === d.id ? null : d.id)}>
+            <button key={d.id} type="button" aria-pressed={open === d.id} aria-label={d.name} onClick={() => tap(d.id)}>
               <Portrait id={d.id} />
             </button>
           ) : (
@@ -138,12 +143,47 @@ function StartOver({ save }: { save: Save }) {
   );
 }
 
+/** Music's a separate matter. Some people have their own. */
+function MusicButton() {
+  const { on, music } = useStore().sound;
+  if (!on) return null;
+  return (
+    <button type="button" className="mute mute-music" aria-label="Music" aria-pressed={music} onClick={() => game.sound({ music: !music })}>
+      <Icon name="music" size={22} />
+    </button>
+  );
+}
+
+/** Fair warning. */
+const Loud = () => (
+  <span className="where-to-loud">
+    <Icon name="sound" size={20} /> with sound
+  </span>
+);
+
+/** The same button, but nobody on the bus finds out. Only there until they've picked one or the other. */
+const Quietly = ({ onClick }: { onClick: () => void }) => (
+  <button type="button" className="where-to where-to-quiet" onClick={onClick}>
+    <Icon name="mute" size={22} />
+    <span>
+      <strong>where to?</strong>
+      The same, but quiet. For buses.
+    </span>
+  </button>
+);
+
 export function Home({ save, run }: { save: Save; run: Run | null }) {
   const frame = useRef<HTMLDivElement>(null);
   const shape = useShape(frame);
   const owed = perksOwed(save);
   const [picking, setPicking] = useState(false);
+  const { on } = useStore().sound;
   if (picking && owed > 0) return <PerkPicker save={save} />;
+  // The first tap decides about the sound, because a phone won't let us make any before it.
+  const go = (next: () => void, loud = true) => () => {
+    if (on === null) game.sound({ on: loud });
+    next();
+  };
   return (
     <>
       <div className="stage stage-home" ref={frame}>
@@ -151,28 +191,34 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
           <Traffic />
         </CityMap>
         <Logo className="logo" />
+        <div className="home-corner">
+          <MusicButton />
+          <SoundButton />
+        </div>
       </div>
       <Sheet name="home">
         <div className="scroll">
           {run ? (
-            <button type="button" className="where-to where-to-resume" onClick={game.resume}>
+            <button type="button" className="where-to where-to-resume" onClick={go(game.resume)}>
               <span>
                 <strong>Carry on with today</strong>
                 {appointment(run.journey.appointment).title}, {run.index + 1} of {JOURNEYS}. It’s {time(run.clock)} and you’ve got {money(run.money)}.
               </span>
-              <Icon name="next" size={24} />
+              {on === null ? <Loud /> : <Icon name="next" size={24} />}
             </button>
           ) : (
             <>
               <p className="lead">
                 {save.days === 0 ? 'You said yes to five things today. They’re all over the city, and you don’t drive.' : 'You’ve said yes to five more things.'}
               </p>
-              <button type="button" className="where-to" onClick={owed > 0 ? () => setPicking(true) : game.start}>
+              <button type="button" className="where-to" onClick={owed > 0 ? () => setPicking(true) : go(game.start)}>
                 <Icon name={owed > 0 ? 'plus' : 'search'} size={24} />
                 <strong>{owed > 0 ? 'Pick a perk' : 'Where to?'}</strong>
+                {on === null && owed === 0 && <Loud />}
               </button>
             </>
           )}
+          {on === null && (run || owed === 0) && <Quietly onClick={go(run ? game.resume : game.start, false)} />}
           {save.days > 0 && <LevelCard level={levelFor(save.points)} />}
           <People save={save} />
           <Perks save={save} />

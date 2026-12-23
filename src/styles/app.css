@@ -356,6 +356,44 @@ h3 {
   margin-left: auto;
 }
 
+.pill-money + .mute {
+  margin: -5px -8px -5px -4px;
+}
+
+.mute {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: inherit;
+}
+
+.mute[aria-pressed='false'] {
+  opacity: 0.6;
+}
+
+/* Pages with no strip along the top. */
+.mute-float {
+  position: absolute;
+  z-index: 2;
+  top: max(8px, env(safe-area-inset-top));
+  right: 8px;
+}
+
+.home-corner {
+  position: absolute;
+  z-index: 2;
+  top: max(8px, env(safe-area-inset-top));
+  right: 8px;
+  display: flex;
+}
+
+.mute-music[aria-pressed='false'] svg {
+  opacity: 0.45;
+}
+
 .pill-up {
   animation: up 0.7s;
 }
@@ -1700,6 +1738,25 @@ h3 {
   color: var(--red);
 }
 
+/* One at a time, so there's a ding for each. The same numbers are in `STARS` in cues.ts. */
+.results-stars .star:not(.star-off) {
+  animation: star 0.34s 0.4s cubic-bezier(0.3, 1.8, 0.5, 1) backwards;
+}
+
+.results-stars .star:nth-child(2) {
+  animation-delay: 0.67s;
+}
+
+.results-stars .star:nth-child(3) {
+  animation-delay: 0.94s;
+}
+
+@keyframes star {
+  from {
+    transform: scale(0);
+  }
+}
+
 .results-stars {
   display: flex;
   align-items: center;
@@ -1958,6 +2015,36 @@ h3 {
 
 .where-to svg {
   flex: none;
+}
+
+.where-to-loud {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.where-to-quiet {
+  min-height: 52px;
+  background: none;
+  color: var(--ink-2);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.where-to-quiet:active:not(:disabled) {
+  background: var(--line);
+}
+
+.where-to-quiet strong {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .people h2 {

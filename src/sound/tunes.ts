@@ -1,0 +1,378 @@
+import type { DriverId } from '../game/types.ts';
+import {
+  bass, brass, chip, clap, clarinet, cowbell, donk, flute, guitar, harpsichord, hat, kazoo, keys, kick, musicBox, openHat, organ, piano, pipes, pizzicato, type Player,
+  rave, rim, shaker, snare, squeezebox, strings, tambourine, timpani, tuba, wah,
+} from './band.ts';
+import { about, hiss, judder, mouth, tone, through, up } from './kit.ts';
+import { door, hoot, raspberry, shutter, slurp } from './props.ts';
+import { speak } from './speech.ts';
+
+/**
+ * The app's hold music, and what's on every driver's radio. Everything's either ours or old
+ * enough that nobody minds: the newest thing here is from 1892.
+ */
+export interface Part {
+  player: Player;
+  /** See `readLine` in `band.ts`. Lines loop by themselves, so a drum can be short under a long tune. */
+  line: string;
+  loud: number;
+}
+
+export interface Tune {
+  /** Seconds a step. */
+  step: number;
+  /** How late every second step is, as a share of one. */
+  swing?: number;
+  parts: readonly Part[];
+  /** What goes wrong with it: how fast it's really going, and how many semitones off, by step. */
+  pace?: (step: number) => number;
+  bend?: (step: number) => number;
+}
+
+const part = (player: Player, loud: number, line: string): Part => ({ player, line, loud });
+
+/** Puts chords to a rhythm. One chord a bar, and every `x` in the rhythm becomes that chord. */
+function comp(chords: string, rhythm: string): string {
+  const bars = rhythm.split('|');
+  return chords
+    .split('|')
+    .map((chord, i) => (bars[i % bars.length] ?? '').replaceAll('x', chord.trim()))
+    .join('|');
+}
+
+/* The app */
+
+const BOSSA_A = 'A3+C4+E4 | A3+C4+E4 | Bb3+D4+F4 | Bb3+C4+E4 | A3+C4+E4 | F#3+C4+D4 | Bb3+D4+F4 | Bb3+C4+E4';
+const BOSSA_B = 'A3+D4+F4 | A3+D4+F4 | G3+C4+E4 | F#3+C4+D4 | Bb3+D4+F4 | Bb3+D4+F4 | Bb3+C4+E4 | Bb3+C4+E4';
+
+/** Your ride is important to us. */
+export const LOUNGE: Tune = {
+  step: 0.227,
+  parts: [
+    part(
+      keys,
+      0.42,
+      `C5 . A4 C5 - - E5 - | D5 - C5 . A4 - - - | D5 . Bb4 D5 - - F5 - | E5 - D5 . C5 - - - |
+       A5 . G5 F5 - - E5 - | F5 - D5 . F#5 - - - | G5 . F5 D5 - - Bb4 - | C5 - D5 . E5 - - - |
+       ${'. . . . . . . . | '.repeat(8)}`,
+    ),
+    part(
+      flute,
+      0.3,
+      `${'. . . . . . . . | '.repeat(8)}
+       D5 - - - - - F5 - | A5 - - - G5 - F5 - | E5 - - - - - G5 - | F#5 - - - A5 - - - |
+       Bb5 - - A5 - - G5 - | F5 - - - D5 - - - | E5 . G5 . Bb5 . G5 . | E5 - C5 - - - . .`,
+    ),
+    part(guitar, 0.17, comp(`${BOSSA_A} | ${BOSSA_B}`, 'x - . x - . x - | . . x - . x - .')),
+    part(
+      bass,
+      0.5,
+      `F2 - - C3 C3 - - F2 | F2 - - C3 C3 - - G2 | G2 - - D3 D3 - - G2 | C3 - - G2 G2 - - C3 |
+       F2 - - C3 C3 - - D3 | D3 - - A2 A2 - - D3 | G2 - - D3 D3 - - G2 | C3 - - G2 G2 - - C3 |
+       Bb2 - - F2 F2 - - Bb2 | Bb2 - - F2 F2 - - A2 | A2 - - E3 E3 - - A2 | D3 - - A2 A2 - - D3 |
+       G2 - - D3 D3 - - G2 | G2 - - D3 D3 - - G2 | C3 - - G2 G2 - - C3 | C3 - - G2 G2 - C3 E2`,
+    ),
+    part(shaker, 0.2, 'X x x X x x X x'),
+    part(rim, 0.2, 'X . . X . . X . | . . X . . X . .'),
+  ],
+};
+
+/** In the Hall of the Mountain King, for when it's too late to be polite. Grieg, 1875. */
+export const LATE: Tune = {
+  step: 0.2,
+  parts: [
+    part(
+      pizzicato,
+      0.6,
+      `B3 C#4 D4 E4 F#4 D4 F#4 - | F4 C#4 F4 - E4 C4 E4 - | B3 C#4 D4 E4 F#4 D4 F#4 B4 | A4 F#4 D4 F#4 A4 - - - |
+       B3 C#4 D4 E4 F#4 D4 F#4 - | F4 C#4 F4 - E4 C4 E4 - | B3 C#4 D4 E4 F#4 D4 F#4 B4 | A4 F#4 D4 F#4 A4 - - - |
+       F#4 G#4 A#4 B4 C#5 A#4 C#5 - | D5 A#4 D5 - C#5 A#4 C#5 - | F#4 G#4 A#4 B4 C#5 A#4 C#5 - | D5 A#4 D5 - C#5 - - - |
+       B3 C#4 D4 E4 F#4 D4 F#4 - | F4 C#4 F4 - E4 C4 E4 - | B3 C#4 D4 E4 F#4 D4 F#4 B4 | A4 F#4 D4 F#4 B4 - - -`,
+    ),
+    part(
+      clarinet,
+      0.2,
+      `${'. . . . . . . . | '.repeat(4)}
+       B4 C#5 D5 E5 F#5 D5 F#5 - | F5 C#5 F5 - E5 C5 E5 - | B4 C#5 D5 E5 F#5 D5 F#5 B5 | A5 F#5 D5 F#5 A5 - - - |
+       F#5 G#5 A#5 B5 C#6 A#5 C#6 - | D6 A#5 D6 - C#6 A#5 C#6 - | F#5 G#5 A#5 B5 C#6 A#5 C#6 - | D6 A#5 D6 - C#6 - - - |
+       B4 C#5 D5 E5 F#5 D5 F#5 - | F5 C#5 F5 - E5 C5 E5 - | B4 C#5 D5 E5 F#5 D5 F#5 B5 | A5 F#5 D5 F#5 B5 - - -`,
+    ),
+    part(tuba, 0.42, `${'B2 . F#2 . B2 . F#2 . | '.repeat(8)} ${'F#2 . C#3 . F#2 . C#3 . | '.repeat(4)} ${'B2 . F#2 . B2 . F#2 . | '.repeat(4)}`),
+    part(
+      strings,
+      0.13,
+      `${'. B3+D4 . B3+D4 . B3+D4 . B3+D4 | '.repeat(8)} ${'. A#3+C#4 . A#3+C#4 . A#3+C#4 . A#3+C#4 | '.repeat(4)} ${'. B3+D4 . B3+D4 . B3+D4 . B3+D4 | '.repeat(4)}`,
+    ),
+    part(rim, 0.34, 'X . x . X . x .'),
+    part(timpani, 0.4, `${'. . . . . . . . | '.repeat(3)} . . . . B2 . B2 B2`),
+  ],
+};
+
+/* The radios */
+
+const hum: Player = (k, t, hz, seconds, loud) =>
+  mouth(k, t, { hz: [[0, up(hz, -0.8)], [0.12, up(hz, -0.15)], [seconds, up(hz, -0.25)]], shake: 0.7, wobble: [5, 0.3], vol: [[0.08, loud], [seconds * 0.85, loud * 0.8], [seconds + 0.08, 0]], says: [[0, 'm'], [seconds, 'm']], size: 1.2 });
+
+/** Somebody's reading numbers out. Nobody's ever said why. */
+const digit: Player = (k, t, _hz, _seconds, loud) =>
+  void speak(k, t, ['zeero', 'wun', 'too', 'thuree', 'fower', 'fife', 'siks', 'seven', 'ayt', 'niner'][Math.floor(Math.random() * 10)] ?? 'niner', { hz: 205, range: 0.6, speed: 0.75, size: 0.86, loud, via: (kit, at) => through(kit, at, [['highpass', 600], ['lowpass', 2300]]) });
+
+const static_: Player = (k, t, _hz, seconds, loud) => {
+  hiss(k, t, { vol: [[0.02, loud], [seconds, loud * 0.8], [seconds + 0.02, 0]], pass: [['bandpass', [[0, 900], [seconds, 3400]], 0.8]] });
+  tone(k, t, { hz: [[0, 3200], [seconds * 0.6, 420], [seconds, 1500]], vol: [[0.01, loud * 0.3], [seconds, 0]] });
+};
+
+/** The rest of the air, behind the numbers. */
+const ether: Player = (k, t, _hz, seconds, loud) => hiss(k, t, { vol: [[0.1, loud], [seconds, loud], [seconds + 0.1, 0]], pass: [['bandpass', 1500, 0.5]], to: judder(k, t, seconds + 0.1, 0.7, 0.6) });
+
+const beep: Player = (k, t, hz, seconds, loud) => tone(k, t, { wave: [1, 0.08], hz, vol: [[0.006, loud], [Math.max(0.02, seconds - 0.01), loud], [seconds + 0.01, 0]] });
+
+const hooter: Player = (k, t, hz, seconds, loud) => hoot(k, t, [hz, up(hz, 4)], Math.min(seconds, 0.22), loud);
+const slam: Player = (k, t, _hz, _seconds, loud) => door(k, t, loud);
+const snap: Player = (k, t, _hz, _seconds, loud) => shutter(k, t, loud);
+const pong: Player = (k, t, hz, _seconds, loud) => raspberry(k, t, 0.16, loud, about(hz / 2, 0.05));
+const sip: Player = (k, t, _hz, seconds, loud) => slurp(k, t, seconds, loud);
+
+const pah = (chord: string, bars: number) => `. ${chord} ${chord} | `.repeat(bars);
+const oom = (notes: string) => notes.split(' ').map((note) => `${note} . . | `).join('');
+
+export const RADIO: Record<DriverId, Tune> = {
+  /** The Blue Danube, on an accordion that's been rained on. Strauss, 1866. */
+  doris: {
+    step: 0.35,
+    bend: (step) => Math.sin(step / 3.1) * 0.22 + Math.sin(step / 7.7) * 0.14,
+    parts: [
+      part(
+        squeezebox,
+        0.4,
+        `D4 | D4 F#4 A4 | A4 - A5 | A5 . F#5 | F#5 . D4 | D4 F#4 A4 | A4 - A5 | A5 . G5 | G5 . C#4 |
+         C#4 E4 B4 | B4 - B5 | B5 . G5 | G5 . C#4 | C#4 E4 B4 | B4 - B5 | B5 . F#5 | F#5 . D4 |
+         D4 F#4 A4 | D5 - D6 | D6 . A5 | A5 . D4 | D4 F#4 A4 | D5 - D6 | D6 . B5 | B5 . E4 |
+         E4 G4 B4 | B4 - - | - G#4 A4 | F#5 - - | - D5 F#4 | F#4 - E4 | B4 - A4 | D4 .`,
+      ),
+      part(tuba, 0.4, `. | ${oom('D3 A2 D3 A2 D3 A2 A2 E3 A2 E3 A2 E3 A2 E3 D3 A2 D3 A2 D3 A2 D3 A2 G2 D3 E3 B2 A2 D3 B2 E3 A2')} D3 .`),
+      part(
+        squeezebox,
+        0.12,
+        `. | ${pah('F#3+A3+D4', 6)} ${pah('G3+A3+C#4', 8)} ${pah('F#3+A3+D4', 8)} ${pah('G3+B3+D4', 2)} ${pah('G3+B3+E4', 2)} ${pah('F#3+A3+D4', 2)} ${pah('G3+B3+E4', 1)} ${pah('G3+A3+C#4', 2)} . .`,
+      ),
+    ],
+  },
+  /** William Tell, with a donk on it. Rossini, 1829. The donk is newer. */
+  kev: {
+    step: 0.098,
+    parts: [
+      part(
+        rave,
+        0.4,
+        `G4 . G4 G4 G4 . G4 G4 | C5 . D5 . E5 . G4 G4 | G4 . G4 G4 C5 . E5 E5 | D5 . B4 . G4 . G4 G4 |
+         G4 . G4 G4 G4 . G4 G4 | C5 . D5 . E5 . C5 E5 | G5 - - - - F5 E5 D5 | C5 . E5 . C5 . G4 G4 |
+         G5 . G5 G5 G5 . G5 G5 | C6 . D6 . E6 . G5 G5 | G5 . G5 G5 C6 . E6 E6 | D6 . B5 . G5 . G5 G5 |
+         G5 . G5 G5 G5 . G5 G5 | C6 . D6 . E6 . C6 E6 | G6 - - - - F6 E6 D6 | C6 . E6 . C6 . G4 G4`,
+      ),
+      part(kick, 0.75, 'X . . . X . . .'),
+      part(donk, 0.75, '. . C3 . . . C3 . | . . C3 . . . C3 C3 | . . C3 . . . C3 . | . . G2 . . . G2 G2'),
+      part(clap, 0.4, '. . . . X . . .'),
+      part(hat, 0.35, '. x . x . x . x'),
+    ],
+  },
+  /** Ours, unfortunately. */
+  norman: {
+    step: 0.22,
+    bend: (step) => Math.sin(step / 11) * 0.35,
+    parts: [
+      part(musicBox, 0.4, `E5 . B4 . C5 . G#4 . | A4 - - - . . . . | E5 . B4 . C5 . G#4 . | F4 - - - . . . . | ${'. . . . . . . . | '.repeat(8)}`),
+      part(digit, 0.9, `${'. . . . . . . . | '.repeat(4)} ${'X . . . X . . . | X . . . X . . . | X . . . . . . . | . . . . . . . . | '.repeat(2)}`),
+      part(ether, 0.16, `E4${' -'.repeat(31)}`),
+      part(beep, 0.05, `. . . . . . . . | . . . . . . A6 . | ${'. . . . . . . . | '.repeat(3)} . . . B6 - - - -`),
+    ],
+  },
+  /** When the Saints Go Marching In, and they're driving. */
+  bernadette: {
+    step: 0.158,
+    swing: 0.3,
+    parts: [
+      part(
+        organ,
+        0.36,
+        `. . C4+E4 - E4+G4 - F4+A4 - | G4+C5 - - - - - - - | . . C4+E4 - E4+G4 - F4+A4 - | G4+C5 - - - - - - - |
+         . . C4+E4 - E4+G4 - F4+A4 - | G4+C5 - - - E4+G4 - - - | C4+E4 - - - E4+G4 - - - | D4+F4 - - - - - - - |
+         . . E4+G4 - E4+G4 - D4+F4 - | C4+E4 - - - - - C4+E4 - | E4+G4 - - - G4+Bb4 - - - | G4+Bb4 - F4+A4 - - - - - |
+         . . . . E4+G4 - F4+A4 - | G4+C5 - - - E4+G4 - - - | C4+E4 - - - D4+F4 - - - | C4+E4 - - - - - - -`,
+      ),
+      part(
+        bass,
+        0.6,
+        `C3 - G2 - C3 - E3 - | C3 - G2 - A2 - B2 - | C3 - G2 - C3 - E3 - | C3 - G2 - A2 - B2 - |
+         C3 - G2 - C3 - E3 - | C3 - B2 - A2 - G2 - | C3 - E3 - D3 - F#2 - | G2 - D3 - G2 - B2 - |
+         C3 - G2 - C3 - E3 - | C3 - D3 - E3 - C3 - | F2 - A2 - C3 - A2 - | F2 - A2 - F#2 - A2 - |
+         G2 - C3 - G2 - B2 - | C3 - G2 - A2 - E3 - | D3 - A2 - G2 - B2 - | C3 - G2 - C3 - G2 -`,
+      ),
+      part(clap, 0.42, '. . X . . . X .'),
+      part(tambourine, 0.3, 'x . X x x . X x'),
+      part(kick, 0.5, 'X . . . X . . .'),
+    ],
+  },
+  /** Hot Cross Buns, on a tuba. He requested it. */
+  barry: {
+    step: 0.23,
+    parts: [
+      part(tuba, 0.62, 'E3 - D3 - C3 - - . | E3 - D3 - C3 - - . | C3 C3 C3 C3 D3 D3 D3 D3 | E3 - D3 - C3 - - . | '.repeat(2)),
+      part(kazoo, 0.3, `${'. . . . . . . . | '.repeat(4)} G4 - F4 - E4 - - . | G4 - F4 - E4 - - . | E4 E4 E4 E4 F4 F4 F4 F4 | G4 - F4 - E4 - - .`),
+      part(kick, 0.45, 'X . . . X . . .'),
+      part(cowbell, 0.16, '. . X . . . X .'),
+      part(sip, 0.45, `${'. . . . . . . . | '.repeat(3)} . . . . . . A3 -`),
+      part(pong, 0.5, `${'. . . . . . . . | '.repeat(7)} . . . . . . . E3`),
+    ],
+  },
+  /** Ours. The hand claps are photographers. */
+  gloria: {
+    step: 0.122,
+    parts: [
+      part(
+        strings,
+        0.3,
+        `A4 . . A4 C5 . B4 A4 . . E5 - - - . . | . . D5 . C5 . B4 . C5 . . G4 - - - . | A4 . . A4 C5 . D5 C5 . . F5 - - - . . | E5 - - - . . D5 . B4 - - - G#4 . B4 . |
+         A5 . . A5 C6 . B5 A5 . . E6 - - - . . | . . D6 . C6 . B5 . C6 . . G5 - - - . | A5 . . A5 C6 . D6 C6 . . F6 - - - . . | E6 - - - . . D6 . E5 - G#5 - B5 - D6 -`,
+      ),
+      part(bass, 0.62, 'A2 . A3 . A2 . A3 . A2 . A3 . A2 . A3 . | C3 . C4 . C3 . C4 . C3 . C4 . C3 . G3 . | F2 . F3 . F2 . F3 . F2 . F3 . F2 . F3 . | E2 . E3 . E2 . E3 . E2 . E3 . G#2 . E3 .'),
+      part(wah, 0.24, comp('A3+C4+E4 | C4+E4+G4 | A3+C4+F4 | G#3+B3+E4', '. . x x . . x . . x . . x . x .')),
+      part(kick, 0.7, 'X . . . X . . . X . . . X . . .'),
+      part(openHat, 0.3, '. . X . . . X . . . X . . . X .'),
+      part(snap, 0.7, '. . . . X . . . . . . . X . . x'),
+    ],
+  },
+  /** Traffic. He wrote it in this. */
+  handbrake: {
+    step: 0.115,
+    parts: [
+      part(kick, 0.85, 'X . . . X . . . X . . . X . . .'),
+      part(slam, 0.55, '. . . . X . . . . . . . X . . .'),
+      part(rim, 0.3, '. . X . . . X . . . X . . . X x'),
+      part(hooter, 0.5, `E4 . . E4 . . G4 . . E4 . . D4 . E4 . | . . . . . . . . . . . . . . . . | E4 . . E4 . . G4 . . A4 . . Bb4 . A4 . | . . . . . . . . . . G4 . D4 . . .`),
+      part(rave, 0.24, 'E2 . E2 E2 . E2 . E2 . E2 E2 . E2 . G2 . | E2 . E2 E2 . E2 . E2 . E2 E2 . D2 . D2 .'),
+      part(beep, 0.12, `. . . . . . . . . . . . . . . . | D6 - . . D6 - . . D6 - . . D6 - . .`),
+      part(static_, 0.3, `${'. . . . . . . . . . . . . . . . | '.repeat(3)} . . . . . . . . . . . . E4 - - .`),
+    ],
+  },
+  /** Ours. It's what a normal person would listen to. */
+  steve: {
+    step: 0.14,
+    parts: [
+      part(bass, 0.7, 'E2 . . E2 . . G2 . A2 . Bb2 B2 . . D3 . | E2 . . E2 . . G2 . A2 . G2 . E2 . D2 .'),
+      part(wah, 0.32, comp('E4+G4+B4 | E4+G4+B4 | E4+G4+B4 | F4+A4+C5', '. . x . x x . x . . x . x x . x')),
+      part(brass, 0.3, `${'. . . . . . . . . . . . . . . . | '.repeat(2)} E4+G4+D5 . . E4+G4+D5 - - - - . . . . . . . . | . . . . . . . . F4+A4+Eb5 . F#4+A#4+E5 . G4+B4+F5 - - .`),
+      part(flute, 0.24, `B5 - . A5 . G5 . E5 - - - - . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . E5 G5 A5 . Bb5 A5 | G5 . E5 - - - . . . . . . . . . .`),
+      part(kick, 0.6, 'X . . . . . X . X . . . . x . .'),
+      part(snare, 0.4, '. . . . X . . x . x . . X . . .'),
+      part(hat, 0.34, 'X x x x X x x x X x x x X x x x'),
+    ],
+  },
+  /** Brahms’ Lullaby, 1868. The humming’s live. */
+  tiny: {
+    step: 0.3,
+    parts: [
+      part(
+        musicBox,
+        0.42,
+        `E5 E5 | G5 - - - E5 E5 | G5 - - - E5 G5 | C6 - B5 - - A5 | A5 - G5 - D5 E5 | F5 - D5 - D5 E5 | F5 - - - D5 F5 | B5 A5 G5 - B5 - | C6 - - - C5 C5 |
+         C6 - - - A5 F5 | G5 - - - E5 C5 | F5 - G5 - A5 - | G5 - - - C5 C5 | C6 - - - A5 F5 | G5 - - - E5 C5 | F5 - E5 - D5 - | C5 - - -`,
+      ),
+      part(
+        hum,
+        0.34,
+        `. . | . . . . . . | . . . . . . | . . . . . . | . . . . . . | . . . . . . | . . . . . . | . . . . . . | . . . . C3 C3 |
+         C4 - - - A3 F3 | G3 - - - E3 C3 | F3 - G3 - A3 - | G3 - - - C3 C3 | C4 - - - A3 F3 | G3 - - - E3 C3 | F3 - E3 - D3 - | C3 - - -`,
+      ),
+      part(
+        harpsichord,
+        0.13,
+        `. . | C3 . G3 . E3 . | C3 . G3 . E3 . | C3 . G3 . E3 . | C3 . G3 . E3 . | G2 . F3 . B3 . | G2 . F3 . B3 . | G2 . F3 . B3 . | C3 . G3 . E3 . |
+         F2 . C3 . A3 . | C3 . G3 . E3 . | G2 . F3 . B3 . | C3 . G3 . E3 . | F2 . C3 . A3 . | C3 . G3 . E3 . | G2 . F3 . B3 . | C3 . G3 .`,
+      ),
+    ],
+  },
+  /** Ours. He's stable. He's stable. He's — */
+  voss: {
+    step: 0.13,
+    pace: (step) => (step % 128 < 96 ? 1 + (step % 128) / 300 : 1),
+    parts: [
+      part(beep, 0.3, `${'A5 . . . . . . . A5 . . . . . . . | '.repeat(2)} ${'A5 . . . . . A5 . . . . . A5 . . . | '.repeat(2)} ${'A5 . . . A5 . . . A5 . . . A5 . . . | '.repeat(1)} A5 . A5 . A5 . A5 . A5 . A5 . A5 . A5 . | A5${' -'.repeat(15)} | ${'. '.repeat(16)}`),
+      part(kick, 0.7, `${'X . x . . . . . X . x . . . . . | '.repeat(4)} ${'X . x . X . x . X . x . X . x . | '.repeat(2)} ${'. '.repeat(16)} | . . . . . . X . . . . . X . . .`),
+      part(bass, 0.55, `${'A2 . . A2 . . C3 . . . A2 . G2 . . . | '.repeat(6)} ${'. '.repeat(32)}`),
+      part(hat, 0.3, `${'. . x . . . x . . . x . . . x x | '.repeat(6)} ${'. '.repeat(32)}`),
+      part(keys, 0.22, `${'. '.repeat(32)} . . . . E4+A4+C5 . . . . . . . E4+G4+B4 . . . | . . . . E4+A4+C5 . . . . . . . . . . . | . . . . E4+A4+C5 . . . . . . . E4+G4+B4 . . . | . . . . D4+F4+A4 . . . E4+G#4+B4 . . . . . . . | ${'. '.repeat(32)}`),
+    ],
+  },
+  /** Für Elise (Beethoven, 1810), and what Keith would rather have on. */
+  dunmores: {
+    step: 0.155,
+    parts: [
+      part(
+        piano,
+        0.42,
+        `E5 D#5 E5 D#5 E5 B4 D5 C5 | A4 - . C4 E4 A4 B4 - | . E4 G#4 . . . . . | ${'. . . . . . . . | '.repeat(3)}
+         E5 D#5 E5 D#5 E5 B4 D5 C5 | A4 - . . . . . . | ${'. . . . . . . . | '.repeat(2)} E5 D#5 E5 D#5 . . . . | . . . . E5 D#5 E5 D#5`,
+      ),
+      part(piano, 0.26, `. . . . . . . . | A2 E3 A3 . . . E2 E3 | G#3 . . . . . . . | ${'. . . . . . . . | '.repeat(4)} A2 E3 A3 . . . . . | ${'. . . . . . . . | '.repeat(4)}`),
+      part(static_, 0.34, `. . . . . . . . | . . . . . . . . | . . . . E4 - - . | . . . . . . . . | . . . . . . . . | . . . . . E4 - . | . . . . . . . . | . . . E4 - . . . | . . . . . . . . | . . . . . . E4 - | . . . . E4 . . . | . . E4 - . . . E4`),
+      part(
+        tuba,
+        0.55,
+        `${'. . . . . . . . | '.repeat(3)} C3 . . . G2 . . . | C3 . . . G2 . . . | ${'. . . . . . . . | '.repeat(2)} . . . . . C3 . . | G2 . . . C3 . . . | G2 . . . C3 . . . | . . . . . C3 . G2 | C3 . . . . . . .`,
+      ),
+      part(
+        brass,
+        0.26,
+        `${'. . . . . . . . | '.repeat(3)} C5 . C5 E5 G5 . E5 . | F5 . D5 . C5 . . . | ${'. . . . . . . . | '.repeat(2)} . . . . . C5 . E5 | G5 . E5 . F5 . D5 . | B4 . D5 . C5 . . . | . . . . . C5 . E5 | G5 . . . . . . .`,
+      ),
+      part(snare, 0.3, `${'. . . . . . . . | '.repeat(3)} . . X . . . X x | . . X . . . X x | ${'. . . . . . . . | '.repeat(2)} . . . . . . . X | . . X . . . X . | . . X . . . . . | . . . . . . X . | . . . . . . . .`),
+    ],
+  },
+  /** Daisy Bell, 1892. A computer sang it once and has been insufferable since. */
+  cabby: {
+    step: 0.25,
+    pace: (step) => (step % 96 < 66 ? 1 : 1 - ((step % 96) - 66) / 52),
+    bend: (step) => (step % 96 < 72 ? 0 : -(((step % 96) - 72) ** 1.55) / 9),
+    parts: [
+      part(
+        chip,
+        0.5,
+        `G5 - - | E5 - - | C5 - - | G4 - - | A4 B4 C5 | A4 - C5 | G4 - - | - - . | D5 - - | G5 - - | E5 - - | C5 - - | A4 B4 C5 | D5 - E5 | D5 - - | - - E5 |
+         F5 E5 D5 | G5 - E5 | D5 C5 - | - - D5 | E5 - C5 | A4 - C5 | A4 G4 - | - - G4 | C5 - E5 | D5 - G4 | C5 - E5 | D5 E5 F5 | G5 E5 C5 | D5 - G4 | C5 - - | - - .`,
+      ),
+      part(chip, 0.34, oom('C3 G2 C3 G2 F2 C3 C3 G2 G2 D3 C3 A2 D3 A2 G2 D3 G2 C3 G2 C3 A2 F2 C3 G2 C3 G2 C3 G2 C3 G2 C3 G2')),
+      part(
+        chip,
+        0.12,
+        [
+          ['C4 E4', 4], ['C4 F4', 2], ['C4 E4', 2], ['B3 F4', 2], ['C4 E4', 2], ['C4 F#4', 2], ['B3 F4', 3], ['C4 E4', 1], ['B3 F4', 1], ['C4 E4', 1], ['C4 E4', 1], ['C4 F4', 1], ['C4 E4', 1], ['B3 F4', 1], ['C4 E4', 1], ['B3 F4', 1], ['C4 E4', 1], ['B3 F4', 1], ['C4 E4', 1], ['B3 F4', 1], ['C4 E4', 2],
+        ].map(([notes, bars]) => pah((notes as string).replace(' ', '+'), bars as number)).join(''),
+      ),
+    ],
+  },
+  /** Bach’s Toccata, 1704 or so, and then the waltz he actually likes. */
+  vesper: {
+    step: 0.19,
+    parts: [
+      part(
+        pipes,
+        0.4,
+        `A5 G5 A5 - - - . G5 | F5 E5 D5 C#5 D5 - - - | . . A4 G4 A4 - - - | E4 - F4 - C#4 - D4 - | - . A3 G3 A3 - - - | G3 F3 E3 D3 C#3 - D3 - | - - . . D2 - - - | D2+C#3 - D2+C#3+E3 - D2+C#3+E3+G3 - D2+C#3+E3+G3+Bb3 - |
+         D2+C#3+E3+G3+Bb3+C#4 - - - - - - - | D2+D3+F#3+A3+D4 - - - - - - . | ${'. . . . . . . . | '.repeat(9)}`,
+      ),
+      part(
+        organ,
+        0.32,
+        `${'. . . . . . . . | '.repeat(10)}
+         A4 - - - F4 - | D4 - - - A4 - | Bb4 - - - A4 - | G4 - - - - - | G4 - - - E4 - | C#4 - - - G4 - | A4 - G4 - F4 - | E4 - - - - - | A4 - - - F4 - | D5 - - - A4 - | Bb4 - A4 - G4 - | D4 - - . . .`,
+      ),
+      part(
+        organ,
+        0.2,
+        `${'. . . . . . . . | '.repeat(10)}
+         D3 . F3+A3 . F3+A3 . | D3 . F3+A3 . F3+A3 . | G2 . G3+Bb3 . G3+Bb3 . | G2 . G3+Bb3 . G3+Bb3 . | A2 . G3+C#4 . G3+C#4 . | A2 . G3+C#4 . G3+C#4 . | A2 . G3+C#4 . G3+C#4 . | A2 . G3+C#4 . G3+C#4 . | D3 . F3+A3 . F3+A3 . | D3 . F3+A3 . F3+A3 . | A2 . G3+C#4 . G3+C#4 . | D3 . F3+A3 . . .`,
+      ),
+    ],
+  },
+};

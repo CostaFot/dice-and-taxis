@@ -12,11 +12,14 @@ import { CONDITIONS } from './content/conditions.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
 import type { ConditionId, DriverId, SceneId } from './game/types.ts';
+import { SOUNDS } from './sound/all.ts';
+import { test } from './sound/desk.ts';
+import { game } from './ui/store.ts';
 import '@fontsource-variable/overpass';
 import './styles/art.css';
 import './styles/map.css';
 
-/** Every drawing on one page, for checking new ones. Only served by `npm run dev`. */
+/** Every drawing and every sound on one page, for checking new ones. Only served by `npm run dev`. */
 const query = new URLSearchParams(location.search);
 const only = query.get('only');
 const light = (query.get('light') ?? 'day') as Light;
@@ -74,6 +77,23 @@ function Icons() {
   );
 }
 
+/** A button for everything the game can play. `?only=sounds`. */
+function Soundboard() {
+  const press = (id: string) => {
+    game.sound({ on: true });
+    test(id, SOUNDS[id] ?? (() => 0));
+  };
+  return (
+    <div className="row" style={{ gap: 6 }}>
+      {Object.keys(SOUNDS).map((id) => (
+        <button key={id} type="button" onClick={() => press(id)} style={{ padding: '10px 12px' }}>
+          {id}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function Gallery() {
   return (
     <main style={{ font: '14px system-ui', padding: 16, background: '#fff', color: '#1C1B2E' }}>
@@ -100,6 +120,7 @@ function Gallery() {
           </div>
         </>
       )}
+      {(!only || only === 'sounds') && <Soundboard />}
       {(!only || only === 'icons') && <Icons />}
       {(!only || only === 'map') && <Maps />}
       {(!only || only === 'scenes') && (

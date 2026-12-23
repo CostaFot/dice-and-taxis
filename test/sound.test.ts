@@ -1,0 +1,139 @@
+import { describe, expect, it } from 'vitest';
+import { DRIVERS } from '../src/content/drivers.ts';
+import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { advance, perform } from '../src/game/engine.ts';
+import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
+import { startRun } from '../src/game/run.ts';
+import type { Action, Run } from '../src/game/types.ts';
+import { readLine } from '../src/sound/band.ts';
+import { BAR, type Cue, cuesFor, levelCues, scoreFor } from '../src/sound/cues.ts';
+import { SOUNDS } from '../src/sound/all.ts';
+import { LEVELS } from '../src/sound/levels.ts';
+import { lengthOf } from '../src/sound/music.ts';
+import { phones } from '../src/sound/speech.ts';
+import { LATE, LOUNGE, RADIO } from '../src/sound/tunes.ts';
+import type { State } from '../src/ui/store.ts';
+
+const home: State = { save: newSave(), run: null, screen: 'home', finished: null, sound: { on: true, music: true } };
+
+/** Plays the way the app does, a copy at a time, and keeps what it would have played. */
+function play(seed: number) {
+  let state = home;
+  const heard: { phase: Run['phase'] | 'over'; cues: Cue[] }[] = [];
+  const go = (next: State) => {
+    heard.push({ phase: next.run?.phase ?? 'over', cues: cuesFor(state, next) });
+    scoreFor(next);
+    state = next;
+  };
+  const change = (how: (run: Run) => void) => {
+    const run = structuredClone(state.run) as Run;
+    how(run);
+    if (run.phase === 'over') go({ ...state, run: null, screen: 'over', save: bank(state.save, run), finished: { run, before: state.save } });
+    else go({ ...state, run });
+  };
+  const act = (action: Action) => change((run) => perform(run, action));
+  go({ ...state, screen: 'day', run: startRun({ seed, loadout: loadoutFor(state.save) }) });
+  for (let i = 0; i < 20000 && state.run; i++) {
+    const { run } = state;
+    const offer = run.market.slots.find((slot) => slot && slot.patience > 0 && slot.ask <= run.money);
+    if (run.phase === 'brief') act({ type: 'start' });
+    else if (run.phase === 'booking' && !run.market.bid && run.market.selected === null && offer) act({ type: 'select', key: offer.key });
+    else if (run.phase === 'booking' && !run.market.bid && offer?.key === run.market.selected) act({ type: 'offer' });
+    else if (run.phase === 'encounter' && run.encounter?.stage === 'setup') act({ type: 'choose', choice: run.encounter.timer === 0 ? 0 : 1 });
+    else if ((run.phase === 'encounter' && run.encounter?.stage === 'result') || run.phase === 'results' || run.phase === 'cancelled') act({ type: 'continue' });
+    else change((it) => advance(it, 0.1));
+  }
+  return { heard, state };
+}
+
+const names = (cues: readonly Cue[]) => cues.flatMap((cue) => ('play' in cue ? [cue.play] : []));
+
+describe('cues', () => {
+  const days = [1, 2, 3, 4, 5, 6].map(play);
+  const all = days.flatMap((day) => day.heard);
+
+  it('gets through whole days', () => {
+    for (const { state } of days) expect(state.screen).toBe('over');
+  });
+
+  it('starts every encounter with the brakes, the scene and the driver', () => {
+    const starts = all.filter(({ cues }) => names(cues).includes('scratch'));
+    expect(starts.length).toBeGreaterThan(20);
+    for (const { cues } of starts) {
+      expect(cues.some((cue) => 'scene' in cue)).toBe(true);
+      expect(cues.some((cue) => 'says' in cue)).toBe(true);
+    }
+  });
+
+  it('has a verdict for every journey and a tune for the end of the day', () => {
+    for (const { heard } of days) {
+      expect(heard.filter(({ cues }) => names(cues).includes('stamp')).length).toBeGreaterThan(0);
+      expect(names(heard.at(-1)?.cues ?? []).some((id) => ['fanfare', 'flatFanfare', 'funeral', 'violin'].includes(id))).toBe(true);
+    }
+  });
+
+  it('keeps quiet most of the time', () => {
+    const noisy = all.filter(({ cues }) => cues.length > 0).length;
+    expect(noisy / all.length).toBeLessThan(0.15);
+  });
+
+  it('says nothing when nothing changed, or when a day is picked up again', () => {
+    const run = startRun({ seed: 3, loadout: loadoutFor(newSave()) });
+    const day: State = { ...home, screen: 'day', run };
+    expect(cuesFor(day, day)).toEqual([]);
+    expect(cuesFor({ ...home, run }, day)).toEqual([]);
+  });
+
+  it('dings for every level, once the bar gets there', () => {
+    const one = levelCues(0, 5000);
+    const dings = one.filter((cue) => 'play' in cue && cue.play === 'levelUp');
+    expect(dings.length).toBeGreaterThan(1);
+    for (const cue of one) {
+      expect(cue.at).toBeGreaterThanOrEqual(BAR.loud);
+      expect(cue.at).toBeLessThanOrEqual(BAR.loud + BAR.fills + 0.1);
+    }
+    expect(names(levelCues(40, 40))).toEqual([]);
+  });
+});
+
+describe('music', () => {
+  const tunes = { lounge: LOUNGE, late: LATE, ...RADIO };
+
+  it('is played by people who finish together', () => {
+    for (const [id, tune] of Object.entries(tunes)) {
+      const longest = lengthOf(tune);
+      for (const [i, part] of tune.parts.entries()) {
+        const { steps } = readLine(part.line);
+        expect(steps, `${id}, part ${i + 1}`).toBeGreaterThan(0);
+        expect(longest % steps, `${id}, part ${i + 1} is ${steps} steps long, and the tune is ${longest}`).toBe(0);
+      }
+    }
+  });
+
+  it('stops for encounters, and there’s a radio in every car', () => {
+    for (const { id } of DRIVERS) expect(RADIO[id]).toBeDefined();
+    const run = startRun({ seed: 1, loadout: loadoutFor(newSave()) });
+    expect(scoreFor({ ...home, screen: 'day', run: { ...run, phase: 'encounter' } })).toBeNull();
+    expect(scoreFor(home)?.tune).toBe(LOUNGE);
+  });
+});
+
+describe('sounds', () => {
+  it('all have a level. If one doesn’t, run `npm run sounds`', () => {
+    expect(Object.keys(SOUNDS).filter((id) => !(id in LEVELS))).toEqual([]);
+    expect(Object.keys(LEVELS).filter((id) => !(id in SOUNDS))).toEqual([]);
+  });
+
+  it('can say everything a driver says', () => {
+    for (const d of DRIVERS) {
+      for (const line of [d.quote, d.cancelReason, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says)]) {
+        expect(phones(line).length, line).toBeGreaterThan(1);
+      }
+    }
+  });
+
+  it('has something for every scene there’s an encounter for', () => {
+    const missing = [...new Set(ENCOUNTERS.map((item) => item.scene))].filter((id) => !(`scene/${id}` in SOUNDS));
+    expect(missing).toEqual([]);
+  });
+});

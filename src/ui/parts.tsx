@@ -7,6 +7,7 @@ import { TRAITS } from '../content/traits.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId } from '../game/types.ts';
 import { money, time } from './format.ts';
+import { game, useStore } from './store.ts';
 
 /** Shared pieces of the app. */
 
@@ -97,6 +98,16 @@ export function Pips({ run }: { run: Run }) {
   );
 }
 
+/** On every screen, always in the same corner. It's for when the bus goes quiet. */
+export function SoundButton({ className = '' }: { className?: string }) {
+  const { on } = useStore().sound;
+  return (
+    <button type="button" className={`mute ${className}`} aria-label="Sound" aria-pressed={on === true} onClick={() => game.sound({ on: !on })}>
+      <Icon name={on ? 'sound' : 'mute'} size={24} />
+    </button>
+  );
+}
+
 export function TopBar({ run, onHome, urgent, paused }: { run: Run; onHome: () => void; urgent?: boolean; paused?: boolean }) {
   const purse = useRef(run.money);
   const change = run.money - purse.current;
@@ -118,6 +129,7 @@ export function TopBar({ run, onHome, urgent, paused }: { run: Run; onHome: () =
       <span key={run.money} className={`pill pill-money ${change > 0 ? 'pill-up' : change < 0 ? 'pill-down' : ''}`}>
         {money(run.money)}
       </span>
+      <SoundButton />
     </header>
   );
 }

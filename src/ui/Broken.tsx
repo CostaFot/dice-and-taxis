@@ -1,6 +1,6 @@
 import { Component, type ReactNode } from 'react';
 import { Picture } from '../art/icons.tsx';
-import { Sheet } from './parts.tsx';
+import { Sheet, SoundButton } from './parts.tsx';
 import { game } from './store.ts';
 
 /** Swaps a crash for a way out. Without it a broken day is a blank page, every time it's opened. */
@@ -20,6 +20,7 @@ export class Boundary extends Component<{ children: ReactNode }, { failed: boole
 
 export const Broken = () => (
   <Sheet name="broken" className="sheet-page">
+    <SoundButton className="mute-float" />
     <div className="scroll">
       <Picture name="insurance" size={72} />
       <h1>The game’s broken down</h1>

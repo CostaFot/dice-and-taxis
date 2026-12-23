@@ -1,0 +1,204 @@
+import type { DriverId } from '../game/types.ts';
+import { pitch } from './band.ts';
+import { EFFECTS } from './effects.ts';
+import { crunch, hiss, judder, type Kit, level, mouth, type Points, type Sound, through, tone } from './kit.ts';
+import { bell, crowd, ding, hoot, raspberry, shutter, slurp } from './props.ts';
+import { speak, type Voice } from './speech.ts';
+
+/** What each driver sounds like: how they talk, and what they've got instead of a horn. */
+
+/** In a church, mostly. */
+const echo = (k: Kit) => {
+  const both = level(k, 0.75);
+  both.connect(level(k, 0.4, k.hall));
+  return both;
+};
+
+/** Two of them in one car. Keith goes first, and Marge has the last word. */
+const MARGE: Voice = { hz: 218, range: 6, speed: 1.25, size: 0.87, breath: 0.25 };
+
+export const VOICES: Record<DriverId, Voice> = {
+  doris: { hz: 236, range: 5.5, speed: 1, size: 0.86, breath: 0.3, wobble: [6.1, 0.45] },
+  kev: { hz: 152, range: 6, speed: 1.5, size: 0.95, breath: 0.16 },
+  // Nothing but air. He thinks it helps.
+  norman: { hz: 110, range: 3, speed: 1.2, breath: 1, loud: 1.9 },
+  bernadette: { hz: 196, range: 4.5, speed: 1, size: 0.89, breath: 0.26, via: echo },
+  // With his mouth full.
+  barry: { hz: 106, range: 3.5, speed: 0.85, size: 1.12, breath: 0.2, loud: 1.4, via: (k, t) => through(k, t, [['lowpass', 1050, 1], ['peaking', 420, 1.5, 6]]) },
+  gloria: { hz: 226, range: 7.5, speed: 1.25, size: 0.86, breath: 0.32 },
+  handbrake: {
+    hz: 124, range: 4.5, speed: 1.05, breath: 0.15,
+    // Through the club's own speakers, and back again.
+    via: (k, t) => {
+      const mic = through(k, t, [['highpass', 260], ['peaking', 1800, 1, 6], ['lowpass', 4200]]);
+      const wall = k.ctx.createDelay(1);
+      wall.delayTime.value = 0.19;
+      mic.connect(wall);
+      wall.connect(level(k, 0.4));
+      wall.connect(level(k, 0.25, k.hall));
+      return mic;
+    },
+  },
+  steve: {
+    hz: 116, range: 1.6, speed: 1.1, breath: 0.12, loud: 0.75,
+    // He's not on the radio. He just sounds like that.
+    via: (k, t, seconds) => {
+      for (const at of [0, seconds]) hiss(k, t + at, { vol: [[0.004, 0.32], [0.07, 0.2], [0.09, 0]], pass: [['bandpass', 1900, 0.7]] });
+      return crunch(k, 3, through(k, t, [['highpass', 480], ['peaking', 1400, 1.2, 7], ['lowpass', 2700]]));
+    },
+  },
+  tiny: { hz: 76, range: 4.5, speed: 0.92, size: 1.2, breath: 0.24, loud: 1.25 },
+  voss: { hz: 182, range: 2, speed: 1.4, size: 0.9, breath: 0.24 },
+  dunmores: { hz: 112, range: 4.5, speed: 1.2, size: 1.05, breath: 0.2 },
+  cabby: { hz: 165, range: 0, speed: 1.05, size: 0.95, wave: 'square', robot: true, loud: 0.8, via: (k, t, seconds) => judder(k, t, seconds, 62, 0.55) },
+  vesper: { hz: 84, range: 7, speed: 0.74, size: 1.12, breath: 0.24, wobble: [4.6, 0.5], via: echo },
+};
+
+/** Reads out a line the way this driver would. Quotes take turns when there are two of them. */
+export function says(k: Kit, t: number, id: DriverId, line: string): number {
+  const turns = id === 'dunmores' ? (line.match(/“[^”]*”/g) ?? [line]) : [line];
+  let at = 0;
+  turns.slice(0, 4).forEach((turn, i) => {
+    at += speak(k, t + at, turn, i % 2 ? MARGE : VOICES[id]) * 0.96;
+  });
+  return at;
+}
+
+/** Thinking it over, for as long as it takes. */
+export function hums(k: Kit, t: number, id: DriverId, seconds: number): number {
+  const { hz, size, via, loud = 1, wave, robot } = VOICES[id];
+  const out = via?.(k, t, seconds) ?? k.out;
+  if (robot) {
+    for (let at = 0; at < seconds - 0.05; at += 0.11) tone(k, t + at, { wave: 'square', hz: hz * [2, 3, 4, 6][Math.floor(Math.random() * 4)]!, vol: [[0.005, 0.14], [0.07, 0]], to: out });
+    return seconds;
+  }
+  const end = Math.max(0.3, seconds);
+  mouth(k, t, {
+    hz: [[0, hz * 0.95], [end * 0.35, hz * 0.86], [end, hz * 1.35]],
+    vol: [[0.05, loud], [end * 0.85, loud * 0.8], [end, 0]],
+    says: [[0, 'er'], [0.08, 'm'], [end, 'm']],
+    size, wave, shake: 0.3, breath: id === 'norman' ? 0.95 : 0.12, to: out,
+  });
+  return end;
+}
+
+/* Horns */
+
+/** Ah-OO-gah. */
+const klaxon: Sound = (k, t) => {
+  const throat = through(k, t, [['highpass', 260], ['peaking', 900, 1.3, 10], ['peaking', 2300, 1.5, 6], ['lowpass', 5200]]);
+  const hz: Points = [[0, 210], [0.1, 300], [0.22, 330], [0.34, 610], [0.72, 640], [0.8, 380], [1.02, 215]];
+  const vol: Points = [[0.03, 0.4], [0.2, 0.42], [0.35, 0.6], [0.72, 0.6], [0.8, 0.42], [1.04, 0]];
+  const cog = judder(k, t, 1.05, hz.map(([at, value]) => [at, value / 7] as const), 0.6, throat, 'sawtooth');
+  for (const off of [0.994, 1.007]) tone(k, t, { wave: 'sawtooth', hz: hz.map(([at, value]) => [at, value * off] as const), vol, to: cog });
+  return 1.05;
+};
+
+/** La Cucaracha. It came with the car. */
+const cucaracha: Sound = (k, t) => {
+  const step = 0.1;
+  for (const [at, note, long] of [[0, 'C5', 1], [1, 'C5', 1], [2, 'C5', 1], [3, 'F5', 2.4], [6, 'A5', 1.6], [8, 'C5', 1], [9, 'C5', 1], [10, 'C5', 1], [11, 'F5', 2.4], [14, 'A5', 2.4]] as const) {
+    hoot(k, t + at * step, [pitch(note), pitch(note) * 1.004], long * step * 0.85, 0.6);
+  }
+  return 1.75;
+};
+
+/** Psst. Two of them, in case you missed the first one. */
+const psst: Sound = (k, t) => {
+  for (const [at, loud] of [[0, 0.8], [0.46, 1]] as const) {
+    // The p, the sss, and the t.
+    hiss(k, t + at, { vol: [[0.004, loud * 0.7], [0.03, 0]], pass: [['lowpass', 1400], ['highpass', 300]] });
+    for (const [hz, share] of [[5200, 0.6], [7600, 1], [9800, 0.5]] as const) hiss(k, t + at + 0.035, { vol: [[0.045, loud * 0.5 * share], [0.2, loud * 0.42 * share], [0.235, 0]], pass: [['highpass', 3800], ['bandpass', hz, 2.6]] });
+    hiss(k, t + at + 0.285, { vol: [[0.002, loud * 0.8], [0.012, loud * 0.35], [0.05, 0]], pass: [['highpass', 2600], ['peaking', 4300, 1, 6]] });
+  }
+  return 0.82;
+};
+
+const steeple: Sound = (k, t) => {
+  for (const [i, note] of ['G4', 'E4', 'D4', 'C4'].entries()) bell(k, t + i * 0.24, pitch(note), i === 3 ? 1.6 : 0.9, 0.55);
+  return 1.9;
+};
+
+const lunch: Sound = (k, t) => {
+  slurp(k, t, 0.4, 0.8);
+  // Pardon.
+  mouth(k, t + 0.52, { hz: [[0, 74], [0.1, 98], [0.4, 82], [0.62, 58]], vol: [[0.02, 1.2], [0.4, 1.1], [0.64, 0]], says: [[0, 'er'], [0.15, 'a'], [0.4, 'o'], [0.62, 'er']], size: 1.15, breath: 0.15, shake: 3.2, to: judder(k, t + 0.52, 0.66, [[0, 24], [0.6, 17]], 0.7) });
+  return 1.25;
+};
+
+const flashes: Sound = (k, t) => {
+  for (const at of [0, 0.11, 0.2, 0.28, 0.36, 0.52]) {
+    shutter(k, t + at, 0.8);
+    hiss(k, t + at, { vol: [[0.003, 0.22], [0.09, 0]], pass: [['highpass', 3200]] });
+  }
+  crowd(k, t + 0.3, { seconds: 0.75, loud: 0.55, says: ['u', 'u', 'a'], hz: 330, slide: 3, many: 5, size: 0.8 });
+  return 1.1;
+};
+
+/** Whoop whoo— sorry. Just a normal car. */
+const undercover: Sound = (k, t) => {
+  const roof = through(k, t, [['highpass', 350], ['peaking', 1500, 1, 7], ['lowpass', 5200]]);
+  tone(k, t, { wave: [1, 0.6, 0.7, 0.35, 0.4, 0.2, 0.15], hz: [[0, 520], [0.26, 1500], [0.28, 520], [0.42, 1050], [0.5, 240]], vol: [[0.02, 0.42], [0.42, 0.42], [0.5, 0]], to: roof });
+  mouth(k, t + 0.62, { hz: [[0, 120], [0.14, 95]], vol: [[0.02, 0.9], [0.15, 0]], says: [[0, 'er'], [0.14, 'm']], breath: 0.3 });
+  hoot(k, t + 0.92, [440, 554], 0.09, 0.4);
+  hoot(k, t + 1.08, [440, 554], 0.09, 0.4);
+  return 1.25;
+};
+
+const ringside: Sound = (k, t) => {
+  for (const at of [0, 0.2, 0.4]) {
+    ding(k, t + at, 1180, 1, 0.7);
+    ding(k, t + at, 1693, 0.7, 0.3);
+    hiss(k, t + at, { vol: [[0.001, 0.4], [0.015, 0]], pass: [['highpass', 1800]] });
+  }
+  return 1.3;
+};
+
+/** Still with us. Still with us. Oh. */
+const monitor: Sound = (k, t) => {
+  const ward = through(k, t, [['highpass', 300], ['lowpass', 4500]]);
+  for (const at of [0, 0.34, 0.62]) tone(k, t + at, { wave: [1, 0.12], hz: 988, vol: [[0.006, 0.42], [0.1, 0.42], [0.115, 0]], to: ward });
+  tone(k, t + 0.84, { wave: [1, 0.12], hz: 988, vol: [[0.006, 0.42], [0.95, 0.42], [1, 0]], to: ward });
+  return 1.85;
+};
+
+/** They've each got one. */
+const bickering: Sound = (k, t) => {
+  for (const [at, notes, seconds] of [[0, [311, 392], 0.24], [0.3, [587, 740], 0.12], [0.45, [587, 740], 0.12], [0.62, [311, 392], 0.36], [0.86, [587, 740], 0.5]] as const) hoot(k, t + at, notes, seconds, 0.55);
+  return 1.45;
+};
+
+const chirps: Sound = (k, t) => {
+  for (const [at, from, to, seconds] of [[0, 900, 1900, 0.08], [0.1, 2100, 1300, 0.07], [0.2, 1500, 1500, 0.05], [0.28, 1500, 1500, 0.05], [0.38, 700, 2600, 0.16], [0.6, 2400, 500, 0.28]] as const) {
+    tone(k, t + at, { wave: [1, 0, 0.35, 0, 0.18], hz: [[0, from], [seconds, to]], wobble: [38, 0.6], vol: [[0.006, 0.4], [seconds * 0.8, 0.36], [seconds, 0]] });
+  }
+  return 0.95;
+};
+
+const howl: Sound = (k, t) => {
+  for (const [to, loud] of [[k.out, 0.5], [k.hall, 0.7]] as const) {
+    mouth(k, t, { hz: [[0, 250], [0.3, 470], [0.42, 590], [1.1, 570], [1.7, 300]], wobble: [5.2, [[0, 0.1], [0.6, 0.35], [1.7, 0.5]]], vol: [[0.12, loud], [1.15, loud], [1.7, 0]], says: [[0, 'o'], [0.4, 'u'], [1.7, 'u']], size: 0.95, breath: 0.12, wave: [1, 0.75, 0.42, 0.2, 0.12, 0.07, 0.04], to });
+  }
+  return 1.8;
+};
+
+const mobile: Sound = (k, t) => {
+  raspberry(k, t, 0.12, 0.3, 120);
+  return EFFECTS.airhorn(k, t);
+};
+
+export const HORNS: Record<DriverId, Sound> = {
+  doris: klaxon,
+  kev: cucaracha,
+  norman: psst,
+  bernadette: steeple,
+  barry: lunch,
+  gloria: flashes,
+  handbrake: mobile,
+  steve: undercover,
+  tiny: ringside,
+  voss: monitor,
+  dunmores: bickering,
+  cabby: chirps,
+  vesper: howl,
+};

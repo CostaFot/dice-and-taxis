@@ -6,7 +6,7 @@ import { TRAITS } from '../content/traits.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { JourneyResult, Run } from '../game/types.ts';
 import { count, money } from './format.ts';
-import { Pips, SecretCard, Sheet, Stars } from './parts.tsx';
+import { Pips, SecretCard, Sheet, SoundButton, Stars } from './parts.tsx';
 import { game } from './store.ts';
 
 function verdict(result: JourneyResult): string {
@@ -39,6 +39,7 @@ export function Results({ run }: { run: Run }) {
         <header className="results-top">
           <Pips run={run} />
           <strong>{money(run.money)}</strong>
+          <SoundButton />
         </header>
         <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'}>{result.onTime ? 'On time' : 'Missed it'}</div>
         <h1>{went.title}</h1>
