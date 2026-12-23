@@ -75,6 +75,7 @@ export function advancePickup(run: Run, seconds: number): void {
       minutes: 0,
       money: 0,
       good: false,
+      news: d.cancelNews,
     });
     run.phase = 'cancelled';
     return;
@@ -121,15 +122,16 @@ function arrive(run: Run, ride: Ride): void {
         minutes: 0,
         money,
         good: true,
+        news: 'Lottery winner just likes the company',
       });
     }
   }
   for (const { name, bonus } of traitsOf(d)) {
     if (!bonus) continue;
     const money = pay(run, bonus.label, bonus.money);
-    run.highlights.push({ driver: d.id, title: name, text: bonus.text, minutes: 0, money, good: true });
+    run.highlights.push({ driver: d.id, title: name, text: bonus.text, minutes: 0, money, good: true, news: bonus.news });
   }
-  partWays(run, ride);
+  partWays(run, ride, true);
   finishJourney(run, run.clock <= run.journey.deadline ? null : 'late');
 }
 
@@ -154,7 +156,7 @@ export function encounterWeight(run: Run, ride: Ride, item: Encounter): number {
   if (item.settles) return 0;
   if (run.seen.includes(item.id)) return 0;
   if (item.not?.includes(ride.driver)) return 0;
-  if (item.onlyTrait && !work.some(({ id }) => id === item.onlyTrait)) return 0;
+  if (item.onlyTrait && !work.some(({ is }) => is === item.onlyTrait)) return 0;
   if (item.districts && !item.districts.includes(district)) return 0;
   if (item.needs && !item.needs.every((id) => here.some((condition) => condition.id === id))) return 0;
 
@@ -183,7 +185,9 @@ export function told(item: Encounter, conditions: readonly string[]): Encounter 
 function startEncounter(run: Run, ride: Ride): void {
   const d = driver(ride.driver);
   const work = atWork(run, ride);
-  const calledIn = ENCOUNTERS.find(({ settles }) => settles && run.debts?.some(({ to, since }) => to === settles && since < run.index));
+  const calledIn = ENCOUNTERS.find(
+    ({ settles, not }) => settles && !not?.includes(d.id) && run.debts?.some(({ to, since }) => to === settles && since < run.index),
+  );
   const found = calledIn ?? pickWeighted(run, ENCOUNTERS, (item) => encounterWeight(run, ride, item));
   if (!found) return;
   const missed = calledIn
@@ -255,7 +259,7 @@ function rollSteps(
   }
   const unbothered = work.some((source) => source.unbothered);
   for (const condition of conditions) {
-    const byTrait = work.reduce((sum, { id, trait }) => sum + (id === trait ? (condition.traitMods?.[trait] ?? 0) : 0), 0);
+    const byTrait = work.reduce((sum, { is }) => sum + ((is && condition.traitMods?.[is]) || 0), 0);
     const all = strongest(item.tags, condition.mods) + byTrait;
     add(condition.name, unbothered ? Math.max(0, all) : all);
   }
@@ -294,8 +298,22 @@ export interface Odds {
   good: number;
   trait: TraitId | null;
   helps: boolean;
-  /** How it'll go, from somebody who's seen it. */
+  /** How the dice will land, from somebody who's seen it. */
   seen: Band | null;
+}
+
+/** What becomes of a disaster with these people about. */
+const softened = (item: Encounter, band: Band | null, work: readonly Source[]): Source | undefined =>
+  band === 'disaster' ? work.find(({ softens }) => covers(softens, item.tags)) : undefined;
+
+/** The chance that dice like these turn out well, once everybody in `work` has had a go at them. */
+function turnsOut(ride: Ride, item: Encounter, choice: number | null, thrown: Band, work: readonly Source[]): number {
+  const band = softened(item, thrown, work) ? 'rough' : thrown;
+  const special = item.specials?.find((s) => work.some(({ is }) => is === s.trait) && matches(s, choice, band));
+  if (special) return special.good ? 1 : 0;
+  if (band === 'fine' || band === 'brilliant') return 1;
+  if (band === 'disaster' && !ride.saved && work.some(({ is }) => is && TRAITS[is].saves)) return 1;
+  return work.find(({ shrugs }) => shrugs)?.shrugs?.chance ?? 0;
 }
 
 /**
@@ -308,18 +326,19 @@ export function oddsFor(run: Run, choice: number | null): Odds {
   const item = told(encounterById(encounter.id), encounter.conditions);
   const conditions = encounter.conditions.map((id) => CONDITIONS[id]);
   const work = atWork(run, ride, false);
-  const special = item.specials?.find((s) => work.some(({ id }) => id === s.trait) && !s.bands && matches(s, choice, null));
+  const special = item.specials?.find((s) => work.some(({ is }) => is === s.trait) && !s.bands && matches(s, choice, null));
   if (special) return { good: special.good ? 1 : 0, trait: special.trait, helps: special.good, seen: null };
 
   if (encounter.dice) {
     // Whoever's seen the dice has seen everything else as well, secrets included.
     const all = atWork(run, ride);
-    const band = bandOf(countOf(encounter.dice) + sumOf(rollSteps(run, ride, item, choice, all, conditions)), isExtreme(item, all));
-    const seen = band === 'disaster' && all.some(({ softens }) => covers(softens, item.tags)) ? 'rough' : band;
-    return { good: seen === 'fine' || seen === 'brilliant' ? 1 : 0, trait: null, helps: false, seen };
+    const total = countOf(encounter.dice) + sumOf(rollSteps(run, ride, item, choice, all, conditions));
+    const thrown = bandOf(total, isExtreme(item, all));
+    return { good: turnsOut(ride, item, choice, thrown, all), trait: null, helps: false, seen: softened(item, thrown, all) ? 'rough' : thrown };
   }
 
   const extra = sumOf(rollSteps(run, ride, item, choice, work, conditions));
+  const extreme = isExtreme(item, work);
   const three = work.some(({ bestOfThree }) => bestOfThree);
   const whims = work.find(({ whim }) => whim)?.whim ?? [0];
   let good = 0;
@@ -330,7 +349,7 @@ export function oddsFor(run: Run, choice: number | null): Odds {
         const total = three ? a + b + c - Math.min(a, b, c) : a + b;
         for (const whim of whims) {
           all += 1;
-          if (total + extra + whim >= DICE.fine) good += 1;
+          good += turnsOut(ride, item, choice, bandOf(total + extra + whim, extreme), work);
         }
       }
     }
@@ -388,7 +407,7 @@ export function sureOf(run: Run, option: Choice): { cost: number; minutes: numbe
 const chargesOf = (work: readonly Source[]): number => work.reduce((all, { charges = 1 }) => all * charges, 1);
 
 export const costOf = (run: Run, option: Choice): number =>
-  Math.ceil((option.cost ?? 0) * (run.ride ? chargesOf(atWork(run, run.ride)) : 1));
+  Math.round((option.cost ?? 0) * (run.ride ? chargesOf(atWork(run, run.ride)) : 1));
 
 /** Works out what happened, but doesn't apply it: the player still gets to read it, or reroll. */
 function settle(run: Run, ride: Ride, active: ActiveEncounter): void {
@@ -398,7 +417,7 @@ function settle(run: Run, ride: Ride, active: ActiveEncounter): void {
   const traits = traitsOf(d);
   const work = atWork(run, ride);
   const thrown = active.roll?.band ?? null;
-  const softener = thrown === 'disaster' ? work.find(({ softens }) => covers(softens, item.tags)) : undefined;
+  const softener = softened(item, thrown, work);
   const band = softener ? 'rough' : thrown;
   const bad = band === 'disaster' || band === 'rough';
 
@@ -427,8 +446,7 @@ function settle(run: Run, ride: Ride, active: ActiveEncounter): void {
   }
 
   const time = minutesAfter(work, (outcome.minutes ?? 0) + (option?.minutes ?? 0), active.roll && (active.good ? 'good' : 'bad'));
-  outcome = { ...outcome, text: fill(outcome.text, d), minutes: time.minutes };
-  if (outcome.news) outcome.news = fill(outcome.news, d);
+  outcome = { ...outcome, text: fill(outcome.text, d), news: fill(outcome.news, d), minutes: time.minutes };
   // Whoever changed something about it besides the dice, so they can own up.
   const meddled: Source[] = time.because;
 
@@ -458,7 +476,7 @@ function settle(run: Run, ride: Ride, active: ActiveEncounter): void {
     const tip = active.roll && tips && covers(tips.tags ?? true, item.tags) ? (active.good ? tips.good : tips.bad) : undefined;
     if (tips && tip) extras.push({ label: tips.label, amount: tip });
     if (stops) extras.push({ label: stops.label, amount: stops.money });
-    if (overtime > 0 && time.minutes > 0) extras.push({ label: 'Overtime', amount: -Math.ceil(overtime * time.minutes) });
+    if (overtime && time.minutes >= 5) extras.push({ label: 'Overtime', amount: -overtime * Math.floor(time.minutes / 5) });
     if (extras.length > before && !meddled.includes(source)) meddled.push(source);
   }
   if (extras.length > 0) active.extras = extras;
@@ -532,10 +550,9 @@ function again(run: Run, ride: Ride, active: ActiveEncounter): void {
 /** Asks something of a driver who can do it: a wish, a snack, another shape. */
 export function makeMove(run: Run, id: MoveId): void {
   const { ride, encounter: active } = run;
-  const offered = movesNow(run).find(({ move }) => move.id === id);
-  if (!ride || !offered || offered.on || offered.why) return;
-  const { move } = offered;
-  const says = useMove(run, ride, offered);
+  const { move, why } = movesNow(run).find((offer) => offer.move.id === id) ?? {};
+  if (!ride || !move || why) return;
+  const says = useMove(run, ride, move);
   if (!active) {
     ride.says = says;
     return;
@@ -549,7 +566,7 @@ export function makeMove(run: Run, id: MoveId): void {
     const item = told(encounterById(active.id), active.conditions);
     const option = active.choice === null ? undefined : item.choices?.[active.choice];
     const instead = move.rescues.outcome ?? (option?.outcomes ?? item.outcomes).brilliant;
-    active.outcome = { ...instead, text: fill(instead.text, d), minutes: instead.minutes ?? 0 };
+    active.outcome = { ...instead, text: fill(instead.text, d), news: fill(instead.news, d), minutes: instead.minutes ?? 0 };
     active.went = 'brilliant';
     active.good = true;
     active.because = move.trait;
@@ -590,11 +607,20 @@ export function closeEncounter(run: Run): void {
   else if (active.went === 'disaster' && !active.good) ride.disasters += 1;
   changing(run, ride, () => takeStock(run, ride));
 
-  run.highlights.push({ driver: d.id, title: item.title, text: outcome.text, minutes, money, good: active.good });
+  run.highlights.push({
+    driver: d.id,
+    title: item.title,
+    text: outcome.text,
+    minutes,
+    money,
+    good: active.good,
+    news: outcome.news,
+    encounter: { id: item.id, band: active.went ?? null, because: active.because, conditions: active.conditions },
+  });
   run.encounter = null;
 
   if (outcome.stranded) {
-    partWays(run, ride);
+    partWays(run, ride, false);
     const at = junctionAlong(ride.route, ride.done);
     strand(run, at);
     openMarket(run);

@@ -239,12 +239,11 @@ describe('money', () => {
     for (const dice of [BAD, ROUGH, GOOD, BEST]) expect(receipt({ stops: { money: 2, label: 'Views' } }, dice as number[], 'Views')).toBe(2);
   });
 
-  it('goes by the minute, on overtime', () => {
-    give({ overtime: 1 });
-    const run = meeting('geese');
-    const { outcome } = take2(run, 0, BAD as number[]);
-    perform(run, { type: 'continue' });
-    expect(run.ledger.find((line) => line.label === 'Overtime')?.amount).toBe(-(outcome?.minutes ?? 0));
+  it('goes by every five minutes, on overtime', () => {
+    for (const [stop, amount] of [[-4, 0], [-3, -5], [1, -5], [2, -10]] as const) {
+      // Geese on a bad day are eight minutes.
+      expect(receipt({ overtime: 5, minutes: { stop } }, BAD as number[], 'Overtime')).toBe(amount);
+    }
   });
 
   it('is waiting at the other end', () => {

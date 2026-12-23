@@ -21,4 +21,7 @@ export const seconds = (minutes: number): string => {
 
 export const count = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;
 
-export const lightFor = (run: Run): Light => (run.index >= 4 ? 'night' : run.index === 3 ? 'dusk' : 'day');
+/** What time of day it is by the nth journey, counting from 0. */
+export const lightAt = (journey: number): Light => (journey >= 4 ? 'night' : journey === 3 ? 'dusk' : 'day');
+
+export const lightFor = (run: Run): Light => lightAt(run.index);

@@ -127,6 +127,16 @@
   --on-press: var(--outline);
 }
 
+/* The paper: newsprint, whatever the time. */
+.paper {
+  --card: #fdf6e7;
+  --ink: var(--outline);
+  --ink-2: #6f4a50;
+  --line: rgb(36 10 18 / 0.3);
+  --bad: var(--flame-deep);
+  color-scheme: light;
+}
+
 /* The meter when the time's nearly up. */
 .trip-last {
   --field: var(--flame);

@@ -143,8 +143,8 @@ describe('cues', () => {
     const dings = one.filter((cue) => 'play' in cue && cue.play === 'levelUp');
     expect(dings.length).toBeGreaterThan(1);
     for (const cue of one) {
-      expect(cue.at).toBeGreaterThanOrEqual(BAR.loud);
-      expect(cue.at).toBeLessThanOrEqual(BAR.loud + BAR.fills + 0.1);
+      expect(cue.at).toBeGreaterThanOrEqual(BAR.waits);
+      expect(cue.at).toBeLessThanOrEqual(BAR.waits + BAR.fills + 0.1);
     }
     expect(names(levelCues(40, 40))).toEqual([]);
   });

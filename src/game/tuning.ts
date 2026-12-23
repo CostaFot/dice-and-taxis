@@ -51,7 +51,7 @@ export const FARE = {
   /** Each asking price is nudged by up to this much either way. */
   spread: 0.12,
   /** Nobody asks for less than this, whatever they're driving. */
-  least: 4,
+  least: 5,
 };
 
 export const MARKET = {

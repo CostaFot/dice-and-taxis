@@ -1,7 +1,18 @@
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun, type StartOptions } from '../src/game/run.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import type { DriverId, Run } from '../src/game/types.ts';
+import type { DriverId, Encounter, Outcome, Run } from '../src/game/types.ts';
+
+/** Every way an encounter can go. */
+export const outcomesOf = (item: Encounter): Outcome[] => [
+  ...Object.values(item.outcomes),
+  ...(item.choices ?? []).flatMap((choice) => [
+    ...(choice.certain ? [choice.certain] : []),
+    ...Object.values(choice.outcomes ?? {}),
+  ]),
+  ...(item.variants ?? []).flatMap((variant) => Object.values(variant.outcomes ?? {})),
+  ...(item.specials ?? []).map((special) => special.outcome),
+];
 
 export const newRun = (options: Partial<StartOptions> = {}): Run =>
   startRun({ seed: 1, loadout: loadoutFor(newSave()), firstDay: true, ...options });
@@ -13,8 +24,8 @@ export function booking(options: Partial<StartOptions> = {}): Run {
   return run;
 }
 
-/** Puts a driver at the kerb and gets them to accept, whatever they think of the money. */
-export function riding(driver: DriverId, options: Partial<StartOptions> = {}): Run {
+/** Puts a driver at the kerb and gets them to accept, whatever they think of the money. They're on their way. */
+export function called(driver: DriverId, options: Partial<StartOptions> = {}): Run {
   const run = booking(options);
   const offer = run.market.slots.find((item) => item !== null);
   if (!offer) throw new Error('Nobody about');
@@ -24,6 +35,12 @@ export function riding(driver: DriverId, options: Partial<StartOptions> = {}): R
   if (run.market.bid) run.market.bid.chance = 1;
   until(run, () => run.phase === 'pickup');
   if (run.ride) run.ride.pickup.cancelAt = null;
+  return run;
+}
+
+/** The same, once the player's in the car. */
+export function riding(driver: DriverId, options: Partial<StartOptions> = {}): Run {
+  const run = called(driver, options);
   until(run, () => run.phase === 'ride');
   return run;
 }

@@ -293,6 +293,7 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
         : null,
     learned,
     moneyAfter: run.money,
+    conditions: run.conditions.map(({ id }) => id),
   });
   run.encounter = null;
   run.phase = 'results';

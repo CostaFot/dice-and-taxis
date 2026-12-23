@@ -40,6 +40,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['Still got it.', 'There we are.'],
     bad: ['Oh, bother.', 'You’d have hanged for that in my day.'],
     cancelReason: 'Fell asleep at the lights',
+    cancelNews: 'Taxi driver nods off at lights',
     review: { good: 'Lovely manners. Ate the sweet.', bad: 'Nice enough. Screams a lot.' },
   },
   {
@@ -75,6 +76,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['Told you.', 'Easy.'],
     bad: ['That was there on purpose.', 'Don’t tell my nan.'],
     cancelReason: 'Overtook you by mistake',
+    cancelNews: 'Driver overtakes own passenger',
     review: { good: 'Didn’t scream until the bridge.', bad: 'Kept saying “slow down”. Rude.' },
   },
   {
@@ -111,6 +113,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['They didn’t see that coming.', 'I’ve been saying this for years.'],
     bad: ['They got to the road.', 'See? That’s how they do it.'],
     cancelReason: 'You know what you did',
+    cancelNews: 'Passenger knows what they did',
     review: { good: 'Not one of them. Probably.', bad: 'Blinked in a pattern.' },
   },
   {
@@ -146,6 +149,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['Thanks be.', 'Somebody up there drives.'],
     bad: ['Well. That’s a test.', 'I’ll be having words. Upwards.'],
     cancelReason: 'Sudden miracle, can’t discuss it',
+    cancelNews: 'Taxi called away to miracle',
     review: { good: 'A gentle soul. Paid for the candles.', bad: 'Took His name in vain. And the handbrake.' },
   },
   {
@@ -181,6 +185,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['That went down well.', 'Lovely. Pudding?'],
     bad: ['I’ve dropped some of that.', 'That’s my appetite gone. No, it’s back.'],
     cancelReason: 'Soup',
+    cancelNews: 'Taxi cancelled over soup',
     review: { good: 'Didn’t touch my chips. Could have.', bad: 'Sat on the quiche.' },
   },
   {
@@ -216,6 +221,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['That’s the front page.', 'Gorgeous. One more.'],
     bad: ['I’ll crop that out.', 'Nobody saw. I checked.'],
     cancelReason: 'Someone from television bought a melon',
+    cancelNews: 'TV person buys melon',
     review: { good: 'Good bones. Not famous, though.', bad: 'Blinked in every single one.' },
   },
   {
@@ -251,6 +257,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['Tune.', 'And the crowd goes fairly wild.'],
     bad: ['Technical difficulties.', 'That was the remix.'],
     cancelReason: 'Speaker fell on the pedals',
+    cancelNews: 'Speaker falls on pedals',
     review: { good: 'Nodded. Twice.', bad: 'Asked if there’s a volume knob. There isn’t.' },
   },
   {
@@ -286,6 +293,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['Good result for the taxi community.', 'As you were.'],
     bad: ['I’ll need you to forget that.', 'That’s coming out of the budget. My budget. At home.'],
     cancelReason: 'Following somebody, socially',
+    cancelNews: 'Driver following somebody, socially',
     review: { good: 'Cooperative.', bad: 'Evasive about weekend plans.' },
   },
   {
@@ -321,6 +329,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['Group hug. No? OK.', 'I barely touched it.'],
     bad: ['I’m not crying. It’s sweat, from my eyes.', 'I feel awful. Take some money.'],
     cancelReason: 'Saw a small dog, needed a minute',
+    cancelNews: 'Small dog stops taxi',
     review: { good: 'Kind eyes. Fragile hands.', bad: 'Flinches.' },
   },
   {
@@ -356,6 +365,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['Textbook.', 'And close.'],
     bad: ['We did everything we could.', 'Nobody write that down.'],
     cancelReason: 'He woke up',
+    cancelNews: 'Patient wakes up',
     review: { good: 'Stable.', bad: 'Loses colour easily. Get that checked.' },
   },
   {
@@ -391,6 +401,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['“See?” “I saw.”', '“Well done.” “Was that so hard?”'],
     bad: ['“Don’t say it.” “I’m not saying it.”', '“My mother warned me.” “She warned me too.”'],
     cancelReason: '“We can’t find it.” “We’re in it.”',
+    cancelNews: 'Couple can’t find car they’re in',
     review: { good: '“Nice.” “Too thin.”', bad: '“Took your side.” “Nobody takes my side.”' },
   },
   {
@@ -426,6 +437,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['Success. I felt something. Deleting it.', 'Logged as “skill”.'],
     bad: ['Recalculating. Everything.', 'That was a feature.'],
     cancelReason: 'Road not found',
+    cancelNews: 'Taxi can’t find road',
     review: { good: 'Passenger: adequate.', bad: 'Passenger leaked from the eyes.' },
   },
   {
@@ -461,6 +473,7 @@ export const DRIVERS: readonly Driver[] = [
     good: ['How refreshing.', 'I felt almost alive.'],
     bad: ['We’ll laugh about this in a century.', 'I’ve buried better evenings.'],
     cancelReason: 'The sun came out, briefly',
+    cancelNews: 'Sun comes out, driver goes in',
     review: { good: 'Delicious company.', bad: 'Thin-blooded.' },
   },
 ];

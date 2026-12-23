@@ -56,6 +56,8 @@ export interface Condition {
   /** Where it applies. Leave out for the whole city. */
   districts?: readonly DistrictId[];
   headline: string;
+  /** What the paper says about it at the end of the day. */
+  news: string;
   /** What the player is told. Say what helps as well as what hurts. */
   effects: readonly { good: boolean; text: string }[];
   /** Journeys it lasts, shortest and longest. */
@@ -288,7 +290,7 @@ export interface Effects {
   stops?: { money: number; label: string };
   /** Multiplies whatever an encounter charges the player. */
   charges?: number;
-  /** Florins the player pays for each minute an encounter loses. */
+  /** Florins the player pays for every whole five minutes an encounter loses. */
   overtime?: number;
   /** Said under a result that one of the last few changed. */
   aside?: string;
@@ -300,7 +302,7 @@ export interface Trait extends Effects {
   /** What it does to you, in the player's terms. */
   blurb: string;
   /** Turns the first disaster of a ride into something merely fine. */
-  saves?: { text: string; news?: string };
+  saves?: { text: string; news: string };
   /** Share of the fare handed back whenever a roll goes badly. */
   guilt?: number;
   /** Share of the fare handed back on arrival if the ride had no disasters. */
@@ -373,6 +375,8 @@ export interface Meter {
   name: string;
   most: number;
   start: number;
+  /** Which way the player wants it to go. */
+  better: 'up' | 'down';
   /** What an encounter adds to it: any at all, one where the dice go well or badly, and then more for the best and the worst. */
   adds?: { stop?: number; good?: number; brilliant?: number; bad?: number; disaster?: number };
   /** They're the same as you left them if you get them again today. Otherwise it starts again with every ride. */
@@ -397,23 +401,22 @@ export type MoveId =
   | 'toTaxi'
   | 'toRobot'
   | 'toHeavy'
+  | 'service'
   | 'mobility'
   | 'defence'
   | 'analysis'
-  | 'crisps'
   | 'bun'
   | 'cake';
 
 /** Before setting off, on the road, before the dice, or once they've gone badly. */
 export type MoveTime = 'start' | 'road' | 'setup' | 'bad';
 
-/** Something the player can ask of a driver like that. Everything it costs is on the button. */
+/** Something the player can ask of a driver like that. Everything it costs is on the button: see `movesNow`. */
 export interface Move {
   id: MoveId;
   label: string;
+  /** What it's for. What it costs, and what it does to the meter, are worked out from the rest. */
   does: string;
-  /** Now and later. All of it. */
-  costs: string;
   /** What they've got to say about it. */
   says: string;
   trait: TraitId;
@@ -428,8 +431,8 @@ export interface Move {
   meter?: number;
   /** Only when the meter says at least this. */
   from?: number;
-  /** All of that again, for asking once they've set off. */
-  late?: { costs: string; meter: number; from: number };
+  /** The same two, for asking once they've set off. */
+  late?: { meter: number; from: number };
   /** Times a ride. As often as you like when left out. */
   limit?: number;
   /** Turns them into this, instead of the last thing or as well as it. */
@@ -461,9 +464,10 @@ export interface Power {
 export interface Owing extends Effects {
   to: DriverId;
   name: string;
-  /** Florins to settle the first, and each one on top of it. */
+  /** Florins to settle the first, how much more the next one is each time, and how many there can be. */
   first: number;
   more: number;
+  most: number;
   /** What it does until it's settled. */
   does: string;
 }
@@ -517,7 +521,7 @@ export interface Driver {
   bad: readonly string[];
   cancelReason: string;
   /** The same, as the paper has it. */
-  cancelNews?: string;
+  cancelNews: string;
   /**
    * What they say when they drop you off. With `quote`, on their card, and `says.default`, when
    * something happens, that's their three catchphrases.
@@ -529,7 +533,7 @@ export interface Driver {
 export interface Outcome {
   text: string;
   /** What the paper makes of it: a headline, and never anything about “you”. */
-  news?: string;
+  news: string;
   /** Minutes added to the journey. Negative is time saved. */
   minutes?: number;
   /** Florins in, or out when negative. */
@@ -617,7 +621,7 @@ export interface Encounter {
   tags: readonly Tag[];
   scene: SceneId;
   /** Which part of the paper it belongs in, and what's on the left of the photo. */
-  press?: { section: string; shows: string };
+  press: { section: string; shows: string };
   setup: string;
   /** Leave out when there's nothing to decide. The player still throws the dice, with one button. */
   choices?: readonly [Choice, Choice];
@@ -648,6 +652,8 @@ export interface Appointment {
   blurb: string;
   onTime: string;
   late: string;
+  /** How the paper covers it, with you there and without, and who's in the photo if you weren't. */
+  press: { section: string; onTime: string; late: string; shows: string };
 }
 
 export type AbilityId = 'sobStory' | 'check' | 'voucher' | 'airplane' | 'backseat';
@@ -922,6 +928,9 @@ export interface Highlight {
   minutes: number;
   money: number;
   good: boolean;
+  /** For the paper. A day that started before there was one hasn't got either of these. */
+  news?: string;
+  encounter?: { id: string; band: Band | null; because: TraitId | null; conditions: ConditionId[] };
 }
 
 export type MissReason = 'late' | 'noRide' | 'skipped' | 'broke';
@@ -941,6 +950,8 @@ export interface JourneyResult {
   review: { driver: DriverId; stars: number; text: string } | null;
   learned: { driver: DriverId; trait: TraitId } | null;
   moneyAfter: number;
+  /** What was going on in the city. Missing from days that started before there was a paper to put it in. */
+  conditions?: ConditionId[];
 }
 
 export interface Notice {
