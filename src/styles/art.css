@@ -15,7 +15,7 @@
 .windscreen {
   display: block;
   width: 100%;
-  background: #2a2740;
+  background: var(--leather);
 }
 
 /* Only on things that move: a transform-box also shifts ordinary SVG transform attributes. */

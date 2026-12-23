@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /** Shared by everything drawn: one ink, thick round lines, flat colour. */
-export const INK = '#1C1B2E';
+export const INK = 'var(--outline)';
 
 export type Mood = 'calm' | 'good' | 'bad';
 
@@ -83,13 +83,13 @@ export function Eyes({
 export function Mouth({ mood, x = 60, y = 78, w = 14 }: { mood: Mood; x?: number; y?: number; w?: number }) {
   const left = x - w / 2;
   if (mood === 'good') {
-    return <path d={`M${left - 1} ${y - 2}h${w + 2}q-1 ${w * 0.72} ${-(w / 2 + 1)} ${w * 0.72}t${-(w / 2 + 1)} ${-w * 0.72}z`} fill="#8E2437" />;
+    return <path d={`M${left - 1} ${y - 2}h${w + 2}q-1 ${w * 0.72} ${-(w / 2 + 1)} ${w * 0.72}t${-(w / 2 + 1)} ${-w * 0.72}z`} fill="var(--maroon)" />;
   }
   if (mood === 'bad') return <path d={`M${left} ${y + 3}q${w / 4} -6 ${w / 2} 0t${w / 2} 0`} />;
   return <path d={`M${left} ${y}q${w / 2} 5 ${w} 0`} />;
 }
 
-export const Cheeks = ({ x = 60, y = 70, gap = 17, color = '#FF7E86' }: { x?: number; y?: number; gap?: number; color?: string }) => (
+export const Cheeks = ({ x = 60, y = 70, gap = 17, color = '#FF6F7F' }: { x?: number; y?: number; gap?: number; color?: string }) => (
   <g fill={color} stroke="none" opacity={0.55}>
     <circle cx={x - gap} cy={y} r={5} />
     <circle cx={x + gap} cy={y} r={5} />

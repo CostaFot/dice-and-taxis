@@ -21,40 +21,40 @@ export interface Tones {
 
 export const TONES: Record<Light, Tones> = {
   day: {
-    sky: '#BEE8FF',
-    far: '#98CFEC',
-    walls: ['#F9BE7C', '#F19483', '#8FD0B4'],
-    road: '#7A7E97',
-    kerb: '#D9DDE8',
-    line: '#FFFFFF',
-    window: '#FFF8E4',
-    grass: '#8ECF7F',
-    water: '#5DB7E8',
-    sun: '#FFE27A',
+    sky: '#35BDF5',
+    far: '#7ADAFF',
+    walls: ['#FFB21A', '#FF6B4A', '#FFE08A'],
+    road: '#6E5A64',
+    kerb: '#F3E3C8',
+    line: '#FFD60A',
+    window: '#FFF6DC',
+    grass: '#4CC94A',
+    water: '#1CA0F0',
+    sun: '#FFE94A',
   },
   dusk: {
-    sky: '#FFBE93',
-    far: '#EE9A8C',
-    walls: ['#C97588', '#A15F86', '#7C6399'],
-    road: '#5F597A',
-    kerb: '#CDA3AE',
-    line: '#FFE3C4',
-    window: '#FFE486',
-    grass: '#9DA267',
-    water: '#7C7DB5',
-    sun: '#FF7A5C',
+    sky: '#FF4F8B',
+    far: '#C92D68',
+    walls: ['#F7C98B', '#D94F3D', '#8C2F4A'],
+    road: '#8A6A5C',
+    kerb: '#E8CFA8',
+    line: '#FFF1D6',
+    window: '#FFE27A',
+    grass: '#B98A3E',
+    water: '#8E2A5E',
+    sun: '#FFE3A8',
   },
   night: {
-    sky: '#25224C',
-    far: '#3A346D',
-    walls: ['#544A92', '#463D7C', '#5F54A0'],
-    road: '#3D3A58',
-    kerb: '#726B9A',
-    line: '#CFC8F2',
-    window: '#FFD564',
-    grass: '#3E6463',
-    water: '#34407F',
-    sun: '#F4F0D8',
+    sky: '#25081F',
+    far: '#4A1238',
+    walls: ['#6B1F4F', '#4A163C', '#7E2A4A'],
+    road: '#2E1A2A',
+    kerb: '#6B3F5C',
+    line: '#FFD60A',
+    window: '#FFD60A',
+    grass: '#1F5A4A',
+    water: '#2A2F7A',
+    sun: '#FFF1D6',
   },
 };
 
@@ -156,15 +156,16 @@ function Street({ light }: { light: Light }) {
 
 function OldTown({ light }: { light: Light }) {
   const tones = TONES[light];
-  const plaster = light === 'day' ? ['#FFF1D6', '#FCE0C2', '#F6E9DF'] : light === 'dusk' ? ['#E8B7A0', '#D69C98', '#C9A0A9'] : ['#6E639F', '#5D538E', '#665B99'];
-  const beam = light === 'night' ? '#2C2750' : '#6E4630';
+  const plaster = light === 'day' ? ['#FFF3D9', '#FFDC96', '#FFE9CC'] : light === 'dusk' ? ['#FFC3A8', '#F58FA0', '#FFAF9C'] : ['#6B2A55', '#571F48', '#63264F'];
+  const beam = light === 'night' ? '#2A0A1E' : light === 'dusk' ? '#7A1230' : '#8A3B1E';
+  const roof = light === 'night' ? '#2A0A1E' : light === 'dusk' ? '#A31A3C' : 'var(--flame)';
   const house = (x: number, w: number, base: number, high: number, fill: string) => (
     <g key={x}>
       <path d={`M${x} ${base}V${high}l${w / 2} ${-w * 0.55}L${x + w} ${high}V${base}z`} fill={fill} />
       <path d={`M${x} ${high}h${w}M${x} ${(base + high) / 2}h${w}M${x + w / 2} ${high}v${(base - high) / 2}M${x} ${(base + high) / 2}l${w / 2} ${(high - base) / 2}l${w / 2} ${(base - high) / 2}`} stroke={beam} strokeWidth={3.5} />
       <rect x={x + w * 0.2} y={(base + high) / 2 + 7} width={w * 0.22} height={13} fill={tones.window} strokeWidth={2} />
       <rect x={x + w * 0.58} y={(base + high) / 2 + 7} width={w * 0.22} height={13} fill={tones.window} strokeWidth={2} />
-      <path d={`M${x - 5} ${high + 3}l${w / 2 + 5} ${-w * 0.55 - 5}l${w / 2 + 5} ${w * 0.55 + 5}`} stroke={light === 'night' ? '#2C2750' : '#B5533C'} strokeWidth={6} />
+      <path d={`M${x - 5} ${high + 3}l${w / 2 + 5} ${-w * 0.55 - 5}l${w / 2 + 5} ${w * 0.55 + 5}`} stroke={roof} strokeWidth={6} />
     </g>
   );
   return (
@@ -197,7 +198,7 @@ function Field({ light }: { light: Light }) {
       <Ink width={2.4}>
         <path d="M-20 128q90-22 190-10t220-8v130H-20z" fill={tones.grass} />
       </Ink>
-      <Puff width={2.4} fill={light === 'night' ? '#2D4E4F' : '#5FA95A'} dots={[[196, 114, 9], [210, 110, 11], [226, 112, 10], [242, 110, 11], [258, 112, 10], [276, 110, 12], [296, 111, 11], [316, 109, 12], [336, 110, 12]]} />
+      <Puff width={2.4} fill={light === 'night' ? '#173F35' : light === 'dusk' ? '#8A6A2E' : '#2FA84A'} dots={[[196, 114, 9], [210, 110, 11], [226, 112, 10], [242, 110, 11], [258, 112, 10], [276, 110, 12], [296, 111, 11], [316, 109, 12], [336, 110, 12]]} />
       <g fill="none" stroke={INK} opacity={0.35} strokeWidth={5} strokeLinecap="round" strokeDasharray="1 9">
         <path d="M150 126q-14 26-58 66M168 126q18 30 66 64" />
       </g>
@@ -213,12 +214,12 @@ function Harbour({ light }: { light: Light }) {
       <rect x={-20} y={98} width={400} height={70} fill={tones.water} />
       <path d="M0 110h26M50 118h34M120 108h30M196 114h30M262 108h38M20 130h28M318 122h30" stroke="#fff" strokeWidth={2} opacity={0.6} strokeLinecap="round" />
       <Ink width={2.4}>
-        <path d="M268 98V52l44-16v10l-34 12v40zM300 98V50" fill="#E2543B" />
+        <path d="M268 98V52l44-16v10l-34 12v40zM300 98V50" fill="var(--flame)" />
         <path d="M312 46v18" strokeWidth={1.8} />
         <path d="M-20 148h400v90H-20z" fill={tones.kerb} />
         <path d="M-20 160h400v80H-20z" fill={tones.road} />
-        <path d="M-10 148v-14h10v14M58 148v-14h10v14M208 148v-14h10v14M330 148v-14h10v14" fill="#58607E" />
-        <path d="M-5 136q36 14 68 0M63 136q80 16 150 0M213 136q60 14 122 0" stroke="#9AA3B5" strokeWidth={2.6} />
+        <path d="M-10 148v-14h10v14M58 148v-14h10v14M208 148v-14h10v14M330 148v-14h10v14" fill="var(--tarmac)" />
+        <path d="M-5 136q36 14 68 0M63 136q80 16 150 0M213 136q60 14 122 0" stroke="var(--steel)" strokeWidth={2.6} />
       </Ink>
       <path d="M20 184h40M100 184h40M180 184h40M260 184h40" stroke={tones.line} strokeWidth={4} />
     </>
@@ -235,9 +236,9 @@ function Bridge({ light }: { light: Light }) {
       <path d="M60 100V80h14V70h12v14h10V60h10v40zM196 100V76h12V64h14v16h12V70h10v30z" fill={tones.far} />
       <Ink width={2.4}>
         <path d="M144 100h12l200 100v60H-70v-60z" fill={tones.road} />
-        <path d="M150 34v66M40 34v112M262 34v106" stroke="#B5533C" strokeWidth={7} />
+        <path d="M150 34v66M40 34v112M262 34v106" stroke="var(--flame)" strokeWidth={7} />
         <path d="M-30 80q80 40 180-44 60 80 230 30" strokeWidth={3} />
-        <path d="M-20 158L146 98M360 178L154 98" stroke="#B5533C" strokeWidth={5} />
+        <path d="M-20 158L146 98M360 178L154 98" stroke="var(--flame)" strokeWidth={5} />
       </Ink>
       <path d="M149 108h2l1 9h-4zM147.5 124h5l2 15h-9zM144 148h12l4 26h-20z" fill={tones.line} />
     </>
@@ -252,8 +253,8 @@ function Underpass({ light }: { light: Light }) {
       <Ink width={2.4}>
         <path d="M-40 28h440v-60H-40z" fill={tones.walls[1]} />
         <path d="M-40 28h440v14H-40z" fill={tones.road} />
-        <path d="M22 200V96c0-30 20-38 60-38h110c40 0 60 8 60 38v104z" fill="#2A2742" />
-        <path d="M60 200v-86c0-16 12-22 34-22h84c22 0 34 6 34 22v86z" fill="#4C4869" />
+        <path d="M22 200V96c0-30 20-38 60-38h110c40 0 60 8 60 38v104z" fill="#331425" />
+        <path d="M60 200v-86c0-16 12-22 34-22h84c22 0 34 6 34 22v86z" fill="#5C3A50" />
         <path d="M100 132c0-10 6-14 16-14h40c10 0 16 4 16 14v30h-72z" fill={tones.sky} />
         <path d="M-40 60h62M-40 100h58M-40 140h58M252 60h130M256 100h130M256 140h130M300 42v18M330 60v40M290 100v40M-10 60v40" strokeWidth={1.6} opacity={0.5} />
       </Ink>

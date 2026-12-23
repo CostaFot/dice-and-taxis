@@ -12,21 +12,21 @@ import { SCENES } from './scenes.tsx';
 function Weather({ conditions }: { conditions: readonly ConditionId[] }) {
   return (
     <>
-      {conditions.includes('zombies') && <rect x={-20} y={-20} width={400} height={230} fill="#7FBF3F" opacity={0.17} />}
-      {conditions.includes('deepOne') && <rect x={-20} y={-20} width={400} height={230} fill="#5B2A9A" opacity={0.2} />}
+      {conditions.includes('zombies') && <rect x={-20} y={-20} width={400} height={230} fill="var(--lime)" opacity={0.17} />}
+      {conditions.includes('deepOne') && <rect x={-20} y={-20} width={400} height={230} fill="var(--violet)" opacity={0.2} />}
       {conditions.includes('aliens') && (
         <g className="hover">
           {[[42, 30, 0.42], [168, 44, 0.3]].map(([x = 0, y = 0, s = 1]) => (
             <At key={x} x={x} y={y} s={s}>
               <Ink width={5}>
-                <path d="M-18-8c0-22 36-22 36 0z" fill="#CFF7F1" />
-                <ellipse cx={0} cy={0} rx={42} ry={11} fill="#B9A0E6" />
+                <path d="M-18-8c0-22 36-22 36 0z" fill="#CCFBF1" />
+                <ellipse cx={0} cy={0} rx={42} ry={11} fill="#C29BFF" />
               </Ink>
             </At>
           ))}
         </g>
       )}
-      {conditions.includes('fog') && <rect x={-20} y={-20} width={400} height={230} fill="#E4E9EF" opacity={0.2} />}
+      {conditions.includes('fog') && <rect x={-20} y={-20} width={400} height={230} fill="#FFF0E6" opacity={0.2} />}
       {conditions.includes('rain') && (
         <g className="rain" stroke="#fff" strokeWidth={2} strokeLinecap="round" opacity={0.75}>
           {Array.from({ length: 34 }, (_, i) => {
@@ -56,18 +56,18 @@ function Wipers() {
 function Dashboard({ color, meter }: { color: string; meter: string }) {
   return (
     <Ink width={3.2}>
-      <path d="M-10 186q190-28 380 0v70H-10z" fill="#38344F" />
+      <path d="M-10 186q190-28 380 0v70H-10z" fill="#4A1B2B" />
       <path d="M-10 198q190-28 380 0" stroke={color} strokeWidth={6} />
       <path d="M-10 194q190-28 380 0M-10 202q190-28 380 0" strokeWidth={2} />
-      <rect x={20} y={206} width={62} height={25} rx={5} fill="#15131F" />
-      <Words x={51} y={219} size={17} fill="#FF7A5C" lines={[meter]} weight={700} />
-      <rect x={98} y={204} width={58} height={27} rx={6} fill="#4A4568" />
+      <rect x={20} y={206} width={62} height={25} rx={5} fill="#17060C" />
+      <Words x={51} y={219} size={17} fill="var(--cab)" lines={[meter]} weight={700} />
+      <rect x={98} y={204} width={58} height={27} rx={6} fill="#6B2F3F" />
       <path d="M106 212h42M106 218h42M106 224h42" strokeWidth={2.6} />
-      <circle cx={174} cy={214} r={6} fill="#4A4568" strokeWidth={2.6} />
-      <circle cx={192} cy={214} r={6} fill="#4A4568" strokeWidth={2.6} />
+      <circle cx={174} cy={214} r={6} fill="#6B2F3F" strokeWidth={2.6} />
+      <circle cx={192} cy={214} r={6} fill="#6B2F3F" strokeWidth={2.6} />
       <path d="M174 214l2-4M192 214l-3-3" strokeWidth={2} />
       <path d="M216 262a62 62 0 0 1 124 0" strokeWidth={17} />
-      <path d="M216 262a62 62 0 0 1 124 0" stroke="#5A5478" strokeWidth={10.5} />
+      <path d="M216 262a62 62 0 0 1 124 0" stroke="#7E3B4B" strokeWidth={10.5} />
       <path d="M252 262c0-34 52-34 52 0z" fill={color} />
       <path d="M262 234l-16-10M294 234l16-10" strokeWidth={8} />
     </Ink>
@@ -80,16 +80,16 @@ function Mirror({ id, mood }: { id: DriverId; mood: Mood }) {
     <g>
       <path d="M262 6v16" stroke={INK} strokeWidth={9} />
       <g className="mirror">
-        <rect x={188} y={12} width={148} height={78} rx={24} fill="#4A4568" stroke={INK} strokeWidth={3.4} />
+        <rect x={188} y={12} width={148} height={78} rx={24} fill="#6B2F3F" stroke={INK} strokeWidth={3.4} />
         <clipPath id="mirror-glass">
           <rect x={195} y={19} width={134} height={64} rx={18} />
         </clipPath>
         <g clipPath="url(#mirror-glass)">
-          <rect x={190} y={14} width={144} height={74} fill={id === 'vesper' ? '#8C84AC' : driver(id).car} />
+          <rect x={190} y={14} width={144} height={74} fill={id === 'vesper' ? '#B08AA0' : driver(id).car} />
           {id === 'vesper' ? (
             <Ink width={3}>
-              <path d="M232 92V52c0-12 60-12 60 0v40z" fill="#5A5478" />
-              <path d="M244 38h36c6 0 8 14 4 18h-44c-4-4-2-18 4-18z" fill="#6B648F" />
+              <path d="M232 92V52c0-12 60-12 60 0v40z" fill="#6A3A52" />
+              <path d="M244 38h36c6 0 8 14 4 18h-44c-4-4-2-18 4-18z" fill="#7E4A64" />
               <path d="M206 92c6-20 12-28 26-30M318 92c-6-20-12-28-26-30" />
             </Ink>
           ) : (
@@ -111,8 +111,8 @@ const Outside = memo(function Outside({ scene, light, conditions }: { scene: Sce
   return (
     <g transform={art.lean ? `rotate(${art.lean} 180 120)` : undefined}>
       <Backdrop light={light} />
-      {conditions.includes('rain') && <rect x={-60} y={-60} width={480} height={320} fill="#5C6B8E" opacity={0.42} />}
-      {conditions.includes('fog') && <rect x={-60} y={-60} width={480} height={320} fill="#DCE2EA" opacity={0.62} />}
+      {conditions.includes('rain') && <rect x={-60} y={-60} width={480} height={320} fill="#54407E" opacity={0.42} />}
+      {conditions.includes('fog') && <rect x={-60} y={-60} width={480} height={320} fill="#F6E6E0" opacity={0.62} />}
       {art.outside?.({ light })}
       <Weather conditions={conditions} />
     </g>
@@ -148,7 +148,7 @@ export function Windscreen({
       <path d="M22 206L70-10h34L44 206z" fill="#fff" opacity={0.1} />
       {conditions.includes('rain') && <Wipers />}
       {/* The car around the glass. */}
-      <path d="M-10-10h380v256h-380zM22 10Q8 90 4 190Q180 160 356 190Q352 90 338 10Q180-2 22 10z" fill="#2A2740" fillRule="evenodd" stroke={INK} strokeWidth={3.2} />
+      <path d="M-10-10h380v256h-380zM22 10Q8 90 4 190Q180 160 356 190Q352 90 338 10Q180-2 22 10z" fill="var(--leather)" fillRule="evenodd" stroke={INK} strokeWidth={3.2} />
       <Dashboard color={d.car} meter={meter} />
       {SCENES[scene].inside?.({ light })}
       <Mirror id={id} mood={mood} />

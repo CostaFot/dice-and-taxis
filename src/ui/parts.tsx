@@ -99,12 +99,27 @@ export function Pips({ run }: { run: Run }) {
 }
 
 /** On every screen, always in the same corner. It's for when the bus goes quiet. */
-export function SoundButton({ className = '' }: { className?: string }) {
+export function SoundButton() {
   const { on } = useStore().sound;
   return (
-    <button type="button" className={`mute ${className}`} aria-label="Sound" aria-pressed={on === true} onClick={() => game.sound({ on: !on })}>
+    <button type="button" className="mute" aria-label="Sound" aria-pressed={on === true} onClick={() => game.sound({ on: !on })}>
       <Icon name={on ? 'sound' : 'mute'} size={24} />
     </button>
+  );
+}
+
+/** The same, for screens with no strip to put it on. Music's a separate matter: some people have their own. */
+export function Corner() {
+  const { on, music } = useStore().sound;
+  return (
+    <div className="corner meter">
+      {on && (
+        <button type="button" className="mute" aria-label="Music" aria-pressed={music} onClick={() => game.sound({ music: !music })}>
+          <Icon name={music ? 'music' : 'noMusic'} size={22} />
+        </button>
+      )}
+      <SoundButton />
+    </div>
   );
 }
 
@@ -117,8 +132,8 @@ export function TopBar({ run, onHome, urgent, paused }: { run: Run; onHome: () =
   const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled';
   return (
     <header className="top">
-      <button type="button" className="pill pill-home" onClick={onHome} aria-label="Pause and go to the home screen">
-        <Icon name="back" size={18} />
+      <button type="button" className="pill-home" onClick={onHome} aria-label="Pause and go to the home screen">
+        <Icon name="back" size={22} />
       </button>
       <span className={`pill pill-clock ${urgent ? 'pill-urgent' : ''} ${paused ? 'pill-paused' : ''}`} role="timer">
         {paused && <Picture name="airplane" size={18} />}

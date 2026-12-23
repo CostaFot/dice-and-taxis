@@ -1,3 +1,4 @@
+import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
@@ -19,31 +20,36 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
       <MapStage run={run}>
         <TopBar run={run} onHome={game.home} urgent={spare < 3} />
         <Conditions run={run} />
+        <p className="going">
+          <Icon name="pin" size={15} /> {waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
+        </p>
         <Toast notice={run.notice} />
       </MapStage>
       <Sheet name={waiting ? 'pickup' : 'ride'}>
-        <p className="over">{waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}</p>
         <div className="driving">
           <Portrait id={d.id} mood={waiting ? 'calm' : ride.mood} className="portrait-big" />
+          <div className="driving-who">
+            <h1>{d.name}</h1>
+            <span className="fare">{money(ride.fare - ride.refunded)}</span>
+          </div>
+          <div className="driving-traits">
+            <Stars n={d.stars} size={15} />
+            <Traits driver={d} known={run.known.includes(d.id)} />
+          </div>
           <Speech key={ride.says}>{ride.says}</Speech>
         </div>
-        <div className="driving-who">
-          <h1>
-            {d.name} <Stars n={d.stars} size={16} />
-          </h1>
-          <span className="fare">{money(ride.fare - ride.refunded)}</span>
-        </div>
-        <Traits driver={d} known={run.known.includes(d.id)} />
-        <TimeBar left={left} pickup={pickup} ride={ride.left} />
-        <div className="driving-times">
-          <p>
-            <strong>{waiting ? mins(pickup) : mins(ride.left)}</strong>
-            {waiting ? 'until pickup' : 'of road left'}
-          </p>
-          <p className={`there-${spare < 0 ? 'late' : spare < 4 ? 'tight' : 'fine'}`}>
-            <strong>{time(run.clock + pickup + ride.left)}</strong>
-            {spare >= 0 ? `${Math.floor(spare)} to spare` : `${Math.ceil(-spare)} late`}
-          </p>
+        <div className="drive-meter meter">
+          <TimeBar left={left} pickup={pickup} ride={ride.left} />
+          <div className="driving-times">
+            <p>
+              <strong>{waiting ? mins(pickup) : mins(ride.left)}</strong>
+              {waiting ? 'until pickup' : 'of road left'}
+            </p>
+            <p className={`there-${spare < 0 ? 'late' : spare < 4 ? 'tight' : 'fine'}`}>
+              <strong>{time(run.clock + pickup + ride.left)}</strong>
+              {spare >= 0 ? `${Math.floor(spare)} to spare` : `${Math.ceil(-spare)} late`}
+            </p>
+          </div>
         </div>
       </Sheet>
     </>

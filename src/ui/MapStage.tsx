@@ -7,8 +7,10 @@ import type { Offer, Run } from '../game/types.ts';
 import { lightFor } from './format.ts';
 import { useShape } from './hooks.ts';
 
-/** What the top bar and the sheet cover, plus a little air. */
-const INSET = { top: 52, bottom: 36, sides: 22 };
+/** What the top bar and the checker strip cover, plus a little air. */
+const INSET = { top: 52, bottom: 24, sides: 20 };
+/** The same when there's hardly any map left, on a short phone or over a long receipt. */
+const TIGHT = { top: 47, bottom: 14, sides: 20 };
 /** Map units across the screen while following a car. */
 const CLOSE_UP = 470;
 
@@ -35,30 +37,40 @@ function useCamera(target: View, following: boolean): View {
 export function MapStage({ run, selected, children }: { run: Run; selected?: Offer | null; children?: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null);
   const shape = useShape(frame);
+  const tight = shape.height < 170;
+  const inset = tight ? TIGHT : INSET;
   const { journey, ride, phase, market } = run;
+  const arrived = phase === 'results' || run.ending !== null;
   const here = nodeAt(journey.from);
   const { x, y } = nodeAt(journey.to);
-  const there: Place = { x, y, name: appointment(journey.appointment).place };
+  // The sheet says where it is too, so the name's the first thing to go.
+  const there: Place = { x, y, name: tight ? '' : appointment(journey.appointment).place };
   const route = ride?.route ?? (journey.ways[journey.way] ?? journey.ways[0])?.route ?? [];
-  const riding = phase === 'ride' && ride !== null;
+  const riding = (phase === 'ride' || phase === 'encounter') && ride !== null;
   const car = riding ? alongRoute(ride.route, ride.done) : null;
 
   let target: View;
   if (car) {
-    // A little ahead of the middle, because the sheet covers the bottom.
-    target = { x: car.x, y: car.y - (CLOSE_UP / shape.width) * 8, width: CLOSE_UP };
+    // In the middle of what the top bar leaves.
+    target = { x: car.x, y: car.y - (CLOSE_UP / shape.width) * (inset.top / 2), width: CLOSE_UP };
   } else if (phase === 'pickup' && ride) {
-    target = viewOf([...ride.pickup.route.map(nodeAt), here].map((p) => ({ ...p, above: 16, beside: 16 })), shape, INSET);
+    target = viewOf([...ride.pickup.route.map(nodeAt), here].map((p) => ({ ...p, above: 16, beside: 16 })), shape, inset);
+  } else if (phase === 'booking' && tight) {
+    // Getting everybody in would park them on top of each other.
+    const scale = 0.32;
+    target = { x: here.x, y: here.y + (inset.bottom - inset.top) / 2 / scale, width: shape.width / scale };
   } else if (phase === 'booking') {
     // Who's near, not where you're going. The street is what matters until you're in a car.
     const spots: Spot[] = [{ x: here.x - 165, y: here.y - 165 }, { x: here.x + 165, y: here.y + 165 }];
     if (selected) spots.push({ ...nodeAt(selected.node), above: 14, beside: 20 });
-    target = viewOf(spots, shape, INSET);
+    target = viewOf(spots, shape, inset);
+  } else if (arrived) {
+    target = viewOf([{ ...there, above: tagSize(there).above, beside: 170 }], shape, inset);
   } else {
     const spots: Spot[] = journey.ways.flatMap((way) => way.route.map(nodeAt));
     const tag = tagSize(there);
     spots.push({ ...there, above: tag.above, beside: tag.half }, { ...here, above: 16, beside: 16 });
-    target = viewOf(spots, shape, INSET);
+    target = viewOf(spots, shape, inset);
   }
   const view = useCamera(target, riding);
   const k = view.width / shape.width;
@@ -72,7 +84,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
         <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />
         {phase === 'booking' && selected && <Route route={findRoute(selected.node, journey.from)} k={k} kind="pickup" />}
         {phase === 'pickup' && ride && <Route route={ride.pickup.route} k={k} kind="pickup" />}
-        {!riding && <YouMarker x={here.x} y={here.y} k={k} />}
+        {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
         {phase === 'booking' &&
           market.slots.map((offer) => {
             if (!offer) return null;

@@ -40,6 +40,22 @@ districts and city conditions and changes nothing above.
   joke is only new once, and with 33 of them most are repeats by the third day. More are on
   the board.
 
+## How it looks
+
+Asked for by Costa's brother on 23 December 2026: colours with more brand in them, like Crazy
+Taxi, then Baby Driver as well, and a tighter layout. It's the feel of both. Nothing is copied from
+either.
+
+- **The day changes colour as it goes.** Cab yellow until the fourth appointment, then a hot pink
+  sunset, then neon on maroon for the last. You can tell how far in you are without reading.
+- **Flat blocks and a checker strip** do the work that borders, shadows and rounded cards did. The
+  strip rolls while a car is moving.
+- **One typeface, Barlow, in two widths.** The condensed one is why a driver's name, stars, traits
+  and price fit on two lines. Drivers still talk in handwriting.
+- **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
+  it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
+  but the home screen.
+
 ## How hard it is
 
 Measured with `npm run simulate`, which plays thousands of days with bots that only see what

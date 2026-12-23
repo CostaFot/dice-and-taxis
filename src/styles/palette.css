@@ -1,0 +1,199 @@
+/* Every colour in the game starts here. To change the look, change this file.
+
+   Paints are the pots. Drawings use them by name.
+   Themes say which paint does which job in the app, and the app only ever asks for the job:
+   cab yellow by day, hot pink at dusk, and the lights of the city at night. */
+
+:root {
+  /* `display` shouts, and it's what's written on signs. `text` talks. `hand` is the drivers. */
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --text: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --hand: 'Shantell Sans Variable', cursive;
+
+  --cab: #ffd60a;
+  --cab-deep: #f0ae00;
+  --pink: #ff5a92;
+  --pink-deep: #de1b67;
+  --flame: #e5281e;
+  --flame-deep: #b80f26;
+  --orange: #ff7a1a;
+  --maroon: #7a1230;
+  --cream: #fff3d9;
+  --sky: #25b7f2;
+  --blue: #1467ff;
+  --go: #16b34a;
+  --go-deep: #00662f;
+  --lime: #c4f000;
+  --teal: #10b5a4;
+  --violet: #7a3df0;
+  --tarmac: #6e5862;
+  --steel: #b3a0a4;
+  --leather: #34131f;
+  --outline: #240a12;
+  --strip-colour: #1c060d;
+}
+
+/* What the app is made of.
+
+   field   the sheet itself: one flat colour, and only `ink` goes straight on it
+   card    people, choices and anything else worth picking up
+   shade   the field, a step darker: quiet buttons, empty places
+   press   the one thing to press, always the other colour of the pair
+   good, warn, bad, secret   words on a card. The -soft ones go behind them */
+
+.app-day,
+.app-dusk {
+  --card: #fffbf0;
+  --ink: var(--outline);
+  --line: rgb(36 10 18 / 0.16);
+  --good: var(--go-deep);
+  --good-soft: #c9f2d2;
+  --warn: #8a4300;
+  --warn-soft: #ffe3a6;
+  --bad: var(--flame-deep);
+  --bad-soft: #ffd3cc;
+  --secret: #5b21c7;
+  --secret-soft: #e5daff;
+  --star: var(--pink-deep);
+  --check: var(--outline);
+}
+
+.app-day {
+  --field: var(--cab);
+  --shade: #f2bf00;
+  --ink-2: #6b2a1c;
+  --press: var(--pink-deep);
+  --press-down: #b81153;
+  --on-press: #ffffff;
+}
+
+.app-dusk {
+  --field: var(--pink);
+  --card: #fff4e0;
+  --shade: #ee3f7c;
+  --ink-2: #520f27;
+  --press: var(--cab);
+  --press-down: var(--cab-deep);
+  --on-press: var(--outline);
+}
+
+.app-night {
+  --field: #2b0d1f;
+  --card: #43182f;
+  --shade: #3a142a;
+  --ink: #fff1d9;
+  --ink-2: #e0afb9;
+  --line: rgb(255 241 217 / 0.18);
+  --good: #6ce58c;
+  --good-soft: #1b4a2e;
+  --warn: #ffc233;
+  --warn-soft: #59390a;
+  --bad: #ff8f86;
+  --bad-soft: #641c22;
+  --secret: #cdb2ff;
+  --secret-soft: #40276f;
+  --star: var(--cab);
+  --check: var(--cab);
+  --press: var(--cab);
+  --press-down: var(--cab-deep);
+  --on-press: var(--outline);
+  color-scheme: dark;
+}
+
+/* The taximeter: time, money, dice. Dark at any hour, so numbers always look the same. */
+.meter,
+.top,
+.app-day .picked,
+.app-dusk .picked {
+  --field: var(--strip-colour);
+  --card: #37141f;
+  --shade: #37141f;
+  --ink: #fff1d9;
+  --ink-2: #d9a6a0;
+  --line: rgb(255 241 217 / 0.2);
+  --good: #5fe07f;
+  --good-soft: #1b4a2e;
+  --warn: #ffb01f;
+  --warn-soft: #59390a;
+  --bad: #ff7468;
+  --bad-soft: #641c22;
+  --secret: #cdb2ff;
+  --secret-soft: #40276f;
+  --star: var(--cab);
+  --press: var(--cab);
+  --press-down: var(--cab-deep);
+  --on-press: var(--outline);
+}
+
+/* The one you've picked turns inside out. At night that means lighting up. */
+.app-night .picked {
+  --field: var(--cab);
+  --card: #fff0a8;
+  --shade: #f2bf00;
+  --ink: var(--outline);
+  --ink-2: #6b2a1c;
+  --line: rgb(36 10 18 / 0.18);
+  --good: var(--go-deep);
+  --good-soft: #c9f2d2;
+  --warn: #8a4300;
+  --warn-soft: #ffe3a6;
+  --bad: var(--flame-deep);
+  --bad-soft: #ffd3cc;
+  --secret: #5b21c7;
+  --secret-soft: #e5daff;
+  --star: var(--pink-deep);
+}
+
+/* The map, which follows the sky and not the theme. */
+
+.map {
+  --land: #ffefc2;
+  --hue: 58%;
+  --edge: #ecc981;
+  --road: #ffffff;
+  --road-major: #ffc61a;
+  --water: #35bdf5;
+  --park: #7bd65a;
+  --label: #6b2f1a;
+  --label-halo: #fff6dd;
+  --route: var(--outline);
+  --route-edge: #ffffff;
+  --route-done: #c9a98f;
+  --route-other: #a8785c;
+  --route-pickup: var(--blue);
+  --pin: var(--pink-deep);
+}
+
+.map-dusk {
+  --land: #ff9fbd;
+  --hue: 26%;
+  --edge: #d9527f;
+  --road: #ffe9d0;
+  --road-major: var(--cab);
+  --water: #8e1f55;
+  --park: #d98a3a;
+  --label: #5a0f2c;
+  --label-halo: #ffc3d5;
+  --route-done: #b85a72;
+  --route-other: #a33c60;
+  --route-pickup: #3a1fd1;
+  --pin: var(--cab);
+}
+
+.map-night {
+  --land: #2c0c22;
+  --hue: 13%;
+  --edge: #16040f;
+  --road: #742a5a;
+  --road-major: #f0267a;
+  --water: #281c80;
+  --park: #1d4637;
+  --label: #f2a9c4;
+  --label-halo: #2c0c22;
+  --route: var(--cab);
+  --route-edge: #16040f;
+  --route-done: #8a4a6d;
+  --route-other: #a0647f;
+  --route-pickup: #5fd0ff;
+  --pin: var(--pink);
+}

@@ -10,6 +10,7 @@ import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../ga
 import { DICE } from '../game/tuning.ts';
 import type { Action, ActiveEncounter, Band, Choice, Outcome, Ride, Roll, Run } from '../game/types.ts';
 import { lightFor, mins, money, signed } from './format.ts';
+import { MapStage } from './MapStage.tsx';
 import { SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
 import { game } from './store.ts';
 
@@ -32,7 +33,7 @@ function Track({ roll, shown, extreme }: { roll: Roll; shown: number | null; ext
   const total = dice + roll.steps.slice(0, shown ?? 0).reduce((sum, step) => sum + step.value, 0);
   const done = shown !== null && shown >= roll.steps.length;
   return (
-    <div className={`track ${extreme ? 'track-extreme' : ''}`}>
+    <div className={`track meter ${extreme ? 'track-extreme' : ''}`}>
       <div className="track-zones" aria-hidden="true">
         {(extreme ? (['disaster', 'brilliant'] as const) : (['disaster', 'rough', 'fine', 'brilliant'] as const)).map((band) => (
           <span key={band} className={`zone zone-${band} ${done && roll.band === band ? 'zone-on' : ''}`}>
@@ -138,8 +139,10 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
 
   return (
     <>
-      <div className="stage stage-car">
+      <MapStage run={run}>
         <TopBar run={run} onHome={game.home} />
+      </MapStage>
+      <div className="view">
         <Windscreen
           scene={item.scene}
           id={d.id}

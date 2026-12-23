@@ -59,6 +59,8 @@ pull request (Costa, 23 December 2026).
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone.
+- `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `map.css` and
+  `art.css` the drawings.
 - `scripts/`: the bots and the simulator, and the check that looks at the screens.
 
 Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types are erasable
@@ -82,6 +84,23 @@ Changing the shape of `Run` or `Save` in a way old ones can't survive needs a ne
 day that can't be played is dropped. A save that can't be read loses somebody their progress,
 so convert those.
 
+## Colour
+
+The look is a cab: solid blocks of colour, a checker strip, heavy slanted type. Nothing in it
+depends on what the game is called.
+
+- **The time of day is the theme.** Yellow for the first three journeys, hot pink for the fourth,
+  neon on maroon for the last. `lightFor(run)` decides, and the class `app-day`, `app-dusk` or
+  `app-night` sets the variables. Use those (`--field`, `--card`, `--ink`, `--press`, `--good`…)
+  and never a colour of your own, so a new screen works at night without being told.
+- **Only `--ink` and `--ink-2` can be read on the field.** Green, red and amber go on a card, on a
+  `.meter` or in a solid chip.
+- **`.meter`** is the dark instrument panel. Put it on anything that counts, and what's inside gets
+  colours that work on it. `.picked` is whichever one is chosen.
+- **Outlines in the drawings are `INK`**, which is maroon and not black. Drivers' `car` and `dice`
+  have to stay hex, because the dice work out their own pips from them.
+- **`--press` is the one thing to press** on a screen. Nothing else that looks like a button gets it.
+
 ## Writing
 
 The app is polite, competent and unaware that any of this is odd. The jokes are in what the
@@ -94,3 +113,7 @@ no brands, and nothing that punches down.
 390 × 844, and at 375 × 664, which is what's left of a phone with the browser's bars showing.
 360 wide is the narrowest that has to be perfect. Nothing in the booking screen may move when a
 driver is tapped.
+
+Every screen of the day is the dark strip, then the map, then a sheet as tall as what's in it. The
+map takes what's left and hides itself when that's only a sliver. If something needs more room, take
+it from the map before letting the sheet scroll.
