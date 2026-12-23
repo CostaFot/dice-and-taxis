@@ -14,6 +14,8 @@ export interface Voice {
   size?: number;
   /** 1 is a whisper. */
   breath?: number;
+  /** How unsteady it is, in semitones. */
+  shake?: number;
   wave?: Wave;
   wobble?: readonly [hz: number, semitones: number];
   /** Picks notes instead of sliding between them. */

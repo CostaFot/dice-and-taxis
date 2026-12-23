@@ -18,14 +18,14 @@ const echo = (k: Kit) => {
 const MARGE: Voice = { hz: 218, range: 6, speed: 1.25, size: 0.87, breath: 0.25 };
 
 export const VOICES: Record<DriverId, Voice> = {
-  doris: { hz: 236, range: 5.5, speed: 1, size: 0.86, breath: 0.3, wobble: [6.1, 0.45] },
+  doris: { hz: 214, range: 6.5, speed: 1.02, size: 0.83, breath: 0.13, shake: 0.4, wobble: [6.1, 0.3] },
   kev: { hz: 152, range: 6, speed: 1.5, size: 0.95, breath: 0.16 },
   // Nothing but air. He thinks it helps.
   norman: { hz: 110, range: 3, speed: 1.2, breath: 1, loud: 1.9 },
-  bernadette: { hz: 196, range: 4.5, speed: 1, size: 0.89, breath: 0.26, via: echo },
+  bernadette: { hz: 184, range: 6, speed: 1.05, size: 0.84, breath: 0.11, shake: 0.3, via: echo },
   // With his mouth full.
   barry: { hz: 106, range: 3.5, speed: 0.85, size: 1.12, breath: 0.2, loud: 1.4, via: (k, t) => through(k, t, [['lowpass', 1050, 1], ['peaking', 420, 1.5, 6]]) },
-  gloria: { hz: 226, range: 7.5, speed: 1.25, size: 0.86, breath: 0.32 },
+  gloria: { hz: 198, range: 8, speed: 1.28, size: 0.83, breath: 0.12, shake: 0.5 },
   handbrake: {
     hz: 124, range: 4.5, speed: 1.05, breath: 0.15,
     // Through the club's own speakers, and back again.
@@ -48,7 +48,7 @@ export const VOICES: Record<DriverId, Voice> = {
     },
   },
   tiny: { hz: 76, range: 4.5, speed: 0.92, size: 1.2, breath: 0.24, loud: 1.25 },
-  voss: { hz: 182, range: 2, speed: 1.4, size: 0.9, breath: 0.24 },
+  voss: { hz: 176, range: 3.5, speed: 1.35, size: 0.84, breath: 0.1, shake: 0.35 },
   dunmores: { hz: 112, range: 4.5, speed: 1.2, size: 1.05, breath: 0.2 },
   cabby: { hz: 165, range: 0, speed: 1.05, size: 0.95, wave: 'square', robot: true, loud: 0.8, via: (k, t, seconds) => judder(k, t, seconds, 62, 0.55) },
   vesper: { hz: 84, range: 7, speed: 0.74, size: 1.12, breath: 0.24, wobble: [4.6, 0.5], via: echo },
