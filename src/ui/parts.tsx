@@ -9,8 +9,9 @@ import { Burst } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { timeLeft } from '../game/time.ts';
+import { told, troubleOf } from '../game/trouble.ts';
 import { JOURNEYS } from '../game/tuning.ts';
-import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId } from '../game/types.ts';
+import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId, Way } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { money, time } from './format.ts';
 import { game, useStore } from './store.ts';
@@ -87,15 +88,15 @@ export function Conditions({ run }: { run: Run }) {
   const way = run.journey.ways[run.journey.way];
   return (
     <ul className="badges" aria-label="Going on in the city">
-      {run.conditions.map(({ id }) => (
-        <li key={id}>
-          <button type="button" className="badge" aria-label={CONDITIONS[id].name} popoverTarget={`about-${id}`}>
+      {run.conditions.map((item) => (
+        <li key={item.id}>
+          <button type="button" className="badge" aria-label={CONDITIONS[item.id].name} popoverTarget={`about-${item.id}`}>
             <span>
-              <Picture name={id} size={26} />
+              <Picture name={item.id} size={26} />
             </span>
           </button>
-          <div id={`about-${id}`} className="about" popover="auto">
-            <ConditionCard id={id} here={way?.meets.includes(id) === true} news />
+          <div id={`about-${item.id}`} className="about" popover="auto">
+            <ConditionCard item={item} way={way} news />
           </div>
         </li>
       ))}
@@ -279,8 +280,11 @@ export function SecretCard({ who, name, children, wait = 0.15, once }: SecretPro
 }
 
 /** What's going on in the city and what it does to you. Shorter once the player has read it. */
-export function ConditionCard({ id, here, news, children }: { id: ActiveCondition['id']; here: boolean; news: boolean; children?: ReactNode }) {
+export function ConditionCard({ item, way, news, children }: { item: ActiveCondition; way: Way | undefined; news: boolean; children?: ReactNode }) {
+  const { id } = item;
   const condition = CONDITIONS[id];
+  const round = way?.round?.includes(id) === true;
+  const place = troubleOf(item)?.site.place;
   return (
     <article className={`condition condition-${condition.rarity}`}>
       <Picture name={id} size={40} />
@@ -290,18 +294,19 @@ export function ConditionCard({ id, here, news, children }: { id: ActiveConditio
           {!news && <small>still going</small>}
         </h3>
         {news && <p>{condition.headline}</p>}
-        {here ? (
+        {round || way?.meets.includes(id) ? (
           <ul>
             {condition.effects.map((effect) => (
               <li key={effect.text} className={effect.good ? 'effect-good' : 'effect-bad'}>
                 <Icon name={effect.good ? 'plus' : 'minus'} size={14} />
-                {effect.text}
+                {told(item, effect.text)}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="condition-away">You don’t go through it on this one.</p>
+          <p className="condition-away">{place ? `That’s ${place}. You don’t go near it on this one.` : 'You don’t go through it on this one.'}</p>
         )}
+        {round && <p className="condition-away">It’s on your way, so this ride goes round it.</p>}
       </div>
       {children}
     </article>

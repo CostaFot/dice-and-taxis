@@ -115,6 +115,15 @@ export const CONDITION_ODDS: Record<Rarity, number> = {
   legendary: 0.004,
 };
 export const MOST_CONDITIONS = 2;
+/** Map units from the nearest road it's changed that you can still tell something's going on. */
+export const NEARBY = 75;
+/** How many times longer a road takes when it's shut and you're already on it, and when there's a portal. */
+export const SHUT = 3;
+export const QUICK = 0.05;
+/** Going round something that's shut never takes more minutes than this. It's somewhere else instead. */
+export const LONGEST_DIVERSION = 7;
+/** How much likelier something is to be in your way than anywhere else. */
+export const IN_THE_WAY = 8;
 /** How much likelier an encounter is when the city has made it possible. */
 export const CONDITION_ENCOUNTER_WEIGHT = 5;
 /**

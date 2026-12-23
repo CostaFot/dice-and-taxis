@@ -92,9 +92,56 @@ export interface District {
   weights: Partial<Record<Tag, number>>;
 }
 
-export type ConditionId = 'rain' | 'fog' | 'festival' | 'derby' | 'strike' | 'zombies' | 'aliens' | 'deepOne';
+export type ConditionId =
+  | 'rain'
+  | 'fog'
+  | 'festival'
+  | 'derby'
+  | 'strike'
+  | 'zombies'
+  | 'aliens'
+  | 'deepOne'
+  | 'golden'
+  | 'leaves'
+  | 'snow'
+  | 'pigeons'
+  | 'schoolRun'
+  | 'pothole'
+  | 'roadworks'
+  | 'market'
+  | 'motorcade'
+  | 'flood'
+  | 'marathon';
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'legendary';
+
+/** A bit of the street plan. Give one of `street`, `along` or `around`, or a street and how much of it. */
+export interface Patch {
+  /** A street by its name, on whatever level it's on. */
+  street?: string;
+  /** The way you'd drive through these points. */
+  along?: readonly (readonly [x: number, y: number])[];
+  /** Everything on the ground within reach of a point. */
+  around?: readonly [x: number, y: number, reach: number];
+}
+
+/** Somewhere a condition can turn up, and what it does to the roads there. */
+export interface Site {
+  /** As it goes in a sentence. It's `{place}` in the effects. */
+  place: string;
+  /** Where its marker goes. */
+  at: readonly [x: number, y: number];
+  /** Nobody gets through. Rides go round. */
+  shut?: readonly Patch[];
+  /** As many times slower as the condition's `traffic` says. */
+  slow?: readonly Patch[];
+  /** In at one end and out at the other, which is `out`, and no time at all in between. */
+  quick?: readonly Patch[];
+  out?: readonly [x: number, y: number];
+}
+
+/** What a driver can be good at when the city's being difficult. Traits have them and conditions ask for them. */
+export type Knack = 'local' | 'careful' | 'tech' | 'mechanical' | 'electric' | 'lower' | 'animals' | 'magic' | 'heavy' | 'sealed';
 
 /**
  * Something going on in the city. Everything a condition does is a number or a list here, so
@@ -102,12 +149,18 @@ export type Rarity = 'common' | 'uncommon' | 'rare' | 'legendary';
  */
 export interface Condition {
   id: ConditionId;
+  /** The only one it happens in. */
+  city: CityId;
   name: string;
   rarity: Rarity;
   /** Two conditions from the same group never run together. The new one takes over. */
   group: 'weather' | 'event' | 'economy' | 'strange';
   /** Where it applies. Leave out for the whole city. */
   districts?: readonly DistrictId[];
+  /** Or it's in one of these places, and does something to the roads there. */
+  sites?: readonly Site[];
+  /** It doesn't reach tunnels and lower levels. */
+  outdoors?: boolean;
   headline: string;
   /** What the paper says about it at the end of the day. */
   news: string;
@@ -130,6 +183,8 @@ export interface Condition {
   mods?: Partial<Record<Tag, number>>;
   /** Added to every roll a driver with this trait makes in it. */
   traitMods?: Partial<Record<TraitId, number>>;
+  /** The same for anyone with a knack for it. Two knacks don't add up: the better one counts. */
+  knacks?: Partial<Record<Knack, number>>;
 }
 
 export interface ActiveCondition {
@@ -138,6 +193,8 @@ export interface ActiveCondition {
   left: number;
   /** The journey it started on. */
   since: number;
+  /** Which of its sites it's at. */
+  site?: number;
 }
 
 export type DriverId =
@@ -190,6 +247,8 @@ export interface Trait {
   name: string;
   /** What it does to you, in the player's terms. */
   blurb: string;
+  /** What it's good for when the city's being difficult. */
+  knacks?: readonly Knack[];
   /** Multiplies the time the ride takes. */
   drive?: number;
   /** Multiplies how likely encounters with these tags are. */
@@ -226,6 +285,8 @@ export interface Pronouns {
 
 export interface Driver {
   id: DriverId;
+  /** The only one they work in. */
+  city?: CityId;
   name: string;
   /** What the app calls them mid-sentence. */
   short: string;
@@ -515,6 +576,8 @@ export interface Way {
   minutes: number;
   /** Conditions this way runs into. */
   meets: ConditionId[];
+  /** The ones it goes round, because they're all over the usual way. */
+  round?: ConditionId[];
 }
 
 export interface Journey {

@@ -1,0 +1,128 @@
+import { CONDITIONS } from '../content/conditions.ts';
+import { type City, cityOf, findRoute, type How, type Point, type Road, roadId, type RoadId, type Spot, type Stretch } from './city.ts';
+import { NEARBY, QUICK, SHUT } from './tuning.ts';
+import type { ActiveCondition, Condition, NodeId, Patch, Site } from './types.ts';
+
+/**
+ * What a condition with `sites` has done to the streets. The day keeps which site it's at, and
+ * everything else follows from that: which roads are shut, slow or quick, and what's close enough
+ * to notice.
+ */
+export interface Trouble {
+  site: Site;
+  shut: ReadonlySet<RoadId>;
+  slow: ReadonlySet<RoadId>;
+  quick: ReadonlySet<RoadId>;
+  /** The middle of every road in it, and of the thing itself. */
+  spots: readonly Point[];
+}
+
+const middle = (city: City, { a, b }: Pick<Road, 'a' | 'b'>): Point => {
+  const [from, to] = [city.node(a), city.node(b)];
+  return { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
+};
+
+/** The pairs of junctions next to each other on a route. */
+export const steps = (route: readonly NodeId[]): RoadId[] => route.slice(1).map((id, i) => roadId(route[i] as NodeId, id));
+
+function roadsIn(city: City, { street, along, around }: Patch): RoadId[] {
+  if (along) {
+    const stops = along.map(([x, y]) => city.near(x, y));
+    return stops.slice(1).flatMap((stop, i) => steps(findRoute(stops[i] as NodeId, stop)));
+  }
+  return city.roads
+    .filter((road) => {
+      if (street ? road.street !== street : road.level !== 0 || road.tunnel || road.ramp) return false;
+      if (!around) return true;
+      const { x, y } = middle(city, road);
+      return Math.hypot(x - around[0], y - around[1]) <= around[2];
+    })
+    .map(({ a, b }) => roadId(a, b));
+}
+
+const known = new Map<string, Trouble>();
+
+/** Two of these are the same when the same thing's going on in the same place. */
+export const keyOf = ({ id, site }: Pick<ActiveCondition, 'id' | 'site'>): string => (site === undefined ? id : `${id}@${site}`);
+
+/** And back again. */
+export function unkey(key: string): Pick<ActiveCondition, 'id' | 'site'> {
+  const [id, site] = key.split('@') as [ActiveCondition['id'], string?];
+  return site === undefined ? { id } : { id, site: Number(site) };
+}
+
+/** Nothing, for a condition that leaves the roads where they are. */
+export function troubleOf(item: Pick<ActiveCondition, 'id' | 'site'>): Trouble | null {
+  const condition = CONDITIONS[item.id];
+  const site = condition.sites?.[item.site ?? 0];
+  if (!site) return null;
+  const key = keyOf({ id: item.id, site: item.site ?? 0 });
+  const found = known.get(key);
+  if (found) return found;
+
+  const city = cityOf(condition.city);
+  const all = (patches: readonly Patch[] = []) => new Set(patches.flatMap((patch) => roadsIn(city, patch)));
+  const shut = all(site.shut);
+  const quick = all(site.quick);
+  const slow = new Set([...all(site.slow)].filter((id) => !shut.has(id) && !quick.has(id)));
+  const [x, y] = site.at;
+  const spots = city.roads.filter(({ a, b }) => [shut, slow, quick].some((roads) => roads.has(roadId(a, b)))).map((road) => middle(city, road));
+  const trouble = { site, shut, slow, quick, spots: [...spots, { x, y }] };
+  known.set(key, trouble);
+  return trouble;
+}
+
+const maps = new Map<string, How>();
+const OPEN: How = {};
+
+/** What every route has to go by today: nobody gets through what's shut, and everyone takes a portal. */
+export function streetsNow(active: readonly ActiveCondition[]): How {
+  const local = active.filter(({ id }) => CONDITIONS[id].sites);
+  if (local.length === 0) return OPEN;
+  const key = local.map(keyOf).join();
+  const found = maps.get(key);
+  if (found) return found;
+  const troubles = local.flatMap((item) => troubleOf(item) ?? []);
+  const how = { shut: new Set(troubles.flatMap(({ shut }) => [...shut])), quick: new Set(troubles.flatMap(({ quick }) => [...quick])) };
+  maps.set(key, how);
+  return how;
+}
+
+/** Whether a condition can be felt somewhere. */
+function reaches(item: ActiveCondition, spot: Spot): boolean {
+  const { districts, outdoors } = CONDITIONS[item.id];
+  if (outdoors && spot.level < 0) return false;
+  const trouble = troubleOf(item);
+  if (trouble) return trouble.spots.some(({ x, y }) => Math.hypot(x - spot.x, y - spot.y) <= NEARBY);
+  return !districts || districts.includes(spot.district);
+}
+
+export const conditionsAt = (active: readonly ActiveCondition[], spot: Spot): Condition[] =>
+  active.filter((item) => reaches(item, spot)).map(({ id }) => CONDITIONS[id]);
+
+/** What's said about a condition, with the name of wherever it is. */
+export function told(item: Pick<ActiveCondition, 'id' | 'site'>, text: string): string {
+  const place = troubleOf(item)?.site.place ?? '';
+  return text.replaceAll('{place}', place).replaceAll('{Place}', place.charAt(0).toUpperCase() + place.slice(1));
+}
+
+/** The middle of a stretch of road. */
+export const spotIn = ({ from, to, district, road }: Stretch): Spot => ({
+  x: (from.x + to.x) / 2,
+  y: (from.y + to.y) / 2,
+  district,
+  level: road.tunnel ? -1 : road.level,
+});
+
+/** How many times longer than usual a stretch of road takes. */
+export function delayOn(active: readonly ActiveCondition[], stretch: Stretch): number {
+  return active.reduce((all, item) => {
+    const { traffic = 1 } = CONDITIONS[item.id];
+    const trouble = troubleOf(item);
+    if (!trouble) return reaches(item, spotIn(stretch)) ? all * traffic : all;
+    const id = roadId(stretch.from.id, stretch.to.id);
+    if (trouble.shut.has(id)) return all * SHUT;
+    if (trouble.quick.has(id)) return all * QUICK;
+    return trouble.slow.has(id) ? all * traffic : all;
+  }, 1);
+}

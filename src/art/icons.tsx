@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { AbilityId, ConditionId, PerkId } from '../game/types.ts';
+import { HAPPENING } from './happenings.tsx';
 import { INK, Ink } from './kit.tsx';
 
 /** Two kinds: plain line icons for the app itself, and little drawings for things in the game. */
@@ -54,66 +55,9 @@ export function Star({ on = true, size = 14 }: { on?: boolean; size?: number }) 
   );
 }
 
-const cloud = (fill: string) => <path d="M9 19c-7 0-7-9-1-9 1-7 11-8 13-2 7-1 8 11 1 11z" fill={fill} />;
-
 /** 32 × 32, same ink as the drawings. */
 const PICTURES: Record<ConditionId | AbilityId | PerkId, ReactNode> = {
-  rain: (
-    <>
-      {cloud('#C4D8F5')}
-      <path d="M10 23l-2 5M16.5 23l-2 5M23 23l-2 5" stroke="var(--blue)" strokeWidth={3} />
-    </>
-  ),
-  fog: (
-    <>
-      {cloud('#EFEAEC')}
-      <path d="M5 23.5h18M10 28h17" stroke="#A59298" strokeWidth={3} />
-    </>
-  ),
-  festival: (
-    <>
-      <path d="M4 20c0-13 24-13 24 0z" fill="var(--cab)" />
-      <path d="M3 20h26v4H3z" fill="var(--cab-deep)" />
-      <path d="M13 9.5c0-5 6-5 6 0" />
-      <path d="M9 16q2-4 5-5" stroke="#FFF" />
-    </>
-  ),
-  derby: (
-    <>
-      <circle cx={16} cy={16} r={12.5} fill="#FFF" />
-      <path d="M16 10.5l5 3.7-1.9 5.8h-6.2L11 14.2z" fill={INK} stroke="none" />
-      <path d="M16 10.5V4M21 14.2l6-2.5M19.1 20l4 5.5M12.9 20l-4 5.5M11 14.2l-6-2.5" strokeWidth={2} />
-    </>
-  ),
-  strike: (
-    <>
-      <path d="M16 15v14" strokeWidth={5} />
-      <path d="M16 15v14" stroke="#D28633" strokeWidth={2} />
-      <path d="M4 4h24v13H4z" fill="var(--flame)" />
-      <path d="M11 7.5l9 6M20 7.5l-9 6" stroke="#FFF" strokeWidth={3} />
-    </>
-  ),
-  zombies: (
-    <>
-      <path d="M11 25c0-6-1-8-5-11 1-3 4-2 6 1V6c0-3 4-3 4 0v6-8c0-3 4-3 4 0v8-6c0-3 4-3 4 0v11c0 5-2 6-2 8z" fill="#95CC7F" />
-      <path d="M3 28c2-5 24-5 26 0z" fill="#905826" />
-    </>
-  ),
-  aliens: (
-    <>
-      <path d="M11 18l-4 11h18l-4-11z" fill="#E0FF6B" stroke="none" />
-      <path d="M9 13c0-11 14-11 14 0z" fill="#CCFBF1" />
-      <ellipse cx={16} cy={15} rx={13.5} ry={4.8} fill="#C29BFF" />
-      <path d="M9 15.5v.01M16 16.5v.01M23 15.5v.01" stroke="#FFE45C" strokeWidth={3} />
-    </>
-  ),
-  deepOne: (
-    <>
-      <path d="M10 26C9 18 5 5 17 4c9 0 9 11 2 10-4-1-2-5 0-4" strokeWidth={9} />
-      <path d="M10 26C9 18 5 5 17 4c9 0 9 11 2 10-4-1-2-5 0-4" stroke="#8B46E0" strokeWidth={4.6} />
-      <path d="M3 26q3-3 6.5 0t6.5 0 6.5 0 6.5 0v3H3z" fill="var(--sky)" />
-    </>
-  ),
+  ...HAPPENING,
   sobStory: (
     <>
       <circle cx={16} cy={16} r={12.5} fill="var(--cab)" />
@@ -208,7 +152,10 @@ export type PictureId = keyof typeof PICTURES;
 export function Picture({ name, size = 28 }: { name: PictureId; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="picture">
-      <Ink width={2.6}>{PICTURES[name]}</Ink>
+      <Drawing name={name} />
     </svg>
   );
 }
+
+/** The same without its own svg, for inside another one. */
+export const Drawing = ({ name }: { name: PictureId }) => <Ink width={2.6}>{PICTURES[name]}</Ink>;

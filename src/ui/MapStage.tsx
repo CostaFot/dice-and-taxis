@@ -2,7 +2,8 @@ import { type ReactNode, useRef } from 'react';
 import { CarMarker, CityMap, type Place, Route, type Spot, tagSize, type View, viewOf, YouMarker } from '../art/CityMap.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
-import { alongRoute, findRoute, nodeAt } from '../game/city.ts';
+import { routeToYou } from '../game/booking.ts';
+import { alongRoute, nodeAt } from '../game/city.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { lightFor } from './format.ts';
 import { useShape } from './hooks.ts';
@@ -95,14 +96,14 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
         {phase === 'brief' &&
           journey.ways.map((way, i) => (i === journey.way ? null : <Route key={i} route={way.route} k={k} kind="other" />))}
         <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />
-        {phase === 'booking' && selected && <Route route={findRoute(selected.node, journey.from)} k={k} kind="pickup" />}
+        {phase === 'booking' && selected && <Route route={routeToYou(run, selected.node)} k={k} kind="pickup" />}
         {phase === 'pickup' && ride && <Route route={ride.pickup.route} k={k} kind="pickup" />}
         {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
         {phase === 'booking' &&
           market.slots.map((offer) => {
             if (!offer) return null;
             const spot = nodeAt(offer.node);
-            const next = findRoute(offer.node, journey.from)[1];
+            const next = routeToYou(run, offer.node)[1];
             const facing = next === undefined ? here : nodeAt(next);
             const angle = (Math.atan2(facing.y - spot.y, facing.x - spot.x) * 180) / Math.PI;
             return (

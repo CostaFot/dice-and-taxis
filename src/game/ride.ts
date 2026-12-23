@@ -3,9 +3,10 @@ import { driver } from '../content/drivers.ts';
 import { ENCOUNTERS, encounter as encounterById } from '../content/encounters.ts';
 import { TRAITS } from '../content/traits.ts';
 import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
-import { districtOn, junctionAlong, nodeAt } from './city.ts';
+import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { between, pick, pickWeighted, whole } from './rng.ts';
-import { conditionsAt, finishJourney, notify, passMinutes, pay, strand } from './run.ts';
+import { finishJourney, notify, passMinutes, pay, strand } from './run.ts';
+import { conditionsAt } from './trouble.ts';
 import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD } from './tuning.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import type {
@@ -134,12 +135,12 @@ function giveBack(run: Run, ride: Ride, portion: number): number {
 
 /** What's going on where the car is right now. */
 const conditionsAround = (run: Run, ride: Ride): Condition[] =>
-  conditionsAt(run.conditions, districtOn(ride.route, ride.done));
+  conditionsAt(run.conditions, spotOn(ride.route, ride.done));
 
 export function encounterWeight(run: Run, ride: Ride, item: Encounter): number {
   const d = driver(ride.driver);
   const traits = traitsOf(d);
-  const district = districtOn(ride.route, ride.done);
+  const { district } = spotOn(ride.route, ride.done);
   const here = conditionsAround(run, ride);
   if (run.seen.includes(item.id)) return 0;
   if (item.not?.includes(d.id)) return 0;

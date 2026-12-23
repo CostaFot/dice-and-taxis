@@ -51,16 +51,16 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
               <dd>{money(journey.pay)}</dd>
             </div>
           </dl>
-          {run.conditions.map(({ id, since }) => (
-            <ConditionCard key={id} id={id} here={journey.ways[0]?.meets.includes(id) === true} news={since === run.index}>
-              {since === run.index && CONDITIONS[id].rarity !== 'common' && <Burst of="strange" wait={0.3} once={`${run.seed} ${id}`} />}
+          {run.conditions.map((item) => (
+            <ConditionCard key={item.id} item={item} way={journey.ways[0]} news={item.since === run.index}>
+              {item.since === run.index && CONDITIONS[item.id].rarity !== 'common' && <Burst of="strange" wait={0.3} once={`${run.seed} ${item.id}`} />}
             </ConditionCard>
           ))}
           {journey.ways.length > 1 && (
             <fieldset className="ways">
               <legend>Which way?</legend>
               {journey.ways.map((option, i) => {
-                const local = option.meets.some((id) => CONDITIONS[id].districts);
+                const local = option.meets.some((id) => CONDITIONS[id].districts || CONDITIONS[id].sites);
                 return (
                   <label key={i} className={i === journey.way ? 'way picked' : 'way'}>
                     <input type="radio" name="way" checked={i === journey.way} onChange={() => game.act({ type: 'way', way: i })} />

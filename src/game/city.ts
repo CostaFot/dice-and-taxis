@@ -66,8 +66,10 @@ export const CITY_BOUNDS = { left: -1600, top: -1600, right: 2800, bottom: 2800 
 const COST: Record<Road['kind'], number> = { main: 0.8, side: 1, lane: 1.15, ferry: 2.6 };
 /** How far out of its way a route goes to avoid a district. */
 const AVOID_COST = 3.5;
-/** Nobody drives down a closed road unless they're already standing in it. */
-const CLOSED_COST = 60;
+/** Nobody drives down a road that's shut unless they're already standing in it. */
+const SHUT_COST = 60;
+/** And everybody would rather go down one that takes no time. */
+const QUICK_COST = 0.05;
 
 /** Junctions are numbered from here, a thousand to each city. */
 const FIRST: Record<CityId, NodeId> = { normal: 1000, future: 2000, fantasy: 3000 };
@@ -94,8 +96,8 @@ export class City {
   readonly sea: readonly Point[];
   private readonly byId: ReadonlyMap<NodeId, CityNode>;
   private readonly links: ReadonlyMap<NodeId, readonly Link[]>;
-  /** Everywhere from everywhere, once somebody's asked. Only for a day with nothing in the way. */
-  private readonly known = new Map<NodeId, Tree>();
+  /** Everywhere from everywhere, once somebody's asked. */
+  private readonly known = new WeakMap<How, Map<NodeId, Tree>>();
 
   constructor(plan: Plan) {
     this.id = plan.id;
@@ -188,15 +190,21 @@ export class City {
     return route.every((id, i) => this.byId.has(id) && (i === 0 || this.links.get(route[i - 1] as NodeId)?.some(({ to }) => to === id) === true));
   }
 
-  /** The cheapest way from one junction to every other. */
-  ways(from: NodeId, how: How = {}): Tree {
-    if (how.avoid?.size || how.closed?.size) return this.explore(from, how);
-    const known = this.known.get(from) ?? this.explore(from);
-    this.known.set(from, known);
-    return known;
+  /** Every road that meets at a junction. */
+  roadsAt(id: NodeId): RoadId[] {
+    return (this.links.get(id) ?? []).map(({ to }) => roadId(id, to));
   }
 
-  private explore(from: NodeId, { avoid, closed }: How = {}): Tree {
+  /** The cheapest way from one junction to every other. Ask with the same `how` and it remembers. */
+  ways(from: NodeId, how: How = CLEAR): Tree {
+    const known = this.known.get(how) ?? new Map<NodeId, Tree>();
+    this.known.set(how, known);
+    const tree = known.get(from) ?? this.explore(from, how);
+    known.set(from, tree);
+    return tree;
+  }
+
+  private explore(from: NodeId, { avoid, slow, shut, quick }: How = CLEAR): Tree {
     const cost = new Map<NodeId, number>([[from, 0]]);
     const previous = new Map<NodeId, NodeId>();
     const settled = new Set<NodeId>();
@@ -208,8 +216,10 @@ export class City {
       settled.add(current);
       for (const { to, road } of this.links.get(current) ?? []) {
         let price = road.length * COST[road.kind];
-        if (avoid?.has(this.byId.get(to)?.district as DistrictId)) price *= AVOID_COST;
-        if (closed?.has(roadId(current, to))) price *= CLOSED_COST;
+        const id = roadId(current, to);
+        if (avoid?.has(this.byId.get(to)?.district as DistrictId) || slow?.has(id)) price *= AVOID_COST;
+        if (shut?.has(id)) price *= SHUT_COST;
+        if (quick?.has(id)) price *= QUICK_COST;
         if (spent + price >= (cost.get(to) ?? Infinity)) continue;
         cost.set(to, spent + price);
         previous.set(to, current);
@@ -220,11 +230,17 @@ export class City {
   }
 }
 
-/** What to steer clear of. */
+/** What a route has to know about the streets. */
 export interface How {
+  /** Places and roads to steer clear of. */
   avoid?: ReadonlySet<DistrictId>;
-  closed?: ReadonlySet<RoadId>;
+  slow?: ReadonlySet<RoadId>;
+  shut?: ReadonlySet<RoadId>;
+  quick?: ReadonlySet<RoadId>;
 }
+
+/** An ordinary day, with nothing in the way. */
+const CLEAR: How = {};
 
 interface Tree {
   cost: ReadonlyMap<NodeId, number>;
@@ -303,7 +319,7 @@ export function drivable(route: readonly NodeId[]): boolean {
   }
 }
 
-export function findRoute(from: NodeId, to: NodeId, how: How = {}): NodeId[] {
+export function findRoute(from: NodeId, to: NodeId, how: How = CLEAR): NodeId[] {
   const { previous } = cityWith(from).ways(from, how);
   const route: NodeId[] = [to];
   for (let at = to; at !== from; ) {
@@ -360,9 +376,17 @@ export function alongRoute(route: readonly NodeId[], share: number): Point & { a
   return { x, y, angle: 0, level };
 }
 
-/** The district a share of the way along a route. */
-export const districtOn = (route: readonly NodeId[], share: number): DistrictId =>
-  cityWith(route[0] as NodeId).districtAt(alongRoute(route, share));
+/** Somewhere, with enough about it to say what's going on there. */
+export interface Spot extends Point {
+  district: DistrictId;
+  level: Level;
+}
+
+/** The place a share of the way along a route. */
+export function spotOn(route: readonly NodeId[], share: number): Spot {
+  const { x, y, level } = alongRoute(route, share);
+  return { x, y, level, district: cityWith(route[0] as NodeId).districtAt({ x, y }) };
+}
 
 /** The corner on a route closest to a share of the way along it: somewhere you could be left standing. */
 export function junctionAlong(route: readonly NodeId[], share: number): NodeId {
@@ -372,7 +396,7 @@ export function junctionAlong(route: readonly NodeId[], share: number): NodeId {
 }
 
 /** Corners whose drive to `to` is between two lengths, for placing taxis nearby. */
-export function junctionsWithin(to: NodeId, shortest: number, longest: number, how: How = {}): NodeId[] {
+export function junctionsWithin(to: NodeId, shortest: number, longest: number, how: How = CLEAR): NodeId[] {
   const city = cityWith(to);
   const { cost } = city.ways(to, how);
   return city.corners

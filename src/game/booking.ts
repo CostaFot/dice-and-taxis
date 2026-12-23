@@ -3,10 +3,11 @@ import { DRIVERS, driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
 import { findRoute, junctionsWithin, nodeAt } from './city.ts';
+import { conditionsAt, streetsNow } from './trouble.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
-import { conditionsAt, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
+import { finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
 import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
-import type { AbilityId, Driver, DriverId, Offer, Run, Trait } from './types.ts';
+import type { AbilityId, Driver, DriverId, NodeId, Offer, Run, Trait } from './types.ts';
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
@@ -22,7 +23,10 @@ export const rideMinutes = (run: Run, id: DriverId): number => wayOf(run.journey
 /** When this driver would get you there. Goes by what's on their card, so it promises nothing. */
 export const arrivalWith = (run: Run, offer: Offer): number => run.clock + offer.away + rideMinutes(run, offer.driver);
 
-const conditionsHere = (run: Run) => conditionsAt(run.conditions, nodeAt(run.journey.from).district);
+const conditionsHere = (run: Run) => conditionsAt(run.conditions, nodeAt(run.journey.from));
+
+/** How a taxi gets from where it is to where you are. */
+export const routeToYou = (run: Run, node: NodeId): NodeId[] => findRoute(node, run.journey.from, streetsNow(run.conditions));
 
 /* Who turns up */
 
@@ -50,7 +54,7 @@ function addDriver(run: Run, slot: number): void {
   const id = chooseDriver(run);
   if (!id) return;
   const d = driver(id);
-  const nearby = junctionsWithin(journey.from, MARKET.distance[0], MARKET.distance[1]);
+  const nearby = junctionsWithin(journey.from, MARKET.distance[0], MARKET.distance[1], streetsNow(run.conditions));
   const node = nearby.length > 0 ? pick(run, nearby) : journey.from;
   const [shortest, longest] = MARKET.stay[d.stars];
   const patience = conditionsHere(run).reduce((all, condition) => all * (condition.stay ?? 1), 1);
@@ -62,7 +66,7 @@ function addDriver(run: Run, slot: number): void {
     left: stay,
     stay,
     node,
-    away: Math.max(1, minutesFor(findRoute(node, journey.from), run.conditions) * driveFactor(id)),
+    away: Math.max(1, minutesFor(routeToYou(run, node), run.conditions) * driveFactor(id)),
     patience: d.patience,
     says: null,
     saysFor: 0,
@@ -193,7 +197,7 @@ function book(run: Run, offer: Offer, amount: number): void {
     done: 0,
     stops: [],
     pickup: {
-      route: findRoute(offer.node, run.journey.from),
+      route: routeToYou(run, offer.node),
       total: offer.away,
       left: offer.away,
       cancelAt: chance(run, d.cancels) ? between(run, 0.35, 0.9) : null,
