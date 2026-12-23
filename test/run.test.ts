@@ -4,9 +4,9 @@ import { findRoute, NODES, nodeNear, routeLength, stretches } from '../src/game/
 import { advance, perform } from '../src/game/engine.ts';
 import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, scoreRun, takePerk } from '../src/game/progress.ts';
 import { minutesFor, nextConditions, startRun, waysBetween } from '../src/game/run.ts';
-import { JOURNEYS, levelCost } from '../src/game/tuning.ts';
+import { DETOUR, JOURNEYS, levelCost } from '../src/game/tuning.ts';
 import { play, STYLES, type Style } from '../scripts/bot.ts';
-import { booking, newRun } from './helpers.ts';
+import { booking, fork, newRun, until } from './helpers.ts';
 
 const human = STYLES[0] as Style;
 
@@ -117,21 +117,79 @@ describe('city conditions', () => {
     expect(minutesFor(route, derby) - minutesFor(route, [])).toBeCloseTo(extra);
   });
 
-  it('offer a way round when there is one, and it really goes round', () => {
+  it('only offer two ways when it’s a real choice, and one of them really goes round', () => {
     let offered = 0;
-    for (const condition of CONDITION_LIST.filter((item) => item.districts)) {
-      for (const from of NODES.filter((_, i) => i % 9 === 0)) {
-        for (const to of NODES.filter((_, i) => i % 11 === 0)) {
-          const [direct, detour] = waysBetween(from.id, to.id, [{ id: condition.id, left: 1, since: 0 }]);
-          if (!direct || !detour) continue;
-          offered += 1;
+    let dodged = 0;
+    for (const { id, districts } of CONDITION_LIST.filter((item) => item.districts)) {
+      const active = [{ id, left: 1, since: 0 }];
+      for (const from of NODES.filter((_, i) => i % 5 === 0)) {
+        for (const to of NODES.filter((_, i) => i % 7 === 0)) {
+          const { ways, event, avoided } = waysBetween(from.id, to.id, active);
+          const [through, round] = ways;
           const inTrouble = (route: number[]) =>
-            stretches(route).filter((s) => condition.districts?.includes(s.district)).reduce((sum, s) => sum + s.length, 0);
-          expect(inTrouble(detour.route)).toBeLessThan(inTrouble(direct.route));
+            stretches(route).filter((s) => districts?.includes(s.district)).reduce((sum, s) => sum + s.length, 0);
+          if (avoided) dodged += 1;
+          expect(event !== undefined, 'two ways and something to choose about go together').toBe(ways.length === 2);
+          if (!through || !round) continue;
+          offered += 1;
+          expect(event).toBe(id);
+          expect(inTrouble(round.route)).toBeLessThan(inTrouble(through.route) * 0.6);
+          // As the player sees them. The quiet way is never quicker as well, or there'd be nothing to decide.
+          const longer = Math.round(round.minutes) - Math.round(through.minutes);
+          expect(longer).toBeGreaterThanOrEqual(DETOUR.least);
+          expect(longer).toBeLessThanOrEqual(DETOUR.most);
         }
       }
     }
     expect(offered).toBeGreaterThan(20);
+    expect(dodged).toBeGreaterThan(20);
+  });
+
+  it('don’t ask twice in a day, because there’s only one parade', () => {
+    const run = fork();
+    const { from, to, event } = run.journey;
+    expect(event).toBe('festival');
+    const after = waysBetween(from, to, run.conditions, ['parade']);
+    expect(after.ways).toHaveLength(1);
+    expect(after.event).toBeUndefined();
+  });
+
+  it('leave the parade waiting for whoever goes through it, and nobody else', () => {
+    for (const way of [0, 1]) {
+      const seen = new Set<string>();
+      const counts: number[] = [];
+      for (let seed = 1; seed < 40; seed++) {
+        const run = fork(seed);
+        const most = run.journey.encounters;
+        perform(run, { type: 'start', way });
+        expect(run.phase).toBe('booking');
+        const [offer] = run.market.slots;
+        if (!offer) throw new Error('Nobody about');
+        offer.driver = 'steve';
+        perform(run, { type: 'select', key: offer.key });
+        perform(run, { type: 'offer' });
+        if (run.market.bid) run.market.bid.chance = 1;
+        until(run, () => run.phase === 'pickup');
+        if (run.ride) run.ride.pickup.cancelAt = null;
+        until(run, () => run.phase === 'ride');
+        const before = new Set(run.seen);
+        counts.push(run.ride?.stops.length ?? 0);
+        expect(run.ride?.stops.length).toBeLessThanOrEqual(way === 0 ? most : most - 1);
+        while (run.phase !== 'results') {
+          if (run.phase === 'encounter' && run.encounter) {
+            // Nothing that happens gets in the way of the next thing.
+            Object.assign(run.encounter, { stage: 'result', timer: 0, outcome: { text: '', news: '' } });
+            perform(run, { type: 'continue' });
+          }
+          advance(run, 0.1);
+        }
+        const met = run.seen.filter((id) => !before.has(id));
+        expect(met.includes('parade'), `seed ${seed}, way ${way}`).toBe(way === 0);
+        for (const id of met) seen.add(id);
+      }
+      expect(Math.min(...counts)).toBeGreaterThan(0);
+      expect(seen.size).toBeGreaterThan(5);
+    }
   });
 
   it('leave the first day of a new player’s life alone', () => {

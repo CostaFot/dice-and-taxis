@@ -741,45 +741,10 @@ strong {
   font: 500 14px var(--text);
 }
 
-.ways {
-  display: grid;
-  grid-template-columns: auto 1fr 1fr;
-  align-items: center;
-  gap: 6px;
-}
-
-/* Floated only so that it lines up with the rest: a legend doesn't otherwise. */
-.ways legend {
-  float: left;
-  padding: 0 4px 0 0;
-  font: italic 800 20px/1 var(--display);
-}
-
-.way {
-  position: relative;
-  display: grid;
-  gap: 1px;
-  padding: 6px 10px 7px;
-  border-radius: var(--round);
-  background: var(--card);
-  color: var(--ink);
-  font-size: 14px;
+.which-way {
+  padding-top: 4px;
+  font-size: 15px;
   line-height: 1.1;
-  cursor: pointer;
-}
-
-.way input {
-  position: absolute;
-  opacity: 0;
-}
-
-.way:has(:focus-visible) {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.way.picked {
-  background: var(--field);
 }
 
 .tip {
@@ -1396,7 +1361,7 @@ strong {
   color: var(--on-press);
 }
 
-.choice:active:not(:disabled) :is(.choice-odds, .choice-odds *) {
+.choice:active:not(:disabled) :is(.choice-says, .choice-odds, .choice-odds *) {
   color: inherit;
 }
 
@@ -1407,6 +1372,25 @@ strong {
 .choice-label {
   font-size: 23px;
   line-height: 1;
+}
+
+/* Something to compare them by, at the end where it lines up with the other one. */
+.choice-beside {
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+}
+
+.choice-aside {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  font: italic 800 25px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.choice-says {
+  font-size: 15px;
+  line-height: 1.15;
+  color: var(--ink-2);
 }
 
 .choice-odds {

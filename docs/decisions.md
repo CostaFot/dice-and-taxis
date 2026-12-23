@@ -49,6 +49,13 @@ From Costa's notes on the choices, 23 December 2026.
   three, and two dice never land near either edge. It's the same for a driver saying yes.
 - **It's the real chance, as far as you know.** What a driver's hiding is left out until you've found
   out, because a label that knew would give it away.
+- **One tap picks and does it.** Nothing asks you to confirm, so a new screen ignores you for a third of a
+  second, in case the last tap was a double one.
+- **A choice of way is only offered when it is one.** Going through the parade is quicker, but the parade is
+  waiting for you there. The detour is one to six minutes longer, with no parade and one thing fewer to go
+  wrong. When a way round is as quick, the app takes it and says so. When it's miles out of the way, or
+  you've already met the parade today, it goes through and doesn't ask. That leaves about half the journeys
+  that cross the festival, and none past the football or the harbour, where there's never a sensible detour.
 
 ## How it looks
 
@@ -204,8 +211,8 @@ Nobody has played it for real yet, so expect these to move.
   stretch of road inside an affected district is slower, and an encounter uses the
   conditions of the district the car is in when it happens. Prices and driver supply
   follow the district you're standing in.
-- **Route choice** is one tap. When a district condition is in the way and there's a
-  sensible detour, the player picks "through it" or "round it" before booking.
+- **Route choice** is one tap, before booking, and only when both ways have something going for them.
+  See Choosing.
 - **Odds** are one draw per journey, not one per condition, so events can't pile up. At
   most two ordinary conditions run at once. A rare or legendary one pushes the others out
   for as long as it lasts.

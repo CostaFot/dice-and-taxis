@@ -81,6 +81,24 @@ export function Chance({ of }: { of: number }) {
   return <span className={`chance chance-${how}`}>{CHANCES[how]}</span>;
 }
 
+interface ChoiceProps {
+  label: string;
+  /** What to compare it by, at the end of the line. */
+  aside?: string;
+  disabled?: boolean;
+  onPick: () => void;
+  children?: ReactNode;
+}
+
+/** One thing the player can do. Tapping it is doing it: nothing ever asks them to confirm. */
+export const Choice = ({ label, aside, disabled = false, onPick, children }: ChoiceProps) => (
+  <button type="button" className={aside ? 'choice choice-beside' : 'choice'} disabled={disabled} onClick={onPick}>
+    <span className="choice-label">{label}</span>
+    {children}
+    {aside && <span className="choice-aside">{aside}</span>}
+  </button>
+);
+
 /** One thing worth knowing, said once, at the moment it matters. */
 export const Tip = ({ children }: { children: ReactNode }) => <p className="tip">{children}</p>;
 
@@ -103,7 +121,7 @@ export function Conditions({ run }: { run: Run }) {
             </span>
           </button>
           <div id={`about-${id}`} className="about" popover="auto">
-            <ConditionCard id={id} here={way?.meets.includes(id) === true} news />
+            <ConditionCard id={id} here={way?.meets.includes(id) === true} avoided={run.journey.avoided === id} news />
           </div>
         </li>
       ))}
@@ -286,8 +304,17 @@ export function SecretCard({ who, name, children, wait = 0.15, once }: SecretPro
   );
 }
 
+interface ConditionProps {
+  id: ActiveCondition['id'];
+  here: boolean;
+  /** The app's going round it without having to ask. */
+  avoided: boolean;
+  news: boolean;
+  children?: ReactNode;
+}
+
 /** What's going on in the city and what it does to you. Shorter once the player has read it. */
-export function ConditionCard({ id, here, news, children }: { id: ActiveCondition['id']; here: boolean; news: boolean; children?: ReactNode }) {
+export function ConditionCard({ id, here, avoided, news, children }: ConditionProps) {
   const condition = CONDITIONS[id];
   return (
     <article className={`condition condition-${condition.rarity}`}>
@@ -308,7 +335,7 @@ export function ConditionCard({ id, here, news, children }: { id: ActiveConditio
             ))}
           </ul>
         ) : (
-          <p className="condition-away">You don’t go through it on this one.</p>
+          <p className="condition-away">{avoided ? 'We’re taking you round it this time.' : 'You don’t go through it on this one.'}</p>
         )}
       </div>
       {children}

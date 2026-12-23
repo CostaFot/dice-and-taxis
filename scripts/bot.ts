@@ -75,6 +75,8 @@ export interface Trace {
   cancellations: number;
   encounters: Record<string, number>;
   bands: Record<string, number>;
+  /** Which way, each time there was a choice. */
+  ways: number[];
 }
 
 export function play(run: Run, style: Style): Trace {
@@ -87,6 +89,7 @@ export function play(run: Run, style: Style): Trace {
     cancellations: 0,
     encounters: {},
     bands: {},
+    ways: [],
   };
   const step = 0.1;
   let think = 0;
@@ -97,9 +100,11 @@ export function play(run: Run, style: Style): Trace {
     if (guard > 200_000) throw new Error(`Stuck in ${run.phase}, seed ${run.seed}`);
     switch (run.phase) {
       case 'brief': {
-        const [direct, detour] = run.journey.ways;
-        if (detour && direct && detour.minutes < direct.minutes + 1) perform(run, { type: 'way', way: 1 });
-        perform(run, { type: 'start' });
+        const [through, round] = run.journey.ways;
+        // Something quieter is worth a few minutes, up to a point.
+        const longer = through && round ? Math.round(round.minutes) - Math.round(through.minutes) : 0;
+        perform(run, { type: 'start', way: round && longer <= 3 ? 1 : 0 });
+        if (round) trace.ways.push(run.journey.way);
         trace.seconds += 5;
         think = style.reaction;
         waited = 0;

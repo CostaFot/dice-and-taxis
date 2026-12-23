@@ -9,11 +9,12 @@ import { timeLeft } from '../src/game/time.ts';
 import type { DriverId, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
+import { fork } from '../test/helpers.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, every driver, the photo and the front page on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, every driver, every choice, the photo and the front page on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199.
@@ -130,6 +131,20 @@ async function nerves(page: Page): Promise<void> {
   }
 }
 
+/** A choice of way, for the longest appointment there is and in the last light of the day. */
+async function choices(page: Page): Promise<void> {
+  const crossroads = fork();
+  const words = ({ title, blurb }: (typeof APPOINTMENTS)[number]) => title.length + blurb.length;
+  crossroads.journey.appointment = APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id;
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const index of [1, 4]) {
+      await open(page, { ...crossroads, index });
+      await check(page, `${width}×${height}, which way`);
+    }
+  }
+}
+
 /** Every page of the photo, on every size of phone. */
 async function photo(page: Page): Promise<void> {
   // A clean start, which the app would undo by saving on its way out.
@@ -204,6 +219,7 @@ async function play(page: Page, days: number): Promise<void> {
     else if (screen.startsWith('perks')) await press(page, '.perk');
     // The middle of it is a light show, which a tap anywhere skips.
     else if (screen.startsWith('boot')) await press(page, '.boot-skip, .actions .button');
+    else if (screen === 'brief') await press(page, '.actions .button, .choice');
     else if (screen === 'booking') await press(page, Math.random() < 0.5 ? '.row:not(.row-empty)' : Math.random() < 0.85 ? '.button-offer' : '.ability');
     else await press(page, '.actions .button');
     await sleep(40);
@@ -217,6 +233,7 @@ try {
   await page.size(390, 844);
   await page.go(HOME);
   await nerves(page);
+  await choices(page);
   await cast(page);
   await papers(page);
   await photo(page);

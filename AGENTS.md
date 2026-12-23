@@ -114,7 +114,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
   encounter that `needs` it, a headline in `news`, a sound in `NEWS_SOUNDS`, and something to see on
   the map, in `OUTSIDE` (`outside.ts`). Give it an upside. Look at the map with the whole city in view
-  as well as close up, because there's only room for a few of anything from up there.
+  as well as close up, because there's only room for a few of anything from up there. If it's in some
+  districts and can be worth going round, give it `ways`: what the two buttons say.
 - **A sound:** a function in one of the files in `src/sound/`, then `npm run sounds` to set its level,
   and a line in `cues.ts` for when to play it. Buttons all click by themselves, and one that shouldn't
   has `data-sound`. Make it, don't download it: the repo and the game are public, and the famous ones
@@ -143,6 +144,11 @@ so convert those.
 - **Nobody sees a percentage.** `<Chance of={…} />` draws the label, wherever a chance turns up. It has
   to be the real chance, going by what the player knows. When something's certain, say what happens
   instead of calling it high.
+- **One tap does it.** Use `<Choice>` for each option, with what to expect under its name. No radio
+  buttons and no confirming. The store ignores taps for a moment after the screen changes.
+- **Two ways to go are only offered when it's a real choice.** `waysBetween` in `run.ts` decides, `DETOUR`
+  in `tuning.ts` has the numbers, and `placeStops` makes what the buttons say come true. Everything else
+  goes the better way without asking.
 
 ## Colour
 

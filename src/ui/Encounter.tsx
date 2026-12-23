@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useRef } from 'react';
+import { type CSSProperties, useRef } from 'react';
 import type { Mood } from '../art/kit.tsx';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Windscreen } from '../art/Windscreen.tsx';
@@ -9,10 +9,10 @@ import { Burst, Jolt } from '../fx/Burst.tsx';
 import { ready } from '../game/booking.ts';
 import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../game/ride.ts';
 import { DICE } from '../game/tuning.ts';
-import type { Action, ActiveEncounter, Band, Choice, Outcome, Ride, Roll, Run } from '../game/types.ts';
+import type { ActiveEncounter, Band, Choice as Option, Outcome, Ride, Roll, Run } from '../game/types.ts';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Chance, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
+import { Chance, Choice, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
 import { game } from './store.ts';
 
 const BANDS: Record<Band, string> = { disaster: 'Disaster', rough: 'Rough', fine: 'Fine', brilliant: 'Brilliant' };
@@ -72,15 +72,15 @@ function Track({ roll, shown, extreme, live }: TrackProps) {
 }
 
 /** What an option is sure to cost, so choosing it is a decision and not a guess. */
-function price(option: Choice): string {
+function price(option: Option): string {
   const { minutes = 0, money: change = 0 } = option.certain ?? {};
   const lost = minutes + (option.minutes ?? 0);
   return [option.cost ? money(-option.cost) : '', lost > 0 ? `${lost} min lost` : '', change ? money(change) : ''].filter(Boolean).join(', ');
 }
 
-const HOPE: readonly Choice[] = [{ label: 'Hope for the best' }];
+const HOPE: readonly Option[] = [{ label: 'Hope for the best' }];
 
-function Choices({ run, options }: { run: Run; options: readonly Choice[] | undefined }) {
+function Choices({ run, options }: { run: Run; options: readonly Option[] | undefined }) {
   const d = driver((run.ride as Ride).driver);
   // Nothing's certain with somebody who's still hiding something.
   const knows = run.known.includes(d.id);
@@ -90,8 +90,7 @@ function Choices({ run, options }: { run: Run; options: readonly Choice[] | unde
         const odds = oddsFor(run, options ? i : null);
         const first = price(option);
         return (
-          <button key={option.label} type="button" className="choice" disabled={!canChoose(run, option)} onClick={() => game.act({ type: 'choose', choice: i })}>
-            <span className="choice-label">{fill(option.label, d)}</span>
+          <Choice key={option.label} label={fill(option.label, d)} disabled={!canChoose(run, option)} onPick={() => game.act({ type: 'choose', choice: i })}>
             {odds.trait ? (
               <span className={`choice-odds ${odds.helps ? 'odds-good' : 'odds-bad'}`}>
                 <Icon name={odds.helps ? 'check' : 'cross'} size={16} />
@@ -105,7 +104,7 @@ function Choices({ run, options }: { run: Run; options: readonly Choice[] | unde
                 {first && ` · ${first} first`}
               </span>
             )}
-          </button>
+          </Choice>
         );
       })}
     </div>
@@ -142,14 +141,6 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   const secret = active.revealed ? TRAITS[active.revealed] : null;
   // Coming back to a result shouldn't set it off all over again.
   const live = useRef(active.stage !== 'result');
-  // A second tap meant for a choice shouldn't also dismiss what it led to.
-  const since = useRef(0);
-  useEffect(() => {
-    since.current = performance.now();
-  }, [result]);
-  const act = (action: Action) => {
-    if (performance.now() - since.current > 350) game.act(action);
-  };
   const cause = active.because ? TRAITS[active.because] : null;
 
   return (
@@ -211,11 +202,11 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
         {result && (
           <footer className="actions actions-row">
             {active.roll && !active.rerolled && !active.good && ready(run, 'backseat') && (
-              <button type="button" className="button button-quiet" onClick={() => act({ type: 'ability', ability: 'backseat' })}>
+              <button type="button" className="button button-quiet" onClick={() => game.act({ type: 'ability', ability: 'backseat' })}>
                 <Picture name="backseat" size={24} /> Shout, roll again
               </button>
             )}
-            <button type="button" className="button" onClick={() => act({ type: 'continue' })}>
+            <button type="button" className="button" onClick={() => game.act({ type: 'continue' })}>
               {active.outcome?.stranded ? 'Get out' : 'Carry on'}
             </button>
           </footer>

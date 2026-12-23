@@ -5,7 +5,7 @@ import { TRAITS } from '../content/traits.ts';
 import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
 import { alongRoute, districtAt, junctionAlong, nodeAt } from './city.ts';
 import { between, pick, pickWeighted, whole } from './rng.ts';
-import { conditionsAt, finishJourney, notify, passMinutes, pay, strand } from './run.ts';
+import { conditionsAt, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
 import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD } from './tuning.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import type {
@@ -77,7 +77,7 @@ export function advancePickup(run: Run, seconds: number): void {
   if (ride.pickup.left <= 0) {
     // After a breakdown there's less road left for things to happen on.
     const count = Math.max(1, Math.round(run.journey.encounters * Math.min(1, ride.left / 12)));
-    ride.stops = planStops(run, Math.min(count, run.journey.encounters));
+    ride.stops = placeStops(run.journey, planStops(run, Math.min(count, run.journey.encounters)));
     ride.says = pick(run, driver(ride.driver).idle);
     run.phase = 'ride';
   }
@@ -170,7 +170,11 @@ export function told(item: Encounter, conditions: readonly string[]): Encounter 
 }
 
 function startEncounter(run: Run, ride: Ride): void {
-  const found = pickWeighted(run, ENCOUNTERS, (item) => encounterWeight(run, ride, item));
+  // Whoever chose to go through it gets what was waiting there.
+  const { event, way } = run.journey;
+  const waiting = event && way === 0 ? ENCOUNTERS.filter(({ needs }) => needs?.includes(event)) : [];
+  const weigh = (item: Encounter) => encounterWeight(run, ride, item);
+  const found = pickWeighted(run, waiting, weigh) ?? pickWeighted(run, ENCOUNTERS, weigh);
   if (!found) return;
   const d = driver(ride.driver);
   const tag = found.tags.find((item) => d.says[item]);
