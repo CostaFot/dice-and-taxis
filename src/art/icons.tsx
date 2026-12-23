@@ -55,27 +55,27 @@ const cloud = (fill: string) => <path d="M9 19c-7 0-7-9-1-9 1-7 11-8 13-2 7-1 8 
 const PICTURES: Record<ConditionId | AbilityId | PerkId, ReactNode> = {
   rain: (
     <>
-      {cloud('#C3D3E6')}
-      <path d="M10 23l-2 5M16.5 23l-2 5M23 23l-2 5" stroke="#3F8FE0" strokeWidth={3} />
+      {cloud('#C4D8F5')}
+      <path d="M10 23l-2 5M16.5 23l-2 5M23 23l-2 5" stroke="var(--blue)" strokeWidth={3} />
     </>
   ),
   fog: (
     <>
-      {cloud('#E8ECF1')}
-      <path d="M5 23.5h18M10 28h17" stroke="#8D98AC" strokeWidth={3} />
+      {cloud('#EFEAEC')}
+      <path d="M5 23.5h18M10 28h17" stroke="#A59298" strokeWidth={3} />
     </>
   ),
   festival: (
     <>
-      <path d="M4 20c0-13 24-13 24 0z" fill="#FFC93C" />
-      <path d="M3 20h26v4H3z" fill="#F2A71B" />
+      <path d="M4 20c0-13 24-13 24 0z" fill="var(--cab)" />
+      <path d="M3 20h26v4H3z" fill="var(--cab-deep)" />
       <path d="M13 9.5c0-5 6-5 6 0" />
-      <path d="M9 16q2-4 5-5" stroke="#fff" />
+      <path d="M9 16q2-4 5-5" stroke="#FFF" />
     </>
   ),
   derby: (
     <>
-      <circle cx={16} cy={16} r={12.5} fill="#fff" />
+      <circle cx={16} cy={16} r={12.5} fill="#FFF" />
       <path d="M16 10.5l5 3.7-1.9 5.8h-6.2L11 14.2z" fill={INK} stroke="none" />
       <path d="M16 10.5V4M21 14.2l6-2.5M19.1 20l4 5.5M12.9 20l-4 5.5M11 14.2l-6-2.5" strokeWidth={2} />
     </>
@@ -83,77 +83,77 @@ const PICTURES: Record<ConditionId | AbilityId | PerkId, ReactNode> = {
   strike: (
     <>
       <path d="M16 15v14" strokeWidth={5} />
-      <path d="M16 15v14" stroke="#C98A4B" strokeWidth={2} />
-      <path d="M4 4h24v13H4z" fill="#FF5A47" />
-      <path d="M11 7.5l9 6M20 7.5l-9 6" stroke="#fff" strokeWidth={3} />
+      <path d="M16 15v14" stroke="#D28633" strokeWidth={2} />
+      <path d="M4 4h24v13H4z" fill="var(--flame)" />
+      <path d="M11 7.5l9 6M20 7.5l-9 6" stroke="#FFF" strokeWidth={3} />
     </>
   ),
   zombies: (
     <>
-      <path d="M11 25c0-6-1-8-5-11 1-3 4-2 6 1V6c0-3 4-3 4 0v6-8c0-3 4-3 4 0v8-6c0-3 4-3 4 0v11c0 5-2 6-2 8z" fill="#9CC98A" />
-      <path d="M3 28c2-5 24-5 26 0z" fill="#8A5B34" />
+      <path d="M11 25c0-6-1-8-5-11 1-3 4-2 6 1V6c0-3 4-3 4 0v6-8c0-3 4-3 4 0v8-6c0-3 4-3 4 0v11c0 5-2 6-2 8z" fill="#95CC7F" />
+      <path d="M3 28c2-5 24-5 26 0z" fill="#905826" />
     </>
   ),
   aliens: (
     <>
-      <path d="M11 18l-4 11h18l-4-11z" fill="#D6FF8F" stroke="none" />
-      <path d="M9 13c0-11 14-11 14 0z" fill="#CFF7F1" />
-      <ellipse cx={16} cy={15} rx={13.5} ry={4.8} fill="#B9A0E6" />
-      <path d="M9 15.5v.01M16 16.5v.01M23 15.5v.01" stroke="#FFE27A" strokeWidth={3} />
+      <path d="M11 18l-4 11h18l-4-11z" fill="#E0FF6B" stroke="none" />
+      <path d="M9 13c0-11 14-11 14 0z" fill="#CCFBF1" />
+      <ellipse cx={16} cy={15} rx={13.5} ry={4.8} fill="#C29BFF" />
+      <path d="M9 15.5v.01M16 16.5v.01M23 15.5v.01" stroke="#FFE45C" strokeWidth={3} />
     </>
   ),
   deepOne: (
     <>
       <path d="M10 26C9 18 5 5 17 4c9 0 9 11 2 10-4-1-2-5 0-4" strokeWidth={9} />
-      <path d="M10 26C9 18 5 5 17 4c9 0 9 11 2 10-4-1-2-5 0-4" stroke="#8A5AC2" strokeWidth={4.6} />
-      <path d="M3 26q3-3 6.5 0t6.5 0 6.5 0 6.5 0v3H3z" fill="#5DB7E8" />
+      <path d="M10 26C9 18 5 5 17 4c9 0 9 11 2 10-4-1-2-5 0-4" stroke="#8B46E0" strokeWidth={4.6} />
+      <path d="M3 26q3-3 6.5 0t6.5 0 6.5 0 6.5 0v3H3z" fill="var(--sky)" />
     </>
   ),
   sobStory: (
     <>
-      <circle cx={16} cy={16} r={12.5} fill="#FFD45C" />
+      <circle cx={16} cy={16} r={12.5} fill="var(--cab)" />
       <path d="M8.5 13q2.5-3 5 0M18.5 13q2.5-3 5 0M12 23q4-4 8 0" strokeWidth={2.4} />
-      <path d="M22 15c3 4 3.5 8 .5 8s-3.5-4-.5-8z" fill="#5DB7E8" strokeWidth={2} />
+      <path d="M22 15c3 4 3.5 8 .5 8s-3.5-4-.5-8z" fill="var(--sky)" strokeWidth={2} />
     </>
   ),
   check: (
     <>
       <path d="M21 21l7 7" strokeWidth={6.5} />
-      <path d="M21.5 21.5l6 6" stroke="#FF7A2F" strokeWidth={2.6} />
-      <circle cx={13.5} cy={13.5} r={9.5} fill="#CFF0FA" />
-      <path d="M7.5 13.5q6-7 12 0-6 7-12 0z" fill="#fff" strokeWidth={2} />
+      <path d="M21.5 21.5l6 6" stroke="var(--orange)" strokeWidth={2.6} />
+      <circle cx={13.5} cy={13.5} r={9.5} fill="#CFF3FF" />
+      <path d="M7.5 13.5q6-7 12 0-6 7-12 0z" fill="#FFF" strokeWidth={2} />
       <circle cx={13.5} cy={13.5} r={2.2} fill={INK} stroke="none" />
     </>
   ),
   voucher: (
     <>
-      <path d="M3 9h26v5a3 3 0 0 0 0 5v5H3v-5a3 3 0 0 0 0-5z" fill="#FF8FB8" transform="rotate(-10 16 16)" />
+      <path d="M3 9h26v5a3 3 0 0 0 0 5v5H3v-5a3 3 0 0 0 0-5z" fill="#FF8DB4" transform="rotate(-10 16 16)" />
       <path d="M12 21l8-10M12.5 12.5v.01M20 19.5v.01" strokeWidth={3} />
     </>
   ),
   airplane: (
     <>
-      <path d="M3 18l3-2 6 2 6-6L6 7l3-2 14 3 3-3c3-2 5 0 3 3l-3 3 2 14-3 2-4-11-6 6 1 6-2 2-4-7z" fill="#5CC8F2" />
+      <path d="M3 18l3-2 6 2 6-6L6 7l3-2 14 3 3-3c3-2 5 0 3 3l-3 3 2 14-3 2-4-11-6 6 1 6-2 2-4-7z" fill="var(--sky)" />
     </>
   ),
   backseat: (
     <>
-      <path d="M4 12h6l12-7v22l-12-7H4z" fill="#FF5A47" />
-      <path d="M8 20l2 8h5l-2-7" fill="#fff" />
+      <path d="M4 12h6l12-7v22l-12-7H4z" fill="var(--flame)" />
+      <path d="M8 20l2 8h5l-2-7" fill="#FFF" />
       <path d="M26 12q3 4 0 8" />
     </>
   ),
   savings: (
     <>
       <path d="M16 17v9c0 4-5 4-5 0" />
-      <path d="M3 17C3 1 29 1 29 17c-2-3-6-3-8.5 0-2-3-6-3-9 0-2.5-3-6.5-3-8.5 0z" fill="#35C9B0" />
+      <path d="M3 17C3 1 29 1 29 17c-2-3-6-3-8.5 0-2-3-6-3-9 0-2.5-3-6.5-3-8.5 0z" fill="var(--teal)" />
       <path d="M16 5V3" />
     </>
   ),
   early: (
     <>
       <path d="M5 8l5-4M27 8l-5-4M8 26l-2 3M24 26l2 3" strokeWidth={3} />
-      <circle cx={16} cy={17} r={10.5} fill="#fff" />
+      <circle cx={16} cy={17} r={10.5} fill="#FFF" />
       <path d="M16 11v6l4 3" />
     </>
   ),
@@ -165,34 +165,34 @@ const PICTURES: Record<ConditionId | AbilityId | PerkId, ReactNode> = {
   ),
   insurance: (
     <>
-      <path d="M16 3l11 4v8c0 7-5 11-11 14C10 26 5 22 5 15V7z" fill="#5B8DEF" />
-      <path d="M11 16l4 4 7-8" stroke="#fff" strokeWidth={3.4} />
+      <path d="M16 3l11 4v8c0 7-5 11-11 14C10 26 5 22 5 15V7z" fill="#2E8BFF" />
+      <path d="M11 16l4 4 7-8" stroke="#FFF" strokeWidth={3.4} />
     </>
   ),
   shameless: (
     <>
-      <path d="M4 8c8 3 16 3 24 0 1 12-4 18-12 20C8 26 3 20 4 8z" fill="#FFC93C" />
+      <path d="M4 8c8 3 16 3 24 0 1 12-4 18-12 20C8 26 3 20 4 8z" fill="var(--cab)" />
       <path d="M9 15q2.5-3 5 0M18 15q2.5-3 5 0" />
-      <path d="M10 19h12c-1 5-4 6-6 6s-5-1-6-6z" fill="#8E2437" />
+      <path d="M10 19h12c-1 5-4 6-6 6s-5-1-6-6z" fill="var(--maroon)" />
     </>
   ),
   priority: (
     <>
-      <path d="M4 25L3 9l7 6 6-10 6 10 7-6-1 16z" fill="#FFC93C" />
+      <path d="M4 25L3 9l7 6 6-10 6 10 7-6-1 16z" fill="var(--cab)" />
       <path d="M4 25h24" />
-      <circle cx={16} cy={19} r={2.4} fill="#FF4F81" strokeWidth={1.8} />
+      <circle cx={16} cy={19} r={2.4} fill="var(--pink)" strokeWidth={1.8} />
     </>
   ),
   refresher: (
     <>
       <path d="M26 14A11 11 0 0 0 6 11M6 18a11 11 0 0 0 20 3" strokeWidth={7} />
-      <path d="M26 14A11 11 0 0 0 6 11M6 18a11 11 0 0 0 20 3" stroke="#3FCF7F" strokeWidth={3} />
-      <path d="M3 5l1 9 8-3zM29 27l-1-9-8 3z" fill="#3FCF7F" />
+      <path d="M26 14A11 11 0 0 0 6 11M6 18a11 11 0 0 0 20 3" stroke="var(--go)" strokeWidth={3} />
+      <path d="M3 5l1 9 8-3zM29 27l-1-9-8 3z" fill="var(--go)" />
     </>
   ),
   excuse: (
     <>
-      <path d="M4 5h24v16H15l-7 7v-7H4z" fill="#fff" />
+      <path d="M4 5h24v16H15l-7 7v-7H4z" fill="#FFF" />
       <path d="M9 11h14M9 15.5h9" strokeWidth={2.4} />
     </>
   ),

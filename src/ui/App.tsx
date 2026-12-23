@@ -33,22 +33,20 @@ function Screen({ save, run, screen, finished }: State) {
   }
 }
 
-const TOP = { day: '#eef2e8', dusk: '#f3d9c9', night: '#262b47' };
+/** The phone's own status bar takes the colour of whatever is at the top of the screen. */
+const STRIP = '#1c060d';
+const FIELD = { day: '#ffd60a', dusk: '#ff5a92', night: '#2b0d1f' };
 
 export function App() {
   const state = useStore();
   const { run, screen } = state;
   const light = screen === 'day' && run ? lightFor(run) : 'day';
-  const { phase } = run ?? {};
-  // The phone's own status bar takes the colour of whatever is at the top of the screen.
-  let top = TOP[light];
-  if (screen === 'over' || screen === 'broken' || (screen === 'day' && phase === 'results')) top = light === 'night' ? '#16231f' : '#ffffff';
-  else if (screen === 'day' && phase === 'encounter') top = '#2a2740';
+  const top = screen === 'day' || screen === 'over' ? STRIP : FIELD[light];
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', top);
   }, [top]);
   return (
-    <div className={`app app-${light === 'night' ? 'dark' : 'light'}`}>
+    <div className={`app app-${light}`}>
       <main className="phone">
         <Boundary key={screen}>
           <Screen {...state} />

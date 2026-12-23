@@ -89,12 +89,13 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   const [picking, setPicking] = useState(false);
   if (picking && owed > 0) return <PerkPicker save={save} />;
   return (
+    <>
+    <header className="top results-top">
+      <Pips run={run} />
+      <strong>{count(kept, 'appointment')} kept</strong>
+    </header>
     <Sheet name="over" className="sheet-page">
       <div className="scroll">
-        <header className="results-top">
-          <Pips run={run} />
-          <span>{count(kept, 'appointment')} kept</span>
-        </header>
         <div className="over-top">
           {last && <Portrait id={last} mood={run.ending === 'complete' ? 'good' : 'bad'} className="portrait-big" />}
           <div>
@@ -129,5 +130,6 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
         </button>
       </footer>
     </Sheet>
+    </>
   );
 }

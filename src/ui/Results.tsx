@@ -34,14 +34,17 @@ export function Results({ run }: { run: Run }) {
   const over = run.misses >= run.loadout.lives || run.index >= JOURNEYS - 1;
   const strikes = run.loadout.lives - run.misses;
   return (
+    <>
+    <header className="top results-top">
+      <Pips run={run} />
+      <strong>{money(run.money)}</strong>
+    </header>
     <Sheet name="results" className="sheet-page">
       <div className="scroll">
-        <header className="results-top">
-          <Pips run={run} />
-          <strong>{money(run.money)}</strong>
-        </header>
-        <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'}>{result.onTime ? 'On time' : 'Missed it'}</div>
-        <h1>{went.title}</h1>
+        <div className="results-title">
+          <h1>{went.title}</h1>
+          <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'}>{result.onTime ? 'On time' : 'Missed it'}</div>
+        </div>
         <p className="results-stars">
           <Stars n={result.stars} size={26} />
           <span>{verdict(result)}</span>
@@ -77,6 +80,7 @@ export function Results({ run }: { run: Run }) {
                     <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}
                     {(item.minutes !== 0 || item.money !== 0) && (
                       <small>
+                        {' '}
                         {[
                           item.minutes > 0 ? `${item.minutes} min lost` : item.minutes < 0 ? `${-item.minutes} min saved` : '',
                           item.money > 0 ? `+${money(item.money)}` : item.money < 0 ? money(item.money) : '',
@@ -122,5 +126,6 @@ export function Results({ run }: { run: Run }) {
         </button>
       </footer>
     </Sheet>
+    </>
   );
 }

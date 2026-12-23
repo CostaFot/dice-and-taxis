@@ -24,7 +24,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
   return (
     <button
       type="button"
-      className={`row ${selected ? 'row-on' : ''} ${offer.says ? 'row-says' : ''}`}
+      className={`row ${selected ? 'picked' : ''} ${offer.says ? 'row-says' : ''}`}
       aria-pressed={selected}
       disabled={run.market.bid !== null && !pending}
       onClick={() => game.act({ type: 'select', key: offer.key })}
@@ -82,7 +82,7 @@ interface AbilityProps {
 
 function Ability({ icon, label, badge, wait, on, ...button }: AbilityProps) {
   return (
-    <button type="button" className={on ? 'ability ability-on' : 'ability'} {...button}>
+    <button type="button" className={on ? 'ability picked' : 'ability'} {...button}>
       <span className="ability-icon">
         {icon}
         {badge && <small>{badge}</small>}
@@ -227,7 +227,7 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
         <Toast notice={run.notice} />
       </MapStage>
       <Sheet name="booking">
-        <header className="trip">
+        <header className="trip meter">
           <div>
             <h1>{appointment(journey.appointment).title}</h1>
             <p className="trip-by">by {time(journey.deadline)}</p>

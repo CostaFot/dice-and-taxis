@@ -44,7 +44,7 @@ function Traffic() {
           <animateMotion dur={`${seconds}s`} repeatCount="indefinite" rotate="auto" path={d} />
           <rect x={-21} y={-12} width={42} height={24} rx={8} fill={driver(id).car} />
           <path d="M6-10c6 3 6 17 0 20zM-12-9c-3 4-3 14 0 18z" fill="#fff" strokeWidth={2.4} />
-          <rect x={-8} y={-4} width={8} height={8} rx={1.5} fill="#FFD02E" strokeWidth={2} />
+          <rect x={-8} y={-4} width={8} height={8} rx={1.5} fill="var(--cab)" strokeWidth={2} />
         </g>
       ))}
     </g>

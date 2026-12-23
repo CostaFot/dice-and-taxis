@@ -106,8 +106,8 @@ export function TopBar({ run, onHome, urgent, paused }: { run: Run; onHome: () =
   const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled';
   return (
     <header className="top">
-      <button type="button" className="pill pill-home" onClick={onHome} aria-label="Pause and go to the home screen">
-        <Icon name="back" size={18} />
+      <button type="button" className="pill-home" onClick={onHome} aria-label="Pause and go to the home screen">
+        <Icon name="back" size={22} />
       </button>
       <span className={`pill pill-clock ${urgent ? 'pill-urgent' : ''} ${paused ? 'pill-paused' : ''}`} role="timer">
         {paused && <Picture name="airplane" size={18} />}

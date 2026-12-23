@@ -12,7 +12,9 @@ import { CONDITIONS } from './content/conditions.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
 import type { ConditionId, DriverId, SceneId } from './game/types.ts';
-import '@fontsource-variable/overpass';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800-italic.css';
+import './styles/palette.css';
 import './styles/art.css';
 import './styles/map.css';
 
@@ -41,7 +43,7 @@ function Maps() {
           <CityMap view={view} shape={shape} light={time} conditions={conditions.map((id) => ({ id, left: 1, since: 0 }))} place={{ ...nodeAt(to), name: 'Somewhere' }}>
             <Route route={route} k={k} kind="main" />
             <Route route={findRoute(nodeNear(300, 300), from)} k={k} kind="pickup" />
-            <CarMarker {...nodeAt(nodeNear(300, 300))} k={k} color="#B6E334" angle={30} />
+            <CarMarker {...nodeAt(nodeNear(300, 300))} k={k} color="#C4F000" angle={30} />
             <YouMarker {...nodeAt(from)} k={k} />
           </CityMap>
         </div>
@@ -76,7 +78,7 @@ function Icons() {
 
 function Gallery() {
   return (
-    <main style={{ font: '14px system-ui', padding: 16, background: '#fff', color: '#1C1B2E' }}>
+    <main style={{ font: '14px system-ui', padding: 16, background: '#fff', color: '#240A12' }}>
       <style>{`.portrait{border-radius:14px}
         .row{display:flex;flex-wrap:wrap;gap:12px}.big .portrait{width:132px}.small .portrait{width:52px;border-radius:50%}`}</style>
       {(!only || only === 'portraits') && (

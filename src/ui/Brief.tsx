@@ -24,15 +24,15 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
       </MapStage>
       <Sheet name="brief">
         <div className="scroll">
-          <p className="over">
-            Appointment {run.index + 1} of {JOURNEYS}
+          <p className="where">
+            <Icon name="pin" size={15} /> {going.place}, {DISTRICTS[district].name}
+            <span>
+              {run.index + 1} of {JOURNEYS}
+            </span>
           </p>
           <h1>{going.title}</h1>
-          <p className="where">
-            <Icon name="pin" size={16} /> {going.place}, {DISTRICTS[district].name}
-          </p>
           <p className="lead">{going.blurb}</p>
-          <dl className="facts">
+          <dl className="facts meter">
             <div>
               <dt>Be there by</dt>
               <dd>{time(journey.deadline)}</dd>
@@ -59,7 +59,7 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
               {journey.ways.map((option, i) => {
                 const local = option.meets.some((id) => CONDITIONS[id].districts);
                 return (
-                  <label key={i} className={i === journey.way ? 'way way-on' : 'way'}>
+                  <label key={i} className={i === journey.way ? 'way picked' : 'way'}>
                     <input type="radio" name="way" checked={i === journey.way} onChange={() => game.act({ type: 'way', way: i })} />
                     <strong>{i === 0 ? 'Straight through' : local ? 'Mostly round it' : 'Round it'}</strong>
                     <span>{Math.round(option.minutes)} min</span>
@@ -78,8 +78,8 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
         <footer className="actions">
           <button type="button" className="button" onClick={() => game.act({ type: 'start' })}>
             Find a ride
+            <small>The clock starts when you press this</small>
           </button>
-          <p className="small center">The clock starts when you press this.</p>
         </footer>
       </Sheet>
     </>

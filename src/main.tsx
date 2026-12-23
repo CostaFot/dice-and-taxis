@@ -1,7 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/overpass';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800-italic.css';
+import '@fontsource/barlow-semi-condensed/500.css';
+import '@fontsource/barlow-semi-condensed/700.css';
 import '@fontsource-variable/shantell-sans';
+import './styles/palette.css';
 import './styles/art.css';
 import './styles/map.css';
 import './styles/app.css';

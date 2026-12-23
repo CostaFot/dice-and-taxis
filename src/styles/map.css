@@ -1,40 +1,7 @@
-/* The city map. Colours follow the time of day, not the app's own theme. */
+/* The city map. Its colours are in palette.css. */
 
 .map {
   display: block;
-  --land: #eef2e8;
-  --hue: 13%;
-  --edge: #d3dacb;
-  --road: #ffffff;
-  --road-major: #ffe7a8;
-  --water: #a5daf2;
-  --park: #bfe3ad;
-  --label: #5b6b62;
-  --label-halo: #f4f7f0;
-}
-
-.map-dusk {
-  --land: #f3d9c9;
-  --hue: 16%;
-  --edge: #d9ae9f;
-  --road: #fff1e6;
-  --road-major: #ffc98a;
-  --water: #9fa6d6;
-  --park: #cdbf8c;
-  --label: #7c4f52;
-  --label-halo: #f8e4d8;
-}
-
-.map-night {
-  --land: #262b47;
-  --hue: 11%;
-  --edge: #1b1f36;
-  --road: #474e78;
-  --road-major: #6b6aa3;
-  --water: #1c3c66;
-  --park: #28504e;
-  --label: #a9b2de;
-  --label-halo: #262b47;
 }
 
 .map-land {
@@ -46,28 +13,28 @@
 }
 
 .map-muchHonking {
-  --tint: #ff8a3d;
+  --tint: var(--orange);
 }
 .map-contraflow {
-  --tint: #3f7de0;
+  --tint: var(--blue);
 }
 .map-oldToll {
-  --tint: #e0542f;
+  --tint: var(--flame);
 }
 .map-extraTime {
-  --tint: #45b34a;
+  --tint: var(--go);
 }
 .map-laybyOnSea {
-  --tint: #16a5b8;
+  --tint: var(--teal);
 }
 .map-upperIdling {
-  --tint: #8a6be0;
+  --tint: var(--violet);
 }
 .map-hardShoulder {
-  --tint: #7d7262;
+  --tint: var(--tarmac);
 }
 .map-culDeSac {
-  --tint: #b7c93a;
+  --tint: var(--lime);
 }
 
 .map-park {
@@ -102,16 +69,16 @@
 }
 
 .map-busy {
-  opacity: 0.32;
+  opacity: 0.36;
 }
 .map-busy-festival {
-  fill: #ff4f81;
+  fill: var(--pink-deep);
 }
 .map-busy-derby {
-  fill: #2f6bff;
+  fill: var(--blue);
 }
 .map-busy-deepOne {
-  fill: #7b2ff0;
+  fill: var(--violet);
 }
 
 .map-label {
@@ -120,14 +87,34 @@
   stroke-width: 0.3em;
   stroke-linejoin: round;
   paint-order: stroke;
-  font: 800 var(--name) 'Overpass Variable', sans-serif;
-  letter-spacing: 0.08em;
+  font: 700 var(--name) var(--display);
+  letter-spacing: 0.09em;
   text-anchor: middle;
 }
 
+/* The name over the pin. */
+.map-tag {
+  font: 700 15px var(--display);
+  text-anchor: middle;
+  fill: var(--route);
+  stroke: var(--route-edge);
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.map-night .map-tag {
+  fill: #fff1d9;
+}
+
 .map-fog {
-  fill: #eef1f4;
-  opacity: 0.5;
+  fill: #fff4ee;
+  opacity: 0.55;
+}
+
+.map-night .map-fog {
+  fill: #b58ca3;
+  opacity: 0.34;
 }
 
 .map-camera {
@@ -145,48 +132,28 @@
   opacity: 0;
 }
 
-.map-night .map-fog {
-  fill: #8e97bb;
-  opacity: 0.34;
-}
-
-.route-main .route-edge {
-  stroke: #ffffff;
+.route-main .route-edge,
+.route-other .route-edge {
+  stroke: var(--route-edge);
 }
 .route-main .route-line {
-  stroke: #1c1b2e;
+  stroke: var(--route);
 }
 .route-pickup .route-edge {
   stroke: transparent;
 }
 .route-pickup .route-line {
-  stroke: #2f6bff;
+  stroke: var(--route-pickup);
   stroke-dasharray: 1 12;
 }
 .route-done {
-  stroke: #a9b0bf;
-}
-.map-night .route-done {
-  stroke: #6a6f9c;
+  stroke: var(--route-done);
 }
 .route-other .route-edge {
-  stroke: #ffffff;
   opacity: 0.7;
 }
 .route-other .route-line {
-  stroke: #8d95a8;
-}
-.map-night .route-main .route-edge {
-  stroke: #1c1b2e;
-}
-.map-night .route-main .route-line {
-  stroke: #ffd564;
-}
-.map-night .route-pickup .route-line {
-  stroke: #7fb4ff;
-}
-.map-night .route-other .route-edge {
-  stroke: #1c1b2e;
+  stroke: var(--route-other);
 }
 
 .you-pulse {

@@ -8,7 +8,7 @@ import { lightFor } from './format.ts';
 import { useShape } from './hooks.ts';
 
 /** What the top bar and the sheet cover, plus a little air. */
-const INSET = { top: 52, bottom: 36, sides: 22 };
+const INSET = { top: 54, bottom: 16, sides: 20 };
 /** Map units across the screen while following a car. */
 const CLOSE_UP = 470;
 

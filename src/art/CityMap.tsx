@@ -125,12 +125,12 @@ const Landmarks = () => (
   <Ink width={5}>
     <g transform={`translate(${STADIUM.x} ${STADIUM.y - 4})`}>
       <ellipse cx={0} cy={0} rx={46} ry={32} fill="#fff" />
-      <ellipse cx={0} cy={0} rx={29} ry={18} fill="#7CC86B" />
+      <ellipse cx={0} cy={0} rx={29} ry={18} fill="#4CC94A" />
       <path d="M0-18v36" stroke="#fff" strokeWidth={3} />
       <circle r={6} stroke="#fff" strokeWidth={3} />
     </g>
     <g transform={`translate(${AIRPORT.x} ${AIRPORT.y}) rotate(-24)`}>
-      <path d="M-52-9h104v18H-52z" fill="#9BA3B7" />
+      <path d="M-52-9h104v18H-52z" fill="var(--steel)" />
       <path d="M-40 0h80" stroke="#fff" strokeWidth={3} strokeDasharray="10 8" />
       <path d="M-22-34c-3-3-2-7 2-7l12 7h22l-14-18h10l20 18h10c8 0 8 9 0 9H-6z" fill="#fff" strokeWidth={4} />
     </g>
@@ -204,9 +204,9 @@ export function CityMap({
         <City conditions={key} unnamed={place ? covered(place, scale) : ''} />
       </g>
       {key.includes('fog') && <rect width={shape.width} height={shape.height} className="map-fog" />}
-      {key.includes('zombies') && <rect width={shape.width} height={shape.height} fill="#7FBF3F" opacity={0.16} />}
+      {key.includes('zombies') && <rect width={shape.width} height={shape.height} fill="var(--lime)" opacity={0.16} />}
       {key.includes('rain') && (
-        <g className="rain" stroke="#4E7FB8" strokeWidth={1.6} strokeLinecap="round" opacity={0.45}>
+        <g className="rain" stroke="var(--blue)" strokeWidth={1.6} strokeLinecap="round" opacity={0.45}>
           {Array.from({ length: 60 }, (_, i) => {
             const x = (i * 83) % 460;
             const y = (i * 137) % 640;
@@ -230,7 +230,7 @@ export function CarMarker({ x, y, angle = 0, color, k, chosen }: Point & { angle
       <g fill="none" stroke={INK} strokeWidth={2.2} strokeLinejoin="round">
         <rect x={-14} y={-8} width={28} height={16} rx={5.5} fill={color} />
         <path d="M4-6.5c4 2 4 11 0 13zM-8-6c-2 3-2 9 0 12z" fill="#fff" strokeWidth={1.6} />
-        <rect x={-5} y={-2.5} width={5} height={5} rx={1} fill="#FFD02E" strokeWidth={1.4} />
+        <rect x={-5} y={-2.5} width={5} height={5} rx={1} fill="var(--cab)" strokeWidth={1.4} />
       </g>
     </g>
   );
@@ -240,7 +240,7 @@ function PinMarker({ place: { x, y, name }, k }: { place: Place; k: number }) {
   return (
     <g style={{ transform: `translate(${x}px, ${y}px) scale(${k})` }}>
       <ellipse cx={0} cy={1} rx={8} ry={3.5} fill={INK} opacity={0.25} />
-      <path d="M0 0c-9-11-14-17-14-24a14 14 0 0 1 28 0c0 7-5 13-14 24z" fill="#FF4F81" stroke={INK} strokeWidth={2.6} strokeLinejoin="round" />
+      <path d="M0 0c-9-11-14-17-14-24a14 14 0 0 1 28 0c0 7-5 13-14 24z" fill="var(--pin)" stroke={INK} strokeWidth={2.6} strokeLinejoin="round" />
       <circle cx={0} cy={-24} r={5} fill="#fff" stroke={INK} strokeWidth={2.2} />
       <text className="map-tag" y={-46}>
         {name}
@@ -252,8 +252,8 @@ function PinMarker({ place: { x, y, name }, k }: { place: Place; k: number }) {
 export function YouMarker({ x, y, k }: Point & { k: number }) {
   return (
     <g style={{ transform: `translate(${x}px, ${y}px) scale(${k})` }}>
-      <circle className="you-pulse" r={18} fill="#2F6BFF" />
-      <circle r={8} fill="#2F6BFF" stroke="#fff" strokeWidth={3.2} />
+      <circle className="you-pulse" r={18} fill="var(--blue)" />
+      <circle r={8} fill="var(--blue)" stroke="#fff" strokeWidth={3.2} />
     </g>
   );
 }
