@@ -12,7 +12,6 @@ import type { Measured } from './render.ts';
  * npm run sounds -- airhorn music       just these, or just these folders
  * npm run sounds -- --save=folder       keeps them, as WAVs
  */
-const PORT = 5198;
 const LEVELS = 'src/sound/levels.ts';
 
 /** How loud each kind of sound should be, in LUFS over its loudest 0.4 seconds. */
@@ -30,10 +29,11 @@ const flags = process.argv.slice(2);
 const folder = flags.find((flag) => flag.startsWith('--save='))?.slice(7);
 const wanted = flags.filter((flag) => !flag.startsWith('--'));
 
-const server = await createServer({ server: { port: PORT, strictPort: true, hmr: false }, logLevel: 'warn' });
+// Whichever port's free, because there's usually something else running.
+const server = await createServer({ server: { port: 5210, hmr: false }, logLevel: 'warn' });
 await server.listen();
 const page = await browser();
-await page.go(`http://localhost:${PORT}/`);
+await page.go(server.resolvedUrls?.local[0] ?? 'http://localhost:5210/');
 const all = await page.ask<string[]>(`import('/scripts/render.ts').then((it) => it.names())`);
 const list = wanted.length > 0 ? all.filter((id) => wanted.some((want) => id === want || id.startsWith(`${want}/`) || id.endsWith(`/${want}`))) : all;
 if (folder) mkdirSync(folder, { recursive: true });

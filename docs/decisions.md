@@ -56,6 +56,25 @@ either.
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
 
+## How it sounds
+
+Costa asked for a meme soundboard, and his brother for "ding ding ding, level up".
+
+- **Everything's made in code,** like the drawings. The famous meme sounds nearly all belong to
+  somebody, and this is a public game in a public repo. So there's an airhorn, a sad trombone, a
+  whoopee cushion and a metal pipe, and they're all ours. The tunes are ours or over a century old.
+- **It's silent until you say otherwise.** There are two ways into the first day: "Where to?", with
+  sound, and a smaller "where to?", without. The mute is in the top right corner of every screen,
+  because this gets played on buses. The music has its own button on the home screen.
+- **On an iPhone the switch on the side mutes it too,** and other people's music carries on
+  underneath. Both are what a web page gets unless it asks for something else, so it doesn't ask.
+- **The drivers don't say words.** They mumble the line on the screen in their own voice, letter by
+  letter. Words would need recording, and a joke read aloud before you've read it is spoiled.
+- **The hold music tells the time.** It hurries as you run out of it, and turns into In the Hall of
+  the Mountain King when it's nearly gone. Every driver has their own radio, which you hear coming.
+- **Phones that can buzz do, on a few things only:** a yes, a no, the dice landing, a bad result, a
+  level. The mute leaves that alone, and reduced motion turns it off. iPhones don't let a page buzz.
+
 ## How hard it is
 
 Measured with `npm run simulate`, which plays thousands of days with bots that only see what

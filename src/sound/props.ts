@@ -129,10 +129,10 @@ export function crowd(
 /** Two hands, each. */
 export function applause(k: Kit, t: number, people: number, seconds: number, loud: number): void {
   for (let i = 0; i < people; i++) {
-    const gap = between(0.19, 0.27);
+    const gap = 0.266 * between(0.85, 1.15);
     const hits: [number, number][] = [];
-    for (let at = between(0.02, gap); at < seconds; at += gap * between(0.93, 1.07)) hits.push([at, loud * between(0.6, 1) * Math.min(1, (seconds - at) * 3)]);
-    hiss(k, t, { vol: knocks(hits, 0.045), pass: [['peaking', between(900, 2100), 1.8, 14], ['highpass', 500], ['lowpass', 5200]] });
+    for (let at = between(0.02, gap); at < seconds; at += gap * between(0.83, 1.17)) hits.push([at, loud * between(0.5, 1) * Math.min(1, (seconds - at) * 3)]);
+    hiss(k, t, { vol: knocks(hits, 0.033), pass: [['peaking', between(660, 2890), 0.5, 16], ['highpass', 506], ['lowpass', 4360]] });
   }
 }
 

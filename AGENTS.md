@@ -20,14 +20,15 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
 | `npm run screens` | Every driver on five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps or gets cut short. Needs Chromium and about four minutes |
+| `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and about ten seconds |
 | `npm run build` | Typecheck, then build to `dist/` |
 
 For looking at rare things while developing:
 
 - `/?city=aliens,rain` starts days with those conditions, and `/?seed=7` repeats a day. Both
   apply when a day starts, so finish or forget the current one first.
-- `/gallery.html` has every drawing on one page. `?only=portraits`, `scenes`, `icons` or `map`
-  narrows it, `&scene=police,van` picks scenes, `&light=dusk` or `night` changes the time and
+- `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
+  `scenes`, `icons`, `map` or `sounds` narrows it, `&scene=police,van` picks scenes, `&light=dusk` or `night` changes the time and
   `&city=rain` the weather. It isn't part of the build.
 
 ## Hosting
@@ -61,7 +62,14 @@ pull request (Costa, 23 December 2026).
   rules change the copy, and saves it to the phone.
 - `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `map.css` and
   `art.css` the drawings.
-- `scripts/`: the bots and the simulator, and the check that looks at the screens.
+- `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
+  - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
+  - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
+    `cast.ts` and `speech.ts` how the drivers talk, `tunes.ts` the hold music and every car radio.
+  - `cues.ts` decides what to play by comparing the game now with a moment ago, and `desk.ts` plays
+    it. The rules don't know there's any sound, and nothing else in the app should make any.
+- `scripts/`: the bots and the simulator, and the checks that look at the screens and listen to the
+  sounds.
 
 Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types are erasable
 (no enums, no parameter properties).
@@ -69,12 +77,17 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 ## Adding things
 
 - **A driver:** its id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
-  `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one.
+  `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
+  a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
 - **An encounter:** an entry in `encounters.ts`. `needs` ties it to a condition, `districts` to a
   place, `onlyTrait` to a driver, and `specials` is where a trait beats the dice. Reuse a scene or
-  add one to `scenes.tsx` and `SceneId`.
+  add one to `scenes.tsx` and `SceneId`, with a second or two of sound in `sound/scenes.ts`. Without
+  one it gets a surprised pizzicato.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, and
-  an encounter that `needs` it. Give it an upside.
+  an encounter that `needs` it, and a sound in `NEWS_SOUNDS`. Give it an upside.
+- **A sound:** a function in one of the files above, then `npm run sounds` to set its level. Whoever
+  asks for it does so in `cues.ts`. Make it, don't download it: the repo and the game are public, and
+  the famous ones belong to somebody.
 - **An appointment:** an entry in `appointments.ts`. `tier` is which journey of the day it can be, 0 to 4.
 
 `npm test` catches the usual slips: text too long for a phone, a blank left in a sentence, a

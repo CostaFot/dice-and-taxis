@@ -50,24 +50,26 @@ const roadworks: Sound = (k, t) => {
   return 1.95;
 };
 
-/** Flat, nasal and furious. */
-const HONK: Wave = Array.from({ length: 30 }, (_, i) => 1 / (i + 1) ** 0.09);
+/** What comes out of a goose, a gull and a cow before it's been through the front end. */
+const THROAT: Wave = Array.from({ length: 30 }, (_, i) => 1 / (i + 1));
+const HONK: Wave = Array.from({ length: 30 }, (_, i) => 1 / (i + 1) ** 0.02);
+const COW: Wave = Array.from({ length: 30 }, (_, i) => 1 / (i + 1) ** 1.35);
 
 function goose(k: Kit, t: number, hz: number, loud: number): void {
-  const seconds = between(0.15, 0.21);
+  const seconds = between(0.19, 0.24);
   mouth(k, t, {
-    hz: [[0, hz * 0.85], [seconds * 0.2, hz], [seconds * 0.6, hz * 1.21], [seconds, hz * 0.9]],
+    hz: [[0, hz * 0.85], [seconds * 0.2, hz], [seconds * 0.6, hz * 1.1], [seconds, hz * 0.62]],
     vol: [[0.012, loud], [seconds * 0.7, loud * 0.8], [seconds, 0]],
-    says: [[0, 'u'], [seconds, 'a']],
-    size: 1.03,
-    breath: 0.22,
-    shake: 2,
-    wave: HONK,
+    says: [[0, 'o'], [seconds, 'e']],
+    size: 0.72,
+    breath: 0.5,
+    shake: 1.2,
+    wave: THROAT,
   });
 }
 
 const geese: Sound = (k, t) => {
-  for (const [at, hz, loud] of [[0, 445, 0.9], [0.3, 360, 0.7], [0.52, 520, 0.8], [0.84, 400, 0.7], [0.98, 590, 0.5], [1.22, 330, 0.8], [1.42, 470, 0.9]] as const) goose(k, t + at, about(hz), loud * 0.7);
+  for (const [at, hz, loud] of [[0, 260, 0.9], [0.34, 390, 0.8], [0.58, 185, 0.9], [0.95, 310, 0.8], [1.2, 400, 0.6], [1.38, 230, 0.9]] as const) goose(k, t + at, about(hz), loud * 0.7);
   return 1.65;
 };
 
@@ -96,17 +98,25 @@ const noise: Sound = (k, t) => {
   return 1.6;
 };
 
-export function moo(k: Kit, t: number, loud: number): void {
-  mouth(k, t, { hz: [[0, 145], [0.2, 185], [0.75, 172], [1.1, 118]], vol: [[0.12, loud], [0.8, loud * 0.9], [1.1, 0]], says: [[0, 'm'], [0.22, 'u'], [0.5, 'o'], [1, 'u']], size: 1.2, wobble: [5, 0.25], breath: 0.1 });
+function moo(k: Kit, t: number, loud: number): void {
+  const seconds = 1.35;
+  mouth(k, t, {
+    hz: [[0, 139], [seconds * 0.56, 197], [seconds, 98]],
+    vol: [[0.12, loud], [seconds * 0.75, loud * 0.9], [seconds, 0]],
+    says: [[0, 'er'], [seconds * 0.56, 'u'], [seconds, 'a']],
+    size: 1.23,
+    breath: 0.03,
+    wave: COW,
+  });
 }
 
 const field: Sound = (k, t) => {
-  for (const [at, hard] of [[0, 0.8], [0.2, 0.6], [0.42, 0.9]] as const) {
-    thud(k, t + at, hard, 95);
-    tone(k, t + at, { wave: [1, 0.5, 0.3], hz: [[0, 210], [0.2, 330]], wobble: [17, 2], vol: [[0.004, hard * 0.35], [0.22, 0]] });
+  for (const [at, hard] of [[0, 0.5], [0.2, 0.35], [0.42, 0.55]] as const) {
+    thud(k, t + at, hard, 110);
+    tone(k, t + at, { wave: [1, 0.5, 0.3], hz: [[0, 210], [0.2, 330]], wobble: [17, 2], vol: [[0.004, hard * 0.5], [0.22, 0]] });
   }
-  moo(k, t + 0.75, 0.9);
-  return 1.95;
+  moo(k, t + 0.72, 1.4);
+  return 2.1;
 };
 
 const lid = (k: Kit, t: number, hz: number, loud: number) => {
@@ -327,19 +337,21 @@ const oneWay: Sound = (k, t) => {
   return 1.65;
 };
 
+/** Mine. Mine. Mine. */
 const gull: Sound = (k, t) => {
-  const cry = (at: number, seconds: number, hz: number, loud: number) =>
+  for (const [at, hz, loud] of [[0, 1640, 0.8], [0.31, 1560, 0.8], [0.6, 1590, 0.75], [0.87, 1500, 0.7], [1.12, 1460, 0.65], [1.36, 1390, 0.55]] as const) {
+    const seconds = about(0.175);
     mouth(k, t + at, {
-      hz: [[0, hz * 0.7], [seconds * 0.22, hz * 1.25], [seconds * 0.6, hz], [seconds, hz * 0.68]],
+      hz: [[0, hz], [seconds * 0.19, hz * 1.49], [seconds, hz * 0.8]],
       vol: [[0.02, loud], [seconds * 0.6, loud * 0.8], [seconds, 0]],
-      says: [[0, 'i'], [seconds * 0.4, 'a'], [seconds, 'o']],
-      size: 0.5,
-      breath: 0.1,
-      wave: [1, 0.9, 0.7, 0.5, 0.35, 0.25, 0.15],
+      says: [[0, 'o'], [seconds, 'er']],
+      size: 0.35,
+      breath: 0.2,
+      shake: 2,
+      wave: HONK,
     });
-  cry(0, 0.42, 900, 0.8);
-  for (const [i, hz] of [980, 960, 930, 890, 850].entries()) cry(0.5 + i * 0.19, 0.17, hz, 0.8 - i * 0.06);
-  return 1.5;
+  }
+  return 1.6;
 };
 
 export const SCENE_SOUNDS: Partial<Record<SceneId, Sound>> = {

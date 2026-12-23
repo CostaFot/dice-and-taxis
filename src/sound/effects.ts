@@ -304,8 +304,8 @@ const rimshot: Sound = (k, t) => {
 
 /** Golf. */
 const polite: Sound = (k, t) => {
-  applause(k, t, 5, 1.15, 0.6);
-  return 1.25;
+  applause(k, t, 3, 1.35, 0.5);
+  return 1.4;
 };
 
 const deskBell: Sound = (k, t) => {
