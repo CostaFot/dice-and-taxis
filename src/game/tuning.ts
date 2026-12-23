@@ -1,4 +1,4 @@
-import type { Rarity, Stars } from './types.ts';
+import type { Band, Level, Outcome, Rarity, Scenario, Stars } from './types.ts';
 
 /**
  * Every number that decides how hard the game is. Change them here, then run
@@ -101,6 +101,53 @@ export const DICE = {
   step: 0.45,
   settling: 0.7,
 } as const;
+
+/**
+ * The five levels of difficulty. `stakes` multiplies every minute and florin in the scenario. It
+ * never touches the dice: the odds are down to who you booked, and that's the game. `like` is for
+ * whoever's writing one: how bad the worst of it can be.
+ */
+export const LEVELS: Record<Level, { name: string; stakes: number; like: string }> = {
+  1: { name: 'Nuisance', stakes: 0.5, like: 'You’ve forgotten it by dinner.' },
+  2: { name: 'Delay', stakes: 0.75, like: 'You mention it at dinner.' },
+  3: { name: 'Problem', stakes: 1, like: 'You miss dinner.' },
+  4: { name: 'Ordeal', stakes: 1.5, like: 'You’re still talking about it at Christmas.' },
+  5: { name: 'Incident', stakes: 2, like: 'It’s on the news, and you’re in the background.' },
+};
+
+/** What a scenario costs and pays at level 3. A minute is worth about five florins to a player. */
+export const STAKES = {
+  pass: { time: { minutes: 4 }, money: { money: -8 }, nothing: {} },
+  lose: {
+    time: { rough: { minutes: 5 }, disaster: { minutes: 9 } },
+    money: { rough: { minutes: 3, money: -5 }, disaster: { minutes: 5, money: -16 } },
+    ride: { rough: { minutes: 5 }, disaster: { stranded: true, refund: 1 } },
+  },
+  win: {
+    time: { fine: { minutes: 1 }, brilliant: { minutes: -6 } },
+    money: { fine: { money: 10 }, brilliant: { money: 22 } },
+    fare: { fine: { refund: 0.35 }, brilliant: { refund: 1 } },
+  },
+} as const satisfies {
+  pass: Record<Scenario['pass'], Partial<Outcome>>;
+  lose: Record<Scenario['lose'], Record<Extract<Band, 'rough' | 'disaster'>, Partial<Outcome>>>;
+  win: Record<Scenario['win'], Record<Extract<Band, 'fine' | 'brilliant'>, Partial<Outcome>>>;
+};
+
+/** Out of ten encounters on each journey of the day, how many are of each level, 1 to 5. */
+export const DAY: readonly (readonly [number, number, number, number, number])[] = [
+  [5, 4, 1, 0, 0],
+  [3, 4, 2, 1, 0],
+  [1, 3, 4, 2, 0],
+  [0, 2, 4, 3, 1],
+  [0, 1, 3, 4, 2],
+];
+
+/**
+ * How much likelier than its share a scenario can get to make up the numbers in `DAY`. Without
+ * this, the only one at a level turns up every day.
+ */
+export const DAY_STRETCH = 3;
 
 export const AIRPLANE_SECONDS = 10;
 

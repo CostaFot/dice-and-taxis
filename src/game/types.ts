@@ -5,6 +5,9 @@ export type Stars = 1 | 2 | 3;
 /** How a roll went, worst first. */
 export type Band = 'disaster' | 'rough' | 'fine' | 'brilliant';
 
+/** How difficult a scenario is. What each one means is in `LEVELS`, in `src/game/tuning.ts`. */
+export type Level = 1 | 2 | 3 | 4 | 5;
+
 /** What an encounter is about. Traits use these to make events likelier, or to change the roll. */
 export type Tag =
   | 'police'
@@ -279,7 +282,11 @@ export type SceneId =
   | 'tentacle'
   | 'baggage'
   | 'oneWay'
-  | 'gull';
+  | 'gull'
+  | 'survey'
+  | 'house'
+  | 'border'
+  | 'twin';
 
 /** The same encounter, told differently because of what's going on in the city. */
 export interface Variant {
@@ -291,6 +298,7 @@ export interface Variant {
 export interface Encounter {
   id: string;
   title: string;
+  level: Level;
   tags: readonly Tag[];
   scene: SceneId;
   setup: string;
@@ -309,6 +317,60 @@ export interface Encounter {
   not?: readonly DriverId[];
   /** How common it is. 1 when left out. */
   weight?: number;
+}
+
+/**
+ * One row of the scenario table in `src/content/scenarios.ts`. It holds no minutes and no money:
+ * those come from its level, so words can be changed without touching how hard the game is, and
+ * the other way round. `bake` turns a row into an `Encounter`.
+ */
+export interface Scenario {
+  id: string;
+  /** Only the ones that are `in` reach the game. */
+  status: 'draft' | 'in' | 'out';
+
+  /* The slot. Picked from lists, before anybody writes a word. */
+  level: Level;
+  tags: readonly Tag[];
+  /** What it costs when it goes badly, and what's in it for you when it goes well. */
+  lose: 'time' | 'money' | 'ride';
+  win: 'time' | 'money' | 'fare';
+  /** What it costs to say no. */
+  pass: 'time' | 'money' | 'nothing';
+  districts?: readonly DistrictId[];
+  needs?: readonly ConditionId[];
+  not?: readonly DriverId[];
+
+  /* The idea. If these two lines aren't funny, nothing after them will be. */
+
+  /** Something that really happens to taxis. */
+  normal: string;
+  /** The one thing that's wrong with it. Everybody in it thinks that's fine. */
+  wrong: string;
+  /** What you'd see through the windscreen. It's what to ask whoever's drawing it for. */
+  picture: string;
+  /** The drawing, once there is one. Nothing gets into the game without it. */
+  scene?: SceneId;
+
+  /* The words. Each has one job, and every one of them comes out of `wrong`. */
+  title: string;
+  setup: string;
+  gamble: string;
+  refuse: string;
+  /** It minds being told no. */
+  refused: string;
+  /** You end up part of it. */
+  disaster: string;
+  /** It takes its time with you. */
+  rough: string;
+  /** You play along and it lets you go. */
+  fine: string;
+  /** It turns out to be on your side. */
+  brilliant: string;
+  /** Drivers who beat the dice, for better or worse, by being who they are. */
+  drivers: readonly { trait: TraitId; band: Band; text: string }[];
+  /** What the receipt calls it, if money changes hands. */
+  receipt?: string;
 }
 
 export interface Appointment {

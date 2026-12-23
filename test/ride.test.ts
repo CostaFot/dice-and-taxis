@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DRIVERS } from '../src/content/drivers.ts';
-import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
 import { districtAt, alongRoute } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
@@ -35,8 +35,10 @@ describe('encounters', () => {
     expect(run.encounter?.stage).toBe('result');
     expect(run.encounter?.roll).toBeNull();
     const { clock } = run;
+    const { minutes = 0 } = encounter('roadworks').choices?.[1]?.certain ?? {};
+    expect(minutes).toBeGreaterThan(0);
     perform(run, { type: 'continue' });
-    expect(run.clock).toBe(clock + 4);
+    expect(run.clock).toBe(clock + minutes);
   });
 
   it('add up: dice plus every step is the total', () => {

@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "simulate": "node scripts/simulate.ts",
+    "draft": "node scripts/draft.ts",
     "screens": "node scripts/screens.ts"
   },
   "engines": {

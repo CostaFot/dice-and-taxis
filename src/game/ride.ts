@@ -6,7 +6,7 @@ import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
 import { alongRoute, districtAt, junctionAlong, nodeAt } from './city.ts';
 import { between, pick, pickWeighted, whole } from './rng.ts';
 import { conditionsAt, finishJourney, notify, passMinutes, pay, strand } from './run.ts';
-import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD } from './tuning.ts';
+import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DAY, DAY_STRETCH, DICE, HEARD } from './tuning.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import type {
   ActiveEncounter,
@@ -156,6 +156,27 @@ export function encounterWeight(run: Run, ride: Ride, item: Encounter): number {
   return weight;
 }
 
+/**
+ * Shares the ordinary encounters out between the levels the way `DAY` says, however many of each
+ * have been written, or as near as it can get when there are only one or two. What the city or
+ * the driver brings along isn't rationed: when there's a tentacle, there's a tentacle.
+ */
+export function rationed(run: Run, weigh: (item: Encounter) => number): (item: Encounter) => number {
+  const day = DAY[run.index] ?? [];
+  const ordinary = (item: Encounter) => !item.needs && !item.onlyTrait;
+  const written = [0, 0, 0, 0, 0];
+  for (const item of ENCOUNTERS) if (ordinary(item)) written[item.level - 1] = (written[item.level - 1] ?? 0) + weigh(item);
+  const all = written.reduce((sum, weight) => sum + weight, 0);
+  const wanted = day.reduce((sum, share, i) => sum + (written[i] ? share : 0), 0);
+  // Nothing of the right level can happen here, so anything will do.
+  if (wanted === 0) return weigh;
+  return (item) => {
+    if (!ordinary(item)) return weigh(item);
+    const i = item.level - 1;
+    return written[i] ? weigh(item) * Math.min(DAY_STRETCH, (((day[i] ?? 0) / wanted) * all) / written[i]) : 0;
+  };
+}
+
 /** The encounter as it should be told right now, with any city variant applied. */
 export function told(item: Encounter, conditions: readonly string[]): Encounter {
   const variant = item.variants?.find((option) => conditions.includes(option.when));
@@ -168,7 +189,7 @@ export function told(item: Encounter, conditions: readonly string[]): Encounter 
 }
 
 function startEncounter(run: Run, ride: Ride): void {
-  const found = pickWeighted(run, ENCOUNTERS, (item) => encounterWeight(run, ride, item));
+  const found = pickWeighted(run, ENCOUNTERS, rationed(run, (item) => encounterWeight(run, ride, item)));
   if (!found) return;
   const d = driver(ride.driver);
   const tag = found.tags.find((item) => d.says[item]);

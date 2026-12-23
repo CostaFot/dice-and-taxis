@@ -1,4 +1,6 @@
+import { atLevel, bake, playable } from '../game/bake.ts';
 import type { Encounter } from '../game/types.ts';
+import { SCENARIOS } from './scenarios.ts';
 
 /**
  * What can happen on a ride. {driver}, {they}, {them} and {their} are filled in for whoever
@@ -10,10 +12,11 @@ import type { Encounter } from '../game/types.ts';
  * `needs` ties an encounter to city conditions (all of them at once), `districts` to a place,
  * and `variants` retell an ordinary encounter because of what's going on outside.
  */
-export const ENCOUNTERS: readonly Encounter[] = [
+const WRITTEN: readonly Encounter[] = [
   {
     id: 'pulled-over',
     title: 'Pulled over',
+    level: 3,
     tags: ['police'],
     scene: 'police',
     setup: 'Blue lights in the mirror. An officer walks over slowly, enjoying it.',
@@ -66,6 +69,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'speed-camera',
     title: 'Flash',
+    level: 1,
     tags: ['police'],
     scene: 'camera',
     setup: 'There’s a yellow box at the side of the road. It flashes.',
@@ -100,6 +104,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'roadworks',
     title: 'Roadworks',
+    level: 2,
     tags: ['traffic', 'route'],
     scene: 'roadworks',
     setup: 'The sign says they started in 1987 and will finish “soon”. There’s one man and one cone.',
@@ -128,6 +133,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'geese',
     title: 'Geese',
+    level: 2,
     tags: ['animal', 'traffic'],
     scene: 'geese',
     setup: 'Nineteen geese are crossing. They’ve stopped halfway to look at you.',
@@ -166,6 +172,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'errand',
     title: 'One quick thing',
+    level: 2,
     tags: ['errand'],
     scene: 'parcel',
     setup: '{driver} has to drop something off. It’s on the way, if you fold the map.',
@@ -216,6 +223,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'celebrity',
     title: 'Is that…?',
+    level: 2,
     tags: ['opportunity', 'crowd'],
     scene: 'celebrity',
     setup: 'Chip Vanderloin, star of “Dogs Can’t Testify”, is waving at your cab. It’s got you in it.',
@@ -245,6 +253,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'engine',
     title: 'That noise',
+    level: 3,
     tags: ['mechanical'],
     scene: 'engine',
     setup: 'The car’s making a noise like a duck being lied to.',
@@ -279,6 +288,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'shortcut',
     title: 'A shortcut',
+    level: 3,
     tags: ['route', 'traffic'],
     scene: 'field',
     setup: '{driver} knows a quicker way. The map doesn’t show it. The map shows a field.',
@@ -314,6 +324,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'parade',
     title: 'The parade of lids',
+    level: 3,
     tags: ['crowd', 'traffic'],
     scene: 'parade',
     needs: ['festival'],
@@ -357,6 +368,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'stranger',
     title: 'Somebody gets in',
+    level: 1,
     tags: ['conversation', 'opportunity'],
     scene: 'stranger',
     setup: 'At the lights a man opens your door, sits down next to you and says “Station, please.”',
@@ -403,6 +415,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'loot',
     title: 'A man with a sack',
+    level: 4,
     tags: ['crime'],
     scene: 'loot',
     setup: 'A man jumps in with a sack marked LOOT and shouts “Drive!” You can’t fault his labelling.',
@@ -443,6 +456,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'road-rage',
     title: 'Road rage',
+    level: 3,
     tags: ['conflict', 'traffic'],
     scene: 'van',
     setup: 'A man’s got out of his van to shout at {driver}. He’s brought a list. It’s laminated.',
@@ -484,45 +498,9 @@ export const ENCOUNTERS: readonly Encounter[] = [
     ],
   },
   {
-    id: 'toll',
-    title: 'The toll troll',
-    tags: ['opportunity', 'traffic'],
-    scene: 'toll',
-    setup: 'There’s a troll on the bridge. He’s got a hi-vis vest and a card reader.',
-    choices: [
-      { label: 'Answer his riddle' },
-      {
-        label: 'Pay the ƒ6',
-        certain: { text: 'You get a receipt and a leaflet about bridges.', money: -6, label: 'Troll' },
-      },
-    ],
-    outcomes: {
-      disaster: {
-        text: 'The answer was “a towel”. It’s always “a towel”. You pay double.',
-        minutes: 3,
-        money: -12,
-        label: 'Troll, double',
-      },
-      rough: { text: 'Wrong. He explains why, with a whiteboard.', minutes: 6 },
-      fine: { text: 'Close enough. He gives you six out of ten and lifts the barrier.' },
-      brilliant: { text: 'You ask him one back. He’s still thinking about it. The barrier’s up.', minutes: -4 },
-    },
-    specials: [
-      {
-        trait: 'conspiracy',
-        good: true,
-        outcome: { text: 'Norman tells him who really built the bridge. He takes off his vest and resigns.', minutes: -3 },
-      },
-      {
-        trait: 'getaway',
-        good: true,
-        outcome: { text: 'The troll knows Doris. He looks at the floor until you’ve gone.', minutes: -2 },
-      },
-    ],
-  },
-  {
     id: 'briefcase',
     title: 'On the back seat',
+    level: 1,
     tags: ['opportunity'],
     scene: 'briefcase',
     setup: 'Somebody’s left a briefcase in the back. It’s warm.',
@@ -570,6 +548,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'phone',
     title: 'On speakerphone',
+    level: 1,
     tags: ['conversation'],
     scene: 'phone',
     not: ['cabby', 'vesper'],
@@ -601,6 +580,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'theory',
     title: 'A theory',
+    level: 1,
     tags: ['conversation'],
     scene: 'roundabout',
     setup: '{driver} asks if you’ve ever really looked at a roundabout.',
@@ -639,6 +619,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'hearse',
     title: 'The procession',
+    level: 3,
     tags: ['traffic', 'crowd'],
     scene: 'hearse',
     setup: 'You’re stuck behind a funeral. People on the pavement are taking their hats off to you.',
@@ -688,6 +669,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'arrow',
     title: 'Flagged down',
+    level: 4,
     tags: ['medical'],
     scene: 'arrow',
     setup: 'A man with an arrow through his hat waves you down. He says it’s only the hat. It isn’t only the hat.',
@@ -742,6 +724,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'update',
     title: 'Update available',
+    level: 3,
     tags: ['mechanical'],
     scene: 'update',
     onlyTrait: 'updates',
@@ -769,6 +752,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'soup',
     title: 'Soup',
+    level: 1,
     tags: ['errand'],
     scene: 'soup',
     onlyTrait: 'lunch',
@@ -796,6 +780,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'argument',
     title: 'Settle something',
+    level: 2,
     tags: ['conversation'],
     scene: 'argument',
     onlyTrait: 'bickering',
@@ -812,6 +797,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'race',
     title: 'At the lights',
+    level: 3,
     tags: ['conflict'],
     scene: 'race',
     onlyTrait: 'speedDemon',
@@ -833,6 +819,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'one-way',
     title: 'One way',
+    level: 2,
     tags: ['route'],
     scene: 'oneWay',
     districts: ['oldToll'],
@@ -851,6 +838,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'baggage',
     title: 'Baggage reclaim',
+    level: 2,
     tags: ['opportunity', 'traffic'],
     scene: 'baggage',
     districts: ['upperIdling'],
@@ -872,6 +860,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'gull',
     title: 'The gull',
+    level: 3,
     tags: ['animal'],
     scene: 'gull',
     districts: ['laybyOnSea'],
@@ -911,6 +900,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'underpass',
     title: 'The underpass',
+    level: 4,
     tags: ['route', 'traffic'],
     scene: 'flood',
     needs: ['rain'],
@@ -942,6 +932,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'fog-bank',
     title: 'By smell',
+    level: 3,
     tags: ['route', 'traffic'],
     scene: 'fog',
     needs: ['fog'],
@@ -972,6 +963,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'fans',
     title: 'Which blue?',
+    level: 3,
     tags: ['crowd', 'conflict'],
     scene: 'fans',
     needs: ['derby'],
@@ -1011,6 +1003,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'bus-stop',
     title: 'The bus stop',
+    level: 2,
     tags: ['opportunity', 'conversation'],
     scene: 'busStop',
     needs: ['strike'],
@@ -1034,6 +1027,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'away-end',
     title: 'The away end',
+    level: 4,
     tags: ['crowd', 'opportunity'],
     scene: 'drum',
     needs: ['derby', 'strike'],
@@ -1055,6 +1049,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'slow-man',
     title: 'A slow man',
+    level: 4,
     tags: ['medical'],
     scene: 'zombie',
     needs: ['zombies'],
@@ -1096,6 +1091,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'ufo',
     title: 'A fare from above',
+    level: 5,
     tags: ['conversation', 'opportunity'],
     scene: 'ufo',
     needs: ['aliens'],
@@ -1130,6 +1126,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
   {
     id: 'tentacle',
     title: 'In the road',
+    level: 5,
     tags: ['animal', 'traffic'],
     scene: 'tentacle',
     needs: ['deepOne'],
@@ -1165,6 +1162,12 @@ export const ENCOUNTERS: readonly Encounter[] = [
       },
     ],
   },
+];
+
+/** Everything that can happen: the ones written out above, and the scenario table. */
+export const ENCOUNTERS: readonly Encounter[] = [
+  ...WRITTEN.map(atLevel),
+  ...SCENARIOS.filter(playable).map(bake),
 ];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));

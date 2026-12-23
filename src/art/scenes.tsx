@@ -820,4 +820,110 @@ export const SCENES: Record<SceneId, SceneArt> = {
       </g>
     ),
   },
+  survey: {
+    outside: () => (
+      <>
+        <TrafficLight x={28} y={168} s={1.1} />
+        <Person
+          x={106}
+          y={200}
+          s={1.95}
+          top="#35C9B0"
+          legs="#39405E"
+          skin="#C98F65"
+          arms="hold"
+          look="happy"
+          behind={<path d="M-15-60c-3-26 33-26 30 0 3 9 3 17 0 23h-30c-3-6-3-14 0-23z" fill="#3A2420" />}
+        >
+          <path d="M-13-62c-1-17 27-17 26 0-7-3-11-6-13-10-3 5-7 8-13 10z" fill="#3A2420" strokeWidth={2.2} />
+          <path d="M9-50l6 4-5 4z" fill="#FFC93C" strokeWidth={1.8} />
+          <g transform="rotate(-7)">
+            <rect x={-13} y={-45} width={30} height={34} rx={2.5} fill="#A9683A" />
+            <rect x={-10} y={-41} width={24} height={27} fill="#fff" strokeWidth={1.8} />
+            <path d="M-3-48h10v5h-10z" fill="#C3CAD9" strokeWidth={2} />
+            <path d="M2-35h9M2-28h9M2-21h9" strokeWidth={1.8} />
+            <path d="M-7-35l2 2 4-5M-7-28l2 2 4-5M-7-21l2 2 4-5" stroke="#E2362F" strokeWidth={2.2} />
+          </g>
+          <circle cx={-12} cy={-22} r={4} fill="#C98F65" strokeWidth={2.2} />
+          <circle cx={17} cy={-26} r={4} fill="#C98F65" strokeWidth={2.2} />
+        </Person>
+      </>
+    ),
+  },
+  house: {
+    outside: () => (
+      <At x={104} y={184} s={1.42}>
+        <Smoke>
+          <Puff width={2.4} fill="#F4F1FA" dots={[[33, -108, 5], [41, -113, 7], [50, -109, 5]]} />
+        </Smoke>
+        <Ink width={2.6}>
+          <path d="M-46-8h16v10h-16zM-26-8h14v10h-14zM12-8h14v10H12zM30-8h16v10H30z" fill={INK} />
+          <path d="M22-104h13v24H22z" fill="#C96A50" />
+          <path d="M-46-66h92v50h-92z" fill="#FFE9BF" />
+          <path d="M-56-62L0-104l56 42z" fill="#E2543B" />
+          <path d="M-9-18v-29q0-5 5-5h8q5 0 5 5v29z" fill="#3E7BE0" />
+          <circle cx={5} cy={-32} r={1.8} fill="#FFE27A" strokeWidth={1.4} />
+          <path d="M-38-54h20v20h-20zM18-54h20v20H18z" fill="#FFF3B0" />
+          <path d="M-28-54v20M28-54v20" strokeWidth={1.8} />
+          <path d="M-38-54h6q0 9-6 11zM-18-54h-6q0 9 6 11zM18-54h6q0 9-6 11zM38-54h-6q0 9 6 11z" fill="#FF8FB8" strokeWidth={1.6} />
+          <path d="M-40-34h24v5h-24zM16-34h24v5H16z" fill="#7DBB5A" strokeWidth={2} />
+          <circle cx={0} cy={-76} r={11} fill="#BFE6F5" />
+          <circle cx={0} cy={-73} r={5.6} fill="#F1BF98" strokeWidth={2} />
+          <path d="M-6.6-75c0-10 13.2-10 13.2 0-4-2-9.2-2-13.2 0z" fill="#8FE3E8" strokeWidth={2} />
+          <circle cx={-2} cy={-72.5} r={0.9} fill={INK} stroke="none" />
+          <circle cx={2} cy={-72.5} r={0.9} fill={INK} stroke="none" />
+          <path d="M-52-20H52v14H-52z" fill="#FFC93C" />
+          <circle cx={-45} cy={-13} r={3.4} fill="#FF5A47" strokeWidth={2} />
+          <circle cx={45} cy={-13} r={3.4} fill="#FF5A47" strokeWidth={2} />
+        </Ink>
+        <Words x={0} y={-13} size={10} lines={['WIDE LOAD']} />
+      </At>
+    ),
+  },
+  border: {
+    outside: () => (
+      <>
+        <Board x={64} y={182} s={1.25} w={64} h={42} post={50} size={8.5} fill="#3E7BE0" ink="#fff" lines={['KINGDOM OF', 'PRIMROSE RD', 'Est. today']} />
+        <Person x={148} y={194} s={1.55} top="#FF8FB8" legs="#5B8DEF" skin="#F1BF98" arms="wave" look="flat">
+          <path d="M0-49v27M-7-49l7 9 7-9" strokeWidth={2.2} />
+          <path d="M-14-29h28" stroke="#fff" strokeWidth={3.2} />
+          <path d="M-14-66c0-17 28-17 28 0z" fill="#B7C0D0" />
+          <path d="M-15-66h30M15-66l13 3" strokeWidth={3} />
+          <circle cx={0} cy={-79} r={2.4} fill="#39405E" strokeWidth={1.8} />
+        </Person>
+        <At x={214} y={184}>
+          <Limb d="M0 0v-46" color="#58607E" width={6} />
+          <Limb d="M4-40H-150" color="#fff" width={7} />
+          <path d="M-10-40h-14M-40-40h-14M-70-40h-14M-100-40h-14M-130-40h-14" stroke="#E2362F" strokeWidth={7} />
+        </At>
+      </>
+    ),
+  },
+  twin: {
+    outside: () => (
+      <At x={104} y={186} s={2.1}>
+        <Ink width={2.6}>
+          <path d="M-32-8h13v9h-13zM19-8h13v9H19z" fill={INK} />
+          <path d="M-17-65h34l2 10h-38z" fill="#FFF3B0" />
+          <path d="M-29-32l7-20c1-4 43-4 44 0l7 20z" fill="#FFC93C" />
+          <path d="M-22-33l5-16h34l5 16z" fill="#BFE6F5" />
+          <path d="M-14-33c1-8 21-8 22 0z" fill="#8C93B0" strokeWidth={2.2} />
+          <circle cx={-3} cy={-41.5} r={6.6} fill="#DDE1EE" strokeWidth={2.2} />
+          <circle cx={-5.3} cy={-42} r={1.1} fill={INK} stroke="none" />
+          <circle cx={-0.7} cy={-42} r={1.1} fill={INK} stroke="none" />
+          <path d="M-5.2-38.8q2.2 1.8 4.4 0" strokeWidth={1.5} />
+          <g className="look">
+            <Limb d="M7-34l5-6" color="#8C93B0" width={3.4} edge={1.8} />
+            <circle cx={12.8} cy={-42} r={3} fill="#DDE1EE" strokeWidth={1.8} />
+          </g>
+          <path d="M-36-25c0-6 4-8 8-8h56c4 0 8 2 8 8v18h-72z" fill="#FFC93C" />
+          <circle cx={-28} cy={-20} r={4.6} fill="#FF5A47" />
+          <circle cx={28} cy={-20} r={4.6} fill="#FF5A47" />
+          <path d="M-14-20h28v9h-28z" fill="#fff" strokeWidth={2} />
+        </Ink>
+        <Words x={0} y={-60} size={7.5} lines={['TAXI']} />
+        <Words x={0} y={-15.5} size={7} lines={['SAME 1']} />
+      </At>
+    ),
+  },
 };
