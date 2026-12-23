@@ -1,0 +1,122 @@
+import { createRoot } from 'react-dom/client';
+import { Portrait } from './art/portraits.tsx';
+import { SCENES } from './art/scenes.tsx';
+import type { Light } from './art/backdrops.tsx';
+import { Windscreen } from './art/Windscreen.tsx';
+import { CarMarker, CityMap, Route, viewOf, YouMarker } from './art/CityMap.tsx';
+import { Picture, type PictureId } from './art/icons.tsx';
+import { Logo } from './art/Logo.tsx';
+import { findRoute, nodeAt, nodeNear } from './game/city.ts';
+import { ABILITIES } from './content/abilities.ts';
+import { CONDITIONS } from './content/conditions.ts';
+import { PERKS } from './content/perks.ts';
+import { DRIVERS } from './content/drivers.ts';
+import type { ConditionId, DriverId, SceneId } from './game/types.ts';
+import '@fontsource-variable/overpass';
+import './styles/art.css';
+import './styles/map.css';
+
+/** Every drawing on one page, for checking new ones. Only served by `npm run dev`. */
+const query = new URLSearchParams(location.search);
+const only = query.get('only');
+const light = (query.get('light') ?? 'day') as Light;
+const conditions = (query.get('city')?.split(',') ?? []) as ConditionId[];
+const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('scene') || query.get('scene')?.split(',').includes(id));
+
+/** Scenes that only happen with one driver. */
+const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper' };
+
+function Maps() {
+  const shape = { width: 390, height: 420 };
+  const from = nodeNear(420, 420);
+  const to = nodeNear(740, 850);
+  const route = findRoute(from, to);
+  const view = viewOf(route.map(nodeAt), shape);
+  const k = view.width / shape.width;
+  const whole = { x: 600, y: 580, width: 1250 };
+  return (
+    <div className="row">
+      {(['day', 'dusk', 'night'] as const).map((time) => (
+        <div key={time} style={{ ...shape }}>
+          <CityMap view={view} shape={shape} light={time} conditions={conditions.map((id) => ({ id, left: 1, since: 0 }))} place={{ ...nodeAt(to), name: 'Somewhere' }}>
+            <Route route={route} k={k} kind="main" />
+            <Route route={findRoute(nodeNear(300, 300), from)} k={k} kind="pickup" />
+            <CarMarker {...nodeAt(nodeNear(300, 300))} k={k} color="#B6E334" angle={30} />
+            <YouMarker {...nodeAt(from)} k={k} />
+          </CityMap>
+        </div>
+      ))}
+      {(['day', 'night'] as const).map((time) => (
+        <div key={time} style={{ width: 600, height: 600 }}>
+          <CityMap view={whole} shape={{ width: 600, height: 600 }} light={time} conditions={conditions.map((id) => ({ id, left: 1, since: 0 }))} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Icons() {
+  return (
+    <>
+      <div className="row" style={{ alignItems: 'end' }}>
+        {[...Object.keys(CONDITIONS), ...Object.keys(ABILITIES), ...Object.keys(PERKS)].map((id, i) => (
+          <div key={`${id}${i}`} style={{ width: 84, textAlign: 'center' }}>
+            <Picture name={id as PictureId} size={56} /> <Picture name={id as PictureId} size={22} />
+            <br />
+            {id}
+          </div>
+        ))}
+      </div>
+      <div style={{ width: 330, marginTop: 20 }}>
+        <Logo />
+      </div>
+    </>
+  );
+}
+
+function Gallery() {
+  return (
+    <main style={{ font: '14px system-ui', padding: 16, background: '#fff', color: '#1C1B2E' }}>
+      <style>{`.portrait{border-radius:14px}
+        .row{display:flex;flex-wrap:wrap;gap:12px}.big .portrait{width:132px}.small .portrait{width:52px;border-radius:50%}`}</style>
+      {(!only || only === 'portraits') && (
+        <>
+          <div className="row big">
+            {DRIVERS.map((d) => (
+              <div key={d.id}>
+                <div style={{ display: 'flex', gap: 4 }}>
+                  <Portrait id={d.id} />
+                  <Portrait id={d.id} mood="good" />
+                  <Portrait id={d.id} mood="bad" />
+                </div>
+                {d.name}
+              </div>
+            ))}
+          </div>
+          <div className="row small" style={{ marginTop: 16 }}>
+            {DRIVERS.map((d) => (
+              <Portrait key={d.id} id={d.id} />
+            ))}
+          </div>
+        </>
+      )}
+      {(!only || only === 'icons') && <Icons />}
+      {(!only || only === 'map') && <Maps />}
+      {(!only || only === 'scenes') && (
+        <div className="row">
+          {scenes.map((id, i) => {
+            const who = STARS[id] ?? (DRIVERS[i % DRIVERS.length]?.id as DriverId);
+            return (
+              <div key={id} style={{ width: 360 }}>
+                <Windscreen scene={id} id={who} mood="calm" light={light} conditions={conditions} meter="ƒ18" roll={null} rolling={false} />
+                {id}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </main>
+  );
+}
+
+createRoot(document.getElementById('root') as HTMLElement).render(<Gallery />);

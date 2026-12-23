@@ -1,0 +1,57 @@
+import { loadoutFor, newSave } from '../src/game/progress.ts';
+import { startRun, type StartOptions } from '../src/game/run.ts';
+import { advance, perform } from '../src/game/engine.ts';
+import type { DriverId, Run } from '../src/game/types.ts';
+
+export const newRun = (options: Partial<StartOptions> = {}): Run =>
+  startRun({ seed: 1, loadout: loadoutFor(newSave()), firstDay: true, ...options });
+
+/** A run with the market open. */
+export function booking(options: Partial<StartOptions> = {}): Run {
+  const run = newRun(options);
+  perform(run, { type: 'start' });
+  return run;
+}
+
+/** Puts a driver at the kerb and gets them to accept, whatever they think of the money. */
+export function riding(driver: DriverId, options: Partial<StartOptions> = {}): Run {
+  const run = booking(options);
+  const offer = run.market.slots.find((item) => item !== null);
+  if (!offer) throw new Error('Nobody about');
+  offer.driver = driver;
+  perform(run, { type: 'select', key: offer.key });
+  perform(run, { type: 'offer' });
+  if (run.market.bid) run.market.bid.chance = 1;
+  until(run, () => run.phase === 'pickup');
+  if (run.ride) run.ride.pickup.cancelAt = null;
+  until(run, () => run.phase === 'ride');
+  return run;
+}
+
+/** Starts one particular encounter now. */
+export function meet(run: Run, id: string, conditions: Run['conditions'][number]['id'][] = []): void {
+  run.phase = 'encounter';
+  run.encounter = {
+    id,
+    stage: 'setup',
+    timer: 0,
+    says: '',
+    choice: null,
+    roll: null,
+    outcome: null,
+    because: null,
+    good: true,
+    rerolled: false,
+    aside: null,
+    revealed: null,
+    conditions,
+  };
+}
+
+export function until(run: Run, done: () => boolean, limit = 5000): void {
+  for (let i = 0; i < limit; i++) {
+    if (done()) return;
+    advance(run, 0.1);
+  }
+  throw new Error(`Still waiting in ${run.phase}`);
+}

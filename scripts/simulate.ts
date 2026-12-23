@@ -1,0 +1,90 @@
+import { PERK_LIST } from '../src/content/perks.ts';
+import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk } from '../src/game/progress.ts';
+import { startRun } from '../src/game/run.ts';
+import { JOURNEYS } from '../src/game/tuning.ts';
+import type { Run } from '../src/game/types.ts';
+import { play, STYLES, type Style, type Trace } from './bot.ts';
+
+/**
+ * npm run simulate           a few thousand days for each kind of player
+ * npm run simulate -- 500    fewer days
+ */
+const DAYS = Number(process.argv[2] ?? 2000);
+
+const maxed: Save = { ...newSave(), perks: Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks])) };
+
+const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / Math.max(1, values.length);
+const percent = (value: number) => `${(value * 100).toFixed(0)}%`.padStart(4);
+
+function report(label: string, save: Save, style: Style) {
+  const runs: Run[] = [];
+  const traces: Trace[] = [];
+  for (let seed = 1; seed <= DAYS; seed++) {
+    const run = startRun({ seed: seed * 7907, loadout: loadoutFor(save), known: save.known });
+    traces.push(play(run, style));
+    runs.push(run);
+  }
+  const kept = runs.map((run) => run.results.filter((result) => result.onTime).length);
+  const reached = Array.from({ length: JOURNEYS }, (_, i) => runs.filter((run) => run.results.length > i));
+  const onTimeAt = reached.map((list, i) => mean(list.map((run) => (run.results[i]?.onTime ? 1 : 0))));
+  console.log(
+    `${label.padEnd(22)} finish ${percent(mean(runs.map((run) => (run.ending === 'complete' ? 1 : 0))))}` +
+      `  perfect ${percent(mean(kept.map((n) => (n === JOURNEYS ? 1 : 0))))}` +
+      `  broke ${percent(mean(runs.map((run) => (run.ending === 'broke' ? 1 : 0))))}` +
+      `  kept ${mean(kept).toFixed(2)}` +
+      `  on time ${onTimeAt.map(percent).join('')}` +
+      `  score ${mean(runs.map((run) => scoreRun(run).total)).toFixed(0).padStart(4)}` +
+      `  mins ${(mean(traces.map((trace) => trace.seconds)) / 60).toFixed(1)}`,
+  );
+  return { runs, traces };
+}
+
+console.log(`${DAYS} days each. "on time" is per journey, for those who got that far.\n`);
+for (const style of STYLES) report(`${style.name}, new player`, newSave(), style);
+console.log();
+for (const style of STYLES) report(`${style.name}, every perk`, maxed, style);
+
+const human = STYLES[0] as Style;
+const { runs, traces } = report('\nhuman again', newSave(), human);
+
+const journeys = runs.flatMap((run) => run.results);
+console.log(`\nper booking: ${mean(traces.map((t) => t.bookingSeconds / Math.max(1, t.offers))).toFixed(1)}s, refused ${percent(
+  traces.reduce((s, t) => s + t.refusals, 0) / traces.reduce((s, t) => s + t.offers, 0),
+)}`);
+console.log(`per day: ${mean(traces.map((t) => t.strandings)).toFixed(2)} breakdowns, ${mean(traces.map((t) => t.cancellations)).toFixed(2)} cancellations`);
+console.log('money after each journey:', Array.from({ length: JOURNEYS }, (_, i) =>
+  mean(runs.flatMap((run) => (run.results[i] ? [run.results[i].moneyAfter] : []))).toFixed(0)).join(' → '));
+const missed = Object.groupBy(journeys, (journey) => journey.missed ?? 'onTime');
+console.log('journeys:', Object.entries(missed).map(([why, list]) => `${why} ${percent((list?.length ?? 0) / journeys.length).trim()}`).join(', '));
+
+const tally = (key: 'encounters' | 'bands') => {
+  const all: Record<string, number> = {};
+  for (const trace of traces) for (const [id, n] of Object.entries(trace[key])) all[id] = (all[id] ?? 0) + n;
+  const total = Object.values(all).reduce((sum, n) => sum + n, 0);
+  return Object.entries(all).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${id} ${((n / total) * 100).toFixed(1)}%`).join(', ');
+};
+console.log('\ndice:', tally('bands'));
+console.log('encounters:', tally('encounters'));
+
+/** How long it takes to get good, for somebody who plays the same way every time. */
+const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
+  let save = newSave();
+  let firstWin = 0;
+  const levels: number[] = [];
+  const repeats: number[] = [];
+  for (let day = 1; day <= 20; day++) {
+    const { known, met, heard } = save;
+    const run = startRun({ seed: career * 1000 + day, loadout: loadoutFor(save), known, met, heard, firstDay: day === 1 });
+    play(run, human);
+    repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
+    save = bank(save, run);
+    while (perksOwed(save) > 0) save = takePerk(save, (perkChoices(save)[0] as { id: Parameters<typeof takePerk>[1] }).id);
+    levels.push(levelFor(save.points).number);
+    if (!firstWin && run.ending === 'complete') firstWin = day;
+  }
+  return { firstWin, levels, repeats };
+});
+const wins = careers.map((career) => career.firstWin).filter((day) => day > 0).sort((a, b) => a - b);
+console.log(`\ncareers: first finished day is day ${wins[Math.floor(wins.length / 2)]} (median), ${percent(wins.length / careers.length)} manage it within 20`);
+console.log('level after day 1, 3, 5, 10, 20:', [0, 2, 4, 9, 19].map((i) => mean(careers.map((c) => c.levels[i] ?? 0)).toFixed(1)).join(', '));
+console.log('encounters they’ve had before, on day 2, 3, 4, 5, 10:', [1, 2, 3, 4, 9].map((i) => percent(mean(careers.map((c) => c.repeats[i] ?? 0))).trim()).join(', '));

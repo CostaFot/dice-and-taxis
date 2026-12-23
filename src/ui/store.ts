@@ -1,0 +1,194 @@
+import { useSyncExternalStore } from 'react';
+import { appointment } from '../content/appointments.ts';
+import { CONDITIONS } from '../content/conditions.ts';
+import { driver } from '../content/drivers.ts';
+import { encounter } from '../content/encounters.ts';
+import { nodeAt } from '../game/city.ts';
+import { advance, perform } from '../game/engine.ts';
+import { bank, loadoutFor, newSave, type Save, takePerk } from '../game/progress.ts';
+import { startRun } from '../game/run.ts';
+import { STEP } from '../game/tuning.ts';
+import type { Action, ConditionId, PerkId, Run } from '../game/types.ts';
+
+/**
+ * The only place that holds state. The rules in `src/game` change a run directly, so they're
+ * given a copy each time: React sees a new object, and nothing on screen changes underneath it.
+ */
+export interface State {
+  save: Save;
+  /** The day in progress, if there is one. Kept when the player goes back to the home screen. */
+  run: Run | null;
+  screen: 'home' | 'day' | 'over' | 'broken';
+  /** The day that just ended, and what the player had before it was counted. */
+  finished: { run: Run; before: Save } | null;
+}
+
+const SAVE_KEY = 'dice-and-taxis:save';
+const RUN_KEY = 'dice-and-taxis:run';
+
+function read<T>(key: string, valid: (value: T) => boolean): T | null {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) ?? 'null') as T | null;
+    return value !== null && valid(value) ? value : null;
+  } catch {
+    // Storage can be blocked, or hold something from an old version. Either way, start clean.
+    return null;
+  }
+}
+
+function write(key: string, value: unknown): void {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Private windows can refuse. The game still works, it just won't be remembered.
+  }
+}
+
+/** A day saved by an older version can mention things that have gone. Looking them up throws, and the day is dropped. */
+function playable(run: Run): boolean {
+  if (run.version !== 1 || run.phase === 'over') return false;
+  appointment(run.journey.appointment);
+  for (const id of [run.journey.from, run.journey.to, ...run.journey.ways.flatMap((way) => way.route)]) nodeAt(id);
+  for (const offer of run.market.slots) if (offer) driver(offer.driver);
+  if (run.ride) driver(run.ride.driver);
+  if (run.encounter) encounter(run.encounter.id);
+  return run.conditions.every(({ id }) => id in CONDITIONS);
+}
+
+let state: State = {
+  // Anything added to a save since it was written starts out empty.
+  save: { ...newSave(), ...read<Save>(SAVE_KEY, (value) => value.version === 1) },
+  run: read(RUN_KEY, playable),
+  screen: 'home',
+  finished: null,
+};
+
+const listeners = new Set<() => void>();
+
+function set(next: Partial<State>): void {
+  state = { ...state, ...next };
+  for (const listener of listeners) listener();
+}
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+export const useStore = (): State => useSyncExternalStore(subscribe, () => state);
+
+const keep = () => write(RUN_KEY, state.run);
+
+function update(change: (run: Run) => void): void {
+  if (!state.run) return;
+  const run = structuredClone(state.run);
+  const { phase } = run;
+  try {
+    change(run);
+  } catch (error) {
+    console.error(error);
+    game.breakDown();
+    return;
+  }
+  if (run.phase === 'over') {
+    const before = state.save;
+    const save = bank(before, run);
+    set({ save, run: null, screen: 'over', finished: { run, before } });
+    write(SAVE_KEY, save);
+    keep();
+    return;
+  }
+  set({ run });
+  if (run.phase !== phase) keep();
+}
+
+/** `?city=aliens,rain` forces conditions and `?seed=7` repeats a day. For looking at rare things. */
+function asked(): { seed?: number; conditions?: ConditionId[] } {
+  const query = new URLSearchParams(location.search);
+  const seed = Number(query.get('seed'));
+  const conditions = (query.get('city') ?? '').split(',').filter((id): id is ConditionId => id in CONDITIONS);
+  return { ...(seed ? { seed } : {}), ...(conditions.length > 0 ? { conditions } : {}) };
+}
+
+export const game = {
+  start(): void {
+    const { save } = state;
+    const run = startRun({
+      seed: Math.floor(Math.random() * 2 ** 31),
+      loadout: loadoutFor(save),
+      known: save.known,
+      met: save.met,
+      heard: save.heard,
+      firstDay: save.days === 0,
+      ...asked(),
+    });
+    set({ run, screen: 'day', finished: null });
+    keep();
+  },
+  resume: (): void => set({ screen: 'day' }),
+  home(): void {
+    keep();
+    set({ screen: 'home', finished: null });
+  },
+  /** Something threw. The day can't be trusted any more, but everything else can. */
+  breakDown(): void {
+    set({ run: null, screen: 'broken', finished: null });
+    keep();
+  },
+  act: (action: Action): void => {
+    update((run) => perform(run, action));
+    keep();
+  },
+  perk(id: PerkId): void {
+    const save = takePerk(state.save, id);
+    set({ save });
+    write(SAVE_KEY, save);
+  },
+  /** Everything: levels, perks, and who you've met. */
+  forget(): void {
+    set({ save: newSave(), run: null, screen: 'home', finished: null });
+    write(SAVE_KEY, null);
+    keep();
+  },
+};
+
+/* The clock */
+
+let last = 0;
+let carry = 0;
+
+/** Whether time is passing for the player at all right now. */
+const live = ({ screen, run }: State): boolean =>
+  screen === 'day' &&
+  run !== null &&
+  (run.phase === 'booking' || run.phase === 'pickup' || run.phase === 'ride' || (run.phase === 'encounter' && (run.encounter?.timer ?? 0) > 0));
+
+function frame(now: number): void {
+  requestAnimationFrame(frame);
+  // Capped, so coming back to the tab doesn't cost anybody ten minutes.
+  const seconds = Math.min(STEP, (now - last) / 1000);
+  last = now;
+  if (!live(state)) {
+    carry = 0;
+    return;
+  }
+  carry += seconds;
+  // A car on a map has to move every frame. Everything else is happy with ten a second.
+  const moving = state.run?.phase === 'ride' || state.run?.phase === 'pickup';
+  if (!moving && carry < STEP) return;
+  const elapsed = carry;
+  carry = 0;
+  update((run) => advance(run, elapsed));
+}
+
+export function run(): void {
+  requestAnimationFrame((now) => {
+    last = now;
+    frame(now);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) keep();
+  });
+  window.addEventListener('pagehide', keep);
+}

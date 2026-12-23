@@ -1,0 +1,72 @@
+# Decisions
+
+What was settled after the [brief](brief.md), and why. The brief still holds for everything
+not mentioned here. Balance numbers live in `src/game/tuning.ts`, not in this file.
+
+## Agreed with Costa, 23 December 2026
+
+| Question | Decision |
+| --- | --- |
+| Platform | Web app, phone first, portrait |
+| Stack | TypeScript, React, Vite, an SVG map. No game engine and no 3D: it has to pass for a real taxi app |
+| Hosting | Railway |
+| Clock during encounters | Frozen while the player reads. The outcome then adds or removes minutes |
+| Missing a deadline | You survive one miss. The second ends the run, and so does running out of money |
+| Income | Every appointment pays, but only if you arrive on time |
+| Setting | Meterborough, a made-up city. The currency is the florin (ƒ) |
+| Tone | Crime, minor injuries and swearing are fine. No real people, and nothing that punches down |
+| Art | SVG drawn in code for the prototype. An illustrator or AI art is a later question, once the game is fun |
+| Audience | A free public web game, shared by link, with runs of about 10 minutes |
+| Accounts | None. Progress is saved on the phone |
+
+The city-state edition of the brief arrived the same day, partway through the build. It adds
+districts and city conditions and changes nothing above.
+
+## Where this departs from the brief
+
+- **The clock stops during encounters.** The brief has one deadline that never stops. It
+  still runs through waiting, comparing, bidding, pickup and driving, but reading a joke
+  against a timer kills the joke.
+- **The player throws the dice.** The brief has them roll automatically. When there's nothing
+  to decide they still wait for a tap on "Hope for the best", because people read at
+  different speeds and a joke needs all of it read.
+- **Hidden traits.** Each driver shows one or two traits and hides one. A hidden trait is
+  learned by riding with the driver or using Background check, and stays learned between
+  runs. The brief asks for a fixed cast and for an ability that reveals a trait; this makes
+  knowing the cast part of the progression.
+- **A breakdown can end a ride early.** You're put out where the car stopped and book again
+  against the same deadline.
+- **Encounters it hasn't shown you come up first.** After that, the one you had longest ago. A
+  joke is only new once, and with 33 of them most are repeats by the third day. More are on
+  the board.
+
+## How hard it is
+
+Measured with `npm run simulate`, which plays thousands of days with bots that only see what
+a player sees. The "human" one is the one to balance for.
+
+- A new player gets to the end of about one day in three, and keeps all five appointments on
+  about one in eight. Losing is the normal result, and still earns points.
+- The first two appointments are gentle, and the last one is the hardest. The usual first
+  finished day is the second.
+- With every perk, nearly every day is finished and four in ten are perfect. Perks make the
+  end reachable. They don't make it automatic.
+
+Nobody has played it for real yet, so expect these to move.
+
+## How the open questions in the city brief were answered
+
+- **Districts** have a Meterborough name and a plain one: Layby-on-Sea is the harbour. The
+  eight are the brief's eight.
+- **Route exposure** is one rule: a condition counts where your line crosses it. The
+  stretch of road inside an affected district is slower, and an encounter uses the
+  conditions of the district the car is in when it happens. Prices and driver supply
+  follow the district you're standing in.
+- **Route choice** is one tap. When a district condition is in the way and there's a
+  sensible detour, the player picks "through it" or "round it" before booking.
+- **Odds** are one draw per journey, not one per condition, so events can't pile up. At
+  most two ordinary conditions run at once. A rare or legendary one pushes the others out
+  for as long as it lasts.
+- **In the prototype:** heavy rain, dense fog, the Festival of Lids (the parade), football
+  derby, transport strike, zombie outbreak, alien invasion and the Deep One. The rest of
+  the brief's shortlist is on the board.

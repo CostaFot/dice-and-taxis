@@ -1,0 +1,156 @@
+import { createServer } from 'vite';
+import { DRIVERS } from '../src/content/drivers.ts';
+import { advance, perform } from '../src/game/engine.ts';
+import { loadoutFor, newSave } from '../src/game/progress.ts';
+import { startRun } from '../src/game/run.ts';
+import type { DriverId, Run } from '../src/game/types.ts';
+import { browser, type Page, sleep } from './browser.ts';
+
+/**
+ * Looks for anything that spills, overlaps, gets cut short or is too small to press.
+ *
+ * npm run screens          every driver on every size of phone, then a few days played through the real buttons
+ * npm run screens -- 10    ten days instead
+ */
+const DAYS = Number(process.argv[2] ?? 3);
+const PORT = 5199;
+const HOME = `http://localhost:${PORT}/`;
+
+/** The heights are what's left once the browser has had its share. */
+const PHONES = [
+  [360, 640],
+  [375, 553],
+  [375, 664],
+  [390, 844],
+  [430, 932],
+] as const;
+
+/** Runs in the page. */
+function look(): string[] {
+  const found: string[] = [];
+  const phone = (document.querySelector('.phone') as HTMLElement).getBoundingClientRect();
+  const say = (what: string, element: Element) => found.push(`${what}: ${element.textContent.trim().slice(0, 50)}`);
+  for (const element of document.querySelectorAll<HTMLElement>('.phone :is(button, h1, p, li, dd, span)')) {
+    if (element.getClientRects().length === 0 || element.closest('svg, [popover]')) continue;
+    const box = element.getBoundingClientRect();
+    const scrolls = element.closest('.scroll, .rows') !== null;
+    // Drivers slide in from the side, so they're allowed to be off it.
+    if (!element.closest('.row') && (box.right > phone.right + 1 || box.left < phone.left - 1)) say('off the side', element);
+    if (!scrolls && box.bottom > phone.bottom + 1) say('off the bottom', element);
+    if (element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0 && getComputedStyle(element).overflowX === 'hidden') say('cut short', element);
+    if (element.matches('.row-line') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
+    if (element.matches('button:not(.pill-home, .link)') && !scrolls && box.height < 43.5) say('too small to press', element);
+  }
+  for (const row of document.querySelectorAll('.row:not(.row-empty)')) {
+    const box = row.getBoundingClientRect();
+    const who = row.querySelector('.row-who') as HTMLElement;
+    if (who.getBoundingClientRect().right > (row.querySelector('.row-price') as HTMLElement).getBoundingClientRect().left + 1) say('runs into the price', row);
+    const lines = [...who.children].map((line) => line.getBoundingClientRect()).filter((line) => line.height > 0);
+    if (lines.some((line) => line.top < box.top - 0.5 || line.bottom > box.bottom + 0.5)) say('too tall for its row', row);
+  }
+  return found;
+}
+
+const problems = new Map<string, Set<string>>();
+
+async function check(page: Page, where: string): Promise<void> {
+  for (const problem of [...(await page.ask<string[]>(`(${look.toString()})()`)), ...page.errors().map((error) => `error: ${error}`)]) {
+    problems.set(problem, (problems.get(problem) ?? new Set()).add(where));
+  }
+}
+
+/** Opens the app in the middle of this day. */
+async function open(page: Page, run: Run): Promise<void> {
+  const save = JSON.stringify({ ...newSave(), days: 1 });
+  // The app saves on its way out, which would write over what's just been put there.
+  await page.ask(`localStorage.setItem('dice-and-taxis:save', ${JSON.stringify(save)});
+    localStorage.setItem('dice-and-taxis:run', ${JSON.stringify(JSON.stringify(run))});
+    Storage.prototype.setItem = Storage.prototype.removeItem = () => {}`);
+  await page.go(HOME);
+  await page.ask(`document.querySelector('.where-to').click()`);
+  await sleep(80);
+}
+
+/** Everybody takes a turn at the top of the list, as a stranger, as a friend and saying no. */
+async function cast(page: Page): Promise<void> {
+  for (const slots of [3, 4]) {
+    const day = startRun({ seed: 1, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
+    perform(day, { type: 'start' });
+    for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
+    for (const [width, height] of PHONES) {
+      await page.size(width, height);
+      for (const d of DRIVERS) {
+        const others = DRIVERS.filter((other) => other !== d).map((other) => other.id);
+        for (const says of [null, 'known', ...d.reject]) {
+          const run = structuredClone(day);
+          run.known = says === 'known' ? DRIVERS.map((each) => each.id) : [];
+          run.market.wave = 99;
+          run.market.slots.forEach((offer, i) => {
+            if (offer) Object.assign(offer, { driver: i === 0 ? d.id : (others[i] as DriverId), left: 60, stay: 60 });
+          });
+          const [first] = run.market.slots;
+          if (first && says !== null && says !== 'known') Object.assign(first, { says, saysFor: 9 });
+          run.market.selected = first?.key ?? null;
+          await open(page, run);
+          await check(page, `${width}×${height}, ${slots} drivers`);
+        }
+      }
+    }
+  }
+}
+
+/** Presses one of these at random, if there are any. */
+const press = (page: Page, selector: string) =>
+  page.ask<boolean>(`(() => {
+    const all = [...document.querySelectorAll(${JSON.stringify(selector)})].filter((button) => !button.disabled);
+    all[Math.floor(Math.random() * all.length)]?.click();
+    return all.length > 0;
+  })()`);
+
+/** Plays days badly, through the real buttons, at about twenty times the speed of life. */
+async function play(page: Page, days: number): Promise<void> {
+  let last = '';
+  let since = Date.now();
+  let over = 0;
+  while (over < days) {
+    const screen = await page.ask<string>(`document.querySelector('.sheet')?.className.match(/sheet-(?!page|encounter )([a-z0-9-]+)/)?.[1] ?? ''`);
+    if (screen !== last) {
+      await sleep(60);
+      await check(page, screen);
+      if (screen === 'over' && !last.startsWith('perks')) over += 1;
+      last = screen;
+      since = Date.now();
+    } else if (Date.now() - since > 20000) {
+      throw new Error(`Stuck on ${screen}`);
+    }
+    if (screen === 'home') await press(page, '.where-to');
+    else if (screen === 'encounter-setup') await press(page, '.choice');
+    else if (screen.startsWith('perks')) await press(page, '.perk');
+    else if (screen === 'booking') await press(page, Math.random() < 0.5 ? '.row:not(.row-empty)' : Math.random() < 0.85 ? '.button-offer' : '.ability');
+    else await press(page, '.actions .button');
+    await sleep(40);
+  }
+}
+
+const server = await createServer({ server: { port: PORT, strictPort: true, hmr: false }, logLevel: 'error' });
+await server.listen();
+const page = await browser();
+try {
+  await page.size(390, 844);
+  await page.go(HOME);
+  await cast(page);
+  await page.ask('localStorage.clear()');
+  await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
+  for (const [width, height] of [PHONES[0], PHONES[2], PHONES[3]]) {
+    await page.size(width, height);
+    await page.go(HOME);
+    await play(page, DAYS);
+  }
+} finally {
+  await page.close();
+  await server.close();
+}
+
+for (const [problem, places] of problems) console.log(`${problem}  (${[...places].slice(0, 4).join('; ')}${places.size > 4 ? '…' : ''})`);
+console.log(problems.size === 0 ? 'Everything fits.' : `${problems.size} to look at.`);
+process.exit(problems.size === 0 ? 0 : 1);

@@ -1,0 +1,101 @@
+import { type ReactNode, useRef } from 'react';
+import { CarMarker, CityMap, type Place, Route, type Spot, tagSize, type View, viewOf, YouMarker } from '../art/CityMap.tsx';
+import { appointment } from '../content/appointments.ts';
+import { driver } from '../content/drivers.ts';
+import { alongRoute, findRoute, nodeAt } from '../game/city.ts';
+import type { Offer, Run } from '../game/types.ts';
+import { lightFor } from './format.ts';
+import { useShape } from './hooks.ts';
+
+/** What the top bar and the sheet cover, plus a little air. */
+const INSET = { top: 52, bottom: 36, sides: 22 };
+/** Map units across the screen while following a car. */
+const CLOSE_UP = 470;
+
+/** Follows a moving target smoothly. Still views are left to CSS. */
+function useCamera(target: View, following: boolean): View {
+  const camera = useRef<View>(target);
+  const then = useRef(0);
+  const now = performance.now();
+  if (!following) {
+    camera.current = target;
+  } else {
+    const ease = 1 - Math.exp((-Math.min(100, now - then.current) / 1000) * 3.2);
+    const from = camera.current;
+    camera.current = {
+      x: from.x + (target.x - from.x) * ease,
+      y: from.y + (target.y - from.y) * ease,
+      width: from.width + (target.width - from.width) * ease,
+    };
+  }
+  then.current = now;
+  return camera.current;
+}
+
+export function MapStage({ run, selected, children }: { run: Run; selected?: Offer | null; children?: ReactNode }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const shape = useShape(frame);
+  const { journey, ride, phase, market } = run;
+  const here = nodeAt(journey.from);
+  const { x, y } = nodeAt(journey.to);
+  const there: Place = { x, y, name: appointment(journey.appointment).place };
+  const route = ride?.route ?? (journey.ways[journey.way] ?? journey.ways[0])?.route ?? [];
+  const riding = phase === 'ride' && ride !== null;
+  const car = riding ? alongRoute(ride.route, ride.done) : null;
+
+  let target: View;
+  if (car) {
+    // A little ahead of the middle, because the sheet covers the bottom.
+    target = { x: car.x, y: car.y - (CLOSE_UP / shape.width) * 8, width: CLOSE_UP };
+  } else if (phase === 'pickup' && ride) {
+    target = viewOf([...ride.pickup.route.map(nodeAt), here].map((p) => ({ ...p, above: 16, beside: 16 })), shape, INSET);
+  } else if (phase === 'booking') {
+    // Who's near, not where you're going. The street is what matters until you're in a car.
+    const spots: Spot[] = [{ x: here.x - 165, y: here.y - 165 }, { x: here.x + 165, y: here.y + 165 }];
+    if (selected) spots.push({ ...nodeAt(selected.node), above: 14, beside: 20 });
+    target = viewOf(spots, shape, INSET);
+  } else {
+    const spots: Spot[] = journey.ways.flatMap((way) => way.route.map(nodeAt));
+    const tag = tagSize(there);
+    spots.push({ ...there, above: tag.above, beside: tag.half }, { ...here, above: 16, beside: 16 });
+    target = viewOf(spots, shape, INSET);
+  }
+  const view = useCamera(target, riding);
+  const k = view.width / shape.width;
+  const pickup = phase === 'pickup' && ride ? alongRoute(ride.pickup.route, 1 - ride.pickup.left / ride.pickup.total) : null;
+
+  return (
+    <div className="stage" ref={frame}>
+      <CityMap view={view} shape={shape} light={lightFor(run)} conditions={run.conditions} place={there} smooth={!riding}>
+        {phase === 'brief' &&
+          journey.ways.map((way, i) => (i === journey.way ? null : <Route key={i} route={way.route} k={k} kind="other" />))}
+        <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />
+        {phase === 'booking' && selected && <Route route={findRoute(selected.node, journey.from)} k={k} kind="pickup" />}
+        {phase === 'pickup' && ride && <Route route={ride.pickup.route} k={k} kind="pickup" />}
+        {!riding && <YouMarker x={here.x} y={here.y} k={k} />}
+        {phase === 'booking' &&
+          market.slots.map((offer) => {
+            if (!offer) return null;
+            const spot = nodeAt(offer.node);
+            const next = findRoute(offer.node, journey.from)[1];
+            const facing = next === undefined ? here : nodeAt(next);
+            const angle = (Math.atan2(facing.y - spot.y, facing.x - spot.x) * 180) / Math.PI;
+            return (
+              <CarMarker
+                key={offer.key}
+                x={spot.x}
+                y={spot.y}
+                angle={angle}
+                k={k}
+                color={driver(offer.driver).car}
+                chosen={offer.key === selected?.key}
+              />
+            );
+          })}
+        {pickup && ride && <CarMarker {...pickup} k={k * 1.25} color={driver(ride.driver).car} />}
+        {car && ride && <CarMarker {...car} k={k * 1.5} color={driver(ride.driver).car} />}
+      </CityMap>
+      {children}
+    </div>
+  );
+}

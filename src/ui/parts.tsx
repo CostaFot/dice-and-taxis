@@ -1,0 +1,220 @@
+import { type ReactNode, useEffect, useRef } from 'react';
+import { Icon, Picture, Star } from '../art/icons.tsx';
+import { Portrait } from '../art/portraits.tsx';
+import type { Mood } from '../art/kit.tsx';
+import { CONDITIONS } from '../content/conditions.ts';
+import { TRAITS } from '../content/traits.ts';
+import { JOURNEYS } from '../game/tuning.ts';
+import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId } from '../game/types.ts';
+import { money, time } from './format.ts';
+
+/** Shared pieces of the app. */
+
+export function Stars({ n, of = 3, size = 14 }: { n: number; of?: number; size?: number }) {
+  return (
+    <span className="stars" role="img" aria-label={`${n} of ${of} stars`}>
+      {Array.from({ length: of }, (_, i) => (
+        <Star key={i} on={i < n} size={size} />
+      ))}
+    </span>
+  );
+}
+
+/** A driver's traits, with a question mark for the one they haven't mentioned. */
+export function Traits({ driver, known }: { driver: Driver; known: boolean }) {
+  return (
+    <span className={known ? 'traits traits-known' : 'traits'}>
+      {driver.traits.map((id) => (
+        <span key={id} className="trait">
+          {TRAITS[id].name}
+        </span>
+      ))}
+      {known ? (
+        <span className="trait trait-secret">{TRAITS[driver.hidden].name}</span>
+      ) : (
+        <span className="trait trait-secret trait-unknown" role="img" aria-label="Hiding something">
+          ?
+        </span>
+      )}
+    </span>
+  );
+}
+
+export function TraitLine({ id, hidden }: { id: TraitId; hidden?: boolean }) {
+  const trait = TRAITS[id];
+  return (
+    <p className="trait-line">
+      <strong className={hidden ? 'secret' : undefined}>{trait.name}.</strong> {trait.blurb}
+    </p>
+  );
+}
+
+/** One thing worth knowing, said once, at the moment it matters. */
+export const Tip = ({ children }: { children: ReactNode }) => <p className="tip">{children}</p>;
+
+/** Whatever a driver says, in their own handwriting. */
+export function Speech({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <p className={`speech ${className}`}>{children}</p>;
+}
+
+/** Reminders on the map of what's going on. Tapping one says what it does, for anyone who's forgotten. */
+export function Conditions({ run }: { run: Run }) {
+  if (run.conditions.length === 0) return null;
+  const way = run.journey.ways[run.journey.way];
+  return (
+    <ul className="badges" aria-label="Going on in the city">
+      {run.conditions.map(({ id }) => (
+        <li key={id}>
+          <button type="button" className="badge" aria-label={CONDITIONS[id].name} popoverTarget={`about-${id}`}>
+            <span>
+              <Picture name={id} size={26} />
+            </span>
+          </button>
+          <div id={`about-${id}`} className="about" popover="auto">
+            <ConditionCard id={id} here={way?.meets.includes(id) === true} news />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** One mark per journey: done, missed, now, or still to come. */
+export function Pips({ run }: { run: Run }) {
+  const kept = run.results.filter((result) => result.onTime).length;
+  return (
+    <ol className="pips" aria-label={`Journey ${run.index + 1} of ${JOURNEYS}. ${kept} kept, ${run.misses} missed.`}>
+      {Array.from({ length: JOURNEYS }, (_, i) => {
+        const result = run.results[i];
+        const kind = result ? (result.onTime ? 'kept' : 'missed') : i === run.index ? 'now' : 'later';
+        return (
+          <li key={i} className={`pip pip-${kind}`}>
+            {result && <Icon name={result.onTime ? 'check' : 'cross'} size={11} />}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+export function TopBar({ run, onHome, urgent, paused }: { run: Run; onHome: () => void; urgent?: boolean; paused?: boolean }) {
+  const purse = useRef(run.money);
+  const change = run.money - purse.current;
+  useEffect(() => {
+    purse.current = run.money;
+  }, [run.money]);
+  const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled';
+  return (
+    <header className="top">
+      <button type="button" className="pill pill-home" onClick={onHome} aria-label="Pause and go to the home screen">
+        <Icon name="back" size={18} />
+      </button>
+      <span className={`pill pill-clock ${urgent ? 'pill-urgent' : ''} ${paused ? 'pill-paused' : ''}`} role="timer">
+        {paused && <Picture name="airplane" size={18} />}
+        {stopped && <Icon name="pause" size={13} />}
+        {time(run.clock)}
+      </span>
+      <Pips run={run} />
+      <span key={run.money} className={`pill pill-money ${change > 0 ? 'pill-up' : change < 0 ? 'pill-down' : ''}`}>
+        {money(run.money)}
+      </span>
+    </header>
+  );
+}
+
+/** A short message that goes away by itself. */
+export function Toast({ notice }: { notice: Notice | null }) {
+  return (
+    <div className="toasts" role="status">
+      {notice && (
+        <p key={notice.id} className={`toast toast-${notice.tone}`}>
+          {notice.text}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The minutes until the deadline, and what they'd be spent on. */
+export function TimeBar({ left, pickup = 0, ride }: { left: number; pickup?: number; ride: number }) {
+  const total = Math.max(left, pickup + ride, 1);
+  const part = (minutes: number) => `${(Math.max(0, minutes) / total) * 100}%`;
+  const inTime = Math.max(0, Math.min(ride, left - pickup));
+  return (
+    <div className="bar" aria-hidden="true">
+      <span className="bar-pickup" style={{ width: part(Math.min(pickup, Math.max(0, left))) }} />
+      <span className="bar-ride" style={{ width: part(inTime) }} />
+      <span className="bar-late" style={{ width: part(pickup + ride - Math.max(0, left)) }} />
+    </div>
+  );
+}
+
+/** A driver's face with the time they'll wait shown round it. */
+export function Ring({ id, share, mood }: { id: DriverId; share: number; mood?: Mood }) {
+  const tone = share < 0.25 ? 'ring-red' : share < 0.5 ? 'ring-amber' : '';
+  return (
+    <span className="face">
+      <Portrait id={id} mood={mood} />
+      <svg viewBox="0 0 64 64" className={`countdown ${tone}`} aria-hidden="true">
+        <circle cx={32} cy={32} r={29.5} className="countdown-track" />
+        <circle cx={32} cy={32} r={29.5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - share} />
+      </svg>
+    </span>
+  );
+}
+
+/** The bottom part of the screen. Takes focus when it changes so a screen reader starts there. */
+export function Sheet({ name, children, className = '' }: { name: string; children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (name) ref.current?.focus({ preventScroll: true });
+  }, [name]);
+  return (
+    <section ref={ref} tabIndex={-1} className={`sheet sheet-${name} ${className}`}>
+      {children}
+    </section>
+  );
+}
+
+/** The moment a hidden trait comes out. */
+export function SecretCard({ who, name, children }: { who: string; name: string; children?: ReactNode }) {
+  return (
+    <div className="secret-card">
+      <Picture name="check" size={36} />
+      <p>
+        {who}’s been hiding something:
+        <strong>{name}</strong>
+        {children}
+      </p>
+    </div>
+  );
+}
+
+/** What's going on in the city and what it does to you. Shorter once the player has read it. */
+export function ConditionCard({ id, here, news }: { id: ActiveCondition['id']; here: boolean; news: boolean }) {
+  const condition = CONDITIONS[id];
+  return (
+    <article className={`condition condition-${condition.rarity}`}>
+      <Picture name={id} size={40} />
+      <div>
+        <h3>
+          {condition.name}
+          {!news && <small>still going</small>}
+        </h3>
+        {news && <p>{condition.headline}</p>}
+        {here ? (
+          <ul>
+            {condition.effects.map((effect) => (
+              <li key={effect.text} className={effect.good ? 'effect-good' : 'effect-bad'}>
+                <Icon name={effect.good ? 'plus' : 'minus'} size={14} />
+                {effect.text}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="condition-away">You don’t go through it on this one.</p>
+        )}
+      </div>
+    </article>
+  );
+}

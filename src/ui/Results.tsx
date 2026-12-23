@@ -1,0 +1,126 @@
+import { Icon } from '../art/icons.tsx';
+import { Portrait } from '../art/portraits.tsx';
+import { appointment } from '../content/appointments.ts';
+import { driver } from '../content/drivers.ts';
+import { TRAITS } from '../content/traits.ts';
+import { JOURNEYS } from '../game/tuning.ts';
+import type { JourneyResult, Run } from '../game/types.ts';
+import { count, money } from './format.ts';
+import { Pips, SecretCard, Sheet, Stars } from './parts.tsx';
+import { game } from './store.ts';
+
+function verdict(result: JourneyResult): string {
+  if (result.onTime) {
+    const spare = Math.floor(result.deadline - (result.arrivedAt ?? result.deadline));
+    return spare > 0 ? `${count(spare, 'minute')} early` : 'With seconds to spare';
+  }
+  switch (result.missed) {
+    case 'late':
+      return `${count(Math.max(1, Math.ceil((result.arrivedAt ?? result.deadline) - result.deadline)), 'minute')} late`;
+    case 'broke':
+      return 'You ran out of money';
+    case 'skipped':
+      return 'You didn’t go';
+    default:
+      return 'You never found a ride';
+  }
+}
+
+/** The receipt. */
+export function Results({ run }: { run: Run }) {
+  const result = run.results[run.results.length - 1];
+  if (!result) return null;
+  const went = appointment(result.appointment);
+  const over = run.misses >= run.loadout.lives || run.index >= JOURNEYS - 1;
+  const strikes = run.loadout.lives - run.misses;
+  return (
+    <Sheet name="results" className="sheet-page">
+      <div className="scroll">
+        <header className="results-top">
+          <Pips run={run} />
+          <strong>{money(run.money)}</strong>
+        </header>
+        <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'}>{result.onTime ? 'On time' : 'Missed it'}</div>
+        <h1>{went.title}</h1>
+        <p className="results-stars">
+          <Stars n={result.stars} size={26} />
+          <span>{verdict(result)}</span>
+        </p>
+        <p className="lead">{result.onTime ? went.onTime : went.late}</p>
+
+        <section className="receipt">
+          <h2>Receipt</h2>
+          {result.ledger.length === 0 && <p className="small">Nothing. You didn’t go anywhere.</p>}
+          <dl>
+            {result.ledger.map((line) => (
+              <div key={line.label}>
+                <dt>{line.label}</dt>
+                <dd className={line.amount > 0 ? 'in' : 'out'}>{line.amount > 0 ? `+${money(line.amount)}` : money(line.amount)}</dd>
+              </div>
+            ))}
+            <div className="receipt-total">
+              <dt>You’ve got</dt>
+              <dd>{money(result.moneyAfter)}</dd>
+            </div>
+          </dl>
+        </section>
+
+        {result.highlights.length > 0 && (
+          <section>
+            <h2>On the way</h2>
+            <ul className="highlights">
+              {result.highlights.map((item, i) => (
+                <li key={i} className={item.good ? 'highlight highlight-good' : 'highlight highlight-bad'}>
+                  {/* Faces only help when there was more than one. */}
+                  {result.drivers.length > 1 && <Portrait id={item.driver} mood={item.good ? 'good' : 'bad'} />}
+                  <p>
+                    <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}
+                    {(item.minutes !== 0 || item.money !== 0) && (
+                      <small>
+                        {[
+                          item.minutes > 0 ? `${item.minutes} min lost` : item.minutes < 0 ? `${-item.minutes} min saved` : '',
+                          item.money > 0 ? `+${money(item.money)}` : item.money < 0 ? money(item.money) : '',
+                        ]
+                          .filter(Boolean)
+                          .join(', ')}
+                      </small>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {result.review && (
+          <section className="review">
+            <Portrait id={result.review.driver} mood={result.review.stars >= 4 ? 'good' : 'bad'} />
+            <div>
+              <h2>{driver(result.review.driver).short} rated you</h2>
+              <Stars n={result.review.stars} of={5} size={18} />
+              <p className="speech speech-plain">{result.review.text}</p>
+            </div>
+          </section>
+        )}
+
+        {result.learned && (
+          <SecretCard who={driver(result.learned.driver).short} name={TRAITS[result.learned.trait].name}>
+            {TRAITS[result.learned.trait].blurb}
+          </SecretCard>
+        )}
+
+        {!result.onTime && !over && (
+          <p className="warning">
+            <Icon name="clock" size={20} />
+            {strikes === 1 ? 'Miss one more and the day’s over.' : `You can miss ${strikes - 1} more.`}
+          </p>
+        )}
+      </div>
+      <footer className="actions">
+        <button type="button" className="button" onClick={() => game.act({ type: 'continue' })}>
+          {over ? 'Finish the day' : 'Next appointment'}
+        </button>
+      </footer>
+    </Sheet>
+  );
+}

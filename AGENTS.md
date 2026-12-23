@@ -1,0 +1,81 @@
+# Dice & Taxis
+
+A comedy roguelite played inside a taxi app. You've got five appointments, a bit of cash and
+no car. A web game for phones, in portrait.
+
+- [docs/brief.md](docs/brief.md) is the concept, including the city state edition.
+- [docs/decisions.md](docs/decisions.md) is what was settled since, and where the game departs
+  from the brief. Read it before changing a rule. Update it when you do.
+
+## Board
+
+Issues go in the Linear project **dice-and-taxis** (team COS), label `lab`. The `board` skill
+has the commands. Follow-ups become issues there before the session ends.
+
+## Commands
+
+| | |
+| --- | --- |
+| `npm run dev` | The game on http://localhost:5173 |
+| `npm test` | Rules and content checks |
+| `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
+| `npm run screens` | Every driver on five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps or gets cut short. Needs Chromium and about four minutes |
+| `npm run build` | Typecheck, then build to `dist/` |
+
+For looking at rare things while developing:
+
+- `/?city=aliens,rain` starts days with those conditions, and `/?seed=7` repeats a day. Both
+  apply when a day starts, so finish or forget the current one first.
+- `/gallery.html` has every drawing on one page. `?only=portraits`, `scenes`, `icons` or `map`
+  narrows it, `&scene=police,van` picks scenes, `&light=dusk` or `night` changes the time and
+  `&city=rain` the weather. It isn't part of the build.
+
+## Layout
+
+- `src/game/`: the rules. Plain TypeScript with no React, no DOM and no `Math.random`: a run
+  carries its own random state, so the same seed and the same actions give the same day.
+  - `engine.ts` has the only two ways in: `advance(run, seconds)` and `perform(run, action)`.
+    Both change the run they're given.
+  - `run.ts` is the day and its journeys, `booking.ts` the drivers on offer, `ride.ts` the drive
+    and its encounters, `city.ts` the map, `progress.ts` what's kept between days.
+  - `tuning.ts` has every number that decides how hard it is.
+- `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks.
+  Data only.
+- `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths.
+- `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
+  rules change the copy, and saves it to the phone.
+- `scripts/`: the bots and the simulator, and the check that looks at the screens.
+
+Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types are erasable
+(no enums, no parameter properties).
+
+## Adding things
+
+- **A driver:** its id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
+  `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one.
+- **An encounter:** an entry in `encounters.ts`. `needs` ties it to a condition, `districts` to a
+  place, `onlyTrait` to a driver, and `specials` is where a trait beats the dice. Reuse a scene or
+  add one to `scenes.tsx` and `SceneId`.
+- **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, and
+  an encounter that `needs` it. Give it an upside.
+- **An appointment:** an entry in `appointments.ts`. `tier` is which journey of the day it can be, 0 to 4.
+
+`npm test` catches the usual slips: text too long for a phone, a blank left in a sentence, a
+condition with no encounter, a trait nobody has.
+
+Changing the shape of `Run` or `Save` in a way old ones can't survive needs a new `version`. A
+day that can't be played is dropped. A save that can't be read loses somebody their progress,
+so convert those.
+
+## Writing
+
+The app is polite, competent and unaware that any of this is odd. The jokes are in what the
+drivers do and in what the app calmly reports. Short sentences, plain words. No real people,
+no brands, and nothing that punches down.
+
+## Checking a screen
+
+`npm run screens` finds what doesn't fit. It can't tell what looks wrong, so look as well: at
+390 × 844, and at 375 × 664, which is what's left of a phone with the browser's bars showing.
+360 wide is the narrowest that has to be perfect. Nothing in the booking screen may move when a
+driver is tapped.

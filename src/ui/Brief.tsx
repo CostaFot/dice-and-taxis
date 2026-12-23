@@ -1,0 +1,87 @@
+import { Icon } from '../art/icons.tsx';
+import { appointment } from '../content/appointments.ts';
+import { CONDITIONS } from '../content/conditions.ts';
+import { DISTRICTS } from '../content/districts.ts';
+import { nodeAt } from '../game/city.ts';
+import { JOURNEYS } from '../game/tuning.ts';
+import type { Run } from '../game/types.ts';
+import { money, time } from './format.ts';
+import { MapStage } from './MapStage.tsx';
+import { ConditionCard, Sheet, Tip, TopBar } from './parts.tsx';
+import { game } from './store.ts';
+
+/** The next appointment. The clock is stopped here, and says so. */
+export function Brief({ run, first }: { run: Run; first: boolean }) {
+  const { journey } = run;
+  const going = appointment(journey.appointment);
+  const { district } = nodeAt(journey.to);
+  const window = Math.round(journey.deadline - journey.startsAt);
+  const way = journey.ways[journey.way] ?? journey.ways[0];
+  return (
+    <>
+      <MapStage run={run}>
+        <TopBar run={run} onHome={game.home} />
+      </MapStage>
+      <Sheet name="brief">
+        <div className="scroll">
+          <p className="over">
+            Appointment {run.index + 1} of {JOURNEYS}
+          </p>
+          <h1>{going.title}</h1>
+          <p className="where">
+            <Icon name="pin" size={16} /> {going.place}, {DISTRICTS[district].name}
+          </p>
+          <p className="lead">{going.blurb}</p>
+          <dl className="facts">
+            <div>
+              <dt>Be there by</dt>
+              <dd>{time(journey.deadline)}</dd>
+            </div>
+            <div>
+              <dt>You’ve got</dt>
+              <dd>{window} min</dd>
+            </div>
+            <div>
+              <dt>The ride</dt>
+              <dd>{Math.round(way?.minutes ?? 0)} min</dd>
+            </div>
+            <div>
+              <dt>Pays</dt>
+              <dd>{money(journey.pay)}</dd>
+            </div>
+          </dl>
+          {run.conditions.map(({ id, since }) => (
+            <ConditionCard key={id} id={id} here={journey.ways[0]?.meets.includes(id) === true} news={since === run.index} />
+          ))}
+          {journey.ways.length > 1 && (
+            <fieldset className="ways">
+              <legend>Which way?</legend>
+              {journey.ways.map((option, i) => {
+                const local = option.meets.some((id) => CONDITIONS[id].districts);
+                return (
+                  <label key={i} className={i === journey.way ? 'way way-on' : 'way'}>
+                    <input type="radio" name="way" checked={i === journey.way} onChange={() => game.act({ type: 'way', way: i })} />
+                    <strong>{i === 0 ? 'Straight through' : local ? 'Mostly round it' : 'Round it'}</strong>
+                    <span>{Math.round(option.minutes)} min</span>
+                  </label>
+                );
+              })}
+            </fieldset>
+          )}
+          {first && <Tip>You only get paid for being on time. Miss two appointments and the day’s over.</Tip>}
+          {journey.surgeReason && (
+            <p className="small">
+              Prices are up {Math.round((journey.surge - 1) * 100)}%, {journey.surgeReason}.
+            </p>
+          )}
+        </div>
+        <footer className="actions">
+          <button type="button" className="button" onClick={() => game.act({ type: 'start' })}>
+            Find a ride
+          </button>
+          <p className="small center">The clock starts when you press this.</p>
+        </footer>
+      </Sheet>
+    </>
+  );
+}

@@ -1,0 +1,193 @@
+import { describe, expect, it } from 'vitest';
+import { DRIVERS } from '../src/content/drivers.ts';
+import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { districtAt, alongRoute } from '../src/game/city.ts';
+import { advance, perform } from '../src/game/engine.ts';
+import { loadoutFor, newSave } from '../src/game/progress.ts';
+import { encounterWeight, oddsFor, told } from '../src/game/ride.ts';
+import type { Ride } from '../src/game/types.ts';
+import { meet, riding, until } from './helpers.ts';
+
+describe('encounters', () => {
+  it('stop the clock while the player reads', () => {
+    const run = riding('doris');
+    meet(run, 'roadworks');
+    const { clock } = run;
+    advance(run, 60);
+    expect(run.clock).toBe(clock);
+    expect(run.encounter?.stage).toBe('setup');
+  });
+
+  it('wait to be rolled, even when there is nothing to decide', () => {
+    const run = riding('gloria');
+    meet(run, 'geese');
+    advance(run, 60);
+    expect(run.encounter?.stage).toBe('setup');
+    perform(run, { type: 'choose', choice: 0 });
+    until(run, () => run.encounter?.stage === 'result', 60);
+    expect(run.encounter?.roll?.dice).toHaveLength(2);
+  });
+
+  it('skip the dice when the player takes the certain option', () => {
+    const run = riding('gloria');
+    meet(run, 'roadworks');
+    perform(run, { type: 'choose', choice: 1 });
+    expect(run.encounter?.stage).toBe('result');
+    expect(run.encounter?.roll).toBeNull();
+    const { clock } = run;
+    perform(run, { type: 'continue' });
+    expect(run.clock).toBe(clock + 4);
+  });
+
+  it('add up: dice plus every step is the total', () => {
+    for (let seed = 1; seed < 80; seed++) {
+      const run = riding('kev', { seed, conditions: ['rain'] });
+      meet(run, 'pulled-over', ['rain']);
+      perform(run, { type: 'choose', choice: 0 });
+      const roll = run.encounter?.roll;
+      if (!roll) throw new Error('No roll');
+      const dice = roll.kept.reduce((sum, i) => sum + (roll.dice[i] as number), 0);
+      expect(roll.total).toBe(dice + roll.steps.reduce((sum, step) => sum + step.value, 0));
+      expect(roll.steps.map((step) => step.label)).toEqual(['1 star', 'Speed demon', 'Heavy rain']);
+    }
+  });
+
+  it('let a trait overrule the dice, and give away the secret', () => {
+    const run = riding('steve');
+    meet(run, 'pulled-over');
+    perform(run, { type: 'choose', choice: 0 });
+    until(run, () => run.encounter?.stage === 'result', 60);
+    expect(run.encounter).toMatchObject({ because: 'undercover', revealed: 'undercover', good: true });
+    expect(run.known).toContain('steve');
+  });
+
+  it('have no middle ground for a GPS hater', () => {
+    const bands = new Set<string | undefined>();
+    for (let seed = 1; seed < 120; seed++) {
+      const run = riding('norman', { seed });
+      meet(run, 'shortcut');
+      perform(run, { type: 'choose', choice: 0 });
+      bands.add(run.encounter?.roll?.band);
+    }
+    expect([...bands].sort()).toEqual(['brilliant', 'disaster']);
+  });
+
+  it('only show odds the player could know', () => {
+    const run = riding('doris');
+    meet(run, 'pulled-over');
+    expect(oddsFor(run, 0).trait).toBeNull();
+    run.known.push('doris');
+    expect(oddsFor(run, 0)).toMatchObject({ trait: 'getaway', good: 1 });
+  });
+
+  it('can be rolled again once, by shouting', () => {
+    const run = riding('gloria', { loadout: { ...loadoutFor(newSave()), abilities: ['backseat'] } });
+    meet(run, 'roadworks');
+    perform(run, { type: 'choose', choice: 0 });
+    until(run, () => run.encounter?.stage === 'result', 60);
+    perform(run, { type: 'ability', ability: 'backseat' });
+    expect(run.encounter?.stage).toBe('rolling');
+    until(run, () => run.encounter?.stage === 'result', 60);
+    run.cooldowns.backseat = 0;
+    perform(run, { type: 'ability', ability: 'backseat' });
+    expect(run.encounter?.stage).toBe('result');
+  });
+});
+
+describe('refunds', () => {
+  it('never come to more than the fare, and never give time back', () => {
+    const run = riding('gloria');
+    const { fare } = run.ride as Ride;
+    const { money } = run;
+    for (const id of ['celebrity', 'theory', 'stranger']) {
+      meet(run, id);
+      if (!run.encounter) throw new Error('No encounter');
+      run.encounter.stage = 'result';
+      run.encounter.outcome = { text: '', refund: 1 };
+      const { clock } = run;
+      perform(run, { type: 'continue' });
+      expect(run.clock).toBe(clock);
+    }
+    expect(run.money).toBe(money + fare);
+  });
+
+  it('come in full when the driver cancels', () => {
+    const run = riding('barry');
+    run.phase = 'pickup';
+    if (run.ride) Object.assign(run.ride.pickup, { left: 3, total: 4, cancelAt: 0.5 });
+    const { money } = run;
+    const { fare } = run.ride as Ride;
+    until(run, () => run.phase === 'cancelled', 60);
+    expect(run.money).toBe(money + fare);
+    perform(run, { type: 'continue' });
+    expect(run.phase).toBe('booking');
+  });
+
+  it('leave you on foot with the same deadline after a breakdown', () => {
+    const run = riding('gloria');
+    until(run, () => (run.ride?.done ?? 1) > 0.1 || run.phase === 'encounter');
+    const { deadline, from } = run.journey;
+    meet(run, 'engine');
+    if (!run.encounter) throw new Error('No encounter');
+    if (run.ride) run.ride.done = 0.6;
+    run.encounter.stage = 'result';
+    run.encounter.outcome = { text: '', stranded: true, refund: 1 };
+    perform(run, { type: 'continue' });
+    expect(run.phase).toBe('booking');
+    expect(run.journey.deadline).toBe(deadline);
+    expect(run.journey.from).not.toBe(from);
+  });
+});
+
+describe('where you are', () => {
+  it('decides which local encounters can happen', () => {
+    const oneWay = ENCOUNTERS.find((item) => item.id === 'one-way');
+    if (!oneWay) throw new Error('Gone');
+    const run = riding('gloria');
+    const ride = run.ride as Ride;
+    for (let done = 0; done <= 1; done += 0.05) {
+      ride.done = done;
+      const inOldToll = districtAt(alongRoute(ride.route, done)) === 'oldToll';
+      expect(encounterWeight(run, ride, oneWay) > 0).toBe(inOldToll);
+    }
+  });
+
+  it('would rather tell a new joke, and then the one it told longest ago', () => {
+    const geese = ENCOUNTERS.find((item) => item.id === 'geese');
+    if (!geese) throw new Error('Gone');
+    const weigh = (heard: string[]) => {
+      const run = riding('gloria', { heard });
+      return encounterWeight(run, run.ride as Ride, geese);
+    };
+    const [never, longAgo, lately] = [weigh(['toll', 'engine']), weigh(['geese', 'toll', 'engine']), weigh(['toll', 'engine', 'geese'])];
+    expect(never).toBeGreaterThan(longAgo as number);
+    expect(longAgo).toBeGreaterThan(lately as number);
+    expect(lately).toBeGreaterThan(0);
+  });
+
+  it('lets the city change how an encounter is told', () => {
+    const arrow = ENCOUNTERS.find((item) => item.id === 'arrow');
+    if (!arrow) throw new Error('Gone');
+    expect(told(arrow, ['zombies']).setup).toMatch(/not a dog/);
+    expect(told(arrow, ['rain']).setup).toBe(arrow.setup);
+    expect(told(arrow, ['zombies']).outcomes.fine).toBe(arrow.outcomes.fine);
+  });
+
+  it('gives every encounter somebody it can happen to', () => {
+    const conditions = ['rain', 'fog', 'festival', 'derby', 'strike', 'zombies', 'aliens', 'deepOne'] as const;
+    const possible = new Set<string>();
+    for (const driver of DRIVERS) {
+      for (let seed = 1; seed < 12; seed++) {
+        const run = riding(driver.id, { seed, conditions });
+        const ride = run.ride as Ride;
+        for (let done = 0; done <= 1; done += 0.1) {
+          ride.done = done;
+          for (const item of ENCOUNTERS) if (encounterWeight(run, ride, item) > 0) possible.add(item.id);
+        }
+      }
+    }
+    // These need a district the first journey never goes near.
+    const elsewhere = ['baggage', 'gull', 'tentacle', 'fans', 'away-end'];
+    expect(ENCOUNTERS.map((item) => item.id).filter((id) => !possible.has(id) && !elsewhere.includes(id))).toEqual([]);
+  });
+});

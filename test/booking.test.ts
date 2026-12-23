@@ -1,0 +1,174 @@
+import { describe, expect, it } from 'vitest';
+import { driver } from '../src/content/drivers.ts';
+import { acceptChance, priceOf, refreshCost } from '../src/game/booking.ts';
+import { advance, perform } from '../src/game/engine.ts';
+import { loadoutFor, newSave } from '../src/game/progress.ts';
+import type { Offer, Run } from '../src/game/types.ts';
+import { booking, until } from './helpers.ts';
+
+const firstOffer = (run: Run): Offer => run.market.slots.find((offer) => offer !== null) as Offer;
+
+describe('the clock', () => {
+  it('runs while you wait, compare and haggle', () => {
+    const run = booking();
+    const start = run.clock;
+    advance(run, 1);
+    perform(run, { type: 'select', key: firstOffer(run).key });
+    perform(run, { type: 'bid', amount: 9 });
+    advance(run, 1);
+    expect(run.clock - start).toBeCloseTo(0.4);
+  });
+
+  it('misses the appointment when it runs out with nobody booked', () => {
+    const run = booking();
+    run.clock = run.journey.deadline - 0.01;
+    advance(run, 1);
+    expect(run.phase).toBe('results');
+    expect(run.results[0]).toMatchObject({ onTime: false, missed: 'noRide', arrivedAt: null });
+  });
+
+  it('stops in airplane mode, and starts again the moment you make an offer', () => {
+    const run = booking({ loadout: { ...loadoutFor(newSave()), abilities: ['airplane'] } });
+    perform(run, { type: 'ability', ability: 'airplane' });
+    const clock = run.clock;
+    const left = firstOffer(run).left;
+    advance(run, 3);
+    expect(run.clock).toBe(clock);
+    expect(firstOffer(run).left).toBe(left);
+    perform(run, { type: 'select', key: firstOffer(run).key });
+    perform(run, { type: 'offer' });
+    advance(run, 0.5);
+    expect(run.clock).toBeGreaterThan(clock);
+  });
+});
+
+describe('offers', () => {
+  it('are likelier to be accepted the more you pay', () => {
+    const run = booking();
+    const offer = firstOffer(run);
+    offer.driver = 'doris';
+    offer.patience = driver('doris').patience;
+    const chances = [0.4, 0.6, 0.8, 1, 1.2, 1.5].map((share) => acceptChance(run, offer, offer.ask * share));
+    expect(chances).toEqual([...chances].sort((a, b) => a - b));
+    expect(new Set(chances).size).toBe(chances.length);
+  });
+
+  it('are never a certainty, except with a machine', () => {
+    const run = booking();
+    const offer = firstOffer(run);
+    offer.driver = 'barry';
+    expect(acceptChance(run, offer, offer.ask * 10)).toBeLessThan(1);
+    offer.driver = 'cabby';
+    expect(acceptChance(run, offer, offer.ask)).toBe(1);
+    expect(acceptChance(run, offer, offer.ask - 1)).toBe(0);
+  });
+
+  it('cannot be for more money than you have', () => {
+    const run = booking();
+    run.money = 7;
+    perform(run, { type: 'select', key: firstOffer(run).key });
+    perform(run, { type: 'bid', amount: 500 });
+    expect(run.market.amount).toBe(7);
+  });
+
+  it('take the fare when they are accepted', () => {
+    const run = booking();
+    perform(run, { type: 'select', key: firstOffer(run).key });
+    const { amount } = run.market;
+    const { money } = run;
+    perform(run, { type: 'offer' });
+    if (run.market.bid) run.market.bid.chance = 1;
+    until(run, () => run.phase === 'pickup');
+    expect(run.money).toBe(money - amount);
+    expect(run.ride?.fare).toBe(amount);
+  });
+
+  it('wear a driver’s patience out until they leave', () => {
+    const run = booking();
+    const offer = firstOffer(run);
+    offer.driver = 'voss';
+    offer.patience = 1;
+    perform(run, { type: 'select', key: offer.key });
+    perform(run, { type: 'offer' });
+    if (run.market.bid) run.market.bid.chance = 0;
+    until(run, () => run.market.bid === null);
+    expect(offer.says).toBeTruthy();
+    until(run, () => !run.market.slots.some((item) => item?.key === offer.key), 60);
+  });
+
+  it('hold the driver there until they have answered', () => {
+    const run = booking();
+    const offer = firstOffer(run);
+    offer.left = 0.2;
+    run.market.wave = 0.2;
+    perform(run, { type: 'select', key: offer.key });
+    perform(run, { type: 'offer' });
+    advance(run, 0.5);
+    expect(run.market.slots.some((item) => item?.key === offer.key)).toBe(true);
+  });
+});
+
+describe('the marketplace', () => {
+  it('never shows the same driver twice', () => {
+    const run = booking();
+    for (let i = 0; i < 900 && run.phase === 'booking'; i++) {
+      advance(run, 0.1);
+      const faces = run.market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
+      expect(new Set(faces).size).toBe(faces.length);
+    }
+  });
+
+  it('keeps Vesper in until dark', () => {
+    for (let seed = 1; seed < 60; seed++) {
+      const run = booking({ seed });
+      for (let i = 0; i < 300; i++) {
+        advance(run, 0.2);
+        expect(run.market.slots.some((offer) => offer?.driver === 'vesper')).toBe(false);
+      }
+    }
+  });
+
+  it('charges more for each refresh, and replaces everyone', () => {
+    const run = booking();
+    const before = run.market.slots.flatMap((offer) => (offer ? [offer.key] : []));
+    const costs = [refreshCost(run)];
+    const { money } = run;
+    perform(run, { type: 'refresh' });
+    costs.push(refreshCost(run));
+    expect(run.money).toBe(money - (costs[0] as number));
+    expect(costs[1]).toBeGreaterThan(costs[0] as number);
+    expect(run.market.slots.some((offer) => offer && before.includes(offer.key))).toBe(false);
+  });
+});
+
+describe('abilities', () => {
+  it('go on cooldown, and come back with time', () => {
+    const run = booking();
+    perform(run, { type: 'ability', ability: 'sobStory' });
+    expect(run.sobStory).toBe(true);
+    const wait = run.cooldowns.sobStory as number;
+    expect(wait).toBeGreaterThan(0);
+    advance(run, 5);
+    expect(run.cooldowns.sobStory).toBeCloseTo(wait - 1);
+  });
+
+  it('teach you a driver’s secret for good, but only once', () => {
+    const run = booking();
+    const offer = firstOffer(run);
+    perform(run, { type: 'select', key: offer.key });
+    perform(run, { type: 'ability', ability: 'check' });
+    expect(run.known).toContain(offer.driver);
+    run.cooldowns.check = 0;
+    perform(run, { type: 'ability', ability: 'check' });
+    expect(run.cooldowns.check).toBe(0);
+  });
+
+  it('take a third off with a voucher', () => {
+    const run = booking({ loadout: { ...loadoutFor(newSave()), abilities: ['voucher'] } });
+    const offer = firstOffer(run);
+    perform(run, { type: 'select', key: offer.key });
+    perform(run, { type: 'ability', ability: 'voucher' });
+    expect(priceOf(offer)).toBe(Math.round(offer.ask * 0.67));
+    expect(run.market.amount).toBe(priceOf(offer));
+  });
+});

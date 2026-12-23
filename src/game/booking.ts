@@ -1,0 +1,336 @@
+import { ABILITIES } from '../content/abilities.ts';
+import { DRIVERS, driver } from '../content/drivers.ts';
+import { TRAITS } from '../content/traits.ts';
+import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
+import { findRoute, junctionsWithin, nodeAt } from './city.ts';
+import { between, chance, pick, pickWeighted } from './rng.ts';
+import { conditionsAt, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
+import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
+import type { AbilityId, Driver, DriverId, Offer, Run, Trait } from './types.ts';
+
+const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
+
+/** Every trait a driver has, hidden one included. The rules always know. */
+export const traitsOf = (d: Driver): Trait[] => [...d.traits, d.hidden].map((id) => TRAITS[id]);
+
+export const driveFactor = (id: DriverId): number =>
+  traitsOf(driver(id)).reduce((all, trait) => all * (trait.drive ?? 1), 1);
+
+/** Minutes the ride itself takes this driver, if nothing happens. */
+export const rideMinutes = (run: Run, id: DriverId): number => wayOf(run.journey).minutes * driveFactor(id);
+
+/** When this driver would get you there. Goes by what's on their card, so it promises nothing. */
+export const arrivalWith = (run: Run, offer: Offer): number => run.clock + offer.away + rideMinutes(run, offer.driver);
+
+const conditionsHere = (run: Run) => conditionsAt(run.conditions, nodeAt(run.journey.from).district);
+
+/* Who turns up */
+
+function chooseDriver(run: Run): DriverId | null {
+  const { market, journey } = run;
+  const visible = market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
+  const found = pickWeighted(run, DRIVERS, (d) => {
+    if (visible.includes(d.id) || market.recent.includes(d.id)) return 0;
+    const nights = traitsOf(d).some((trait) => trait.nightsOnly);
+    if (nights) return journey.night ? 2 : 0;
+    return MARKET.mix[d.stars];
+  });
+  return found?.id ?? null;
+}
+
+function askingPrice(run: Run, d: Driver): number {
+  const local = conditionsHere(run).reduce((all, condition) => all * (condition.prices ?? 1), 1);
+  const going = FARE.flat + FARE.perMinute * wayOf(run.journey).minutes;
+  const nudge = between(run, 1 - FARE.spread, 1 + FARE.spread);
+  return Math.max(4, Math.round(going * FARE.stars[d.stars] * d.price * run.journey.surge * local * nudge));
+}
+
+function addDriver(run: Run, slot: number): void {
+  const { market, journey } = run;
+  const id = chooseDriver(run);
+  if (!id) return;
+  const d = driver(id);
+  const nearby = junctionsWithin(journey.from, MARKET.distance[0], MARKET.distance[1]);
+  const node = nearby.length > 0 ? pick(run, nearby) : journey.from;
+  const [shortest, longest] = MARKET.stay[d.stars];
+  const patience = conditionsHere(run).reduce((all, condition) => all * (condition.stay ?? 1), 1);
+  const stay = between(run, shortest, longest) * patience;
+  market.slots[slot] = {
+    key: market.nextKey++,
+    driver: id,
+    ask: askingPrice(run, d),
+    left: stay,
+    stay,
+    node,
+    away: Math.max(1, minutesFor(findRoute(node, journey.from), run.conditions) * driveFactor(id)),
+    patience: d.patience,
+    says: null,
+    saysFor: 0,
+    voucher: false,
+  };
+}
+
+const nextGap = (run: Run): number =>
+  between(run, MARKET.gap[0], MARKET.gap[1]) *
+  conditionsHere(run).reduce((all, condition) => all * (condition.gaps ?? 1), 1);
+
+function vacate(run: Run, slot: number): void {
+  const { market } = run;
+  const offer = market.slots[slot];
+  if (!offer) return;
+  market.recent = [...market.recent, offer.driver].slice(-MARKET.memory);
+  market.slots[slot] = null;
+  market.fill[slot] = nextGap(run);
+  if (market.selected === offer.key) market.selected = null;
+}
+
+/** Everyone goes and a new lot arrives, apart from whoever is answering an offer. */
+function replaceEveryone(run: Run): void {
+  const { market } = run;
+  market.slots.forEach((offer, slot) => {
+    if (offer && offer.key === market.bid?.key) return;
+    vacate(run, slot);
+  });
+  market.slots.forEach((offer, slot) => {
+    if (!offer) addDriver(run, slot);
+  });
+  market.wave = between(run, MARKET.wave[0], MARKET.wave[1]);
+}
+
+export function openMarket(run: Run): void {
+  const { market, loadout } = run;
+  market.slots = Array.from({ length: loadout.slots }, () => null);
+  market.fill = market.slots.map(() => nextGap(run));
+  market.wave = between(run, MARKET.wave[0], MARKET.wave[1]);
+  market.selected = null;
+  market.bid = null;
+  market.amount = 0;
+  for (let slot = 0; slot < MARKET.atStart; slot++) addDriver(run, slot);
+  run.phase = 'booking';
+}
+
+/* Offers */
+
+export const offerBy = (run: Run, key: number | null): Offer | null =>
+  run.market.slots.find((offer) => offer !== null && offer.key === key) ?? null;
+
+/** What they want, after a voucher. */
+export const priceOf = (offer: Offer): number =>
+  offer.voucher ? Math.max(1, Math.round(offer.ask * (1 - BID.voucher))) : offer.ask;
+
+export const highestBid = (run: Run, offer: Offer): number => Math.min(run.money, offer.ask * 2);
+
+export function acceptChance(run: Run, offer: Offer, amount: number): number {
+  const d = driver(offer.driver);
+  const price = priceOf(offer);
+  if (traitsOf(d).some((trait) => trait.fixedPrice)) return amount >= price ? 1 : 0;
+
+  const mood = conditionsHere(run).reduce((sum, condition) => sum + (condition.willing ?? 0), 0);
+  const annoyed = (d.patience - offer.patience) * BID.annoyed;
+  const willing = clamp(d.willing + run.loadout.acceptBonus + mood - annoyed, 0.05, BID.highest);
+  const ratio = amount / price;
+  const plain =
+    ratio >= 1
+      ? 1 - (1 - willing) * Math.exp(-BID.eager * (ratio - 1))
+      : willing * Math.exp(-d.stubborn * BID.lowball * (1 - ratio));
+  return clamp(plain + (run.sobStory ? BID.sobStory : 0), 0.01, BID.highest);
+}
+
+export function refreshCost(run: Run): number {
+  const paid = run.market.refreshes - (run.loadout.freeRefresh ? 1 : 0);
+  return paid < 0 ? 0 : MARKET.refreshCost + MARKET.refreshStep * paid;
+}
+
+export function select(run: Run, key: number): void {
+  const offer = offerBy(run, key);
+  if (!offer || run.market.bid) return;
+  run.market.selected = key;
+  run.market.amount = Math.min(run.money, priceOf(offer));
+}
+
+export function setBid(run: Run, amount: number): void {
+  const offer = offerBy(run, run.market.selected);
+  if (!offer || run.market.bid) return;
+  run.market.amount = clamp(Math.round(amount), 1, Math.max(1, highestBid(run, offer)));
+}
+
+export function makeOffer(run: Run): void {
+  const { market } = run;
+  const offer = offerBy(run, market.selected);
+  if (!offer || market.bid || offer.patience <= 0 || market.amount > run.money || market.amount < 1) return;
+  // You can't send an offer without a signal.
+  run.paused = 0;
+  offer.says = null;
+  market.bid = {
+    key: offer.key,
+    amount: market.amount,
+    left: between(run, BID.answer[0], BID.answer[1]),
+    chance: acceptChance(run, offer, market.amount),
+  };
+}
+
+export function refresh(run: Run): void {
+  const cost = refreshCost(run);
+  if (run.market.bid || run.money < cost) return;
+  pay(run, 'Refreshing the app', -cost);
+  run.market.refreshes += 1;
+  replaceEveryone(run);
+  notify(run, pick(run, REFRESHED));
+}
+
+function book(run: Run, offer: Offer, amount: number): void {
+  const d = driver(offer.driver);
+  pay(run, `Fare, ${d.short}`, -amount);
+  if (!run.met.includes(d.id)) run.met.push(d.id);
+  run.rode.push(d.id);
+  run.market.recent = [...run.market.recent, d.id].slice(-MARKET.memory);
+  run.ride = {
+    driver: d.id,
+    fare: amount,
+    refunded: 0,
+    route: wayOf(run.journey).route,
+    left: rideMinutes(run, d.id),
+    done: 0,
+    stops: [],
+    pickup: {
+      route: findRoute(offer.node, run.journey.from),
+      total: offer.away,
+      left: offer.away,
+      cancelAt: chance(run, d.cancels) ? between(run, 0.35, 0.9) : null,
+    },
+    rolls: 0,
+    disasters: 0,
+    saved: false,
+    mood: 'calm',
+    says: pick(run, d.accept),
+  };
+  run.notice = null;
+  run.phase = 'pickup';
+}
+
+function answer(run: Run): void {
+  const { market } = run;
+  const { bid } = market;
+  if (!bid) return;
+  market.bid = null;
+  const offer = offerBy(run, bid.key);
+  if (!offer) return;
+  run.sobStory = false;
+
+  if (chance(run, bid.chance)) {
+    book(run, offer, bid.amount);
+    return;
+  }
+  const d = driver(offer.driver);
+  offer.says = pick(run, d.reject);
+  offer.saysFor = BID.speech;
+  offer.patience -= 1;
+  const insulted = bid.amount < priceOf(offer) * BID.insult && !d.traits.includes('pushover');
+  if (insulted) offer.patience = 0;
+  // They stay long enough to be heard, then go if they've had enough.
+  offer.left = offer.patience <= 0 ? BID.speech : Math.max(offer.left, BID.speech);
+}
+
+/* Abilities */
+
+export const ready = (run: Run, id: AbilityId): boolean =>
+  run.loadout.abilities.includes(id) && (run.cooldowns[id] ?? 0) <= 0;
+
+export function startCooldown(run: Run, id: AbilityId): void {
+  run.cooldowns[id] = ABILITIES[id].cooldown * run.loadout.cooldownScale;
+}
+
+export function useBookingAbility(run: Run, id: AbilityId): void {
+  if (!ready(run, id) || run.market.bid) return;
+  const offer = offerBy(run, run.market.selected);
+  if (ABILITIES[id].needsDriver && !offer) {
+    notify(run, 'Choose a driver first.');
+    return;
+  }
+  switch (id) {
+    case 'sobStory':
+      if (run.sobStory) return;
+      run.sobStory = true;
+      notify(run, 'You’ve told everyone about your knee.', 'good');
+      break;
+    case 'check': {
+      if (!offer) return;
+      const d = driver(offer.driver);
+      if (run.known.includes(d.id)) {
+        notify(run, `You already know about ${d.short}.`);
+        return;
+      }
+      run.known.push(d.id);
+      notify(run, `${d.short}: ${TRAITS[d.hidden].name}`, 'good');
+      break;
+    }
+    case 'voucher': {
+      if (!offer || offer.voucher) return;
+      const wasAsking = run.market.amount === Math.min(run.money, priceOf(offer));
+      offer.voucher = true;
+      if (wasAsking) run.market.amount = Math.min(run.money, priceOf(offer));
+      notify(run, 'Voucher applied. They’re not happy about it.', 'good');
+      break;
+    }
+    case 'airplane':
+      run.paused = AIRPLANE_SECONDS;
+      break;
+    default:
+      return;
+  }
+  startCooldown(run, id);
+}
+
+/* The clock */
+
+export function advanceBooking(run: Run, seconds: number): void {
+  const { market, journey } = run;
+
+  if (run.paused > 0) {
+    run.paused = Math.max(0, run.paused - seconds);
+    return;
+  }
+
+  passMinutes(run, seconds * CLOCK.booking);
+  if (run.clock >= journey.deadline) {
+    finishJourney(run, 'noRide');
+    return;
+  }
+  if (run.money < CHEAPEST_RIDE && !market.bid) {
+    finishJourney(run, 'broke');
+    return;
+  }
+
+  market.slots.forEach((offer, slot) => {
+    if (!offer) {
+      market.fill[slot] = (market.fill[slot] ?? 0) - seconds;
+      if ((market.fill[slot] ?? 0) <= 0) {
+        addDriver(run, slot);
+        market.fill[slot] = nextGap(run);
+      }
+      return;
+    }
+    if (offer.saysFor > 0) {
+      offer.saysFor = Math.max(0, offer.saysFor - seconds);
+      if (offer.saysFor === 0) offer.says = null;
+    }
+    // Nobody walks off halfway through thinking about it.
+    if (market.bid?.key === offer.key) return;
+    offer.left -= seconds;
+    if (offer.left <= 0) {
+      if (market.selected === offer.key) notify(run, driver(offer.driver).leave);
+      vacate(run, slot);
+    }
+  });
+
+  market.wave -= seconds;
+  if (market.wave <= 0 && !market.bid) {
+    replaceEveryone(run);
+    notify(run, pick(run, SHIFT_CHANGE));
+  }
+
+  if (market.bid) {
+    market.bid.left -= seconds;
+    if (market.bid.left <= 0) answer(run);
+  }
+}
