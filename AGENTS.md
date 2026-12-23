@@ -33,7 +33,8 @@ For looking at rare things while developing:
 ## Hosting
 
 Live at https://dice-and-taxis-production.up.railway.app. The repo is public, and every push to
-`main` goes live by itself within a minute or so.
+`main` goes live by itself within a minute or so. Finished work goes straight to `main`, with no
+pull request (Costa, 23 December 2026).
 
 - Railway project `dice-and-taxis`, one service with the same name. It's a Railway Website: they
   serve `dist/` and there's no server running.
