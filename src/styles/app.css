@@ -1888,8 +1888,16 @@ strong {
   left: 50%;
   top: 50%;
   width: min(84%, 340px);
+  max-height: calc(100% - 20px);
   transform: translate(-50%, -50%);
   overflow: visible;
+}
+
+/* There's no room to hang it below the mute button, so it fits beside it. */
+@container stage (max-height: 320px) {
+  .logo {
+    width: calc(100% - 96px);
+  }
 }
 
 .sheet-home {
