@@ -25,7 +25,8 @@ export function Logo({ className }: { className?: string }) {
         </g>
       </g>
       <path d="M31 5h278q9 0 12 9l14 66q2 10-8 10H13q-10 0-8-10L19 14q3-9 12-9z" fill="var(--cab)" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-      <path d="M8.500 70h323l2.400 11q1 6-5 6H11.100q-6 0-5-6z" fill="url(#logo-check)" />
+      {/* Starts a hair inside the first row, or the edge of the pattern shows as a line. */}
+      <path d="M8.4 70.4h323.2l2.3 10.6q1 6-5 6H11.1q-6 0-5-6z" fill="url(#logo-check)" />
       <text x={169} y={62} fontFamily="var(--display)" fontStyle="italic" fontWeight={800} fontSize={63} textAnchor="middle" fill={INK}>
         Dice &amp; Taxis
       </text>
