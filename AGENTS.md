@@ -30,6 +30,20 @@ For looking at rare things while developing:
   narrows it, `&scene=police,van` picks scenes, `&light=dusk` or `night` changes the time and
   `&city=rain` the weather. It isn't part of the build.
 
+## Hosting
+
+Live at https://dice-and-taxis-production.up.railway.app. The repo is public, and every push to
+`main` goes live by itself within a minute or so.
+
+- Railway project `dice-and-taxis`, one service with the same name. It's a Railway Website: they
+  serve `dist/` and there's no server running.
+- There's no Railway config in the repo. It spots Vite and runs `npm run build`, which includes the
+  typecheck but not the tests, so run `npm test` before pushing.
+- Phones check for a new `index.html` on every visit and keep everything in `assets/` for good.
+  `public/_headers` is what does the second part.
+- Progress lives in the browser and belongs to the address, so a new address starts everybody from
+  scratch.
+
 ## Layout
 
 - `src/game/`: the rules. Plain TypeScript with no React, no DOM and no `Math.random`: a run
