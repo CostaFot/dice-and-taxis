@@ -1,0 +1,443 @@
+/* Things that move because something just happened: what's in the air, and the boot. */
+
+.air {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* A star coming down on the receipt */
+
+.star-lands {
+  display: inline-grid;
+  animation: star-lands 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+@keyframes star-lands {
+  from {
+    transform: scale(2.4) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+/* The boot. Dark until it's opened. */
+
+.sheet.boot {
+  isolation: isolate;
+  overflow: hidden;
+  padding: max(20px, env(safe-area-inset-top)) var(--edge, 16px) max(10px, env(safe-area-inset-bottom));
+  border-radius: 0;
+  background: var(--field);
+  color: var(--ink);
+}
+
+.boot::before {
+  content: none;
+}
+
+/* Stays dark until the light has reached the corners. */
+.sheet.boot-up {
+  transition: background 0s 0.45s;
+}
+
+.boot-rays {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.boot > :not(.boot-rays) {
+  position: relative;
+}
+
+.boot .boot-skip {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+}
+
+.boot-words {
+  flex: none;
+  display: grid;
+  gap: 6px;
+}
+
+.boot-opening .boot-words,
+.boot-opening .actions {
+  visibility: hidden;
+}
+
+.boot > .scroll {
+  flex: 0 1 auto;
+  margin-top: 12px;
+}
+
+.boot-lamp {
+  position: absolute;
+  z-index: -1;
+  bottom: 16px;
+  left: 50%;
+  width: 100cqw;
+  height: 100cqh;
+  transform: translateX(-50%);
+  fill: var(--card);
+}
+
+/* The taxi stands at the bottom of whatever room there is. When there isn't enough, it goes off the end. */
+.boot-yard {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 90px;
+}
+
+.boot-cab {
+  --reach: min(330px, 42cqh);
+  position: relative;
+  flex: none;
+  width: min(100%, 340px);
+  aspect-ratio: 320 / 224;
+  margin: auto auto 18px;
+}
+
+.boot-shut .boot-cab {
+  cursor: pointer;
+  animation: boot-park 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15), boot-rattle 2.4s 0.7s infinite;
+}
+
+.boot-opening .boot-cab {
+  animation: boot-pop 0.6s;
+}
+
+.cab {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes boot-park {
+  from {
+    transform: translateY(-46px) scale(0.62);
+    opacity: 0;
+  }
+}
+
+@keyframes boot-rattle {
+  0%,
+  52%,
+  100% {
+    transform: none;
+  }
+  55% {
+    transform: translate(-3px, -5px) rotate(-1.1deg);
+  }
+  58% {
+    transform: translate(3px, 0) rotate(0.9deg);
+  }
+  61% {
+    transform: translate(-2px, -4px) rotate(-0.8deg);
+  }
+  64% {
+    transform: none;
+  }
+  72% {
+    transform: translate(3px, -7px) rotate(1.3deg);
+  }
+  75% {
+    transform: translate(-3px, 0) rotate(-1deg);
+  }
+  78% {
+    transform: translate(2px, -3px) rotate(0.6deg);
+  }
+  81% {
+    transform: none;
+  }
+}
+
+@keyframes boot-pop {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: translateY(9px) scale(1.05, 0.9);
+  }
+  42% {
+    transform: translateY(-20px) scale(0.96, 1.06);
+  }
+  66% {
+    transform: translateY(4px) scale(1.02, 0.97);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.boot-lid {
+  transform-box: view-box;
+  transform-origin: 160px 99px;
+}
+
+.boot-shut .boot-lid {
+  animation: boot-knock 2.4s 0.7s infinite;
+}
+
+@keyframes boot-knock {
+  0%,
+  53%,
+  59%,
+  70%,
+  77%,
+  100% {
+    transform: none;
+  }
+  56% {
+    transform: scaleY(0.74);
+  }
+  73% {
+    transform: scaleY(0.6);
+  }
+}
+
+.boot-leak {
+  transform-box: view-box;
+  transform-origin: 160px 142px;
+  transform: scaleY(0);
+  opacity: 0.9;
+  animation: boot-leak 2.4s 0.7s infinite;
+}
+
+@keyframes boot-leak {
+  0%,
+  53%,
+  59%,
+  70%,
+  77%,
+  100% {
+    transform: scaleY(0);
+  }
+  56% {
+    transform: scale(0.9, 0.55);
+  }
+  73% {
+    transform: none;
+  }
+}
+
+.boot-seam {
+  animation: boot-seam 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes boot-seam {
+  from {
+    opacity: 0.35;
+  }
+}
+
+.boot-inside {
+  opacity: 0;
+}
+
+.boot-up .boot-lid {
+  transform: scaleY(-1.08);
+}
+
+.boot-up .boot-inside {
+  opacity: 1;
+}
+
+.boot-up .boot-outside {
+  opacity: 0;
+}
+
+/* Open in the first tenth of a second after the crouch, then settles. */
+.boot-opening .boot-lid {
+  animation: boot-lid 0.5s;
+}
+
+.boot-opening .boot-inside {
+  animation: boot-inside 0.5s;
+}
+
+.boot-opening .boot-outside {
+  animation: boot-outside 0.5s;
+}
+
+@keyframes boot-lid {
+  0%,
+  24% {
+    transform: none;
+  }
+  46% {
+    transform: scaleY(-1.32);
+  }
+  64% {
+    transform: scaleY(-0.94);
+  }
+  82% {
+    transform: scaleY(-1.13);
+  }
+}
+
+@keyframes boot-inside {
+  0%,
+  33% {
+    opacity: 0;
+  }
+  33.1% {
+    opacity: 1;
+  }
+}
+
+@keyframes boot-outside {
+  0%,
+  33% {
+    opacity: 1;
+  }
+  33.1% {
+    opacity: 0;
+  }
+}
+
+.boot-beams {
+  position: absolute;
+  left: 50%;
+  bottom: 37%;
+  width: 100cqw;
+  height: 100cqh;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Out of the way of the reading. */
+.boot-open .boot-yard {
+  z-index: -1;
+}
+
+.reel {
+  position: absolute;
+  left: calc(50% + var(--from) - 60px);
+  bottom: 37%;
+  width: 120px;
+  height: 100cqh;
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--lean));
+}
+
+.boot-shut .reel {
+  display: none;
+}
+
+.reel-strip {
+  position: absolute;
+  left: 24px;
+  bottom: calc(var(--reach) - 36px);
+  display: grid;
+  gap: 14px;
+  animation: reel var(--turns) var(--starts) cubic-bezier(0.24, 0.6, 0.4, 1) backwards;
+}
+
+@keyframes reel {
+  from {
+    transform: translateY(calc(var(--reach) + var(--n) * 86px));
+  }
+}
+
+.reel-tile {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 3px solid var(--outline);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.reel-stopped .reel-tile:not(:last-child) {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.reel-stopped .reel-tile:last-child {
+  animation: reel-stop 0.42s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes reel-stop {
+  30% {
+    transform: scale(1.32) rotate(-5deg);
+  }
+}
+
+.perk-icon {
+  display: grid;
+}
+
+.boot .perk {
+  animation: perk-in 0.4s backwards cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+.boot .perk:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.boot .perk:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+@keyframes perk-in {
+  from {
+    transform: translateY(26px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+.boot .perk-taken {
+  animation: perk-taken 0.5s forwards;
+}
+
+.boot .perk-left {
+  animation: perk-left 0.36s forwards cubic-bezier(0.5, 0, 0.9, 0.4);
+}
+
+@keyframes perk-taken {
+  25% {
+    transform: scale(1.07);
+  }
+  60%,
+  100% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes perk-left {
+  to {
+    transform: translateY(150px) scale(0.6) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+.boot-goose {
+  animation: boot-goose 2.8s 0.7s backwards;
+}
+
+/* Has a look, thinks better of it, then comes up properly. */
+@keyframes boot-goose {
+  0% {
+    transform: translateY(110px);
+  }
+  14%,
+  34% {
+    transform: translateY(66px);
+  }
+  44%,
+  62% {
+    transform: translateY(110px);
+  }
+}

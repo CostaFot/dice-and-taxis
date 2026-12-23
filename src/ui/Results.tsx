@@ -3,11 +3,12 @@ import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
+import { Burst } from '../fx/Burst.tsx';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { JourneyResult, Run } from '../game/types.ts';
 import { count, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Pips, SecretCard, Sheet, Stars, YourPhoto } from './parts.tsx';
+import { Pips, Purse, SecretCard, Sheet, Stars, YourPhoto } from './parts.tsx';
 import { game } from './store.ts';
 
 function verdict(result: JourneyResult): string {
@@ -34,22 +35,28 @@ export function Results({ run }: { run: Run }) {
   const went = appointment(result.appointment);
   const over = run.misses >= run.loadout.lives || run.index >= JOURNEYS - 1;
   const strikes = run.loadout.lives - run.misses;
+  const once = `${run.seed} ${run.index}`;
   return (
     <>
       <MapStage run={run}>
         <header className="top results-top">
           <Pips run={run} />
-          <strong>{money(run.money)}</strong>
+          <strong>
+            <Purse run={run} wait={1.2} />
+          </strong>
         </header>
       </MapStage>
       <Sheet name="results" className="sheet-tall">
         <div className="scroll">
           <div className="results-title">
             <YourPhoto run={run} />
-            <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'}>{result.onTime ? 'On time' : 'Missed it'}</div>
+            <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'}>
+              {result.onTime ? 'On time' : 'Missed it'}
+              <Burst of={result.onTime ? 'onTime' : 'missed'} wait={0.2} once={`${once} stamp`} />
+            </div>
             <h1>{went.title}</h1>
             <p className="results-stars">
-              <Stars n={result.stars} size={26} />
+              <Stars n={result.stars} size={26} land={0.5} once={`${once} star`} />
               <span>{verdict(result)}</span>
             </p>
           </div>
@@ -111,7 +118,7 @@ export function Results({ run }: { run: Run }) {
           )}
 
           {result.learned && (
-            <SecretCard who={driver(result.learned.driver).short} name={TRAITS[result.learned.trait].name}>
+            <SecretCard who={driver(result.learned.driver).short} name={TRAITS[result.learned.trait].name} wait={1.6} once={`${once} secret`}>
               {TRAITS[result.learned.trait].blurb}
             </SecretCard>
           )}

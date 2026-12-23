@@ -1852,10 +1852,6 @@ strong {
   max-height: 72%;
 }
 
-.sheet-perks {
-  max-height: calc(100% - 64px);
-}
-
 .sheet-home .scroll {
   gap: 13px;
 }

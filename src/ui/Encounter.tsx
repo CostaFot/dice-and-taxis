@@ -5,6 +5,7 @@ import { Windscreen } from '../art/Windscreen.tsx';
 import { driver } from '../content/drivers.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import { TRAITS } from '../content/traits.ts';
+import { Burst, Jolt } from '../fx/Burst.tsx';
 import { ready } from '../game/booking.ts';
 import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../game/ride.ts';
 import { DICE } from '../game/tuning.ts';
@@ -28,7 +29,15 @@ function landed(active: ActiveEncounter): number | null {
 /** Where a total sits on the track, as a percentage. Each band is a quarter of it. */
 const place = (total: number) => `${Math.max(5, Math.min(95, ((total - 1.5) / 12) * 100))}%`;
 
-function Track({ roll, shown, extreme }: { roll: Roll; shown: number | null; extreme: boolean }) {
+interface TrackProps {
+  roll: Roll;
+  shown: number | null;
+  extreme: boolean;
+  /** It's happening now, and isn't something you've come back to. */
+  live: boolean;
+}
+
+function Track({ roll, shown, extreme, live }: TrackProps) {
   const dice = roll.kept.reduce((sum, i) => sum + (roll.dice[i] ?? 0), 0);
   const total = dice + roll.steps.slice(0, shown ?? 0).reduce((sum, step) => sum + step.value, 0);
   const done = shown !== null && shown >= roll.steps.length;
@@ -38,11 +47,13 @@ function Track({ roll, shown, extreme }: { roll: Roll; shown: number | null; ext
         {(extreme ? (['disaster', 'brilliant'] as const) : (['disaster', 'rough', 'fine', 'brilliant'] as const)).map((band) => (
           <span key={band} className={`zone zone-${band} ${done && roll.band === band ? 'zone-on' : ''}`}>
             {BANDS[band]}
+            {live && done && roll.band === band && <Burst of={band} />}
           </span>
         ))}
         {shown !== null && (
           <span className="marker" style={{ left: place(total) } as CSSProperties}>
             {total}
+            {live && !done && <Burst key={shown} of="tick" wait={0.1} />}
           </span>
         )}
       </div>
@@ -127,6 +138,8 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   const result = active.stage === 'result' && active.outcome !== null;
   const mood: Mood = result ? (active.good ? 'good' : 'bad') : 'calm';
   const secret = active.revealed ? TRAITS[active.revealed] : null;
+  // Coming back to a result shouldn't set it off all over again.
+  const live = useRef(active.stage !== 'result');
   // A second tap meant for a choice shouldn't also dismiss what it led to.
   const since = useRef(0);
   useEffect(() => {
@@ -153,6 +166,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           roll={active.roll}
           rolling={active.stage === 'rolling' && shown === null}
         />
+        {live.current && active.roll?.band === 'disaster' && shown === active.roll.steps.length && <Jolt />}
       </div>
       <Sheet name={`encounter-${active.stage}`} className="sheet-encounter">
         <div className="scroll">
@@ -164,7 +178,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
               {first && <Tip>The clock’s stopped. You want 8 or more.</Tip>}
             </>
           )}
-          {active.roll && <Track roll={active.roll} shown={shown} extreme={allOrNothing(run)} />}
+          {active.roll && <Track roll={active.roll} shown={shown} extreme={allOrNothing(run)} live={live.current} />}
           {active.stage === 'rolling' && (
             <div className="rolling">
               <p className="over">{item.title}</p>
@@ -176,7 +190,10 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
               {secret ? (
                 <SecretCard who={d.short} name={secret.name} />
               ) : (
-                <h1 className={active.good ? 'went-well' : 'went-badly'}>{cause?.name ?? (active.roll ? BANDS[active.roll.band] : item.title)}</h1>
+                <h1 className={active.good ? 'went-well' : 'went-badly'}>
+                  {cause?.name ?? (active.roll ? BANDS[active.roll.band] : item.title)}
+                  {live.current && !active.roll && <Burst of={active.good ? 'fine' : 'rough'} />}
+                </h1>
               )}
               <p className="lead">{active.outcome.text}</p>
               {active.aside && <p>{active.aside}</p>}

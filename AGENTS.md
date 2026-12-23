@@ -26,9 +26,9 @@ For looking at rare things while developing:
 
 - `/?city=aliens,rain` starts days with those conditions, and `/?seed=7` repeats a day. Both
   apply when a day starts, so finish or forget the current one first.
-- `/gallery.html` has every drawing on one page. `?only=portraits`, `you`, `scenes`, `icons` or
-  `map` narrows it, `&scene=police,van` picks scenes, `&light=dusk` or `night` changes the time and
-  `&city=rain` the weather. It isn't part of the build.
+- `/gallery.html` has every drawing on one page. `?only=portraits`, `you`, `scenes`, `icons`, `map`
+  or `bursts` narrows it, `&scene=police,van` picks scenes, `&light=dusk` or `night` changes the time
+  and `&city=rain` the weather. The bursts go off when you press them. It isn't part of the build.
 
 ## Hosting
 
@@ -60,7 +60,11 @@ pull request (Costa, 23 December 2026).
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
   looks for the player. Data only.
-- `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths.
+- `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths. `bits.ts` is
+  the exception: small things that fly about, drawn on a canvas.
+- `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
+  it moves, and `Burst.tsx` sets it off. It's all drawn on one canvas in front of the phone, which
+  does nothing while there's nothing in the air.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone.
 - `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `countdown.css`
@@ -84,6 +88,10 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A look on the player's face:** its name in `Expression`, a pose in `You.tsx`, and when to pull it
   in `feeling.ts`.
 - **An appointment:** an entry in `appointments.ts`. `tier` is which journey of the day it can be, 0 to 4.
+- **A burst:** an entry in `bursts.ts`, then `<Burst of="…" />` inside whatever it comes out of, or
+  `setOff('…', element)`. Give it `once` with a name if coming back to the screen shouldn't set it
+  off again. A new thing to throw goes in `bits.ts`. Colours are asked for by name, because a canvas
+  can't read `var(--pink)`.
 
 `npm test` catches the usual slips: text too long for a phone, a blank left in a sentence, a
 condition with no encounter, a trait nobody has.
@@ -117,7 +125,8 @@ no brands, and nothing that punches down.
 
 ## Checking a screen
 
-`npm run screens` finds what doesn't fit. It can't tell what looks wrong, so look as well: at
+`npm run screens` finds what doesn't fit, but it plays too fast to see anything fly. It can't tell
+what looks wrong either, so look as well: at
 390 × 844, and at 375 × 664, which is what's left of a phone with the browser's bars showing.
 360 wide is the narrowest that has to be perfect. Nothing in the booking screen may move when a
 driver is tapped.

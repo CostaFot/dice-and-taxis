@@ -88,6 +88,26 @@ sweat, like the portrait in Doom's status bar.
 - **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin
   and hair colour don't, and the headscarf and the turban get kind ones.
 
+## What flies about
+
+Asked for by Costa's brother on 23 December 2026, with the chest in Vampire Survivors as the
+example. It's the feel of that chest: you know something's in there, you open it yourself, it goes
+on slightly too long, and the last thing to stop is the one you're watching.
+
+- **Perks come out of the boot of a taxi,** the last one you were in. You always had three to pick
+  from and still do. They're settled before the lid moves, so the show can't make you luckier, and a
+  tap anywhere skips it. A second perk in a row gets a shorter one.
+- **Three sizes.** A flick for what happens all the time, a burst when a ride turns on it, a show for
+  the end of the day. If everything's big, nothing is.
+- **Nothing gets in the way.** It never catches a tap, and what crosses the words is gone in a second
+  or two.
+- **No more than three flashes a second,** which is where flashing can start to give people seizures
+  (WCAG 2.3.1). It's why the pictures in the boot go round one column at a time and the stripes don't
+  go any faster. Filmed and counted, the busiest second has two and a half. That was a script and not
+  a certified test, so count again after speeding anything up.
+- **Anyone who's asked their phone for less movement** gets none of it. The boot is open and the
+  three perks are there.
+
 ## How hard it is
 
 Measured with `npm run simulate`, which plays thousands of days with bots that only see what

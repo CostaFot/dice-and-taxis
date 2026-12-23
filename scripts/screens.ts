@@ -13,9 +13,11 @@ import { browser, type Page, sleep } from './browser.ts';
  *
  * npm run screens          the countdown, every driver and the photo on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
+ *
+ * Set PORT if something else is using 5199.
  */
 const DAYS = Number(process.argv[2] ?? 3);
-const PORT = 5199;
+const PORT = Number(process.env.PORT ?? 5199);
 const HOME = `http://localhost:${PORT}/`;
 
 /** The heights are what's left once the browser has had its share. */
@@ -169,6 +171,8 @@ async function play(page: Page, days: number): Promise<void> {
     else if (screen === 'photo') await press(page, Math.random() < 0.8 ? '.photo-tabs button, .photo-options button, .photo-top button:last-child' : '.actions .button');
     else if (screen === 'encounter-setup') await press(page, '.choice');
     else if (screen.startsWith('perks')) await press(page, '.perk');
+    // The middle of it is a light show, which a tap anywhere skips.
+    else if (screen.startsWith('boot')) await press(page, '.boot-skip, .actions .button');
     else if (screen === 'booking') await press(page, Math.random() < 0.5 ? '.row:not(.row-empty)' : Math.random() < 0.85 ? '.button-offer' : '.ability');
     else await press(page, '.actions .button');
     await sleep(40);

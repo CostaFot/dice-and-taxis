@@ -20,6 +20,8 @@ export function useShape(ref: RefObject<HTMLElement | null>): { width: number; h
 
 /** The strip along the top of every screen but the first. `--strip-colour` in palette.css. */
 export const STRIP = '#1c060d';
+/** And the field of the ones with no strip, at each time of day. */
+export const FIELD = { day: '#ffd60a', dusk: '#ff5a92', night: '#2b0d1f' };
 
 /** Colours in the phone's own status bar, to match whatever is at the top of the screen. */
 export function useStatusBar(colour: string): void {
