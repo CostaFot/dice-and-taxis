@@ -40,7 +40,8 @@ const FIELD = { day: '#ffd60a', dusk: '#ff5a92', night: '#2b0d1f' };
 export function App() {
   const state = useStore();
   const { run, screen } = state;
-  const light = screen === 'day' && run ? lightFor(run) : 'day';
+  const today = screen === 'over' ? state.finished?.run : screen === 'day' ? run : null;
+  const light = today ? lightFor(today) : 'day';
   const top = screen === 'day' || screen === 'over' ? STRIP : FIELD[light];
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', top);

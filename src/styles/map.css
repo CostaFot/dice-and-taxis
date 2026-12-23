@@ -2,6 +2,7 @@
 
 .map {
   display: block;
+  background: var(--land);
 }
 
 .map-land {
@@ -12,29 +13,30 @@
   fill: color-mix(in oklab, var(--land), var(--tint) var(--hue));
 }
 
+/* Pale on purpose: the time of day decides how much of them shows. */
 .map-muchHonking {
-  --tint: var(--orange);
+  --tint: #ffb35c;
 }
 .map-contraflow {
-  --tint: var(--blue);
+  --tint: #92dcff;
 }
 .map-oldToll {
-  --tint: var(--flame);
+  --tint: #ff9a80;
 }
 .map-extraTime {
-  --tint: var(--go);
+  --tint: #aeea82;
 }
 .map-laybyOnSea {
-  --tint: var(--teal);
+  --tint: #86ecdc;
 }
 .map-upperIdling {
-  --tint: var(--violet);
+  --tint: #d2b2ff;
 }
 .map-hardShoulder {
-  --tint: var(--tarmac);
+  --tint: #f3cd84;
 }
 .map-culDeSac {
-  --tint: var(--lime);
+  --tint: #eef07e;
 }
 
 .map-park {

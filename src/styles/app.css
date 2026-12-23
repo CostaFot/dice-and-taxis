@@ -55,6 +55,7 @@ button:disabled {
 .app {
   --edge: 12px;
   --round: 9px;
+  --strip: calc(44px + env(safe-area-inset-top));
 
   font-family: var(--text);
   font-size: 16px;
@@ -264,17 +265,25 @@ strong {
 
 /* The strip along the top: the time, the day so far and the money */
 
+/* The map gets whatever the sheet leaves. A sliver of it would only be a distraction, so then it goes. */
 .stage {
+  container: stage / size;
   position: relative;
   flex: 1 1 0;
-  min-height: 108px;
+  min-height: var(--strip);
   overflow: hidden;
-  background: var(--shade);
+  background: var(--strip-colour);
 }
 
 .stage > .map {
   position: absolute;
   inset: 0;
+}
+
+@container stage (max-height: 86px) {
+  .map {
+    visibility: hidden;
+  }
 }
 
 .top {
@@ -283,7 +292,7 @@ strong {
   flex: none;
   display: flex;
   align-items: center;
-  height: calc(44px + env(safe-area-inset-top));
+  height: var(--strip);
   padding: env(safe-area-inset-top) 4px 0;
   background: var(--field);
   color: var(--ink);
@@ -396,7 +405,7 @@ strong {
 .badges {
   position: absolute;
   z-index: 1;
-  top: calc(44px + env(safe-area-inset-top));
+  top: var(--strip);
   right: 4px;
   display: flex;
 }
@@ -502,7 +511,7 @@ strong {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  max-height: calc(100% - 150px);
+  max-height: calc(100% - 44px - clamp(64px, 16cqh, 130px));
   padding: 20px var(--edge) max(10px, env(safe-area-inset-bottom));
   background: var(--field);
 }
@@ -531,17 +540,20 @@ strong {
   outline: none;
 }
 
+/* Can take everything under the strip if it has that much to say. */
+.sheet-tall {
+  max-height: calc(100% - var(--strip));
+}
+
 .sheet-page {
   flex: 1 1 0;
   max-height: none;
-}
-
-.sheet-page:first-child {
   padding-top: max(20px, env(safe-area-inset-top));
 }
 
 .scroll {
   display: grid;
+  grid-auto-rows: max-content;
   gap: 8px;
   align-content: start;
   min-height: 0;
@@ -591,7 +603,7 @@ strong {
 /* The next appointment */
 
 .sheet-brief {
-  max-height: calc(100% - clamp(150px, 28cqh, 250px));
+  max-height: calc(100% - clamp(140px, 24cqh, 210px));
 }
 
 .where {
@@ -842,7 +854,7 @@ strong {
 
 .rows {
   display: grid;
-  grid-auto-rows: clamp(58px, calc((100cqh - 372px) / var(--slots) - 4px), calc(54px + 66px / var(--slots)));
+  grid-auto-rows: clamp(58px, calc((100cqh - 402px) / var(--slots) - 4px), calc(58px + 72px / var(--slots)));
   gap: 4px;
   /* Only the very shortest phones ever need to scroll this. */
   min-height: 0;
@@ -1156,7 +1168,8 @@ strong {
   justify-content: space-between;
   gap: 6px;
   flex: none;
-  min-height: 108px;
+  /* Four lines, the most anybody needs on the narrowest phone, and the buttons. */
+  min-height: 122px;
 }
 
 .panel-nobody {
@@ -1168,8 +1181,8 @@ strong {
 }
 
 .trait-line {
-  font-size: 15px;
-  line-height: 1.18;
+  font-size: 14.5px;
+  line-height: 1.16;
 }
 
 /* Has a background of its own because it turns up on every colour there is. */
@@ -1251,6 +1264,28 @@ strong {
 
 /* On the road */
 
+.going {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  max-width: calc(100% - 16px);
+  padding: 3px 9px 4px 6px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.going ~ .toasts {
+  bottom: 42px;
+}
+
 .sheet-pickup,
 .sheet-ride {
   gap: 7px;
@@ -1264,8 +1299,15 @@ strong {
 
 .driving > .portrait {
   grid-row: 1 / span 3;
-  width: 104px;
-  height: 104px;
+  position: relative;
+  height: 100%;
+  min-height: 104px;
+}
+
+.driving > .portrait svg {
+  position: absolute;
+  bottom: 0;
+  height: auto;
 }
 
 .portrait-big {
@@ -1284,6 +1326,24 @@ strong {
 .driving-who h1 {
   font-size: 25px;
   line-height: 1;
+  white-space: nowrap;
+}
+
+/* The stars and the traits run on as one line, and as two once you know what they're hiding. */
+.driving-traits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.driving-traits > .stars {
+  margin-right: 4px;
+}
+
+.driving-traits > .traits {
+  display: contents;
 }
 
 .fare {
@@ -1291,12 +1351,16 @@ strong {
   line-height: 1;
 }
 
+/* As tall as the longest thing anybody says, so the map doesn't jump about when they say it. */
 .driving .speech {
   align-self: end;
   display: flex;
   align-items: center;
-  min-height: 52px;
+  min-height: 74px;
+  padding: 7px 11px 8px;
   border-bottom-left-radius: 0;
+  font-size: 16.5px;
+  line-height: 1.19;
 }
 
 .driving-times {
@@ -1337,13 +1401,18 @@ strong {
 
 /* Something's happened */
 
-.stage-car {
-  flex: 0 0 auto;
-  min-height: 0;
+/* On the shortest phones the dashboard goes, and a bit of roof, because the words can't. */
+.view {
+  --room: max(170px, 100cqh - var(--strip) - 332px);
+
+  flex: none;
+  max-height: var(--room);
+  overflow: hidden;
   background: var(--leather);
 }
 
-.stage-car > svg {
+.view > svg {
+  margin-top: min(0px, (var(--room) - 65.6cqw) / 4);
   animation: getin 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
@@ -1354,8 +1423,10 @@ strong {
   }
 }
 
+/* The same height from the first line to the last, or the picture would jump while the dice are rolling. */
 .sheet-encounter {
-  flex: 1 1 auto;
+  flex: none;
+  min-height: 356px;
   max-height: none;
 }
 
@@ -1442,8 +1513,8 @@ strong {
   font-size: 15px;
   font-weight: 700;
   line-height: 1.1;
-  color: var(--outline);
-  opacity: 0.5;
+  background: color-mix(in oklab, var(--zone), var(--field) 72%);
+  color: color-mix(in oklab, var(--zone), #fff 12%);
 }
 
 .zone:first-child {
@@ -1455,20 +1526,22 @@ strong {
 }
 
 .zone-disaster {
-  background: #ff6b52;
+  --zone: #ff6b52;
 }
 .zone-rough {
-  background: #ffa12e;
+  --zone: #ffa12e;
 }
 .zone-fine {
-  background: var(--lime);
+  --zone: var(--lime);
 }
 .zone-brilliant {
-  background: #2fe08a;
+  --zone: #2fe08a;
 }
 
+/* Lights up like a dashboard. */
 .zone-on {
-  opacity: 1;
+  background: var(--zone);
+  color: var(--outline);
 }
 
 .marker {
@@ -1736,6 +1809,7 @@ strong {
 .highlight small {
   font-size: 15px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .highlight-good small {
@@ -1846,7 +1920,7 @@ strong {
 /* Home */
 
 .stage-home {
-  min-height: 220px;
+  min-height: 180px;
 }
 
 .logo {
@@ -1860,7 +1934,11 @@ strong {
 }
 
 .sheet-home {
-  max-height: 70%;
+  max-height: 72%;
+}
+
+.sheet-perks {
+  max-height: calc(100% - 64px);
 }
 
 .sheet-home .scroll {
@@ -1984,6 +2062,8 @@ strong {
     min-height: 50px;
   }
   .sheet-encounter {
+    flex: 0 1 100%;
+    min-height: 0;
     padding-top: 17px;
   }
   .sheet-encounter > .scroll,
@@ -1996,9 +2076,6 @@ strong {
   .sheet-booking {
     gap: 5px;
     padding-top: 14px;
-  }
-  .stage {
-    min-height: 82px;
   }
 }
 

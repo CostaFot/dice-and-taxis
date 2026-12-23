@@ -10,6 +10,7 @@ import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../ga
 import { DICE } from '../game/tuning.ts';
 import type { Action, ActiveEncounter, Band, Choice, Outcome, Ride, Roll, Run } from '../game/types.ts';
 import { lightFor, mins, money, signed } from './format.ts';
+import { MapStage } from './MapStage.tsx';
 import { SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
 import { game } from './store.ts';
 
@@ -138,8 +139,10 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
 
   return (
     <>
-      <div className="stage stage-car">
+      <MapStage run={run}>
         <TopBar run={run} onHome={game.home} />
+      </MapStage>
+      <div className="view">
         <Windscreen
           scene={item.scene}
           id={d.id}

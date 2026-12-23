@@ -64,7 +64,7 @@ export interface Place extends Point {
 }
 
 /** Half the width of a place's name, in CSS pixels, and how far above the spot the top of it is. */
-export const tagSize = ({ name }: Place) => ({ half: name.length * 3.8, above: 60 });
+export const tagSize = ({ name }: Place) => (name ? { half: name.length * 3.8, above: 60 } : { half: 16, above: 40 });
 
 /** Districts whose names would sit underneath the pin or the name above it. */
 function covered(place: Place, scale: number): string {
@@ -139,6 +139,8 @@ const Landmarks = () => (
 
 /** Pixels per map unit when there's hardly anything to fit in. */
 const CLOSEST = 0.95;
+/** And as far out as it goes, so the edge of the world never shows. */
+const FARTHEST = 0.14;
 
 export interface View {
   x: number;
@@ -165,7 +167,7 @@ export function viewOf(spots: readonly Spot[], shape: { width: number; height: n
     const top = Math.min(...spots.map((p) => p.y - (p.above ?? 0) / scale));
     const bottom = Math.max(...spots.map((p) => p.y));
     middle = { x: (left + right) / 2, y: (top + bottom) / 2 };
-    scale = Math.min(open.width / (right - left || 1), open.height / (bottom - top || 1), CLOSEST);
+    scale = Math.max(FARTHEST, Math.min(open.width / (right - left || 1), open.height / (bottom - top || 1), CLOSEST));
   }
   return { x: middle.x, y: middle.y + (inset.bottom - inset.top) / 2 / scale, width: shape.width / scale };
 }

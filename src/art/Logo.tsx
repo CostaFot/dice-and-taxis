@@ -1,37 +1,34 @@
 import { Die } from './Dice.tsx';
 import { INK } from './kit.tsx';
 
-/** The ampersand is the mirror, so the dice hang from it. */
+/** A taxi's roof sign with fuzzy dice hanging off it. It reads as a taxi whatever is written on it. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 330 118" role="img" aria-label="Dice & Taxis">
-      <g fontFamily="var(--display)" fontWeight={900} fill="currentColor" letterSpacing={-2.5}>
-        <text x={4} y={56} fontSize={62}>
-          Dice
-        </text>
-        <text x={326} y={56} fontSize={62} textAnchor="end">
-          Taxis
-        </text>
-      </g>
-      <g fontFamily="var(--display)" fontWeight={900}>
-        <text x={156} y={63} fontSize={74} textAnchor="middle" fill="#FF4F81" stroke={INK} strokeWidth={7} strokeLinejoin="round" paintOrder="stroke">
-          &amp;
-        </text>
-      </g>
-      <g transform="translate(150 60)" className="dice">
+    <svg className={className} viewBox="0 0 340 150" role="img" aria-label="Dice & Taxis">
+      <defs>
+        <pattern id="logo-check" width={18} height={18} patternUnits="userSpaceOnUse" x={8} y={70}>
+          <path d="M0 0h9v9H0zM9 9h9v9H9z" fill={INK} />
+        </pattern>
+      </defs>
+      <g transform="translate(170 86)" className="dice">
         <g className="dice-string">
-          <path d="M0 0Q-14 10-20 22" fill="none" stroke={INK} strokeWidth={2.6} />
-          <g transform="translate(-20 37) rotate(-9)">
-            <Die value={3} color="#FFC93C" />
+          <path d="M-8-2Q-24 6-26 20" fill="none" stroke={INK} strokeWidth={3} />
+          <g transform="translate(-26 38) rotate(-9) scale(1.12)">
+            <Die value={3} color="#FF2E7E" />
           </g>
         </g>
         <g className="dice-string" style={{ animationDelay: '-.8s' }}>
-          <path d="M8 0Q24 8 24 20" fill="none" stroke={INK} strokeWidth={2.6} />
-          <g transform="translate(24 35) rotate(7)">
-            <Die value={5} color="#35C9B0" />
+          <path d="M8-2Q26 4 26 16" fill="none" stroke={INK} strokeWidth={3} />
+          <g transform="translate(26 34) rotate(7) scale(1.12)">
+            <Die value={5} color="#FFFBF0" />
           </g>
         </g>
       </g>
+      <path d="M31 5h278q9 0 12 9l14 66q2 10-8 10H13q-10 0-8-10L19 14q3-9 12-9z" fill="var(--cab)" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M8.500 70h323l2.400 11q1 6-5 6H11.100q-6 0-5-6z" fill="url(#logo-check)" />
+      <text x={169} y={62} fontFamily="var(--display)" fontStyle="italic" fontWeight={800} fontSize={63} textAnchor="middle" fill={INK}>
+        Dice &amp; Taxis
+      </text>
     </svg>
   );
 }

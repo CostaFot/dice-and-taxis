@@ -1,10 +1,13 @@
 import { type CSSProperties, useEffect, useState } from 'react';
+import type { Light } from '../art/backdrops.tsx';
 import { Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { type Level, levelFor, perkChoices, perksOwed, type Save, scoreRun } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
-import { count } from './format.ts';
+import { CityStage } from './CityStage.tsx';
+import { count, lightFor } from './format.ts';
+import { MapStage } from './MapStage.tsx';
 import { Pips, Sheet } from './parts.tsx';
 import { game } from './store.ts';
 
@@ -40,43 +43,46 @@ export function LevelCard({ level }: { level: Level }) {
       <p>
         <strong>Level {level.number}</strong> {level.name}
       </p>
-      <div className="level-bar" style={{ '--share': level.into / level.cost } as CSSProperties} />
       <p className="small">
         {level.cost - level.into} points to level {level.number + 1}
       </p>
+      <div className="level-bar" style={{ '--share': level.into / level.cost } as CSSProperties} />
     </div>
   );
 }
 
 /** Three to choose from, once for every level gained. */
-export function PerkPicker({ save }: { save: Save }) {
+export function PerkPicker({ save, light }: { save: Save; light?: Light }) {
   const owed = perksOwed(save);
   const level = levelFor(save.points);
   return (
-    <Sheet name={`perks-${owed}`} className="sheet-page">
-      <div className="scroll perks">
-        <p className="over">
-          Level {level.number}, {level.name}
-        </p>
-        <h1>Pick a perk</h1>
-        <p className="lead">You keep it for good.{owed > 1 && ` You’ve got ${owed} to pick.`}</p>
-        {perkChoices(save).map((perk) => {
-          const rank = (save.perks[perk.id] ?? 0) + 1;
-          return (
-            <button key={perk.id} type="button" className="perk" onClick={() => game.perk(perk.id)}>
-              <Picture name={perk.id} size={48} />
-              <span>
-                <strong>
-                  {perk.name}
-                  {perk.ranks > 1 && <small>{`${rank} of ${perk.ranks}`}</small>}
-                </strong>
-                {perk.blurb}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </Sheet>
+    <>
+      <CityStage light={light} />
+      <Sheet name={`perks-${owed}`} className="sheet-perks">
+        <div className="scroll">
+          <p className="over">
+            Level {level.number}, {level.name}
+          </p>
+          <h1>Pick a perk</h1>
+          <p className="lead">You keep it for good.{owed > 1 && ` You’ve got ${owed} to pick.`}</p>
+          {perkChoices(save).map((perk) => {
+            const rank = (save.perks[perk.id] ?? 0) + 1;
+            return (
+              <button key={perk.id} type="button" className="perk" onClick={() => game.perk(perk.id)}>
+                <Picture name={perk.id} size={48} />
+                <span>
+                  <strong>
+                    {perk.name}
+                    {perk.ranks > 1 && <small>{`${rank} of ${perk.ranks}`}</small>}
+                  </strong>
+                  {perk.blurb}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </Sheet>
+    </>
   );
 }
 
@@ -87,49 +93,51 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   const last = run.results.flatMap((result) => result.drivers).at(-1);
   const owed = perksOwed(save);
   const [picking, setPicking] = useState(false);
-  if (picking && owed > 0) return <PerkPicker save={save} />;
+  if (picking && owed > 0) return <PerkPicker save={save} light={lightFor(run)} />;
   return (
     <>
-    <header className="top results-top">
-      <Pips run={run} />
-      <strong>{count(kept, 'appointment')} kept</strong>
-    </header>
-    <Sheet name="over" className="sheet-page">
-      <div className="scroll">
-        <div className="over-top">
-          {last && <Portrait id={last} mood={run.ending === 'complete' ? 'good' : 'bad'} className="portrait-big" />}
-          <div>
-            <h1>{words.title}</h1>
-            <p>{words.text}</p>
-          </div>
-        </div>
-        <section className="receipt">
-          <dl>
-            {score.lines.map((line) => (
-              <div key={line.label}>
-                <dt>
-                  {line.label} {line.count && <em>{line.count}</em>}
-                </dt>
-                <dd>{line.points}</dd>
-              </div>
-            ))}
-            <div className="receipt-total">
-              <dt>{score.total > before.best && before.days > 0 ? 'Your best day yet' : 'Points'}</dt>
-              <dd>{score.total}</dd>
+      <MapStage run={run}>
+        <header className="top results-top">
+          <Pips run={run} />
+          <strong>{count(kept, 'appointment')} kept</strong>
+        </header>
+      </MapStage>
+      <Sheet name="over" className="sheet-tall">
+        <div className="scroll">
+          <div className="over-top">
+            {last && <Portrait id={last} mood={run.ending === 'complete' ? 'good' : 'bad'} className="portrait-big" />}
+            <div>
+              <h1>{words.title}</h1>
+              <p>{words.text}</p>
             </div>
-          </dl>
-        </section>
-        <LevelBar from={picking ? save.points : before.points} to={save.points} />
-      </div>
-      <footer className="actions">
-        <button type="button" className="button" onClick={owed > 0 ? () => setPicking(true) : game.start}>
-          {owed > 0 ? 'Pick a perk' : 'Another day'}
-        </button>
-        <button type="button" className="link center" onClick={game.home}>
-          Home screen
-        </button>
-      </footer>
-    </Sheet>
+          </div>
+          <section className="receipt">
+            <dl>
+              {score.lines.map((line) => (
+                <div key={line.label}>
+                  <dt>
+                    {line.label} {line.count && <em>{line.count}</em>}
+                  </dt>
+                  <dd>{line.points}</dd>
+                </div>
+              ))}
+              <div className="receipt-total">
+                <dt>{score.total > before.best && before.days > 0 ? 'Your best day yet' : 'Points'}</dt>
+                <dd>{score.total}</dd>
+              </div>
+            </dl>
+          </section>
+          <LevelBar from={picking ? save.points : before.points} to={save.points} />
+        </div>
+        <footer className="actions">
+          <button type="button" className="button" onClick={owed > 0 ? () => setPicking(true) : game.start}>
+            {owed > 0 ? 'Pick a perk' : 'Another day'}
+          </button>
+          <button type="button" className="link center" onClick={game.home}>
+            Home screen
+          </button>
+        </footer>
+      </Sheet>
     </>
   );
 }

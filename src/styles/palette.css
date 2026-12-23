@@ -30,6 +30,7 @@
   --steel: #b3a0a4;
   --leather: #34131f;
   --outline: #240a12;
+  --strip-colour: #1c060d;
 }
 
 /* What the app is made of.
@@ -104,7 +105,7 @@
 .top,
 .app-day .picked,
 .app-dusk .picked {
-  --field: #1c060d;
+  --field: var(--strip-colour);
   --card: #37141f;
   --shade: #37141f;
   --ink: #fff1d9;
@@ -147,7 +148,7 @@
 
 .map {
   --land: #ffefc2;
-  --hue: 24%;
+  --hue: 58%;
   --edge: #ecc981;
   --road: #ffffff;
   --road-major: #ffc61a;
@@ -165,7 +166,7 @@
 
 .map-dusk {
   --land: #ff9fbd;
-  --hue: 20%;
+  --hue: 26%;
   --edge: #d9527f;
   --road: #ffe9d0;
   --road-major: var(--cab);
@@ -180,15 +181,15 @@
 }
 
 .map-night {
-  --land: #2a0c20;
-  --hue: 16%;
+  --land: #2c0c22;
+  --hue: 13%;
   --edge: #16040f;
-  --road: #5e2347;
-  --road-major: #d61f66;
-  --water: #1c1650;
+  --road: #742a5a;
+  --road-major: #f0267a;
+  --water: #281c80;
   --park: #1d4637;
   --label: #f2a9c4;
-  --label-halo: #2a0c20;
+  --label-halo: #2c0c22;
   --route: var(--cab);
   --route-edge: #16040f;
   --route-done: #8a4a6d;

@@ -1,3 +1,4 @@
+import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
@@ -19,10 +20,12 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
       <MapStage run={run}>
         <TopBar run={run} onHome={game.home} urgent={spare < 3} />
         <Conditions run={run} />
+        <p className="going">
+          <Icon name="pin" size={15} /> {waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
+        </p>
         <Toast notice={run.notice} />
       </MapStage>
       <Sheet name={waiting ? 'pickup' : 'ride'}>
-        <p className="over">{waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}</p>
         <div className="driving">
           <Portrait id={d.id} mood={waiting ? 'calm' : ride.mood} className="portrait-big" />
           <div className="driving-who">
