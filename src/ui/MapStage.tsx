@@ -9,6 +9,8 @@ import { useShape } from './hooks.ts';
 
 /** What the top bar and the checker strip cover, plus a little air. */
 const INSET = { top: 52, bottom: 24, sides: 20 };
+/** The same with your face hanging off the top bar, which it does until you get there. */
+const FACED = { ...INSET, top: 90 };
 /** The same when there's hardly any map left, on a short phone or over a long receipt. */
 const TIGHT = { top: 47, bottom: 14, sides: 20 };
 /** Map units across the screen while following a car. */
@@ -38,9 +40,9 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   const frame = useRef<HTMLDivElement>(null);
   const shape = useShape(frame);
   const tight = shape.height < 170;
-  const inset = tight ? TIGHT : INSET;
   const { journey, ride, phase, market } = run;
   const arrived = phase === 'results' || run.ending !== null;
+  const inset = tight ? TIGHT : arrived ? INSET : FACED;
   const here = nodeAt(journey.from);
   const { x, y } = nodeAt(journey.to);
   // The sheet says where it is too, so the name's the first thing to go.

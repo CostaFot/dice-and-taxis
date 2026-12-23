@@ -68,6 +68,24 @@ either.
   still, because there's nothing left to hurry for. Anything else that reacts to the time goes by
   the same steps, from `timeLeft` in `src/game/time.ts`.
 
+## The player has a face
+
+Asked for by Costa's brother on 23 December 2026: make your own avatar, and see it get tired and
+sweat, like the portrait in Doom's status bar.
+
+- **The app wants a photo before the first day.** It starts with somebody made up, so one tap is
+  enough. After that it's changed from the home screen.
+- **It's in the middle of the top bar all day**, over the marks for the five journeys, and bigger on
+  the receipt and at the end. How far it hangs down depends on how much map there is to spare.
+  Over the windscreen it's never small, because the dice are what it's there for.
+- **Wear only goes up.** Everything that goes wrong adds to it, and so does every journey. Nine lost
+  days in ten end at the last stage, and so do about half of the ones you get through.
+- **Sweat follows the countdown**, up and down, so the face and the clock never disagree. Tapping a
+  driver who's too slow is enough to bring it on.
+- **It changes nothing.** No rule reads it, and it isn't kept with the day.
+- **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin
+  and hair colour don't, and the headscarf and the turban get kind ones.
+
 ## How it sounds
 
 Costa asked for a meme soundboard, and his brother for "ding ding ding, level up".

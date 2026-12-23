@@ -11,7 +11,10 @@ import { ABILITIES } from './content/abilities.ts';
 import { CONDITIONS } from './content/conditions.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
-import type { ConditionId, DriverId, SceneId } from './game/types.ts';
+import type { ConditionId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
+import { LOOKS } from './content/looks.ts';
+import { YourFace } from './art/You.tsx';
+import { anybody, SOMEBODY } from './game/you.ts';
 import { SOUNDS } from './sound/all.ts';
 import { test } from './sound/desk.ts';
 import { game } from './ui/store.ts';
@@ -20,6 +23,7 @@ import '@fontsource/barlow-condensed/800-italic.css';
 import './styles/palette.css';
 import './styles/art.css';
 import './styles/map.css';
+import './styles/you.css';
 
 /** Every drawing and every sound on one page, for checking new ones. Only served by `npm run dev`. */
 const query = new URLSearchParams(location.search);
@@ -96,6 +100,67 @@ function Soundboard() {
   );
 }
 
+const FACES: Expression[] = ['fine', 'glad', 'grin', 'sour', 'wary', 'plead', 'cross', 'gasp', 'wince', 'ouch', 'tense', 'panic', 'calm', 'out', 'golden'];
+
+/** Somebody different for each place in a list, and always the same somebody. */
+const somebody = (i: number, fixed: Partial<You> = {}): You => ({ ...anybody({ rng: i * 7919 }), ...fixed });
+
+function Player() {
+  const Tile = ({ you, size = 104, label, ...feeling }: { you: You; size?: number; label?: string; crop?: 'face' } & Partial<Feeling>) => (
+    <div style={{ width: size, textAlign: 'center', fontSize: 12 }}>
+      <div style={{ width: size, height: size, borderRadius: size / 5, overflow: 'hidden', background: '#25B7F2' }}>
+        <YourFace you={you} {...feeling} />
+      </div>
+      {label}
+    </div>
+  );
+  const wears = [0, 1, 2, 3, 4] as const;
+  return (
+    <>
+      <h2>A day</h2>
+      {[somebody(3, { skin: 'two', beard: 'none' }), somebody(8, { hair: 'curls', skin: 'five', colour: 'black' })].map((you, n) => (
+        <div key={n}>
+          {([0, 1, 2, 3] as const).map((sweat) => (
+            <div key={sweat} className="row" style={{ marginBottom: 8 }}>
+              {wears.map((wear) => (
+                <Tile key={wear} you={you} wear={wear} sweat={sweat} face={sweat === 3 ? 'panic' : sweat === 2 ? 'tense' : 'fine'} label={`wear ${wear}, sweat ${sweat}`} />
+              ))}
+              {wears.map((wear) => (
+                <Tile key={`s${wear}`} you={you} size={50} crop="face" wear={wear} sweat={sweat} face={sweat === 3 ? 'panic' : sweat === 2 ? 'tense' : 'fine'} />
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
+      <h2>Faces</h2>
+      <div className="row">
+        {FACES.map((face, i) => (
+          <Tile key={face} you={somebody(i)} face={face} label={face} />
+        ))}
+        {FACES.map((face, i) => (
+          <Tile key={`s${face}`} you={somebody(i)} size={50} crop="face" face={face} />
+        ))}
+      </div>
+      {(Object.keys(LOOKS) as (keyof You)[]).map((part) => (
+        <div key={part}>
+          <h2>{part}</h2>
+          <div className="row">
+            {Object.keys(LOOKS[part]).map((id, i) => (
+              <Tile key={id} you={{ ...(part === 'hair' ? somebody(i, { beard: 'none', extra: 'none' }) : SOMEBODY), [part]: id }} label={id} />
+            ))}
+          </div>
+        </div>
+      ))}
+      <h2>Anybody</h2>
+      <div className="row">
+        {Array.from({ length: 48 }, (_, i) => (
+          <Tile key={i} you={somebody(i + 5)} size={80} wear={wears[i % 5]} />
+        ))}
+      </div>
+    </>
+  );
+}
+
 function Gallery() {
   return (
     <main style={{ font: '14px system-ui', padding: 16, background: '#fff', color: '#240A12' }}>
@@ -123,6 +188,7 @@ function Gallery() {
         </>
       )}
       {(!only || only === 'sounds') && <Soundboard />}
+      {(!only || only === 'you') && <Player />}
       {(!only || only === 'icons') && <Icons />}
       {(!only || only === 'map') && <Maps />}
       {(!only || only === 'scenes') && (

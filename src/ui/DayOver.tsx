@@ -1,7 +1,6 @@
 import { type CSSProperties, useEffect, useState } from 'react';
 import type { Light } from '../art/backdrops.tsx';
 import { Picture } from '../art/icons.tsx';
-import { Portrait } from '../art/portraits.tsx';
 import { type Level, levelFor, perkChoices, perksOwed, type Save, scoreRun } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
@@ -10,7 +9,7 @@ import { hush } from '../sound/desk.ts';
 import { CityStage } from './CityStage.tsx';
 import { count, lightFor } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Corner, Pips, Sheet, SoundButton } from './parts.tsx';
+import { Corner, Pips, Sheet, SoundButton, YourPhoto } from './parts.tsx';
 import { game, now } from './store.ts';
 
 const WORDS = {
@@ -94,7 +93,6 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   const score = scoreRun(run);
   const kept = run.results.filter((result) => result.onTime).length;
   const words = WORDS[run.ending === 'complete' ? (kept === JOURNEYS ? 'perfect' : 'complete') : (run.ending ?? 'late')];
-  const last = run.results.flatMap((result) => result.drivers).at(-1);
   const owed = perksOwed(save);
   const [picking, setPicking] = useState(false);
   if (picking && owed > 0) return <PerkPicker save={save} light={lightFor(run)} />;
@@ -114,7 +112,7 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
       <Sheet name="over" className="sheet-tall">
         <div className="scroll">
           <div className="over-top">
-            {last && <Portrait id={last} mood={run.ending === 'complete' ? 'good' : 'bad'} className="portrait-big" />}
+            <YourPhoto run={run} />
             <div>
               <h1>{words.title}</h1>
               <p>{words.text}</p>

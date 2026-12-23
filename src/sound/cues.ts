@@ -30,7 +30,7 @@ export type Cue = {
 );
 
 /** Little things that happen on top of whatever else is going on. Anything else gets the floor to itself. */
-const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin']);
+const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo']);
 export const isSmall = (cue: Cue): boolean => 'buzz' in cue || ('play' in cue && SMALL.has(cue.play));
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
@@ -224,6 +224,7 @@ export function cuesFor(before: State, after: State): Cue[] {
   if (after.screen === 'over' && before.screen !== 'over') return overCues(after);
   const perks = (state: State) => Object.values(state.save.perks).reduce((sum, rank) => sum + (rank ?? 0), 0);
   if (perks(after) > perks(before)) return [{ play: 'power' }];
+  if (after.save.you && after.save.you !== before.save.you) return [{ play: 'photo' }];
 
   const { run } = after;
   if (after.screen !== 'day' || !run) return [];

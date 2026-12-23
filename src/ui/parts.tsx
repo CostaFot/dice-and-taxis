@@ -1,12 +1,15 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 import { Icon, Picture, Star } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
+import { YourFace } from '../art/You.tsx';
 import type { Mood } from '../art/kit.tsx';
 import { CONDITIONS } from '../content/conditions.ts';
 import { TRAITS } from '../content/traits.ts';
+import { feelingOf } from '../game/feeling.ts';
 import { timeLeft } from '../game/time.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId } from '../game/types.ts';
+import { SOMEBODY } from '../game/you.ts';
 import { money, time } from './format.ts';
 import { game, useStore } from './store.ts';
 
@@ -124,6 +127,21 @@ export function Corner() {
   );
 }
 
+const TIRED = ['fresh', 'ruffled', 'tired', 'worn out', 'finished'];
+const WARM = ['', ' and warm', ' and sweaty', ' and drenched'];
+
+/** The player's photo, as the day has left them. */
+export function YourPhoto({ run, crop }: { run: Run; crop?: 'face' }) {
+  const { you } = useStore().save;
+  const { wear, sweat, face } = feelingOf(run);
+  return (
+    // A new key for a new expression, so that it jumps.
+    <span key={face} className={`photo photo-${face} heat-${sweat}`} role="img" aria-label={`You look ${TIRED[wear]}${WARM[sweat]}`}>
+      <YourFace you={you ?? SOMEBODY} crop={crop} wear={wear} sweat={sweat} face={face} />
+    </span>
+  );
+}
+
 export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
   const purse = useRef(run.money);
   const change = run.money - purse.current;
@@ -142,7 +160,10 @@ export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
         {stopped && <Icon name="pause" size={13} />}
         {time(run.clock)}
       </span>
-      <Pips run={run} />
+      <div className="me">
+        <YourPhoto run={run} crop="face" />
+        <Pips run={run} />
+      </div>
       <span key={run.money} className={`pill pill-money ${change > 0 ? 'pill-up' : change < 0 ? 'pill-down' : ''}`}>
         {money(run.money)}
       </span>

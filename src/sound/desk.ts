@@ -3,7 +3,7 @@ import { driver } from '../content/drivers.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
 import { HORNS, hums, says } from './cast.ts';
 import { type Cue, cuesFor, isSmall, type Score, scoreFor } from './cues.ts';
-import { EFFECTS } from './effects.ts';
+import { type EffectId, EFFECTS } from './effects.ts';
 import { type Kit, level, place, type Sound } from './kit.ts';
 import { LEVELS } from './levels.ts';
 import { play as startTune, type Playing } from './music.ts';
@@ -270,8 +270,10 @@ export function listen(): void {
   document.addEventListener(
     'click',
     ({ target }) => {
-      const on = target instanceof Element ? target.closest('button:not(:disabled), .way') : null;
-      if (on && !on.closest('.stepper, .mute')) cue([{ play: 'tap' }]);
+      const on = target instanceof Element ? target.closest('button:not(:disabled), .way input') : null;
+      if (on?.closest('.stepper, .mute')) return;
+      // Nearly everything sounds the same. A button that shouldn't says so.
+      if (on instanceof HTMLElement) cue([{ play: (on.dataset.sound ?? 'tap') as EffectId }]);
     },
     { capture: true, passive: true },
   );

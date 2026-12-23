@@ -1,6 +1,6 @@
 import { brass, chip, cymbal, flute, harp, kazoo, keys, kick, musicBox, pitch, playLine, snare, strings, timpani, tom, tuba } from './band.ts';
 import { about, crunch, hiss, judder, knocks, level, mouth, type Points, type Sound, struck, through, tone, up, volume } from './kit.ts';
-import { applause, bubbles, clang, coins, crowd, ding, door, engine, glass, hoot, hubcap, raspberry, settling, skid, thud, whoosh } from './props.ts';
+import { applause, bubbles, clang, coins, crowd, ding, door, engine, glass, hoot, hubcap, raspberry, settling, shutter, skid, thud } from './props.ts';
 
 /** What the app does, how a roll went, and how the day's going. `n` is explained where it's used. */
 
@@ -26,6 +26,14 @@ const logo: Sound = (k, t) => {
   hoot(k, t + 0.72, [up(pitch('B4'), 0.45), up(pitch('D5'), 0.3)], 0.11, 0.5);
   hoot(k, t + 0.92, [up(pitch('B4'), 0.45), up(pitch('D5'), 0.3)], 0.3, 0.55);
   return 1.7;
+};
+
+/** An old flash, and then it warming up for the next poor soul. */
+const photo: Sound = (k, t) => {
+  shutter(k, t, 1);
+  hiss(k, t + 0.02, { vol: [[0.003, 0.7], [0.16, 0]], pass: [['lowpass', [[0, 7000], [0.16, 900]]]] });
+  tone(k, t + 0.1, { hz: [[0, 1100], [0.45, 4600]], vol: [[0.05, 0.07], [0.35, 0.05], [0.5, 0]] });
+  return 0.45;
 };
 
 /** Two fingers, the way they do it in films. */
@@ -368,7 +376,7 @@ const pipe: Sound = (k, t) => {
 /** You know the one. This isn't it, it's a cousin. */
 const boom: Sound = (k, t) => {
   for (const [to, hard] of [[k.out, 0.85], [k.hall, 1]] as const) {
-    tone(k, t, { wave: [1, 0.7, 0.5, 0.4, 0.3, 0.22, 0.15, 0.1], hz: [[0, 260], [0.05, 92], [0.9, 58]], vol: [[0.004, hard], [0.22, hard * 0.5], [1, 0]], to: crunch(k, 5, to) });
+    tone(k, t, { wave: [1, 0.7, 0.5, 0.4, 0.3, 0.22, 0.15, 0.1], hz: [[0, 260], [0.05, 92], [0.9, 58]], vol: [[0.004, hard], [0.22, hard * 0.5], [1, 0]], to: crunch(k, 5, through(k, t, [['peaking', 360, 0.7, 9]], to)) });
     hiss(k, t, { vol: [[0.002, hard], [0.05, hard * 0.4], [0.3, 0]], pass: [['lowpass', [[0, 3200], [0.3, 500]]]], to });
   }
   return 1.9;
@@ -484,18 +492,13 @@ const broken: Sound = (k, t) => {
   return 3.6;
 };
 
-const poof: Sound = (k, t) => {
-  whoosh(k, t, 0.35, 0.7, 700, 2400);
-  return 0.35;
-};
-
 const gulp: Sound = (k, t) => {
   bubbles(k, t, 2, 0.16, 0.8, 260);
   return 0.24;
 };
 
 export const EFFECTS = {
-  tap, pip, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, engineStart, cardoor, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, poof, gulp,
+  tap, pip, photo, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, engineStart, cardoor, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, gulp,
   rattle, drumroll, clack, good, bad,
   airhorn, tada, heavens, rimshot, polite, deskBell, slide, boing, whoopee, trombone, pipe, boom, crash,
   stamp, star, level: level_, levelUp, power, fanfare, flatFanfare, funeral, crickets, cough, broken,

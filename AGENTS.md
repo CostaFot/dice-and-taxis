@@ -28,7 +28,8 @@ For looking at rare things while developing:
 - `/?city=aliens,rain` starts days with those conditions, and `/?seed=7` repeats a day. Both
   apply when a day starts, so finish or forget the current one first.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
-  `scenes`, `icons`, `map` or `sounds` narrows it, `&scene=police,van` picks scenes, `&light=dusk` or `night` changes the time and
+  `you`, `scenes`, `icons`, `map` or `sounds` narrows it, `&scene=police,van` picks scenes,
+  `&light=dusk` or `night` changes the time and
   `&city=rain` the weather. It isn't part of the build.
 
 ## Hosting
@@ -56,14 +57,16 @@ pull request (Costa, 23 December 2026).
     and its encounters, `city.ts` the map, `progress.ts` what's kept between days.
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
+  - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
+    the rules looks at it. `you.ts` is who they are.
   - `tuning.ts` has every number that decides how hard it is.
-- `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks.
-  Data only.
+- `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
+  looks for the player. Data only.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone.
 - `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `countdown.css`
-  the time running out, `map.css` and `art.css` the drawings.
+  the time running out, `you.css` the player, `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
@@ -90,6 +93,10 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A sound:** a function in one of the files above, then `npm run sounds` to set its level. Whoever
   asks for it does so in `cues.ts`. Make it, don't download it: the repo and the game are public, and
   the famous ones belong to somebody.
+- **Hair, clothes or anything else for the player:** its id in `types.ts`, an entry in `looks.ts` and
+  a drawing in `You.tsx`. It has to work at 36px, and with every beard.
+- **A look on the player's face:** its name in `Expression`, a pose in `You.tsx`, and when to pull it
+  in `feeling.ts`.
 - **An appointment:** an entry in `appointments.ts`. `tier` is which journey of the day it can be, 0 to 4.
 
 `npm test` catches the usual slips: text too long for a phone, a blank left in a sentence, a

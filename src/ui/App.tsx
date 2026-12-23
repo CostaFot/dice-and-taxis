@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Booking } from './Booking.tsx';
 import { Brief } from './Brief.tsx';
 import { Boundary, Broken } from './Broken.tsx';
@@ -6,6 +5,7 @@ import { DayOver } from './DayOver.tsx';
 import { Encounter } from './Encounter.tsx';
 import { lightFor } from './format.ts';
 import { Home } from './Home.tsx';
+import { STRIP, useStatusBar } from './hooks.ts';
 import { Results } from './Results.tsx';
 import { Cancelled, Ride } from './Ride.tsx';
 import { type State, useStore } from './store.ts';
@@ -33,8 +33,6 @@ function Screen({ save, run, screen, finished }: State) {
   }
 }
 
-/** The phone's own status bar takes the colour of whatever is at the top of the screen. */
-const STRIP = '#1c060d';
 const FIELD = { day: '#ffd60a', dusk: '#ff5a92', night: '#2b0d1f' };
 
 export function App() {
@@ -42,10 +40,7 @@ export function App() {
   const { run, screen } = state;
   const today = screen === 'over' ? state.finished?.run : screen === 'day' ? run : null;
   const light = today ? lightFor(today) : 'day';
-  const top = screen === 'day' || screen === 'over' ? STRIP : FIELD[light];
-  useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', top);
-  }, [top]);
+  useStatusBar(screen === 'day' || screen === 'over' ? STRIP : FIELD[light]);
   return (
     <div className={`app app-${light}`}>
       <main className="phone">

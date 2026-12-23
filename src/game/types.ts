@@ -376,6 +376,71 @@ export interface Loadout {
   lateRefund: number;
 }
 
+export type SkinId = 'one' | 'two' | 'three' | 'four' | 'five' | 'six';
+
+export type HairId =
+  | 'crop'
+  | 'quiff'
+  | 'curls'
+  | 'afro'
+  | 'locs'
+  | 'bob'
+  | 'long'
+  | 'bun'
+  | 'bunches'
+  | 'mohawk'
+  | 'combover'
+  | 'bald'
+  | 'scarf'
+  | 'turban'
+  | 'bobble';
+
+export type ColourId = 'black' | 'brown' | 'chestnut' | 'ginger' | 'blonde' | 'grey' | 'pink' | 'blue';
+
+export type BeardId = 'none' | 'stubble' | 'moustache' | 'goatee' | 'beard' | 'wizard';
+
+export type ExtraId = 'none' | 'round' | 'square' | 'monocle' | 'hoops' | 'freckles';
+
+export type ClothesId = 'suit' | 'hoodie' | 'jumper' | 'gown' | 'hivis' | 'dinner' | 'stripes' | 'holiday' | 'football' | 'pearls';
+
+/** The player, as they'd like drivers to see them. */
+export interface You {
+  skin: SkinId;
+  hair: HairId;
+  /** Hair, eyebrows and beard. A headscarf, a turban or a hat goes with the clothes. */
+  colour: ColourId;
+  beard: BeardId;
+  extra: ExtraId;
+  clothes: ClothesId;
+}
+
+/** What the player's face is doing. */
+export type Expression =
+  | 'fine'
+  | 'glad'
+  | 'grin'
+  | 'sour'
+  | 'wary'
+  | 'plead'
+  | 'cross'
+  | 'gasp'
+  | 'wince'
+  | 'ouch'
+  | 'tense'
+  | 'panic'
+  | 'calm'
+  | 'out'
+  | 'golden';
+
+/** How the day shows on the player. Worked out from the run each time, and never kept in it. */
+export interface Feeling {
+  /** What the day has taken out of them so far, from fresh to finished. It only goes up. */
+  wear: 0 | 1 | 2 | 3 | 4;
+  /** How tight the time is, from dry to dripping. It goes both ways. */
+  sweat: 0 | 1 | 2 | 3;
+  face: Expression;
+}
+
 export type NodeId = number;
 
 /** One way of getting there. */
