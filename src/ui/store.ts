@@ -3,7 +3,7 @@ import { appointment } from '../content/appointments.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import { driver } from '../content/drivers.ts';
 import { encounter } from '../content/encounters.ts';
-import { nodeAt } from '../game/city.ts';
+import { drivable } from '../game/city.ts';
 import { advance, perform } from '../game/engine.ts';
 import { bank, loadoutFor, newSave, type Save, takePerk } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
@@ -59,7 +59,9 @@ function write(key: string, value: unknown): void {
 function playable(run: Run): boolean {
   if (run.version !== 1 || run.phase === 'over') return false;
   appointment(run.journey.appointment);
-  for (const id of [run.journey.from, run.journey.to, ...run.journey.ways.flatMap((way) => way.route)]) nodeAt(id);
+  // The streets have been moved about since some days started.
+  const routes = [...run.journey.ways.map((way) => way.route), ...(run.ride ? [run.ride.route, run.ride.pickup.route] : []), ...run.market.slots.flatMap((offer) => (offer ? [[offer.node]] : []))];
+  if (!routes.every(drivable)) return false;
   for (const offer of run.market.slots) if (offer) driver(offer.driver);
   if (run.ride) driver(run.ride.driver);
   if (run.encounter) encounter(run.encounter.id);

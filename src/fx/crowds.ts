@@ -1,6 +1,6 @@
 import type { BitId } from '../art/bits.ts';
 import { CONDITIONS } from '../content/conditions.ts';
-import { districtAt, nodeAt, NODES, type Point, ROADS, STADIUM } from '../game/city.ts';
+import { type City, nodeAt, type Point, type Road } from '../game/city.ts';
 import type { DistrictId, NodeId } from '../game/types.ts';
 import { type Bit, drift, toss } from './air.ts';
 import { paintAir } from './canvas.ts';
@@ -32,8 +32,8 @@ function crowd(scene: Scene, look: BitId, people: Standing[]): void {
 }
 
 /** Three parades going round and round, everybody with a lid over their head and a Mexican wave going down the line. */
-export function festival(): Happening {
-  const way = trail([[480, 330], [700, 400], [690, 800], [430, 780]], true);
+export function festival(city: City): Happening {
+  const way = trail(city, [[480, 330], [700, 400], [690, 800], [430, 780]], true);
   const PARADES = 3;
   const ROWS = 11;
   const inside = new Set<DistrictId>(CONDITIONS.festival.districts);
@@ -44,7 +44,7 @@ export function festival(): Happening {
       const { camera, now, since, width, height } = scene;
       for (due += since * 26; due > 1; due--) {
         const at = onMap(scene, { x: Math.random() * width, y: Math.random() * height });
-        if (!inside.has(districtAt(at))) continue;
+        if (!inside.has(city.districtAt(at))) continue;
         toss(confetti, { bit: ['flake', 'ribbon', 'dot'], n: 1, colors: PARTY, size: [6, 10], life: [1.4, 2.4], speed: [6, 26], drag: 0.6, pull: 16, spin: 0.5, tumble: true }, { ...at, width: 0, height: 0 });
       }
       flying(scene, confetti);
@@ -73,16 +73,18 @@ export function festival(): Happening {
 }
 
 /** Supporters from all over the city on their way to the ground, flares, and a couple of balls that got out. */
-export function derby(): Happening {
+export function derby(city: City): Happening {
+  const [x, y] = city.plan.stadium ?? [0, 0];
+  const STADIUM: Point = { x, y };
   const sides = [
-    { paint: 'flame', smoke: -38, ways: [trail([[90, 90], [240, 700], [230, 1010], [470, 1110]]), trail([[640, 60], [590, 700], [560, 960]])] },
-    { paint: 'blue', smoke: 38, ways: [trail([[1100, 90], [960, 420], [760, 740], [660, 1040]]), trail([[1110, 860], [880, 1000], [640, 1100]])] },
+    { paint: 'flame', smoke: -38, ways: [trail(city, [[90, 90], [240, 700], [230, 1010], [470, 1110]]), trail(city, [[640, 60], [590, 700], [560, 960]])] },
+    { paint: 'blue', smoke: 38, ways: [trail(city, [[1100, 90], [960, 420], [760, 740], [660, 1040]]), trail(city, [[1110, 860], [880, 1000], [640, 1100]])] },
   ] as const;
   /** They go about in groups, this far apart. */
   const APART = 165;
   const TOGETHER = 6;
   const smoke: Bit[] = [];
-  const balls = [0, 0.5].map((late) => ({ from: STADIUM as Point, to: STADIUM as Point, hop: 3, share: late }));
+  const balls = [0, 0.5].map((late) => ({ from: STADIUM, to: STADIUM, hop: 3, share: late }));
   let due = 0;
   return {
     under(scene) {
@@ -146,13 +148,13 @@ export function derby(): Happening {
 const PLACARDS: readonly Paint[] = ['flame', 'blue', 'violet', 'teal'];
 
 /** A picket at about a quarter of the junctions. They wave harder if you drive past. */
-export function strike(): Happening {
+export function strike({ corners }: City): Happening {
   return {
     under(scene) {
       const { now, focus } = scene;
       const share = 0.3 * thin(scene);
       const [person, sign] = [sized(scene, 20), sized(scene, 27)];
-      for (const { id, x, y } of NODES) {
+      for (const { id, x, y } of corners) {
         const here = among(lot(id), share);
         const at = onScreen(scene, { x: x + 17, y: y + 14 });
         if (here === 0 || !inView(scene, at, 60)) continue;
@@ -190,14 +192,14 @@ const FLIGHT = 0.7;
 const DAZED = 1.6;
 
 /** They're coming towards you, but not quickly. */
-export function zombies(): Happening {
-  const next = new Map<NodeId, NodeId[]>(NODES.map((node) => [node.id, []]));
-  for (const { a, b } of ROADS) {
+export function zombies({ nodes, roads }: City): Happening {
+  const next = new Map<NodeId, NodeId[]>(nodes.map((node) => [node.id, []]));
+  for (const { a, b } of roads) {
     next.get(a)?.push(b);
     next.get(b)?.push(a);
   }
   const horde = Array.from({ length: HORDE }, (_, i): Walker => {
-    const road = ROADS[Math.floor(lot(i) * ROADS.length)] as (typeof ROADS)[number];
+    const road = roads[Math.floor(lot(i) * roads.length)] as Road;
     const own = lot(i + 40);
     return { x: 0, y: 0, from: road.a, to: road.b, gone: own * road.length, aside: (lot(i * 7) - 0.5) * 13, own: i / HORDE, quick: 8 + own * 8, left: false, hit: Infinity, fell: 1 };
   });

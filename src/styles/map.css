@@ -23,30 +23,56 @@
   fill: color-mix(in oklab, var(--land), var(--tint) var(--hue));
 }
 
-/* Pale on purpose: the time of day decides how much of them shows. */
-.map-muchHonking {
+/* Pale on purpose: the city and the time of day decide how much of them shows. */
+.map-muchHonking,
+.map-upsell,
+.map-theShuffle {
   --tint: #ffb35c;
 }
-.map-contraflow {
+.map-contraflow,
+.map-synergyHeights,
+.map-underbridge {
   --tint: #92dcff;
 }
-.map-oldToll {
+.map-oldToll,
+.map-output,
+.map-quibbleHill {
   --tint: #ff9a80;
 }
-.map-extraTime {
-  --tint: #aeea82;
+.map-extraTime,
+.map-edgewise {
+  --tint: #8fe08a;
 }
-.map-laybyOnSea {
+.map-laybyOnSea,
+.map-dryDock {
   --tint: #86ecdc;
 }
-.map-upperIdling {
-  --tint: #d2b2ff;
+.map-upperIdling,
+.map-underneath,
+.map-misspell {
+  --tint: #c9a2ff;
 }
-.map-hardShoulder {
+.map-hardShoulder,
+.map-outOfScope,
+.map-lastOrders {
   --tint: #f3cd84;
 }
-.map-culDeSac {
+.map-culDeSac,
+.map-littleDues {
   --tint: #eef07e;
+}
+.map-dueProcess,
+.map-gravely {
+  --tint: #b9b3c9;
+}
+.map-standardLiving {
+  --tint: #d6dde0;
+}
+
+/* The desert starts where the planning permission stops. */
+.map-outOfScope {
+  --tint: #ffc98a;
+  --hue: var(--desert);
 }
 
 .map-park {
@@ -55,6 +81,8 @@
 
 .map-water {
   fill: var(--water);
+  stroke: var(--bank);
+  paint-order: stroke;
 }
 
 .map-water-line {
@@ -64,20 +92,83 @@
 
 .map-road-edge,
 .map-road,
-.map-road-major {
+.map-line,
+.map-bank,
+.map-bridge,
+.map-ferry,
+.map-deck-shadow {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+.map-bank {
+  stroke: var(--bank);
+}
 .map-road-edge {
   stroke: var(--edge);
 }
 .map-road {
   stroke: var(--road);
 }
-.map-road-major {
+.map-road-main {
   stroke: var(--road-major);
+}
+.map-line {
+  stroke: var(--line);
+  stroke-width: 1.8;
+  stroke-dasharray: 9 11;
+  stroke-linecap: butt;
+}
+.map-bridge {
+  stroke: color-mix(in oklab, var(--edge), var(--road) 30%);
+  stroke-linecap: butt;
+}
+.map-enchanted {
+  fill: none;
+  stroke: var(--pot-glow1);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+.map-ferry {
+  stroke: var(--label-halo);
+  stroke-width: 3;
+  stroke-dasharray: 2 8;
+}
+.map-island {
+  fill: var(--park);
+  stroke: var(--edge);
+  stroke-width: 2.5;
+}
+
+/* Under the city: you can see where it goes, and that it isn't here. */
+.map-under .map-road-edge {
+  stroke: var(--under);
+  stroke-dasharray: 10 8;
+  stroke-linecap: butt;
+  opacity: 0.95;
+}
+.map-under .map-road {
+  stroke: var(--edge);
+  opacity: 0.72;
+}
+.map-under .map-line {
+  stroke: var(--under);
+}
+
+/* Over it. */
+.map-deck-shadow {
+  stroke: var(--pot-shadow);
+}
+.map-over .map-road-edge {
+  stroke: var(--deck-edge);
+}
+.map-over .map-road {
+  stroke: var(--deck);
+}
+.map-over .map-line {
+  stroke: var(--deck-edge);
 }
 
 .map-busy {
@@ -104,6 +195,86 @@
   text-anchor: middle;
 }
 
+/* What a landmark's called, for when you're near enough to be looking for it. */
+.map-name {
+  fill: var(--label);
+  stroke: var(--label-halo);
+  stroke-width: 0.32em;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: 700 var(--landmark) var(--display);
+  text-anchor: middle;
+}
+
+/* On the road itself, like the signs over a motorway. */
+.map-sign {
+  fill: #fff;
+  stroke: var(--sign);
+  stroke-width: 0.62em;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: 700 var(--landmark) var(--display);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* No windows from up here. */
+.map-camera-wide .map-fine {
+  display: none;
+}
+
+.pot-shadow {
+  fill: var(--pot-shadow);
+}
+.pot-wall {
+  fill: var(--pot-wall);
+}
+.pot-wall2 {
+  fill: var(--pot-wall2);
+}
+.pot-roof1 {
+  fill: var(--pot-roof1);
+}
+.pot-roof2 {
+  fill: var(--pot-roof2);
+}
+.pot-roof3 {
+  fill: var(--pot-roof3);
+}
+.pot-roof4 {
+  fill: var(--pot-roof4);
+}
+.pot-roof5 {
+  fill: var(--pot-roof5);
+}
+.pot-ground {
+  fill: var(--pot-ground);
+}
+.pot-light {
+  fill: var(--pot-light);
+}
+.pot-shade {
+  fill: var(--pot-shade);
+}
+.pot-glass {
+  fill: var(--pot-glass);
+}
+.pot-glow1 {
+  fill: var(--pot-glow1);
+}
+.pot-glow2 {
+  fill: var(--pot-glow2);
+}
+.pot-glow3 {
+  fill: var(--pot-glow3);
+}
+.pot-tree {
+  fill: var(--pot-tree);
+}
+.pot-tree2 {
+  fill: var(--pot-tree2);
+}
+
 /* The name over the pin. */
 .map-tag {
   font: 700 15px var(--display);
@@ -124,12 +295,13 @@
 }
 
 .map-camera-smooth,
-.map-camera-smooth .map-label {
+.map-camera-smooth .map-label,
+.map-camera-smooth .map-name,
+.map-camera-smooth .map-sign {
   transition: 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
   transition-property: transform, font-size, opacity;
 }
 
-.map-camera-far .map-label,
 .map-label-off {
   opacity: 0;
 }

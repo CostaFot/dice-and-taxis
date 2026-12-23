@@ -7,6 +7,7 @@ import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/700.css';
 import '@fontsource-variable/shantell-sans';
 import './styles/palette.css';
+import './styles/cities.css';
 import './styles/art.css';
 import './styles/map.css';
 import './styles/app.css';

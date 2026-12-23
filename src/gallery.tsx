@@ -8,7 +8,7 @@ import { Windscreen } from './art/Windscreen.tsx';
 import { CarMarker, CityMap, Route, viewOf, YouMarker } from './art/CityMap.tsx';
 import { Picture, type PictureId } from './art/icons.tsx';
 import { Logo } from './art/Logo.tsx';
-import { findRoute, nodeAt, nodeNear } from './game/city.ts';
+import { cityOf, findRoute, nodeAt } from './game/city.ts';
 import { ABILITIES } from './content/abilities.ts';
 import { CONDITIONS } from './content/conditions.ts';
 import { PERKS } from './content/perks.ts';
@@ -16,7 +16,7 @@ import { DRIVERS } from './content/drivers.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
-import type { ConditionId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
+import type { CityId, ConditionId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
 import { LOOKS } from './content/looks.ts';
 import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
@@ -35,6 +35,7 @@ import '@fontsource/barlow-condensed/900.css';
 import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/700.css';
 import './styles/palette.css';
+import './styles/cities.css';
 import './styles/art.css';
 import './styles/map.css';
 import './styles/fx.css';
@@ -51,33 +52,43 @@ const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('sce
 /** Scenes that only happen with one driver. */
 const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper' };
 
+/** Somewhere to go in each city, for a picture with a route in it. */
+const TRIPS: Record<CityId, readonly [from: readonly [number, number], to: readonly [number, number], taxi: readonly [number, number]]> = {
+  normal: [[420, 420], [740, 850], [300, 300]],
+  future: [[125, 610], [790, 420], [30, 800]],
+  fantasy: [[420, 600], [846, 740], [310, 452]],
+};
+
 function Maps() {
   const shape = { width: 390, height: 420 };
-  const from = nodeNear(420, 420);
-  const to = nodeNear(740, 850);
-  const route = findRoute(from, to);
-  const view = viewOf(route.map(nodeAt), shape);
-  const k = view.width / shape.width;
-  const whole = { x: 600, y: 580, width: 1250 };
-  return (
-    <div className="row">
-      {(['day', 'dusk', 'night'] as const).map((time) => (
-        <div key={time} style={{ ...shape }}>
-          <CityMap view={view} shape={shape} light={time} conditions={conditions.map((id) => ({ id, left: 1, since: 0 }))} place={{ ...nodeAt(to), name: 'Somewhere' }}>
-            <Route route={route} k={k} kind="main" />
-            <Route route={findRoute(nodeNear(300, 300), from)} k={k} kind="pickup" />
-            <CarMarker {...nodeAt(nodeNear(300, 300))} k={k} color="#C4F000" angle={30} />
-            <YouMarker {...nodeAt(from)} k={k} />
-          </CityMap>
-        </div>
-      ))}
-      {(['day', 'night'] as const).map((time) => (
-        <div key={time} style={{ width: 600, height: 600 }}>
-          <CityMap view={whole} shape={{ width: 600, height: 600 }} light={time} conditions={conditions.map((id) => ({ id, left: 1, since: 0 }))} />
-        </div>
-      ))}
-    </div>
-  );
+  const whole = { x: 600, y: 600, width: 1330 };
+  const cities = (query.get('stage')?.split(',') ?? ['normal', 'future', 'fantasy']) as CityId[];
+  const active = conditions.map((id) => ({ id, left: 1, since: 0 }));
+  return cities.map((id) => {
+    const [from, to, taxi] = TRIPS[id].map(([x, y]) => cityOf(id).near(x, y)) as [number, number, number];
+    const route = findRoute(from, to);
+    const view = viewOf(route.map(nodeAt), shape);
+    const k = view.width / shape.width;
+    return (
+      <div className="row" key={id}>
+        {(['day', 'dusk', 'night'] as const).map((time) => (
+          <div key={time} style={{ ...shape }}>
+            <CityMap city={id} view={view} shape={shape} light={time} conditions={active} place={{ ...nodeAt(to), name: 'Somewhere' }}>
+              <Route route={route} k={k} kind="main" />
+              <Route route={findRoute(taxi, from)} k={k} kind="pickup" />
+              <CarMarker city={id} {...nodeAt(taxi)} k={k} color="#C4F000" angle={30} />
+              <YouMarker {...nodeAt(from)} k={k} />
+            </CityMap>
+          </div>
+        ))}
+        {(['day', 'dusk', 'night'] as const).map((time) => (
+          <div key={time} style={{ width: 900, height: 900 }}>
+            <CityMap city={id} view={whole} shape={{ width: 900, height: 900 }} light={time} conditions={active} />
+          </div>
+        ))}
+      </div>
+    );
+  });
 }
 
 function Icons() {

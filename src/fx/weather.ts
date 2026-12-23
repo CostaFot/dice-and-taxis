@@ -1,4 +1,4 @@
-import { NODES, type Point } from '../game/city.ts';
+import type { City, Point } from '../game/city.ts';
 import { type Bit, drift, toss } from './air.ts';
 import { paintAir } from './canvas.ts';
 import { among, type Happening, inView, lot, onMap, onScreen, oval, type Scene, sized, thin, wash } from './ground.ts';
@@ -20,7 +20,7 @@ const PUDDLES = [
   'M-.9.2C-1.1-.2-.6-.5-.2-.45.1-.65.7-.6.8-.25 1.15 0 .8.5.4.45 0 .65-.7.6-.9.2z',
 ];
 
-export function rain(): Happening {
+export function rain(city: City): Happening {
   const drops = Array.from({ length: MOST_DROPS }, (_, i) => ({ x: Math.random(), y: Math.random(), near: i % 5 < 2 }));
   const splashes: (Point & { age: number })[] = [];
   const spray: Bit[] = [];
@@ -33,7 +33,7 @@ export function rain(): Happening {
     const { context, camera, color, now, focus, heading } = scene;
     shapes ??= PUDDLES.map((d) => new Path2D(d));
     const share = 0.38 * thin(scene);
-    for (const { id, x, y } of NODES) {
+    for (const { id, x, y } of city.corners) {
       const own = lot(id);
       const size = Math.max(9, 19 * camera.scale) * (0.75 + own * 0.9) * among(own, share);
       const at = onScreen(scene, { x: x + own * 22 - 4, y: y + 5 });

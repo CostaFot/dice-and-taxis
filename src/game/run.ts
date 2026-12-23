@@ -4,7 +4,7 @@ import { CONDITION_LIST, CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
-import { findRoute, nodeAt, nodeNear, routeLength, stretches } from './city.ts';
+import { type City, cityOf, findRoute, nodeAt, routeLength, stretches } from './city.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
 import {
   CHEAPEST_RIDE,
@@ -19,6 +19,7 @@ import {
 } from './tuning.ts';
 import type {
   ActiveCondition,
+  CityId,
   Condition,
   ConditionId,
   DistrictId,
@@ -35,6 +36,8 @@ import type {
 } from './types.ts';
 
 export const tierOf = (run: Run): Tier => TIERS[run.index] as Tier;
+
+export const cityFor = (run: Pick<Run, 'city'>): City => cityOf(run.city ?? 'normal');
 
 export function notify(run: Run, text: string, tone: Notice['tone'] = 'info'): void {
   run.notice = { id: (run.notice?.id ?? 0) + 1, text, tone };
@@ -104,7 +107,7 @@ export function waysBetween(from: NodeId, to: NodeId, active: readonly ActiveCon
   const trouble = new Set(direct.meets.flatMap((id) => CONDITIONS[id].districts ?? []));
   if (trouble.size === 0) return [direct];
 
-  const detour = wayAlong(findRoute(from, to, trouble), active);
+  const detour = wayAlong(findRoute(from, to, { avoid: trouble }), active);
   const inTrouble = (route: readonly NodeId[]) =>
     stretches(route)
       .filter((stretch) => trouble.has(stretch.district))
@@ -124,8 +127,9 @@ const payBoost = (active: readonly ActiveCondition[]): number =>
 function nextAppointment(run: Run, from: NodeId) {
   const tier = tierOf(run);
   const [shortest, longest] = tier.distance;
-  const options = APPOINTMENTS.filter((item) => item.tier === run.index).map((item) => {
-    const length = routeLength(findRoute(from, nodeNear(...item.at)));
+  const city = cityFor(run);
+  const options = APPOINTMENTS.filter((item) => item.tier === run.index && (item.city ?? 'normal') === city.id).map((item) => {
+    const length = routeLength(findRoute(from, city.near(...item.at)));
     const miss = length < shortest ? shortest - length : Math.max(0, length - longest);
     return { item, miss };
   });
@@ -137,7 +141,7 @@ function nextAppointment(run: Run, from: NodeId) {
 function planJourney(run: Run, from: NodeId, fromName: string): Journey {
   const tier = tierOf(run);
   const going = nextAppointment(run, from);
-  const to = nodeNear(...going.at);
+  const to = cityFor(run).near(...going.at);
   const ways = waysBetween(from, to, run.conditions);
   // The deadline is set as if it were an ordinary day. What's going on is your problem.
   const plain = minutesFor(findRoute(from, to), []);
@@ -161,6 +165,7 @@ function planJourney(run: Run, from: NodeId, fromName: string): Journey {
 
 export interface StartOptions {
   seed: number;
+  city?: CityId;
   loadout: Loadout;
   known?: Run['known'];
   met?: Run['met'];
@@ -171,9 +176,10 @@ export interface StartOptions {
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, loadout, known = [], met = [], heard = [], firstDay = false, conditions }: StartOptions): Run {
+export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], firstDay = false, conditions }: StartOptions): Run {
   const run: Run = {
     version: 1,
+    city,
     seed,
     rng: seed | 0,
     loadout,
@@ -212,7 +218,7 @@ export function startRun({ seed, loadout, known = [], met = [], heard = [], firs
     ending: null,
   };
   if (!conditions) run.conditions = nextConditions(run, firstDay);
-  beginJourney(run, nodeNear(...HOME.at), HOME.name);
+  beginJourney(run, cityOf(city).near(...cityOf(city).plan.home), HOME);
   return run;
 }
 

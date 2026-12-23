@@ -20,6 +20,9 @@ export type Tag =
   | 'animal'
   | 'conflict';
 
+/** The three places a day can happen in. */
+export type CityId = 'normal' | 'future' | 'fantasy';
+
 export type DistrictId =
   | 'muchHonking'
   | 'contraflow'
@@ -28,13 +31,63 @@ export type DistrictId =
   | 'laybyOnSea'
   | 'upperIdling'
   | 'hardShoulder'
-  | 'culDeSac';
+  | 'culDeSac'
+  | 'dueProcess'
+  | 'synergyHeights'
+  | 'dryDock'
+  | 'upsell'
+  | 'standardLiving'
+  | 'underneath'
+  | 'output'
+  | 'outOfScope'
+  | 'quibbleHill'
+  | 'misspell'
+  | 'underbridge'
+  | 'littleDues'
+  | 'gravely'
+  | 'edgewise'
+  | 'theShuffle'
+  | 'lastOrders';
+
+export type LandmarkId =
+  | 'clocktower'
+  | 'pigeons'
+  | 'cinema'
+  | 'mall'
+  | 'chapel'
+  | 'docks'
+  | 'airport'
+  | 'laundrette'
+  | 'postOffice'
+  | 'buildingSite'
+  | 'stack'
+  | 'block9000'
+  | 'tribunal'
+  | 'omnicorp'
+  | 'emporium'
+  | 'eye'
+  | 'plant'
+  | 'reservoir'
+  | 'graveyard'
+  | 'platform'
+  | 'college'
+  | 'mayor'
+  | 'guilds'
+  | 'tankard'
+  | 'bridge'
+  | 'shrine'
+  | 'taxOffice'
+  | 'market'
+  | 'cemetery'
+  | 'forestGate';
 
 export interface District {
   id: DistrictId;
   name: string;
   /** What kind of place it is, for anyone who doesn't speak Meterborough. */
   plain: string;
+  /** The one in Normal City it's most like. */
+  like?: DistrictId;
   /** Multiplies how likely encounters with these tags are here. */
   weights: Partial<Record<Tag, number>>;
 }
@@ -321,6 +374,8 @@ export interface Encounter {
 
 export interface Appointment {
   id: string;
+  /** Normal City when left out. */
+  city?: CityId;
   tier: 0 | 1 | 2 | 3 | 4;
   title: string;
   place: string;
@@ -632,6 +687,8 @@ export type Phase =
 
 export interface Run {
   version: 1;
+  /** Missing from days that started when there was only one. */
+  city?: CityId;
   seed: number;
   rng: number;
   loadout: Loadout;

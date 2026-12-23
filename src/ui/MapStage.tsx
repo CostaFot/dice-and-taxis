@@ -42,7 +42,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   const frame = useRef<HTMLDivElement>(null);
   const shape = useShape(frame);
   const tight = shape.height < 170;
-  const { journey, ride, phase, market } = run;
+  const { journey, ride, phase, market, city = 'normal' } = run;
   const arrived = phase === 'results' || run.ending !== null;
   const inset = tight ? TIGHT : arrived ? INSET : FACED;
   const here = nodeAt(journey.from);
@@ -91,7 +91,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
 
   return (
     <div className="stage" ref={frame}>
-      <CityMap view={view} shape={shape} light={lightFor(run)} conditions={run.conditions} place={there} focus={car ?? pickup ?? (arrived ? there : here)} smooth={!riding}>
+      <CityMap city={city} view={view} shape={shape} light={lightFor(run)} conditions={run.conditions} place={there} focus={car ?? pickup ?? (arrived ? there : here)} smooth={!riding}>
         {phase === 'brief' &&
           journey.ways.map((way, i) => (i === journey.way ? null : <Route key={i} route={way.route} k={k} kind="other" />))}
         <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />
@@ -108,6 +108,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
             return (
               <CarMarker
                 key={offer.key}
+                city={city}
                 x={spot.x}
                 y={spot.y}
                 angle={angle}
@@ -117,8 +118,8 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
               />
             );
           })}
-        {pickup && ride && <CarMarker {...pickup} k={k * 1.25} color={driver(ride.driver).car} />}
-        {car && ride && <CarMarker {...car} k={k * 1.5} color={driver(ride.driver).car} />}
+        {pickup && ride && <CarMarker city={city} {...pickup} k={k * 1.25} color={driver(ride.driver).car} />}
+        {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} />}
       </CityMap>
       {children}
     </div>

@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useRef } from 'react';
 import type { Light } from '../art/backdrops.tsx';
-import type { Point } from '../game/city.ts';
-import type { ConditionId } from '../game/types.ts';
+import { type City, cityOf, type Point } from '../game/city.ts';
+import type { CityId, ConditionId } from '../game/types.ts';
 import { type Bit, drift, toss } from './air.ts';
 import { still } from './Burst.tsx';
 import { type Camera, fit, paintAir } from './canvas.ts';
@@ -12,7 +12,7 @@ import { aliens, deepOne } from './visitors.ts';
 import { fog, rain } from './weather.ts';
 
 /** In the order they're drawn. */
-export const OUTSIDE: Record<ConditionId, () => Happening> = { deepOne, zombies, strike, derby, festival, aliens, rain, fog };
+export const OUTSIDE: Record<ConditionId, (city: City) => Happening> = { deepOne, zombies, strike, derby, festival, aliens, rain, fog };
 
 /** Map units a second. Slower than this isn't going anywhere, and faster than that is a different car. */
 const DRIVING = [3, 900] as const;
@@ -39,6 +39,7 @@ function exhaust(): Happening {
 }
 
 interface Going {
+  where: CityId;
   ids: string;
   list: Happening[];
   now: number;
@@ -47,8 +48,10 @@ interface Going {
 /** Left here by the last map for the next one, so that nothing jumps when the screen changes. */
 let left: Going | null = null;
 
-function take(ids: string): Going {
-  const going = left?.ids === ids ? left : { ids, list: [...(Object.keys(OUTSIDE) as ConditionId[]).filter((id) => ids.split(',').includes(id)).map((id) => OUTSIDE[id]()), exhaust()], now: 0 };
+function take(where: CityId, ids: string): Going {
+  const same = left?.ids === ids && left.where === where;
+  const list = () => (Object.keys(OUTSIDE) as ConditionId[]).filter((id) => ids.split(',').includes(id)).map((id) => OUTSIDE[id](cityOf(where)));
+  const going = left && same ? left : { where, ids, list: [...list(), exhaust()], now: 0 };
   left = null;
   return going;
 }
@@ -66,18 +69,18 @@ const SLIVER = 86;
 
 /**
  * Shows what's going on in the city: one canvas for what's on the ground and one for what's over
- * your head. `city` is the part of the map that moves.
+ * your head. `streets` is the part of the map that moves.
  */
-export function useOutside(ids: string, light: Light, focus: Point, pin: Point | undefined, city: RefObject<SVGGElement | null>) {
+export function useOutside(city: CityId, ids: string, light: Light, focus: Point, pin: Point | undefined, streets: RefObject<SVGGElement | null>) {
   const under = useRef<HTMLCanvasElement>(null);
   const over = useRef<HTMLCanvasElement>(null);
   const at = useRef({ focus, pin });
   at.current = { focus, pin };
 
   useEffect(() => {
-    const [ground, sky, map] = [under.current, over.current, city.current];
+    const [ground, sky, map] = [under.current, over.current, streets.current];
     if (!ground || !sky || !map) return;
-    const going = take(ids);
+    const going = take(city, ids);
     const color = paints(ground);
     sky.hidden = !going.list.some((each) => each.over);
     let last = performance.now();
