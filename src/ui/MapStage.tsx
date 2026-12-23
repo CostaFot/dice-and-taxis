@@ -13,6 +13,8 @@ const INSET = { top: 52, bottom: 24, sides: 20 };
 const FACED = { ...INSET, top: 90 };
 /** The same when there's hardly any map left, on a short phone or over a long receipt. */
 const TIGHT = { top: 47, bottom: 14, sides: 20 };
+/** How far your face reaches down from the top, and either side of the middle with room for a pin. */
+const BESIDE = { bottom: 80, half: 58 };
 /** Map units across the screen while following a car. */
 const CLOSE_UP = 470;
 
@@ -69,10 +71,19 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   } else if (arrived) {
     target = viewOf([{ ...there, above: tagSize(there).above, beside: 170 }], shape, inset);
   } else {
-    const spots: Spot[] = journey.ways.flatMap((way) => way.route.map(nodeAt));
-    const tag = tagSize(there);
-    spots.push({ ...there, above: tag.above, beside: tag.half }, { ...here, above: 16, beside: 16 });
-    target = viewOf(spots, shape, inset);
+    const ways: Spot[] = journey.ways.flatMap((way) => way.route.map(nodeAt));
+    const spots = () => {
+      const tag = tagSize(there);
+      return [...ways, { ...there, above: tag.above, beside: tag.half }, { ...here, above: 16, beside: 16 }];
+    };
+    target = viewOf(spots(), shape, inset);
+    const top = Math.min(...spots().map(({ y, above = 0 }) => shape.height / 2 + (y - target.y) * (shape.width / target.width) - above));
+    if (!tight && top < BESIDE.bottom) {
+      // A long way on a short map ends up under your face. Then it goes to one side of it, and the pin does without its name.
+      there.name = '';
+      target = viewOf(spots(), shape, TIGHT);
+      target.x = Math.max(...ways.map((spot) => spot.x)) + BESIDE.half * (target.width / shape.width);
+    }
   }
   const view = useCamera(target, riding);
   const k = view.width / shape.width;
