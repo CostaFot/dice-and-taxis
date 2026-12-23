@@ -102,6 +102,12 @@ export const DICE = {
   settling: 0.7,
 } as const;
 
+/**
+ * Where a chance stops being even, on the way up and on the way down. Two dice only ever land on
+ * 28%, 42%, 58% or 72% around there, so nothing they do is close to either.
+ */
+export const LIKELY = { high: 0.65, low: 0.35 };
+
 export const AIRPLANE_SECONDS = 10;
 
 /**

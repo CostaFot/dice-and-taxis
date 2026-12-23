@@ -1396,6 +1396,10 @@ strong {
   color: var(--on-press);
 }
 
+.choice:active:not(:disabled) :is(.choice-odds, .choice-odds *) {
+  color: inherit;
+}
+
 .choice:disabled {
   opacity: 0.5;
 }
@@ -1412,6 +1416,23 @@ strong {
   font-size: 15px;
   line-height: 1.1;
   color: var(--ink-2);
+}
+
+/* The words say how likely it is. The colour's only there to help. */
+.chance {
+  font-weight: 700;
+}
+
+.choice .chance-high {
+  color: var(--good);
+}
+
+.choice .chance-even {
+  color: var(--warn);
+}
+
+.choice .chance-low {
+  color: var(--bad);
 }
 
 .odds-good,

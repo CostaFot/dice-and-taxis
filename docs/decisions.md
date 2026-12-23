@@ -40,6 +40,16 @@ districts and city conditions and changes nothing above.
   joke is only new once, and with 33 of them most are repeats by the third day. More are on
   the board.
 
+## Choosing
+
+From Costa's notes on the choices, 23 December 2026.
+
+- **A chance is High, Even or Low,** and never a percentage. 72% that goes wrong twice running feels
+  like a cheat, and a number asks for sums. Even is anything between about one in three and two in
+  three, and two dice never land near either edge. It's the same for a driver saying yes.
+- **It's the real chance, as far as you know.** What a driver's hiding is left out until you've found
+  out, because a label that knew would give it away.
+
 ## How it looks
 
 Asked for by Costa's brother on 23 December 2026: colours with more brand in them, like Crazy

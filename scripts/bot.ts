@@ -3,13 +3,14 @@ import { encounter } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, offerBy, priceOf, ready } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { type Likely, likely } from '../src/game/likely.ts';
 import { oddsFor } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import type { Offer, Run, Stars } from '../src/game/types.ts';
 
 /**
  * Players made of numbers, for balancing. They only use what a person could see on screen:
- * hidden traits count once they're known, and not before.
+ * hidden traits count once they're known, and not before, and a chance is high, even or low.
  */
 export interface Style {
   name: string;
@@ -33,6 +34,10 @@ export const STYLES: readonly Style[] = [
   { name: 'sensible', reaction: 1.5, holdOut: 11, offer: 1, nerve: 0.45, usesAbilities: true, chooses: 'best' },
   { name: 'haggler', reaction: 1.2, holdOut: 11, offer: 0.75, nerve: 0.45, usesAbilities: true, chooses: 'best' },
 ];
+
+/** What somebody takes the words to mean. */
+const MEANS: Record<Likely, number> = { high: 0.8, even: 0.5, low: 0.2 };
+const looks = (chance: number): number => (chance >= 1 ? 1 : chance <= 0 ? 0 : MEANS[likely(chance)]);
 
 /** Rough minutes lost per encounter, which is what the stars are for. */
 const TROUBLE: Record<Stars, number> = { 1: 3.4, 2: 2.4, 3: 0.9 };
@@ -123,7 +128,7 @@ export function play(run: Run, style: Style): Trace {
         if (style.usesAbilities) {
           if (ready(run, 'voucher')) perform(run, { type: 'ability', ability: 'voucher' });
           const selected = offerBy(run, offer.key);
-          if (selected && ready(run, 'sobStory') && acceptChance(run, selected, run.market.amount) < 0.8) {
+          if (selected && ready(run, 'sobStory') && looks(acceptChance(run, selected, run.market.amount)) < 0.8) {
             perform(run, { type: 'ability', ability: 'sobStory' });
           }
         }
@@ -149,11 +154,11 @@ export function play(run: Run, style: Style): Trace {
         if (active.stage === 'setup') {
           trace.encounters[active.id] = (trace.encounters[active.id] ?? 0) + 1;
           trace.seconds += 6;
-          const first = oddsFor(run, 0);
+          const first = looks(oddsFor(run, 0).good);
           const second = encounter(active.id).choices?.[1];
           const safe = second?.certain !== undefined && (second.cost ?? 0) <= run.money;
-          const known = oddsFor(run, 1);
-          const choice = safe ? (first.good >= style.nerve ? 0 : 1) : known.good > first.good && (second?.cost ?? 0) <= run.money ? 1 : 0;
+          const other = looks(oddsFor(run, 1).good);
+          const choice = safe ? (first >= style.nerve ? 0 : 1) : other > first && (second?.cost ?? 0) <= run.money ? 1 : 0;
           perform(run, { type: 'choose', choice });
           break;
         }
