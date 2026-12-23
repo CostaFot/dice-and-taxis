@@ -3,6 +3,7 @@ import { APPOINTMENTS, appointment, HOME } from '../content/appointments.ts';
 import { CONDITION_LIST, CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
+import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { findRoute, nodeAt, nodeNear, routeLength, stretches } from './city.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
@@ -82,11 +83,15 @@ export function nextConditions(run: Run, quiet: boolean): ActiveCondition[] {
   return active;
 }
 
-/** Minutes for an ordinary driver, with each stretch slowed by whatever is going on there. */
-export function minutesFor(route: readonly NodeId[], active: readonly ActiveCondition[]): number {
-  return stretches(route).reduce((sum, stretch) => {
-    const slow = conditionsAt(active, stretch.district).reduce((all, condition) => all * (condition.traffic ?? 1), 1);
-    return sum + (stretch.length / 100) * PACE * slow;
+/** Minutes for an ordinary driver, with each stretch slowed by whatever is going on there. `pace` is for the other kind. */
+export function minutesFor(
+  route: readonly NodeId[],
+  active: readonly ActiveCondition[],
+  pace: (district: DistrictId) => number = () => 1,
+): number {
+  return stretches(route).reduce((sum, { district, length }) => {
+    const slow = conditionsAt(active, district).reduce((all, condition) => all * (condition.traffic ?? 1), 1);
+    return sum + (length / 100) * PACE * slow * pace(district);
   }, 0);
 }
 
@@ -264,6 +269,8 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
   if (onTime) stars = spare >= RATING.early ? 3 : 2;
   else if (arrived && spare > -RATING.nearly) stars = 1;
 
+  if (run.index >= JOURNEYS - 1 || run.misses >= run.loadout.lives) collectDebts(run);
+
   const wentWell = run.highlights.every((highlight) => highlight.good);
   run.results.push({
     appointment: journey.appointment,
@@ -289,6 +296,12 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
   });
   run.encounter = null;
   run.phase = 'results';
+}
+
+/** The end of the day. Whoever's owed gets what there is. */
+function collectDebts(run: Run): void {
+  for (const { to, amount } of run.debts ?? []) pay(run, OWING[to]?.name ?? 'A debt', -amount);
+  if (run.debts) run.debts = [];
 }
 
 /** What comes after the results screen: the next appointment, or the end of the day. */
