@@ -31,6 +31,8 @@
   --leather: #34131f;
   --outline: #240a12;
   --strip-colour: #1c060d;
+  /* What's around the game on a big screen. There's a lot of it, so it has to be quiet. */
+  --around: #343033;
 }
 
 /* What the app is made of.
