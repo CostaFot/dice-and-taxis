@@ -1,4 +1,9 @@
+import type { Likely } from '../game/likely.ts';
+
 /** The app's own voice: polite, corporate, and no help at all. */
+
+/** The only words for a chance. */
+export const CHANCES: Record<Likely, string> = { high: 'High chance', even: 'Even chance', low: 'Low chance' };
 
 export const SURGE_REASONS = [
   'because of light drizzle in another city',

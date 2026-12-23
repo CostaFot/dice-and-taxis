@@ -50,7 +50,7 @@ const list: Perk[] = [
   {
     id: 'handshake',
     name: 'Firm handshake',
-    blurb: 'Drivers are 5% likelier to say yes.',
+    blurb: 'Drivers are a little likelier to say yes.',
     ranks: 3,
     fromLevel: 2,
   },

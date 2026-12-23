@@ -10,7 +10,7 @@ import { Countdown } from './Countdown.tsx';
 import { mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { MapStage } from './MapStage.tsx';
-import { Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Traits } from './parts.tsx';
+import { Chance, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Traits } from './parts.tsx';
 import { game } from './store.ts';
 
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
@@ -133,7 +133,7 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
   const most = highestBid(run, offer);
   const less = useHold(() => game.act({ type: 'bid', amount: amount - 1 }));
   const more = useHold(() => game.act({ type: 'bid', amount: amount + 1 }));
-  const chance = Math.round(acceptChance(run, offer, amount) * 100);
+  const chance = acceptChance(run, offer, amount);
   const waiting = bid?.key === offer.key;
   const gone = offer.patience <= 0;
   return (
@@ -180,7 +180,17 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
           ) : (
             <>
               Offer {money(amount)}
-              <small>{chance >= 100 ? 'certain to say yes' : `${chance}% likely`}</small>
+              <small>
+                {chance >= 1 ? (
+                  'certain to say yes'
+                ) : chance <= 0 ? (
+                  'certain to say no'
+                ) : (
+                  <>
+                    <Chance of={chance} /> of a yes
+                  </>
+                )}
+              </small>
             </>
           )}
         </button>
