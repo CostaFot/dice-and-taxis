@@ -90,9 +90,10 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   one it gets a surprised pizzicato.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, and
   an encounter that `needs` it, and a sound in `NEWS_SOUNDS`. Give it an upside.
-- **A sound:** a function in one of the files above, then `npm run sounds` to set its level. Whoever
-  asks for it does so in `cues.ts`. Make it, don't download it: the repo and the game are public, and
-  the famous ones belong to somebody.
+- **A sound:** a function in one of the files in `src/sound/`, then `npm run sounds` to set its level,
+  and a line in `cues.ts` for when to play it. Buttons all click by themselves, and one that shouldn't
+  has `data-sound`. Make it, don't download it: the repo and the game are public, and the famous ones
+  belong to somebody.
 - **Hair, clothes or anything else for the player:** its id in `types.ts`, an entry in `looks.ts` and
   a drawing in `You.tsx`. It has to work at 36px, and with every beard.
 - **A look on the player's face:** its name in `Expression`, a pose in `You.tsx`, and when to pull it
