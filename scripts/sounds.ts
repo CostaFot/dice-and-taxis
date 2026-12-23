@@ -50,7 +50,8 @@ for (const id of list) {
   // Half of what counts is what gets out of a phone, or anything deep would come out too quiet.
   const heard = (it.loud + Math.max(it.phone, it.loud - 10)) / 2;
   const level = Math.min(PEAK / it.peak, 10 ** ((target - heard) / 20));
-  levels.set(id, Number(level.toPrecision(2)));
+  // No sound's ever quite the same twice, so a small difference isn't news.
+  if (Math.abs(level / (levels.get(id) ?? 0) - 1) > 0.12) levels.set(id, Number(level.toPrecision(2)));
   const wrong = [
     it.peak < 0.02 && 'SILENT',
     level * it.peak > PEAK - 0.01 && `as loud as it can go, and ${(target - heard - 20 * Math.log10(level)).toFixed(0)} dB short`,
