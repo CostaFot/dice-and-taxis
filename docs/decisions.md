@@ -55,6 +55,8 @@ either.
 - **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
+- **On a big screen it sits on plain asphalt grey.** It was maroon for an hour, and that much of any
+  colour is too much.
 
 ## The countdown
 
