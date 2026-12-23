@@ -1,0 +1,267 @@
+/* The front page at the end of the day. Printed, so it's the same colours at any hour. */
+
+/* The strip above has already kept clear of the notch. */
+.sheet-paper {
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.paper-lands {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-lands {
+    animation:
+      paper-turns 0.78s cubic-bezier(0.2, 0.6, 0.4, 1) both,
+      paper-comes 0.95s both;
+  }
+}
+
+/*
+ * Out of the distance, going round, the way they always arrive. The turning's nearly done by the time
+ * it's big, because that much black and white going round in front of somebody is a lot of flashing.
+ */
+@keyframes paper-turns {
+  from {
+    rotate: -540deg;
+  }
+}
+
+@keyframes paper-comes {
+  from {
+    scale: 0.05;
+    animation-timing-function: cubic-bezier(0.62, 0.04, 0.88, 0.5);
+  }
+  82% {
+    scale: 1.035;
+    animation-timing-function: ease-out;
+  }
+}
+
+.paper {
+  --tooth: 6px;
+  --gutter: 10px;
+  --teeth: calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--ink);
+  mask:
+    linear-gradient(#000 0 0) center / 100% calc(100% - var(--tooth) * 2 + 1px) no-repeat,
+    conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) top / var(--teeth),
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / var(--teeth);
+}
+
+.paper > * {
+  flex: none;
+}
+
+.paper em {
+  font-style: normal;
+}
+
+/* The top of it */
+
+.paper-name {
+  padding: 13px var(--gutter) 6px;
+  background: var(--flame);
+  color: #fff;
+  font: italic 800 min(13.6cqw, 58px) / 0.84 var(--display);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.paper-date {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px var(--gutter) 2px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.paper h1 {
+  display: grid;
+  margin: 9px var(--gutter) 9px;
+  font-size: 0;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 0.703;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: initial;
+}
+
+.paper h1 span {
+  position: relative;
+  top: -0.048em;
+  white-space: nowrap;
+}
+
+/* The photo */
+
+.press {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 90px;
+  overflow: hidden;
+  border-block: 3px solid var(--ink);
+  background: var(--sky);
+}
+
+.press > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* It's a photo. Nothing in it moves. */
+.press * {
+  animation: none !important;
+}
+
+.press-you {
+  position: absolute;
+  right: 1%;
+  bottom: 0;
+  height: min(88%, 43cqw);
+  aspect-ratio: 1;
+}
+
+.press-inset {
+  top: 8px;
+  right: 8px;
+  bottom: auto;
+  height: min(52%, 30cqw);
+  border: 3px solid var(--card);
+  outline: 2.5px solid var(--ink);
+  background: var(--sky);
+  overflow: hidden;
+}
+
+.paper-caption {
+  padding: 3px var(--gutter) 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.15;
+}
+
+.paper-says {
+  padding: 3px var(--gutter) 7px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+
+.paper-says em {
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* How you did */
+
+.paper > .paper-result {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+  padding: 6px var(--gutter);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--ink);
+  font: 700 20px/1 var(--display);
+  white-space: nowrap;
+}
+
+.paper-result em {
+  margin-right: 5px;
+  color: var(--warn);
+}
+
+/* The rest of it */
+
+.paper-stories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 17px;
+  padding: 8px var(--gutter) 7px;
+  background: linear-gradient(var(--line) 0 0) center / 1.5px calc(100% - 16px) no-repeat;
+}
+
+.paper-stories li {
+  min-width: 0;
+  font: 700 17px/1 var(--display);
+  text-wrap: balance;
+}
+
+.paper-stories em {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--bad);
+  font: 700 12px/1.1 var(--text);
+}
+
+.paper-ad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 var(--gutter) calc(var(--tooth) + 7px);
+  padding: 5px 10px;
+  border: 2px solid var(--ink);
+  background: var(--cab);
+}
+
+.paper-ad svg {
+  flex: none;
+  width: 92px;
+}
+
+.paper-ad p {
+  font: italic 800 20px/0.98 var(--display);
+  text-wrap: balance;
+}
+
+/* There's room for six stories on the tallest phones. On a short one the advert goes before the photo does. */
+.paper-stories li:nth-child(n + 7) {
+  display: none;
+}
+
+@container phone (max-height: 890px) {
+  .paper-stories li:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@container phone (max-height: 740px) {
+  .paper-stories li:nth-child(n + 3) {
+    display: none;
+  }
+  .paper-name {
+    padding-top: 11px;
+    font-size: min(12.4cqw, 52px);
+  }
+  .paper-ad {
+    display: none;
+  }
+  .paper-stories {
+    padding-bottom: calc(var(--tooth) + 7px);
+  }
+}
+
+@container phone (max-height: 600px) {
+  .paper-says {
+    display: none;
+  }
+  .paper-caption {
+    padding-bottom: 5px;
+  }
+}

@@ -103,7 +103,7 @@ describe('refunds', () => {
       meet(run, id);
       if (!run.encounter) throw new Error('No encounter');
       run.encounter.stage = 'result';
-      run.encounter.outcome = { text: '', refund: 1 };
+      run.encounter.outcome = { text: '', news: '', refund: 1 };
       const { clock } = run;
       perform(run, { type: 'continue' });
       expect(run.clock).toBe(clock);
@@ -131,7 +131,7 @@ describe('refunds', () => {
     if (!run.encounter) throw new Error('No encounter');
     if (run.ride) run.ride.done = 0.6;
     run.encounter.stage = 'result';
-    run.encounter.outcome = { text: '', stranded: true, refund: 1 };
+    run.encounter.outcome = { text: '', news: '', stranded: true, refund: 1 };
     perform(run, { type: 'continue' });
     expect(run.phase).toBe('booking');
     expect(run.journey.deadline).toBe(deadline);

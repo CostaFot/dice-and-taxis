@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { type BitId, BITS, draw, STAMP_ROOM } from './art/bits.ts';
 import { Portrait } from './art/portraits.tsx';
+import { Missed, PRESS } from './art/press.tsx';
 import { SCENES } from './art/scenes.tsx';
 import type { Light } from './art/backdrops.tsx';
 import { Windscreen } from './art/Windscreen.tsx';
@@ -21,14 +22,24 @@ import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
 import { SOUNDS } from './sound/all.ts';
 import { test } from './sound/desk.ts';
+import { lightFor } from './ui/format.ts';
+import { FrontPage } from './ui/FrontPage.tsx';
+import { SoundButton } from './ui/parts.tsx';
 import { game } from './ui/store.ts';
+import { play, STYLES } from '../scripts/bot.ts';
+import { loadoutFor, newSave } from './game/progress.ts';
+import { startRun } from './game/run.ts';
 import '@fontsource/barlow-condensed/700.css';
 import '@fontsource/barlow-condensed/800-italic.css';
+import '@fontsource/barlow-condensed/900.css';
+import '@fontsource/barlow-semi-condensed/500.css';
+import '@fontsource/barlow-semi-condensed/700.css';
 import './styles/palette.css';
 import './styles/art.css';
 import './styles/map.css';
 import './styles/fx.css';
 import './styles/you.css';
+import './styles/paper.css';
 
 /** Every drawing and every sound on one page, for checking new ones. Only served by `npm run dev`. */
 const query = new URLSearchParams(location.search);
@@ -204,6 +215,42 @@ function Player() {
   );
 }
 
+/** The front page after a day somebody else played. `?only=paper&seed=40,41&style=1&size=375x553`. Styles are the bots', 0 to 4. */
+function Papers() {
+  const [width, height] = (query.get('size') ?? '390x844').split('x').map(Number);
+  const seeds = query.get('seed')?.split(',').map(Number) ?? [1, 2, 3, 4, 5, 6, 7, 8];
+  const styles = query.get('style')?.split(',').map(Number) ?? [0];
+  return (
+    <div className="row">
+      {seeds.map((seed, i) => {
+        const how = STYLES[styles[i % styles.length] ?? 0];
+        const run = startRun({ seed, loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
+        if (how) play(run, how);
+        return (
+          <div key={seed} className={`app app-${lightFor(run)}`} style={{ width, height }}>
+            <main className="phone" style={{ height, borderRadius: 0, boxShadow: 'none' }}>
+              <header className="top results-top">
+                <strong>Seed {seed}</strong>
+                <SoundButton />
+              </header>
+              <section className="sheet sheet-page sheet-paper">
+                <div className="paper-lands">
+                  <FrontPage run={run} you={somebody(seed)} number={seed} />
+                </div>
+                <footer className="actions">
+                  <button type="button" className="button">
+                    Turn the page
+                  </button>
+                </footer>
+              </section>
+            </main>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function Gallery() {
   return (
     <main style={{ font: '14px system-ui', padding: 16, background: '#fff', color: '#240A12' }}>
@@ -235,6 +282,19 @@ function Gallery() {
       {(!only || only === 'icons') && <Icons />}
       {(!only || only === 'map') && <Maps />}
       {(!only || only === 'bursts') && <Bursts />}
+      {only === 'paper' && <Papers />}
+      {(!only || only === 'press') && (
+        <div className="row">
+          {Object.keys(PRESS).map((id) => (
+            <div key={id} style={{ width: 360 }}>
+              <svg viewBox="0 0 360 236" style={{ display: 'block' }}>
+                <Missed id={id} light={light} />
+              </svg>
+              {id}
+            </div>
+          ))}
+        </div>
+      )}
       {(!only || only === 'scenes') && (
         <div className="row">
           {scenes.map((id, i) => {
@@ -252,4 +312,6 @@ function Gallery() {
   );
 }
 
+// The rest of the app's styles would only get in the way of the drawings.
+if (only === 'paper') await import('./styles/app.css');
 createRoot(document.getElementById('root') as HTMLElement).render(<Gallery />);

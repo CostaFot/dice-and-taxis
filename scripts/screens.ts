@@ -2,16 +2,18 @@ import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { frontPage } from '../src/game/paper.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import type { DriverId, Run } from '../src/game/types.ts';
+import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, every driver and the photo on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, every driver, the photo and the front page on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199.
@@ -45,6 +47,11 @@ function look(): string[] {
     if (element.matches('.row-line') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
     if (element.matches('button:not(.pill-home, .link)') && !scrolls && box.height < 43.5) say('too small to press', element);
   }
+  // The paper hides whatever's off the bottom of it, and the photo gives way before that. It might still
+  // be on its way in, so these go by the size it's going to be.
+  const paper = document.querySelector('.paper');
+  if (paper && paper.scrollHeight > paper.clientHeight + 1) say('off the paper', paper);
+  if (paper && (paper.querySelector('.press') as HTMLElement).offsetHeight < 110) say('no room for the photo', paper);
   for (const row of document.querySelectorAll('.row:not(.row-empty)')) {
     const box = row.getBoundingClientRect();
     const who = row.querySelector('.row-who') as HTMLElement;
@@ -143,6 +150,30 @@ async function photo(page: Page): Promise<void> {
   }
 }
 
+/** The wordiest front pages in a few hundred days, because they leave the least room for the photo. */
+async function papers(page: Page): Promise<void> {
+  const days = Array.from({ length: 400 }, (_, seed) => {
+    const run = startRun({ seed, loadout: loadoutFor(newSave()) });
+    playedBy(run, STYLES[seed % STYLES.length] as Style);
+    const { lead, stories } = frontPage(run);
+    return { run, words: [lead.news, lead.says, ...stories.slice(0, 6).map(({ news }) => news)].join('').length };
+  });
+  days.sort((a, b) => b.words - a.words);
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const { run } of days.slice(0, 12)) {
+      // Back to the last receipt, and out of it the usual way.
+      await open(page, { ...run, phase: 'results', ending: null });
+      await press(page, '.actions .button');
+      await sleep(80);
+      // It's still going round.
+      await page.ask(`document.getAnimations().forEach((each) => each.effect.getTiming().iterations !== Infinity && each.finish())`);
+      if (!(await page.ask<boolean>(`document.querySelector('.paper') !== null`))) throw new Error(`No paper, seed ${run.seed}`);
+      await check(page, `${width}×${height}, the front page of day ${run.seed}`);
+    }
+  }
+}
+
 /** Presses one of these at random, if there are any. */
 const press = (page: Page, selector: string) =>
   page.ask<boolean>(`(() => {
@@ -187,6 +218,7 @@ try {
   await page.go(HOME);
   await nerves(page);
   await cast(page);
+  await papers(page);
   await photo(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of [PHONES[0], PHONES[2], PHONES[3]]) {

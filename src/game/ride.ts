@@ -69,6 +69,7 @@ export function advancePickup(run: Run, seconds: number): void {
       minutes: 0,
       money: 0,
       good: false,
+      news: d.cancelNews,
     });
     run.phase = 'cancelled';
     return;
@@ -115,6 +116,7 @@ function arrive(run: Run, ride: Ride): void {
         minutes: 0,
         money,
         good: true,
+        news: 'Lottery winner just likes the company',
       });
     }
   }
@@ -309,12 +311,12 @@ function settle(run: Run, ride: Ride, active: ActiveEncounter): void {
     active.because = special.trait;
     active.good = special.good;
   } else if (saver?.saves && band === 'disaster' && !ride.saved) {
-    outcome = { text: saver.saves.text, minutes: 1 };
+    outcome = { ...saver.saves, minutes: 1 };
     active.because = saver.id;
     active.good = true;
   }
 
-  outcome = { ...outcome, text: fill(outcome.text, d), minutes: (outcome.minutes ?? 0) + (option?.minutes ?? 0) };
+  outcome = { ...outcome, text: fill(outcome.text, d), news: fill(outcome.news, d), minutes: (outcome.minutes ?? 0) + (option?.minutes ?? 0) };
   if (!active.good) {
     const guilty = traits.find((trait) => trait.guilt);
     if (guilty?.guilt && (outcome.refund ?? 0) < 1) {
@@ -410,7 +412,16 @@ export function closeEncounter(run: Run): void {
   if (active.because === d.hidden && TRAITS[d.hidden].saves) ride.saved = true;
   else if (active.roll?.band === 'disaster' && !active.good) ride.disasters += 1;
 
-  run.highlights.push({ driver: d.id, title: item.title, text: outcome.text, minutes, money, good: active.good });
+  run.highlights.push({
+    driver: d.id,
+    title: item.title,
+    text: outcome.text,
+    minutes,
+    money,
+    good: active.good,
+    news: outcome.news,
+    encounter: { id: item.id, band: active.roll?.band ?? null, because: active.because, conditions: active.conditions },
+  });
   run.encounter = null;
 
   if (outcome.stranded) {

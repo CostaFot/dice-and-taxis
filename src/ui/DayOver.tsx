@@ -4,12 +4,15 @@ import { useRise } from '../fx/rise.ts';
 import { type Level, levelFor, perksOwed, type Save, scoreRun } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
-import { BAR } from '../sound/cues.ts';
+import { SOMEBODY } from '../game/you.ts';
+import { BAR, levelCues } from '../sound/cues.ts';
+import { play } from '../sound/desk.ts';
 import { Boot } from './Boot.tsx';
 import { count } from './format.ts';
+import { FrontPage } from './FrontPage.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Pips, Sheet, SoundButton, YourPhoto } from './parts.tsx';
-import { game, now } from './store.ts';
+import { game } from './store.ts';
 
 const WORDS = {
   perfect: { title: `${JOURNEYS} out of ${JOURNEYS}`, text: 'Nobody’s ever done that. They’re checking the tapes.' },
@@ -18,12 +21,15 @@ const WORDS = {
   broke: { title: 'You’re out of money', text: 'You walk home. You’re the best driver you’ve had all day.' },
 };
 
-/** The points go up once the confetti's out of the way, or once the band's done if there's one playing. */
-const rise = () => ({ wait: now().sound.on ? BAR.loud : BAR.quiet, takes: BAR.fills });
+/** When the points go up. The band's already been, for the paper. */
+const RISE = { wait: BAR.waits, takes: BAR.fills };
+
+/** Seconds for the paper to get here. It's in paper.css as well. */
+const LANDS = 0.9;
 
 /** Fills the bar from where it was, one level at a time. */
 function LevelBar({ from, to }: { from: number; to: number }) {
-  const points = useRise(from, to, rise());
+  const points = useRise(from, to, RISE);
   const level = levelFor(points);
   const bar = useRef<HTMLDivElement>(null);
   // Sparks come off the end of it while it's moving.
@@ -41,7 +47,7 @@ function LevelBar({ from, to }: { from: number; to: number }) {
 }
 
 /** Points, counting up. */
-const Counted = ({ from, to }: { from: number; to: number }) => useRise(from, to, rise());
+const Counted = ({ from, to }: { from: number; to: number }) => useRise(from, to, RISE);
 
 export function LevelCard({ level, bar, children }: { level: Level; bar?: RefObject<HTMLDivElement | null>; children?: ReactNode }) {
   return (
@@ -63,25 +69,48 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   const kept = run.results.filter((result) => result.onTime).length;
   const words = WORDS[run.ending === 'complete' ? (kept === JOURNEYS ? 'perfect' : 'complete') : (run.ending ?? 'late')];
   const owed = perksOwed(save);
+  const [read, setRead] = useState(false);
   const [picking, setPicking] = useState(false);
   if (picking && owed > 0) return <Boot save={save} who={run.results.flatMap((result) => result.drivers).at(-1)} />;
+  const strip = (
+    <header className="top results-top">
+      <Pips run={run} />
+      <strong>{count(kept, 'appointment')} kept</strong>
+      <SoundButton />
+    </header>
+  );
+  if (!read) {
+    const turn = () => {
+      play([{ play: 'shuffle' }, ...levelCues(before.points, save.points)]);
+      setRead(true);
+    };
+    return (
+      <>
+        {strip}
+        <Sheet name="paper" className="sheet-page">
+          <div className="paper-lands">
+            <FrontPage run={run} you={save.you ?? SOMEBODY} number={save.days} />
+            {run.ending === 'complete' && <Salute of={kept === JOURNEYS ? 'perfect' : 'done'} wait={LANDS} once={`${run.seed} over`} />}
+            {run.ending === 'broke' && <Burst of="moth" wait={LANDS} once={`${run.seed} over`} />}
+          </div>
+          <footer className="actions">
+            <button type="button" className="button" onClick={turn}>
+              Turn the page
+            </button>
+          </footer>
+        </Sheet>
+      </>
+    );
+  }
   return (
     <>
-      <MapStage run={run}>
-        <header className="top results-top">
-          <Pips run={run} />
-          <strong>{count(kept, 'appointment')} kept</strong>
-          <SoundButton />
-        </header>
-      </MapStage>
+      <MapStage run={run}>{strip}</MapStage>
       <Sheet name="over" className="sheet-tall">
         <div className="scroll">
           <div className="over-top">
             <YourPhoto run={run} />
             <div>
               <h1>{words.title}</h1>
-              {run.ending === 'complete' && <Salute of={kept === JOURNEYS ? 'perfect' : 'done'} wait={0.3} once={`${run.seed} over`} />}
-              {run.ending === 'broke' && <Burst of="moth" beside wait={0.6} once={`${run.seed} over`} />}
               <p>{words.text}</p>
             </div>
           </div>

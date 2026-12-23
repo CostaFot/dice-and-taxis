@@ -19,7 +19,7 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
-| `npm run screens` | Every driver on five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps or gets cut short. Needs Chromium and about four minutes |
+| `npm run screens` | Every driver and the wordiest front pages on five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps or gets cut short. Needs Chromium and about five minutes |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and about ten seconds |
 | `npm run build` | Typecheck, then build to `dist/` |
 
@@ -28,9 +28,11 @@ For looking at rare things while developing:
 - `/?city=aliens,rain` starts days with those conditions, and `/?seed=7` repeats a day. Both
   apply when a day starts, so finish or forget the current one first.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
-  `you`, `scenes`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks scenes,
-  `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off when you
-  press them. It isn't part of the build.
+  `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
+  scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
+  when you press them. It isn't part of the build.
+- `/gallery.html?only=paper` is the front page after eight days that the bots played. `&seed=24,27`
+  picks the days, `&style=1` which bot, and `&size=375x553` the phone.
 
 ## Hosting
 
@@ -59,11 +61,15 @@ pull request (Costa, 23 December 2026).
     asks it.
   - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
     the rules looks at it. `you.ts` is who they are.
+  - `paper.ts` reads a finished day the way the local paper would: which story leads, who's in the
+    photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
-  looks for the player. Data only.
+  looks for the player. Data only. `paper.ts` is the paper's name, its adverts and what it prints on
+  a quiet day.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths. `bits.ts` is
-  the exception: small things that fly about, drawn on a canvas.
+  the exception: small things that fly about, drawn on a canvas. `press.tsx` is what they used
+  instead of you, for each appointment.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
   it moves, and `Burst.tsx` sets it off. It's all drawn on one canvas in front of the phone, which
   does nothing while there's nothing in the air.
@@ -71,9 +77,11 @@ pull request (Costa, 23 December 2026).
     condition and the loop that runs them, `weather.ts`, `crowds.ts` and `visitors.ts` are what
     they do, and `ground.ts` is what they draw with. Places are in map units and sizes in pixels.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
-  rules change the copy, and saves it to the phone.
+  rules change the copy, and saves it to the phone. `FrontPage.tsx` is the paper and `headline.ts`
+  sets the headline. It has a table of how wide each letter is, which goes with the typeface.
 - `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `countdown.css`
-  the time running out, `you.css` the player, `map.css` and `art.css` the drawings.
+  the time running out, `you.css` the player, `paper.css` the front page, `map.css` and `art.css` the
+  drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
@@ -94,14 +102,18 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A driver:** its id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
   `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
   a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
+  `cancelNews` is what the paper says when they don't turn up.
 - **An encounter:** an entry in `encounters.ts`. `needs` ties it to a condition, `districts` to a
   place, `onlyTrait` to a driver, and `specials` is where a trait beats the dice. Reuse a scene or
   add one to `scenes.tsx` and `SceneId`, with a second or two of sound in `sound/scenes.ts`. Without
-  one it gets a surprised pizzicato.
+  one it gets a surprised pizzicato. Every way it can go needs its `news`, and it needs a `press`: the
+  part of the paper it goes in, and what's on the left of the photo.
+- **A headline:** 38 letters at most, hardly ever a “the”, no full stop, and never “you”, who the
+  paper calls the passenger. It says what happened and doesn't let on that it's funny.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
-  encounter that `needs` it, a sound in `NEWS_SOUNDS`, and something to see on the map, in `OUTSIDE`
-  (`outside.ts`). Give it an upside. Look at the map with the whole city in view as well as close up,
-  because there's only room for a few of anything from up there.
+  encounter that `needs` it, a headline in `news`, a sound in `NEWS_SOUNDS`, and something to see on
+  the map, in `OUTSIDE` (`outside.ts`). Give it an upside. Look at the map with the whole city in view
+  as well as close up, because there's only room for a few of anything from up there.
 - **A sound:** a function in one of the files in `src/sound/`, then `npm run sounds` to set its level,
   and a line in `cues.ts` for when to play it. Buttons all click by themselves, and one that shouldn't
   has `data-sound`. Make it, don't download it: the repo and the game are public, and the famous ones
@@ -110,14 +122,16 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   a drawing in `You.tsx`. It has to work at 36px, and with every beard.
 - **A look on the player's face:** its name in `Expression`, a pose in `You.tsx`, and when to pull it
   in `feeling.ts`.
-- **An appointment:** an entry in `appointments.ts`. `tier` is which journey of the day it can be, 0 to 4.
+- **An appointment:** an entry in `appointments.ts`. `tier` is which journey of the day it can be, 0 to
+  4. `press` is how the paper covers it, with you there and without, and `press.tsx` needs a picture
+  of what they used instead.
 - **A burst:** an entry in `bursts.ts`, then `<Burst of="…" />` inside whatever it comes out of, or
   `setOff('…', element)`. Give it `once` with a name if coming back to the screen shouldn't set it
   off again. A new thing to throw goes in `bits.ts`. Colours are asked for by name, because a canvas
   can't read `var(--pink)`.
 
 `npm test` catches the usual slips: text too long for a phone, a blank left in a sentence, a
-condition with no encounter, a trait nobody has.
+condition with no encounter, a trait nobody has, a headline that doesn't fit.
 
 Changing the shape of `Run` or `Save` in a way old ones can't survive needs a new `version`. A
 day that can't be played is dropped. A save that can't be read loses somebody their progress,

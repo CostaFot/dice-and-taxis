@@ -56,6 +56,8 @@ export interface Condition {
   /** Where it applies. Leave out for the whole city. */
   districts?: readonly DistrictId[];
   headline: string;
+  /** What the paper says about it at the end of the day. */
+  news: string;
   /** What the player is told. Say what helps as well as what hurts. */
   effects: readonly { good: boolean; text: string }[];
   /** Journeys it lasts, shortest and longest. */
@@ -146,7 +148,7 @@ export interface Trait {
   /** On these tags there is no middle: every roll is a disaster or brilliant. */
   extremes?: readonly Tag[];
   /** Turns the first disaster of a ride into something merely fine. */
-  saves?: { text: string };
+  saves?: { text: string; news: string };
   /** Added to every roll after the first one of the ride. */
   laterRolls?: number;
   /** Added when the player takes the first or the second option. */
@@ -202,11 +204,15 @@ export interface Driver {
   good: readonly string[];
   bad: readonly string[];
   cancelReason: string;
+  /** The same, as the paper has it. */
+  cancelNews: string;
   review: { good: string; bad: string };
 }
 
 export interface Outcome {
   text: string;
+  /** What the paper makes of it: a headline, and never anything about “you”. */
+  news: string;
   /** Minutes added to the journey. Negative is time saved. */
   minutes?: number;
   /** Florins in, or out when negative. */
@@ -293,6 +299,8 @@ export interface Encounter {
   title: string;
   tags: readonly Tag[];
   scene: SceneId;
+  /** Which part of the paper it belongs in, and what's on the left of the photo. */
+  press: { section: string; shows: string };
   setup: string;
   /** Leave out when there's nothing to decide. The player still throws the dice, with one button. */
   choices?: readonly [Choice, Choice];
@@ -321,6 +329,8 @@ export interface Appointment {
   blurb: string;
   onTime: string;
   late: string;
+  /** How the paper covers it, with you there and without, and who's in the photo if you weren't. */
+  press: { section: string; onTime: string; late: string; shows: string };
 }
 
 export type AbilityId = 'sobStory' | 'check' | 'voucher' | 'airplane' | 'backseat';
@@ -576,6 +586,9 @@ export interface Highlight {
   minutes: number;
   money: number;
   good: boolean;
+  /** For the paper. A day that started before there was one hasn't got either of these. */
+  news?: string;
+  encounter?: { id: string; band: Band | null; because: TraitId | null; conditions: ConditionId[] };
 }
 
 export type MissReason = 'late' | 'noRide' | 'skipped' | 'broke';
@@ -595,6 +608,8 @@ export interface JourneyResult {
   review: { driver: DriverId; stars: number; text: string } | null;
   learned: { driver: DriverId; trait: TraitId } | null;
   moneyAfter: number;
+  /** What was going on in the city. Missing from days that started before there was a paper to put it in. */
+  conditions?: ConditionId[];
 }
 
 export interface Notice {

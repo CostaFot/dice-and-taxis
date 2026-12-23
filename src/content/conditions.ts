@@ -12,6 +12,7 @@ const list: Condition[] = [
     rarity: 'common',
     group: 'weather',
     headline: 'It’s raining on the whole city, and a bit more on you.',
+    news: 'More rain, mostly on one person',
     effects: [
       { good: false, text: 'Rides are slower and engines don’t like it.' },
       { good: false, text: 'Speed demons lose 2 from every roll.' },
@@ -30,6 +31,7 @@ const list: Condition[] = [
     rarity: 'common',
     group: 'weather',
     headline: 'Visibility is one lamp post.',
+    news: 'City down to one lamp post',
     effects: [
       { good: false, text: 'Rides are slower and finding the way is harder.' },
       { good: true, text: 'The police can’t see you either.' },
@@ -48,6 +50,7 @@ const list: Condition[] = [
     group: 'event',
     districts: ['oldToll', 'muchHonking'],
     headline: 'Old Toll and Much Honking are shut for the Festival of Lids. Nobody remembers why it’s lids.',
+    news: 'Nobody remembers why it’s lids',
     effects: [
       { good: false, text: 'Those streets take half as long again.' },
       { good: true, text: 'Crowds are in a good mood. Add 1 to rolls about them.' },
@@ -64,6 +67,7 @@ const list: Condition[] = [
     group: 'event',
     districts: ['extraTime', 'muchHonking'],
     headline: 'Meterborough United are playing Meterborough, who left them in 1911.',
+    news: 'Meterborough lose to Meterborough',
     effects: [
       { good: false, text: 'Traffic around the ground takes half as long again.' },
       { good: false, text: 'Everyone’s ready for an argument.' },
@@ -79,6 +83,7 @@ const list: Condition[] = [
     rarity: 'uncommon',
     group: 'economy',
     headline: 'No buses or trains. The drivers want what the drivers have.',
+    news: 'Drivers want what drivers have',
     effects: [
       { good: false, text: 'Fares are a fifth higher and cabs are harder to find.' },
       { good: true, text: 'Strangers will pay to share yours.' },
@@ -95,6 +100,7 @@ const list: Condition[] = [
     rarity: 'rare',
     group: 'strange',
     headline: 'The dead have risen. Please allow extra time for your journey.',
+    news: 'Dead rise, allow extra time',
     effects: [
       { good: false, text: 'Drivers want hazard pay, and the roads are full of slow people.' },
       { good: true, text: 'Appointments pay a quarter more if you still turn up.' },
@@ -113,6 +119,7 @@ const list: Condition[] = [
     rarity: 'legendary',
     group: 'strange',
     headline: 'They’ve come a long way and they’re double-parked.',
+    news: 'Aliens double-parked',
     effects: [
       { good: false, text: 'Ships are blocking the roads.' },
       { good: true, text: 'Appointments pay double if you still turn up.' },
@@ -131,6 +138,7 @@ const list: Condition[] = [
     group: 'strange',
     districts: ['laybyOnSea'],
     headline: 'Something very old has got up in the harbour. Swimming is not advised.',
+    news: 'Swimming not advised',
     effects: [
       { good: false, text: 'Harbour roads take twice as long. Some are tentacle.' },
       { good: true, text: 'Appointments pay double if you still turn up.' },

@@ -11,6 +11,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'They’ve asked for the tooth back. They’re offering good money.',
     onTime: 'They were delighted. It’s going in somebody else this afternoon.',
     late: 'They’ve used a different tooth. It’s from a dog.',
+    press: { section: 'Health', onTime: 'Tooth returned to dentist', late: 'Patient leaves with dog’s tooth', shows: 'The dog' },
   },
   {
     id: 'interview',
@@ -21,6 +22,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'Consultants to other consultants. The role is “to be discussed”.',
     onTime: 'You got the job, did the job and left the job. They paid you.',
     late: 'They gave the job to the chair you would have sat in.',
+    press: { section: 'Jobs', onTime: 'New starter leaves same day', late: 'Chair gets job', shows: 'The chair' },
   },
   {
     id: 'school',
@@ -31,6 +33,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You’re the visiting firefighter. You aren’t a firefighter.',
     onTime: 'The children had questions. You had a hose. It went well.',
     late: 'A real firefighter filled in. The children could tell the difference.',
+    press: { section: 'Schools', onTime: 'Careers day involves hose', late: 'Real firefighter visits school', shows: 'The firefighter' },
   },
   {
     id: 'trial',
@@ -41,6 +44,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'Side effects may include taking part.',
     onTime: 'You got the placebo. It was quite a strong one.',
     late: 'They gave your dose to a pigeon. It’s now running the trial.',
+    press: { section: 'Science', onTime: 'Placebo quite strong, says patient', late: 'Pigeon put in charge of trial', shows: 'The pigeon' },
   },
   {
     id: 'court',
@@ -51,6 +55,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You’re the character witness for a man you met on a bus.',
     onTime: 'You described him as “tall”. He walked free.',
     late: 'Guilty. He looked for you in the gallery the whole time.',
+    press: { section: 'Courts', onTime: 'Tall man walks free', late: 'Guilty man was expecting someone', shows: 'The guilty man' },
   },
   {
     id: 'hamster',
@@ -61,6 +66,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You were pet-sitting. The replacement is in your coat.',
     onTime: 'They’ll never know. The new one’s better on the wheel.',
     late: 'The children got home first. You used the word “farm”.',
+    press: { section: 'Pets', onTime: 'Hamster suddenly better at wheel', late: 'Hamster has gone to “farm”', shows: 'The “farm”' },
   },
   {
     id: 'wedding',
@@ -71,6 +77,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You’re the best man, and you’ve got the ring. You’ve never met the groom.',
     onTime: 'Lovely service. You cried at the right bit.',
     late: 'They used an onion ring. People said it was more moving.',
+    press: { section: 'Weddings', onTime: 'Best man meets groom', late: 'Couple wed with onion ring', shows: 'The ring' },
   },
   {
     id: 'will',
@@ -81,6 +88,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'Your great-aunt has left you “whatever they can carry”.',
     onTime: 'You carried a lamp, a clock and a cousin.',
     late: 'There’s a cousin with a wheelbarrow. There’s nothing left but the cat.',
+    press: { section: 'Deaths', onTime: 'Cousin carried from will reading', late: 'Cat left to late relative', shows: 'The cat' },
   },
   {
     id: 'duel',
@@ -91,6 +99,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'It was meant to be at dawn. Dawn’s been moved.',
     onTime: 'He apologised. You kept his hat.',
     late: 'You lost by not being there. It still counts.',
+    press: { section: 'Sport', onTime: 'Duel ends in apology, and hat', late: 'Duel won by only man there', shows: 'The winner' },
   },
   {
     id: 'date',
@@ -101,6 +110,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'They said they’d be the one wearing a coat.',
     onTime: 'It went well. They paid, and you’re seeing the coat again on Tuesday.',
     late: 'They’ve married the waiter. You’re invited.',
+    press: { section: 'Romance', onTime: 'Coat to be seen again Tuesday', late: 'Blind date marries waiter', shows: 'The happy couple' },
   },
   {
     id: 'exorcism',
@@ -111,6 +121,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'They wanted a priest. You were cheaper. Bring your own water.',
     onTime: 'It left. It said you were “a lot”.',
     late: 'It answered the door. It’s got a tenancy agreement now.',
+    press: { section: 'Property', onTime: 'Demon moves out, blames guest', late: 'Demon signs tenancy agreement', shows: 'The tenant' },
   },
   {
     id: 'parents',
@@ -121,6 +132,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You don’t have children. Somebody put your name down.',
     onTime: 'Your son’s doing very well. He isn’t yours. You’re so proud.',
     late: 'He’s been adopted by the geography teacher.',
+    press: { section: 'Schools', onTime: 'Passenger proud of stranger’s son', late: 'Boy adopted at parents’ evening', shows: 'The new family' },
   },
   {
     id: 'arrivals',
@@ -131,6 +143,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You’re collecting your cousin. You’ve never met. You’re holding a sign with your own name on it.',
     onTime: 'He was thrilled. He isn’t your cousin, but he paid for the parking.',
     late: 'He’s gone home with a different family. They’ve got a pool.',
+    press: { section: 'Travel', onTime: 'Wrong cousin collected', late: 'Visitor picks family with pool', shows: 'The visitor' },
   },
   {
     id: 'party',
@@ -141,6 +154,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You’ve known for weeks. They’ve been crouching since eight.',
     onTime: 'They shouted, you screamed. Everyone put money in the card.',
     late: 'They’ve gone home. One of them is still behind the sofa.',
+    press: { section: 'Parties', onTime: 'Passenger screams at own party', late: 'Party guest still behind sofa', shows: 'The guest' },
   },
   {
     id: 'heist',
@@ -151,6 +165,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You’re the one with the van. You don’t have a van.',
     onTime: 'Everybody got away in a cab. It’s on your account.',
     late: 'They took the bus. They had to pay for the gold as a passenger.',
+    press: { section: 'Business', onTime: 'Bank robbed on account', late: 'Stolen gold charged bus fare', shows: 'The gold' },
   },
   {
     id: 'final',
@@ -161,6 +176,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You’re in goal. It’s a misunderstanding, but it’s gone too far now.',
     onTime: 'You saved one with your face. They’ve named a stand after it.',
     late: 'They put a bin in goal. It kept a clean sheet.',
+    press: { section: 'Sport', onTime: 'Stand named after face', late: 'Bin keeps clean sheet in cup final', shows: 'The bin' },
   },
   {
     id: 'theatre',
@@ -171,6 +187,7 @@ export const APPOINTMENTS: readonly Appointment[] = [
     blurb: 'You’re the lead. You’ve read the first page.',
     onTime: 'A standing ovation. Some of them were trying to leave.',
     late: 'Your understudy was a coat. It got four stars.',
+    press: { section: 'Theatre', onTime: 'Audience stands, some to leave', late: 'Coat gets four stars', shows: 'The coat' },
   },
 ];
 

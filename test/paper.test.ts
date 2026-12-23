@@ -1,0 +1,178 @@
+import { describe, expect, it } from 'vitest';
+import { play, STYLES } from '../scripts/bot.ts';
+import { PRESS } from '../src/art/press.tsx';
+import { APPOINTMENTS } from '../src/content/appointments.ts';
+import { CONDITION_LIST } from '../src/content/conditions.ts';
+import { DRIVERS } from '../src/content/drivers.ts';
+import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { FILLERS } from '../src/content/paper.ts';
+import { TRAITS } from '../src/content/traits.ts';
+import { advance, perform } from '../src/game/engine.ts';
+import { frontPage } from '../src/game/paper.ts';
+import { fill } from '../src/game/ride.ts';
+import type { ConditionId, DriverId, Highlight, Run, TraitId } from '../src/game/types.ts';
+import { CAPITAL, GAP, setHeadline, widthOf } from '../src/ui/headline.ts';
+import { meet, newRun, outcomesOf, riding, until } from './helpers.ts';
+
+const driversWith = (trait: TraitId | undefined) => DRIVERS.filter((driver) => !trait || driver.traits.includes(trait) || driver.hidden === trait);
+
+/** Every headline there is, with every driver who could be in it. */
+const written = [
+  ...ENCOUNTERS.flatMap((item) =>
+    outcomesOf(item).flatMap((outcome) => {
+      const special = item.specials?.find((other) => other.outcome === outcome);
+      const cast = outcome.news.includes('{') ? driversWith(special?.trait ?? item.onlyTrait) : DRIVERS.slice(0, 1);
+      return cast.map((driver) => fill(outcome.news, driver));
+    }),
+  ),
+  ...APPOINTMENTS.flatMap(({ press }) => [press.onTime, press.late]),
+  ...CONDITION_LIST.map(({ news }) => news),
+  ...DRIVERS.map(({ cancelNews }) => cancelNews),
+  ...Object.values(TRAITS).flatMap(({ saves }) => (saves ? [saves.news] : [])),
+  ...FILLERS.map(({ news }) => news),
+];
+
+const played = (seed: number, style = 0): Run => {
+  const run = newRun({ seed, firstDay: false });
+  play(run, STYLES[style] ?? (STYLES[0] as (typeof STYLES)[number]));
+  return run;
+};
+
+/** Takes a ride where only this happens. */
+function after(id: string, driver: DriverId, conditions: ConditionId[] = [], choice = 0): Run {
+  const run = riding(driver);
+  if (run.ride) run.ride.stops = [];
+  meet(run, id, conditions);
+  perform(run, { type: 'choose', choice });
+  until(run, () => run.encounter?.stage === 'result');
+  perform(run, { type: 'continue' });
+  until(run, () => run.phase === 'results');
+  return run;
+}
+
+describe('headlines', () => {
+  it('are short, finished, and never about “you”', () => {
+    for (const news of written) {
+      expect(news.length, news).toBeLessThanOrEqual(38);
+      expect(news, news).not.toMatch(/(?<!thank )\b(you|your|yours)\b(?!’re nicked)/i);
+      // No blanks, no full stop at the end, and proper quotes.
+      expect(news, news).not.toMatch(/[{}"'\n]|\.$| {2}|^\s|\s$/);
+      expect(news[0], news).toBe(news[0]?.toUpperCase());
+    }
+  });
+
+  it('are all different, or the paper would say the same thing twice', () => {
+    const own = [...new Set(written)];
+    expect(new Set(own.map((news) => news.toLowerCase())).size).toBe(own.length);
+    expect(written.length - own.length).toBeLessThan(DRIVERS.length * 2);
+  });
+
+  it('fill the width on every phone, and never go over it', () => {
+    for (const [width, height] of [[316, 100], [331, 83], [331, 105], [346, 141], [386, 158]] as const) {
+      for (const news of written) {
+        const lines = setHeadline(news, width, height);
+        const tall = lines.reduce((sum, { size }) => sum + size * CAPITAL, 0) + GAP * width * (lines.length - 1);
+        expect(lines.map(({ text }) => text).join(' '), news).toBe(news);
+        expect(tall, news).toBeLessThanOrEqual(height + 0.01);
+        for (const { text, size } of lines) {
+          expect(widthOf(text) * size, news).toBeLessThanOrEqual(width + 0.01);
+          expect(size, `${news} at ${width}`).toBeGreaterThan(26);
+        }
+        expect(Math.max(...lines.map(({ text, size }) => widthOf(text) * size)) / width, news).toBeGreaterThan(0.5);
+      }
+    }
+  });
+});
+
+describe('the photo', () => {
+  it('has a picture of what they used instead for every appointment, and no spares', () => {
+    expect(Object.keys(PRESS).sort()).toEqual(APPOINTMENTS.map(({ id }) => id).sort());
+  });
+});
+
+describe('the front page', () => {
+  it('leads with a disaster if there was one', () => {
+    let seen = 0;
+    for (let seed = 1; seed < 80; seed++) {
+      const run = played(seed, 1);
+      const things = run.results.flatMap((result) => result.highlights);
+      const strange = things.some(({ encounter }) => encounter?.conditions.some((id) => ['zombies', 'aliens', 'deepOne'].includes(id)));
+      const disasters = things.filter(({ encounter }) => encounter?.band === 'disaster' && !encounter.because);
+      if (strange || disasters.length === 0) continue;
+      seen++;
+      expect(disasters.map(({ news }) => news)).toContain(frontPage(run).lead.news);
+    }
+    expect(seen).toBeGreaterThan(30);
+  });
+
+  it('would sooner have aliens, unless they left', () => {
+    const run = after('ufo', 'norman', ['aliens']);
+    const [first] = run.results[0]?.highlights ?? [];
+    const soup = { ...first, news: 'Crime scene was soup', encounter: { id: 'soup', band: 'disaster', because: null, conditions: [] } } as Highlight;
+    run.results[0]?.highlights.push(soup);
+    expect(frontPage(run).lead).toMatchObject({ news: 'Norman was right', photo: { of: { scene: 'ufo' }, conditions: ['aliens'] } });
+    if (first?.encounter) first.encounter = { ...first.encounter, band: null, because: null };
+    expect(frontPage(run).lead.news).toBe('Crime scene was soup');
+  });
+
+  it('names the driver when it’s about them, and quotes them', () => {
+    const { says, by, news, photo } = frontPage(after('road-rage', 'tiny')).lead;
+    expect(news).toBe('Van meets Tiny, leaves backwards');
+    expect(by).toBe('Tiny Morwenna, driving');
+    expect(DRIVERS.find(({ id }) => id === 'tiny')?.good).toContain(says);
+    expect(photo.of).toEqual({ scene: 'van' });
+  });
+
+  it('is the same however often it’s read, and changes nothing', () => {
+    for (const seed of [2, 9, 31]) {
+      const run = played(seed);
+      const before = structuredClone(run);
+      expect(frontPage(run)).toEqual(frontPage(structuredClone(run)));
+      expect(run).toEqual(before);
+    }
+  });
+
+  it('is always full, never repeats itself, and isn’t the same every day', () => {
+    const leads = new Map<string, number>();
+    const days = 300;
+    for (let seed = 0; seed < days; seed++) {
+      const { lead, stories, ad } = frontPage(played(seed, seed % STYLES.length));
+      expect(stories).toHaveLength(8);
+      expect(new Set([lead.news, ...stories.map(({ news }) => news)]).size).toBe(9);
+      expect(ad && lead.says && lead.section && lead.photo.caption).toBeTruthy();
+      expect(`${lead.says}${lead.photo.caption}`).not.toMatch(/[{}]|undefined|NaN/);
+      leads.set(lead.news, (leads.get(lead.news) ?? 0) + 1);
+    }
+    expect(leads.size).toBeGreaterThan(75);
+    expect(Math.max(...leads.values()) / days).toBeLessThan(0.08);
+  });
+
+  it('comes out on a day when no taxi ever did', () => {
+    const run = newRun({ seed: 4 });
+    for (let i = 0; i < 40 && run.phase !== 'over'; i++) {
+      if (run.phase === 'brief') perform(run, { type: 'start' });
+      else if (run.phase === 'booking') perform(run, { type: 'skip' });
+      else if (run.phase === 'results') perform(run, { type: 'continue' });
+      else advance(run, 1);
+    }
+    expect(run.phase).toBe('over');
+    const { lead, stories } = frontPage(run);
+    expect(run.results.map(({ appointment }) => APPOINTMENTS.find(({ id }) => id === appointment)?.press.late)).toContain(lead.news);
+    expect(lead.by).toBeNull();
+    expect(stories).toHaveLength(8);
+  });
+
+  it('manages with a day that started before there was a paper', () => {
+    const run = played(6);
+    for (const result of run.results) {
+      delete result.conditions;
+      for (const highlight of result.highlights) {
+        delete highlight.news;
+        delete highlight.encounter;
+      }
+    }
+    const { lead, stories } = frontPage(run);
+    expect(APPOINTMENTS.flatMap(({ press }) => [press.onTime, press.late])).toContain(lead.news);
+    expect(stories).toHaveLength(8);
+  });
+});

@@ -78,7 +78,7 @@ sweat, like the portrait in Doom's status bar.
 - **The app wants a photo before the first day.** It starts with somebody made up, so one tap is
   enough. After that it's changed from the home screen.
 - **It's in the middle of the top bar all day**, over the marks for the five journeys, and bigger on
-  the receipt and at the end. How far it hangs down depends on how much map there is to spare.
+  the receipt, on the front page and at the end. How far it hangs down depends on how much map there is to spare.
   Over the windscreen it's never small, because the dice are what it's there for.
 - **Wear only goes up.** Everything that goes wrong adds to it, and so does every journey. Nine lost
   days in ten end at the last stage, and so do about half of the ones you get through.
@@ -148,6 +148,29 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   the last picture: a ding for each one that stops, each higher than the one before, and a ta-da.
 - **Phones that can buzz do, on a few things only:** a yes, a no, the dice landing, a bad result, a
   level, the boot. The mute leaves that alone, and reduced motion turns it off. iPhones don't let a page buzz.
+
+## The front page
+
+Costa's idea, 23 December 2026: the day ends with the front page of the local paper, and the best
+thing that happened is the headline. It's called the Daily Detour.
+
+- **The paper comes first and the score is over the page.** The tune and the confetti go with the
+  paper. The points don't start going up until you've turned to them.
+- **It goes round in the distance, then comes straight at you.** Turning at full size came to two and a
+  half flashes a second, which is close to the limit above. This way it's under one.
+- **What leads.** Aliens, the dead or whatever's in the harbour, if you had anything to do with them.
+  Then a disaster. Then something a driver's trait did, an appointment that went ahead without you or
+  a brilliant roll, which take turns. An ordinary ride only leads when there's nothing else.
+- **Every way an encounter can go has its own headline,** so it's always about what happened and not
+  only where. The paper calls you the passenger, and never “you”.
+- **If you missed it, the photo is of what they used instead.** The bin in goal, the chair that got the
+  job. You're in the corner, in traffic.
+- **Your face is how it was at the time,** as tired as you were by then, with a look to suit the story.
+- **The same day always prints the same page.** It's all in one piece and says how you did without any
+  help from the app, so it can be the picture people share. The game's name is only in the advert,
+  which is the logo, so a new name gets there by itself.
+- **It's the same colours at any hour,** because it's printed. On a short phone the advert makes way for
+  the photo.
 
 ## How hard it is
 

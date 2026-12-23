@@ -201,8 +201,8 @@ const STARS = { first: 0.62, gap: 0.24 };
 const PAID = 1.2;
 const LEARNED = 1.6;
 
-/** Seconds before the level bar starts filling, and how long it takes. With the sound on it waits for the band. */
-export const BAR = { quiet: 0.8, loud: 2.8, fills: 1.6 };
+/** Seconds before the level bar starts filling, and how long it takes. */
+export const BAR = { waits: 0.6, fills: 1.6 };
 
 /** Points on the bar at a moment, from 0 when it starts to 1 when it's done. */
 export const barAt = (from: number, to: number, share: number): number => Math.round(from + (to - from) * (1 - (1 - clamp(share, 0, 1)) ** 3));
@@ -214,7 +214,7 @@ export function levelCues(from: number, to: number): Cue[] {
   let shown = -1;
   for (let share = 0; share <= 1.0001; share += 0.02) {
     const level = levelFor(barAt(from, to, share));
-    const at = BAR.loud + BAR.fills * share;
+    const at = BAR.waits + BAR.fills * share;
     const full = Math.floor((level.into / level.cost) * 16);
     if (level.number > last.number) cues.push({ at, play: 'levelUp' }, { at, buzz: [30, 50, 30, 50, 80] });
     else if (full !== shown && share > 0) cues.push({ at, play: 'level', n: level.into / level.cost });
@@ -224,14 +224,18 @@ export function levelCues(from: number, to: number): Cue[] {
   return cues;
 }
 
-function overCues({ finished, save }: State): Cue[] {
+/** Seconds for the paper to hit the mat. The same as in `paper.css`. */
+const THUD = 0.78;
+
+/** The paper turns up. The points are over the page, and they have their own. */
+function overCues({ finished }: State): Cue[] {
   if (!finished) return [];
-  const { run, before } = finished;
+  const { run } = finished;
   const endings: Record<string, Cue[]> = {
     complete: [{ play: run.misses === 0 ? 'fanfare' : 'flatFanfare' }],
     broke: [{ play: 'coin' }, { at: 0.55, play: 'violin' }],
   };
-  return [...(endings[run.ending ?? ''] ?? [{ play: 'funeral' }]), ...levelCues(before.points, save.points)];
+  return [...(endings[run.ending ?? ''] ?? [{ play: 'funeral' }]), { at: THUD, play: 'stamp' }];
 }
 
 export function cuesFor(before: State, after: State): Cue[] {

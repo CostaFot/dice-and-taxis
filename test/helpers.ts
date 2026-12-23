@@ -1,7 +1,18 @@
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun, type StartOptions } from '../src/game/run.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import type { DriverId, Run } from '../src/game/types.ts';
+import type { DriverId, Encounter, Outcome, Run } from '../src/game/types.ts';
+
+/** Every way an encounter can go. */
+export const outcomesOf = (item: Encounter): Outcome[] => [
+  ...Object.values(item.outcomes),
+  ...(item.choices ?? []).flatMap((choice) => [
+    ...(choice.certain ? [choice.certain] : []),
+    ...Object.values(choice.outcomes ?? {}),
+  ]),
+  ...(item.variants ?? []).flatMap((variant) => Object.values(variant.outcomes ?? {})),
+  ...(item.specials ?? []).map((special) => special.outcome),
+];
 
 export const newRun = (options: Partial<StartOptions> = {}): Run =>
   startRun({ seed: 1, loadout: loadoutFor(newSave()), firstDay: true, ...options });

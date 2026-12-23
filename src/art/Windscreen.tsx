@@ -6,7 +6,7 @@ import { HangingDice } from './Dice.tsx';
 import { INK, Ink, type Mood } from './kit.tsx';
 import { Face } from './portraits.tsx';
 import { At, Words } from './props.tsx';
-import { SCENES } from './scenes.tsx';
+import { type SceneArt, SCENES } from './scenes.tsx';
 
 /** What a city condition does to the view, on top of whatever's happening. */
 function Weather({ conditions }: { conditions: readonly ConditionId[] }) {
@@ -105,8 +105,9 @@ function Mirror({ id, mood }: { id: DriverId; mood: Mood }) {
   );
 }
 
-const Outside = memo(function Outside({ scene, light, conditions }: { scene: SceneId; light: Light; conditions: readonly ConditionId[] }) {
-  const art = SCENES[scene];
+/** Everything on the far side of the glass. With no scene it's an ordinary street. */
+export const Outside = memo(function Outside({ scene, light, conditions }: { scene: SceneId | null; light: Light; conditions: readonly ConditionId[] }) {
+  const art: SceneArt = scene ? SCENES[scene] : {};
   const Backdrop = BACKDROPS[art.back ?? 'street'];
   return (
     <g transform={art.lean ? `rotate(${art.lean} 180 120)` : undefined}>

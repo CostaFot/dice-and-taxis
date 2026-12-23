@@ -63,6 +63,7 @@ function playable(run: Run): boolean {
   for (const offer of run.market.slots) if (offer) driver(offer.driver);
   if (run.ride) driver(run.ride.driver);
   if (run.encounter) encounter(run.encounter.id);
+  for (const item of [...run.results.flatMap((result) => result.highlights), ...run.highlights]) if (item.encounter) encounter(item.encounter.id);
   return run.conditions.every(({ id }) => id in CONDITIONS);
 }
 
