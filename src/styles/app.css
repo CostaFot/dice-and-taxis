@@ -110,8 +110,7 @@ h3,
 .price,
 .fare,
 .facts dd,
-.driving-times strong,
-.trip-by,
+.trip strong,
 .stepper output,
 .choice-label,
 .marker,
@@ -327,9 +326,14 @@ strong {
   flex: none;
 }
 
-.pill-urgent {
+.pill-last,
+.pill-late {
   background: var(--flame);
   color: #fff;
+}
+
+/* Once it's too late there's nothing to hurry for. */
+.pill-last {
   animation: urgent 1s ease-in-out infinite;
 }
 
@@ -342,7 +346,6 @@ strong {
 .pill-paused {
   background: var(--sky);
   color: var(--outline);
-  animation: none;
 }
 
 .pill-money {
@@ -767,38 +770,14 @@ strong {
   text-wrap: pretty;
 }
 
-/* The time you've got */
+/* How comfortable an arrival time is */
 
-.bar {
-  position: relative;
-  display: flex;
-  height: 12px;
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--card);
-}
-
-.bar span {
-  transition: width 0.25s;
-}
-
-.bar-pickup {
-  background: repeating-linear-gradient(90deg, var(--sky) 0 5px, #0000 5px 9px);
-}
-
-.bar-ride {
-  background: var(--cab);
-}
-
-.bar-late {
-  background: var(--flame);
-}
-
-.there-fine {
+.there-calm {
   color: var(--good);
 }
 
-.there-tight {
+.there-soon,
+.there-last {
   color: var(--warn);
 }
 
@@ -812,44 +791,6 @@ strong {
   max-height: none;
   gap: 7px;
   padding-top: 17px;
-}
-
-.trip {
-  display: grid;
-  gap: 5px;
-}
-
-.trip > div:not(.bar) {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.trip p {
-  flex: none;
-  font-variant-numeric: tabular-nums;
-}
-
-.trip h1 {
-  overflow: hidden;
-  font-size: 23px;
-  line-height: 1;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.trip-by {
-  font-size: 23px;
-  line-height: 1;
-  color: var(--cab);
-}
-
-.trip-left,
-.trip-note {
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.1;
 }
 
 .rows {
@@ -1361,32 +1302,6 @@ strong {
   border-bottom-left-radius: 0;
   font-size: 16.5px;
   line-height: 1.19;
-}
-
-.driving-times {
-  display: flex;
-  justify-content: space-between;
-}
-
-.driving-times p {
-  display: grid;
-  font-size: 14px;
-  line-height: 1.1;
-}
-
-.driving-times p:last-child {
-  text-align: right;
-}
-
-.driving-times strong {
-  font-size: 28px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.drive-meter {
-  display: grid;
-  gap: 6px;
 }
 
 .sheet-cancelled .scroll {

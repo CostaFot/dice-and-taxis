@@ -56,6 +56,18 @@ either.
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
 
+## The countdown
+
+- **It counts the minutes you can waste**, not the minutes to the deadline, because that's the
+  number that reaches zero when waiting stops being an option. Until you pick a driver it goes by
+  an ordinary one, six minutes away.
+- **One bar, for booking and for the road.** Each block is a minute. Waiting drains them, a bad
+  encounter knocks them off and a good one puts them back.
+- **It gets nervous in steps.** Under five minutes it's amber and jolts. Under three the whole
+  block goes red and the number shakes and counts the seconds. Once you're late it goes dark and
+  still, because there's nothing left to hurry for. Anything else that reacts to the time goes by
+  the same steps, from `timeLeft` in `src/game/time.ts`.
+
 ## How hard it is
 
 Measured with `npm run simulate`, which plays thousands of days with bots that only see what

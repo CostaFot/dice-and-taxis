@@ -3,17 +3,15 @@ import { Icon, Picture, Star } from '../art/icons.tsx';
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
-import { acceptChance, arrivalWith, highestBid, offerBy, priceOf, refreshCost, rideMinutes } from '../game/booking.ts';
-import { wayOf } from '../game/run.ts';
+import { acceptChance, arrivalWith, highestBid, offerBy, priceOf, refreshCost } from '../game/booking.ts';
+import { hurryFor } from '../game/time.ts';
 import type { Offer, Run } from '../game/types.ts';
+import { Countdown } from './Countdown.tsx';
 import { mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { MapStage } from './MapStage.tsx';
-import { Conditions, Ring, Sheet, TimeBar, Tip, Toast, TopBar, TraitLine, Traits } from './parts.tsx';
+import { Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Traits } from './parts.tsx';
 import { game } from './store.ts';
-
-/** How comfortable an arrival time is. */
-const comfort = (spare: number) => (spare < 0 ? 'late' : spare < 5 ? 'tight' : 'fine');
 
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
   const d = driver(offer.driver);
@@ -51,7 +49,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
       </span>
       <span className="row-price">
         <strong className={offer.voucher ? 'price price-cut' : price > run.money ? 'price price-over' : 'price'}>{money(price)}</strong>
-        <span className={`row-there there-${comfort(run.journey.deadline - arrival)}`}>there {time(arrival)}</span>
+        <span className={`row-there there-${hurryFor(run.journey.deadline - arrival)}`}>there {time(arrival)}</span>
       </span>
     </button>
   );
@@ -212,32 +210,22 @@ function Nobody({ first }: { first: boolean }) {
 export function Booking({ run, first }: { run: Run; first: boolean }) {
   const { journey, market } = run;
   const selected = offerBy(run, market.selected);
-  const left = journey.deadline - run.clock;
-  const ride = selected ? rideMinutes(run, selected.driver) : wayOf(journey).minutes;
-  const spare = left - ride - (selected?.away ?? 0);
-
-  let note = spare >= 0 ? `Be in a car by ${time(journey.deadline - ride)}` : 'Too late for most of them';
-  if (selected) note = spare >= 0 ? `${Math.floor(spare)} to spare, if nothing happens` : `${Math.ceil(-spare)} late, if nothing happens`;
-
   return (
     <>
       <MapStage run={run} selected={selected}>
-        <TopBar run={run} onHome={game.home} urgent={left - ride < 8} paused={run.paused > 0} />
+        <TopBar run={run} onHome={game.home} />
         <Conditions run={run} />
         <Toast notice={run.notice} />
       </MapStage>
       <Sheet name="booking">
-        <header className="trip meter">
-          <div>
-            <h1>{appointment(journey.appointment).title}</h1>
-            <p className="trip-by">by {time(journey.deadline)}</p>
-          </div>
-          <TimeBar left={left} pickup={selected?.away} ride={ride} />
-          <div>
-            <p className="trip-left">{mins(left)} left</p>
-            <p className={`trip-note there-${comfort(spare)}`}>{note}</p>
-          </div>
-        </header>
+        <Countdown
+          run={run}
+          spare={selected ? 'to spare, if nothing happens' : 'to book someone'}
+          late={selected ? 'late, if nothing happens' : 'late with most of them'}
+        >
+          <h1>{appointment(journey.appointment).title}</h1>
+          <p>by {time(journey.deadline)}</p>
+        </Countdown>
         <div className="rows" style={{ '--slots': market.slots.length } as CSSProperties}>
           {market.slots.map((offer, i) =>
             offer ? (

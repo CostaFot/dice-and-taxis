@@ -1,15 +1,17 @@
 import { createServer } from 'vite';
+import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
+import { timeLeft } from '../src/game/time.ts';
 import type { DriverId, Run } from '../src/game/types.ts';
 import { browser, type Page, sleep } from './browser.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          every driver on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown and every driver on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  */
 const DAYS = Number(process.argv[2] ?? 3);
@@ -99,6 +101,26 @@ async function cast(page: Page): Promise<void> {
   }
 }
 
+/** The countdown at every stage of worry, next to the longest name there is for somewhere to be. */
+async function nerves(page: Page): Promise<void> {
+  const day = startRun({ seed: 1, loadout: loadoutFor(newSave()) });
+  perform(day, { type: 'start' });
+  day.journey.appointment = APPOINTMENTS.reduce((a, b) => (b.title.length > a.title.length ? b : a)).id;
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const chosen of [false, true]) {
+      for (const spare of [14, 4, 2, -28]) {
+        const run = structuredClone(day);
+        run.market.wave = 99;
+        if (chosen) run.market.selected = run.market.slots.find((offer) => offer !== null)?.key ?? null;
+        run.clock += timeLeft(run).spare - spare;
+        await open(page, run);
+        await check(page, `${width}×${height}, ${spare} minutes to spare`);
+      }
+    }
+  }
+}
+
 /** Presses one of these at random, if there are any. */
 const press = (page: Page, selector: string) =>
   page.ask<boolean>(`(() => {
@@ -138,6 +160,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
+  await nerves(page);
   await cast(page);
   await page.ask('localStorage.clear()');
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
