@@ -3,7 +3,7 @@ import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
-import { startRun } from '../src/game/run.ts';
+import { startRun, wayOf } from '../src/game/run.ts';
 import type { Action, Run } from '../src/game/types.ts';
 import { readLine } from '../src/sound/band.ts';
 import { BAR, type Cue, cuesFor, levelCues, scoreFor } from '../src/sound/cues.ts';
@@ -13,6 +13,7 @@ import { lengthOf } from '../src/sound/music.ts';
 import { phones } from '../src/sound/speech.ts';
 import { LATE, LOUNGE, RADIO } from '../src/sound/tunes.ts';
 import type { State } from '../src/ui/store.ts';
+import { booking, meet, riding } from './helpers.ts';
 
 const home: State = { save: newSave(), run: null, screen: 'home', finished: null, sound: { on: true, music: true } };
 
@@ -84,6 +85,42 @@ describe('cues', () => {
     expect(cuesFor({ ...home, run }, day)).toEqual([]);
   });
 
+  it('counts the minutes an encounter cost, going down, and the ones it saved, going up', () => {
+    const after = (minutes: number) => {
+      const run = riding('doris');
+      run.journey.deadline = run.clock + (run.ride?.left ?? 0) + 8.5;
+      meet(run, 'geese');
+      if (run.encounter) Object.assign(run.encounter, { stage: 'result', outcome: { text: '', minutes } });
+      const next = structuredClone(run);
+      perform(next, { type: 'continue' });
+      return names(cuesFor({ ...home, screen: 'day', run }, { ...home, screen: 'day', run: next }));
+    };
+    expect(after(3)).toEqual(['bad', 'bad', 'bad', 'bad']);
+    expect(after(-2)).toEqual(['good', 'good', 'good']);
+    expect(after(0)).toEqual([]);
+    expect(after(20)).toEqual(['cuckoo']);
+  });
+
+  it('has a clock ticking for the last few minutes, unless the music’s doing that, and one cuckoo', () => {
+    for (const music of [true, false]) {
+      let run = booking();
+      run.journey.deadline = run.clock + wayOf(run.journey).minutes + 6 + 3.2;
+      run.market.slots.fill(null);
+      const heard: string[] = [];
+      for (let i = 0; i < 300; i++) {
+        const next = structuredClone(run);
+        advance(next, 0.1);
+        next.market.slots.fill(null);
+        const state = { ...home, screen: 'day', sound: { on: true, music } } as const;
+        heard.push(...names(cuesFor({ ...state, run }, { ...state, run: next })));
+        run = next;
+      }
+      expect(heard.filter((id) => id === 'cuckoo')).toHaveLength(1);
+      if (music) expect(heard).not.toContain('tick');
+      else expect(heard.filter((id) => id === 'tick').length).toBeGreaterThan(12);
+    }
+  });
+
   it('dings for every level, once the bar gets there', () => {
     const one = levelCues(0, 5000);
     const dings = one.filter((cue) => 'play' in cue && cue.play === 'levelUp');
@@ -108,6 +145,20 @@ describe('music', () => {
         expect(longest % steps, `${id}, part ${i + 1} is ${steps} steps long, and the tune is ${longest}`).toBe(0);
       }
     }
+  });
+
+  it('hurries, panics, and then stops caring', () => {
+    const run = booking();
+    const at = (spare: number) => {
+      run.journey.deadline = run.clock + wayOf(run.journey).minutes + 6 + spare;
+      return scoreFor({ ...home, screen: 'day', run });
+    };
+    expect(at(14)?.tune).toBe(LOUNGE);
+    expect(at(6)?.rate).toBeGreaterThan(at(14)?.rate ?? 9);
+    expect(at(2.9)?.tune).toBe(LATE);
+    expect(at(0.1)?.rate).toBeGreaterThan(at(2.9)?.rate ?? 9);
+    expect(at(-1)?.tune).toBe(LOUNGE);
+    expect(at(-1)?.rate).toBeLessThan(1);
   });
 
   it('stops for encounters, and there’s a radio in every car', () => {
