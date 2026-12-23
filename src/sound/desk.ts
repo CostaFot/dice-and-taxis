@@ -8,7 +8,7 @@ import { type Kit, level, place, type Sound } from './kit.ts';
 import { LEVELS } from './levels.ts';
 import { play as startTune, type Playing } from './music.ts';
 import { NEWS_SOUNDS, SCENE_SOUNDS, surprise } from './scenes.ts';
-import type { Tune } from './tunes.ts';
+import { LATE, type Tune } from './tunes.ts';
 
 /** The mixing desk. Watches the game, plays what `cues.ts` asks for, and knows when to shut up. */
 
@@ -182,7 +182,8 @@ export function test(id: string, sound: Sound): void {
 function strike(): void {
   if (!band || !desk) return;
   const { tune, playing, loud } = band;
-  places.set(tune, playing.at());
+  // Panic starts from the beginning every time.
+  if (tune !== LATE) places.set(tune, playing.at());
   const t = desk.ctx.currentTime;
   loud.gain.cancelScheduledValues(t);
   loud.gain.setTargetAtTime(0, t, 0.05);

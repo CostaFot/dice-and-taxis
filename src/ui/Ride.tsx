@@ -3,22 +3,20 @@ import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import type { Ride as RideState, Run } from '../game/types.ts';
-import { mins, money, time } from './format.ts';
+import { Countdown } from './Countdown.tsx';
+import { mins, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Conditions, Sheet, Speech, Stars, TimeBar, Toast, TopBar, Traits } from './parts.tsx';
+import { Conditions, Sheet, Speech, Stars, Toast, TopBar, Traits } from './parts.tsx';
 import { game } from './store.ts';
 
 /** Waiting for the car, then sitting in it. */
 export function Ride({ run, ride }: { run: Run; ride: RideState }) {
   const d = driver(ride.driver);
-  const left = run.journey.deadline - run.clock;
   const waiting = run.phase === 'pickup';
-  const pickup = waiting ? ride.pickup.left : 0;
-  const spare = left - pickup - ride.left;
   return (
     <>
       <MapStage run={run}>
-        <TopBar run={run} onHome={game.home} urgent={spare < 3} />
+        <TopBar run={run} onHome={game.home} />
         <Conditions run={run} />
         <p className="going">
           <Icon name="pin" size={15} /> {waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
@@ -38,19 +36,10 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
           </div>
           <Speech key={ride.says}>{ride.says}</Speech>
         </div>
-        <div className="drive-meter meter">
-          <TimeBar left={left} pickup={pickup} ride={ride.left} />
-          <div className="driving-times">
-            <p>
-              <strong>{waiting ? mins(pickup) : mins(ride.left)}</strong>
-              {waiting ? 'until pickup' : 'of road left'}
-            </p>
-            <p className={`there-${spare < 0 ? 'late' : spare < 4 ? 'tight' : 'fine'}`}>
-              <strong>{time(run.clock + pickup + ride.left)}</strong>
-              {spare >= 0 ? `${Math.floor(spare)} to spare` : `${Math.ceil(-spare)} late`}
-            </p>
-          </div>
-        </div>
+        <Countdown run={run} spare="to spare" late="late">
+          <strong>{mins(waiting ? ride.pickup.left : ride.left)}</strong>
+          <p>{waiting ? 'until pickup' : 'of road left'}</p>
+        </Countdown>
       </Sheet>
     </>
   );

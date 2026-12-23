@@ -246,7 +246,7 @@ const VOWELS = {
 export type Vowel = keyof typeof VOWELS;
 
 /** How loud each formant is, and how sharp. */
-export const FORMANTS: [number, number][] = [[1, 5], [0.92, 10.8], [0.84, 16], [0.29, 4]];
+const FORMANTS: [number, number][] = [[1, 5], [0.92, 10.8], [0.84, 16], [0.29, 4]];
 
 export interface Mouth extends Shape {
   vol: Points;

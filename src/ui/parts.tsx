@@ -4,6 +4,7 @@ import { Portrait } from '../art/portraits.tsx';
 import type { Mood } from '../art/kit.tsx';
 import { CONDITIONS } from '../content/conditions.ts';
 import { TRAITS } from '../content/traits.ts';
+import { timeLeft } from '../game/time.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId } from '../game/types.ts';
 import { money, time } from './format.ts';
@@ -123,19 +124,20 @@ export function Corner() {
   );
 }
 
-export function TopBar({ run, onHome, urgent, paused }: { run: Run; onHome: () => void; urgent?: boolean; paused?: boolean }) {
+export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
   const purse = useRef(run.money);
   const change = run.money - purse.current;
   useEffect(() => {
     purse.current = run.money;
   }, [run.money]);
   const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled';
+  const paused = run.paused > 0;
   return (
     <header className="top">
       <button type="button" className="pill-home" onClick={onHome} aria-label="Pause and go to the home screen">
         <Icon name="back" size={22} />
       </button>
-      <span className={`pill pill-clock ${urgent ? 'pill-urgent' : ''} ${paused ? 'pill-paused' : ''}`} role="timer">
+      <span className={`pill pill-clock pill-${paused ? 'paused' : stopped ? 'stopped' : timeLeft(run).hurry}`}>
         {paused && <Picture name="airplane" size={18} />}
         {stopped && <Icon name="pause" size={13} />}
         {time(run.clock)}
@@ -158,20 +160,6 @@ export function Toast({ notice }: { notice: Notice | null }) {
           {notice.text}
         </p>
       )}
-    </div>
-  );
-}
-
-/** The minutes until the deadline, and what they'd be spent on. */
-export function TimeBar({ left, pickup = 0, ride }: { left: number; pickup?: number; ride: number }) {
-  const total = Math.max(left, pickup + ride, 1);
-  const part = (minutes: number) => `${(Math.max(0, minutes) / total) * 100}%`;
-  const inTime = Math.max(0, Math.min(ride, left - pickup));
-  return (
-    <div className="bar" aria-hidden="true">
-      <span className="bar-pickup" style={{ width: part(Math.min(pickup, Math.max(0, left))) }} />
-      <span className="bar-ride" style={{ width: part(inTime) }} />
-      <span className="bar-late" style={{ width: part(pickup + ride - Math.max(0, left)) }} />
     </div>
   );
 }

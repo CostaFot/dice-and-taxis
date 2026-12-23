@@ -9,6 +9,7 @@ import './styles/palette.css';
 import './styles/art.css';
 import './styles/map.css';
 import './styles/app.css';
+import './styles/countdown.css';
 import { listen } from './sound/desk.ts';
 import { App } from './ui/App.tsx';
 import { run } from './ui/store.ts';

@@ -1,0 +1,238 @@
+/* The minutes you can still waste. The same block does for booking and for the road. */
+
+.trip {
+  --tone: var(--good);
+
+  display: grid;
+  /* The big line only has the number to make room for, and the small one only the note. */
+  grid-template: 'what what number' auto 'when note note' auto 'bar bar bar' 16px / auto 1fr auto;
+  align-items: baseline;
+  column-gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s;
+}
+
+.trip-soon {
+  --tone: var(--warn);
+}
+
+/* The last few: the whole block goes red, the way the clock does. The palette has the rest of it. */
+.trip-last {
+  --tone: var(--ink);
+}
+
+.trip-late {
+  --tone: var(--bad);
+}
+
+/* Airplane mode: everything stops where it is. */
+.trip-paused {
+  --tone: var(--sky);
+}
+
+.trip-what,
+.trip-spare {
+  display: contents;
+}
+
+.trip-what > :first-child {
+  grid-area: what;
+  /* Room for the tails of letters, which would be cut off otherwise. */
+  margin-bottom: -4px;
+  padding-bottom: 4px;
+  overflow: hidden;
+  font-size: 23px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.trip-what > :last-child {
+  grid-area: when;
+}
+
+/* When it has to be, in the same colour as what the time is now. */
+.trip:not(.trip-last) h1 + p {
+  color: var(--cab);
+}
+
+.trip-spare {
+  color: var(--tone);
+}
+
+.trip-spare strong {
+  grid-area: number;
+  font-size: 36px;
+  line-height: 0.7;
+  animation: tick 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.trip-spare small {
+  font-size: 20px;
+}
+
+.trip-spare span {
+  grid-area: note;
+  text-align: right;
+}
+
+/* The bar: a block for every minute. */
+
+.bar {
+  grid-area: bar;
+  align-self: stretch;
+  position: relative;
+  /* The last block has a gap after it too. */
+  margin: 4px -2px 0 0;
+}
+
+.bar div {
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(var(--minute) - 2px), #0000 0 var(--minute));
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  transition: width 0.25s linear;
+}
+
+.bar-spare {
+  background: var(--tone);
+}
+
+.trip-last .bar-spare {
+  background: var(--bad);
+}
+
+.bar-late {
+  background: repeating-linear-gradient(-45deg, var(--bad) 0 4px, #0000 4px 8px);
+}
+
+.bar i {
+  position: absolute;
+  inset-block: 0;
+  border-right: 2px solid #0000;
+  background: var(--bad) padding-box;
+}
+
+.bar-lost {
+  animation: drop 0.85s calc(0.25s + var(--n) * 0.06s) both;
+}
+
+.bar-saved {
+  animation: land 0.5s calc(var(--n) * 0.09s) both;
+}
+
+/* Nerves. A jolt for each minute when there aren't many, then shaking that gets worse. */
+
+.trip-soon .trip-spare strong {
+  animation: jolt 0.45s;
+}
+
+.trip-last .trip-spare strong {
+  animation: shake 0.3s linear infinite;
+}
+
+.trip-late .trip-spare strong {
+  animation: thud 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.trip-last .bar-spare {
+  animation: flicker 0.5s linear infinite;
+}
+
+@keyframes tick {
+  from {
+    transform: translateY(-0.3em);
+    opacity: 0;
+  }
+}
+
+@keyframes jolt {
+  15% {
+    transform: translateX(-3px) rotate(-3deg) scale(1.12);
+  }
+  35% {
+    transform: translateX(3px) rotate(3deg) scale(1.1);
+  }
+  55% {
+    transform: translateX(-2px) rotate(-1.5deg) scale(1.05);
+  }
+  75% {
+    transform: translateX(1px) rotate(1deg);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(calc(var(--fear) * -3px), 0) rotate(calc(var(--fear) * -4deg));
+  }
+  20% {
+    transform: translate(calc(var(--fear) * 3px), calc(var(--fear) * -2px)) rotate(calc(var(--fear) * 3deg));
+  }
+  40% {
+    transform: translate(calc(var(--fear) * -2px), calc(var(--fear) * 2px)) rotate(calc(var(--fear) * -2deg));
+  }
+  60% {
+    transform: translate(calc(var(--fear) * 3px), calc(var(--fear) * 1px)) rotate(calc(var(--fear) * 4deg));
+  }
+  80% {
+    transform: translate(calc(var(--fear) * -2px), calc(var(--fear) * -2px)) rotate(calc(var(--fear) * -2deg));
+  }
+}
+
+@keyframes thud {
+  from {
+    transform: scale(1.7) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flicker {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes drop {
+  0% {
+    background-color: #fff;
+  }
+  25% {
+    background-color: var(--bad);
+    transform: translateY(-6px);
+    animation-timing-function: ease-in;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    background-color: var(--bad);
+    transform: translateY(74px) rotate(calc(35deg - var(--n) * 23deg));
+    opacity: 0;
+  }
+}
+
+@keyframes land {
+  0% {
+    background-color: #fff;
+    transform: translateY(-18px) scale(1.3);
+    opacity: 0;
+  }
+  45% {
+    background-color: #fff;
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    background-color: #fff;
+    opacity: 0;
+  }
+}

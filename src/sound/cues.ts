@@ -1,8 +1,8 @@
 import { driver } from '../content/drivers.ts';
-import { offerBy, priceOf, rideMinutes } from '../game/booking.ts';
+import { offerBy, priceOf } from '../game/booking.ts';
 import { type Level, levelFor } from '../game/progress.ts';
-import { wayOf } from '../game/run.ts';
-import { DICE } from '../game/tuning.ts';
+import { LAST, timeLeft } from '../game/time.ts';
+import { CLOCK, DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Band, ConditionId, DriverId, Run, SceneId } from '../game/types.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import type { State } from '../ui/store.ts';
@@ -35,16 +35,32 @@ export const isSmall = (cue: Cue): boolean => 'buzz' in cue || ('play' in cue &&
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
-/** Minutes to spare, going by what's on screen. */
-export function spare(run: Run): number {
-  const left = run.journey.deadline - run.clock;
-  if (run.ride) return left - Math.max(0, run.ride.pickup.left) - run.ride.left;
-  const chosen = offerBy(run, run.market.selected);
-  return left - (chosen ? rideMinutes(run, chosen.driver) : wayOf(run.journey).minutes);
+/* The time running out */
+
+const TICK = 0.8;
+
+/** A clock, for the last few minutes. `pace` is how many of them there are to a second. */
+function tickCues(was: Run, run: Run, pace: number): Cue[] {
+  const beat = (at: Run) => Math.floor(at.clock / (TICK * pace));
+  return timeLeft(run).hurry === 'last' && beat(run) !== beat(was) ? [{ play: 'tick', n: beat(run) % 2 }] : [];
 }
 
-/** When the clock turns red. */
-const URGENT = { booking: 8, ride: 3 };
+const justMissedIt = (was: Run, run: Run): boolean => timeLeft(run).hurry === 'late' && timeLeft(was).hurry !== 'late';
+
+/** When minutes drop off the countdown, or land on it. The styles have the same numbers. */
+const BLOCKS = { lost: { first: 0.46, gap: 0.06 }, saved: { first: 0.22, gap: 0.09 } };
+
+/** One for each minute the last encounter cost you, going down, or saved you, going up. */
+function minuteCues(was: Run, run: Run): Cue[] {
+  if (justMissedIt(was, run)) return [{ at: 0.3, play: 'cuckoo' }];
+  const { spare, full } = timeLeft(run);
+  const from = clamp(timeLeft(was).spare, 0, full);
+  const to = clamp(spare, 0, full);
+  if (Math.abs(to - from) < 0.5) return [];
+  const { first, gap } = to < from ? BLOCKS.lost : BLOCKS.saved;
+  const blocks = Math.min(9, Math.ceil(Math.max(from, to)) - Math.floor(Math.min(from, to)));
+  return Array.from({ length: blocks }, (_, n) => ({ at: first + gap * n, play: to < from ? 'bad' : 'good', n }));
+}
 
 /* How it went */
 
@@ -110,7 +126,7 @@ function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
 
 /* Finding a car */
 
-function bookingCues(was: Run, run: Run): Cue[] {
+function bookingCues(was: Run, run: Run, music: boolean): Cue[] {
   const { market } = run;
   const old = was.market;
   const offer = offerBy(run, market.selected);
@@ -133,8 +149,9 @@ function bookingCues(was: Run, run: Run): Cue[] {
   if (offer && market.selected !== old.selected) return [{ horn: offer.driver }];
   if (!offer && old.selected !== null) return [{ play: 'drivesOff' }];
   if (offer && market.amount !== old.amount) return [{ play: 'pip', n: clamp(market.amount - priceOf(offer), -14, 19) }];
-  if (spare(run) < URGENT.booking && spare(was) >= URGENT.booking) return [{ play: 'cuckoo' }];
-  return [];
+  if (justMissedIt(was, run)) return [{ play: 'cuckoo' }];
+  // The music says it better, if there is any.
+  return music ? [] : tickCues(was, run, CLOCK.booking);
 }
 
 /** Close enough to hear them coming. */
@@ -145,10 +162,9 @@ function drivingCues(was: Run, run: Run): Cue[] {
   if (!ride || !was.ride) return [];
   if (run.phase === 'pickup') {
     const near = ride.pickup.left <= NEARLY_HERE && was.ride.pickup.left > NEARLY_HERE;
-    return near ? [{ horn: ride.driver }] : [];
+    if (near) return [{ horn: ride.driver }];
   }
-  const minute = Math.floor(run.clock);
-  return spare(run) < URGENT.ride && minute !== Math.floor(was.clock) ? [{ play: 'tick', n: minute % 2 }] : [];
+  return tickCues(was, run, CLOCK.driving);
 }
 
 /* How the day's going */
@@ -217,7 +233,7 @@ export function cuesFor(before: State, after: State): Cue[] {
   if (was === run) return [];
 
   if (run.phase === was.phase) {
-    if (run.phase === 'booking') return bookingCues(was, run);
+    if (run.phase === 'booking') return bookingCues(was, run, after.sound.music);
     if (run.phase === 'encounter' && run.encounter) return encounterCues(was, run, run.encounter);
     return drivingCues(was, run);
   }
@@ -233,7 +249,7 @@ export function cuesFor(before: State, after: State): Cue[] {
       return run.ride ? [{ play: 'hangUp' }, { then: 0.05, who: run.ride.driver, says: driver(run.ride.driver).cancelReason }] : [];
     case 'ride':
       if (!run.ride) return [];
-      if (was.phase === 'encounter') return [{ who: run.ride.driver, says: run.ride.says }];
+      if (was.phase === 'encounter') return [...minuteCues(was, run), { then: -0.2, who: run.ride.driver, says: run.ride.says }];
       return [{ play: 'cardoor' }, { at: 0, buzz: 40 }, { then: 0.05, play: 'engineStart' }, { then: -0.4, who: run.ride.driver, says: run.ride.says }];
     case 'encounter':
       return run.encounter ? encounterCues(was, run, run.encounter) : [];
@@ -264,11 +280,13 @@ export function scoreFor({ screen, run }: State): Score | null {
   if (screen === 'broken') return null;
   if (screen !== 'day' || !run) return LOBBY;
   if (run.phase === 'booking') {
-    const left = spare(run);
+    const { spare, full, hurry } = timeLeft(run);
     // No signal. You can still hear it through the wall.
     if (run.paused > 0) return { ...LOBBY, rate: 0.62, loud: 1.5, top: 380 };
-    if (left >= URGENT.booking) return { ...LOBBY, rate: 1 + clamp((22 - left) / 14, 0, 1) * 0.35 };
-    return { tune: LATE, id: 'music/late', rate: 1 + clamp((URGENT.booking - left) / 12, 0, 1) * 0.9, loud: 1, top: 9000, bottom: 60 };
+    if (hurry === 'last') return { ...LOBBY, tune: LATE, id: 'music/late', rate: 1.9 - 0.9 * (spare / LAST) };
+    // Nothing left to hurry for.
+    if (hurry === 'late') return { ...LOBBY, rate: 0.82, top: 2400 };
+    return { ...LOBBY, rate: 1.4 - 0.4 * clamp(spare / full, 0, 1) };
   }
   if ((run.phase === 'pickup' || run.phase === 'ride') && run.ride) {
     const { driver: id, pickup } = run.ride;

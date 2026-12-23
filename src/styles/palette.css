@@ -125,6 +125,14 @@
   --on-press: var(--outline);
 }
 
+/* The meter when the time's nearly up. */
+.trip-last {
+  --field: var(--flame);
+  --ink: #ffffff;
+  --line: rgb(36 10 18 / 0.35);
+  --bad: var(--cab);
+}
+
 /* The one you've picked turns inside out. At night that means lighting up. */
 .app-night .picked {
   --field: var(--cab);

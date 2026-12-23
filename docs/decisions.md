@@ -56,6 +56,18 @@ either.
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
 
+## The countdown
+
+- **It counts the minutes you can waste**, not the minutes to the deadline, because that's the
+  number that reaches zero when waiting stops being an option. Until you pick a driver it goes by
+  an ordinary one, six minutes away.
+- **One bar, for booking and for the road.** Each block is a minute. Waiting drains them, a bad
+  encounter knocks them off and a good one puts them back.
+- **It gets nervous in steps.** Under five minutes it's amber and jolts. Under three the whole
+  block goes red and the number shakes and counts the seconds. Once you're late it goes dark and
+  still, because there's nothing left to hurry for. Anything else that reacts to the time goes by
+  the same steps, from `timeLeft` in `src/game/time.ts`.
+
 ## How it sounds
 
 Costa asked for a meme soundboard, and his brother for "ding ding ding, level up".
@@ -70,8 +82,10 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   underneath. Both are what a web page gets unless it asks for something else, so it doesn't ask.
 - **The drivers don't say words.** They mumble the line on the screen in their own voice, letter by
   letter. Words would need recording, and a joke read aloud before you've read it is spoiled.
-- **The hold music tells the time.** It hurries as you run out of it, and turns into In the Hall of
-  the Mountain King when it's nearly gone. Every driver has their own radio, which you hear coming.
+- **The hold music tells the time,** by the same steps as the countdown. It hurries as the bar
+  empties, and the last three minutes are In the Hall of the Mountain King, getting faster. Then a
+  cuckoo clock, and the hold music comes back as if nothing had happened. Every driver has their own
+  radio, which you hear coming. With the music off there's a clock ticking.
 - **Phones that can buzz do, on a few things only:** a yes, a no, the dice landing, a bad result, a
   level. The mute leaves that alone, and reduced motion turns it off. iPhones don't let a page buzz.
 

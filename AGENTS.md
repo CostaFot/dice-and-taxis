@@ -54,14 +54,16 @@ pull request (Costa, 23 December 2026).
     Both change the run they're given.
   - `run.ts` is the day and its journeys, `booking.ts` the drivers on offer, `ride.ts` the drive
     and its encounters, `city.ts` the map, `progress.ts` what's kept between days.
+  - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
+    asks it.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks.
   Data only.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone.
-- `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `map.css` and
-  `art.css` the drawings.
+- `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `countdown.css`
+  the time running out, `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
