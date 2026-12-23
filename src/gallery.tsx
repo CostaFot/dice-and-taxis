@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { type BitId, BITS, draw, STAMP_ROOM } from './art/bits.ts';
 import { Portrait } from './art/portraits.tsx';
 import { SCENES } from './art/scenes.tsx';
 import type { Light } from './art/backdrops.tsx';
@@ -11,6 +12,9 @@ import { ABILITIES } from './content/abilities.ts';
 import { CONDITIONS } from './content/conditions.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
+import { Air, setOff } from './fx/Burst.tsx';
+import { type BurstId, BURSTS } from './fx/bursts.ts';
+import { paints } from './fx/paint.ts';
 import type { ConditionId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
 import { LOOKS } from './content/looks.ts';
 import { YourFace } from './art/You.tsx';
@@ -23,6 +27,7 @@ import '@fontsource/barlow-condensed/800-italic.css';
 import './styles/palette.css';
 import './styles/art.css';
 import './styles/map.css';
+import './styles/fx.css';
 import './styles/you.css';
 
 /** Every drawing and every sound on one page, for checking new ones. Only served by `npm run dev`. */
@@ -96,6 +101,44 @@ function Soundboard() {
           {id}
         </button>
       ))}
+    </div>
+  );
+}
+
+/** The small things that get thrown, big enough to see. */
+function Bit({ id }: { id: BitId }) {
+  const paint = (canvas: HTMLCanvasElement | null) => {
+    const context = canvas?.getContext('2d');
+    if (!canvas || !context) return;
+    const scale = canvas.width / 32 / STAMP_ROOM;
+    context.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
+    context.clearRect(-32, -32, 64, 64);
+    draw(context, id, 'cab', paints(canvas));
+  };
+  return <canvas ref={paint} width={168} height={168} style={{ width: 84 }} />;
+}
+
+/** Press one to set it off. */
+function Bursts() {
+  return (
+    <div style={{ position: 'relative', padding: '0 0 60px' }}>
+      <div className="row">
+        {(Object.keys(BITS) as BitId[]).map((id) => (
+          <div key={id} style={{ textAlign: 'center' }}>
+            <Bit id={id} />
+            <br />
+            {id}
+          </div>
+        ))}
+      </div>
+      <div className="row" style={{ margin: '120px 40px', gap: 90 }}>
+        {(Object.keys(BURSTS) as BurstId[]).map((id) => (
+          <button key={id} type="button" style={{ width: 120, height: 60 }} onClick={(event) => setOff(id, event.currentTarget)}>
+            {id}
+          </button>
+        ))}
+      </div>
+      <Air />
     </div>
   );
 }
@@ -191,6 +234,7 @@ function Gallery() {
       {(!only || only === 'you') && <Player />}
       {(!only || only === 'icons') && <Icons />}
       {(!only || only === 'map') && <Maps />}
+      {(!only || only === 'bursts') && <Bursts />}
       {(!only || only === 'scenes') && (
         <div className="row">
           {scenes.map((id, i) => {

@@ -11,8 +11,9 @@ import { levelFor, perksOwed, type Save } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { DriverId, Run } from '../game/types.ts';
 import { ring } from '../sound/desk.ts';
+import { Boot } from './Boot.tsx';
 import { CityStage } from './CityStage.tsx';
-import { LevelCard, PerkPicker } from './DayOver.tsx';
+import { LevelCard } from './DayOver.tsx';
 import { count, money, time } from './format.ts';
 import { Corner, Sheet, Speech, Stars, TraitLine } from './parts.tsx';
 import { Photo } from './Photo.tsx';
@@ -146,7 +147,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
   const { on } = useStore().sound;
   /** Having their photo taken, and what they were on their way to do. */
   const [posing, setPosing] = useState<'start' | 'home' | null>(null);
-  if (picking && owed > 0) return <PerkPicker save={save} />;
+  if (picking && owed > 0) return <Boot save={save} who={save.met.at(-1)} />;
   if (posing) {
     return (
       <Photo

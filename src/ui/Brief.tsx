@@ -2,6 +2,7 @@ import { Icon } from '../art/icons.tsx';
 import { appointment } from '../content/appointments.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
+import { Burst } from '../fx/Burst.tsx';
 import { nodeAt } from '../game/city.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
@@ -51,7 +52,9 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
             </div>
           </dl>
           {run.conditions.map(({ id, since }) => (
-            <ConditionCard key={id} id={id} here={journey.ways[0]?.meets.includes(id) === true} news={since === run.index} />
+            <ConditionCard key={id} id={id} here={journey.ways[0]?.meets.includes(id) === true} news={since === run.index}>
+              {since === run.index && CONDITIONS[id].rarity !== 'common' && <Burst of="strange" wait={0.3} once={`${run.seed} ${id}`} />}
+            </ConditionCard>
           ))}
           {journey.ways.length > 1 && (
             <fieldset className="ways">

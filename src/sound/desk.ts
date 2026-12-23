@@ -1,6 +1,7 @@
 import type { DriverId } from '../game/types.ts';
 import { driver } from '../content/drivers.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
+import { BOOT, opening } from './boot.ts';
 import { HORNS, hums, says } from './cast.ts';
 import { type Cue, cuesFor, isSmall, type Score, scoreFor } from './cues.ts';
 import { type EffectId, EFFECTS } from './effects.ts';
@@ -97,6 +98,8 @@ const awake = (): Desk | null => (desk && wanted() && !document.hidden && (desk.
 
 const ofCue = (cue: Exclude<Cue, { buzz: unknown }>): { id: string; sound: Sound } => {
   if ('play' in cue) return { id: `app/${cue.play}`, sound: (k, t) => (EFFECTS[cue.play] as Sound)(k, t, cue.n) };
+  if ('boot' in cue) return { id: `boot/${cue.boot}`, sound: (k, t) => (BOOT[cue.boot] as Sound)(k, t, cue.n) };
+  if ('opens' in cue) return { id: 'boot/opening', sound: (k, t) => opening(k, t, cue.opens) };
   if ('scene' in cue) return SCENE_SOUNDS[cue.scene] ? { id: `scene/${cue.scene}`, sound: SCENE_SOUNDS[cue.scene] as Sound } : { id: 'scene/surprise', sound: surprise };
   if ('news' in cue) return { id: `news/${cue.news}`, sound: NEWS_SOUNDS[cue.news] };
   if ('horn' in cue) return { id: `horn/${cue.horn}`, sound: HORNS[cue.horn] };
@@ -151,7 +154,8 @@ function shake(cues: readonly Cue[]): void {
   }
 }
 
-function cue(cues: readonly Cue[]): void {
+/** Plays these, if there's any sound. Only for things the rest of the game can't see happen. */
+export function play(cues: readonly Cue[]): void {
   if (cues.length === 0) return;
   const on = awake();
   if (on) perform(on, cues);
@@ -159,7 +163,7 @@ function cue(cues: readonly Cue[]): void {
 }
 
 /** Somebody's face got tapped. */
-export const ring = (id: DriverId): void => cue([{ horn: id }, { then: 0.05, who: id, says: driver(id).quote }]);
+export const ring = (id: DriverId): void => play([{ horn: id }, { then: 0.05, who: id, says: driver(id).quote }]);
 
 /** Plays any one sound. For the soundboard. */
 export function test(id: string, sound: Sound): void {
@@ -235,7 +239,7 @@ function changed(before: State, after: State): void {
       wake();
       if (desk) desk.master.gain.setTargetAtTime(1, desk.ctx.currentTime, 0.02);
       // So there's no doubt about it. Pressing play on the first screen has its own.
-      if (before.sound.on === false) cue([{ play: 'deskBell' }]);
+      if (before.sound.on === false) play([{ play: 'deskBell' }]);
     } else if (desk) {
       hush();
       strike();
@@ -248,7 +252,7 @@ function changed(before: State, after: State): void {
   }
   // Walking out on somebody mid-sentence.
   if (before.screen === 'day' && after.screen === 'home') hush();
-  cue(cuesFor(before, after));
+  play(cuesFor(before, after));
   conduct(scoreFor(after));
 }
 
@@ -273,7 +277,7 @@ export function listen(): void {
       const on = target instanceof Element ? target.closest('button:not(:disabled), .way input') : null;
       if (on?.closest('.stepper, .mute')) return;
       // Nearly everything sounds the same. A button that shouldn't says so.
-      if (on instanceof HTMLElement) cue([{ play: (on.dataset.sound ?? 'tap') as EffectId }]);
+      if (on instanceof HTMLElement) play([{ play: (on.dataset.sound ?? 'tap') as EffectId }]);
     },
     { capture: true, passive: true },
   );

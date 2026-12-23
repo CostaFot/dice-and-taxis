@@ -1,10 +1,12 @@
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef } from 'react';
 import { Icon, Picture, Star } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
 import type { Mood } from '../art/kit.tsx';
 import { CONDITIONS } from '../content/conditions.ts';
 import { TRAITS } from '../content/traits.ts';
+import { Burst } from '../fx/Burst.tsx';
+import { useRise } from '../fx/rise.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { timeLeft } from '../game/time.ts';
 import { JOURNEYS } from '../game/tuning.ts';
@@ -15,12 +17,29 @@ import { game, useStore } from './store.ts';
 
 /** Shared pieces of the app. */
 
-export function Stars({ n, of = 3, size = 14 }: { n: number; of?: number; size?: number }) {
+interface StarsProps {
+  n: number;
+  of?: number;
+  size?: number;
+  /** Seconds until they come down, one after another. Left out, they're just there. */
+  land?: number;
+  /** What to call it, so it only happens the first time. */
+  once?: string;
+}
+
+export function Stars({ n, of = 3, size = 14, land, once }: StarsProps) {
   return (
     <span className="stars" role="img" aria-label={`${n} of ${of} stars`}>
-      {Array.from({ length: of }, (_, i) => (
-        <Star key={i} on={i < n} size={size} />
-      ))}
+      {Array.from({ length: of }, (_, i) => {
+        if (land === undefined || i >= n) return <Star key={i} on={i < n} size={size} />;
+        const wait = land + i * 0.24;
+        return (
+          <span key={i} className="star-lands" style={{ animationDelay: `${wait}s` }}>
+            <Star size={size} />
+            <Burst of="star" wait={wait + 0.14} once={once && `${once}-${i}`} />
+          </span>
+        );
+      })}
     </span>
   );
 }
@@ -142,12 +161,37 @@ export function YourPhoto({ run, crop }: { run: Run; crop?: 'face' }) {
   );
 }
 
-export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
-  const purse = useRef(run.money);
-  const change = run.money - purse.current;
+/** What was in the purse the last time anybody looked. Money often changes hands between two screens. */
+let seen = { seed: 0, money: 0 };
+
+interface PurseProps {
+  run: Run;
+  className?: string;
+  /** Seconds before anything happens. */
+  wait?: number;
+}
+
+/** Your money, which makes something of it when there's more or less than there was. */
+export const Purse = ({ run, ...props }: PurseProps) => {
+  const from = useMemo(() => (seen.seed === run.seed ? seen.money : run.money), [run.seed, run.money]);
   useEffect(() => {
-    purse.current = run.money;
-  }, [run.money]);
+    seen = { seed: run.seed, money: run.money };
+  }, [run.seed, run.money]);
+  return <Money key={run.money} from={from} to={run.money} {...props} />;
+};
+
+function Money({ from, to, wait = 0, className = '' }: Omit<PurseProps, 'run'> & { from: number; to: number }) {
+  // Coins take a moment to get there.
+  const now = useRise(from, to, { wait: to > from ? wait + 0.4 : wait, takes: 0.45 });
+  return (
+    <span className={`${className} ${to > from ? 'pill-up' : to < from ? 'pill-down' : ''}`} style={wait ? { animationDelay: `${wait}s` } : undefined}>
+      {money(now)}
+      {to !== from && <Burst of={to > from ? 'earn' : 'spend'} wait={wait} />}
+    </span>
+  );
+}
+
+export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
   const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled';
   const paused = run.paused > 0;
   return (
@@ -164,9 +208,7 @@ export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
         <YourPhoto run={run} crop="face" />
         <Pips run={run} />
       </div>
-      <span key={run.money} className={`pill pill-money ${change > 0 ? 'pill-up' : change < 0 ? 'pill-down' : ''}`}>
-        {money(run.money)}
-      </span>
+      <Purse run={run} className="pill pill-money" />
       <SoundButton />
     </header>
   );
@@ -212,8 +254,17 @@ export function Sheet({ name, children, className = '' }: { name: string; childr
   );
 }
 
+interface SecretProps {
+  who: string;
+  name: string;
+  children?: ReactNode;
+  /** Seconds before it goes off, and what to call it so it only does that the first time. */
+  wait?: number;
+  once?: string;
+}
+
 /** The moment a hidden trait comes out. */
-export function SecretCard({ who, name, children }: { who: string; name: string; children?: ReactNode }) {
+export function SecretCard({ who, name, children, wait = 0.15, once }: SecretProps) {
   return (
     <div className="secret-card">
       <Picture name="check" size={36} />
@@ -222,12 +273,13 @@ export function SecretCard({ who, name, children }: { who: string; name: string;
         <strong>{name}</strong>
         {children}
       </p>
+      <Burst of="secret" wait={wait} once={once} />
     </div>
   );
 }
 
 /** What's going on in the city and what it does to you. Shorter once the player has read it. */
-export function ConditionCard({ id, here, news }: { id: ActiveCondition['id']; here: boolean; news: boolean }) {
+export function ConditionCard({ id, here, news, children }: { id: ActiveCondition['id']; here: boolean; news: boolean; children?: ReactNode }) {
   const condition = CONDITIONS[id];
   return (
     <article className={`condition condition-${condition.rarity}`}>
@@ -251,6 +303,7 @@ export function ConditionCard({ id, here, news }: { id: ActiveCondition['id']; h
           <p className="condition-away">You don’t go through it on this one.</p>
         )}
       </div>
+      {children}
     </article>
   );
 }

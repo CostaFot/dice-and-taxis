@@ -11,6 +11,7 @@ import './styles/map.css';
 import './styles/app.css';
 import './styles/countdown.css';
 import './styles/you.css';
+import './styles/fx.css';
 import { listen } from './sound/desk.ts';
 import { App } from './ui/App.tsx';
 import { run } from './ui/store.ts';

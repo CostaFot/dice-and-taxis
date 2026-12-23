@@ -11,7 +11,7 @@ const PIPS: Record<number, readonly (readonly [number, number])[]> = {
 };
 
 /** A rounded square with a fluffy edge. */
-const FUR = (() => {
+export const FUR = (() => {
   const half = 15;
   const corner = 6;
   const points: [number, number][] = [];

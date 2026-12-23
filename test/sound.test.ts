@@ -66,6 +66,23 @@ describe('cues', () => {
     }
   });
 
+  it('has something to say as soon as the dice have landed, and only once', () => {
+    const jokes = ['airhorn', 'tada', 'heavens', 'rimshot', 'polite', 'deskBell', 'slide', 'boing', 'whoopee', 'trombone', 'pipe', 'boom'];
+    const rolls = all.flatMap(({ cues }, i) => (names(cues).includes('rattle') ? [i] : []));
+    expect(rolls.length).toBeGreaterThan(15);
+    let turned = 0;
+    for (const i of rolls) {
+      const cues = all[i]?.cues ?? [];
+      const said = cues.filter((cue) => 'play' in cue && jokes.includes(cue.play));
+      expect(said).toHaveLength(1);
+      expect(said[0]?.at).toBeGreaterThan(Math.max(...cues.flatMap((cue) => ('play' in cue && cue !== said[0] ? [cue.at ?? 0] : []))));
+      const result = all.slice(i + 1).find(({ cues: later }) => later.length > 0)?.cues ?? [];
+      if (names(result).some((id) => jokes.includes(id))) turned++;
+    }
+    // Now and then a trait says otherwise.
+    expect(turned / rolls.length).toBeLessThan(0.4);
+  });
+
   it('has a verdict for every journey and a tune for the end of the day', () => {
     for (const { heard } of days) {
       expect(heard.filter(({ cues }) => names(cues).includes('stamp')).length).toBeGreaterThan(0);

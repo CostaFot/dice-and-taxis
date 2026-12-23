@@ -1664,25 +1664,6 @@ strong {
   background: var(--bad);
 }
 
-/* One at a time, so there's a ding for each. The same numbers are in `STARS` in cues.ts. */
-.results-stars .star:not(.star-off) {
-  animation: star 0.34s 0.4s cubic-bezier(0.3, 1.8, 0.5, 1) backwards;
-}
-
-.results-stars .star:nth-child(2) {
-  animation-delay: 0.67s;
-}
-
-.results-stars .star:nth-child(3) {
-  animation-delay: 0.94s;
-}
-
-@keyframes star {
-  from {
-    transform: scale(0);
-  }
-}
-
 .results-stars {
   --star: var(--ink);
   display: flex;
@@ -1892,10 +1873,6 @@ strong {
 
 .sheet-home {
   max-height: 72%;
-}
-
-.sheet-perks {
-  max-height: calc(100% - 64px);
 }
 
 .sheet-home .scroll {

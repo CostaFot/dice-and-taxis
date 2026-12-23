@@ -1,3 +1,4 @@
+import { Air } from '../fx/Burst.tsx';
 import { Booking } from './Booking.tsx';
 import { Brief } from './Brief.tsx';
 import { Boundary, Broken } from './Broken.tsx';
@@ -5,7 +6,7 @@ import { DayOver } from './DayOver.tsx';
 import { Encounter } from './Encounter.tsx';
 import { lightFor } from './format.ts';
 import { Home } from './Home.tsx';
-import { STRIP, useStatusBar } from './hooks.ts';
+import { FIELD, STRIP, useStatusBar } from './hooks.ts';
 import { Results } from './Results.tsx';
 import { Cancelled, Ride } from './Ride.tsx';
 import { type State, useStore } from './store.ts';
@@ -33,8 +34,6 @@ function Screen({ save, run, screen, finished }: State) {
   }
 }
 
-const FIELD = { day: '#ffd60a', dusk: '#ff5a92', night: '#2b0d1f' };
-
 export function App() {
   const state = useStore();
   const { run, screen } = state;
@@ -47,6 +46,7 @@ export function App() {
         <Boundary key={screen}>
           <Screen {...state} />
         </Boundary>
+        <Air />
       </main>
     </div>
   );

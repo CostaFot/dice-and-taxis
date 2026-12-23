@@ -55,7 +55,7 @@ const THROAT: Wave = Array.from({ length: 30 }, (_, i) => 1 / (i + 1));
 const HONK: Wave = Array.from({ length: 30 }, (_, i) => 1 / (i + 1) ** 0.02);
 const COW: Wave = Array.from({ length: 30 }, (_, i) => 1 / (i + 1) ** 1.35);
 
-function goose(k: Kit, t: number, hz: number, loud: number): void {
+export function goose(k: Kit, t: number, hz: number, loud: number): void {
   const seconds = between(0.19, 0.24);
   mouth(k, t, {
     hz: [[0, hz * 0.85], [seconds * 0.2, hz], [seconds * 0.6, hz * 1.1], [seconds, hz * 0.62]],

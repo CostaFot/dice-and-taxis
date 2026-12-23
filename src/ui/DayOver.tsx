@@ -1,15 +1,14 @@
-import { type CSSProperties, useEffect, useState } from 'react';
-import type { Light } from '../art/backdrops.tsx';
-import { Picture } from '../art/icons.tsx';
-import { type Level, levelFor, perkChoices, perksOwed, type Save, scoreRun } from '../game/progress.ts';
+import { type CSSProperties, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
+import { Burst, Salute, setOff } from '../fx/Burst.tsx';
+import { useRise } from '../fx/rise.ts';
+import { type Level, levelFor, perksOwed, type Save, scoreRun } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
-import { BAR, barAt } from '../sound/cues.ts';
-import { hush } from '../sound/desk.ts';
-import { CityStage } from './CityStage.tsx';
-import { count, lightFor } from './format.ts';
+import { BAR } from '../sound/cues.ts';
+import { Boot } from './Boot.tsx';
+import { count } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Corner, Pips, Sheet, SoundButton, YourPhoto } from './parts.tsx';
+import { Pips, Sheet, SoundButton, YourPhoto } from './parts.tsx';
 import { game, now } from './store.ts';
 
 const WORDS = {
@@ -19,26 +18,32 @@ const WORDS = {
   broke: { title: 'You’re out of money', text: 'You walk home. You’re the best driver you’ve had all day.' },
 };
 
+/** The points go up once the confetti's out of the way, or once the band's done if there's one playing. */
+const rise = () => ({ wait: now().sound.on ? BAR.loud : BAR.quiet, takes: BAR.fills });
+
 /** Fills the bar from where it was, one level at a time. */
 function LevelBar({ from, to }: { from: number; to: number }) {
-  const [points, setPoints] = useState(from);
+  const points = useRise(from, to, rise());
+  const level = levelFor(points);
+  const bar = useRef<HTMLDivElement>(null);
+  // Sparks come off the end of it while it's moving.
+  const step = Math.floor(points / Math.max(1, (to - from) / 18));
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setPoints(to);
-      return;
-    }
-    const start = performance.now() + (now().sound.on ? BAR.loud : BAR.quiet) * 1000;
-    let raf = requestAnimationFrame(function step(time) {
-      const share = (time - start) / (BAR.fills * 1000);
-      setPoints(barAt(from, to, share));
-      if (share < 1) raf = requestAnimationFrame(step);
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [from, to]);
-  return <LevelCard level={levelFor(points)} />;
+    if (!bar.current || points === from || points === to) return;
+    const { x, y, width, height } = bar.current.getBoundingClientRect();
+    setOff('grind', { x: x + (width * level.into) / level.cost, y, width: 0, height });
+  }, [step]);
+  return (
+    <LevelCard level={level} bar={bar}>
+      {level.number > levelFor(from).number && <Burst key={level.number} of="level" />}
+    </LevelCard>
+  );
 }
 
-export function LevelCard({ level }: { level: Level }) {
+/** Points, counting up. */
+const Counted = ({ from, to }: { from: number; to: number }) => useRise(from, to, rise());
+
+export function LevelCard({ level, bar, children }: { level: Level; bar?: RefObject<HTMLDivElement | null>; children?: ReactNode }) {
   return (
     <div className="level">
       <p>
@@ -47,45 +52,9 @@ export function LevelCard({ level }: { level: Level }) {
       <p className="small">
         {level.cost - level.into} points to level {level.number + 1}
       </p>
-      <div className="level-bar" style={{ '--share': level.into / level.cost } as CSSProperties} />
+      <div ref={bar} className="level-bar" style={{ '--share': level.into / level.cost } as CSSProperties} />
+      {children}
     </div>
-  );
-}
-
-/** Three to choose from, once for every level gained. */
-export function PerkPicker({ save, light }: { save: Save; light?: Light }) {
-  const owed = perksOwed(save);
-  const level = levelFor(save.points);
-  return (
-    <>
-      <CityStage light={light}>
-        <Corner />
-      </CityStage>
-      <Sheet name={`perks-${owed}`} className="sheet-perks">
-        <div className="scroll">
-          <p className="over">
-            Level {level.number}, {level.name}
-          </p>
-          <h1>Pick a perk</h1>
-          <p className="lead">You keep it for good.{owed > 1 && ` You’ve got ${owed} to pick.`}</p>
-          {perkChoices(save).map((perk) => {
-            const rank = (save.perks[perk.id] ?? 0) + 1;
-            return (
-              <button key={perk.id} type="button" className="perk" onClick={() => game.perk(perk.id)}>
-                <Picture name={perk.id} size={48} />
-                <span>
-                  <strong>
-                    {perk.name}
-                    {perk.ranks > 1 && <small>{`${rank} of ${perk.ranks}`}</small>}
-                  </strong>
-                  {perk.blurb}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </Sheet>
-    </>
   );
 }
 
@@ -95,11 +64,7 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   const words = WORDS[run.ending === 'complete' ? (kept === JOURNEYS ? 'perfect' : 'complete') : (run.ending ?? 'late')];
   const owed = perksOwed(save);
   const [picking, setPicking] = useState(false);
-  if (picking && owed > 0) return <PerkPicker save={save} light={lightFor(run)} />;
-  const pick = () => {
-    hush();
-    setPicking(true);
-  };
+  if (picking && owed > 0) return <Boot save={save} who={run.results.flatMap((result) => result.drivers).at(-1)} />;
   return (
     <>
       <MapStage run={run}>
@@ -115,6 +80,8 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
             <YourPhoto run={run} />
             <div>
               <h1>{words.title}</h1>
+              {run.ending === 'complete' && <Salute of={kept === JOURNEYS ? 'perfect' : 'done'} wait={0.3} once={`${run.seed} over`} />}
+              {run.ending === 'broke' && <Burst of="moth" beside wait={0.6} once={`${run.seed} over`} />}
               <p>{words.text}</p>
             </div>
           </div>
@@ -130,14 +97,16 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
               ))}
               <div className="receipt-total">
                 <dt>{score.total > before.best && before.days > 0 ? 'Your best day yet' : 'Points'}</dt>
-                <dd>{score.total}</dd>
+                <dd>
+                  <Counted from={picking ? score.total : 0} to={score.total} />
+                </dd>
               </div>
             </dl>
           </section>
           <LevelBar from={picking ? save.points : before.points} to={save.points} />
         </div>
         <footer className="actions">
-          <button type="button" className="button" onClick={owed > 0 ? pick : game.start}>
+          <button type="button" className="button" onClick={owed > 0 ? () => setPicking(true) : game.start}>
             {owed > 0 ? 'Pick a perk' : 'Another day'}
           </button>
           <button type="button" className="link center" onClick={game.home}>

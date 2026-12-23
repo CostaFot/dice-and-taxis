@@ -2,6 +2,7 @@ import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
+import { Burst } from '../fx/Burst.tsx';
 import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
 import { mins, money } from './format.ts';
@@ -26,6 +27,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
       <Sheet name={waiting ? 'pickup' : 'ride'}>
         <div className="driving">
           <Portrait id={d.id} mood={waiting ? 'calm' : ride.mood} className="portrait-big" />
+          {waiting && <Burst of="yes" beside wait={0.1} once={`${run.seed} ${run.index} ${run.rode.length} ${d.id}`} />}
           <div className="driving-who">
             <h1>{d.name}</h1>
             <span className="fare">{money(ride.fare - ride.refunded)}</span>
@@ -56,6 +58,7 @@ export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
       <Sheet name="cancelled">
         <div className="scroll">
           <Portrait id={d.id} mood="bad" className="portrait-big" />
+          <Burst of="gone" beside />
           <h1>{d.short} cancelled</h1>
           <p className="small">Reason given</p>
           <Speech className="speech-plain">{d.cancelReason}</Speech>

@@ -1,4 +1,5 @@
 import { DRIVERS } from '../content/drivers.ts';
+import { BOOT } from './boot.ts';
 import { HORNS, says } from './cast.ts';
 import { EFFECTS } from './effects.ts';
 import type { Sound } from './kit.ts';
@@ -14,6 +15,7 @@ const each = <T>(things: Record<string, T>, make: (thing: T) => Sound): Record<s
 /** Every sound there is, by name. For the soundboard and the checks. */
 export const SOUNDS: Record<string, Sound> = {
   ...under('app', EFFECTS),
+  ...under('boot', BOOT),
   ...under('scene', { ...SCENE_SOUNDS, surprise }),
   ...under('news', NEWS_SOUNDS),
   ...under('horn', HORNS),

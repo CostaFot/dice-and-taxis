@@ -6,6 +6,7 @@ import { CLOCK, DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Band, ConditionId, DriverId, Run, SceneId } from '../game/types.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import type { State } from '../ui/store.ts';
+import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
 import { LATE, LOUNGE, RADIO, type Tune } from './tunes.ts';
 
@@ -18,8 +19,12 @@ export type Cue = {
   at?: number;
   /** Or seconds from the end of the one before it. */
   then?: number;
+  /** On top of whatever else is going on, instead of having the floor to itself. */
+  over?: boolean;
 } & (
   | { play: EffectId; n?: number }
+  | { boot: Exclude<BootId, 'opening'>; n?: number }
+  | { opens: Turns }
   | { scene: SceneId }
   | { news: ConditionId }
   | { horn: DriverId }
@@ -29,9 +34,9 @@ export type Cue = {
   | { buzz: number | number[] }
 );
 
-/** Little things that happen on top of whatever else is going on. Anything else gets the floor to itself. */
+/** Little things that are always on top of whatever else is going on. */
 const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo']);
-export const isSmall = (cue: Cue): boolean => 'buzz' in cue || ('play' in cue && SMALL.has(cue.play));
+export const isSmall = (cue: Cue): boolean => 'buzz' in cue || cue.over === true || ('play' in cue && SMALL.has(cue.play));
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
@@ -62,6 +67,12 @@ function minuteCues(was: Run, run: Run): Cue[] {
   return Array.from({ length: blocks }, (_, n) => ({ at: first + gap * n, play: to < from ? 'bad' : 'good', n }));
 }
 
+/** What's gone into the purse or out of it, in time with the coins. */
+function moneyCues(was: Run, run: Run, at = 0): Cue[] {
+  if (run.money > was.money) return [{ at: at + 0.1, play: 'kaching', n: run.money - was.money }];
+  return run.money < was.money ? [{ at, play: 'coin' }] : [];
+}
+
 /* How it went */
 
 const STINGS: Record<Band, readonly EffectId[]> = {
@@ -71,35 +82,33 @@ const STINGS: Record<Band, readonly EffectId[]> = {
   disaster: ['trombone', 'pipe', 'boom'],
 };
 
-/** Goes round instead of picking, so it's never the same joke twice running. */
-const nextOf = <T>(items: readonly T[], turn: number): T => items[turn % items.length] as T;
+const wentWell = (band: Band): boolean => band === 'brilliant' || band === 'fine';
 
-function outcomeCues(run: Run, active: ActiveEncounter): Cue[] {
-  const { outcome, roll, good } = active;
-  if (!outcome) return [];
-  const turn = run.seen.length + run.index + (active.rerolled ? 1 : 0);
-  let sting: EffectId;
-  if (outcome.stranded) sting = 'crash';
-  else if (active.revealed) sting = 'drama';
-  // No dice, no drama.
-  else if (!roll) sting = good ? 'deskBell' : 'gulp';
-  else {
-    const went = roll.band === 'brilliant' || roll.band === 'fine';
-    // A trait can turn it round, and then the dice are the last thing to go by.
-    const band: Band = went === good ? roll.band : good ? 'fine' : 'rough';
-    sting = nextOf(STINGS[band], turn);
-  }
-  const cues: Cue[] = [{ play: sting }];
-  const change = (outcome.money ?? 0) + (outcome.refund ?? 0);
-  if (change > 0) cues.push({ then: -0.35, play: 'kaching', n: Math.max(4, outcome.money ?? 6) });
-  else if (change < 0) cues.push({ then: -0.2, play: 'coin' });
-  if (!good) cues.push({ at: 0, buzz: outcome.stranded || roll?.band === 'disaster' ? [90, 60, 160] : 70 });
-  return cues;
+/** Goes round instead of picking, so it's never the same joke twice running. */
+function sting(run: Run, active: ActiveEncounter, band: Band): Cue {
+  const jokes = STINGS[band];
+  return { play: jokes[(run.seen.length + run.index + (active.rerolled ? 1 : 0)) % jokes.length] as EffectId };
 }
 
-/** The dice land, then everything that's added to them lands, one rung at a time. */
-function rollCues(active: ActiveEncounter): Cue[] {
-  const steps = active.roll?.steps ?? [];
+/** Whatever the dice haven't said already. */
+function outcomeCues(run: Run, active: ActiveEncounter): Cue[] {
+  const { outcome, roll, good, revealed } = active;
+  if (!outcome) return [];
+  if (outcome.stranded) return [{ play: 'crash' }, { at: 0, buzz: [90, 60, 160] }];
+  // The dice had it wrong, because of something about the driver.
+  const turned = roll !== null && wentWell(roll.band) !== good;
+  const cues: Cue[] = good || (roll && !turned) ? [] : [{ at: 0, buzz: 70 }];
+  if (revealed) return [{ play: 'drama' }, ...cues];
+  // No dice, no drama.
+  if (!roll) return [{ play: good ? 'deskBell' : 'gulp' }, ...cues];
+  return turned ? [sting(run, active, good ? 'fine' : 'rough'), ...cues] : [];
+}
+
+/** The dice land, then everything that's added to them lands, one rung at a time, and then you know. */
+function rollCues(run: Run, active: ActiveEncounter): Cue[] {
+  if (!active.roll) return [];
+  const { steps, band } = active.roll;
+  const known = DICE.tumbling + DICE.step * steps.length;
   let ups = 0;
   let downs = 0;
   return [
@@ -108,6 +117,8 @@ function rollCues(active: ActiveEncounter): Cue[] {
     { at: DICE.tumbling, play: 'clack' },
     { at: DICE.tumbling, buzz: 25 },
     ...steps.map(({ value }, i): Cue => ({ at: DICE.tumbling + DICE.step * (i + 1), ...(value > 0 ? { play: 'good', n: ups++ } : { play: 'bad', n: downs++ }) })),
+    { ...sting(run, active, band), at: known + 0.05 },
+    ...(wentWell(band) ? [] : [{ at: known, buzz: band === 'disaster' ? [90, 60, 160] : 70 }]),
   ];
 }
 
@@ -116,11 +127,10 @@ function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
   const who = run.ride?.driver;
   if (!before && who) return [{ play: 'scratch' }, { then: -0.1, scene: encounterById(active.id).scene }, { then: -0.25, who, says: active.says }];
   if (!before || before.stage === active.stage) return [];
-  if (active.stage === 'result') return outcomeCues(run, active);
-  if (active.stage === 'rolling') {
-    const extra: Cue[] = run.money < was.money ? [{ play: 'coin' }] : [];
-    return [...(before.stage === 'result' ? [{ play: 'shout' } satisfies Cue] : extra), ...rollCues(active)];
-  }
+  // Some of the choices cost money.
+  const paid = moneyCues(was, run);
+  if (active.stage === 'result') return [...paid, ...outcomeCues(run, active)];
+  if (active.stage === 'rolling') return [...(before.stage === 'result' ? [{ play: 'shout' } satisfies Cue] : paid), ...rollCues(run, active)];
   return [];
 }
 
@@ -171,23 +181,28 @@ function drivingCues(was: Run, run: Run): Cue[] {
 
 const newsFor = (run: Run): Cue[] => run.conditions.filter(({ since }) => since === run.index).map(({ id }) => ({ then: 0.1, news: id }));
 
-function resultCues(run: Run): Cue[] {
+function resultCues(was: Run, run: Run): Cue[] {
   const result = run.results.at(-1);
   if (!result) return [];
-  const cues: Cue[] = [{ play: 'stamp' }, { at: 0, buzz: 40 }];
+  const cues: Cue[] = [{ at: STAMP, play: 'stamp' }, { at: STAMP, buzz: 40 }];
   for (let n = 0; n < result.stars; n++) cues.push({ at: STARS.first + STARS.gap * n, play: 'star', n });
-  if (result.onTime) cues.push({ then: -0.35, play: 'kaching', n: 9 });
-  else if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' });
+  cues.push(...moneyCues(was, run, PAID));
+  // What they'd been hiding all day.
+  if (result.onTime) return result.learned ? [...cues, { at: LEARNED, play: 'drama' }] : cues;
+  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' });
   else if (result.missed === 'broke') cues.push({ then: 0.2, play: 'coin' }, { then: -0.4, play: 'violin' });
   else cues.push({ then: 0.25, play: 'crickets' }, { then: -0.9, play: 'cough' });
   return cues;
 }
 
-/** When each star on the results screen turns up. The styles have the same numbers. */
-export const STARS = { first: 0.45, gap: 0.27 };
+/** When everything on the results screen lands. `Results.tsx` has the same numbers, or near enough. */
+const STAMP = 0.1;
+const STARS = { first: 0.62, gap: 0.24 };
+const PAID = 1.2;
+const LEARNED = 1.6;
 
 /** Seconds before the level bar starts filling, and how long it takes. With the sound on it waits for the band. */
-export const BAR = { quiet: 0.5, loud: 2.8, fills: 1.4 };
+export const BAR = { quiet: 0.8, loud: 2.8, fills: 1.6 };
 
 /** Points on the bar at a moment, from 0 when it starts to 1 when it's done. */
 export const barAt = (from: number, to: number, share: number): number => Math.round(from + (to - from) * (1 - (1 - clamp(share, 0, 1)) ** 3));
@@ -222,8 +237,6 @@ function overCues({ finished, save }: State): Cue[] {
 export function cuesFor(before: State, after: State): Cue[] {
   if (after.screen === 'broken') return before.screen === 'broken' ? [] : [{ play: 'broken' }];
   if (after.screen === 'over' && before.screen !== 'over') return overCues(after);
-  const perks = (state: State) => Object.values(state.save.perks).reduce((sum, rank) => sum + (rank ?? 0), 0);
-  if (perks(after) > perks(before)) return [{ play: 'power' }];
   if (after.save.you && after.save.you !== before.save.you) return [{ play: 'photo' }];
 
   const { run } = after;
@@ -250,12 +263,12 @@ export function cuesFor(before: State, after: State): Cue[] {
       return run.ride ? [{ play: 'hangUp' }, { then: 0.05, who: run.ride.driver, says: driver(run.ride.driver).cancelReason }] : [];
     case 'ride':
       if (!run.ride) return [];
-      if (was.phase === 'encounter') return [...minuteCues(was, run), { then: -0.2, who: run.ride.driver, says: run.ride.says }];
+      if (was.phase === 'encounter') return [...moneyCues(was, run), ...minuteCues(was, run), { then: -0.2, who: run.ride.driver, says: run.ride.says }];
       return [{ play: 'cardoor' }, { at: 0, buzz: 40 }, { then: 0.05, play: 'engineStart' }, { then: -0.4, who: run.ride.driver, says: run.ride.says }];
     case 'encounter':
       return run.encounter ? encounterCues(was, run, run.encounter) : [];
     case 'results':
-      return resultCues(run);
+      return resultCues(was, run);
     default:
       return [];
   }
