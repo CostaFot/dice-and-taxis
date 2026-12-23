@@ -74,9 +74,12 @@ pull request (Costa, 23 December 2026).
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
-    `cast.ts` and `speech.ts` how the drivers talk, `tunes.ts` the hold music and every car radio.
+    `boot.ts` the boot with the perks in it, `cast.ts` and `speech.ts` how the drivers talk,
+    `tunes.ts` the hold music and every car radio.
   - `cues.ts` decides what to play by comparing the game now with a moment ago, and `desk.ts` plays
-    it. The rules don't know there's any sound, and nothing else in the app should make any.
+    it. The rules don't know there's any sound. Something they can't see happen, like the boot
+    opening, asks for its own with `play` from `desk.ts`.
+  - What lands on the screen lands in `cues.ts` as well. Move one and move the other.
 - `scripts/`: the bots and the simulator, and the checks that look at the screens and listen to the
   sounds.
 

@@ -73,6 +73,13 @@
   gap: 6px;
 }
 
+/* Level with the buttons in the corner, so the big words start below them. */
+.boot-words .over {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+}
+
 .boot-opening .boot-words,
 .boot-opening .actions {
   visibility: hidden;

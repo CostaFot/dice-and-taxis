@@ -126,8 +126,11 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   empties, and the last three minutes are In the Hall of the Mountain King, getting faster. Then a
   cuckoo clock, and the hold music comes back as if nothing had happened. Every driver has their own
   radio, which you hear coming. With the music off there's a clock ticking.
+- **You hear it when you see it.** The verdict on the dice is there as they land, not when the words
+  turn up, and the till rings when the coins reach the purse. The boot is one tune from the lid to
+  the last picture: a ding for each one that stops, each higher than the one before, and a ta-da.
 - **Phones that can buzz do, on a few things only:** a yes, a no, the dice landing, a bad result, a
-  level. The mute leaves that alone, and reduced motion turns it off. iPhones don't let a page buzz.
+  level, the boot. The mute leaves that alone, and reduced motion turns it off. iPhones don't let a page buzz.
 
 ## How hard it is
 
