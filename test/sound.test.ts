@@ -227,7 +227,7 @@ describe('sounds', () => {
     for (const d of DRIVERS) {
       const { facts = [], talent } = DOSSIERS[d.id] ?? {};
       const slips = [...facts, ...(talent ? [talent] : [])].map(({ says }) => says);
-      for (const line of [d.quote, d.cancelReason, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says), ...slips]) {
+      for (const line of [d.quote, d.cancelReason, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says), ...Object.values(d.saysAt ?? {}), ...slips]) {
         expect(phones(line).length, line).toBeGreaterThan(1);
       }
     }

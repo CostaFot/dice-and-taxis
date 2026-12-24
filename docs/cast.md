@@ -128,7 +128,7 @@ than starting a new one.
   her a new hobby.
 - **Music:** a comfortable tune that's always on its way to the obvious last note, and always leaves by a
   different one. It never hurries.
-- **Not settled:** who she drove for.
+- **Not settled:** who she drove for. They had a plan, and it had sandwiches in it.
 
 ### Kev Pickett
 
@@ -159,9 +159,11 @@ than starting a new one.
 - **Laughs at:** maps. Never at anybody who isn't believed.
 - **Pleased:** grimly. “I've been saying this for years.”
 - **When it goes wrong:** he did say. “See? That's how they do it.”
-- **Caught out:** not seen yet. He's never noticed being wrong.
+- **Caught out:** “She could do better than Clive. That's all I'm saying.” It's a radio soap, and he'd never
+  admit to it.
 - **Means it:** all of it, all the time.
-- **People:** he's met the man who drew the map, and he knows who told you to ask.
+- **People:** he's met the man who drew the map, and he knows who told you to ask. The only one he trusts is
+  Steve.
 - **Secret:** who drew the map, and who rings him on a Friday. He's also in somebody else's dossier, with no
   name on him.
 - **Music:** low, close together, and going round and round one note without ever playing it. It stops when
@@ -203,7 +205,7 @@ than starting a new one.
 - **Caught out:** only ever about money, and he gets out of it by sounding wise. “Money's not everything.
   Trust me.”
 - **Means it:** he likes the company. He'd do this for nothing, and he's very nearly said so.
-- **People:** he's never mentioned anybody. Dr Voss once took a spoon out of him.
+- **People:** everybody, by what they were eating. Dr Voss once took a spoon out of him.
 - **Secret:** what he spent the money on.
 - **Music:** an easy, friendly phrase that stops halfway for as long as it likes, and then finishes what it
   was saying. The last chord's far more expensive than the others.
@@ -220,7 +222,7 @@ than starting a new one.
 - **Pleased:** “Gorgeous. One more.” There's always one more.
 - **When it goes wrong:** “I'll crop that out.”
 - **Caught out:** “Nobody saw. I checked.”
-- **Means it:** not seen yet.
+- **Means it:** “Finally, darling. Finally.” Somebody had said something nice about her. It was her spleen.
 - **People:** a duke who once ate a normal sandwich, and a duck. “Quite a famous one.” Mr Vesper, who won't
   keep still.
 - **Secret:** what's hanging in the gallery.
@@ -259,7 +261,7 @@ than starting a new one.
 - **Pleased:** “Good result for the taxi community.”
 - **When it goes wrong:** “That's coming out of the budget. My budget. At home.”
 - **Caught out:** he corrects himself, which is worse. “Affirmative. I mean yes, mate.”
-- **Means it:** not seen yet. He might have to clear it with somebody.
+- **Means it:** “Negative. I've got a fare.” He likes the driving, and people are pleased to see him.
 - **People:** Linda, who's an officer, and who he's never seen before. A wife, “who exists”. Doris, who's been
   a great support.
 - **Secret:** what's happened to the case. He's never worked out who he's after, and nobody tells him.
@@ -280,7 +282,8 @@ than starting a new one.
 - **When it goes wrong:** “I feel awful. Take some money.”
 - **Caught out:** “I'm not crying. It's sweat, from my eyes.”
 - **Means it:** nearly always. “I was world champion twice. It's very lonely.”
-- **People:** nobody by name. There was a small dog, and she needed a minute.
+- **People:** anybody who's ever been kind to her, and she's kept count. A small dog, who she needed a minute
+  over.
 - **Secret:** how she lost her last fight.
 - **Music:** very low and very soft: something big, being careful. A few notes a long way apart, and each
   one's put down as if it might break.
@@ -338,7 +341,7 @@ without it.
 - **When it goes wrong:** “Recalculating. Everything.”
 - **Caught out:** “That was a feature.”
 - **Means it:** by accident, in passing. “I can see in every direction. I'd rather not.”
-- **People:** it's mostly only read about them. There's Norman, who it records.
+- **People:** Doris, who said “good boy” once. Norman, who it records. It's mostly only read about the rest.
 - **Secret:** why it records Norman.
 - **Music:** every note's exactly as long and as loud as the last, except for one that comes out warm. Next
   time round it's been corrected, and it's happened to a different one.
@@ -356,8 +359,8 @@ without it.
 - **When it goes wrong:** “We'll laugh about this in a century.”
 - **Caught out:** he answers before anybody's asked. “Is that garlic? No. Good. No reason.”
 - **Means it:** “I felt almost alive.” Everybody can see what he is. He's never said the word himself.
-- **People:** Sister Bernadette, on Thursdays, for cards. Dr Voss, who wrote him a reference. Nobody else he's
-  mentioned is still about.
+- **People:** Sister Bernadette, on Thursdays, for cards. Dr Voss, who wrote him a reference. Nobody from
+  before is still about, except whatever's in the harbour. It's grown.
 - **Secret:** why he drives a taxi.
 - **Music:** an old-fashioned, courteous phrase that takes the long way round between two notes right next to
   each other. He isn't sinister, and nor is it.

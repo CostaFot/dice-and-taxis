@@ -670,6 +670,8 @@ export interface Driver {
   idle: readonly string[];
   /** What they say when an encounter with this tag starts. */
   says: Partial<Record<Tag, string>> & { default: string };
+  /** The same at one encounter in particular, by its id, when the line for its tag wouldn't make sense there. */
+  saysAt?: Readonly<Record<string, string>>;
   good: readonly string[];
   bad: readonly string[];
   cancelReason: string;

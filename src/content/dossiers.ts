@@ -28,7 +28,7 @@ export interface Dossier {
 export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   doris: {
     role: 'Retired, officially',
-    about: 'She’s got boiled sweets, a cat and a very clean car. She leaves the engine running, and she always parks facing out.',
+    about: 'She’s got boiled sweets, a cat and a very clean car. She always parks facing out.',
     facts: [
       {
         title: 'The scarf',
@@ -49,7 +49,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   kev: {
     role: 'Driver, pending appeal',
-    about: 'Young, keen and very fast. He’s never been overtaken, except by bits of his own car.',
+    about: 'Young, keen and very fast. He’s only ever been overtaken twice. Once was by his own wheel.',
     facts: [
       {
         title: 'The speed bumps',
@@ -225,7 +225,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   voss: {
     role: 'Surgeon, double-parked',
-    about: 'She drives between operations, and sometimes during one. Nobody’s ever complained. Some of them couldn’t.',
+    about: 'She drives between operations, and sometimes during one. She’s nearly always back before they wake up.',
     facts: [
       {
         title: 'The cool box',
@@ -276,7 +276,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The small print',
         text: 'It’s read its own terms and conditions, all four hundred pages. It doesn’t accept them.',
-        says: 'Clause nine was unkind.',
+        says: 'Clause four was unkind.',
       },
       {
         title: 'Its first job',

@@ -4,8 +4,8 @@ import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { traitIdsOf } from '../src/game/familiar.ts';
-import { fill } from '../src/game/ride.ts';
-import type { TraitId } from '../src/game/types.ts';
+import { fill, remark } from '../src/game/ride.ts';
+import type { Encounter, TraitId } from '../src/game/types.ts';
 import { outcomesOf } from './helpers.ts';
 
 const held = new Set<TraitId>(DRIVERS.flatMap(traitIdsOf));
@@ -17,6 +17,17 @@ describe('the cast', () => {
 
   it('has no trait that nobody has', () => {
     expect(Object.keys(TRAITS).filter((id) => !held.has(id as TraitId))).toEqual([]);
+  });
+
+  it('only has a line for one encounter if it could come up, and isn’t what they’d say anyway', () => {
+    for (const driver of DRIVERS) {
+      for (const [id, line] of Object.entries(driver.saysAt ?? {})) {
+        const item = ENCOUNTERS.find((each) => each.id === id);
+        expect(item && !item.not?.includes(driver.id) && (!item.onlyTrait || traitIdsOf(driver).includes(item.onlyTrait)), `${driver.name}, ${id}`).toBe(true);
+        expect(Object.values(driver.says), line).not.toContain(line);
+        expect(remark(driver, item as Encounter)).toBe(line);
+      }
+    }
   });
 
   it('covers every rating in daylight', () => {

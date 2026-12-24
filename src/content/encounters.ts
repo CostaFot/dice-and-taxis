@@ -642,7 +642,7 @@ const list: readonly Encounter[] = [
       { label: 'Draw the line' },
       {
         label: 'Say it’s fine as it is',
-        certain: { text: 'They look at it for a long time. They decide to decide on Thursday.', news: 'Gangs agree to agree on Thursday', minutes: 4 },
+        certain: { text: 'They look at it for a long time. They decide to decide on Monday.', news: 'Gangs agree to agree on Monday', minutes: 4 },
       },
     ],
     outcomes: {
@@ -838,7 +838,7 @@ const list: readonly Encounter[] = [
         trait: 'lunch',
         choice: 0,
         good: true,
-        outcome: { text: 'It’s Barry’s lunch. He’s been looking for it since Thursday. He’s so happy he halves the fare.', news: 'Missing lunch found safe', refund: 0.5 },
+        outcome: { text: 'It’s Barry’s lunch. He’s been looking for it since Sunday. He’s so happy he halves the fare.', news: 'Missing lunch found safe', refund: 0.5 },
       },
       {
         trait: 'onCall',

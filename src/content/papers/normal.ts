@@ -550,8 +550,8 @@ const COVERS: Covers = {
     ['Mr Normal offers an opinion', 'The briefcase is evidence, he said, speaking as a taxi driver. One so rarely hears from experts.'],
   ],
   'Missing lunch found safe': [
-    ['Found! The lunch lost since Thursday!', 'Barry Crumb looked EVERYWHERE. It was on his own BACK SEAT. It was still WARM. We have QUESTIONS.'],
-    ['Mr Crumb reunited with lunch', 'It had been missing since Thursday, and he was so happy that he halved the fare. One is not made of stone.'],
+    ['Found! The lunch lost since Sunday!', 'Barry Crumb looked EVERYWHERE. It was on his own BACK SEAT. It was still WARM. We have QUESTIONS.'],
+    ['Mr Crumb reunited with lunch', 'It had been missing since Sunday, and he was so happy that he halved the fare. One is not made of stone.'],
   ],
   'Lost kidney was on back seat': [
     ['Who leaves a kidney in a cab?', 'Dr Lena Voss had looked EVERYWHERE for it. It’s got an OWNER, that! Check under the SEATS, people!'],
@@ -1211,9 +1211,9 @@ const COVERS: Covers = {
   ],
 
   /* A map in the road */
-  'Gangs agree to agree on Thursday': [
-    ['City’s fate to be decided Thursday!', 'Two gangs are sharing it OUT. On a MAP. In the ROAD. They’ll decide on THURSDAY. Who’s asking US? NOBODY!'],
-    ['No decision about the city till Thursday', 'Two gangs looked at a map for a long time, and then put it off. They would do very well on a committee.'],
+  'Gangs agree to agree on Monday': [
+    ['City’s fate to be decided Monday!', 'Two gangs are sharing it OUT. On a MAP. In the ROAD. They’ll decide on MONDAY. Who’s asking US? NOBODY!'],
+    ['No decision about the city till Monday', 'Two gangs looked at a map for a long time, and then put it off. They would do very well on a committee.'],
   ],
   'Gang border goes through mum’s kitchen': [
     ['Passenger cuts mum’s kitchen in half!', 'One LINE on a MAP and it went through BOTH gangs’ mums’ KITCHENS! They had to ring HOME! Who gets the KETTLE?'],
@@ -1472,6 +1472,380 @@ const COVERS: Covers = {
     ['Coat triumphs at the End of the Pier', 'It understudied the passenger, and was given four stars. The lining, one hears, was very moving.'],
   ],
 
+  /* A café in the road */
+  'Taxi driver has the specials': [
+    ['Cabbie has lunch in middle of road!', 'Barry Crumb asked about the SPECIALS. He’s got a NAPKIN in! There’s a PASSENGER, Barry! What are THEY having?'],
+    ['Mr Crumb is seated', 'He read the menu, asked about the specials and put in a napkin. He was the only person on that road who knew how to behave.'],
+  ],
+  'Table six not alone': [
+    ['Telly star caught at table six! With who?', 'Gloria Flash SOLD the picture before they’d got the BILL. She didn’t ring US! Who WAS it, Gloria? Who was the OTHER one?'],
+    ['Table six has company', 'It was somebody from television, with somebody else. Gloria Flash had sold it before the bill came. One always asks for table nine.'],
+  ],
+  'Taxi stops for very small coffee': [
+    ['Taxi held up by tiny coffee!', 'We’ve seen bigger THIMBLES! And nobody moved the TABLE till it was drunk! How long does a sip TAKE? Bring back MUGS!'],
+    ['A very small coffee is taken', 'The table was moved afterwards, so that the taxi could go. One wishes that all evenings had such a clear end.'],
+  ],
+  'Second date continues on taxi': [
+    ['They’re on a date! They’re on a taxi!', 'A couple, a CANDLE and a TABLECLOTH, all on the one CAB! It’s going WELL! They won’t get OFF! Who pays the FARE?'],
+    ['A second date goes rather well', 'It is being held on a taxi, with a cloth and a candle, and they would like to stay. One hopes that the car is asked to the wedding.'],
+  ],
+  'Taxi moves soup': [
+    ['Taxi interferes with soup!', 'Somebody was EATING that! It took a few GOES to put it back! First they took our BUS LANE. Now it’s the SOUP!'],
+    ['Soup is moved, and moved back', 'It took the taxi several attempts to return it. In a good house one’s soup is moved only once, and by somebody who is not a car.'],
+  ],
+  'Drinkers lift glasses for taxi': [
+    ['They raised their glasses! To a taxi!', 'A whole CAFÉ lifted its drinks to let one UNDER. That’s how it STARTS! Next they’ll want a STATUE!'],
+    ['A toast, of a kind', 'A taxi passed beneath the glasses of a whole café. One’s brother-in-law has never got under a drink without spilling it.'],
+  ],
+  'Waiter guides taxi to safety': [
+    ['Give that waiter the whole city!', 'He RAN in front with his TRAY up! He used to do AIRPORTS! So who’s doing the airports NOW? LOOK UP! EVERYBODY LOOK UP!'],
+    ['A waiter sees them out', 'He ran ahead with his tray raised, having once done the same for aeroplanes. One is usually just handed one’s coat.'],
+  ],
+
+  /* Two men and some leaves */
+  'Leaf blowers get kick drum': [
+    ['It was a racket! Now it’s got drums!', 'DJ Handbrake heard two LEAF BLOWERS and said they needed a KICK DRUM. Now people are DANCING. To GARDENING!'],
+    ['DJ Handbrake improves the leaf blowers', 'He felt that they lacked a drum, and gave them one. Everybody left dancing. One’s own gardener is not to see this.'],
+  ],
+  'Leaf blowers still level': [
+    ['Leaf war! Still nil-nil! Since October!', 'One man blows them THERE. One man blows them BACK. Who’s the REFEREE? Take it to PENALTIES!'],
+    ['No change in the leaves', 'Two men have been blowing them at each other since October, and it is level. Several good marriages work in the same way.'],
+  ],
+  'Leaves find home in taxi': [
+    ['Leaf war over! They put them in a taxi!', 'Two men who NEVER agree finally AGREED. The leaves go in the CAB! It’s the first good USE anybody’s found for one!'],
+    ['The leaves are found a home', 'Two men who could not agree about them have agreed upon the taxi. One’s family settled the matter of an aunt in just that way.'],
+  ],
+  'Supervisor found in leaves': [
+    ['Found! The man in charge! Under leaves!', 'TWO men blow them about. The SUPERVISOR’S asleep in the PILE! So THAT’S where they keep them! Check ALL the piles!'],
+    ['Gentleman discovered beneath leaves', 'He was asleep, and is the supervisor. One has always said that good management should not be noticed.'],
+  ],
+  'Leaf truce lasts four seconds': [
+    ['Four seconds of peace! It was beautiful!', 'The leaf men STOPPED. They NODDED. A taxi went by and they were at it AGAIN. Who’s got the FOOTAGE? Play it SLOWLY!'],
+    ['Hostilities are paused', 'Two men with leaf blowers stopped for the taxi, nodded to each other and began again. One’s family does the same for photographs.'],
+  ],
+  'Taxi powered by leaf blowers': [
+    ['Taxi goes up hill on leaf power!', 'TWO men with BLOWERS and it’s never gone so FAST! So what’s the ENGINE for? Who’s been selling us ENGINES?'],
+    ['A taxi is helped up the hill', 'Two leaf blowers got behind it, and it has never gone so well. A little encouragement is all that most of us require.'],
+  ],
+
+  /* A snowman with a clipboard */
+  'Snowman given friend': [
+    ['Now there’s two of them! Tiny built another!', 'A SNOWMAN blocked the road. Tiny Morwenna got OUT and made it a FRIEND. That’s LOVELY! That’s also TWO SNOWMEN!'],
+    ['A snowman is introduced to somebody', 'Tiny Morwenna could not drive through it, so she got out and built it company. So few hostesses take the trouble.'],
+  ],
+  'Snowman survives taxi': [
+    ['Kev loses to a snowman!', 'Kev Pickett went at it SIDEWAYS, at SIXTY. It’s STILL THERE! It never MOVED! Who BUILT that? Get them on the BRIDGE!'],
+    ['Kev Pickett goes round a snowman', 'He did it sideways, at sixty, and is now facing it from the other side. It is the longest that he has looked at anybody.'],
+  ],
+  'Passenger reasons with snowman': [
+    ['Passenger waits for snowman to move!', 'They gave it a WHILE. It’s SNOW! It’s not going ANYWHERE! Not till MARCH! Who raised everybody to be so POLITE?'],
+    ['A snowman is given every chance', 'The passenger allowed it a while to move, which was only fair. One has had colder replies from people with a pulse.'],
+  ],
+  'Bollard found in snowman': [
+    ['It’s a trap! There’s a bollard in it!', 'The taxi hit a SNOWMAN and the snowman WON! Who puts a BOLLARD in a snowman? CHILDREN? Check ALL the snowmen! NOW!'],
+    ['Snowman found to have backbone', 'There was a bollard inside it, as the front of the taxi now knows. One should always find out what a person is built on.'],
+  ],
+  'Thirty children want a word': [
+    ['Thirty kids! All of them armed! With snow!', 'They BUILT that snowman, and they want a WORD with a taxi. It’s a MOB! It’s a mob with a BEDTIME! Where are the POLICE?'],
+    ['The sculptors wish to speak', 'There are thirty of them, and each has brought snow. One has met whole academies with less to say.'],
+  ],
+  'Snowman waves taxi through': [
+    ['Snowman better than traffic police!', 'It’s got a HI-VIS. It’s got a CLIPBOARD. It waved a taxi THROUGH! They SAY it was the wind. Give that wind a WHISTLE!'],
+    ['Waved through by a snowman', 'It may have been the wind. One has been waved at by royalty, and wondered the same.'],
+  ],
+  'Snowman knows which road is gritted': [
+    ['One road gritted! And a snowman told us!', 'Not the COUNCIL! Not a SIGN! A SNOWMAN! It POINTED! Make it MAYOR! Do it before it MELTS!'],
+    ['A snowman gives directions', 'It pointed out the only road that had been gritted. One is not often helped by somebody with so much to lose.'],
+  ],
+
+  /* A pigeon with a lot to get through */
+  'Man asks pigeons one question': [
+    ['Where are the baby ones? Norman asked!', 'Norman Flatley put it to a whole SQUARE of pigeons. In nine seconds they’d GONE. ALL of them! What are they HIDING?'],
+    ['A question clears the square', 'Norman Flatley had asked the pigeons where they keep the young ones. It is not a thing one asks at a conference.'],
+  ],
+  'Woman asks pigeon question': [
+    ['Tiny picks up pigeon! Asks it a question!', 'Tiny Morwenna CARRIED him to the pavement in BOTH HANDS. Then she put her hand UP. So what was the ANSWER? We’re HOOKED!'],
+    ['A pigeon takes a question from the floor', 'Tiny Morwenna had first carried him to the pavement, in both hands. One has wanted to do it to a great many after-dinner speakers.'],
+  ],
+  'Pigeon makes good points on bread': [
+    ['Pigeon talks sense! About bread!', 'He stood on a TAXI and he said what we’re ALL THINKING! There’s a SECOND HALF! What’s it ABOUT? Is it about CRUSTS?'],
+    ['An address, upon bread', 'The speaker was a pigeon, and he made some good points. There was a second half. There is always a second half.'],
+  ],
+  'Four thousand pigeons join taxi': [
+    ['Four thousand fare dodgers!', 'They ALL went with the taxi! He’s STILL TALKING! He hasn’t even NOTICED! Four THOUSAND pigeons! Who’s going to wipe that DOWN?'],
+    ['The conference moves to a taxi', 'All four thousand pigeons went along with it, and the speaker never noticed. One has had a luncheon get away from one like that.'],
+  ],
+  'Pigeon starts again from beginning': [
+    ['Pigeon starts his speech again! From the top!', 'Some of the others landed LATE. So he went BACK to the BEGINNING! With a TAXI waiting! Shut the DOORS! Where are the DOORS?'],
+    ['The speaker kindly begins again', 'He is a pigeon, and it was for those who had only just landed. One had never been so glad of a hat.'],
+  ],
+  'Pigeons clap, leave': [
+    ['He finished on time! A pigeon managed it!', 'It was a SPEECH and it ENDED. They CLAPPED and they WENT. When did the COUNCIL last do that? MAKE him do the BUDGET!'],
+    ['Warm applause, and then nobody', 'The pigeons clapped, and were gone. With pigeons it comes to the same thing. One has often suspected it of the theatre.'],
+  ],
+  'Pigeons clear road': [
+    ['Pigeons clear road! It took one second!', 'They flew down it and EVERYTHING got out of the way. We’ve got a whole DEPARTMENT for that! SACK it! Buy SEED!'],
+    ['A taxi is given an escort', 'The pigeons went ahead of it, all together, and the road was cleared. One has enquired what they charge for weddings.'],
+  ],
+
+  /* The school gates */
+  'Forty parents know this woman': [
+    ['Forty cars! One Doris! They moved!', 'Doris Pickett taught most of them to SWIM. Now they do as they’re TOLD. Forty grown ADULTS! What did she DO in that POOL?'],
+    ['Doris Pickett is known at the gates', 'She had taught most of the parents to swim, and they moved for her. One does not forget who once held up one’s chin.'],
+  ],
+  'Cars park in order of size': [
+    ['One whistle! Forty cars! In size order!', 'Brenda Stopwatch blew it ONCE. We’ve had TRAFFIC LIGHTS for years! What have THEY ever put in order? Give HER the lights!'],
+    ['The cars are arranged by size', 'Brenda Stopwatch blew a whistle, and all forty saw to it themselves. One has attempted it with nephews.'],
+  ],
+  'Forty children cross by name': [
+    ['Forty kids cross! One! At! A! Time!', 'By NAME! The lollipop lady went through ALL of them while a TAXI sat there! GOOD! Do it AGAIN! Do it BACKWARDS!'],
+    ['Forty children are announced', 'The lollipop lady had each of them cross by name, while the taxi waited. One has been to balls where it was done worse.'],
+  ],
+  'Passenger given child with recorder': [
+    ['Passenger given a boy! He’s got a recorder!', 'He’s called OLIVER. He knows MOST of a song. MOST of it! So it never ENDS! In a TAXI! We have LAWS in this city!'],
+    ['A small musician is placed in a taxi', 'He is called Oliver, and he knows most of a song on the recorder. One supports an orchestra on the same terms.'],
+  ],
+  'Committee meets on taxi': [
+    ['They’re having a meeting! On a bonnet!', 'It’s about CAKE! And the PASSENGER’S on the committee! Since WHEN? Who VOTED? What KIND of cake?'],
+    ['The passenger joins a committee', 'It met there and then, upon the bonnet of the taxi, to discuss cake. One has lost friends over cake.'],
+  ],
+  'Child was going anyway': [
+    ['Passenger points at a kid! Any kid!', 'The lollipop lady asked which was THEIRS and they PICKED one! It was going in ANYWAY! What if they’d picked a TEACHER?'],
+    ['The passenger chooses a child', 'They were asked which was theirs, and pointed. It was going in already. The best decisions have been made before one arrives.'],
+  ],
+  'Lollipop lady stops whole road': [
+    ['One lollipop! Whole road stops!', 'Nobody ARGUED with it! It’s a STICK! With a CIRCLE on! We’ve got a whole ARMY! Has it got even ONE of those?'],
+    ['The road is held for two', 'The lollipop lady stopped it for the passenger and a child, who was waved off. One felt that there ought to have been a band.'],
+  ],
+
+  /* A pothole with a lamp in it */
+  'Surgeon closes pothole': [
+    ['Doc shuts pothole! That’s all it took!', 'Dr Lena Voss looked IN. She said “It’ll need closing.” She CLOSED it! NOBODY told us that was ALLOWED! Now do the REST!'],
+    ['Dr Voss closes a pothole', 'She looked into it for a while, and said that it would need closing. It is so restful to be at somebody else’s appointment.'],
+  ],
+  'Pothole has character, says agent': [
+    ['They’re selling a hole! In the road!', '“COMPACT”, he says! “CHARACTER”, he says! Then we ask about the DAMP and he goes QUIET! It’s a HOLE! It’s all DAMP!'],
+    ['A compact property, with character', 'It is a hole in the road. The agent would not be drawn on the damp. One was told the same about a house in the country.'],
+  ],
+  'Pothole now comes with taxi': [
+    ['Taxi falls in hole! Price goes up!', 'It “comes with a CAR” now! And they’ve told the passenger to wait OUTSIDE! Outside WHAT? It’s a HOLE!'],
+    ['A motor car is included', 'The taxi is in the pothole, and the agent has raised the price. It is always the furnishings that sell a room.'],
+  ],
+  'Pothole won’t take a double': [
+    ['Wheel falls in hole! Man measures it!', 'He handed it BACK! He said it won’t take a DOUBLE! It’s a ROAD! It’s not supposed to take a BED! What’s NEXT? CURTAINS?'],
+    ['The bedroom is on the small side', 'A wheel was lowered into it, measured and handed back. It will not take a double. One does wish that people would ask first.'],
+  ],
+  'Couple being brave about pothole': [
+    ['They’re going to buy it! They’ve got a tape!', 'It’s a POTHOLE! There’s a couple MEASURING it! They’re being BRAVE about it! Somebody STOP them! Show them a CAVE!'],
+    ['A couple view a pothole', 'They had a tape measure, and were being brave. One remembers seeing the west wing for the first time.'],
+  ],
+  'Pothole has back door': [
+    ['In one hole! Out two streets away!', 'It’s got a BACK DOOR! The agent says keep it QUIET! We’re a NEWSPAPER! IT’S GOT A BACK DOOR! IT’S GOT A BACK DOOR!'],
+    ['The pothole has a private entrance', 'It comes out two streets away. The agent would like that kept quiet until somebody has signed, so one mentions it only here.'],
+  ],
+
+  /* A diversion */
+  'Sign moved after phone call': [
+    ['One phone call! And the sign moved!', 'Gary Two Phones KNOWS the sign man. He was at his WEDDING. So THAT’S how it works! And we’ve been writing LETTERS!'],
+    ['A sign is moved for a friend', 'Gary Two Phones had been to the man’s wedding, and rang him. It is why one goes to them.'],
+  ],
+  'Sign turned round by citizen': [
+    ['“Any citizen could do that!” Could they?', 'Steve Normal turned a road sign ROUND. Then he said CITIZEN. Out LOUD! About HIMSELF! Who TALKS like that, Steve?'],
+    ['A sign is corrected', 'Mr Normal took it down, turned it round and put it back. Any citizen could do that, he says. One has never met any citizen.'],
+  ],
+  'Diversion ends eventually': [
+    ['It ended! We didn’t believe it either!', 'A taxi went ALL the way round the diversion and got OUT. The passenger’s seen the LOT! Is there a CERTIFICATE?'],
+    ['The diversion is completed', 'The passenger has now seen all of it. People used to do the same with Italy, and were asked to talk about it.'],
+  ],
+  'Couple meet and marry on diversion': [
+    ['They met on a diversion! They’re married!', 'They’ve been on it since SPRING! The diversion’s got a DIVERSION! There’ll be KIDS next! What’ll they call them? LEFT?'],
+    ['A marriage is announced, from the diversion', 'They met on it in the spring, and have not yet found the way off. One is always being asked where people meet now.'],
+  ],
+  'Arrow painter runs out of right': [
+    ['He’s run out of right! It’s all left now!', 'He’s the man who paints the ARROWS and he’s got NO RIGHT LEFT! How do we get HOME? Does anybody live on the LEFT?'],
+    ['A shortage of right', 'The gentleman who paints the arrows has used the last of it. One turns left, and thinks of him.'],
+  ],
+  'Road found behind sign': [
+    ['They hid a road! Behind a sign!', 'The sign says SORRY! It’s not SORRY! It KNEW! What ELSE is behind a sign? Has anybody LOOKED? Is that where the BUSES are?'],
+    ['A road comes to light', 'It had been behind the sign, which says that it is sorry. An apology is so much warmer in reflective lettering.'],
+  ],
+  'Van full of signs isn’t lost': [
+    ['Follow that van! It’s off to ruin somewhere!', 'It was full of SIGNS and it knew the WAY! Because that’s where they’re going NEXT! Hide the ROADS!'],
+    ['A van knows the way', 'It was full of signs, and went straight to where the passenger was going, as that is to be next. One did enjoy that road.'],
+  ],
+
+  /* The last marrow */
+  'Marrow cooked on engine': [
+    ['Cooked on the engine! With butter!', 'Barry Crumb bought a MARROW and then he looked at the BONNET. It’s a TAXI, Barry! It’s not an OVEN! Is there any LEFT?'],
+    ['Mr Crumb finds a use for the engine', 'He had bought a marrow, and some butter. One is told that it wants an hour, or the ring road twice.'],
+  ],
+  'Man isn’t driver’s uncle, he says': [
+    ['“I’m not his uncle!” says his uncle!', 'Gary Two Phones KNOWS him. He says he DOESN’T. Then he hands over a MARROW and some CASH. If that’s not an UNCLE, what IS?'],
+    ['A resemblance is denied', 'Gary Two Phones says that the man with the marrow is his uncle. The man says not. One has said the same, at christenings.'],
+  ],
+  'Marrow buckled up': [
+    ['Marrow wears a seatbelt! Do taxi drivers?', 'It’s a GOOD marrow. It sat UP. It was strapped IN. It’s the best-behaved thing in the back of a cab ALL YEAR!'],
+    ['A marrow travels properly', 'The passenger saw to its seatbelt. One can tell a great deal about people from how they are with a vegetable.'],
+  ],
+  'Passenger now runs vegetable stall': [
+    ['Got in a taxi! Got out with a stall!', 'A man had ONE marrow left. Now the PASSENGER’S got his whole BUSINESS! People want CARROTS! So do WE! Hurry UP!'],
+    ['The passenger goes into trade', 'A man has talked them into his vegetable stall, and people are asking for carrots. One sent somebody round.'],
+  ],
+  'Crowd holds marrow': [
+    ['Whole street has a go of marrow!', 'The SELLER said the passenger was ROBBING him. A CROWD came. Then they all took TURNS with it! How HEAVY is it? When’s OUR go?'],
+    ['A marrow is passed round', 'There had been an accusation, and then a crowd, and everybody held it in turn. It is how one’s family reads a will.'],
+  ],
+  'Man pays to be rid of marrow': [
+    ['He paid them to take it! What’s wrong with it?', 'Nobody ASKED! He hands over a MARROW and MONEY and they just DROVE OFF! It’s in a TAXI! It could be ANYWHERE by now!'],
+    ['A marrow changes hands', 'The man paid the passenger to take it, and nobody asked why. One accepted a racehorse once, and now one asks.'],
+  ],
+  'Marrow comes second': [
+    ['Robbed! That marrow won that!', 'SECOND? Did they LOOK at it? It came in a TAXI and it was still the best thing THERE! Who came FIRST? Whose BROTHER is he?'],
+    ['A marrow is placed second', 'The passenger had sold it to the next stall, who entered it. Second is the nicest place. Nobody asks one to speak.'],
+  ],
+
+  /* Somebody else's motorcade */
+  'Driver hasn’t got earpiece, he says': [
+    ['“What earpiece?” says man with earpiece!', 'SECURITY asked Steve Normal about it. He says he hasn’t GOT one. So they moved him to the FRONT! What’s it SAYING, Steve?'],
+    ['Mr Normal is moved up', 'He had been asked about his earpiece, and said that he had none. The discreet are always put near the front.'],
+  ],
+  'Mayor buys photo of mayor': [
+    ['Mayor dribbles on treaty! We can’t show it!', 'Gloria Flash got the PICTURE and he BOUGHT it! With WHAT? Whose MONEY? DRAW it for us, Gloria! Just a SKETCH!'],
+    ['The mayor acquires a portrait', 'Gloria Flash had taken it while he was asleep upon a treaty. It is a speaking likeness, and he has seen to it that it will not.'],
+  ],
+  'Sleeve thinks about it': [
+    ['Who’s in charge here? It’s a sleeve!', 'A man with an EARPIECE asked his SLEEVE! We all had to wait for the SLEEVE! Who ELECTED it? What does the OTHER one think?'],
+    ['A sleeve is consulted', 'A man with an earpiece put the passenger’s case to it, and it took its time. One does like a sleeve that thinks first.'],
+  ],
+  'Passenger opens library': [
+    ['Wrong person opens library! With scissors!', 'They got stuck in a MOTORCADE and somebody gave them the BIG ones! There’s a TOUR! So what’s the MAYOR opening? A TIN?'],
+    ['The passenger opens a library', 'They had been taken for somebody, and were given the large scissors. There is a tour. One is never taken for anybody.'],
+  ],
+  'Queue of babies at taxi': [
+    ['Babies! Through the window! There’s a queue!', 'They passed one IN. It got passed OUT. There’s MORE of them! Did NOBODY check who was in the car? They’re just a PASSENGER!'],
+    ['Several infants are presented', 'They were passed in at the taxi window to be kissed, and out again. One shakes hands, and leaves it at that.'],
+  ],
+  'Crowd weeps at taxi': [
+    ['Crowd in tears! Over a taxi!', 'They WAVED at it. One of them CRIED. Then it turned off at the LIGHTS! WE cry at taxis! Nobody waves a FLAG!'],
+    ['A taxi is wept over', 'It had been taken for somebody, and left at the lights without a word. That is exactly how it ought to be done.'],
+  ],
+  'Passenger promises bridge': [
+    ['We were promised a bridge! Where is it?', 'The PASSENGER shouted it out of a CAR at SIXTY! It’s more than the MAYOR ever said! When does it OPEN? Can we keep TAXIS off it?'],
+    ['The passenger promises a bridge', 'It was from a moving car, with every light green. One has been promised a great deal at that speed.'],
+  ],
+
+  /* A duck in a hurry */
+  'Woman wades with taxi and duck': [
+    ['Tiny carries taxi through flood! And a duck!', 'She got OUT and picked UP the car! And the DUCK got a lift! It’s a DUCK! It can SWIM! That duck’s taking LIBERTIES!'],
+    ['Tiny Morwenna carries the car', 'The water was up to the handles, so she got out and waded with it. A duck was given a lift. It is a mark of breeding to accept.'],
+  ],
+  'Flood goes down, takes shoe': [
+    ['The flood’s gone! With a shoe!', 'It’s the PASSENGER’S! They stood there and WATCHED it go! Who do we RING? The police? The SEA? Check the DRAINS!'],
+    ['The water leaves with a shoe', 'It was the passenger’s, and they watched it go. One should always see a guest off, whatever they have under their arm.'],
+  ],
+  'Duck leads taxi to pond': [
+    ['They followed a duck! Guess where it went!', 'A POND! It’s a DUCK! Where ELSE would it go? The AIRPORT? Now there’s a TAXI in there! In the DEEP END!'],
+    ['A duck goes home, with a taxi', 'It is a nice pond, and the car is at the deep end. One should ask what people live in before one follows them home.'],
+  ],
+  'Taxi struggling, says duck': [
+    ['Duck teaches class! Taxi comes last!', 'NINE ducklings and one CAB! The ducklings are FINE! What’s its EXCUSE? It’s got WHEELS! Keep it IN at PLAYTIME!'],
+    ['A taxi joins a class of ten', 'The other nine are ducklings, and further on. The taxi is trying. One had a governess who used to sigh that word.'],
+  ],
+  'Duck finds road': [
+    ['Duck goes left! There’s a road there!', 'Under all that WATER! And it KNEW! How does a DUCK know where the ROADS are? What’s it been DRIVING?'],
+    ['A duck is followed, with success', 'It went left, and there was a road. One has been led by cabinet ministers who could not say as much.'],
+  ],
+  'Duck beats traffic': [
+    ['Taxi arrives sideways! Ask the duck!', 'It KNEW about the CURRENT! They came in a whole STREET in front! Everybody else used the ROAD! MUGS! GET A DUCK!'],
+    ['Arriving sideways', 'A duck understood the current, and the taxi was a street ahead of everybody. It is not how one enters a room, but it is noticed.'],
+  ],
+
+  /* The marathon */
+  '{driver} takes marathon record': [
+    ['Marathon over in one second! By taxi!', '{driver} saw a FINISHING LINE. That’s ALL it took! There’s a MEDAL! People TRAINED for this! With their LEGS!'],
+    ['{driver} sees a finishing line', 'It was crossed in under a second, and there is a medal. One understands that it is usual to run first.'],
+  ],
+  'Eleven knees done from taxi': [
+    ['Eleven knees! That’s not even pairs!', 'Dr Lena Voss did the LOT and never got OUT of the cab! Who’s got the ODD one? We’ve been waiting since APRIL! For ONE!'],
+    ['Dr Voss sees to eleven knees', 'She did not get out of the taxi, and the passenger held them. One notes that it is an odd number, and will not ask.'],
+  ],
+  'Wardrobe finishes last': [
+    ['Wardrobe runs marathon! Wardrobe finishes!', 'He came LAST! He’s a WARDROBE! He got there! The passenger CLAPPED him. So did WE. We’ve got something in our EYE!'],
+    ['A wardrobe completes the marathon', 'He was the last to do so, and the passenger clapped. Good furniture is never in a hurry.'],
+  ],
+  'Taxi wins marathon': [
+    ['Taxi wins marathon! Test it! Test it!', 'There’s a PODIUM! There’s an ANTHEM! Now they want something in a CUP! It’s a CAR! It’s full of PETROL! GUILTY!'],
+    ['The winner is asked for something in a cup', 'A taxi had come first, and there was an anthem. One no longer accepts drinks at sporting events.'],
+  ],
+  'Teapot hits wall': [
+    ['Teapot down! Teapot down!', 'He hit the WALL. He fell on his SPOUT! And there’s a TAXI stuck behind him! Can’t it WAIT? Show some RESPECT!'],
+    ['A teapot is overcome', 'He had hit the wall, as runners say, and gone down on his spout. One suspects that nobody had warmed him first.'],
+  ],
+  'Taxi overtaken by banana': [
+    ['Beaten by a banana! And two nuns!', 'They went PAST it! On FOOT! So the taxi went and hid up a SIDE ROAD! We would TOO! Were they REAL nuns?'],
+    ['A banana goes by, with nuns', 'They overtook the taxi, which withdrew to a side road. One is passed by people all the time, but one likes to know them.'],
+  ],
+  'Leader is in taxi': [
+    ['Who’s winning the marathon? A taxi! Boo!', 'It had a ONE on the door so they all moved OVER! Did NOBODY look DOWN? It’s got WHEELS! It’s got a METER running!'],
+    ['Runners make way for their leader', 'It was a taxi, with the right number on it. Position is nearly always a matter of what one has on the door.'],
+  ],
+
+  /* Brenda's eleven seconds */
+  'Passenger sorry eleven times': [
+    ['Sorry! Sorry! Sorry! And that’s only three!', 'Brenda Stopwatch wanted ELEVEN. One for every SECOND! She ticked them OFF! And how long did all THAT take? WELL?'],
+    ['Eleven apologies, in order', 'Brenda Stopwatch was missing eleven seconds, and the passenger was sorry for each. One so seldom sees it done by hand.'],
+  ],
+  'Taxi waits until it isn’t early': [
+    ['Taxi’s early! So it just sits there!', 'Brenda Stopwatch won’t HAVE it! They sat at the KERB till they were ON TIME! She’s RIGHT! She’s TERRIFYING! She’s HIRED!'],
+    ['A taxi waits to be punctual', 'It was early, so Brenda Stopwatch had it sit at the kerb. One has walked round a great many squares for the same reason.'],
+  ],
+  'Only the watch stops': [
+    ['She stopped the watch! Time kept going!', 'Brenda Stopwatch wanted to TALK about it. So they got even LATER! Who DESIGNED time? Where’s the other BUTTON?'],
+    ['The watch is stopped, to no effect', 'Brenda Stopwatch had wished to discuss the time. The time went on without her. It has never waited for one either.'],
+  ],
+  'Nine seconds recovered': [
+    ['Nine seconds found! Two still missing!', 'Brenda Stopwatch wants them BACK! When were they last SEEN? Who was WITH them? Put up POSTERS!'],
+    ['Nine seconds are returned', 'Two are still out, and Brenda Stopwatch will be writing to somebody. One lent a weekend once, and never saw it again.'],
+  ],
+  'Woman had six minutes saved up': [
+    ['She’s been hoarding minutes! Since March!', 'Brenda Stopwatch had SIX of them put by! While the rest of us were LATE! Those are OUR minutes! Search the GLOVEBOX!'],
+    ['Six minutes, carefully kept', 'Brenda Stopwatch had been putting them by since March, and gave them to the passenger. One only ever gets a diary.'],
+  ],
+  'Driver has laminated card for this': [
+    ['She’s got a card for it! It’s laminated!', 'It ALL went wrong and Brenda Stopwatch had a CARD. For exactly THAT! What’s on the OTHER cards? Is there one for US?'],
+    ['Brenda Stopwatch had allowed for it', 'There is a card for the occasion, and it has been laminated. One’s own disasters are so rarely catered for.'],
+  ],
+  'Passenger eleven seconds late': [
+    ['Dumped! For being eleven seconds late!', 'Brenda Stopwatch COUNTED them! A cab that’s on TIME! We WAITED for one of those! And it wouldn’t wait for US!'],
+    ['Eleven seconds too many', 'Brenda Stopwatch did not wait for the passenger. One keeps people waiting for an hour, but one does it on purpose.'],
+  ],
+
+  /* Gary's other phone */
+  'Phone rings for nine streets': [
+    ['Answer it! Nine streets! Answer it!', 'Gary Two Phones handed one over and it just RANG. The passenger knows the TUNE now. So do WE! It won’t STOP! Dum dum DUM!'],
+    ['A telephone is allowed to ring', 'It did so for nine streets, and the passenger will always have the tune. One was at school with somebody like that.'],
+  ],
+  'Taxi collects corner sofa': [
+    ['Passenger answers phone! Gets a sofa!', 'It wasn’t even THEIR phone! They said YES! It’s a CORNER one! It’s in a TAXI! Has a taxi GOT a corner?'],
+    ['The passenger says yes to a sofa', 'It was on somebody else’s telephone, and it is a corner one. One should never agree to anything until one has seen which corner.'],
+  ],
+  'Mother not fooled': [
+    ['It’s his mum! She knows it’s not him!', 'Gary Two Phones gave the PASSENGER his phone. She could TELL! She won’t hang UP! She’s still THERE! Say something, GARY!'],
+    ['A mother is not taken in', 'She had rung Gary Two Phones, and knew at once that it was somebody else. She has not hung up. One recognises the technique.'],
+  ],
+  'Voice note is mostly wind': [
+    ['They listened to wind! On a phone!', 'Somebody SENT that to Gary Two Phones! It’s a VOICE note! It’s mostly WEATHER! There’s wind OUTSIDE! It’s FREE!'],
+    ['A message, largely wind', 'Gary Two Phones and the passenger heard it through to the end. One has sat through a christening that said less.'],
+  ],
+  'Shortcut goes through garage': [
+    ['Taxi goes through a garage! And out again!', 'It’s Gary Two Phones’ COUSIN’S! It’s a SHORTCUT! So where does he keep his LAWNMOWER? Did anybody SEE a lawnmower?'],
+    ['By way of a cousin’s garage', 'Gary Two Phones was sent the route by the cousin himself. One does so like to be shown round.'],
+  ],
+  'Driver takes other call, goes there': [
+    ['He had two phones! He answered the wrong one!', 'Gary Two Phones was on his WAY. Then the OTHER one rang and he went to THAT! Get him ONE phone! Get him NO phones!'],
+    ['Gary Two Phones is wanted elsewhere', 'He was coming for the passenger, took another call, and went to that. It is how one leaves most dinners.'],
+  ],
+
   /* What was going on */
   'Nobody remembers why it’s lids': [
     ['Lids! Why is it lids? Why? Why lids?', 'TWO districts SHUT for the Festival of Lids and NOBODY KNOWS WHY. We asked. They held up their LIDS.'],
@@ -1496,6 +1870,58 @@ const COVERS: Covers = {
   'Swimming not advised': [
     ['Something’s in the harbour! It’s awake!', 'It’s OLD. It’s ENORMOUS. And the official advice is DON’T SWIM. That’s IT? That’s the PLAN?'],
     ['Something very old gets up in the harbour', 'Swimming is not advised. It is the oldest family in the district, and one has left a card.'],
+  ],
+  'Month’s rain lasts twelve minutes': [
+    ['A month of rain! In twelve minutes!', 'NOTHING in this city gets done in twelve minutes! Put the RAIN in charge! Give it the BUSES! Give it the BYPASS!'],
+    ['The month’s rain is dealt with', 'It took twelve minutes, and one need not think of it again. If only the opera would come to the same arrangement.'],
+  ],
+  'One lamp post still visible': [
+    ['Who’s taken the city? One lamp post left!', 'The fog came down and it’s all GONE. We had STREETS! We had a TOWN HALL! Put it BACK! Leave the TOWN HALL!'],
+    ['City reduced to a single lamp post', 'The fog has hidden the rest. One has never seen the place look better.'],
+  ],
+  'City behaves for an hour': [
+    ['Nobody shouted for an hour! What’s wrong?', 'The sun came out and people were NICE! We had to make all our OWN noise! It’s over now. PHEW! GET OUT OF THE ROAD!'],
+    ['An hour of good behaviour', 'The sun was out, and the city remembered itself. One had the car brought round, but by then it was over.'],
+  ],
+  'Trees take over roads for autumn': [
+    ['Trees drop leaves on our roads! Again!', 'EVERY year! They just let GO of them! And who sweeps UP? Not the TREES! They’ve had all SUMMER to plan this!'],
+    ['The trees are undressing', 'They do it every autumn, and in the road. One looks away until the spring.'],
+  ],
+  'City forgets how roads work': [
+    ['It’s snow! It’s only snow! Drive!', 'NOBODY can remember how a ROAD works! Except taxi drivers! They never KNEW! It’s the first time it’s been FAIR!'],
+    ['Snow, and general amazement', 'Nobody can remember how a road works. One’s own was cleared by somebody, and one has not asked by whom.'],
+  ],
+  'Pigeons refuse designated seating': [
+    ['Pigeons won’t sit where they’re told!', 'It’s a CONFERENCE! There’s SEATING! They WON’T USE IT! They’re on EVERYTHING ELSE! LOOK UP! No! DON’T look up!'],
+    ['The delegates prefer to perch', 'Seating was set out for the pigeons, and has been declined. One has never cared for a place card either.'],
+  ],
+  'Every parent finds same shortcut': [
+    ['They all found the shortcut! All of them!', 'EVERY parent! The SAME road! At the SAME time! It’s the longest shortcut in the CITY! Make the PARENTS walk!'],
+    ['A shortcut is discovered by everyone', 'Every parent in the city is now in it. That is the trouble with a good secret. People will have children.'],
+  ],
+  'Road develops basement': [
+    ['The road’s got a basement! Who dug it?', 'It’s a ROAD! Now it’s got a DOWNSTAIRS! Has it got PERMISSION? Is there a LIGHT? Don’t go DOWN there! WHAT WAS THAT?'],
+    ['The road extends downwards', 'It has a basement now, as everybody in one’s own street has. One does hope that there is not to be a cinema.'],
+  ],
+  'Roadworks to finish eventually': [
+    ['When will it be finished? “Eventually”!', 'That’s the actual DATE! It’s on the SIGN! FINE! Then we’ll pay for it EVENTUALLY! We’ll print this EVENTUALLY!'],
+    ['The roadworks give a date', 'It is “eventually”. One admires the candour, and has begun to use it in replies to invitations.'],
+  ],
+  'Vegetables fresh, tempers aren’t': [
+    ['Market fury! Everybody’s livid! Nice leeks!', 'They’re SHOUTING! They’re SHOVING! Over CARROTS! It’s our kind of PLACE! What ARE those? Are those PARSNIPS?'],
+    ['The market is in, and in a mood', 'The vegetables are fresh, and the tempers are not. One sends the cook, and hears about it in the gravy.'],
+  ],
+  'Mayor goes somewhere, apparently': [
+    ['Where’s the mayor going? Nobody knows!', 'It’s “IMPORTANT”, apparently! Not HERE, then! Is he coming BACK? Does he HAVE to? What does he DO here?'],
+    ['The mayor is going somewhere', 'It is said to be important. Nobody has been told where, which is how one can tell that it is luncheon.'],
+  ],
+  'Ducks enjoying flood': [
+    ['The ducks love it! Who asked the ducks?', 'We’re up to our KNEES and they’re having a LOVELY TIME! Who else had a MOTIVE? Follow the BREAD!'],
+    ['The ducks are having a good flood', 'One does not often see them on the better streets. They have been no trouble, and have kept to the middle.'],
+  ],
+  'Marathon runners not registered': [
+    ['Who are these people? Why are they running?', 'It’s a MARATHON and NOBODY’S signed anything! So what are they running FROM? Should WE be running? RUN!'],
+    ['A marathon, without introductions', 'None of the runners is registered. They simply came. It is how one’s garden parties began to go wrong.'],
   ],
 };
 
