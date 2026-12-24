@@ -23,7 +23,7 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
-| `npm run screens` | Every driver and the wordiest front pages on five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps or gets cut short. Needs Chromium and about five minutes |
+| `npm run screens` | Every driver, everything there is to choose and the wordiest front pages on five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps or gets cut short. Needs Chromium and about six minutes |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and about ten seconds |
 | `npm run build` | Typecheck, then build to `dist/` |
 
@@ -68,6 +68,7 @@ pull request (Costa, 23 December 2026).
   - `paper.ts` reads a finished day the way the local paper would: which story leads, who's in the
     photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
   - `likely.ts` turns a chance into High, Even or Low. That's all a player is ever told about one.
+    `stakes.ts` is the time and money an option can win or lose, which is the rest of what's on its button.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
   looks for the player. Data only. `paper.ts` is the paper's name, its adverts, its headlines for a day
@@ -112,7 +113,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   place, `onlyTrait` to a driver, and `specials` is where a trait beats the dice. Reuse a scene or
   add one to `scenes.tsx` and `SceneId`, with a second or two of sound in `sound/scenes.ts`. Without
   one it gets a surprised pizzicato. Every way it can go needs its `news`, and it needs a `press`: the
-  part of the paper it goes in, and what's on the left of the photo.
+  part of the paper it goes in, and what's on the left of the photo. What each outcome costs has to be
+  fair (see Choices).
 - **A headline:** 38 letters at most, hardly ever a “the”, no full stop, and never “you”, who the
   paper calls the passenger. It says what happened and doesn't let on that it's funny.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
@@ -150,6 +152,13 @@ so convert those.
   instead of calling it high.
 - **One tap does it.** Use `<Choice>` for each option, with what to expect under its name. No radio
   buttons and no confirming. The store ignores taps for a moment after the screen changes.
+- **The button says what can happen,** and works it out for itself. `turnsOut` in `ride.ts` says what a roll
+  comes to, for the game and for the button, so a trait that changes how things go belongs in there. What a
+  driver's hiding stays off the button until it's known.
+- **A gamble that goes wrong has to cost more than playing safe,** and one that goes right has to be worth it.
+  A good place to start is 4 minutes for the safe one, and 10, 7, 0 and −5 for disaster, rough, fine and
+  brilliant. ƒ2 is worth about a minute, and being put out of the car about ten. If both are gambles, one
+  asks for something up front and gets better dice for it. `test/stakes.test.ts` holds every encounter to this.
 - **Two ways to go are only offered when it's a real choice.** `waysBetween` in `run.ts` decides, `DETOUR`
   in `tuning.ts` has the numbers, and `placeStops` makes what the buttons say come true. Everything else
   goes the better way without asking.

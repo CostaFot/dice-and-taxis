@@ -58,6 +58,17 @@ From Costa's notes on the choices, 23 December 2026.
   three, and two dice never land near either edge. It's the same for a driver saying yes.
 - **It's the real chance, as far as you know.** What a driver's hiding is left out until you've found
   out, because a label that knew would give it away.
+- **Every button says what it could do to you:** the time and money if it goes well, and if it goes badly.
+  They're the least and the most that can happen with this driver, going by what you know about them. Something
+  certain says one thing, and a driver you know will manage it says that.
+- **A gamble that goes wrong costs more than playing safe.** Before this a bad roll often cost less than the
+  safe option, so gambling was nearly free and the safe button was a trap. Now a rough roll costs at least two
+  minutes more than playing safe, a disaster at least two more than that, and a good one is clearly worth
+  having. Trusting a one-star driver costs you on average, a two-star one breaks about even, and a three-star
+  one is what you paid for. The game came out as hard as it was before.
+- **When both are gambles, one asks for something up front** and has better dice for it. Barry's soup and the
+  Dunmores' argument are the exceptions. There, one side pays in money and the other in time.
+- **The dice show their working:** what was rolled, what each thing added or took off, and what it came to.
 - **One tap picks and does it.** Nothing asks you to confirm, so a new screen ignores you for a third of a
   second, in case the last tap was a double one.
 - **A choice of way is only offered when it is one.** Going through the parade is quicker, but the parade is
@@ -225,7 +236,7 @@ Measured with `npm run simulate`, which plays thousands of days with bots that o
 a player sees. The "human" one is the one to balance for.
 
 - A new player gets to the end of about one day in three, and keeps all five appointments on
-  about one in eight. Losing is the normal result, and still earns points.
+  about one in nine. Losing is the normal result, and still earns points.
 - The first two appointments are gentle, and the last one is the hardest. The usual first
   finished day is the second.
 - With every perk, nearly every day is finished and four in ten are perfect. Perks make the

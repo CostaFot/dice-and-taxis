@@ -5,7 +5,8 @@ import type { Encounter } from '../game/types.ts';
  * is driving ({They} for the start of a sentence).
  *
  * Most encounters offer a gamble first and a known cost second, so the question is always how
- * much you trust the person you hired. `specials` are where a trait takes over from the dice.
+ * much you trust the person you hired. A gamble that goes wrong costs more than the known cost.
+ * `specials` are where a trait takes over from the dice.
  *
  * `needs` ties an encounter to city conditions (all of them at once), `districts` to a place,
  * and `variants` retell an ordinary encounter because of what's going on outside.
