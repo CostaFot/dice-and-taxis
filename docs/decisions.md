@@ -165,6 +165,8 @@ Costa's rule, from the same brief.
 - **A day that was half finished when this changed is dropped,** because it would carry on with half the
   money. Levels, perks and drivers you know are kept.
 - **The receipt adds up the appointment** on a line of its own, apart from what you've got.
+- **People come before money when a journey's over** (Costa's brother, 24 December). How it went, what the
+  driver thought of you and why, anything you found out about them, then the receipt and what happened on the way.
 
 ## How it looks
 
@@ -264,7 +266,8 @@ note calls the City of Unreason. You pick one before the day starts.
   their trait while it counts. Nobody should have to guess who it means.
 - **The two locals turn up more than their share.** You'd have to be lucky to see them otherwise. Since they
   started taking turns like everybody else it's twice their share and not four times.
-- **The app points landmarks out as you pass them,** once each. Tap one to hear it again.
+- **The app points landmarks out as you pass them,** once each. Tap one to hear it again. It's a line of small
+  type with no picture, because the landmark's right there, and it keeps quiet while there's news on the map.
 - **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and
   a tunnel half. At full length nobody was ever sent up or down one, and two of Future City's events are
   about being unable to. Now three in ten of the ways across the city use a skyway. The route has an arrow
