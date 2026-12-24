@@ -185,6 +185,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
+  Whatever a driver says goes through `Words` or `Speech` (`parts.tsx`), which puts it in quote marks. `byHand` on a
+  driver is for one who writes instead.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,

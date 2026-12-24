@@ -164,8 +164,6 @@ strong {
 }
 
 .speech {
-  font-family: var(--hand);
-  font-weight: 550;
   font-size: 17px;
   line-height: 1.22;
   position: relative;
@@ -176,6 +174,22 @@ strong {
   animation: speak 0.28s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 
+/* Double outside and single inside, whatever the browser thinks. */
+q {
+  quotes: '“' '”' '‘' '’';
+}
+
+/* Only for somebody who writes. */
+.by-hand {
+  display: block;
+  font-family: var(--hand);
+  font-weight: 550;
+}
+
+.row-line-says .by-hand {
+  font-weight: 650;
+}
+
 /* Another driver, in the colour of their car. The ring is for the cars that are the same colour as the bubble. */
 .mention {
   position: relative;
@@ -184,7 +198,7 @@ strong {
   padding: 0 4px;
   color: var(--outline);
   font-size: 0.95em;
-  font-weight: 750;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -201,6 +215,11 @@ strong {
 
 .mention-dark {
   color: #fff;
+}
+
+/* Or it'd be on top of the quote mark. */
+q > .mention:first-child {
+  margin-left: 4px;
 }
 
 .speech-plain {
@@ -1032,8 +1051,7 @@ strong {
 }
 
 .row-line {
-  font-family: var(--hand);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.14;
   color: var(--ink-2);
 }
@@ -1043,7 +1061,7 @@ strong {
   overflow: hidden;
   color: var(--bad);
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 700;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }

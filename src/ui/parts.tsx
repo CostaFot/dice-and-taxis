@@ -5,6 +5,7 @@ import { YourFace } from '../art/You.tsx';
 import type { Mood } from '../art/kit.tsx';
 import { CONDITIONS } from '../content/conditions.ts';
 import { nearestTo } from '../content/districts.ts';
+import { driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { CHANCES } from '../content/words.ts';
 import { Burst } from '../fx/Burst.tsx';
@@ -17,7 +18,7 @@ import { told, troubleOf } from '../game/trouble.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, CityId, Driver, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
-import { money, time } from './format.ts';
+import { isDialogue, money, nested, time } from './format.ts';
 import { game, useStore } from './store.ts';
 
 /** Shared pieces of the app. */
@@ -162,10 +163,26 @@ export const Choice = ({ label, aside, disabled = false, onPick, children }: Cho
 /** One thing worth knowing, said once, at the moment it matters. */
 export const Tip = ({ children }: { children: ReactNode }) => <p className="tip">{children}</p>;
 
-/** Whatever a driver says, in their own handwriting. */
-export function Speech({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <p className={`speech ${className}`}>{children}</p>;
+interface SpokenProps {
+  by: DriverId;
+  says: string;
+  /** The same thing, when there's more to it than the words. */
+  children?: ReactNode;
 }
+
+/** What a driver says, in quote marks. Anybody who'd sooner write it down does that, and doesn't need them. */
+export function Words({ by, says, children }: SpokenProps) {
+  if (driver(by).byHand) return <span className="by-hand">{children ?? says}</span>;
+  // The two of them in one car have marks of their own, or you couldn't tell who's talking.
+  return isDialogue(says) ? <span>{children ?? says}</span> : <q>{children ?? nested(says)}</q>;
+}
+
+/** The same, on a piece of card. */
+export const Speech = ({ className = '', ...spoken }: SpokenProps & { className?: string }) => (
+  <p className={`speech ${className}`}>
+    <Words {...spoken} />
+  </p>
+);
 
 /** Reminders on the map of what's going on. Tapping one says what it does, for anyone who's forgotten. */
 export function Conditions({ run, children }: { run: Run; children?: ReactNode }) {

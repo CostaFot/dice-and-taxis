@@ -283,7 +283,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
             <>
               <h1>{item.title}</h1>
               <p className="lead">{fill(item.setup, d)}</p>
-              <Speech>{active.says}</Speech>
+              <Speech by={d.id} says={active.says} />
               {first && <Tip>The clock’s stopped. You want 8 or more.</Tip>}
             </>
           )}

@@ -5,7 +5,8 @@
    cab yellow by day, hot pink at dusk, and the lights of the city at night. */
 
 :root {
-  /* `display` shouts, and it's what's written on signs. `text` talks. `hand` is the drivers. */
+  /* `display` shouts, and it's what's written on signs. `text` is everything else, drivers included.
+     `hand` is for the ones who'd sooner write it down, and nobody downloads it until they've met one. */
   --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --text: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
   --hand: 'Shantell Sans Variable', cursive;

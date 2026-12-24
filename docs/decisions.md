@@ -196,7 +196,13 @@ either.
 - **Flat blocks and a checker strip** do the work that borders, shadows and rounded cards did. The
   strip rolls while a car is moving.
 - **One typeface, Barlow, in two widths.** The condensed one is why a driver's name, stars, traits
-  and price fit on two lines. Drivers still talk in handwriting.
+  and price fit on two lines.
+- **Drivers talk in the same type as everything else, in quote marks.** They all had handwriting until
+  Costa's brother pointed out that three typefaces were fighting over the same card. Big slanted type is for
+  names and headings, the plain one's for reading, and the quote marks say that it's somebody talking.
+- **Handwriting's for Pablo,** because he writes things down. It's his own words and nothing else: what he does and
+  why he took a star off are in plain type. Anybody else would need a reason as good as his. The papers have typefaces
+  of their own, because they're printed.
 - **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.

@@ -56,7 +56,7 @@ function Found({ run, result: { learned }, once }: { run: Run; result: JourneyRe
       <p>
         <span className={talent ? undefined : 'uncovered'}>{text}</span>
       </p>
-      <Speech className="speech-plain">{says}</Speech>
+      <Speech by={id} says={says} className="speech-plain" />
       {talent && <p className="talent-does">{TRAITS[talent].blurb}</p>}
     </News>
   );
@@ -95,7 +95,7 @@ export function DriverReport({ run, result, once }: { run: Run; result: JourneyR
             ))}
           </ul>
         )}
-        <Speech className="speech-plain">{text}</Speech>
+        <Speech by={id} says={text} className="speech-plain" />
       </div>
       {turned && (
         <div className="report-turned meter">
@@ -105,7 +105,7 @@ export function DriverReport({ run, result, once }: { run: Run; result: JourneyR
       {farewell && (
         <div className="report-said">
           <p className="over">{short}, as you got out</p>
-          <Speech className="speech-plain">{farewell}</Speech>
+          <Speech by={id} says={farewell} className="speech-plain" />
         </div>
       )}
       <Found run={run} result={result} once={once} />
