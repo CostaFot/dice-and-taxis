@@ -3,7 +3,7 @@ import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, offerBy, rideMinutes } from '../src/game/booking.ts';
-import { DISTRICT_CENTRES, districtAt, nodeAt, stretches } from '../src/game/city.ts';
+import { cityOf, nodeAt, stretches } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { toFive } from '../src/game/money.ts';
 import { costOf, oddsFor, refusalOf, sureOf } from '../src/game/ride.ts';
@@ -89,7 +89,7 @@ describe('rolls', () => {
     const run = meeting('geese');
     const ride = run.ride as Ride;
     const here = stretches(ride.route)[0]?.district as DistrictId;
-    const elsewhere = DISTRICT_CENTRES.map(({ id }) => id).find((id) => id !== here) as DistrictId;
+    const elsewhere = cityOf('normal').plan.centres.map(({ id }) => id).find((id) => id !== here) as DistrictId;
     ride.done = 0;
     give({ places: { [here]: 2, [elsewhere]: 5 } });
     expect(added(run)).toBe(2);
@@ -106,11 +106,11 @@ describe('rolls', () => {
   });
 
   it('don’t suffer from the city, if nothing bothers them', () => {
-    const wet = meeting('engine', ['rain']);
-    expect(take2(wet, 0, [3, 3]).roll?.steps.map((step) => step.label)).toContain('Heavy rain');
+    const wet = meeting('roadworks', ['rain']);
+    expect(take2(wet, 0, [3, 3]).roll?.steps.map((step) => step.label)).toContain('Summer Cloudburst');
     give({ unbothered: true });
-    const calm = meeting('engine', ['rain']);
-    expect(take2(calm, 0, [3, 3]).roll?.steps.map((step) => step.label)).not.toContain('Heavy rain');
+    const calm = meeting('roadworks', ['rain']);
+    expect(take2(calm, 0, [3, 3]).roll?.steps.map((step) => step.label)).not.toContain('Summer Cloudburst');
     // Good news is another matter.
     const festival = meeting('parade', ['festival']);
     expect(take2(festival, 0, [3, 3]).roll?.steps.map((step) => step.label)).toContain('Festival of Lids');
@@ -303,7 +303,7 @@ describe('the road', () => {
     const run = booking();
     const { route, minutes } = wayOf(run.journey);
     const district = stretches(route)[0]?.district as DistrictId;
-    const length = (all: boolean) => stretches(route).filter((s) => all || s.district === district).reduce((sum, s) => sum + s.length, 0);
+    const length = (all: boolean) => stretches(route).filter((s) => all || s.district === district).reduce((sum, s) => sum + s.road.length, 0);
     give({ pace: { [district]: 0.5 } });
     expect(rideMinutes(run, 'steve')).toBeCloseTo(minutes * (1 - 0.5 * (length(false) / length(true))));
   });
@@ -313,6 +313,9 @@ describe('the road', () => {
     expect(rideMinutes(run, 'steve')).toBeCloseTo(wayOf(run.journey).minutes);
     give({ unbothered: true });
     expect(rideMinutes(run, 'steve')).toBeCloseTo(wayOf(run.journey).minutes / 1.15);
+    // They'll still take any help that's going.
+    const golden = booking({ conditions: ['golden'] });
+    expect(rideMinutes(golden, 'steve')).toBeCloseTo(wayOf(golden.journey).minutes);
   });
 
   it('takes as long as it takes, for others', () => {
@@ -353,7 +356,11 @@ describe('the marketplace', () => {
   it('has the same mix of ratings however many drivers there are', () => {
     const counts: Record<number, number> = { 1: 0, 2: 0, 3: 0 };
     for (let seed = 1; seed < 700; seed++) {
-      for (const offer of booking({ seed }).market.slots) if (offer) counts[DRIVERS.find((d) => d.id === offer.driver)?.stars ?? 0]! += 1;
+      for (const offer of booking({ seed }).market.slots) {
+        const d = DRIVERS.find(({ id }) => id === offer?.driver);
+        // The two who only work here come on top.
+        if (d && !d.city) counts[d.stars]! += 1;
+      }
     }
     const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
     expect((counts[1] ?? 0) / total).toBeCloseTo(4.4 / 11.4, 1);
@@ -366,7 +373,7 @@ describe('the marketplace', () => {
     const offer = offerBy(run, run.market.slots[0]?.key ?? null);
     if (!offer) throw new Error('Nobody about');
     expect(acceptChance(run, offer, offer.ask)).toBeGreaterThan(0);
-    expect(districtAt(nodeAt(run.journey.from))).toBeTruthy();
+    expect(nodeAt(run.journey.from).district).toBeTruthy();
     advance(run, 0.1);
     expect(run.phase).toBe('booking');
   });

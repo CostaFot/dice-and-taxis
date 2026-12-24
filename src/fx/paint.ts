@@ -20,6 +20,7 @@ export type Paint =
   | 'bad'
   | 'outline'
   // Only on the map.
+  | 'water'
   | 'wet'
   | 'rain'
   | 'puddle'
@@ -29,7 +30,10 @@ export type Paint =
   | 'eerie'
   | 'beam'
   | 'foam'
-  | 'sucker';
+  | 'sucker'
+  | 'golden'
+  | 'frost'
+  | 'snow';
 
 /** What a paint looks like at this spot. It depends on the time of day. */
 export function paints(element: Element): (name: Paint) => string {

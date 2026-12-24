@@ -42,6 +42,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'doris-gloria', category: 'shared_history', segments: say`${'gloria'} took my picture, bless her. I took the camera.` },
     { id: 'doris-voss', category: 'personal_revelation', segments: say`${'voss'} asked if I’d had anything removed. Only from banks.` },
     { id: 'doris-dunmores', category: 'reputation', segments: say`If I’m followed I ask ${full('dunmores')} the way. Nobody gets past.` },
+    { id: 'doris-brenda', category: 'reputation', segments: say`${'brenda'}’s never late. She’d have been ever so useful, once.` },
+    { id: 'doris-gary', category: 'personal_revelation', segments: say`I gave ${'gary'} my number, bless him. Well, most of it.` },
   ]),
 
   // Scared of nobody but Doris. Respects anybody who can keep up, or keep hold of their soup.
@@ -56,6 +58,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'kev-steve', category: 'opinion', segments: say`${'steve'} asked how fast this goes. He wrote it down. Nice, that.` },
     { id: 'kev-handbrake', category: 'opinion', segments: say`Whole car to pick from, and ${'handbrake'} goes with that bit.` },
     { id: 'kev-vesper', category: 'shared_history', segments: say`Gave ${'vesper'} a lift. He said he felt alive. He wasn’t happy.` },
+    { id: 'kev-brenda', category: 'respect', segments: say`Beat ${'brenda'} there once. She shook my hand, and timed it.` },
+    { id: 'kev-gary', category: 'shared_history', segments: say`Lost the police twice. Can’t lose ${'gary'}’s group chat.` },
     { id: 'kev-cabby-rain', category: 'rivalry', needs: ['rain'], segments: say`${'cabby'} brakes for water. I love racing it in this.` },
   ]),
 
@@ -72,6 +76,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'norman-bernadette', category: 'opinion', segments: say`${'bernadette'} says I’m watched from above. Lamp posts.` },
     { id: 'norman-gloria', category: 'rumour', segments: say`${'gloria'}’s taken six thousand photos. She’s not in one. Why?` },
     { id: 'norman-barry', category: 'reputation', segments: say`${'barry'} says it’s only soup. It’s always only soup.` },
+    { id: 'norman-brenda', category: 'rumour', segments: say`${'brenda'} always knows exactly what time it is. Who’s telling her?` },
+    { id: 'norman-gary', category: 'rumour', segments: say`${'gary'} says he carries two phones. It’s the other way round.` },
     { id: 'norman-cabby-aliens', category: 'rumour', needs: ['aliens'], segments: say`They’ve got everybody looking up. Nobody’s watching ${'cabby'}.` },
     { id: 'norman-doris-festival', category: 'rumour', needs: ['festival'], segments: say`I asked ${'doris'} why it’s lids. She offered me a sweet. She knows.` },
   ]),
@@ -89,6 +95,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'bernadette-voss', category: 'respect', segments: say`${'voss'} calls it medicine. She still rings me before a big one.` },
     { id: 'bernadette-dunmores', category: 'shared_history', segments: say`${full('dunmores')} came to renew their vows. Three are in dispute.` },
     { id: 'bernadette-barry', category: 'personal_revelation', segments: say`I let ${'barry'} win at cards. He’d bet his lunch.` },
+    { id: 'bernadette-brenda', category: 'shared_history', segments: say`I called a minute’s silent prayer. ${'brenda'} says it was fifty-eight.` },
   ]),
 
   // Likes everybody, and has eaten something of theirs. Never notices that it's odd.
@@ -103,6 +110,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'barry-dunmores', category: 'shared_history', segments: say`Sat by ${full('dunmores')} at the do. Nobody won. Lovely trifle.` },
     { id: 'barry-gloria', category: 'reputation', segments: say`${'gloria'} says I’m in all her photos. I was only in the queue.` },
     { id: 'barry-steve', category: 'shared_history', segments: say`I took ${'steve'} for a pie once. He asked the man for one food.` },
+    { id: 'barry-brenda', category: 'opinion', segments: say`${'brenda'} does lunch in four minutes. That’s just finding the spoon.` },
     { id: 'barry-voss-deep', category: 'shared_history', needs: ['deepOne'], segments: say`I asked ${'voss'} if you can eat the harbour thing. “Which bit?”` },
   ]),
 
@@ -118,6 +126,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'gloria-cabby', category: 'opinion', segments: say`${'cabby'} asked me for a head shot. I said darling, which end?` },
     { id: 'gloria-steve', category: 'opinion', segments: say`${'steve'} hides behind a newspaper. It’s upside down, darling.` },
     { id: 'gloria-doris', category: 'shared_history', segments: say`I photographed ${'doris'} once. I’ve not seen the camera since.` },
+    { id: 'gloria-gary', category: 'reputation', segments: say`${'gary'} can get me anybody, darling. I got his cousin.` },
     { id: 'gloria-vesper-fog', category: 'personal_revelation', needs: ['fog'], segments: say`In this fog they all look like ${'vesper'}. I’ve waved at a bin.` },
   ]),
 
@@ -132,6 +141,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'handbrake-norman', category: 'opinion', segments: say`${'norman'} plays my songs backwards. That’s still a play, mate.` },
     { id: 'handbrake-voss', category: 'reputation', segments: say`${'voss'} says my set’s a health risk. I put it on the poster.` },
     { id: 'handbrake-kev', category: 'respect', segments: say`${'kev'}’s driving got my hands in the air, mate. Then my feet.` },
+    { id: 'handbrake-brenda', category: 'shared_history', segments: say`${'brenda'} came at ten, mate, like it said. She was the crowd.` },
   ]),
 
   // Keeping an eye on all of them, and fonder of them than he's supposed to be.
@@ -146,6 +156,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'steve-dunmores', category: 'personal_revelation', segments: say`I told ${full('dunmores')} I’ve been married the normal amount.` },
     { id: 'steve-kev', category: 'reputation', segments: say`${'kev'} told me how fast he goes. I’ve had to buy a new notebook.` },
     { id: 'steve-barry', category: 'shared_history', segments: say`${'barry'} took me for a pie, as mates do. I ordered it perfectly.` },
+    { id: 'steve-gary', category: 'personal_revelation', segments: say`I’ve listened to all of ${'gary'}’s calls, as mates do. I’m very tired.` },
     { id: 'steve-tiny-derby', category: 'opinion', needs: ['derby'], segments: say`I love the derby. ${'tiny'} said she supports the referee, so I said same.` },
   ]),
 
@@ -162,6 +173,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'tiny-barry', category: 'respect', segments: say`${'barry'} gave me half his pasty. He measured it. Nobody measures.` },
     { id: 'tiny-gloria', category: 'personal_revelation', segments: say`${'gloria'} got one of me with nobody running. It’s on my fridge.` },
     { id: 'tiny-cabby', category: 'shared_history', segments: say`I patted ${'cabby'} to say well done. I’m paying for the roof.` },
+    { id: 'tiny-gary', category: 'personal_revelation', segments: say`${'gary'} sends me voice notes. It’s like having somebody in.` },
     { id: 'tiny-steve-strike', category: 'opinion', needs: ['strike'], segments: say`${'steve'}’s got the name of everyone on strike. He’s sending cards.` },
   ]),
 
@@ -178,6 +190,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'voss-bernadette', category: 'rivalry', segments: say`${'bernadette'} prays for my patients. I’ve asked for data.` },
     { id: 'voss-gloria', category: 'opinion', segments: say`I told ${'gloria'} she had an excellent spleen. She’s had it framed.` },
     { id: 'voss-doris', category: 'reputation', segments: say`I asked ${'doris'} for her medical history. She asked for a solicitor.` },
+    { id: 'voss-gary', category: 'reputation', segments: say`${'gary'} asked me to look at his ear. There was a phone on it.` },
     { id: 'voss-norman-zombies', category: 'rumour', needs: ['zombies'], segments: say`${'norman'} says the zombies are actors. I signed for two of them.` },
   ]),
 
@@ -195,6 +208,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'dunmores-steve', category: 'shared_history', segments: say`“${'steve'} asked where we were Tuesday.” “Lost.” “I said that.”` },
     { id: 'dunmores-gloria', category: 'shared_history', segments: say`“${'gloria'} took our photo.” “Speed camera, Keith.” “Nice one.”` },
     { id: 'dunmores-voss', category: 'opinion', segments: say`“${'voss'} says it’s my heart.” “She said HAVE a heart, Keith.”` },
+    { id: 'dunmores-brenda', category: 'shared_history', segments: say`“${'brenda'} did us a timetable.” “It just says ‘home’, Keith.”` },
+    { id: 'dunmores-gary', category: 'shared_history', segments: say`“${'gary'} gave us directions.” “They were ours, Keith.”` },
   ]),
 
   // Would like to be liked, and keeps a record. Doris is at the top of it. Kev isn't on it, because of the leaf.
@@ -210,6 +225,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'cabby-doris-parked', category: 'personal_revelation', segments: say`${'doris'} said ‘good boy’ once. It is my start-up sound now.` },
     { id: 'cabby-gloria', category: 'opinion', segments: say`${'gloria'} said smile. I turned on every light. It was a good smile.` },
     { id: 'cabby-bernadette', category: 'respect', segments: say`${'bernadette'} has my manual. She is looking for the soul.` },
+    { id: 'cabby-brenda', category: 'respect', segments: say`I told ${'brenda'} the time to nine places. She blushed. I have more.` },
     { id: 'cabby-norman-aliens', category: 'respect', needs: ['aliens'], segments: say`If the ship invites me, I will say no. ${'norman'} would worry.` },
   ]),
 
@@ -227,5 +243,37 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'vesper-doris', category: 'respect', segments: say`${'doris'} saves me the red sweets. We’ve never discussed it.` },
     { id: 'vesper-steve', category: 'shared_history', segments: say`${'steve'} wanted my life story. He’s only brought the one pen.` },
     { id: 'vesper-handbrake', category: 'rivalry', segments: say`${'handbrake'} put a ‘drop’ in a minuet. I knew the composer.` },
+    { id: 'vesper-brenda', category: 'respect', segments: say`I told ${'brenda'} I’d mislaid a decade. She helped me look for it.` },
+    { id: 'vesper-gary', category: 'shared_history', segments: say`${'gary'} telephoned. I said ‘speak’. One regrets very little else.` },
+  ]),
+
+  // Judges them all by the clock, and is kinder about it than she sounds. She's on their side. It's time she's watching.
+  ...by('brenda', [
+    { id: 'brenda-cabby', category: 'personal_revelation', segments: say`${'cabby'} gave me a time to nine decimal places. I had to look away.` },
+    { id: 'brenda-tiny', category: 'respect', segments: say`${'tiny'} comes early and hides, so that nobody feels rushed.` },
+    { id: 'brenda-vesper', category: 'rumour', segments: say`${'vesper'} has all the time in the world. I did wonder who’d got it.` },
+    { id: 'brenda-norman', category: 'rivalry', segments: say`${'norman'} says the clocks are in on it. No. They’re witnesses.` },
+    { id: 'brenda-voss', category: 'respect', segments: say`${'voss'} slept for four minutes. I’ve put it down as five.` },
+    { id: 'brenda-steve', category: 'shared_history', segments: say`${'steve'} asked where I was on Tuesday. I’d brought a chart.` },
+    { id: 'brenda-dunmores', category: 'reputation', segments: say`${full('dunmores')} left at nine for ten. I’ve not asked which ten.` },
+    { id: 'brenda-handbrake', category: 'shared_history', segments: say`${'handbrake'} goes on at ten, it says. I’ve stood there at ten.` },
+    { id: 'brenda-kev', category: 'opinion', segments: say`I timed ${'kev'} across town once. Time had to have a sit-down.` },
+    { id: 'brenda-gary', category: 'shared_history', segments: say`${'gary'} said two minutes, in March. I’m still counting.` },
+  ]),
+
+  // They're all his mates. Every one of them has told him otherwise, and he thinks that's lovely of them.
+  ...by('gary', [
+    { id: 'gary-doris', category: 'shared_history', segments: say`${'doris'} gave me her number, a digit short. Met nine lovely people.` },
+    { id: 'gary-gloria', category: 'opinion', segments: say`${'gloria'}’s got me saved as ‘Do Not’. Do not forget, that’ll be.` },
+    { id: 'gary-kev', category: 'opinion', segments: say`${'kev'} keeps falling out of the group. It’s his thumb. I pop him back.` },
+    { id: 'gary-vesper', category: 'personal_revelation', segments: say`Rang ${'vesper'}. He said ‘speak’. Nobody’s ever asked me to before.` },
+    { id: 'gary-norman', category: 'shared_history', segments: say`${'norman'} had me bury both phones. One rang. We just stood there.` },
+    { id: 'gary-dunmores', category: 'shared_history', segments: say`${full('dunmores')} ask me the way. I ask my cousin. He asks them.` },
+    { id: 'gary-handbrake', category: 'respect', segments: say`${'handbrake'} put my ringtone in a track. Forty people answered.` },
+    { id: 'gary-steve', category: 'respect', segments: say`${'steve'} never says a word on the group. Big reader, though.` },
+    { id: 'gary-cabby', category: 'reputation', segments: say`${'cabby'} and my phones have a group without me. Nice for them.` },
+    { id: 'gary-bernadette', category: 'shared_history', segments: say`Put ${'bernadette'} on to my mum Sunday. Still engaged.` },
+    { id: 'gary-tiny', category: 'respect', segments: say`${'tiny'} saves my voice notes for bedtime. She’s never got to the end.` },
+    { id: 'gary-brenda', category: 'rivalry', segments: say`${'brenda'} gives me sixty seconds a call. I’ve never got to goodbye.` },
   ]),
 ];

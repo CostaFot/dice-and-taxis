@@ -59,7 +59,7 @@ const missed = Object.groupBy(journeys, (journey) => journey.missed ?? 'onTime')
 console.log('journeys:', Object.entries(missed).map(([why, list]) => `${why} ${percent((list?.length ?? 0) / journeys.length).trim()}`).join(', '));
 
 const asked = traces.flatMap((trace) => trace.ways);
-const went = journeys.filter((journey) => (journey.conditions ?? []).some((id) => CONDITIONS[id].districts)).length;
+const went = journeys.filter((journey) => (journey.conditions ?? []).some((id) => CONDITIONS[id].districts ?? CONDITIONS[id].sites)).length;
 console.log(`which way: asked on ${((asked.length / journeys.length) * 100).toFixed(1)}% of journeys, which is ${percent(asked.length / Math.max(1, went)).trim()} of those with something local going on`);
 
 const tally = (key: 'encounters' | 'bands') => {

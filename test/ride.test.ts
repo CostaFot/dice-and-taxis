@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
-import { districtAt, alongRoute } from '../src/game/city.ts';
+import { spotOn } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { encounterWeight, oddsFor, told } from '../src/game/ride.ts';
-import type { Ride } from '../src/game/types.ts';
+import type { Ride, Run } from '../src/game/types.ts';
 import { meet, riding, until } from './helpers.ts';
 
 describe('encounters', () => {
@@ -48,7 +49,7 @@ describe('encounters', () => {
       if (!roll) throw new Error('No roll');
       const dice = roll.kept.reduce((sum, i) => sum + (roll.dice[i] as number), 0);
       expect(roll.total).toBe(dice + roll.steps.reduce((sum, step) => sum + step.value, 0));
-      expect(roll.steps.map((step) => step.label)).toEqual(['1 star', 'Speed demon', 'Heavy rain']);
+      expect(roll.steps.map((step) => step.label)).toEqual(['1 star', 'Speed demon', 'Summer Cloudburst']);
     }
   });
 
@@ -148,7 +149,7 @@ describe('where you are', () => {
     const ride = run.ride as Ride;
     for (let done = 0; done <= 1; done += 0.05) {
       ride.done = done;
-      const inOldToll = districtAt(alongRoute(ride.route, done)) === 'oldToll';
+      const inOldToll = spotOn(ride.route, done).district === 'oldToll';
       expect(encounterWeight(run, ride, oneWay) > 0).toBe(inOldToll);
     }
   });
@@ -177,16 +178,16 @@ describe('where you are', () => {
   it('gives every encounter somebody it can happen to', () => {
     const conditions = ['rain', 'fog', 'festival', 'derby', 'strike', 'zombies', 'aliens', 'deepOne'] as const;
     const possible = new Set<string>();
-    for (const driver of DRIVERS) {
-      for (let seed = 1; seed < 12; seed++) {
-        const run = riding(driver.id, { seed, conditions });
-        const ride = run.ride as Ride;
-        for (let done = 0; done <= 1; done += 0.1) {
-          ride.done = done;
-          for (const item of ENCOUNTERS) if (encounterWeight(run, ride, item) > 0) possible.add(item.id);
-        }
+    const look = (run: Run) => {
+      const ride = run.ride as Ride;
+      for (let done = 0; done <= 1; done += 0.1) {
+        ride.done = done;
+        for (const item of ENCOUNTERS) if (encounterWeight(run, ride, item) > 0) possible.add(item.id);
       }
-    }
+    };
+    for (const { id, city } of DRIVERS) for (let seed = 1; seed < 12; seed++) look(riding(id, { seed, city, conditions }));
+    // One at a time, because these get in each other's way.
+    for (const { id, city } of CONDITION_LIST) for (let seed = 1; seed < 9; seed++) look(riding('gloria', { seed, city, conditions: [id] }));
     // These need a district the first journey never goes near.
     const elsewhere = ['baggage', 'gull', 'tentacle', 'fans', 'away-end'];
     expect(ENCOUNTERS.map((item) => item.id).filter((id) => !possible.has(id) && !elsewhere.includes(id))).toEqual([]);

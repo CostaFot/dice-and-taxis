@@ -1,16 +1,17 @@
-import { DISTRICTS } from '../content/districts.ts';
+import { DISTRICTS, forDistrict } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
 import { ENCOUNTERS, encounter as encounterById } from '../content/encounters.ts';
 import { TRAITS } from '../content/traits.ts';
 import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
-import { alongRoute, districtAt, junctionAlong, nodeAt } from './city.ts';
+import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { gossip } from './gossip.ts';
 import { refundOf, toFive } from './money.ts';
 import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, takeStock, useMove } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
-import { conditionsAt, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
+import { facing, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
 import { timeLeft } from './time.ts';
+import { conditionsAt } from './trouble.ts';
 import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD } from './tuning.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import type {
@@ -93,7 +94,7 @@ export function advancePickup(run: Run, seconds: number): void {
   if (ride.pickup.left <= 0) {
     // After a breakdown there's less road left for things to happen on.
     const count = Math.max(1, Math.round(run.journey.encounters * Math.min(1, ride.left / 12)));
-    ride.stops = placeStops(run.journey, planStops(run, Math.min(count, run.journey.encounters)));
+    ride.stops = placeStops(run.journey, run.conditions, planStops(run, Math.min(count, run.journey.encounters)));
     ride.says = pick(run, driver(ride.driver).idle);
     gossip(run, ride);
     run.phase = 'ride';
@@ -157,11 +158,11 @@ function giveBack(run: Run, ride: Ride, portion: number): number {
 
 /** What's going on where the car is right now. */
 const conditionsAround = (run: Run, ride: Ride): Condition[] =>
-  conditionsAt(run.conditions, districtAt(alongRoute(ride.route, ride.done)));
+  conditionsAt(run.conditions, spotOn(ride.route, ride.done));
 
 export function encounterWeight(run: Run, ride: Ride, item: Encounter): number {
   const work = atWork(run, ride);
-  const district = districtAt(alongRoute(ride.route, ride.done));
+  const { district } = spotOn(ride.route, ride.done);
   const here = conditionsAround(run, ride);
   // Those turn up when they're owed, and not by chance.
   if (item.settles) return 0;
@@ -199,9 +200,9 @@ function startEncounter(run: Run, ride: Ride): void {
   const calledIn = ENCOUNTERS.find(
     ({ settles, not }) => settles && !not?.includes(d.id) && run.debts?.some(({ to, since }) => to === settles && since < run.index),
   );
-  // Whoever chose to go through it gets what was waiting there.
-  const { event, way } = run.journey;
-  const waiting = event && way === 0 ? ENCOUNTERS.filter(({ needs }) => needs?.includes(event)) : [];
+  // Whoever chose to go through it gets what was waiting there. So does anybody who's never met it before.
+  const ahead = facing(run.journey, run.conditions);
+  const waiting = ahead ? ENCOUNTERS.filter(({ id, needs }) => needs?.includes(ahead.id) && (run.journey.event || !run.heard.includes(id))) : [];
   const weigh = (item: Encounter) => encounterWeight(run, ride, item);
   const found = calledIn ?? pickWeighted(run, waiting, weigh) ?? pickWeighted(run, ENCOUNTERS, weigh);
   if (!found) return;
@@ -258,7 +259,7 @@ function rollSteps(
 ): RollStep[] {
   const d = driver(ride.driver);
   const option = choice === null ? undefined : item.choices?.[choice];
-  const district = districtAt(alongRoute(ride.route, ride.done));
+  const { district } = spotOn(ride.route, ride.done);
   const moments = momentsNow(run, ride, item, conditions);
   const steps: RollStep[] = [];
   const add = (label: string, value: number) => {
@@ -271,7 +272,7 @@ function rollSteps(
     const later = ride.rolls > 0 ? laterRolls : 0;
     const byOption = choice === null ? 0 : (optionMods?.[choice] ?? 0);
     const byMoment = moments.reduce((sum, moment) => sum + (when?.[moment] ?? 0), 0);
-    add(name, strongest(item.tags, mods) + later + byOption + byMoment + (places?.[district] ?? 0));
+    add(name, strongest(item.tags, mods) + later + byOption + byMoment + (forDistrict(places, district) ?? 0));
   }
   const unbothered = work.some((source) => source.unbothered);
   for (const condition of conditions) {

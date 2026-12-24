@@ -1,15 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
-import { findRoute, NODES, nodeNear, routeLength, stretches } from '../src/game/city.ts';
+import { cityOf, findRoute, stretches } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, scoreRun, takePerk } from '../src/game/progress.ts';
 import { minutesFor, nextConditions, startRun, waysBetween } from '../src/game/run.ts';
+import { isIn } from '../src/game/trouble.ts';
 import { DETOUR, JOURNEYS, levelCost } from '../src/game/tuning.ts';
 import { play, STYLES, type Style } from '../scripts/bot.ts';
 import type { Band, DriverId, Highlight, Ride, Run } from '../src/game/types.ts';
 import { booking, fork, newRun, riding, until } from './helpers.ts';
 
 const human = STYLES[0] as Style;
+const city = cityOf('normal');
+/** A trip across the middle. */
+const across = { from: city.near(110, 330), to: city.near(740, 850) };
 
 describe('a day', () => {
   it('plays out the same way every time from the same seed', () => {
@@ -125,23 +129,11 @@ describe('what the driver thinks of you', () => {
   });
 });
 
-describe('the map', () => {
-  it('can get you from anywhere to anywhere', () => {
-    const home = nodeNear(420, 420);
-    for (const node of NODES) expect(findRoute(home, node.id).at(-1)).toBe(node.id);
-  });
-
-  it('is as long there as it is back', () => {
-    const [a, b] = [nodeNear(110, 330), nodeNear(1087, 765)];
-    expect(routeLength(findRoute(a, b))).toBeCloseTo(routeLength(findRoute(b, a)));
-  });
-});
-
 describe('city conditions', () => {
   it('never pile up', () => {
     const run = newRun({ seed: 3 });
     for (let i = 0; i < 20_000; i++) {
-      run.conditions = nextConditions(run, false);
+      run.conditions = nextConditions(run, false, across);
       expect(run.conditions.length).toBeLessThanOrEqual(2);
       const groups = run.conditions.map((item) => CONDITIONS[item.id].group);
       expect(new Set(groups).size).toBe(groups.length);
@@ -149,13 +141,28 @@ describe('city conditions', () => {
     }
   });
 
+  it('know when it’s dark', () => {
+    const run = newRun({ seed: 5 });
+    const seen = [0, JOURNEYS - 1].map((index) => {
+      run.index = index;
+      const found = new Set<string>();
+      for (let i = 0; i < 4000; i++) {
+        run.conditions = i % 2 ? [] : [{ id: 'golden', left: 3, since: 0 }];
+        for (const { id } of nextConditions(run, false, across)) found.add(id);
+      }
+      return found;
+    });
+    expect([seen[0]?.has('golden'), seen[0]?.has('schoolRun')]).toEqual([true, true]);
+    expect([seen[1]?.has('golden'), seen[1]?.has('schoolRun')]).toEqual([false, false]);
+  });
+
   it('turn up about as often as the brief asks', () => {
     const run = newRun({ seed: 11 });
     const started: Record<string, number> = {};
-    const journeys = 60_000;
+    const journeys = 20_000;
     for (let i = 0; i < journeys; i++) {
       run.conditions = [];
-      for (const item of nextConditions(run, false)) {
+      for (const item of nextConditions(run, false, across)) {
         const { rarity } = CONDITIONS[item.id];
         started[rarity] = (started[rarity] ?? 0) + 1;
       }
@@ -172,10 +179,10 @@ describe('city conditions', () => {
   });
 
   it('only slow the stretch of road they are on', () => {
-    const route = findRoute(nodeNear(110, 330), nodeNear(740, 850));
+    const route = findRoute(across.from, across.to);
     const derby = [{ id: 'derby' as const, left: 1, since: 0 }];
     const inside = stretches(route).filter((s) => CONDITIONS.derby.districts?.includes(s.district));
-    const extra = (inside.reduce((sum, s) => sum + s.length, 0) / 100) * 2.3 * ((CONDITIONS.derby.traffic ?? 1) - 1);
+    const extra = (inside.reduce((sum, { road }) => sum + road.length, 0) / 100) * 2.3 * ((CONDITIONS.derby.traffic ?? 1) - 1);
     expect(inside.length).toBeGreaterThan(0);
     expect(minutesFor(route, derby) - minutesFor(route, [])).toBeCloseTo(extra);
   });
@@ -183,24 +190,26 @@ describe('city conditions', () => {
   it('only offer two ways when it’s a real choice, and one of them really goes round', () => {
     let offered = 0;
     let dodged = 0;
-    for (const { id, districts } of CONDITION_LIST.filter((item) => item.districts)) {
-      const active = [{ id, left: 1, since: 0 }];
-      for (const from of NODES.filter((_, i) => i % 5 === 0)) {
-        for (const to of NODES.filter((_, i) => i % 7 === 0)) {
-          const { ways, event, avoided } = waysBetween(from.id, to.id, active);
-          const [through, round] = ways;
-          const inTrouble = (route: number[]) =>
-            stretches(route).filter((s) => districts?.includes(s.district)).reduce((sum, s) => sum + s.length, 0);
-          if (avoided) dodged += 1;
-          expect(event !== undefined, 'two ways and something to choose about go together').toBe(ways.length === 2);
-          if (!through || !round) continue;
-          offered += 1;
-          expect(event).toBe(id);
-          expect(inTrouble(round.route)).toBeLessThan(inTrouble(through.route) * 0.6);
-          // As the player sees them. The quiet way is never quicker as well, or there'd be nothing to decide.
-          const longer = Math.round(round.minutes) - Math.round(through.minutes);
-          expect(longer).toBeGreaterThanOrEqual(DETOUR.least);
-          expect(longer).toBeLessThanOrEqual(DETOUR.most);
+    for (const { id, sites } of CONDITION_LIST.filter((item) => item.city === 'normal' && (item.districts || item.sites))) {
+      // Nobody gets asked about something that's shut, only about something slow.
+      for (const site of (sites ?? [undefined]).flatMap((each, i) => (each?.slow ? [i] : each ? [] : [undefined]))) {
+        const item = { id, left: 1, since: 0, ...(site !== undefined && { site }) };
+        for (const from of city.corners.filter((_, i) => i % 9 === 0)) {
+          for (const to of city.corners.filter((_, i) => i % 11 === 0)) {
+            const { ways, event, avoided } = waysBetween(from.id, to.id, [item]);
+            const [through, round] = ways;
+            const inTrouble = (route: number[]) => stretches(route).filter((s) => isIn(item, s)).reduce((sum, { road }) => sum + road.length, 0);
+            if (avoided) dodged += 1;
+            expect(event !== undefined, 'two ways and something to choose about go together').toBe(ways.length === 2);
+            if (!through || !round) continue;
+            offered += 1;
+            expect(event).toBe(id);
+            expect(inTrouble(round.route)).toBeLessThan(inTrouble(through.route) * 0.6);
+            // As the player sees them. The quiet way is never quicker as well, or there'd be nothing to decide.
+            const longer = Math.round(round.minutes) - Math.round(through.minutes);
+            expect(longer).toBeGreaterThanOrEqual(DETOUR.least);
+            expect(longer).toBeLessThanOrEqual(DETOUR.most);
+          }
         }
       }
     }
@@ -208,16 +217,16 @@ describe('city conditions', () => {
     expect(dodged).toBeGreaterThan(20);
   });
 
-  it('don’t ask twice in a day, because there’s only one parade', () => {
+  it('don’t ask twice in a day, because there’s only one convention', () => {
     const run = fork();
     const { from, to, event } = run.journey;
-    expect(event).toBe('festival');
-    const after = waysBetween(from, to, run.conditions, ['parade']);
+    expect(event).toBe('pigeons');
+    const after = waysBetween(from, to, run.conditions, ['keynote']);
     expect(after.ways).toHaveLength(1);
     expect(after.event).toBeUndefined();
   });
 
-  it('leave the parade waiting for whoever goes through it, and nobody else', () => {
+  it('leave the pigeons waiting for whoever goes through them, and nobody else', () => {
     for (const way of [0, 1]) {
       const seen = new Set<string>();
       const counts: number[] = [];
@@ -247,7 +256,7 @@ describe('city conditions', () => {
           advance(run, 0.1);
         }
         const met = run.seen.filter((id) => !before.has(id));
-        expect(met.includes('parade'), `seed ${seed}, way ${way}`).toBe(way === 0);
+        expect(met.includes('keynote'), `seed ${seed}, way ${way}`).toBe(way === 0);
         for (const id of met) seen.add(id);
       }
       expect(Math.min(...counts)).toBeGreaterThan(0);

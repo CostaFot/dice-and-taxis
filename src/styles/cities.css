@@ -1,0 +1,333 @@
+/* What each city is painted with, at three times of day. `.map-day` and friends in palette.css have
+   whatever's the same everywhere.
+
+   pot-roof1 to 5   roofs, or whatever's on top       pot-wall, wall2   the fronts
+   pot-glass        windows, which light up at night  pot-glow1 to 3    anything that lights itself
+   edge, road, road-major, lane   streets             line              down the middle of the big ones
+   deck, deck-edge  roads in the air                  under             roads underneath */
+
+/* Normal City: warm, a bit tired, and mostly pastel. */
+
+.map-normal {
+  --sign: #2f7d4f;
+  --land: #f3e2c3;
+  --hue: 34%;
+  --edge: #6b5a61;
+  --road: #fff6e2;
+  --road-major: #ffc21f;
+  --line: #fff6e2;
+  --water: #35c3d6;
+  --bank: #e3c998;
+  --park: #8fd873;
+  --label: #5e2417;
+  --label-halo: #fff6e2;
+  --route: var(--outline);
+  --route-edge: #ffffff;
+  --route-done: #b0928a;
+  --route-other: #8a6a5e;
+  --pot-shadow: rgb(60 30 40 / 0.2);
+  --pot-wall: #fffaf0;
+  --pot-wall2: #efdcc8;
+  --pot-roof1: #ffb08c;
+  --pot-roof2: #f29ea6;
+  --pot-roof3: #a9dfc4;
+  --pot-roof4: #9fd3ef;
+  --pot-roof5: #ffdc8a;
+  --pot-ground: #a99aa0;
+  --pot-light: rgb(255 255 255 / 0.36);
+  --pot-shade: rgb(70 25 40 / 0.34);
+  --pot-glass: #7d5f73;
+  --pot-tree: #56b34f;
+  --pot-tree2: #8fd66a;
+}
+
+.map-normal.map-dusk {
+  --sign: #7a1f58;
+  --land: #f79a9f;
+  --hue: 20%;
+  --edge: #7c2f4e;
+  --road: #ffe0c4;
+  --road-major: #ffcc33;
+  --line: #ffe9d0;
+  --water: #7b3f9b;
+  --bank: #e07f93;
+  --park: #c58a4b;
+  --label: #56102c;
+  --label-halo: #ffc9cf;
+  --route-done: #b85a72;
+  --route-other: #93405f;
+  --pot-shadow: rgb(90 10 50 / 0.26);
+  --pot-wall: #ffd9c2;
+  --pot-wall2: #f2b3a8;
+  --pot-roof1: #ee6f6b;
+  --pot-roof2: #d9558a;
+  --pot-roof3: #a57fc4;
+  --pot-roof4: #7f86d6;
+  --pot-roof5: #ffb35a;
+  --pot-ground: #a15a75;
+  --pot-light: rgb(255 226 190 / 0.3);
+  --pot-shade: rgb(70 5 45 / 0.36);
+  --pot-glass: #fff0a8;
+  --pot-tree: #a8652f;
+  --pot-tree2: #d99a4b;
+}
+
+.map-normal.map-night {
+  --sign: #a01858;
+  --sight-wall: #8d4a72;
+  --sight-stone: #6f3560;
+  --land: #2f0f26;
+  --hue: 13%;
+  --edge: #150410;
+  --road: #6d2b58;
+  --road-major: #f0267a;
+  --line: #ff86b6;
+  --water: #271f7c;
+  --bank: #47183a;
+  --park: #1d4637;
+  --label: #ffc2d6;
+  --label-halo: #2c0c22;
+  --route: var(--cab);
+  --route-edge: #16040f;
+  --route-done: #8a4a6d;
+  --route-other: #b07792;
+  --pot-shadow: rgb(8 0 8 / 0.4);
+  --pot-wall: #5b2549;
+  --pot-wall2: #4c1d42;
+  --pot-roof1: #7a2f4f;
+  --pot-roof2: #692a5c;
+  --pot-roof3: #4b2f6b;
+  --pot-roof4: #3c3673;
+  --pot-roof5: #7d3d45;
+  --pot-ground: #3d1a35;
+  --pot-light: rgb(255 170 210 / 0.1);
+  --pot-shade: rgb(10 0 12 / 0.4);
+  --pot-glass: #ffd34d;
+  --pot-tree: #1d5a43;
+  --pot-tree2: #2f7a57;
+}
+
+/* Future City: concrete, slate, and somebody else's neon. */
+
+.map-future {
+  --sign: #14202b;
+  --desert: 78%;
+  --land: #aeb7bd;
+  --hue: 26%;
+  --edge: #2b333c;
+  --road: #6b7681;
+  --road-major: #515c68;
+  --line: #ffb31a;
+  --water: #0f8d92;
+  --bank: #8a949b;
+  --park: #93a48d;
+  --label: #1f2830;
+  --label-halo: #e6ebec;
+  --deck: #44505d;
+  --deck-edge: #ff8a1f;
+  --under: #1aa7b8;
+  --route: #ffffff;
+  --route-edge: #14090f;
+  --route-done: #8c98a3;
+  --route-other: #d4dadd;
+  --pot-shadow: rgb(20 28 38 / 0.3);
+  --pot-wall: #dcdad0;
+  --pot-wall2: #8f9aa3;
+  --pot-roof1: #d0cfc6;
+  --pot-roof2: #bcc4c8;
+  --pot-roof3: #a6b1b8;
+  --pot-roof4: #c8652c;
+  --pot-roof5: #e0b173;
+  --pot-ground: #7c8791;
+  --pot-light: rgb(255 255 255 / 0.4);
+  --pot-shade: rgb(24 32 44 / 0.3);
+  --pot-glass: #44525f;
+  --pot-glow1: #00c9dd;
+  --pot-glow2: #ff2f92;
+  --pot-glow3: #a5de00;
+  --pot-tree: #7d8f78;
+  --pot-tree2: #a0b298;
+}
+
+.map-future.map-dusk {
+  --sign: #43163f;
+  --desert: 52%;
+  --land: #c98a86;
+  --hue: 22%;
+  --edge: #3a1c35;
+  --road: #7a4c63;
+  --road-major: #5e3553;
+  --line: #ffc233;
+  --water: #2f3f86;
+  --bank: #a4676f;
+  --park: #a77b62;
+  --label: #3a0f2c;
+  --label-halo: #ffd2c4;
+  --deck: #512c4d;
+  --deck-edge: #ff9a3d;
+  --under: #a04be0;
+  --route-done: #c795a5;
+  --route-other: #ffd9d0;
+  --pot-shadow: rgb(50 6 44 / 0.34);
+  --pot-wall: #ffc6ab;
+  --pot-wall2: #a2627a;
+  --pot-roof1: #e8a292;
+  --pot-roof2: #cf8590;
+  --pot-roof3: #b3718e;
+  --pot-roof4: #c04a34;
+  --pot-roof5: #f0a25a;
+  --pot-ground: #8c5468;
+  --pot-light: rgb(255 226 190 / 0.32);
+  --pot-shade: rgb(48 6 48 / 0.34);
+  --pot-glass: #ffe27a;
+  --pot-glow1: #35e6ff;
+  --pot-glow2: #ff2f92;
+  --pot-glow3: #d4ff3d;
+}
+
+.map-future.map-night {
+  --sign: #05070d;
+  --desert: 12%;
+  --sight-wall: #7486a8;
+  --sight-stone: #4f5f80;
+  --land: #131a2a;
+  --hue: 9%;
+  --edge: #05070d;
+  --road: #2f3c55;
+  --road-major: #3b4a68;
+  --line: #ffa31a;
+  --water: #0a5c74;
+  --bank: #232d42;
+  --park: #1c3a3c;
+  --label: #a9e9f5;
+  --label-halo: #0b101b;
+  --deck: #1f2a40;
+  --deck-edge: #00d5ea;
+  --under: #ff3d9a;
+  --route: var(--cab);
+  --route-edge: #05070d;
+  --route-done: #5d6c8c;
+  --route-other: #8d9cbd;
+  --pot-shadow: rgb(0 0 6 / 0.5);
+  --pot-wall: #35425c;
+  --pot-wall2: #27324a;
+  --pot-roof1: #2c3850;
+  --pot-roof2: #334059;
+  --pot-roof3: #3a4663;
+  --pot-roof4: #59302f;
+  --pot-roof5: #54422f;
+  --pot-ground: #1c2538;
+  --pot-light: rgb(160 220 255 / 0.1);
+  --pot-shade: rgb(0 0 8 / 0.4);
+  --pot-glass: #7fe9ff;
+  --pot-glow1: #00f0ff;
+  --pot-glow2: #ff3da4;
+  --pot-glow3: #caff2e;
+}
+
+/* Fantasy City: a picture book that's been through a committee. */
+
+.map-fantasy {
+  --sign: #6b2f63;
+  --land: #cfdb9c;
+  --hue: 30%;
+  --edge: #7a5236;
+  --road: #f6e7c6;
+  --road-major: #e8a04a;
+  --line: #f8dfae;
+  --water: #2fa6bd;
+  --bank: #a9b86f;
+  --park: #6fae63;
+  --label: #4b1d3a;
+  --label-halo: #fbf3d6;
+  --route: #3a0f2c;
+  --route-edge: #fffbee;
+  --route-done: #b59a84;
+  --route-other: #8c6a72;
+  --pot-shadow: rgb(50 50 10 / 0.22);
+  --pot-wall: #fff4dc;
+  --pot-wall2: #d3cbdc;
+  --pot-roof1: #7d3f7a;
+  --pot-roof2: #a63648;
+  --pot-roof3: #3f7a58;
+  --pot-roof4: #dc7030;
+  --pot-roof5: #b8ad9f;
+  --pot-ground: #d8c79c;
+  --pot-light: rgb(255 244 214 / 0.28);
+  --pot-shade: rgb(60 20 36 / 0.42);
+  --pot-glass: #6a4a6e;
+  --pot-glow1: #16c0c9;
+  --pot-glow2: #ffc42e;
+  --pot-glow3: #a259e6;
+  --pot-tree: #2f8a55;
+  --pot-tree2: #69b769;
+}
+
+.map-fantasy.map-dusk {
+  --sign: #5b1c60;
+  --land: #d991b0;
+  --hue: 20%;
+  --edge: #6c2350;
+  --road: #ffdcc6;
+  --road-major: #ffb04a;
+  --line: #ffe6c8;
+  --water: #5a3aa6;
+  --bank: #b9688f;
+  --park: #8d6a86;
+  --label: #430f3a;
+  --label-halo: #ffd4df;
+  --route-done: #b0607c;
+  --route-other: #8a3a66;
+  --pot-shadow: rgb(70 10 60 / 0.28);
+  --pot-wall: #ffdcc6;
+  --pot-wall2: #dbaacb;
+  --pot-roof1: #74307e;
+  --pot-roof2: #a82a55;
+  --pot-roof3: #4c5b8c;
+  --pot-roof4: #ea6a3e;
+  --pot-roof5: #b0839c;
+  --pot-ground: #c98096;
+  --pot-light: rgb(255 226 190 / 0.26);
+  --pot-shade: rgb(60 5 50 / 0.42);
+  --pot-glass: #fff0a8;
+  --pot-tree: #6b4a7e;
+  --pot-tree2: #9a6c9c;
+}
+
+.map-fantasy.map-night {
+  --sign: #3d1f5c;
+  --sight-wall: #8678bd;
+  --sight-stone: #655a9c;
+  --land: #1d1c40;
+  --hue: 12%;
+  --edge: #0b0820;
+  --road: #54477f;
+  --road-major: #c4572f;
+  --line: #ffb35c;
+  --water: #1a5a8f;
+  --bank: #2d2c58;
+  --park: #17423f;
+  --label: #f2d9ff;
+  --label-halo: #17153a;
+  --route: var(--cab);
+  --route-edge: #0b0820;
+  --route-done: #75639c;
+  --route-other: #a895c9;
+  --pot-shadow: rgb(2 0 14 / 0.45);
+  --pot-wall: #4c4478;
+  --pot-wall2: #3e3868;
+  --pot-roof1: #5b2d6e;
+  --pot-roof2: #6e2b56;
+  --pot-roof3: #285a5e;
+  --pot-roof4: #7c3c44;
+  --pot-roof5: #4b4870;
+  --pot-ground: #2c2a54;
+  --pot-light: rgb(210 190 255 / 0.1);
+  --pot-shade: rgb(6 0 24 / 0.45);
+  --pot-glass: #ffcf4a;
+  --pot-glow1: #2ff0e0;
+  --pot-glow2: #ffd447;
+  --pot-glow3: #c07bff;
+  --pot-tree: #1d5a4a;
+  --pot-tree2: #2f7d60;
+}

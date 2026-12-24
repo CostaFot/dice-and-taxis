@@ -60,7 +60,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
           </div>
           <div className="driving-traits">
             <Stars n={d.stars} size={15} />
-            <Traits driver={d} known={run.known.includes(d.id)} />
+            <Traits run={run} driver={d} known={run.known.includes(d.id)} />
           </div>
           <Speech key={ride.says}>
             <Says says={ride.says} gossip={ride.gossip} />

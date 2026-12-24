@@ -664,9 +664,10 @@ strong {
   max-height: calc(100% - clamp(140px, 24cqh, 210px));
 }
 
-/* Two ways take up more room than one button, and nobody should have to scroll to find out what they're choosing. */
+/* Two ways take up more room than one button, and nobody should have to scroll to find out what they're choosing.
+   On the shortest phones that's all the room there is, so the map goes. */
 .sheet-brief:has(.which-way) {
-  max-height: calc(100% - 44px - clamp(64px, 12cqh, 130px));
+  max-height: calc(100% - 44px - clamp(0px, 200cqh - 1110px, clamp(56px, 9.5cqh, 130px)));
 }
 
 .where {
@@ -1055,6 +1056,17 @@ strong {
   color: var(--secret);
 }
 
+/* What today does for them. */
+.today-up,
+.today-down {
+  padding-left: 4px;
+  color: var(--good);
+}
+
+.today-down {
+  color: var(--bad);
+}
+
 /* No room for the whole quote means no quote: half a joke is worse than none. */
 @container row (max-height: 69px) {
   .row-line:not(.row-line-says),
@@ -1433,6 +1445,49 @@ strong {
 
 .going ~ .toasts {
   bottom: 42px;
+}
+
+/* The app, pointing things out. */
+.sight {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(330px, calc(100% - 16px));
+  padding: 5px 11px 6px 7px;
+  border-radius: var(--round);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.16;
+  animation: sight 6s both;
+}
+
+.going ~ .sight {
+  bottom: 40px;
+}
+
+.sight > span:first-child {
+  flex: none;
+  height: 46px;
+}
+
+@keyframes sight {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  4%,
+  95% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 .sheet-pickup,

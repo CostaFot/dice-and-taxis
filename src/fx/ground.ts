@@ -1,5 +1,5 @@
 import { type BitId, stamp, STAMP_ROOM } from '../art/bits.ts';
-import { findRoute, nodeAt, nodeNear, type Point } from '../game/city.ts';
+import { type City, findRoute, nodeAt, type Point } from '../game/city.ts';
 import type { Camera } from './canvas.ts';
 import type { Paint } from './paint.ts';
 
@@ -111,8 +111,8 @@ export interface Trail {
 }
 
 /** Past all of these, and home again if it's a `loop`. */
-export function trail(via: readonly (readonly [x: number, y: number])[], loop = false): Trail {
-  const stops = via.map(([x, y]) => nodeNear(x, y));
+export function trail(city: City, via: readonly (readonly [x: number, y: number])[], loop = false): Trail {
+  const stops = via.map(([x, y]) => city.near(x, y));
   if (loop) stops.push(stops[0] as number);
   const route = stops.flatMap((stop, i) => (i === 0 ? [stop] : findRoute(stops[i - 1] as number, stop).slice(1)));
   const points = route.map(nodeAt);

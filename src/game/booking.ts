@@ -1,4 +1,5 @@
 import { ABILITIES } from '../content/abilities.ts';
+import { forDistrict } from '../content/districts.ts';
 import { DRIVERS, driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
@@ -7,9 +8,10 @@ import { traitIdsOf } from './familiar.ts';
 import { COIN, toFive } from './money.ts';
 import { atFirst, formsAtFirst } from './powers.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
-import { conditionsAt, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
+import { cityFor, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
+import { conditionsAt, streetsNow } from './trouble.ts';
 import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
-import type { AbilityId, Driver, DriverId, NodeId, Offer, Run, Trait } from './types.ts';
+import type { AbilityId, DistrictId, Driver, DriverId, NodeId, Offer, Run, Trait } from './types.ts';
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
@@ -19,11 +21,9 @@ export const traitsOf = (d: Driver): Trait[] => traitIdsOf(d).map((id) => TRAITS
 /** Minutes this driver takes over a route, if nothing happens on it. */
 function minutesWith(run: Run, id: DriverId, route: readonly NodeId[]): number {
   const work = [...traitsOf(driver(id)), ...formsAtFirst(run, id)];
-  const unbothered = work.some((source) => source.unbothered);
-  return (
-    minutesFor(route, unbothered ? [] : run.conditions, (district) => work.reduce((all, { pace }) => all * (pace?.[district] ?? 1), 1)) *
-    work.reduce((all, { drive }) => all * (drive ?? 1), 1)
-  );
+  const pace = (district: DistrictId) => work.reduce((all, source) => all * (forDistrict(source.pace, district) ?? 1), 1);
+  const most = work.some(({ unbothered }) => unbothered) ? 1 : Infinity;
+  return minutesFor(route, run.conditions, pace, most) * work.reduce((all, { drive }) => all * (drive ?? 1), 1);
 }
 
 const wanderOf = (id: DriverId): readonly [number, number] => traitsOf(driver(id)).find(({ wander }) => wander)?.wander ?? [1, 1];
@@ -37,24 +37,29 @@ export function rideMinutes(run: Run, id: DriverId): number {
 /** When this driver would get you there. Goes by what's on their card, so it promises nothing. */
 export const arrivalWith = (run: Run, offer: Offer): number => run.clock + offer.away + rideMinutes(run, offer.driver);
 
-const conditionsHere = (run: Run) => conditionsAt(run.conditions, nodeAt(run.journey.from).district);
+const conditionsHere = (run: Run) => conditionsAt(run.conditions, nodeAt(run.journey.from));
+
+/** How a taxi gets from where it is to where you are. */
+export const routeToYou = (run: Run, node: NodeId): NodeId[] => findRoute(node, run.journey.from, streetsNow(run.conditions));
 
 /* Who turns up */
 
 const nightsOnly = (d: Driver): boolean => traitsOf(d).some((trait) => trait.nightsOnly);
 
 /** Whether they're working at all right now. */
-const working = (run: Run, d: Driver): boolean => run.journey.night || !nightsOnly(d);
+const working = (run: Run, d: Driver): boolean => (run.journey.night || !nightsOnly(d)) && (!d.city || d.city === cityFor(run).id);
 
 function chooseDriver(run: Run): DriverId | null {
   const { market } = run;
   const about = DRIVERS.filter((d) => working(run, d));
+  const regulars = about.filter((d) => !d.city && !nightsOnly(d));
   const visible = market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
   const found = pickWeighted(run, about, (d) => {
     if (visible.includes(d.id) || market.recent.includes(d.id)) return 0;
     if (nightsOnly(d)) return MARKET.nights;
+    if (d.city) return MARKET.locals;
     // Everybody with the same rating shares it, so taking somebody on doesn't make it any commoner.
-    return MARKET.mix[d.stars] / about.filter((other) => other.stars === d.stars && !nightsOnly(other)).length;
+    return MARKET.mix[d.stars] / regulars.filter((other) => other.stars === d.stars).length;
   });
   return found?.id ?? null;
 }
@@ -72,7 +77,7 @@ function addDriver(run: Run, slot: number): void {
   const id = chooseDriver(run);
   if (!id) return;
   const d = driver(id);
-  const nearby = junctionsWithin(journey.from, MARKET.distance[0], MARKET.distance[1]);
+  const nearby = junctionsWithin(journey.from, MARKET.distance[0], MARKET.distance[1], streetsNow(run.conditions));
   const node = nearby.length > 0 ? pick(run, nearby) : journey.from;
   const [shortest, longest] = MARKET.stay[d.stars];
   const patience = conditionsHere(run).reduce((all, condition) => all * (condition.stay ?? 1), 1);
@@ -84,7 +89,7 @@ function addDriver(run: Run, slot: number): void {
     left: stay,
     stay,
     node,
-    away: Math.max(1, minutesWith(run, id, findRoute(node, journey.from))),
+    away: Math.max(1, minutesWith(run, id, routeToYou(run, node))),
     patience: d.patience,
     says: null,
     saysFor: 0,
@@ -230,7 +235,7 @@ function book(run: Run, offer: Offer, amount: number): void {
     done: 0,
     stops: [],
     pickup: {
-      route: findRoute(offer.node, run.journey.from),
+      route: routeToYou(run, offer.node),
       total: offer.away,
       left: offer.away,
       cancelAt: chance(run, d.cancels) ? between(run, 0.35, 0.9) : null,
