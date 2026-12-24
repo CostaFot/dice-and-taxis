@@ -1,10 +1,11 @@
-import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { CityMark, Icon, Picture, Star } from '../art/icons.tsx';
+import { Portrait } from '../art/portraits.tsx';
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { CITIES } from '../content/cities.ts';
 import { driver } from '../content/drivers.ts';
-import { acceptChance, cooldownOf, highestBid, inUse, offerBy, priceOf, refreshCost } from '../game/booking.ts';
+import { acceptChance, highestBid, inUse, offerBy, priceOf, refreshCost } from '../game/booking.ts';
 import { COIN } from '../game/money.ts';
 import { outlookFor } from '../game/outlook.ts';
 import { formsAtFirst, leftAs } from '../game/powers.ts';
@@ -17,7 +18,7 @@ import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { Pursuit, UnusualBadge } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
-import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Words } from './parts.tsx';
+import { Chance, Change, Conditions, Ring, Sheet, Speech, Tip, Toast, TopBar, TraitLine, Words } from './parts.tsx';
 import { DebtBadges } from './Power.tsx';
 import { game } from './store.ts';
 import { Traits } from './Traits.tsx';
@@ -68,15 +69,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
             <Words by={d.id} says={offer.says} />
           </span>
         ) : (
-          <>
-            <Traits run={run} driver={d} known={known} />
-            {/* Once you know them you've heard it, and there's more to show. */}
-            {!known && (
-              <span className="row-line">
-                <Words by={d.id} says={d.quote} />
-              </span>
-            )}
-          </>
+          <Traits run={run} driver={d} known={known} />
         )}
       </span>
       <span className="row-price">
@@ -85,27 +78,31 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
           <strong className={price > run.money ? 'price price-over' : offer.voucher ? 'price price-cut' : 'price'}>{money(price)}</strong>
         </span>
         <span className={`margin margin-${hurryFor(spare)}`}>{margin(spare)}</span>
-        <span className="row-there">
-          {roughly ? 'about' : 'arriving'} {arriving(arrival)}
+      </span>
+    </div>
+  );
+}
+
+/** Somebody's on their way, and this is how long they'll be: the seconds left until they turn up. */
+function EmptyRow({ left }: { left: number }) {
+  const all = useRef(left).current;
+  return (
+    <div className="row row-empty">
+      <span className="face face-empty" />
+      <span className="row-who">
+        <span className="row-next">Somebody else is coming</span>
+        <span className="coming" aria-hidden="true">
+          <span style={{ scale: `${Math.max(0, Math.min(1, 1 - left / all))} 1` }} />
         </span>
       </span>
     </div>
   );
 }
 
-const EmptyRow = ({ i }: { i: number }) => (
-  <div className="row row-empty" aria-hidden="true">
-    <span className="face face-empty" />
-    <span className="row-who">
-      <span className="blank" style={{ width: `${58 - i * 9}%` }} />
-      <span className="blank blank-thin" style={{ width: `${72 - i * 6}%` }} />
-    </span>
-  </div>
-);
-
 interface AbilityProps {
   icon: ReactNode;
   label: string;
+  does: string;
   /** What it costs. */
   badge?: string;
   /** How long until it's back, or until it stops. */
@@ -116,7 +113,7 @@ interface AbilityProps {
   onClick: () => void;
 }
 
-function Ability({ icon, label, badge, wait, on, off, onClick }: AbilityProps) {
+function Ability({ icon, label, does, badge, wait, on, off, onClick }: AbilityProps) {
   return (
     <button type="button" className={on ? 'ability picked' : 'ability'} aria-disabled={off || on} onClick={onClick}>
       <span className="ability-icon">
@@ -125,14 +122,13 @@ function Ability({ icon, label, badge, wait, on, off, onClick }: AbilityProps) {
         {wait && <small className="ability-wait">{wait}</small>}
       </span>
       {label}
+      <span className="ability-does">{does}</span>
     </button>
   );
 }
 
 /** The ones you have that are any use out here. */
 const abilitiesOf = (run: Run) => run.loadout.abilities.map((id) => ABILITIES[id]).filter((ability) => ability.usedIn === 'booking');
-
-const NEW_FACES = 'New faces';
 
 function AbilityBar({ run }: { run: Run }) {
   const cost = refreshCost(run);
@@ -141,12 +137,13 @@ function AbilityBar({ run }: { run: Run }) {
     <div className="abilities">
       <Ability
         icon={<Icon name="refresh" size={22} />}
-        label={NEW_FACES}
+        label="New faces"
+        does="Everyone goes"
         badge={cost === 0 ? 'free' : money(cost)}
         off={busy || run.money < cost}
         onClick={() => game.act({ type: 'refresh' })}
       />
-      {abilitiesOf(run).map(({ id, name, short }) => {
+      {abilitiesOf(run).map(({ id, name, short, does }) => {
         const left = run.cooldowns[id] ?? 0;
         const on = inUse(run, id);
         return (
@@ -154,6 +151,7 @@ function AbilityBar({ run }: { run: Run }) {
             key={id}
             icon={<Picture name={id} size={25} />}
             label={short ?? name}
+            does={does}
             wait={on ? (id === 'airplane' ? `${Math.ceil(run.paused)} sec` : undefined) : left > 0 ? mins(left) : undefined}
             on={on}
             off={busy || left > 0}
@@ -162,30 +160,6 @@ function AbilityBar({ run }: { run: Run }) {
         );
       })}
     </div>
-  );
-}
-
-/** What the buttons do, what they cost and how often they can be used, for as long as there's room to say so. */
-function Uses({ run }: { run: Run }) {
-  const cost = refreshCost(run);
-  return (
-    <ul className="uses">
-      <li>
-        <strong>{NEW_FACES}</strong>
-        <span>Everyone goes, others turn up</span>
-        <span>{cost === 0 ? 'free this time' : `${money(cost)}, then more`}</span>
-      </li>
-      {abilitiesOf(run).map(({ id, name, short, does }) => {
-        const left = run.cooldowns[id] ?? 0;
-        return (
-          <li key={id}>
-            <strong>{short ?? name}</strong>
-            <span>{does}</span>
-            <span>{left > 0 ? `back in ${mins(left)}` : `once in ${mins(cooldownOf(run, id))}`}</span>
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 
@@ -303,10 +277,24 @@ function Nobody({ run, first }: { run: Run; first: boolean }) {
     const reset = setTimeout(() => setSure(false), 3500);
     return () => clearTimeout(reset);
   }, [sure]);
+  /** Whoever turned up last. Everybody gets to say something, and only one at a time. */
+  const latest = run.market.slots.reduce((a, b) => (b && b.key > (a?.key ?? -1) ? b : a), null);
   return (
     <div className="panel panel-nobody">
-      <p>Tap a driver to make an offer. A no only costs time.</p>
-      <Uses run={run} />
+      {latest ? (
+        <>
+          <div className="hello">
+            <Portrait id={latest.driver} />
+            <Speech key={latest.key} by={latest.driver} says={driver(latest.driver).quote} />
+          </div>
+          <p>{run.market.held ? 'Tap a driver. The clock starts when you do.' : 'Tap a driver to make an offer.'}</p>
+        </>
+      ) : (
+        <>
+          <p>Nobody yet. You can wait.</p>
+          <p className="aside">New faces is for when you don’t like who you’ve got.</p>
+        </>
+      )}
       {first && <Tip>Stars cost more, and get into less trouble.</Tip>}
       <button type="button" className="link" onClick={() => (sure ? game.act({ type: 'skip' }) : setSure(true))}>
         {sure ? 'Tap again to miss it on purpose' : 'Don’t go to this one'}
@@ -350,7 +338,7 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
                 <Opens id={offer.driver} choosing first={() => offer.key !== market.selected && game.act({ type: 'select', key: offer.key })} />
               </div>
             ) : (
-              <EmptyRow key={`empty-${i}`} i={i} />
+              <EmptyRow key={`empty-${i}`} left={market.fill[i] ?? 0} />
             ),
           )}
         </div>
