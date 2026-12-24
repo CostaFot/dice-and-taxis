@@ -395,12 +395,12 @@ From the design notes on driver dossiers, December 2026.
 - **It never makes anybody better.** Nobody's faster, cheaper or kinder because you know them. What you
   get for coming back is finding out who they are.
 - **Everybody has three things on file,** blacked out, with a title to wonder about. A habit comes out
-  after two journeys, where they came from after three, and the thing they don't tell people after five.
+  after two journeys, where they came from after three, and the thing they don't tell people after four.
   It's never two at once, and never on the first journey, which is when you learn what they're hiding.
-- **A few turn out to be good at something,** after seven. They always were. It's been in the sums as
+- **A few turn out to be good at something,** after five. They always were. It's been in the sums as
   “Something” since the first time you got in, and all that changes is that you know what it is. One is
-  worth no more than an ordinary trait. Between them they get a new player to the end of the day about
-  two times more in a hundred, and nobody needs one to finish.
+  worth no more than an ordinary trait. There are four of them among fifty drivers, and between them they get
+  a new player to the end of the day about one time more in a hundred. Nobody needs one to finish.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **“You and Doris” only has things that happened:** the first journey and the latest, the last thing she
@@ -432,7 +432,8 @@ thirteen who were there first. Booking, the road and the money work the way they
 - **Two traits have another name.** The Blur's Impatient is Overshoots and Mr Snooze's Lucky is Oddly lucky,
   because somebody else had a trait called that and it did something else.
 - **You meet more people and know each of them less.** After five days a player's ridden with about 17 of
-  them, where it was 11. The first secret comes out on about day nine, where it was day six.
+  them, where it was 11. So things come out a journey or two sooner than they did, and the first secret's on
+  about day seven, where it was day six.
 - **It's about as hard as it was,** and it was tuned until it was. The simulator went from 37 days finished in
   a hundred to 35 for a new player, and from 10 perfect ones to 12.
 
