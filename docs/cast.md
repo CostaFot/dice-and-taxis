@@ -15,12 +15,15 @@ A new driver gets an entry first and their lines second.
 - **Quotes are lines that are in the game.** Everything else is how we read them. “Not seen yet” means that no
   line's ever shown it, so the first one that does had better be good.
 - **Laughs at, and never at,** is a rule for writers. The game's never said it.
-- **People** is everybody they've mentioned. What the drivers think of each other is in `gossip.ts`, once
-  that's in.
+- **People** is everybody they've mentioned.
 - **Music** is a way in for whoever writes their motif, and not a tune. It's who they are, and it stays theirs
   in every city. What's on their radio is only what they like, so the two shouldn't sound the same. Nobody's
   comes from where they're from: there's nothing Greek about Stavros's, or Japanese about Kenji's.
 - **Not settled** is what nobody's decided. Don't decide it in a joke.
+
+Two more things are on their way, and they count as much as this does. `dossiers.ts` is what comes out about
+somebody once you've ridden with them enough, and nobody else gets to give it away. `gossip.ts` is what the
+drivers think of each other.
 
 | The show | What to take from it |
 | --- | --- |
@@ -72,7 +75,7 @@ A new driver gets an entry first and their lines second.
 - **People:** Kev's her grandson. She taught him to drive, and won't tell him where she learned.
 - **Music:** a comfortable tune that's always on its way to the obvious last note, and always leaves by a
   different one. It never hurries.
-- **Not settled:** who she drove for, and how retired she really is.
+- **Not settled:** who she drove for.
 
 ### Kev Pickett
 
@@ -126,7 +129,7 @@ A new driver gets an entry first and their lines second.
 - **People:** a choir, who she says she gambles for, and a bingo hall that's asked her not to come.
 - **Music:** a calm, even phrase that's ten beats long, because she's counting to ten. Some days she gets
   there, and some days she gets to seven.
-- **Not settled:** which order she's in, and how she came to be driving a cab.
+- **Not settled:** which order she's in.
 
 ### Barry Crumb
 
@@ -145,7 +148,6 @@ A new driver gets an entry first and their lines second.
 - **People:** he's never mentioned anybody.
 - **Music:** an easy, friendly phrase that stops halfway for as long as it likes, and then finishes what it
   was saying. The last chord's far more expensive than the others.
-- **Not settled:** where the money came from.
 
 ### Gloria Flash
 
@@ -180,7 +182,6 @@ A new driver gets an entry first and their lines second.
 - **People:** some residents, and four weddings that he's banned from. “One was mine.”
 - **Music:** he plays a phrase and leaves a gap for the crowd to answer. Nobody does, so after a moment he
   answers it himself, a bit quieter. Don't play it for pity. He's having a lovely time.
-- **Not settled:** whether he's married. It was his own wedding, and he was banned from it.
 
 ### Steve Normal
 
@@ -199,11 +200,11 @@ A new driver gets an entry first and their lines second.
 - **People:** Linda, who's an officer, and who he's never seen before. A wife, “who exists”.
 - **Music:** the most ordinary tune that anybody could write, square and tidy, with the stress on the wrong
   beat. He keeps that up the whole way through. Nothing else about it is wrong.
-- **Not settled:** who he's after, and whether there's a wife.
+- **Not settled:** whether there's a wife.
 
 ### Tiny Morwenna
 
-*BoJack Horseman.* Twice the champion of the world at hurting people, and the gentlest person in the city.
+*BoJack Horseman.* Twice the wrestling champion of the world, and the gentlest person in the city.
 
 - **In the data:** `tiny` · Intimidating · hiding Cries easily.
 - **Sounds:** soft and plain, and careful, as if the words might break.
@@ -217,8 +218,6 @@ A new driver gets an entry first and their lines second.
 - **People:** nobody by name. There was a small dog, and she needed a minute.
 - **Music:** very low and very soft: something big, being careful. A few notes a long way apart, and each
   one's put down as if it might break.
-- **Not settled:** what she was the champion of. She's got a ring bell for a horn and a line about chairs, so
-  it's probably wrestling, but nobody's said. Why she stopped.
 
 ### Dr Lena Voss
 
@@ -236,7 +235,6 @@ A new driver gets an entry first and their lines second.
 - **People:** whoever's open, and whoever woke up.
 - **Music:** a short, cool, exact line, and each time it comes round there's another beat missing. The join's
   perfect. She hasn't noticed.
-- **Not settled:** what's in the cool box.
 
 ### Keith & Marge
 
@@ -256,8 +254,7 @@ without it.
 - **People:** Keith's mother, who warned them both.
 - **Music:** two voices. The second says what the first one said with one note put right, and they get to the
   end together. It takes both of them.
-- **Not settled:** their surname, which is only in the id. Whether it's been thirty-one years or thirty-two,
-  which they haven't settled either.
+- **Not settled:** their surname. It's only in the id.
 
 ### CABBY 0.9
 
@@ -274,7 +271,7 @@ without it.
 - **People:** nobody. It's only read about them.
 - **Music:** every note's exactly as long and as loud as the last, except for one that comes out warm. Next
   time round it's been corrected, and it's happened to a different one.
-- **Not settled:** who made it.
+- **Not settled:** who put it in a car.
 
 ### Mr Vesper
 
@@ -287,12 +284,10 @@ without it.
 - **Pleased:** “How refreshing.”
 - **When it goes wrong:** “We'll laugh about this in a century.”
 - **Caught out:** he answers before anybody's asked. “Is that garlic? No. Good. No reason.”
-- **Means it:** “I felt almost alive.”
+- **Means it:** “I felt almost alive.” Everybody can see what he is. He's never said the word himself.
 - **People:** nobody who's still about.
 - **Music:** an old-fashioned, courteous phrase that takes the long way round between two notes right next to
   each other. He isn't sinister, and nor is it.
-- **Not settled:** what he's “already eaten”. Everybody can see what he is, and he's never said the word
-  himself.
 
 ## From round here
 
