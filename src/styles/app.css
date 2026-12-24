@@ -1039,6 +1039,27 @@ strong {
   font-size: 18px;
 }
 
+/* Somebody who only works in this one. */
+.row-only {
+  margin-left: 5px;
+  color: var(--ink-2);
+}
+
+.row-only svg {
+  vertical-align: -1px;
+}
+
+/* Hester Bramblewick, on the narrowest phone, when she'd be ten minutes early. */
+@media (max-width: 374px) {
+  .row-name-long:has(.row-only) {
+    font-size: 17px;
+  }
+
+  .row-name-long .row-only {
+    margin-left: 4px;
+  }
+}
+
 .row-stars {
   display: inline-flex;
   margin-left: 5px;
@@ -2367,6 +2388,18 @@ strong {
   gap: 13px;
 }
 
+/* Which day it is, and what you've got yourself into. */
+.today {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.today h1 {
+  white-space: nowrap;
+}
+
 .where-to {
   display: flex;
   align-items: center;
@@ -2462,26 +2495,71 @@ strong {
 }
 
 .owned {
-  display: grid;
-  gap: 1px;
-  margin-top: 6px;
+  margin-top: 7px;
+}
+
+.owned + .owned {
+  margin-top: 11px;
+}
+
+.owned h3 {
+  font: 700 15px/1.2 var(--text);
+  color: var(--ink-2);
+}
+
+.owned ul {
+  margin-top: 4px;
   border-radius: var(--round);
-  overflow: hidden;
+  background: var(--card);
 }
 
 .owned li {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 10px;
-  align-items: center;
-  padding: 6px 12px 7px 10px;
-  background: var(--card);
+  grid-template-columns: 36px 1fr;
+  gap: 8px;
+  padding: 6px 10px 7px 7px;
   font-size: 15px;
   line-height: 1.2;
 }
 
+.owned li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* The pictures are all sorts of shapes, and a square behind them makes them one size. */
+.owned .picture {
+  box-sizing: content-box;
+  margin-top: 1px;
+  padding: 4px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--field) 30%, var(--card));
+}
+
 .owned strong {
   font-size: 20px;
+}
+
+/* How many of it you've got, and whether there's a button for it during the day. */
+.owned :is(b, small) {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 5px 1px;
+  border-radius: 4px;
+  font: 700 13px/1.25 var(--text);
+  vertical-align: 2px;
+}
+
+.owned b {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.owned small {
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 /* Short screens, which includes most phones while the browser's own bars are showing */

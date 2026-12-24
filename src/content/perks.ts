@@ -15,7 +15,7 @@ const list: Perk[] = [
   {
     id: 'backseat',
     name: 'Backseat driver',
-    blurb: 'New ability. Shout directions to roll an encounter’s dice again.',
+    blurb: 'Shout directions to roll an encounter’s dice again.',
     ranks: 1,
     fromLevel: 1,
     unlocks: 'backseat',
@@ -23,7 +23,7 @@ const list: Perk[] = [
   {
     id: 'voucher',
     name: 'Voucher',
-    blurb: 'New ability. Takes a third off a driver’s price.',
+    blurb: 'Takes a third off a driver’s price.',
     ranks: 1,
     fromLevel: 1,
     unlocks: 'voucher',
@@ -83,7 +83,7 @@ const list: Perk[] = [
   {
     id: 'airplane',
     name: 'Airplane mode',
-    blurb: 'New ability. Stops the clock for 10 seconds while you choose.',
+    blurb: 'Stops the clock for 10 seconds while you choose.',
     ranks: 1,
     fromLevel: 2,
     unlocks: 'airplane',
@@ -184,6 +184,17 @@ export function perkAt({ name, blurb = '', titles }: Perk, rank: number): { titl
 
 export const PERKS = Object.fromEntries(list.map((perk) => [perk.id, perk])) as Record<PerkId, Perk>;
 export const PERK_LIST: readonly Perk[] = list;
+
+/** How they're sorted on the home screen. It's only for looking at: nothing in the rules asks. */
+export const PERK_GROUPS: readonly { name: string; perks: readonly Perk[] }[] = (() => {
+  // It isn't an ability, but it's no use without one.
+  const about = ({ id, unlocks }: Perk) => unlocks || id === 'shameless';
+  return [
+    { name: 'Permanent bonuses', perks: list.filter((perk) => !about(perk) && !perk.titles) },
+    { name: 'Abilities', perks: list.filter(about) },
+    { name: 'Special perks', perks: list.filter((perk) => perk.titles) },
+  ];
+})();
 
 /** Loyalty levels. The last one repeats. */
 export const LEVEL_NAMES = [

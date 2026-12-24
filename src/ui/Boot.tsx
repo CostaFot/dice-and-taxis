@@ -309,6 +309,7 @@ export function Boot({ save, who }: { save: Save; /** Whose taxi it is. */ who?:
                     {perk.ranks > 1 && <small>{`${rank} of ${perk.ranks}`}</small>}
                   </strong>
                   {title && <em>{title}</em>}
+                  {perk.unlocks && 'New ability. '}
                   {blurb}
                 </span>
               </button>
