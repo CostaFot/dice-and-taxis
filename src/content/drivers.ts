@@ -591,7 +591,7 @@ export const DRIVERS: readonly Driver[] = [
     cancels: 0.03,
     car: '#3F74E8',
     dice: '#FFB02E',
-    quote: 'Please do not tap the glass. I am technically the driver.',
+    quote: 'Do not tap the glass. I am technically the driver.',
     accept: ['Approved. Somebody will be with you shortly. It’s me.', 'Yes. You have the right to remain on the pavement.'],
     reject: ['Too low for a fare. Too low for a bribe, as well.', 'By law you’d owe me a hen on top. I was letting that go.'],
     leave: 'Unit 404 has gone to arrest a wheelie bin. It came quietly.',

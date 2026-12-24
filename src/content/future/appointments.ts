@@ -176,7 +176,7 @@ export const FUTURE_APPOINTMENTS: readonly Appointment[] = [
     tier: 4,
     title: 'Saying sorry to a drone',
     place: 'Noodle Lane',
-    at: [505, 700],
+    at: [1080, 1000],
     blurb: 'You shouted at it over a parcel. You’ve booked a table for two.',
     onTime: 'It forgave you. It paid, and dropped you a pudding from a great height.',
     late: 'It hovered over the table for an hour. The noodles are cold. So’s the drone.',

@@ -45,8 +45,8 @@ const PHONES = [
 /** Enough of them for anything that takes a while. */
 const THREE = [PHONES[0], PHONES[2], PHONES[3]];
 
-/** Something in each city that you can go through or round. */
-const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons', future: 'drones' };
+/** Something in each city that you can go through or round, on the first journey of the day. */
+const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons', future: 'parkingRevolt' };
 
 /** Runs in the page. */
 function look(): string[] {
