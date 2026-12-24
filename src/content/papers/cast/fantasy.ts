@@ -454,7 +454,7 @@ export const FANTASY_EXCUSES: Covers = {
   ],
   'Duchess busy slaying, back by tea': [
     ['Something is having a worse day', '{news}. To slay a thing is like killing it, but in better boots.'],
-    ['A duchess attends to her duties', '{news}. At last. We have wept on the type, and this may smudge.'],
+    ['A duchess attends to her duties', '{news}. It is about time that somebody did. We have wept on the type, and this may smudge.'],
   ],
   'Taxi recalled to Rome': [
     ['Rome wants one of its people back', '{news}. Rome was not built in a day, so they may still be short of hands.'],
