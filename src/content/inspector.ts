@@ -74,14 +74,14 @@ export const INSPECTOR = {
     eldritch: {
       vehicle: 'The Compliance Bell',
       scene: 'inspectorSuit',
-      blurb: 'A diving bell on wheels, from the Abyssal Compliance Division. He’s inspected the bottom of the sea. It hadn’t got a permit.',
+      blurb: 'It’s a diving bell on wheels, from the Abyssal Compliance Division. He’s inspected the bottom of the sea. The sea hadn’t got a permit.',
       quote: 'I’ve been to the bottom of this. It’s damp.',
       notice: {
         first: 'There’s a notice in your bath. An inspector will be following you on this journey. It’s about a permit. The notice is waterproof.',
         again: 'There’s another notice in your bath. It’s the inspector you’ve met. He’s made a note of how warm the water was.',
       },
       behind: 'There’s a diving bell behind you. It’s using its foghorn, but quietly.',
-      away: { text: 'He’s stopped to ask a puddle how deep it is. {driver} hasn’t. You’ve lost him.', news: 'Puddle asked how deep it is' },
+      away: { text: 'The inspector’s stopped, to ask a puddle how deep it is. {driver} hasn’t stopped. You’ve lost him.', news: 'Puddle asked how deep it is' },
     },
   } as Record<CityId, Incarnation>,
 } as const;
@@ -185,7 +185,7 @@ export const INSPECTIONS: readonly Encounter[] = [
         scene: INSPECTOR.cities.eldritch.scene,
         setup: 'A diving bell pulls you over. Your permit’s run out. It ran out in a place that nobody’s found yet.',
         outcomes: {
-          disaster: { text: 'The taxi has to be looked at under pressure. He lowers it. He lowers it a bit more. He asks if you can feel it yet.', news: 'Taxi looked at under pressure', minutes: 16 },
+          disaster: { text: 'The taxi has to be looked at under pressure. He lowers it into the sea. He lowers it a bit more. He asks if you can feel it yet.', news: 'Taxi looked at under pressure', minutes: 16 },
           rough: {
             text: 'The form’s so waterproof that the ink runs off it. He tries all of his pens in order, and then in the other order.',
             news: 'Ink runs off waterproof form',
@@ -198,7 +198,7 @@ export const INSPECTIONS: readonly Encounter[] = [
             label: MISTAKE,
           },
           brilliant: {
-            text: 'If nobody’s found the place, nobody’s looked there. He looks. It’s your permit. You get costs, and a foghorn to clear the road.',
+            text: 'You ask if anybody’s looked in that place. He goes and looks, and there’s your permit. You get costs, and a foghorn to clear the road.',
             news: 'Permit found where nobody had looked',
             minutes: -5,
             money: 75,

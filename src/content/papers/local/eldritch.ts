@@ -192,7 +192,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Taxi uses stairs, after a change to the street', 'A street was folded in half, so a taxi had to come down from the ceiling by the stairs. The ground here moves a little. It moved up.'],
   ],
   'Man found in crease': [
-    ['Man comes out of a fold in the street', 'A taxi found a man in a fold in the street, who had been there since the last time. He asked who won. It is still going on.'],
+    ['Man comes out of a fold in the street', 'A taxi found a man in a fold in the street, who had been there since the last time. He asked who won the match. It is still on.'],
     ['Man in fold was only waiting', 'A taxi found a man who had been stuck in a fold in the street for years. He is thought to be from the council. He had a flask.'],
   ],
   'Number 12 now next to number 90': [
@@ -862,8 +862,8 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Wedding in Low Tide goes very well', 'A passenger was at a Low Tide wedding, and all the guests threw pebbles for luck. Rice only blocks the drains. This is much better.'],
   ],
   'Guest in wedding photo, from below': [
-    ['One wedding guest was underneath', 'A passenger was late for a Low Tide wedding, and is in the photograph, but from below. It is a view that we should all get used to.'],
-    ['Late guest gets into the photograph', 'A passenger was late for a wedding at Damp Hall, and they are in the photograph, underneath everybody. At least they are smiling.'],
+    ['One wedding guest was photographed from below', 'A passenger was late for a Low Tide wedding, and is in the photograph, but from below. It is a view that we should all get used to.'],
+    ['Late guest gets into the photograph', 'A passenger was late for a wedding at Damp Hall, and is only a shape at the top of the photograph. It is a good likeness.'],
   ],
   'Tour goes down very well': [
     ['The last tour was the last one', 'A passenger went on the last tour of the Sunken Cathedral, and it sank with them in it. The ticket did say to bring a coat.'],
