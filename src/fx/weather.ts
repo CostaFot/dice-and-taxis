@@ -292,6 +292,38 @@ const LUMPS = [
   [0.3, 0.16, 0.28],
 ] as const;
 
+/** One bank of fog, drawn once in each colour it's been. After that it's a picture that gets moved: filling the shapes is what a phone can't keep up with. */
+const banked = new Map<string, HTMLCanvasElement>();
+/** How big that picture is, in bank widths. */
+const ACROSS = 2.4;
+const TALL = 4 / 3;
+
+function bankIn(paint: string): HTMLCanvasElement {
+  let picture = banked.get(paint);
+  if (!picture) {
+    picture = document.createElement('canvas');
+    const wide = 300;
+    picture.width = wide * ACROSS;
+    picture.height = wide * TALL;
+    const pen = picture.getContext('2d') as CanvasRenderingContext2D;
+    pen.setTransform(wide, 0, 0, wide, picture.width / 2, wide * 0.7);
+    pen.fillStyle = paint;
+    for (const [x, y, r] of LUMPS) {
+      pen.moveTo(x + r, y);
+      pen.arc(x, y, r, 0, Math.PI * 2);
+    }
+    pen.fill();
+    banked.set(paint, picture);
+  }
+  return picture;
+}
+
+/**
+ * Two to paint on out of sight: all the banks, solid, so that they're no darker where they overlap, and then the whole
+ * fog. Every map shares them, because Firefox is slow to give a canvas back.
+ */
+let hidden: [HTMLCanvasElement, HTMLCanvasElement] | undefined;
+
 export function fog(): Happening {
   const banks = Array.from({ length: BANKS }, (_, i) => ({
     x: ((i * 0.7548776662) % 1) * AGAIN,
@@ -300,55 +332,59 @@ export function fog(): Happening {
     quick: 9 + lot(i + 5) * 13,
   }));
 
-  /** All the banks in one go, or they'd be darker where they overlap. */
-  function outline(scene: Scene): Path2D {
-    const { camera, width, height, now } = scene;
-    const middle = onMap(scene, { x: width / 2, y: height / 2 });
-    const path = new Path2D();
-    for (const bank of banks) {
-      const at = onScreen(scene, { x: nearest(bank.x + now * bank.quick, middle.x), y: nearest(bank.y, middle.y) });
-      const wide = bank.wide * camera.scale;
-      if (!inView(scene, at, wide * 1.4)) continue;
-      for (const [x, y, r] of LUMPS) {
-        path.moveTo(at.x + (x + r) * wide, at.y + y * wide);
-        path.arc(at.x + x * wide, at.y + y * wide, r * wide, 0, Math.PI * 2);
-      }
-    }
-    return path;
-  }
-
   return {
     under(scene) {
-      const { context, width, height, color, now, focus } = scene;
-      const lumps = outline(scene);
-      const lower = Math.max(4, 9 * scene.camera.scale);
+      const { context, sharp, camera, width, height, color, now, focus } = scene;
+      hidden ??= [document.createElement('canvas'), document.createElement('canvas')];
+      const [solidly, whole] = hidden;
+      const [all, own] = hidden.map((canvas) => {
+        if (canvas.width !== context.canvas.width || canvas.height !== context.canvas.height) {
+          canvas.width = context.canvas.width;
+          canvas.height = context.canvas.height;
+        }
+        const pen = canvas.getContext('2d') as CanvasRenderingContext2D;
+        pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+        pen.globalAlpha = 1;
+        pen.globalCompositeOperation = 'source-over';
+        pen.clearRect(0, 0, width, height);
+        return pen;
+      }) as [CanvasRenderingContext2D, CanvasRenderingContext2D];
+
+      const bank = bankIn(color('fog'));
+      const middle = onMap(scene, { x: width / 2, y: height / 2 });
+      for (const one of banks) {
+        const at = onScreen(scene, { x: nearest(one.x + now * one.quick, middle.x), y: nearest(one.y, middle.y) });
+        const wide = one.wide * camera.scale;
+        if (inView(scene, at, wide * 1.4)) all.drawImage(bank, at.x - (wide * ACROSS) / 2, at.y - wide * 0.7, wide * ACROSS, wide * TALL);
+      }
+
+      // As thick as two coats, and only painted once.
+      const thickly = (alpha: number) => 1 - (1 - alpha * 0.45) * (1 - alpha);
+      own.globalAlpha = thickly(0.5);
+      own.drawImage(solidly, 0, Math.max(4, 9 * camera.scale), width, height);
+      own.globalAlpha = 1;
+      own.globalCompositeOperation = 'source-in';
+      own.fillStyle = color('fog-shade');
+      own.fillRect(0, 0, width, height);
+      own.globalCompositeOperation = 'source-over';
+      own.globalAlpha = thickly(0.72);
+      own.drawImage(solidly, 0, 0, width, height);
+      own.globalCompositeOperation = 'destination-over';
+      own.globalAlpha = thickly(0.34);
+      own.fillStyle = color('fog');
+      own.fillRect(0, 0, width, height);
+
+      // You can see as far as the nearest lamp post, and less well for a bit after that.
       const you = onScreen(scene, focus);
       const clear = sized(scene, 50) * (1 + Math.sin(now * 1.7) * 0.03);
-      // You can see as far as the nearest lamp post, and less well for a bit after that. Past there it's as thick as two
-      // coats and it's only painted once, because a phone can't keep up with painting all of it twice.
-      const thinly = (alpha: number) => alpha * 0.45;
-      const thickly = (alpha: number) => 1 - (1 - thinly(alpha)) * (1 - alpha);
-      for (const [from, to, as] of [[clear, clear * 1.5, thinly], [clear * 1.5, Infinity, thickly]] as const) {
-        context.save();
-        const seen = new Path2D();
-        if (to < Infinity) seen.arc(you.x, you.y, to, 0, Math.PI * 2);
-        else seen.rect(0, 0, width, height);
-        seen.moveTo(you.x + from, you.y);
-        seen.arc(you.x, you.y, from, 0, Math.PI * 2);
-        context.clip(seen, 'evenodd');
-        context.fillStyle = color('fog');
-        context.globalAlpha = as(0.34);
-        context.fillRect(0, 0, width, height);
-        context.fillStyle = color('fog-shade');
-        context.globalAlpha = as(0.5);
-        context.translate(0, lower);
-        context.fill(lumps);
-        context.translate(0, -lower);
-        context.fillStyle = color('fog');
-        context.globalAlpha = as(0.72);
-        context.fill(lumps);
-        context.restore();
+      own.globalCompositeOperation = 'destination-out';
+      for (const [far, gone] of [[clear * 1.5, 0.45], [clear, 1]] as const) {
+        own.globalAlpha = gone;
+        own.beginPath();
+        own.arc(you.x, you.y, far, 0, Math.PI * 2);
+        own.fill();
       }
+      context.drawImage(whole, 0, 0, width, height);
     },
   };
 }
