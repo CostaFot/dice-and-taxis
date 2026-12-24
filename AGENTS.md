@@ -70,8 +70,8 @@ pull request (Costa, 23 December 2026).
   - `likely.ts` turns a chance into High, Even or Low. That's all a player is ever told about one.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
-  looks for the player. Data only. `paper.ts` is the paper's name, its adverts and what it prints on
-  a quiet day.
+  looks for the player. Data only. `paper.ts` is the paper's name, its adverts, its headlines for a day
+  as a whole and what it prints on a quiet one.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths. `bits.ts` is
   the exception: small things that fly about, drawn on a canvas. `press.tsx` is what they used
   instead of you, for each appointment.
