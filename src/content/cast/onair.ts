@@ -13,29 +13,29 @@ export const ONAIR_TRAITS: readonly Trait[] = [
   {
     id: 'thankYous',
     name: 'Thanks everybody',
-    blurb: 'Adds 2 to conversations and crowds. The thank-yous take a minute a stop.',
+    short: 'Thank-yous',
+    blurb: 'Adds 2 to conversations and crowds.',
     mods: { conversation: 2, crowd: 2 },
-    minutes: { stop: 1 },
   },
   { id: 'goesWithAnything', name: 'Goes with anything', blurb: 'Adds 1 to every roll. She’s a potato.', when: { always: 1 } },
 
   /* Misty Overcast */
   { id: 'sympathyVote', name: 'Sympathy vote', short: 'Sympathy', blurb: 'A bad roll brings a donation. At 2, her next roll gets 2 added and can’t be a disaster.' },
-  { id: 'expectsTheWorst', name: 'Expects the worst', blurb: 'Takes 1 off the roll after a good one. She doesn’t trust it.', when: { afterGood: -1 } },
-  { id: 'toldYouSo', name: 'Told you so', blurb: 'Adds 2 when something’s going on in the city. She’d said that there would be.', when: { happening: 2 } },
+  { id: 'expectsTheWorst', name: 'Expects the worst', short: 'Gloomy', blurb: 'Takes 1 off the roll after a good one.', when: { afterGood: -1 } },
+  { id: 'toldYouSo', name: 'Told you so', blurb: 'Adds 2 when something’s going on in the city.', when: { happening: 2 } },
 
   /* Lyra Limelight */
   { id: 'goodEar', name: 'Good ear', blurb: 'Adds 3 to car trouble and 2 to conversations. She can hear what’s wrong.', mods: { mechanical: 3, conversation: 2 } },
-  { id: 'perfectionist', name: 'Perfectionist', blurb: 'Rides take a tenth longer. Some of the corners need a second go.', drive: 1.1 },
+  { id: 'perfectionist', name: 'Perfectionist', blurb: 'Rides take a tenth longer. She redoes bits.', drive: 1.1 },
   {
     id: 'straightThrough',
     name: 'Straight through',
-    blurb: 'Two fifths of arguments and crimes go straight through her, and never happen.',
+    blurb: 'Two in five arguments and crimes miss.',
     avoids: { chance: 0.4, tags: ['conflict', 'crime'], text: 'Something was about to happen to {driver}. It went straight through her.' },
   },
 
   /* Viola Tantrum */
-  { id: 'keyChange', name: 'Key change', blurb: 'Adds −1 to 3. She makes her mind up in the middle.', whim: [-1, 0, 1, 3] },
+  { id: 'keyChange', name: 'Key change', blurb: 'Adds −1 to 3. She decides in the middle.', whim: [-1, 0, 1, 3] },
   {
     id: 'makesAScene',
     name: 'Makes a scene',
@@ -46,7 +46,7 @@ export const ONAIR_TRAITS: readonly Trait[] = [
   {
     id: 'understudy',
     name: 'Understudy',
-    blurb: 'The first disaster of a ride happens to her understudy.',
+    blurb: 'Takes the first disaster of a ride for her.',
     saves: { text: 'Viola sends the understudy on. It’s Viola, in a hat. It’s a very good hat, and nobody’s hurt.', news: 'Understudy goes on, in a hat' },
   },
 ];
