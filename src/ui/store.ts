@@ -159,6 +159,7 @@ export const game = {
       met: save.met,
       heard: save.heard,
       trips: tripsIn(save),
+      shown: save.shown,
       firstDay: save.days === 0,
       city,
       ...asked(),

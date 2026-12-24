@@ -47,6 +47,8 @@ export interface Save {
   read: Partial<Record<DriverId, number>>;
   /** How often each city's two papers have come out. */
   editions: Partial<Record<CityId, number>>;
+  /** Drivers who've been on offer lately, latest last. */
+  shown: DriverId[];
 }
 
 export const newSave = (): Save => ({
@@ -62,6 +64,7 @@ export const newSave = (): Save => ({
   history: {},
   read: {},
   editions: {},
+  shown: [],
 });
 
 export interface Level {
@@ -214,5 +217,6 @@ export function bank(save: Save, run: Run): Save {
     days: save.days + 1,
     best: Math.max(save.best, total),
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
+    shown: run.market.recent,
   };
 }
