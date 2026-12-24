@@ -326,7 +326,7 @@ strong {
   color: var(--ink);
 }
 
-.top > button {
+.top > button:where(:not(.me)) {
   display: grid;
   place-items: center;
   width: 44px;
@@ -2534,5 +2534,18 @@ strong {
   /* The toast's exit is part of its animation, so it keeps its time. */
   .toast {
     animation-duration: 3.6s !important;
+  }
+  /* This one stays where it is and fades, or there'd be nothing to see. */
+  .tapped {
+    animation: tapped-still 0.42s ease-out both !important;
+  }
+}
+
+@keyframes tapped-still {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
