@@ -2320,10 +2320,12 @@ q > .mention:first-child {
   background: linear-gradient(var(--press) 0 0) 0 / calc(var(--share) * 100%) 100% no-repeat var(--card);
 }
 
-/* What opens next. */
+/* What opens next. It's the same height with an emblem in it, without one, and with nothing in it at all. */
 .level-next {
   grid-column: 1 / -1;
+  height: 20px;
   font-size: 15px;
+  line-height: 20px;
 }
 
 .level-next .emblem {

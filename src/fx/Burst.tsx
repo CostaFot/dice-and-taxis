@@ -45,14 +45,14 @@ function begin(): void {
 }
 
 /** Draws what these are going to need, so the phone isn't doing it in the middle of the show. */
-export function getReady(...ids: BurstId[]): void {
+export function getReady(ids: readonly BurstId[], cars: readonly Paint[] = ['cab']): void {
   if (!canvas || still()) return;
   const color = paints(canvas);
   const sharp = sharpness();
   for (const { bit, colors, size: [smallest, largest], grow = 1 } of ids.flatMap((id) => BURSTS[id])) {
     for (const look of [bit].flat()) {
       if (look === 'ring') continue;
-      for (const paint of colors) for (const size of [smallest, (smallest + largest) / 2, largest]) stamp(look, paint, color, size * Math.max(1, grow) * sharp);
+      for (const paint of colors.flatMap((each) => (each === 'car' ? cars : each))) for (const size of [smallest, (smallest + largest) / 2, largest]) stamp(look, paint, color, size * Math.max(1, grow) * sharp);
     }
   }
 }

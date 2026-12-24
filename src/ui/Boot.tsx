@@ -187,7 +187,7 @@ export function Boot({ save, who }: { save: Save; /** Whose taxi it is. */ who?:
   useEffect(() => {
     play(still() ? [{ play: 'star', n: 2 }] : [{ boot: 'parks' }]);
     // Once it's parked.
-    after(0.6, () => getReady('boot', 'lands', 'last'));
+    after(0.6, () => getReady(['boot', 'lands', 'last']));
     return cancel;
   }, []);
 

@@ -15,9 +15,9 @@
 
 /* The least each of them can manage with, and the most they need. For somebody that's a picture as wide as their card. */
 .unlocks {
-  --person: 94px;
+  --person: 88px;
   --person-most: calc((100cqw - 2 * var(--edge) - 8px * (var(--people) - 1)) / var(--people) + 39px);
-  --crowd: 122px;
+  --crowd: 144px;
   --crowd-most: 176px;
   --place: 112px;
   --place-most: 220px;
@@ -40,7 +40,7 @@
 .unlock {
   position: relative;
   grid-column: 1 / -1;
-  container-type: size;
+  container: unlock / size;
 }
 
 .unlock-person {
@@ -93,7 +93,9 @@
 }
 
 .unlock-person .met {
-  width: min(100cqw - 14px, 100cqh - 53px);
+  --words: 53px;
+
+  width: min(100cqw - 14px, 100cqh - var(--words));
   margin-bottom: 2px;
 }
 
@@ -109,6 +111,17 @@
   white-space: nowrap;
 }
 
+/* With hardly any room, seeing who it is matters more than why they're here. */
+@container unlock (max-height: 104px) {
+  .unlock-person .met {
+    --words: 35px;
+  }
+
+  .unlock-person .met ~ span {
+    display: none;
+  }
+}
+
 /* A lot of them. */
 .unlock-crowd > .unlock-front {
   display: grid;
@@ -118,14 +131,20 @@
 
 .unlock-crowd ul {
   display: grid;
-  grid-template-columns: repeat(var(--across), auto);
-  align-content: center;
-  justify-content: space-between;
-  gap: 4px;
+  grid-template-columns: repeat(var(--across), 1fr);
+  grid-auto-rows: 1fr;
 }
 
+.unlock-crowd li {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Tapping next to one still counts, because they're small. */
 .unlock-crowd .met {
-  width: min((100cqw - 22px) / var(--across) - 4px, (100cqh - 64px) / 2);
+  position: static;
+  width: min((100cqw - 22px) / var(--across) - 4px, (100cqh - 57px) / 2 - 4px);
 }
 
 .unlock-crowd .portrait {
@@ -143,16 +162,6 @@
 
 .unlock-place .where-locals .portrait {
   display: block;
-}
-
-@container phone (max-height: 600px) {
-  .unlocks {
-    --person: 84px;
-    --crowd: 108px;
-    --place: 96px;
-
-    gap: 6px;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -4,7 +4,7 @@ import { Portrait } from '../art/portraits.tsx';
 import { CITIES } from '../content/cities.ts';
 import { driver } from '../content/drivers.ts';
 import { Burst, getReady, setOff, still } from '../fx/Burst.tsx';
-import type { Car } from '../fx/paint.ts';
+import type { Car, Paint } from '../fx/paint.ts';
 import type { CityId, DriverId } from '../game/types.ts';
 import type { Unlock } from '../game/unlocked.ts';
 import { TURNS, unlockCues } from '../sound/cues.ts';
@@ -30,6 +30,8 @@ const HURRY = 0.13;
 const STEADY = 0.45;
 
 const carOf = (id: DriverId): Car => driver(id).car as Car;
+/** What it goes off in. Anything that isn't about one driver is the yellow of a cab. */
+const colourOf = (unlock: Unlock): Paint => ('met' in unlock ? carOf(unlock.met) : 'known' in unlock ? carOf(unlock.known) : 'cab');
 
 /** A picture of somebody, which opens their dossier like any other. */
 const Somebody = ({ id, done = false }: { id: DriverId; done?: boolean }) => (
@@ -91,8 +93,8 @@ function Front({ unlock, open }: { unlock: Unlock; open: boolean }) {
   return 'met' in unlock ? <Person id={unlock.met} /> : <Person id={unlock.known} done />;
 }
 
-/** How many people go next to each other. Four of them are two and two. */
-const acrossFor = (people: number): number => (people <= 2 || people === 4 ? 2 : people <= 9 ? 3 : 4);
+/** How many people go next to each other. Four of them are two and two, and any more than three wouldn't have room for a name. */
+const acrossFor = (people: number): number => (people <= 2 || people === 4 ? 2 : 3);
 
 /** Something new, or a few things. Their cards share whatever height there is. */
 export function Unlocks({ unlocks }: { unlocks: readonly Unlock[] }) {
@@ -116,12 +118,11 @@ export function Unlocks({ unlocks }: { unlocks: readonly Unlock[] }) {
     if (!card) return;
     // Only when there are more of them than anybody's phone has room for.
     card.scrollIntoView({ block: 'nearest' });
-    if ('city' in unlock) setOff('city', card);
-    else setOff('unlock', card, 0, 'drivers' in unlock ? 'cab' : carOf('met' in unlock ? unlock.met : unlock.known));
+    setOff('city' in unlock ? 'city' : 'unlock', card, 0, colourOf(unlock));
   };
 
   useEffect(() => {
-    getReady('unlock', 'city');
+    getReady(['unlock', 'arrives', 'city'], [...new Set(unlocks.map(colourOf))]);
     if (still()) play([{ play: 'star', n: 2 }]);
   }, []);
 

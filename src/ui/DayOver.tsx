@@ -3,7 +3,7 @@ import { Emblem } from '../art/icons.tsx';
 import { CITIES } from '../content/cities.ts';
 import { Burst, Salute, setOff } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
-import { cityOf, levelFor, milestoneOf, opensNext, perksOwed, type Save, scoreRun } from '../game/progress.ts';
+import { cityOf, levelFor, milestoneOf, type Opening, opensNext, perksOwed, type Save, scoreRun } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
 import { unlockedBy } from '../game/unlocked.ts';
@@ -46,7 +46,7 @@ function LevelBar({ from, save }: { from: number; save: Save }) {
     setOff('grind', { x: x + (width * level.into) / level.cost, y, width: 0, height });
   }, [step]);
   return (
-    <LevelCard save={{ ...save, points }} bar={bar}>
+    <LevelCard save={{ ...save, points }} was={from} bar={bar}>
       {level.number > levelFor(from).number && <Burst key={level.number} of="level" />}
     </LevelCard>
   );
@@ -55,27 +55,34 @@ function LevelBar({ from, save }: { from: number; save: Save }) {
 /** Points, counting up. */
 const Counted = ({ from, to }: { from: number; to: number }) => useRise(from, to, RISE);
 
-/** What there is to look forward to, for as long as there's anything left that isn't open. */
-function Next({ save }: { save: Save }) {
-  const next = opensNext(save);
-  if (!next) return null;
-  return (
-    <p className="level-next">
-      Next:{' '}
-      {'city' in next ? (
-        <>
-          <Emblem id={next.city} size={18} /> <b>{CITIES[next.city].name}</b>
-        </>
-      ) : (
-        <b>{next.drivers.length} more drivers</b>
-      )}
-      , at level {next.level}
-    </p>
-  );
+/** What there is to look forward to. */
+const Next = ({ opening }: { opening: Opening }) => (
+  <>
+    Next:{' '}
+    {'city' in opening ? (
+      <>
+        <Emblem id={opening.city} size={18} /> <b>{CITIES[opening.city].name}</b>
+      </>
+    ) : (
+      <b>{opening.drivers.length} more drivers</b>
+    )}
+    , at level {opening.level}
+  </>
+);
+
+interface LevelCardProps {
+  save: Save;
+  /** How many points there were before, if they're going up. */
+  was?: number;
+  bar?: RefObject<HTMLDivElement | null>;
+  children?: ReactNode;
 }
 
-export function LevelCard({ save, bar, children }: { save: Save; bar?: RefObject<HTMLDivElement | null>; children?: ReactNode }) {
+export function LevelCard({ save, was = save.points, bar, children }: LevelCardProps) {
   const level = levelFor(save.points);
+  const next = opensNext(save);
+  // On the day the last of it opens the line stays there with nothing on it, or everything would move.
+  const room = opensNext({ ...save, points: was });
   return (
     <div className="level">
       <p>
@@ -85,7 +92,7 @@ export function LevelCard({ save, bar, children }: { save: Save; bar?: RefObject
         {level.cost - level.into} points to level {level.number + 1}
       </p>
       <div ref={bar} className="level-bar" style={{ '--share': level.into / level.cost } as CSSProperties} />
-      <Next save={save} />
+      {room && <p className="level-next">{next && <Next opening={next} />}</p>}
       {children}
     </div>
   );

@@ -3,10 +3,9 @@ import { OPEN } from '../src/content/cities.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { POWERS } from '../src/content/powers.ts';
 import { citiesFor, levelFor, newSave, onBasics, OPENINGS, openedSince, opensNext, type Save } from '../src/game/progress.ts';
-import { levelCost, OPENS_AT } from '../src/game/tuning.ts';
+import { OPENS_AT } from '../src/game/tuning.ts';
+import { at } from './helpers.ts';
 
-/** Somebody new who's got this far, and not a point further. */
-const at = (level: number): Save => ({ ...newSave(), points: Array.from({ length: level - 1 }, (_, i) => levelCost(i + 1)).reduce((sum, cost) => sum + cost, 0) });
 /** Somebody who was here before anything had to be opened. */
 const veteran: Save = { ...newSave(), allOpen: true };
 
