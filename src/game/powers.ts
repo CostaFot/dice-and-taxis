@@ -6,7 +6,7 @@ import { knownTraits, knowsTalent, traitIdsOf } from './familiar.ts';
 import { titlesOf } from './perks.ts';
 import { pick } from './rng.ts';
 import { notify, passMinutes, pay } from './run.ts';
-import type { ActiveEncounter, Debt, DriverId, Effects, Form, FormId, Move, MoveId, MoveTime, Owing, Ride, Run, Tag, TraitId } from './types.ts';
+import type { ActiveEncounter, Debt, DriverId, Effects, Form, FormId, JourneyResult, Move, MoveId, MoveTime, Owing, Parting, Ride, Run, Tag, TraitId } from './types.ts';
 
 /**
  * What a driver's doing besides driving. Traits, whatever they've turned into, deals, debts and what
@@ -80,6 +80,9 @@ export function formsOf(run: Run, ride: Powered): Form[] {
 /** What to draw. The last thing the player asked for comes before anything they got to by themselves. */
 export const lookOf = (run: Run, ride: Powered): FormId | null => ride.forms?.at(-1) ?? stateOf(run, ride)?.id ?? null;
 
+/** Whether it's something you couldn't miss. */
+export const isTurn = ({ report }: Form): boolean => report !== undefined;
+
 /** How a driver starts a ride: where the meter is, and what they've come as. */
 export function atFirst(run: Run, id: DriverId): Pick<Ride, 'gauge' | 'forms' | 'asking'> {
   const power = POWERS[id];
@@ -108,9 +111,29 @@ function turn(run: Run, ride: Ride, by: number): void {
 export function changing(run: Run, ride: Ride, change: () => void): void {
   const speed = () => formsOf(run, ride).reduce((all, form) => all * (form.drive ?? 1), 1);
   const before = speed();
+  remember(run, ride);
   change();
+  remember(run, ride);
   ride.left *= speed() / before;
 }
+
+/** Keeps a note of whatever they are now, if you couldn't miss it. */
+function remember(run: Run, ride: Ride): void {
+  const now = formsOf(run, ride).filter((form) => isTurn(form) && !ride.been?.includes(form.id));
+  if (now.length > 0) ride.been = [...(ride.been ?? []), ...now.map(({ id }) => id)];
+}
+
+/** How they are as you get out, and what they've been. */
+function partingWith(run: Run, ride: Ride): Parting {
+  const forms = formsOf(run, ride);
+  // The further down the list in `content/powers.ts`, the more of it there is.
+  const most = Object.keys(FORMS).findLast((id) => ride.been?.includes(id as FormId)) as FormId | undefined;
+  const turned = forms.findLast(isTurn)?.id ?? most;
+  return { driver: ride.driver, forms: forms.map(({ id }) => id), ...(turned ? { turned } : {}) };
+}
+
+/** How somebody was when you got out. It's the last time, if you had them twice. */
+export const partedFrom = ({ partings }: JourneyResult, id: DriverId): Parting | undefined => partings?.findLast(({ driver }) => driver === id);
 
 /** What a meter's made of somebody since the last time, if that isn't how they'd usually turn up. */
 export function leftAs(run: Run, id: DriverId): Form | null {
@@ -164,6 +187,10 @@ export function afterwards(run: Run, ride: Ride): Ride {
 /** The ride's over, and the meter's left where it is. Bills are for arriving, so nobody pays one from a hard shoulder. */
 export function partWays(run: Run, ride: Ride, arrived: boolean): void {
   if (arrived) for (const { label, amount } of ride.bills ?? []) pay(run, label, amount);
+  if (POWERS[ride.driver]) {
+    remember(run, ride);
+    run.partings = [...(run.partings ?? []), partingWith(run, ride)];
+  }
   if (POWERS[ride.driver]?.meter?.keeps && ride.gauge !== undefined) run.gauges = { ...run.gauges, [ride.driver]: ride.gauge };
 }
 
@@ -266,9 +293,9 @@ export function useMove(run: Run, ride: Ride, move: Move): string {
   const d = driver(ride.driver);
   if (move.price) pay(run, `${move.label}, for ${d.short}`, -move.price);
   if (move.bill) bill(ride, move.bill.label, -move.bill.money);
-  if (move.owes) owe(run, ride.driver);
   delay(run, ride, move.minutes ?? 0);
   changing(run, ride, () => {
+    if (move.owes) owe(run, ride.driver);
     turn(run, ride, meterChange(move, late));
     if (move.form) ride.forms = [...(move.also ? (ride.forms ?? []) : []), move.form];
     if (move.boost) boost(ride, move.id, move.boost.effects, move.boost.rolls, move.boost.form);

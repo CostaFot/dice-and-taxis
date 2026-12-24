@@ -543,6 +543,22 @@ What the ten of them do. The numbers are in `src/content/powers.ts`.
 | Lady Overdrive | Energy | Down with every protocol, and by more once you've set off | A protocol lasts the ride: faster, safer, or knowing how the dice will land. With no energy left her rolls are a bit worse | Every ride |
 | Dollop | Hunger | Up at every stop. Down with a bun or a cake | Full, it rolls better. Starving, it rolls worse and you buy it lunch at every stop. Anything you feed it comes with a surprise | Every day |
 
+### When one of them changes
+
+From Costa's brother's notes of 24 December 2026. Grit could be in an absolute road rage when you got there and
+look perfectly calm about it on the results.
+
+- **You see it happen.** Reading how it went comes first, and the gauge says what's coming. Once you've carried on,
+  the old picture holds on for a second, rattles, and goes. The new one's got its name across it for as long as it
+  takes to read. When you've asked for it yourself it's straight away, in the mirror or on the road.
+- **It stays as long as it's true,** on the results, in “On the way” and in their dossier while they're driving.
+- **If they've changed back they look like themselves,** and there's one line about it in the driver report.
+  Somebody who left you on the way gets theirs after the last thing that happened with them.
+- **Only the ones you couldn't miss:** Grit from Livid up, Barry's three flavours, Voltage overloaded, Clementine
+  after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
+  that's enough. Having a `report` in `content/powers.ts` is what makes it one.
+- **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
+
 ## Perks that change what's worth doing
 
 From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you

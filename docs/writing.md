@@ -49,6 +49,7 @@ cars. Swearing's fine from a driver who would.
 | `cancelNews` | The headline for it | It's the app again |
 | `farewell` | As they drop you off | It can't say how the day went |
 | `review` | At the end of the ride | It's what they made of you. A driver can love you on the day you miss a wedding |
+| `report` on a form | On the results, for a driver who's turned into something you couldn't miss | It's the app, and it comes straight after the name of whatever they turned into. `still` is for when they are, and `was` for when they aren't, or left you on the way. It doesn't know how the ride went |
 | `chat.ts` | Now and then, in place of what they'd have said as they set off or after something's over | See “Drivers talking to you” |
 | `gossip.ts` | The same, as they set off | See “Drivers on each other” |
 
