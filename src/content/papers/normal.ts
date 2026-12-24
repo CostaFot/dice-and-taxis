@@ -1164,8 +1164,8 @@ const COVERS: Covers = {
     ['{driver} gets out, and is asked for help', 'Two men in suits had been offering protection. On reflection, they would rather have some.'],
   ],
   'Racket behind with its protection': [
-    ['Protection men haven’t paid for protection!', 'They tried to sell some to DON VITO! HE does THEIRS! And they’re a MONTH behind! It’s the first time we’ve seen a SUIT sweat!'],
-    ['Two gentlemen are reminded of an account', 'They had offered Don Vito protection, and theirs turned out to be with him, and overdue. One crosses the road from one’s florist.'],
+    ['Protection men haven’t paid for protection!', 'They tried to sell some to DON METERETTI! HE does THEIRS! And they’re a MONTH behind! It’s the first time we’ve seen a SUIT sweat!'],
+    ['Two gentlemen are reminded of an account', 'They offered Don Meteretti protection, and theirs turned out to be with him, and overdue. One crosses the road from one’s florist.'],
   ],
 
   /* A bank robbery */
@@ -1198,8 +1198,8 @@ const COVERS: Covers = {
     ['A car is taken into custody', 'Mr Normal arrested everybody, and then the getaway car, for its parking. He does not like to leave anyone out.'],
   ],
   'Robbers put it all back till Wednesday': [
-    ['Robbery’s been moved! It’s Wednesday now!', '“I said WEDNESDAY,” said Don Vito, and they put it ALL BACK! Does the BANK know about Wednesday? Is anybody going to TELL them?'],
-    ['A robbery is postponed', 'It was down for Wednesday, said Don Vito from his window, and they put everything back. One has arrived at a dinner like that.'],
+    ['Robbery’s been moved! It’s Wednesday now!', '“I said WEDNESDAY,” said Don Meteretti, and they put it ALL BACK! Does the BANK know about Wednesday? Is anybody going to TELL them?'],
+    ['A robbery is postponed', 'It was down for Wednesday, said Don Meteretti from his window, and they put everything back. One has arrived at a dinner like that.'],
   ],
   'Getaway driver fails test, sixth time': [
     ['He can’t drive! He’s the getaway driver!', 'The Examiner leaned in and FAILED him! That’s his SIXTH go! So he MOVED it, and she did him for THAT! Is that SEVEN? Who’s COUNTING?'],
@@ -1240,8 +1240,8 @@ const COVERS: Covers = {
     ['The address was on the horse', 'Mr Normal dusted it for fingerprints, and found a name, an address and glitter. Few invitations are so complete.'],
   ],
   'Horse’s head goes on uncle’s fridge': [
-    ['It’s a threat! It’s going on the fridge!', 'Don Vito’s NEPHEW made that horse’s HEAD! Look at the EARS, he says! We DID! They’re very GOOD ears! How big is the MAGNET?'],
-    ['A nephew shows promise', 'Don Vito knew at once who had made the horse’s head, from the ears, and it is going on the fridge. One’s own nephews only write.'],
+    ['It’s a threat! It’s going on the fridge!', 'Don Meteretti’s NEPHEW made that horse’s HEAD! Look at the EARS, he says! We DID! They’re very GOOD ears! How big is the MAGNET?'],
+    ['A nephew shows promise', 'Don Meteretti knew at once who made the horse’s head, from the ears, and it is going on the fridge. One’s own nephews only write.'],
   ],
   'Horse’s head offered half a funeral': [
     ['Half a horse! Half a funeral! Half price!', 'Mr Mortimer’s got his TAPE MEASURE out for a horse’s HEAD! It’s PAPER! It’s SMILING! Do we wear a whole SUIT? Is it just the JACKET?'],
@@ -1277,9 +1277,9 @@ const COVERS: Covers = {
     ['Gangs hand whole city to police!', 'Steve Normal drew round the POLICE STATION. They both SIGNED it. READ IT FIRST! Nobody ever READS IT FIRST!'],
     ['Two signatures are obtained', 'Mr Normal drew the border round the police station, and both gangs signed. One never signs anything before tea.'],
   ],
-  'Both gangs say city’s Don Vito’s': [
-    ['Whole city’s his! It’s in his pocket!', 'BOTH gangs told Don Vito that it’s HIS! He’s folded up the MAP! So that’s our DESK! Can we still SIT at it? THANK YOU, DON VITO!'],
-    ['The city changes hands, and then pockets', 'Don Vito folded the map, asked whose it was, and both gangs said his. One sent a note at once, to say how well it suits him.'],
+  'Both gangs say city’s Don Meteretti’s': [
+    ['Whole city’s his! It’s in his pocket!', 'BOTH gangs told Don Meteretti it’s HIS! He’s folded up the MAP! That’s our DESK! Can we still SIT at it? THANK YOU, DON METERETTI!'],
+    ['The city changes hands, and then pockets', 'Don Meteretti folded the map, asked whose it was, and both gangs said his. One sent a note at once, to say how well it suits him.'],
   ],
   'Gangs join empire, get sandals': [
     ['Gangsters in sandals! It’s over for them!', 'Maximus drew ONE LINE on their map, to ROME! Now they’re in an EMPIRE! With their TOES out! Who hands a WALLET over to a TOE?'],
@@ -1320,8 +1320,8 @@ const COVERS: Covers = {
     ['A stall is helping with enquiries', 'Mr Normal arrested the man, and then the stall. He has kept the sign. It said “GENUINE-ISH”, and one covets it.'],
   ],
   'Nobody saw money stall, says everybody': [
-    ['What money stall? There’s no money stall!', 'Don Vito can’t see it! The passenger got PAID not to see it! WE can’t see it EITHER! HELLO? Who do we send the BILL to?'],
-    ['There is no stall to speak of', 'Don Vito saw none, and a grateful man paid the passenger not to see it either. One has overlooked a great deal, and for nothing.'],
+    ['What money stall? There’s no money stall!', 'Don Meteretti can’t see it! The passenger got PAID not to see it! WE can’t see it EITHER! HELLO? Who do we send the BILL to?'],
+    ['There is no stall to speak of', 'Don Meteretti saw none, and a grateful man paid the passenger not to see it either. One has overlooked a good deal, and for nothing.'],
   ],
   'Forger talked into money off money': [
     ['Money off money! Who gets money off money?', 'PRIYA does! It was already CHEAP! He’s still STOOD there! He’s doing it on his FINGERS! He’s run OUT! Somebody lend him a HAND!'],

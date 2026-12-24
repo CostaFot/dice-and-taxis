@@ -46,9 +46,9 @@ them enough. `gossip.ts` is what the drivers think of each other.
 | Norman and Auntie Cassandra | He mutters about lamp posts. She tells the whole bus about birds, and she's got a folder |
 | Barry Crumb and Barry Burst | Crumb eats because it's nice. Burst eats because he's run out |
 | CABBY, Gearshift and Unit 404 | CABBY wants to be liked. Gearshift wants you to arrive. Unit 404 wants it done properly |
-| Zip, The Blur and Momentum Bird | Zip can't wait. The Blur's been, and she's back. Momentum Bird doesn't know that you can stop |
-| Kev and Rex Rocket | Kev would like his nan to hear about it. Rex would like everybody to |
-| DJ Handbrake, Miss Behave and Rex Rocket | Handbrake hopes there's a crowd. Miss Behave knows there is. Rex can hear one |
+| Zip, The Smudge and Momentum Bird | Zip can't wait. The Smudge's been, and she's back. Momentum Bird doesn't know that you can stop |
+| Kev and Roland Rocket | Kev would like his nan to hear about it. Roland would like everybody to |
+| DJ Handbrake, Carrie Mehome and Roland Rocket | Handbrake hopes there's a crowd. Carrie Mehome knows there is. Roland can hear one |
 | Gloria and The Influencer | She's pointing it at somebody else |
 | Ms Tanaka and Brenda Stopwatch | Ms Tanaka expects you to keep to time. Brenda expects time to keep to her |
 | Stavros and Gary Two Phones | Everybody Stavros knows is pleased to see him. Everybody Gary knows says they've never met |
@@ -57,7 +57,7 @@ them enough. `gossip.ts` is what the drivers think of each other.
 | Alex and Nyx-9 | Alex isn't bothered. Nyx-9's busy |
 | Tiny and Big Teddy | Tiny cries. Teddy's got a blanket |
 | Dr Voss and Mr Mortimer | She's in a hurry, and he's never been in one |
-| Don Vito and Mr Vesper | Lovely manners, both of them. Don Vito would like you to notice something, and Mr Vesper would rather you didn't |
+| Don Meteretti and Mr Vesper | Lovely manners, both of them. Don Meteretti would like you to notice something, and Mr Vesper would rather you didn't |
 | Grit and Old Man Flashstep | Neither of them says much. Only one of them's enjoying himself |
 | Xandria, Maximus and Lady Overdrive | Xandria's attacking it, Maximus is marching past it, and Lady Overdrive would like a report |
 | Singh and Pablo | Singh thinks that it's a lesson. Pablo thinks that it's about him |
@@ -94,11 +94,11 @@ than starting a new one.
 | Nine decimal places | CABBY told Brenda the time. She had to look away | Both of them |
 | Tuesday | Steve asks people where they were. Keith and Marge were lost, and Brenda brought a chart | Keith & Marge, Brenda |
 | Linda | She's a police officer. Steve's never seen her before, and Stavros asks after her knee | Both of them |
-| Inspector Yesterday | He's after the passenger about a permit. He's brass, and there's a key in his head. Steve's never seen him before, and Stavros asks after his spring | Steve, Don Vito, Stavros, Alex, Nyx |
+| Inspector Yesterday | He's after the passenger about a permit. He's brass, and there's a key in his head. Steve's never seen him before, and Stavros asks after his spring | Steve, Don Meteretti, Stavros, Alex, Nyx |
 | The wrong number | Doris gave Gary hers with a digit missing. He's met nine lovely people | Both of them |
 | “Speak” | It's how Mr Vesper answers the phone. It was Gary | Both of them |
 | The way | Keith and Marge ask Gary, who asks Dave, who asks Keith and Marge | Both of them |
-| The group | Gary's. Kev can't lose it, Steve reads every word, nobody's typed since Don Vito joined, and the phones have got one without Gary | Kev, Steve, Don Vito, Gary |
+| The group | Gary's. Kev can't lose it, Steve reads every word, nobody's typed since Don Meteretti joined, and the phones have got one without Gary | Kev, Steve, Don Meteretti, Gary |
 | The voice notes | Tiny saves Gary's for bedtime. It's like having somebody in | Both of them |
 | The ticket | Unit 404 stopped Kev for speeding, and then itself. They both paid | Both of them |
 | The warning | Unit 404 let CABBY off with one. CABBY's framed it | Both of them |
@@ -116,41 +116,43 @@ than starting a new one.
 | The cauldron | Hester had left it to soak. Barry says that it was lovely soup | Both of them |
 | The jars | Hester and Dr Voss swap them. One of them writes down what's inside, and the other one gives it a name | Both of them |
 | The cloak | Sir Pouncealot puts one over a puddle whenever Doris goes by. She's got six | Doris |
-| Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Pompom ate Sunday | Stavros, Ms Tanaka, Grit, Pompom |
+| Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Dollop ate Sunday | Stavros, Ms Tanaka, Grit, Dollop |
 | The loaf | Momentum Bird wouldn't stop and eat, so Stavros threw her one. She caught it | Both of them |
-| The race | The Blur beat Zip by nothing, and says she had time to learn the cello. Momentum Bird beat everybody, and hadn't heard it was on | Zip, The Blur, Momentum Bird, Rex Rocket |
-| Sideways | Kenji beat Rex Rocket by a door, with the back of his car | Both of them |
+| The race | The Smudge beat Zip by nothing, and says she had time to learn the cello. Momentum Bird beat everybody, and hadn't heard it was on | Zip, The Smudge, Momentum Bird, Roland Rocket |
+| Sideways | Kenji beat Roland Rocket by a door, with the back of his car | Both of them |
 | The corner | Kenji showed Momentum Bird one. She's still got it | Both of them |
 | The car park | Maximus holds it. Xandria's got the trolleys, and Old Man Flashstep's in there somewhere | Maximus, Xandria, Old Man Flashstep |
-| The nice car | Don Vito told Uncle Cardboard it'd be a shame if it rained | Both of them |
+| The nice car | Don Meteretti told Uncle Cardboard it'd be a shame if it rained | Both of them |
 | The jump start | Voltage gave Uncle Cardboard's car one. It's smaller now | Both of them |
-| Never having met | Doris and Don Vito. They've both said so | Both of them |
+| Never having met | Doris and Don Meteretti. They've both said so | Both of them |
 | The hour of shouting | Barry Burst's, at Grit. Grit asked if he'd finished | Both of them |
-| The bun | Pompom gave Grit one, and it was hard for Pompom. He saw its face | Both of them |
+| The bun | Dollop gave Grit one, and it was hard for Dollop. He saw its face | Both of them |
 | The horse | Big Teddy asks Grit how it is. Nobody else does | Both of them |
 | The mittens | Big Teddy's knitted Mr Vesper some. He wears them | Both of them |
 | The waving | Big Teddy waves till you've gone, so Alex went past him three times | Both of them |
 | The traffic lights | Big Teddy tucked Mr Snooze in at some | Both of them |
 | The geography lessons | Singh taught Kev | Both of them |
 | The poem | Singh found a lesson in Pablo's, about editing. Pablo's adding ten verses | Both of them |
-| The small print | Don Vito read all of Hexa's | Both of them |
+| The small print | Don Meteretti read all of Hexa's | Both of them |
 | The haggling | Hexa wanted Sister Bernadette's soul. She got it down to a biscuit | Both of them |
 | The box | Mr Mortimer measured Mr Vesper, who's already got one. He admired the hinges | Both of them |
 | “Man, lost” | The Influencer gets in all of Gloria's pictures, and that's what she sells them as | Both of them |
 | The same second | Brenda and Ms Tanaka arrived in it. Brenda's kept it, and Ms Tanaka's minuted the nod | Both of them |
+| The wedding | Keith and Marge's. They were late for it, separately, and Stavros kept them some cake | Stavros, Keith & Marge |
+| The quiet charm | Hester gave Keith and Marge one, and they argue over who's got it | Both of them |
 | The timetable | Ms Tanaka sent Keith and Marge one, with their row on it, at twenty past. They're never late for it | Both of them |
 | The pigeon | Auntie Cassandra asked Captain Altitude if he'd ever hit one, and if it beeped | Both of them |
-| The entrance | Old Man Flashstep taught Miss Behave to make one that nobody sees. She thinks it's a waste | Both of them |
+| The entrance | Old Man Flashstep taught Carrie Mehome to make one that nobody sees. She thinks it's a waste | Both of them |
 | The fridge | Zip keeps going back to look at the light in Voltage's | Both of them |
 | “Loud” | What Alex said about DJ Handbrake's set. He took it very well | Both of them |
 | The two-hour inspection | The Examiner's, of Gearshift. They both enjoyed it | Both of them |
-| Hide and seek | The Blur looked everywhere for Old Man Flashstep. He was in her car, and he left a mint | Both of them |
+| Hide and seek | The Smudge looked everywhere for Old Man Flashstep. He was in her car, and he left a mint | Both of them |
 | The guns | Lady Overdrive asked Gearshift for his. He's got an umbrella | Both of them |
 | “Always” | What CABBY said when Auntie Cassandra asked if it was listening. She was very pleased | Both of them |
 | The park | Steve followed Old Man Flashstep round it, or it was the other way about | Both of them |
 | The video | The Influencer filmed Kev. It's one frame, and Kev's delighted | Both of them |
 | Take-off | Captain Altitude says that Kev got up to the speed for it, by the chemist's, and that they stayed on the ground. Kev says that they didn't | Both of them |
-| A second ahead | The Blur thinks that she is. Professor Chronos beat her by a week | Both of them |
+| A second ahead | The Smudge thinks that she is. Professor Chronos beat her by a week | Both of them |
 
 ## The regulars
 
@@ -357,7 +359,7 @@ than starting a new one.
 ### Keith & Marge
 
 *The Office (UK).* A marriage with a meter on it. They're having one long argument, and they'd be lost
-without it.
+without it. Costa's brother likes them best, and asked for more of them.
 
 - **In the data:** `dunmores` · Bickering · hiding Marge is always right.
 - **Sounds:** both of them, in turns, each in their own quotes. One says something and the other one
@@ -365,11 +367,15 @@ without it.
 - **Takes seriously:** who said it first. They haven't noticed that they agree.
 - **Laughs at:** each other, and nobody else is allowed to. Never at the idea of leaving.
 - **Remember:** Marge is right. Neither of them is ever cruel.
+- **Not always a row:** about one line in three is something else. They look after each other (“I kept you a
+  toffee.” “You hate toffee.” “That's how I kept it.”), they finish each other's sentences, they do things in
+  halves, and now and then they agree. It still sounds like a row. If it could be on a card, it's gone too far.
+- **Remember, too:** Keith speaks first, because the voices take turns.
 - **Pleased:** “Well done.” “Was that so hard?”
 - **When it goes wrong:** “Don't say it.” “I'm not saying it.”
 - **Caught out:** “That's what I said.” It never is.
-- **Means it:** sideways. “Nice.” “You never call me nice.”
-- **People:** Keith's mother, who warned them both.
+- **Means it:** sideways. “Nice.” “You never call me nice.” Or “Are you all right?” “Are you?” “I asked first.”
+- **People:** Keith's mother, who warned them both, and doesn't say Marge's name.
 - **Secret:** what happened to the caravan.
 - **Music:** two voices. The second says what the first one said with one note put right, and they get to the
   end together. It takes both of them.
@@ -431,7 +437,7 @@ without it.
   slightly wrong, so the whole thing leans. (Costa's idea.)
 - **Not settled:** whose uncle he is.
 
-### Don Vito Meteretti
+### Don Meteretti
 
 *Blackadder.* Organised crime with the manners of a very good hotel.
 
@@ -471,7 +477,7 @@ without it.
   the end it's a street.
 - **Not settled:** who he goes home to. It's only ever been cousins, and other people's weddings.
 
-### Miss Behave
+### Carrie Mehome
 
 *Blackadder.* A drag star doing a taxi ride the way she'd do a stadium.
 
@@ -923,7 +929,7 @@ the next one.
 
 ### Xandria
 
-*Discworld.* A warrior princess who's brought the standards of a siege to a mini-roundabout.
+*Discworld.* A warrior duchess who's brought the standards of a siege to a mini-roundabout.
 
 - **In the data:** `xandria` · Battle cry · No GPS · hiding Fearless.
 - **Sounds:** proclamations, at full volume, about something very small.
@@ -938,7 +944,7 @@ the next one.
 - **Secret:** the battle that she lost.
 - **Music:** wide, open and enormous, all leaps and drums, and completely sincere. It's far too big for the
   road and it never lets on that it's noticed.
-- **Not settled:** which kingdom. “Princess of the Highway” is all she's said.
+- **Not settled:** which kingdom. “Duchess of the Highway” is all she's said.
 
 ### Maximus Fareus
 
@@ -976,7 +982,7 @@ the next one.
   ending, so that you've heard where it's going before it sets off.
 - **Not settled:** when she's from, and what she's a professor of.
 
-### Rex Rocket
+### Roland Rocket
 
 *Blackadder.* A champion from 1974 who's still on the lap of honour, in a taxi.
 
@@ -995,7 +1001,7 @@ the next one.
   again. Nobody's told it that it's over.
 - **Not settled:** what they found when they checked.
 
-### The Blur
+### The Smudge
 
 *The IT Crowd.* She's already done it, and it wasn't what anybody wanted.
 
@@ -1008,7 +1014,7 @@ the next one.
 - **Caught out:** “Can we go again? I'm told we can't go again.”
 - **Means it:** “Everything's so slow. That pigeon's been landing since breakfast.” Read it slowly, and it's
   lonely.
-- **People:** whoever put the statue up. “It's smudged.”
+- **People:** whoever put the statue up. “You can't tell who it is. It's very good.”
 - **Secret:** the walk home.
 - **Music:** you only ever hear the end of it. The echo's there and the tune's already gone, and you work out
   what it was from what it left behind.
@@ -1037,7 +1043,7 @@ the next one.
 
 *The Big Bang Theory.* An inventor who's put six batteries in a diesel and would love to tell you about it.
 
-- **In the data:** `voltage` · Electric boost · Overload · hiding Static shock.
+- **In the data:** `voltage` · Electric boost · Overload · hiding Static cling.
 - **Sounds:** bright, quick and delighted, and telling you not to touch that.
 - **Takes seriously:** circuits, wool, and which bit's the rubber bit.
 - **Laughs at:** warning labels. Never at anybody getting hurt.
@@ -1076,7 +1082,7 @@ the next one.
 
 *BoJack Horseman.* He's survived the end of everything, and now there's parking.
 
-- **In the data:** `grit` · Berserker · Collateral damage · hiding Iron will.
+- **In the data:** `grit` · Livid · Collateral damage · hiding Iron will.
 - **Sounds:** as few words as he can. Then one about the horse.
 - **Takes seriously:** the gate, the weather, and small animals.
 - **Laughs at:** comfort. You'd have to be listening for it. Never at grief, and he steps round his own.
@@ -1096,8 +1102,9 @@ the next one.
 *The Big Bang Theory.* An ordinary bloke with the power to flatten a mountain, and he's peckish.
 
 - **In the data:** `burst` · Power surge · Hungry · hiding Overcharge.
-- **Sounds:** cheerful, shouty and amazed. Big words for the power and small ones for everything else.
-- **Takes seriously:** power levels and lunch. There are rules, and he'll explain them.
+- **Sounds:** cheerful, shouty and amazed. He's ever so strong, and it surprises him every time.
+- **Takes seriously:** lunch, and what flavour he's up to. His hair goes mint, then strawberry, then white. There are rules, and
+  he'll explain them.
 - **Laughs at:** himself, loudly. Never at somebody he's beaten.
 - **Pleased:** “I'm getting stronger! Or it's lunchtime!”
 - **When it goes wrong:** “That was only half my power. The half that works.”
@@ -1107,9 +1114,9 @@ the next one.
 - **Secret:** what he and his enemy do when they've finished shouting.
 - **Music:** the same three notes, a step higher and a size bigger each time, until it's ridiculous. Then the
   same three notes, small, because he's hungry.
-- **Not settled:** the other two rules. “There's ten rules for going Super. Eight of them are lunch.”
+- **Not settled:** the other two rules. “There's ten rules for going up a flavour. Eight of them are lunch.”
 
-### Madoria
+### Clementine Wishwell
 
 *BoJack Horseman.* She grants wishes and she knows who pays for them. She's smiling as hard as she can.
 
@@ -1185,18 +1192,18 @@ the next one.
   Something small has to finish it, a long way up, and does it with great dignity.
 - **Not settled:** who she was fighting.
 
-### Pompom
+### Dollop
 
 *Cunk on Earth.* Nobody knows what it is. It doesn't either, and it's more interested in your bag.
 
 - **In the data:** `pompom` · Snack power · Bottomless appetite · hiding Unexplained potential.
-- **Sounds:** a few words at a time, all of them thrilled. It calls itself Pompom.
+- **Sounds:** a few words at a time, all of them thrilled. It calls itself Dollop.
 - **Gets wrong:** whose that is, how much is enough, and the moon.
 - **Laughs at:** everything. Never at anybody who's sad. They need a bun.
 - **Remember:** what it is and how it does things stay a mystery. Nobody explains.
-- **Pleased:** “Pompom did that! How did Pompom do that?”
+- **Pleased:** “Dollop did that! How did Dollop do that?”
 - **When it goes wrong:** “Oh no. Oh no. Is there pudding?”
-- **Caught out:** “Pompom was looking at a bun.”
+- **Caught out:** “Dollop was looking at a bun.”
 - **Means it:** all of it. “Friend! Or lunch! No. Friend.”
 - **People:** everybody who isn't lunch.
 - **Secret:** what's on the stone in the museum.
@@ -1210,16 +1217,16 @@ They're meant to be as different as the drivers are, and not all of them are tun
 
 | | |
 | --- | --- |
-| A proper tune | Doris, Steve, Mr Vesper, Don Vito, Mr Mortimer, Singh |
+| A proper tune | Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh |
 | Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep |
 | One small thing, again and again | Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick |
-| Too big for a taxi | Miss Behave, Pablo, Xandria, Rex Rocket, Hexa, Lady Overdrive, Sir Pouncealot |
+| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit |
 | Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie |
-| Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Blur, Voltage, Madoria, Pompom |
+| Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Smudge, Voltage, Clementine, Dollop |
 
-The ones to check against each other by ear are Keith & Marge, Madoria, Zip and The Blur, who've all got an
-echo in them, Priya and Gearshift, who both share a line out, and Miss Behave and The Examiner, who both keep
+The ones to check against each other by ear are Keith & Marge, Clementine, Zip and The Smudge, who've all got an
+echo in them, Priya and Gearshift, who both share a line out, and Carrie Mehome and The Examiner, who both keep
 you waiting for the last note.

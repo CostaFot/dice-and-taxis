@@ -1,7 +1,7 @@
 import type { Encounter } from '../../game/types.ts';
 
 /**
- * One encounter each for the newer drivers, which nobody else can have, and the one where Don Vito
+ * One encounter each for the newer drivers, which nobody else can have, and the one where Don Meteretti
  * calls in a favour. They borrow their pictures from the others, so each is written around what's
  * in its scene.
  */
@@ -42,13 +42,13 @@ export const SIGNATURES: readonly Encounter[] = [
       { label: 'Let them talk business' },
       {
         label: 'Look out of the window',
-        certain: { text: 'You don’t see anything. You’re very good at it. Eventually Don Vito holds the door for him.', news: 'Passenger sees nothing at all', minutes: 4 },
+        certain: { text: 'You don’t see anything. You’re very good at it. Eventually Don Meteretti holds the door for him.', news: 'Passenger sees nothing at all', minutes: 4 },
       },
     ],
     outcomes: {
-      disaster: { text: 'They go through his whole career. Don Vito would like to see more ambition, and better spelling on the sack.', news: 'Robber’s spelling criticised', minutes: 10 },
+      disaster: { text: 'They go through his whole career. Don Meteretti would like to see more ambition, and better spelling on the sack.', news: 'Robber’s spelling criticised', minutes: 10 },
       rough: { text: 'He’s got to put it all back. You’re holding the sack open.', news: 'Bank robbery reversed', minutes: 7 },
-      fine: { text: 'Don Vito gets the sack, and you get an apology. It’s a very good apology.', news: 'Robber apologises to passenger', minutes: 1 },
+      fine: { text: 'Don Meteretti gets the sack, and you get an apology. It’s a very good apology.', news: 'Robber apologises to passenger', minutes: 1 },
       brilliant: { text: 'He’s offered a job. He starts now. He’s in front of you, and nobody’s getting in his way.', news: 'Robber gets job clearing roads', minutes: -6 },
     },
   },
@@ -60,13 +60,13 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'Personal', shows: 'The other briefcase' },
     settles: 'vito',
     not: ['vito'],
-    setup: 'There’s a briefcase on the seat that wasn’t there before, and a note. “You remember me. I remember you. Don Vito.”',
+    setup: 'There’s a briefcase on the seat that wasn’t there before, and a note. “You remember me. I remember you. Don Meteretti.”',
     choices: [
       { label: 'Do him the favour' },
       {
         label: 'Pay him back',
         cost: 20,
-        costLabel: 'Don Vito’s favour',
+        costLabel: 'Don Meteretti’s favour',
         certain: { text: 'You put the money in the case. You look up, you look down, and there’s no case. You’re even.', news: 'Briefcase there one minute, gone next' },
       },
     ],
@@ -108,7 +108,7 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'What’s on', shows: 'The orchestra' },
     onlyTrait: 'showstopper',
     weight: 1.5,
-    setup: 'Some football fans have got lost, and they’ve got a drum with them. They’ve seen Miss Behave. Somebody’s given her a beat.',
+    setup: 'Some football fans have got lost, and they’ve got a drum with them. They’ve seen Carrie Mehome. Somebody’s given her a beat.',
     choices: [
       { label: '“One song.”' },
       {
@@ -575,7 +575,7 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'Sport', shows: 'The favourite' },
     onlyTrait: 'precisionRacing',
     weight: 3,
-    setup: 'A small pink car pulls up next to Rex Rocket at the lights. He’s already got his helmet on. He’s always got his helmet on.',
+    setup: 'A small pink car pulls up next to Roland Rocket at the lights. He’s already got his helmet on. He’s always got his helmet on.',
     choices: [
       { label: 'Wave the flag' },
       {
@@ -598,7 +598,7 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'Science', shows: 'The camera, before' },
     onlyTrait: 'lightningReflexes',
     weight: 3,
-    setup: 'A speed camera’s gone off. The Blur was too fast to be in the photo, so it’s only you, sitting on nothing and looking worried.',
+    setup: 'A speed camera’s gone off. The Smudge was too fast to be in the photo, so it’s only you, sitting on nothing and looking worried.',
     choices: [
       { label: 'Send her back for it' },
       {
@@ -743,7 +743,7 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'Letters', shows: 'The girl at the crossing' },
     onlyTrait: 'wishGranted',
     weight: 3,
-    setup: 'There’s a girl waiting at the crossing. She’s got Madoria’s face. “Don’t wave,” says Madoria, very brightly. “She never got in.”',
+    setup: 'There’s a girl waiting at the crossing. She’s got Clementine’s face. “Don’t wave,” says Clementine, very brightly. “She never got in.”',
     choices: [
       { label: 'Wave' },
       {
@@ -753,9 +753,9 @@ export const SIGNATURES: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'She’s at the next crossing as well, and the one after that. She’s a little nearer the road each time.', news: 'Same girl seen at every crossing', minutes: 9 },
-      rough: { text: 'Your hand won’t stop waving. Madoria holds it until it does.', news: 'Hand won’t stop waving', minutes: 6 },
-      fine: { text: 'She waves back. Nothing else happens. Madoria lets go of the wheel, and breathes.', news: 'Girl waves, nothing else happens' },
-      brilliant: { text: 'She turns round and goes home. “Oh,” says Madoria. “We’re allowed to do that?” Every light goes green.', news: 'Girl at crossing goes home at last', minutes: -6 },
+      rough: { text: 'Your hand won’t stop waving. Clementine holds it until it does.', news: 'Hand won’t stop waving', minutes: 6 },
+      fine: { text: 'She waves back. Nothing else happens. Clementine lets go of the wheel, and breathes.', news: 'Girl waves, nothing else happens' },
+      brilliant: { text: 'She turns round and goes home. “Oh,” says Clementine. “We’re allowed to do that?” Every light goes green.', news: 'Girl at crossing goes home at last', minutes: -6 },
     },
   },
   {
@@ -835,9 +835,9 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'Food', shows: 'The cake, before' },
     onlyTrait: 'snackPower',
     weight: 3,
-    setup: 'Somebody’s carrying a very big box across the road. It’s a cake. Pompom can hear it.',
+    setup: 'Somebody’s carrying a very big box across the road. It’s a cake. Dollop can hear it.',
     choices: [
-      { label: 'Let Pompom ask' },
+      { label: 'Let Dollop ask' },
       {
         label: 'Buy it the cake',
         cost: 10,
@@ -847,7 +847,7 @@ export const SIGNATURES: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: {
-        text: 'It was for a wedding. Pompom’s inside it, and the bride’s on the phone.',
+        text: 'It was for a wedding. Dollop’s inside it, and the bride’s on the phone.',
         news: 'Wedding cake found to contain driver',
         minutes: 5,
         money: -20,

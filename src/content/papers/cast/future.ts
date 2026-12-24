@@ -452,7 +452,7 @@ export const FUTURE_EXCUSES: Covers = {
     ['Journey time cut by removing passenger', '{news}. Boarding had long been our slowest process.'],
     ['it says somebody got out at the other end', '“{news}.” They never got in. So who [got out]?'],
   ],
-  'Princess busy slaying, back by tea': [
+  'Duchess busy slaying, back by tea': [
     ['Slaying to be completed by close of business', '{news}. The creature’s position will be advertised on Monday.'],
     ['she’s slaying something. she won’t say what', '“{news}.” First honest reason I’ve ever seen on that app. They’ll [take it down].'],
   ],

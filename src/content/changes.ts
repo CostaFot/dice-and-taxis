@@ -32,6 +32,17 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.2.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Three drivers go by another name. Miss Behave is Carrie Mehome, Madoria is Clementine Wishwell and Pompom is Dollop.', ticket: 'COS-559', issue: 1 },
+      { says: 'So do three more. Rex Rocket is Roland Rocket, The Blur is The Smudge and Don Vito is Don Meteretti. They all remember you.', ticket: 'COS-559', issue: 1 },
+      { says: 'Barry Burst’s hair comes in mint, strawberry and vanilla.', ticket: 'COS-559', issue: 1 },
+      { says: 'Gearshift, Zip and Momentum Bird have each got something new to say. Xandria is a duchess, and Voltage has a new suit.', ticket: 'COS-559', issue: 1 },
+      { says: 'Keith and Marge have more to say to each other. Some of it is nice.', ticket: 'COS-561', issue: 1 },
+    ],
+  },
+  {
     version: '0.2.0',
     date: '2026-12-24',
     changes: [

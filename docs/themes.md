@@ -195,7 +195,7 @@ Three notes, used for everything, because they still work. The last one’s been
 - **Future City:** The same three notes running at three speeds at once, like gears. A machine’s been told the wrong note is correct, so it’s wrong very precisely.
 - **Fantasy City:** A travelling merchant selling them to somebody. The crumhorn names a price, the recorder names a lower one, and they come down and up until they’re both on the same three notes. Then he moves on to the next village.
 
-## Don Vito Meteretti
+## Don Meteretti
 
 A handsome, old-fashioned tune with lovely manners. The harmony goes cold under one note of it, everybody else stops, and it’s charming again before you can say where.
 
@@ -215,7 +215,7 @@ A big, open phrase that keeps stopping to say hello. Each time, whoever he’s s
 - **Future City:** He waves at a lamp post and the lamp post waves back. Doors, bins, crossings: by the end of the road everything that’s got a speaker knows his name.
 - **Fantasy City:** He sings it from the front of the cart. A recorder answers from a window, a bagpipe from a roof, and by the bridge there’s a choir and nobody arranged it.
 
-## Miss Behave
+## Carrie Mehome
 
 It’s all in the wait before the last note. The wait’s longer than anybody else would dare, it’s never the same twice, and the note’s worth it.
 
@@ -415,7 +415,7 @@ It begins with its ending. Every ending turns out to be the start of the same th
 - **Future City:** A sequencer with no off switch. The endings are played properly, the climbs are sucked in backwards, and a five-note pattern underneath never lines up with any of it.
 - **Fantasy City:** Handbells and a round dance in a square where it’s been noon for a while. The ringers swap two of the bells every time round, which is how bells go on for three hours.
 
-## Rex Rocket
+## Roland Rocket
 
 It’s all finale: the last four bars of something triumphant, and then the last four bars of it again. Nobody’s told it that it’s over, and something small and ordinary always gets the last word.
 
@@ -425,7 +425,7 @@ It’s all finale: the last four bars of something triumphant, and then the last
 - **Future City:** A victory animation that’s got stuck. It’s had to be escorted off the big screen, and it’s come back up on the lifts.
 - **Fantasy City:** The end of a coronation: choir, organ and every bell in the building. It finishes, and a sheep outside the window has something to add. It’s played on a crumhorn.
 
-## The Blur
+## The Smudge
 
 You only ever hear the end of it. The echo’s there and the tune’s already gone, and you work out what it was from what it left behind.
 
@@ -485,7 +485,7 @@ The same three notes, a step higher and a size bigger each time, until it’s ri
 - **Future City:** The readout goes up a colour each time, past red and into ones that haven’t got names. Then the fridge light comes on, and that’s the three notes as well.
 - **Fantasy City:** A bassoon starts it. By the seventh go there’s a choir, a bell and the roof. When the dust’s settled somebody’s playing it on a lute, and asking whose the pie is.
 
-## Madoria
+## Clementine Wishwell
 
 A bright phrase that a child could sing, and its shadow: the same phrase, very quiet, a moment behind and not quite in tune with it. When she stops, the shadow’s got a little left to go.
 
@@ -525,7 +525,7 @@ It starts where something nine storeys tall would start, so low that a taxi can 
 - **Future City:** The lights dim for the main engine. There isn’t one, so the dashboard does the rest of it, in one small, correct tone.
 - **Fantasy City:** Something enormous turns over under the hill: bass voices, a bassoon and the big drum. A recorder on the battlements takes it from there, and salutes.
 
-## Pompom
+## Dollop
 
 Three happy notes that don’t belong to the key that everything else is in. They’re always exactly the same three, and nothing ever explains them.
 
