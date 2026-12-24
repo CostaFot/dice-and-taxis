@@ -18,7 +18,7 @@ export const theme: Theme = {
   idea: 'It goes up like a question, wanders off, and comes back very sure of itself with the answer to a different one.',
   cities: {
     normal: {
-      how: 'A tearoom trio with a vibraphone. The bass clarinet goes and looks for the answer, and two muted brass deliver it as though that settles it.',
+      how: 'A vibraphone in a tearoom, over somebody’s cello. The bass clarinet goes and looks for the answer, and two muted brass deliver it as though that settles it.',
       band: () => {
         const chords = (down: number) => ['Em', 'F#m7b5', 'F7', 'Bb6'].map((name) => name.replace(/^([A-G][#b]?)/, (root) => shift(`${root}4`, down).slice(0, -1)));
         const under = (rhythm: string) => comp(DOWN.flatMap(chords).join(' '), rhythm, { mid: 'G3', low: 'E2' });
@@ -31,8 +31,8 @@ export const theme: Theme = {
             { by: 'bassClarinet', line: `${rest(6)} | ${wanders} | ${rest(12)}`, loud: 0.95, pan: 0.2 },
             { by: 'muted', line: `${rest(12)} | ${answers} | -*3 . . .`, loud: 0.85, pan: 0.35 },
             { by: 'trombone', line: `${rest(12)} | A3 C4 Eb4 D4*3 | -*3 . . .`, loud: 0.62, pan: -0.35 },
-            { by: 'upright', line: "E2*5' . | F#2*3' C3*3' | F2*3' A2*3' | Bb2*3' F2*3'", loud: 0.85 },
-            { by: 'brush', line: `X . x x . x | X . x x . x | X . x x . x | X . x x . x`, loud: 0.4, pan: 0.1 },
+            { by: 'pizz', line: "E2*5' . | F#2*3' C3*3' | F2*3' A2*3' | Bb2*3' F2*3'", loud: 0.85 },
+            { by: 'triangle', line: `${rest(6)} | . x . . x . | X . . . . . | ${rest(6)}`, loud: 0.2, pan: 0.1 },
           ],
           body: [
             // Once round with everybody in their place. Then the flute asks, the vibraphone looks, and a clarinet's sure.
@@ -43,15 +43,15 @@ export const theme: Theme = {
             { by: 'flute', line: `${rest(96)} | ${round((down) => `${shift(asks, down + 12)} | -*3 . . . | ${rest(12)}`)}`, loud: 0.62, pan: 0.3 },
             { by: 'clarinet', line: `${rest(96)} | ${round((down, i) => `${rest(12)} | ${i % 2 ? rest(12) : `${shift(answers, down)} | -*3 . . .`}`)}`, loud: 0.72, pan: 0.1 },
             { by: 'archtop', line: `${under(". x' . . x' .")} ${under(". x' . . x' x'")}`.replaceAll('  ', ' '), loud: 0.42, pan: 0.4 },
-            { by: 'upright', line: `${under("b*3' f*3'")} ${under("b*2' . f*2' t")}`, loud: 0.8 },
-            { by: 'brush', line: 'X . x x . x | X . x x . x | X . x x . x | X . x x x x', loud: 0.34, pan: 0.1 },
+            { by: 'pizz', line: `${under("b*3' f*3'")} ${under("b*2' . f*2' t")}`, loud: 0.8 },
+            { by: 'triangle', line: `${rest(6)} | . x . . x . | X . . . . . | ${rest(6)}`, loud: 0.17, pan: 0.1 },
           ],
           close: [
             { by: 'vibes', line: `${asks} | ${rest(12)}`, loud: 1, pan: -0.25 },
             { by: 'bassClarinet', line: `${rest(12)} | ${rest(6)}`, loud: 0.8, pan: 0.2 },
             { by: 'muted', line: `${rest(6)} | ${answers} | -*6`.replace(' | -*6', ` | ${rest(6)}`), loud: 0.85, pan: 0.35 },
             { by: 'trombone', line: `${rest(6)} | A3 C4 Eb4 D4*3 | ${rest(6)}`, loud: 0.6, pan: -0.35 },
-            { by: 'upright', line: "E2*5' . | F2*3' Bb2*3 | E1*6", loud: 0.9 },
+            { by: 'pizz', line: "E2*5' . | F2*3' Bb2*3 | E1*6", loud: 0.9 },
             { by: 'archtop', line: `${rest(12)} | E3+B3+E4+G#4*6`, loud: 0.6, pan: 0.4 },
           ],
         };
@@ -101,7 +101,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'An ocarina asks down a well. A harp goes down after it, one step at a time. The answer comes up from the bottom in four-part harmony, and it’s wrong.',
+      how: 'An ocarina asks down a well. Something drips down after it, one step at a time. The answer comes up from the bottom in four-part harmony, and it’s wrong.',
       band: () => {
         const drop = (down: number) => shift('F#5 E5 C5 A4 F#4 D4', down);
         const from = (down: number) => shift('F3+A3+C4 F3+C4+Eb4 A3+C4+F4 Bb3+D4+F4*3', down);
@@ -111,14 +111,16 @@ export const theme: Theme = {
           beat: 3,
           open: [
             { by: 'ocarina', line: `${asks} | ${rest(18)}`, loud: 1.05, pan: -0.2 },
-            { by: 'harp', line: `E3*6 | ${wanders} | ${rest(12)}`, loud: 0.85, pan: 0.35 },
+            { by: 'kalimba', line: `${rest(6)} | ${wanders} | ${rest(12)}`, loud: 1.1, pan: 0.35 },
+            { by: 'harp', line: `E3*6 | ${rest(18)}`, loud: 0.6, pan: 0.35 },
             { by: 'bassoon', line: `${rest(12)} | ${shift(answers, -12)} | -*3 . . .`, loud: 0.7 },
             { by: 'men', line: `${rest(12)} | ${from(0)} | -*3 . . .`, loud: 0.75 },
             { by: 'frame', line: `x . . . . . | ${rest(6)} | X . . x . . | X . . . x x`, loud: 0.5 },
           ],
           body: [
             { by: 'ocarina', line: `${round((down) => `${shift(asks, down)} | ${rest(18)}`)} | ${round((down, i) => (i % 2 ? `${shift(asks, down)} | -*3 . . . | ${rest(12)}` : rest(24)))}`, loud: 0.8, pan: -0.2 },
-            { by: 'harp', line: `${round((down) => `${shift('E3 B3 E4 G4 E4 B3', down)} | ${drop(down)} | ${shift('F3 C4 Eb4 A4 F4 C4 | Bb3 D4 F4 Bb4 F4 D4', down)}`)} | ${round((down) => `${shift('E3 B3 E4 G4 E4 B3', down)} | ${drop(down)} | ${shift('F3 C4 Eb4 A4 F4 C4 | Bb3 D4 F4 Bb4 F4 D4', down)}`)}`, loud: 0.5, pan: 0.35 },
+            { by: 'harp', line: `${round((down) => `${shift('E3 B3 E4 G4 E4 B3', down)} | ${rest(6)} | ${shift('F3 C4 Eb4 A4 F4 C4 | Bb3 D4 F4 Bb4 F4 D4', down)}`)} | ${round((down) => `${shift('E3 B3 E4 G4 E4 B3', down)} | ${rest(6)} | ${shift('F3 C4 Eb4 A4 F4 C4 | Bb3 D4 F4 Bb4 F4 D4', down)}`)}`, loud: 0.45, pan: -0.35 },
+            { by: 'kalimba', line: `${round((down) => `${rest(6)} | ${drop(down)} | ${rest(12)}`)} | ${round((down) => `${rest(6)} | ${drop(down)} | ${rest(12)}`)}`, loud: 0.85, pan: 0.35 },
             { by: 'men', line: `${round((down) => `${rest(12)} | ${from(down)} | -*3 . . .`)} | ${round((down, i) => (i % 2 ? `${rest(12)} | ${from(down)} | -*3 . . .` : rest(24)))}`, loud: 0.52 },
             { by: 'tenor', line: `${rest(96)} | ${round((down, i) => (i % 2 ? rest(24) : `${shift(asks, down)} | -*3 . . . | ${rest(12)}`))}`, loud: 0.7, pan: 0.2 },
             { by: 'bassoon', line: `${round((down, i) => (i % 2 ? `${rest(12)} | ${shift(answers, down - 12)} | -*3 . . .` : rest(24)))} | ${round((down) => `${rest(12)} | ${shift(answers, down - 12)} | -*3 . . .`)}`, loud: 0.68 },

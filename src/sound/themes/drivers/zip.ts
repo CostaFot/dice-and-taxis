@@ -57,10 +57,10 @@ export const theme: Theme = {
   idea: 'It can’t wait for itself. Every phrase starts before the last one’s finished, until it’s in three places at once, and then it has to stop for something.',
   cities: {
     normal: {
-      how: 'A marimba, a xylophone and a toy piano, all of them told to wait for the others. A double bass is trying to be the traffic lights.',
+      how: 'A banjo, a xylophone and a toy piano, all of them told to wait for the others. A double bass is trying to be the traffic lights.',
       band: () => {
         const seats: Seat[] = [
-          { by: 'marimba', up: 0, loud: 1.2, pan: -0.55 },
+          { by: 'banjo', up: 0, loud: 1.2, pan: -0.55 },
           { by: 'xylo', up: 0, loud: 1.05, pan: 0.55 },
           { by: 'toy', up: 0, loud: 1, pan: 0 },
         ];
@@ -85,7 +85,7 @@ export const theme: Theme = {
           ],
           close: [
             // All three, together, for once. They've arrived.
-            { by: 'marimba', line: `${PHRASE} | ${PHRASE.slice(0, -4)} E5' | E4+B4+E5*8`, loud: 1.1, pan: -0.55 },
+            { by: 'banjo', line: `${PHRASE} | ${PHRASE.slice(0, -4)} E5' | E4+B4+E5*8`, loud: 1.1, pan: -0.55 },
             { by: 'xylo', line: `. . . ${PHRASE.slice(0, -10)} | ${PHRASE.slice(0, -4)} E5' | E5*8`, loud: 1, pan: 0.55 },
             { by: 'toy', line: `. . . . . . E5' E5' | ${PHRASE.slice(0, -4)} E5' | E5*8`, loud: 1, pan: 0 },
             { by: 'upright', line: `${bass('Am B7')} E2*8`, loud: 0.75 },

@@ -209,10 +209,11 @@ describe('music', () => {
     expect(at(-1)?.rate).toBeLessThan(1);
   });
 
-  it('stops for encounters, and there’s a radio in every car', () => {
+  it('has a radio in every car, and nobody’s is on for an encounter', () => {
     for (const { id } of DRIVERS) expect(RADIO[id]).toBeDefined();
-    const run = startRun({ seed: 1, loadout: loadoutFor(newSave()) });
-    expect(scoreFor({ ...home, screen: 'day', run: { ...run, phase: 'encounter' } })).toBeNull();
+    const run = riding('doris');
+    expect(scoreFor({ ...home, screen: 'day', run })).toMatchObject({ tune: RADIO.doris, loud: 1 });
+    expect(scoreFor({ ...home, screen: 'day', run: { ...run, phase: 'encounter' } })).toMatchObject({ loud: 0 });
     expect(scoreFor(home)?.tune).toBe(LOUNGE);
   });
 });

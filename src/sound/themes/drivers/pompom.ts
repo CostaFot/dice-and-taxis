@@ -100,13 +100,13 @@ export const theme: Theme = {
           bar: 8,
           beat: 2,
           open: [
-            { by: 'whistle', line: OPEN, loud: 0.85, pan: 0.1 },
-            { by: 'tenor', line: STROLL, loud: 0.85, pan: -0.2 },
+            { by: 'whistle', line: OPEN, loud: 1.3, pan: 0.1 },
+            { by: 'tenor', line: STROLL, loud: 0.7, pan: -0.2 },
             { by: 'lute', line: garden('C F C G'), loud: 0.62, pan: 0.3 },
             { by: 'gamba', line: 'C3*7, . | F2*7, . | C3*7, . | G2*7, .', loud: 0.42, pan: -0.05 },
           ],
           body: [
-            { by: 'whistle', line: BODY, loud: 0.76, pan: 0.1 },
+            { by: 'whistle', line: BODY, loud: 1, pan: 0.1 },
             { by: 'tenor', line: `${BACK} | ${ROUND} | ${rest(32)} | ${STROLL} | ${STROLL} | ${BACK}`, loud: 0.66, pan: -0.2 },
             { by: 'viol', line: `${rest(64)} | ${BENCH} | ${rest(32)} | E4*7, . | F4*7, . | E4*7, . | D4*7, . | E4*7, . | F4*7, . | D4*7, . | E4*7, .`, loud: 0.5, pan: 0.05 },
             { by: 'lute', line: garden('C F G C F C Dm C Am Em F G C F C G C F C G C F G C'), loud: 0.5, pan: 0.3 },
@@ -114,7 +114,7 @@ export const theme: Theme = {
             { by: 'finger', line: `${rest(96)} | ${again('X . . x X . x . |', 12)}`.replace(/ ?\|\s*$/, ''), loud: 0.32 },
           ],
           close: [
-            { by: 'whistle', line: CLOSE, loud: 0.85, pan: 0.1 },
+            { by: 'whistle', line: CLOSE, loud: 1.15, pan: 0.1 },
             { by: 'tenor', line: 'G4*2 E4*2 F4*2 D4*2 | C4*7 . | . . . . . . . .', loud: 0.85, pan: -0.2 },
             { by: 'lute', line: `C3*2 E4 G4 G2*2 F4 B3 | C3+G3+C4+E4*7, . | ${rest(8)}`, loud: 0.66, pan: 0.3 },
             { by: 'gamba', line: `C3*4, G2*4, | C3*7, . | ${rest(8)}`, loud: 0.42, pan: -0.05 },

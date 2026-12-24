@@ -14,7 +14,7 @@ export const theme: Theme = {
   idea: 'Three blunt chops and a look, in five, over and over. It’s a practical tune and it works. Every so often something grows out of the end of it, and it isn’t sorry.',
   cities: {
     fantasy: {
-      how: 'Fiddle, lute and a pot being hit with a spoon. No choir, no bells, no fuss. Then a harp and a whistle come up through the floorboards, in the wrong key, smelling faintly of turnips.',
+      how: 'Fiddle, hurdy-gurdy and a pot being hit with a spoon. No choir, no bells, no fuss. Then a harp and a whistle come up through the floorboards, in the wrong key, smelling faintly of turnips.',
       band: () => {
         const chop = (chords: string) => comp(chords, "bx!' x' x!' f x' |", { mid: 'F3', low: 'D2', size: 3 });
         const grow = (chords: string) => comp(chords, 'b 1 2 3 2 |', { mid: 'F#4', low: 'D3', size: 3 });
@@ -26,14 +26,14 @@ export const theme: Theme = {
           beat: 5,
           open: [
             { by: 'fiddle', line: CHOP, loud: 1.05, pan: -0.1 },
-            { by: 'lute', line: chop('Dm Dm Bb Dm'), loud: 0.72, pan: 0.3 },
+            { by: 'hurdy', line: chop('Dm Dm Bb Dm'), loud: 0.52, pan: 0.3 },
             { by: 'spoons', line: `${rest(10)} | X . x . x | X . x X .`, loud: 0.5, pan: 0.35 },
             { by: 'frame', line: feet, loud: 0.62 },
           ],
           body: [
             { by: 'fiddle', line: `${SAID} | ${CHOP} | ${rest(20)} | ${CHOP} | ${rest(40)} | ${SAID} | ${rest(20)} | ${CHOP} | ${SAID}`, loud: 0.76, pan: -0.1 },
             { by: 'bassoon', line: `${rest(20)} | ${CHOP.replace(/4/g, '3').replace(/A3/g, 'A2').replace(/G3/g, 'G3')} | ${rest(20)} | ${rest(20)} | ${rest(40)} | ${rest(20)} | ${rest(20)} | ${rest(20)} | ${rest(20)}`, loud: 0.5, pan: 0.2 },
-            { by: 'lute', line: `${chop('Dm C Bb Dm Dm Dm Bb Dm')} ${rest(20)} | ${chop('Dm Dm Bb Dm')} ${rest(40)} | ${chop('Dm C Bb Dm')} ${rest(20)} | ${chop('Dm Dm Bb Dm Dm C Bb Dm')}`.replace(/ \|$/, ''), loud: 0.6, pan: 0.3 },
+            { by: 'hurdy', line: `${chop('Dm C Bb Dm Dm Dm Bb Dm')} ${rest(20)} | ${chop('Dm Dm Bb Dm')} ${rest(40)} | ${chop('Dm C Bb Dm')} ${rest(20)} | ${chop('Dm Dm Bb Dm Dm C Bb Dm')}`.replace(/ \|$/, ''), loud: 0.43, pan: 0.3 },
             // Up through the floor.
             { by: 'harp', line: `${rest(40)} | ${grow('D D Em A')} ${rest(20)} | ${rest(40)} | ${rest(20)} | ${grow('D D Em A')} ${rest(40)}`, loud: 0.6, pan: -0.35 },
             { by: 'whistle', line: `${rest(40)} | ${TURNIPS} | ${rest(20)} | ${rest(40)} | ${rest(20)} | ${TURNIPS} | ${rest(40)}`, loud: 0.5, pan: 0.1 },
@@ -45,7 +45,7 @@ export const theme: Theme = {
           ],
           close: [
             { by: 'fiddle', line: "A4'! A4'! C5'! D5 A4 | C5'! A4'! G4 F4 E4 | D4'! D4'! D4*3!", loud: 1.05, pan: -0.1 },
-            { by: 'lute', line: `${chop('Dm Bb')} D3+A3+D4'! D3+A3+D4'! D3+A3+D4*3!`, loud: 0.72, pan: 0.3 },
+            { by: 'hurdy', line: `${chop('Dm Bb')} D3+A3+D4'! D3+A3+D4'! D3+A3+D4*3!`, loud: 0.52, pan: 0.3 },
             { by: 'gamba', line: 'D2*5, | Bb2*5, | D2*5,', loud: 0.5 },
             { by: 'spoons', line: 'X . x . x | X . x X . | X X X . .', loud: 0.5, pan: 0.35 },
             { by: 'frame', line: 'X . . X . | X . . X x | X X X . .', loud: 0.62 },

@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, comp, rest, shift, then } from '../write.ts';
+import { andThen, again, comp, rest, shift } from '../write.ts';
 
 /** Nine storeys of it. */
 const STEP = 'D2*3! D2 F2*2! G2*2 | A2*7! .';
@@ -38,7 +38,7 @@ export const theme: Theme = {
             { by: 'flute', line: `${rest(16)} | ${SALUTE}`, loud: 0.95, pan: 0.1 },
             { by: 'snare', line: `${rest(16)} | . . . . x . x x | X . . . . . . .`, loud: 0.24, pan: 0.3 },
           ],
-          body: then([
+          body: andThen([
             { by: 'tuba', line: `${SECOND} | ${rest(16)} | ${THIRD} | ${rest(16)} | D2*8 | Bb1*8 | C2*8 | F2*8 | G2*8 | D2*8 | A1*8 | D2*7 . | ${STEP} | ${rest(16)}`, loud: 0.85, pan: -0.15 },
             { by: 'trombone', line: `${up(SECOND)} | ${rest(16)} | ${up(THIRD)} | ${rest(16)} | ${rest(64)} | ${up(STEP)} | ${rest(16)}`, loud: 0.56, pan: 0.25 },
             { by: 'timpani', line: `${tread} | ${rest(16)} | ${tread} | ${rest(16)} | ${rest(64)} | ${tread} | ${rest(16)}`, loud: 0.6 },
@@ -80,7 +80,7 @@ export const theme: Theme = {
             { by: 'blip', line: `${rest(16)} | ${SALUTE}`, loud: 1.05 },
             { by: 'chimes', line: `${rest(24)} | D6*7 .`, loud: 0.4, pan: 0.3 },
           ],
-          body: then([
+          body: andThen([
             { by: 'reese', line: `${SECOND} | ${rest(16)} | ${THIRD} | ${rest(16)} | ${rest(64)} | ${STEP} | ${rest(16)}`, loud: 0.6 },
             { by: 'brassy', line: `${up(SECOND)} | ${rest(16)} | ${up(THIRD)} | ${rest(16)} | ${rest(64)} | ${up(STEP)} | ${rest(16)}`, loud: 0.5, pan: 0.15 },
             { by: 'boom', line: `${tread} | ${rest(16)} | ${tread} | ${rest(16)} | ${again('X . . . . . . . |', 8)} ${tread} | ${rest(16)}`, loud: 0.62 },
@@ -124,7 +124,7 @@ export const theme: Theme = {
             { by: 'war', line: `${tread} | ${rest(16)}`, loud: 0.85 },
             { by: 'recorder', line: `${rest(16)} | ${by(SALUTE)}`, loud: 0.85, pan: 0.05 },
           ],
-          body: then([
+          body: andThen([
             { by: 'gamba', line: by(`${SECOND.replace(/Bb1/g, 'Bb2').replace('D2*2! F2*2 | G2', 'D3*2! F3*2 | G3')} | ${rest(16)} | ${THIRD} | ${rest(16)} | D2*8 | Bb2*8 | C3*8 | F2*8 | G2*8 | D2*8 | A2*8 | D2*7 . | ${STEP} | ${rest(16)}`), loud: 0.72, pan: -0.15 },
             { by: 'men', line: `${up(SECOND)} | ${rest(16)} | ${up(THIRD)} | ${rest(16)} | ${rest(64)} | ${up(STEP)} | ${rest(16)}`, loud: 0.56, pan: 0.15 },
             { by: 'bassoon', line: `${by(shift(SECOND, 12))} | ${rest(16)} | ${by(THIRD)} | ${rest(16)} | ${rest(64)} | ${by(STEP)} | ${rest(16)}`, loud: 0.5, pan: 0.3 },

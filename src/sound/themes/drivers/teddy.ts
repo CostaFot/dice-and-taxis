@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { comp, rest, shift, slow, then } from '../write.ts';
+import { andThen, comp, rest, shift, slow } from '../write.ts';
 
 /** In, and out. */
 const breathe = 'F3+A3+C4+E4*8, | G3+Bb3+D4+F4*8,';
@@ -25,7 +25,7 @@ export const theme: Theme = {
             { by: 'upright', line: 'F2*8 C3*7 . | C2*8 G2*7 .', loud: 0.7 },
             { by: 'piano', line: `${rest(16)} | ${rest(10)} F5' D5' A5' F5' D5' Bb4'`, loud: 0.5, pan: 0.3 },
           ],
-          body: then([
+          body: andThen([
             // Four times faster than him, then twice, then the same.
             { by: 'musette', line: slow(breathe, 2), loud: 0.72 },
             { by: 'piano', line: `${hurry} | A4' C5' E5' C5' A4' C5' G5' E5' C5' E5' A5'*2 G5'*2 E5'*2 | F5*2 D5*2 A5*2 F5*2 D5*2 Bb4*2 F5*2 D5*2 | C5*2, E5*2, G5*2, E5*2, C5*3, E5*3, C5*2, | D5*4, F5*4, A5*4, F5*4, | E5*4, C5*4, G5*4, E5*4, | F5*8, D5*8, | E5*8, C5*8, | D5+F5*16, | C5+E5*16, | D5+F5*16, | ${rest(32)}`.replace(/'\*2/g, '*2'), loud: 0.46, pan: 0.3 },
@@ -92,7 +92,7 @@ export const theme: Theme = {
             { by: 'gamba', line: by('F2*15, . | C3*15, .'), loud: 0.55, pan: 0.15 },
             { by: 'recorder', line: by(`${rest(16)} | ${rest(8)} D5' F5' A5' F5' G5' F5' D5' F5'`), loud: 0.48, pan: -0.35 },
           ],
-          body: then([
+          body: andThen([
             { by: 'humming', line: by(slow(breathe, 2)), loud: 0.82 },
             { by: 'gamba', line: by('F2*15, . | C3*15, .'), loud: 0.46, pan: 0.15 },
             { by: 'recorder', line: by(`E5' G5' A5' G5' E5' G5' C6' A5' G5' A5' E5' G5' C5' E5' G5' A5' | F5' A5' Bb5' A5' F5' D5' F5' A5' D6' Bb5' A5' F5' G5' F5' D5' F5' | E5' . G5' . A5' . G5' . E5*2, C5*2, E5*2, G5*2, | F5*2, D5*2, F5*2, A5*2, G5*4, F5*4, | E5*4, C5*4, G5*4, E5*4, | F5*6, D5*2, F5*8, | E5*8, C5*8, | D5*16, | C5*16, | ${rest(16)} | ${rest(32)}`), loud: 0.5, pan: -0.35 },

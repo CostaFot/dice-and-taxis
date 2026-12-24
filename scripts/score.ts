@@ -108,6 +108,30 @@ export function relay(motif: string, music: Arrangement): Found[] {
   return found;
 }
 
+/** How many notes in a row two tunes have in common, wherever they start: up by this, down by that, and about as quickly. */
+export function alike(one: Theme, two: Theme): number {
+  const read = ({ motif, cities }: Theme) => {
+    const { step } = (Object.values(cities)[0] as { band: () => Arrangement }).band();
+    const tune = tuneOf(readLine(motif).notes);
+    return tune.slice(1).map(({ at, note }, i) => ({ up: note - (tune[i] as Tone).note, wait: (at - (tune[i] as Tone).at) * step }));
+  };
+  const [a, b] = [read(one), read(two)];
+  let most = 0;
+  a.forEach((_, i) => {
+    b.forEach((_, j) => {
+      const first = Math.log((a[i] as { wait: number }).wait / (b[j] as { wait: number }).wait);
+      let n = 0;
+      for (; i + n < a.length && j + n < b.length; n++) {
+        const [x, y] = [a[i + n], b[j + n]] as [{ up: number; wait: number }, { up: number; wait: number }];
+        // One of them can be faster than the other, as long as it's faster all the way along.
+        if (x.up !== y.up || Math.abs(Math.log(x.wait / y.wait) - first) > 0.3) break;
+      }
+      most = Math.max(most, n);
+    });
+  });
+  return most && most + 1;
+}
+
 /** Notes a semitone apart, for longer than anybody could have meant. In a low voice, even a tone's a lot. */
 export function clashes(music: Arrangement): { place: Where; at: number; what: string; steps: number }[] {
   const found: { place: Where; at: number; what: string; steps: number }[] = [];

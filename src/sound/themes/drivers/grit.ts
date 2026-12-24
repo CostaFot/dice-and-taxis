@@ -41,11 +41,11 @@ export const theme: Theme = {
             { by: 'stomp', line: `${rest(66)} | ${again(`${tread} |`, 15)} ${rest(24)}`, loud: 0.42 },
           ],
           close: [
-            { by: 'cello', line: hold('D2+D3', 5), loud: 0.75, pan: -0.15 },
-            { by: 'bassoon', line: hold('D3', 5), loud: 0.45, pan: 0.2 },
-            { by: 'harmonica', line: `A4*4 C5*2 | G4*6 | F4*4 G4*2 | ${rest(12)}`, loud: 0.8, pan: 0.05 },
+            { by: 'cello', line: hold('D2+D3', 4), loud: 0.75, pan: -0.15 },
+            { by: 'bassoon', line: hold('D3', 4), loud: 0.45, pan: 0.2 },
+            { by: 'harmonica', line: `A4*4 C5*2 | G4*6 | F4*4 G4*2 | ${rest(6)}`, loud: 0.8, pan: 0.05 },
             // One of the pigeons is still here.
-            { by: 'pizz', line: `${rest(24)} | . . . A5*3'`, loud: 0.85, pan: 0.35 },
+            { by: 'pizz', line: `${rest(18)} | . . . A5*3'`, loud: 0.85, pan: 0.35 },
           ],
         };
       },
@@ -75,10 +75,10 @@ export const theme: Theme = {
             { by: 'boom', line: `${rest(66)} | ${again(`${tread} |`, 15)} ${rest(12)}`, loud: 0.5 },
           ],
           close: [
-            { by: 'reese', line: hold('D2', 5), loud: 0.62 },
-            { by: 'acid', line: hold('D3', 5), loud: 0.34, pan: 0.15 },
-            { by: 'lead', line: `A4*4 C5*2 | G4*6 | F4*4 G4*2 | ${rest(12)}`, loud: 0.6, pan: -0.05 },
-            { by: 'blip', line: `${rest(24)} | . . . A5*3'`, loud: 0.8, pan: 0.35 },
+            { by: 'reese', line: hold('D2', 4), loud: 0.62 },
+            { by: 'acid', line: hold('D3', 4), loud: 0.34, pan: 0.15 },
+            { by: 'lead', line: `A4*4 C5*2 | G4*6 | F4*4 G4*2 | ${rest(6)}`, loud: 0.6, pan: -0.05 },
+            { by: 'blip', line: `${rest(18)} | . . . A5*3'`, loud: 0.8, pan: 0.35 },
           ],
         };
       },
@@ -107,10 +107,10 @@ export const theme: Theme = {
             { by: 'war', line: `${rest(60)} | ${again(`${tread} |`, 14)} ${rest(12)}`, loud: 0.34 },
           ],
           close: [
-            { by: 'hurdy', line: hold('D3', 5), loud: 0.62, pan: -0.15 },
-            { by: 'men', line: hold('D3', 5), loud: 0.45, pan: 0.15 },
-            { by: 'crumhorn', line: `A4*4 C5*2 | G4*6 | F4*4 G4*2 | ${rest(12)}`, loud: 0.8, pan: 0.05 },
-            { by: 'whistle', line: `${rest(24)} | . . . A5*3'`, loud: 0.62, pan: 0.35 },
+            { by: 'hurdy', line: hold('D3', 4), loud: 0.62, pan: -0.15 },
+            { by: 'men', line: hold('D3', 4), loud: 0.45, pan: 0.15 },
+            { by: 'crumhorn', line: `A4*4 C5*2 | G4*6 | F4*4 G4*2 | ${rest(6)}`, loud: 0.8, pan: 0.05 },
+            { by: 'whistle', line: `${rest(18)} | . . . A5*3'`, loud: 0.62, pan: 0.35 },
           ],
         };
       },

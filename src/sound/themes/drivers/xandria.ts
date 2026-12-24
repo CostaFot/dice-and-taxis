@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, comp, rest, shift, then } from '../write.ts';
+import { andThen, again, comp, rest, shift } from '../write.ts';
 
 /** Every leap's off the same rock. */
 const CHARGE = 'D4! A4*5! | D4! B4*5! | D4! D5*3! E5*2! | A4*6!';
@@ -36,7 +36,7 @@ export const theme: Theme = {
             { by: 'timpani', line: again(`${drums} |`, 4), loud: 0.75 },
             { by: 'crash', line: `X ${rest(23)}`, loud: 0.3 },
           ],
-          body: then([
+          body: andThen([
             { by: 'horn', line: `${CHARGE} | ${BANNER} | ${rest(48)} | ${CHARGE} | ${VICTORY}`, loud: 0.8, pan: -0.15 },
             { by: 'trumpet', line: `${rest(24)} | ${BANNER} | ${rest(48)} | ${CHARGE} | ${VICTORY}`, loud: 0.5, pan: 0.2 },
             { by: 'strings', line: `${rest(48)} | ${PLAIN} | ${sky('D G D A D G A D')}`, loud: 0.62 },
@@ -118,7 +118,7 @@ export const theme: Theme = {
             { by: 'hurdy', line: by('D3+A3*24'), loud: 0.27, pan: 0.35 },
             { by: 'war', line: again(`${drums} |`, 4), loud: 0.85 },
           ],
-          body: then([
+          body: andThen([
             { by: 'shawm', line: by(`${CHARGE} | ${BANNER} | ${rest(48)} | ${CHARGE} | ${VICTORY}`), loud: 0.66, pan: -0.2 },
             { by: 'women', line: by(`${rest(24)} | ${BANNER} | ${PLAIN} | ${CHARGE} | ${VICTORY}`), loud: 0.56, pan: 0.2 },
             { by: 'men', line: `${wall('D5 G D A D G Bm A')} ${wall('G Bm Em D G G D A')} ${wall('D5 G D A D G A D')}`, loud: 0.5 },

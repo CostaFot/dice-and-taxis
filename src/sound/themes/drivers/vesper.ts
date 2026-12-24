@@ -41,7 +41,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A ballroom on the ninetieth floor with the lights set to somebody’s old settings. It holds the door for you, and it doesn’t appear on the camera.',
+      how: 'A harpsichord in a ballroom on the ninetieth floor, with everything under it turned down very low. It holds the door for you, and it doesn’t appear on the camera.',
       band: () => {
         const sway = (chords: string) => comp(chords, 'x*4 x*2, |', { mid: 'B3', size: 4 });
         const low = (notes: string) => notes.split(' ').map((note) => `${note}*4 . .`).join(' | ');
@@ -50,13 +50,13 @@ export const theme: Theme = {
           bar: 6,
           beat: 2,
           open: [
-            { by: 'rhodes', line: out, loud: 1.05, pan: -0.1 },
+            { by: 'spinet', line: out, loud: 1.05, pan: -0.1 },
             { by: 'glassy', line: 'D4+G#4*6 | C4+E4*6 | B3+F4*6 | A3+C4+D4*6', loud: 0.42 },
             { by: 'sub', line: low('E2 A1 G1 F1'), loud: 0.6 },
             { by: 'snap', line: '. . x . x .', loud: 0.35, pan: 0.2 },
           ],
           body: [
-            { by: 'rhodes', line: `${back} | ${out} | ${rest(48)} | ${out} | ${back}`, loud: 0.8, pan: -0.1 },
+            { by: 'spinet', line: `${back} | ${out} | ${rest(48)} | ${out} | ${back}`, loud: 0.8, pan: -0.1 },
             // Whoever he used to dance this with.
             { by: 'oohs', line: `${rest(48)} | C5*4 B4*2 | A4*4~ G4*2 | F4*3 E4 D4*2 | E4*6~ | F4*4 G4*2 | A4*3 C5 B4*2 | A4*2 G#4*2 F#4*2 | G#4*6 | ${rest(24)} | A4*6 | E4*6 | D4*6 | C4*6`, loud: 0.6, pan: 0.15 },
             { by: 'glassy', line: `${sway('Dm6 Am7 E7 Am7 E7 Am G7 F6 Am7 Dm7 G7 Cmaj7 F6 Dm7 B7 E7 E7 Am G7 F6 Dm6 Am7 E7 Am7')}`, loud: 0.34 },
@@ -66,7 +66,7 @@ export const theme: Theme = {
             { by: 'boom', line: 'x . . . . . | x . . . . x', loud: 0.42 },
           ],
           close: [
-            { by: 'rhodes', line: 'B4*2 A4*2 G4 D4 | F4*6 | E4*6', loud: 1, pan: -0.1 },
+            { by: 'spinet', line: 'B4*2 A4*2 G4 D4 | F4*6 | E4*6', loud: 1, pan: -0.1 },
             { by: 'glassy', line: 'B3+F4*6 | B3+D4+G#4*6 | A3+C4+E4+B4*6', loud: 0.42 },
             { by: 'sub', line: 'G1*4 . . | E2*4 . . | A1*6', loud: 0.6 },
           ],

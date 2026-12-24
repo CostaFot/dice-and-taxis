@@ -16,7 +16,7 @@ export const theme: Theme = {
   idea: 'Slow, correct and beautifully turned out, with a spring in its step that it’s trying to hide.',
   cities: {
     normal: {
-      how: 'A cello in black gloves and a small organ. It’s the double bass that keeps nearly skipping, and it looks straight ahead every time.',
+      how: 'A chapel organ and some viols in black gloves. It’s the double bass that keeps nearly skipping, and it looks straight ahead every time.',
       band: () => {
         const slow = (chords: string) => comp(chords, 'x*7, . |', { mid: 'A3', size: 3 });
         const tread = (chords: string) => comp(chords, "b*2' . . f*2' . . |", { low: 'D2' });
@@ -27,23 +27,23 @@ export const theme: Theme = {
           bar: 8,
           beat: 2,
           open: [
-            { by: 'cello', line: PROCESSION, loud: 1.1, pan: -0.05 },
-            { by: 'organ', line: slow('Dm Asus4 F/A D'), loud: 0.42 },
+            { by: 'organ', line: PROCESSION, loud: 1, pan: -0.05 },
+            { by: 'viols', line: slow('Dm Asus4 F/A D'), loud: 0.42, pan: -0.3 },
             { by: 'pizz', line: tread('Dm A F D').replace(/\. \. \|(?=[^|]*$)/, "D3' D3' |"), loud: 0.75, pan: 0.25 },
             { by: 'tubular', line: `D4*8, | ${rest(24)}`, loud: 0.36, pan: 0.4 },
           ],
           body: [
-            { by: 'cello', line: `${REGRETS} | ${RESPECTS} | ${rest(64)} | ${PROCESSION} | ${RESPECTS}`, loud: 0.82, pan: -0.05 },
+            { by: 'organ', line: `${REGRETS} | ${RESPECTS} | ${rest(64)} | ${PROCESSION} | ${RESPECTS}`, loud: 0.75, pan: -0.05 },
             { by: 'clarinet', line: `${rest(64)} | ${SKIP} | ${AHEM} | ${rest(64)}`, loud: 0.62, pan: -0.2 },
-            { by: 'organ', line: `${slow('Bb A7 Gm A7 Dm Gm A7 Dm')} ${rest(48)} | ${slow('D7 E7')} ${slow('Dm Asus4 F/A Bb Dm Gm A7 D')}`, loud: 0.36 },
+            { by: 'viols', line: `${slow('Bb A7 Gm A7 Dm Gm A7 Dm')} ${rest(48)} | ${slow('D7 E7')} ${slow('Dm Asus4 F/A Bb Dm Gm A7 D')}`, loud: 0.36, pan: -0.3 },
             { by: 'pizz', line: `${tread('Bb A7')} ${nearly('Gm A7')} ${tread('Dm Gm')} ${nearly('A7 Dm')} ${skipping('F Bb F C7 F Bb')} D3*2' . . . . . . | E2*2' . . . . . . | ${tread('Dm A F')} ${nearly('Bb')} ${tread('Dm Gm A7')} ${nearly('D')}`, loud: 0.6, pan: 0.25 },
             { by: 'brush', line: `${rest(64)} | ${again("x . X' x x . X' x |", 6)} ${rest(80)}`, loud: 0.34, pan: 0.15 },
-            { by: 'viols', line: `${rest(128)} | A3+D4*7, . | A3+D4*7, . | C4+F4*7, . | D4+F4*7, . | A3+D4*7, . | Bb3+D4*7, . | G3+C#4*7, . | F#3+A3*7, .`, loud: 0.36, pan: -0.35 },
+            { by: 'cello', line: `${rest(128)} | A3*7, . | D4*7, . | C4*7, . | D4*4, F4*4, | A3*7, . | Bb3*4, D4*4, | C#4*7, . | A3*7, .`, loud: 0.5, pan: 0.1 },
             { by: 'tubular', line: `${rest(128)} | D4*8, | ${rest(56)}`, loud: 0.27, pan: 0.4 },
           ],
           close: [
-            { by: 'cello', line: "A4*3 F4' E4*3 C#4' | D4*8", loud: 1.05, pan: -0.05 },
-            { by: 'organ', line: 'G3+C#4*7, . | F#3+A3+D4*8,', loud: 0.45 },
+            { by: 'organ', line: "A4*3 F4' E4*3 C#4' | D4*8", loud: 1, pan: -0.05 },
+            { by: 'viols', line: 'G3+C#4*7, . | F#3+A3+D4*8,', loud: 0.45, pan: -0.3 },
             { by: 'pizz', line: "A2*2' . . A2*2' . A2' | D2*2' . . . D3' D3' D3'", loud: 0.72, pan: 0.25 },
           ],
         };

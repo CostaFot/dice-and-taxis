@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, comp, rest, shift, then } from '../write.ts';
+import { andThen, again, comp, rest, shift } from '../write.ts';
 
 /** The whole thing, which hardly ever happens. */
 const all = 'A4 C5 B4*2 G4*2 E5*2 | D5*3 B4 C5*4 | A4 C5 B4*2 G4*2 A4*2 | G4*8';
@@ -30,7 +30,7 @@ export const theme: Theme = {
             { by: 'felt', line: `F2+C4+E4*8, | ${rest(8)} | F2+C4+E4*8, | ${rest(8)}`, loud: 0.55, pan: 0.25 },
             { by: 'fingers', line: `F2*4 C3*3 . | F2*3 . . . . . | F2*4 C3*3 . | E2*3 . . . . .`, loud: 0.6 },
           ],
-          body: then([
+          body: andThen([
             { by: 'twang', line: `${most} | ${hardly} | ${rest(16)} | ${all} | ${rest(16)} | ${some}`, loud: 0.85, pan: -0.15 },
             { by: 'felt', line: `F2+C4+E4*8, | ${rest(8)} | F2+C4+E4*8, | ${rest(8)} | ${under('Am7 G6')} ${under('Fmaj7')} ${comp('G6', 'b3*3, 2,', { mid: 'C4', low: 'F2' })} ${comp('C', 'b1*2, 2*2, |', { mid: 'C4', low: 'F2' })} ${under('Fmaj7 C')} ${under('Fmaj7 Am7')} F2+C4+E4*8, | ${rest(8)}`, loud: 0.42, pan: 0.25 },
             { by: 'fingers', line: `F2*4 C3*3 . | F2*3 . . E2 . . | F2*4 C3*3 . | D2*3 . . . . . | A2*4 E3*3 . | G2*4 D3*2 E2*2 | F2*4 C3*4 | G2*4 D3*3 G2 | F2*4 C3*3 G2 | C3*6 G2*2 | F2*4 C3*3 . | A2*4 G2*3 . | F2*4 C3*3 . | F2*3 . . . . .`, loud: 0.55 },
@@ -98,7 +98,7 @@ export const theme: Theme = {
             { by: 'lute', line: `${some} | ${most}`, loud: 1.1, pan: -0.1 },
             { by: 'gamba', line: 'F2*8, | F2*5, . . . | F2*8, | E2*5, . . .', loud: 0.55, pan: 0.15 },
           ],
-          body: then([
+          body: andThen([
             { by: 'lute', line: `${hardly} | ${most} | A2*8, | E3 B3 E4 G4*2, . . . | ${all} | ${hardly} | ${rest(16)}`, loud: 0.9, pan: -0.1 },
             { by: 'gamba', line: 'F2*8, | F2*5, . . . | F2*8, | D2*5, . . . | A2*8, | E2*8, | F2*8, | G2*8, | F2*8, | C3*8, | F2*8, | F2*5, . . . | D2*8, | E2*8,', loud: 0.48, pan: 0.15 },
             { by: 'viols', line: `${rest(48)} | A3+C4+E4*8, | G3+B3+D4*4, G3+C4+E4*4, | F3+A3+C4*4, A3+C4+F4*4, | G3+C4+E4*8, | ${rest(32)}`, loud: 0.5 },

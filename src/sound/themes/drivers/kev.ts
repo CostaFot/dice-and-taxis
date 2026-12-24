@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, comp, rest, shift, slow, then } from '../write.ts';
+import { andThen, again, comp, rest, shift, slow } from '../write.ts';
 
 /** Everything he's got, all at once. Then somebody walks in. */
 const swagger = "E4'! E4' G4 . B4'! E5'! D5 B4' | Bb4'! E4'! . . . . . .";
@@ -37,7 +37,7 @@ export const theme: Theme = {
             { by: 'snare', line: '. . X . . . X x | X X . . . . . .', loud: 0.7, pan: 0.05 },
             { by: 'tss', line: 'x x x x x x x x | X . . . . . . .', loud: 0.4, pan: 0.25 },
           ],
-          body: then([
+          body: andThen([
             // Four goes at it. In the middle he gets most of the way through her tune before he notices.
             { by: 'sax', line: `${swagger} | ${shift(swagger, 5)} | E5'! . E5' D5' . B4'! G4' E4' | A4'! . A4' G4' . E4'! D4' E4' | E5'! . G5' E5' . D5'! B4' G4' | A4'! Bb4'! B4*4 . . | ${rest(16)} | . . . . B3'! D4'! E4*2! | ${rest(8)} | ${swagger} | ${shift(swagger, 5)}`, loud: 0.85, pan: 0.1 },
             { by: 'twang', line: `${swagger} | ${shift(swagger, 5)} | ${comp('E7#9 A7 E7#9 B7#9', "x'! . . x' . x'! . . |", { mid: 'B3' })} ${rest(24)} | ${rest(8)} | ${swagger} | ${shift(swagger, 5)}`, loud: 0.72, pan: -0.35 },
@@ -91,7 +91,7 @@ export const theme: Theme = {
             { by: 'clap', line: '. . . . X . . . . . . . X . . x | X . X . . . . . . . . . . . . .', loud: 0.6 },
             { by: 'chip', line: 'x . x x . x x . x . x x . x x x | ' + rest(16), loud: 0.4, pan: 0.35 },
           ],
-          body: then([
+          body: andThen([
             { by: 'stab', line: `${big} | ${shift(big, 5)} | ${again("E3+G3+D4*2'! . . . E3+G3+D4' . . . . E3+G3+D4*2'! . . . . | ", 4)} ${rest(32)} | ${big} | ${shift(big, 5)}`, loud: 0.8, pan: 0.05 },
             { by: 'acid', line: `${shift(big, 12)} | ${shift(big, 17)} | E4' . E4' G4' . E4' . D4' E4' . B3' . D4' . E4' . | A4' . A4' G4' . E4' . D4' E4' . B3' . D4' . E4' . | E4' . E4' G4' . E4' . D4' E4' . B4' . D5' . E5' . | Bb4' . A4' G4' . E4' . D4' B3' . . . . . . . | ${rest(32)} | ${shift(big, 12)} | ${shift(big, 17)}`, loud: 0.5, pan: -0.3 },
             { by: 'robots', line: `${small} | ${small} | ${rest(64)} | ${slow(hers, 2)} | ${small} | ${small}`, loud: 0.72 },
@@ -140,7 +140,7 @@ export const theme: Theme = {
             { by: 'hums', line: manners, loud: 0.9 },
             { by: 'hurdy', line: 'E3+B3*7 . | E3+B3*2 . . . . . .', loud: 0.5, pan: 0.1 },
           ],
-          body: then([
+          body: andThen([
             { by: 'shawm', line: `${swagger} | ${shift(swagger, 5)} | ${rest(16)} | E5'! . G5' E5' . D5'! B4' G4' | A4'! Bb4'! B4*4 . . | ${rest(32)} | ${swagger} | ${shift(swagger, 5)}`, loud: 0.8, pan: -0.2 },
             { by: 'crumhorn', line: `${shift(swagger, -12)} | ${shift(swagger, -7)} | E4'! . E4' D4' . B3'! G3' E3' | A3'! . A3' G3' . E3'! D3' E3' | E3*3' . . D3*3' | B3'! Bb3'! B3*4 . . | ${rest(24)} | . . . . B3'! D4'! E4*2! | ${shift(swagger, -12)} | ${shift(swagger, -7)}`, loud: 0.72, pan: 0.25 },
             { by: 'hums', line: `${manners} | ${manners} | ${rest(32)} | ${hers} | ${rest(16)} | ${manners} | ${manners}`, loud: 0.78 },

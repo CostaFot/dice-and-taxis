@@ -94,7 +94,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'One string of a lute and a quill. Three monks breathe in when it stops, hold it for longer than they’d like, and give you a single vowel.',
+      how: 'One key of a spinet and a quill. Three monks breathe in when it stops, hold it for longer than they’d like, and give you a single vowel.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         return {
@@ -102,13 +102,13 @@ export const theme: Theme = {
           bar: 1,
           beat: 2,
           open: [
-            { by: 'lute', line: by(paper(7, 9, rest(8))), loud: 1.1 },
+            { by: 'spinet', line: by(paper(7, 9, rest(8))), loud: 1.1 },
             { by: 'claves', line: `${"x . ".repeat(7)}${rest(17)}`, loud: 0.24, pan: 0.2 },
             { by: 'men', line: by(`${rest(23)} G3+G4*8`), loud: 0.85 },
             { by: 'gamba', line: by(`D3*14, ${rest(17)}`), loud: 0.42, pan: -0.25 },
           ],
           body: [
-            { by: 'lute', line: by(PAGES.map(([ticks, wait, mark]) => paper(ticks, wait, rest(mark.split(' ').reduce((sum, note) => sum + Number(note.split('*')[1]), 0)))).join(' ')), loud: 0.9 },
+            { by: 'spinet', line: by(PAGES.map(([ticks, wait, mark]) => paper(ticks, wait, rest(mark.split(' ').reduce((sum, note) => sum + Number(note.split('*')[1]), 0)))).join(' ')), loud: 0.9 },
             { by: 'claves', line: under((ticks) => 'x . '.repeat(ticks).trim()), loud: 0.17, pan: 0.2 },
             { by: 'men', line: by(PAGES.map(([ticks, wait, mark]) => `${rest(ticks * 2 + wait)} ${mark.split(' ').map((note) => { const [name, length] = note.split('*'); return `${shift(name as string, -12)}+${name}*${length}`; }).join(' ')}`).join(' ')), loud: 0.46 },
             { by: 'gamba', line: by(under(long(['D3', 'C3', 'Bb2', 'G2', 'A2'])).replace(/\*(\d+)(?= [A-G]| \.|$)/g, '*$1')), loud: 0.42, pan: -0.25 },
@@ -116,7 +116,7 @@ export const theme: Theme = {
             { by: 'pen', line: under((ticks) => `${rest(ticks * 2 - 6)} x x x . X .`), loud: 0.55, pan: 0.4 },
           ],
           close: [
-            { by: 'lute', line: by(paper(5, 9, rest(10))), loud: 1.1 },
+            { by: 'spinet', line: by(paper(5, 9, rest(10))), loud: 1.1 },
             { by: 'claves', line: `${"x . ".repeat(5)}${rest(19)}`, loud: 0.24, pan: 0.2 },
             { by: 'gamba', line: by(`D3*10, ${rest(19)}`), loud: 0.42, pan: -0.25 },
             { by: 'men', line: by(`${rest(19)} E3+E4*10`), loud: 0.85 },

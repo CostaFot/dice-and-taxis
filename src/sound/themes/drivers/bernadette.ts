@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, rest, shift, then } from '../write.ts';
+import { andThen, again, rest, shift } from '../write.ts';
 
 /** One note for each number, all the way to ten. */
 const ten = 'D4*2 E4*2 F#4*2 A4*2 B4*2 A4*2 F#4*2 E4*2 D4*4';
@@ -23,7 +23,7 @@ export const theme: Theme = {
             { by: 'felt', line: ten, loud: 1.05, pan: -0.1 },
             { by: 'cello', line: 'D3*8, A2*8, D3*4,', loud: 0.55, pan: 0.2 },
           ],
-          body: then([
+          body: andThen([
             // Ten, ten, seven, what happened then, a breath, and from the top.
             { by: 'felt', line: `${ten} ${nearly} ${seven} ${rest(14)} ${rest(12)} ${ten} ${ten}`, loud: 0.85, pan: -0.1 },
             { by: 'cello', line: `${rest(20)} A3*6, B3*6, C#4*4, A3*4, F#3*4, G3*4, A3*6, ${rest(26)} D3*8, G3*8, F#3*4, B3*6, G3*6, A3*4, F#3*4,`, loud: 0.6, pan: 0.2 },
@@ -59,7 +59,7 @@ export const theme: Theme = {
           { by: 'glassy', line: 'D3+A3+E4*20', loud: 0.45 },
           { by: 'chimes', line: `D6*2, ${rest(18)}`, loud: 0.28, pan: 0.4 },
         ],
-        body: then([
+        body: andThen([
           { by: 'rhodes', line: `${ten} ${nearly} ${seven} ${rest(26)} ${ten} ${ten}`, loud: 0.82, pan: -0.1 },
           { by: 'glassy', line: `D3+A3+E4*20 G3+B3+F#4*12 A3+C#4+E4*8 G3+B3+D4*14 ${rest(14)} D3+A3+E4*12 D3+A3+F#4*20 G3+B3+F#4*12 D3+A3+F#4*8`, loud: 0.4 },
           { by: 'chimes', line: `D6*2, ${rest(18)} D6*2, ${rest(18)} D6*2, ${rest(12)} ${rest(26)} D6*2, ${rest(18)} D6*2, ${rest(18)}`, loud: 0.24, pan: 0.4 },
@@ -94,7 +94,7 @@ export const theme: Theme = {
           { by: 'women', line: ten, loud: 1.05 },
           { by: 'harp', line: 'D3*8 A2*8 D3*4', loud: 0.55, pan: 0.3 },
         ],
-        body: then([
+        body: andThen([
           { by: 'women', line: `${ten} ${rest(20)} ${seven} ${rest(26)} ${ten} ${rest(20)}`, loud: 0.85 },
           { by: 'tenor', line: `${rest(20)} ${nearly} ${rest(40)} ${rest(20)} ${ten}`, loud: 0.8, pan: -0.15 },
           { by: 'harp', line: `D3 A3 D4 A3 F#3 A3 D4 A3 G2 D3 G3 D3 B2 D3 G3 D3 D3 A3 D4 A3 B2 F#3 B3 F#3 B2 F#3 G2 D3 G3 D3 G2 D3 A2 E3 A3 E3 C#3 E3 A3 E3 ${rest(40)} D3 A3 D4 A3 F#3 A3 D4 A3 G2 D3 G3 D3 B2 D3 G3 D3 D3 A3 D4 A3 B2 F#3 B3 F#3 B2 F#3 G2 D3 G3 D3 G2 D3 A2 E3 A3 E3 D3*4`, loud: 0.42, pan: 0.3 },

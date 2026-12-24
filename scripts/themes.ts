@@ -2,12 +2,13 @@ import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createServer } from 'vite';
+import { DRIVERS } from '../src/content/drivers.ts';
 import { VOLUMES } from '../src/sound/themes/volumes.ts';
 import type { CityId, Theme } from '../src/sound/themes/theme.ts';
 import { readSection } from '../src/sound/themes/theme.ts';
 import { browser } from './browser.ts';
 import type { Heard } from './playback.ts';
-import { clashes, hunt, picture, relay, slips } from './score.ts';
+import { alike, clashes, hunt, picture, relay, slips } from './score.ts';
 
 /**
  * Goes through the drivers' themes on paper, then plays each one into a file and measures it.
@@ -18,6 +19,7 @@ import { clashes, hunt, picture, relay, slips } from './score.ts';
  * npm run themes -- --paper               doesn't play them
  * npm run themes -- --save=folder         keeps what it played, as WAVs, with a picture of each
  * npm run themes -- --seconds=90          a longer ride. It's 60 usually
+ * npm run themes -- --list                only writes `docs/themes.md`, which says what each one's about
  *
  * Playing them also works out how far to turn each one up or down so that they're all as loud as each
  * other, and writes it in `src/sound/themes/volumes.ts`.
@@ -28,15 +30,37 @@ const folder = flag('save');
 const seconds = Number(flag('seconds') ?? 60);
 const only = flag('city') as CityId | undefined;
 const wanted = flags.filter((it) => !it.startsWith('--'));
-const paper = flags.includes('--paper');
+const list = flags.includes('--list');
+const paper = list || flags.includes('--paper');
 
 const FOLDER = 'src/sound/themes/drivers';
-const themes: Theme[] = [];
-for (const file of readdirSync(FOLDER)) {
-  const id = file.replace('.ts', '');
-  if (wanted.length === 0 || wanted.includes(id)) themes.push(((await import(pathToFileURL(join(FOLDER, file)).href)) as { theme: Theme }).theme);
-}
+const all: Theme[] = [];
+for (const file of readdirSync(FOLDER)) all.push(((await import(pathToFileURL(join(FOLDER, file)).href)) as { theme: Theme }).theme);
+const themes = all.filter(({ id }) => !list && (wanted.length === 0 || wanted.includes(id)));
 if (folder) mkdirSync(folder, { recursive: true });
+
+const PLACES: Record<CityId, string> = { normal: 'Normal City', future: 'Future City', fantasy: 'Fantasy City' };
+const nth = (id: string) => DRIVERS.findIndex((it) => it.id === id) + 1 || 999;
+const nameOf = (id: string) => DRIVERS.find((it) => it.id === id)?.name ?? id;
+
+/** What every tune's about, for people. It comes out of the same files as the music, so it can't be out of date. */
+function written(): string {
+  const about = [...all].sort((a, b) => nth(a.id) - nth(b.id)).map(({ id, motif, idea, cities }) =>
+    [`## ${nameOf(id)}`, idea, `\`${motif.replace(/\s+/g, ' ')}\``, (Object.entries(cities) as [CityId, { how: string }][]).map(([city, { how }]) => `- **${PLACES[city]}:** ${how}`).join('\n')].join('\n\n'),
+  );
+  return `${INTRO}\n\n${about.join('\n\n')}\n`;
+}
+
+const INTRO = `# Drivers’ themes
+
+Every driver has one tune, which is theirs, and every city has its own band. The driver owns the tune
+and the city changes its voice. This is what each tune is trying to say, how it goes, and what each
+city does with it.
+
+Written by \`npm run themes -- --list\` from the files in \`src/sound/themes/drivers\`, so change those
+and not this. The notation is in \`src/sound/band.ts\`.`;
+
+if (list || wanted.length === 0) writeFileSync('docs/themes.md', written());
 
 const server = paper ? null : await createServer({ server: { port: 0, hmr: false }, logLevel: 'warn' });
 await server?.listen();
@@ -50,6 +74,8 @@ const volumes: Record<string, number> = { ...VOLUMES };
 
 let bad = 0;
 for (const theme of themes) {
+  const close = all.filter(({ id }) => id !== theme.id).map((other) => [other.id, alike(theme, other)] as const).filter(([, notes]) => notes > 4);
+  if (close.length > 0) console.log(`\n${theme.id} has ${close.map(([id, notes]) => `${notes} notes in a row that go the same way as ${id}`).join(', and ')}`);
   for (const [city, { band }] of Object.entries(theme.cities) as [CityId, { band: () => import('../src/sound/themes/theme.ts').Arrangement }][]) {
     if (only && city !== only) continue;
     const music = band();

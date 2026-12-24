@@ -11,11 +11,13 @@ const PECKISH = "G4' G4' C5*2 . . . .";
 
 const climb = (rungs: number): string => `${RUNGS.slice(0, rungs).join(' ')} ${rungs === 7 ? TOP : ''}`.trim();
 /** Whoever turns up on this rung stays for the rest of it. */
-const from = (first: number, rungs: number, line: (rung: number) => string, top = ''): string =>
-  [...Array.from({ length: rungs }, (_, i) => (i < first ? rest(4) : line(i))), ...(rungs === 7 ? [top || rest(8)] : [])].join(' ');
+const from = (first: number, { rungs, since = 0 }: Go, line: (rung: number) => string, top = ''): string =>
+  [...Array.from({ length: rungs - since }, (_, i) => (i + since < first ? rest(4) : line(i + since))), ...(rungs === 7 ? [top || rest(8)] : [])].join(' ');
 
 interface Go {
+  /** How far up it gets, and where it starts, if it isn't the bottom. */
   rungs: number;
+  since?: number;
   /** Lunch, in bars of 8. */
   after: number;
 }
@@ -41,16 +43,17 @@ interface Seat {
 const crew = (seats: readonly Seat[], loud: number, section: (part: (go: Go) => string) => string): Part[] =>
   seats.map(({ by, on, up, loud: own, pan }) => ({
     by,
-    line: section((go) => `${shift(from(on, go.rungs, (rung) => RUNGS[rung] as string, TOP), up)} ${wait(go)}`),
+    line: section((go) => `${shift(from(on, go, (rung) => RUNGS[rung] as string, TOP), up)} ${wait(go)}`),
     loud: own * loud,
     pan,
   }));
 
 const FIRST: Go = { rungs: 7, after: 1.5 };
-const LAST: Go = { rungs: 7, after: 1.5 };
+/** You're nearly there, so he skips the small ones. */
+const LAST: Go = { rungs: 7, since: 3, after: 1.5 };
 const once = (go: Go) => (part: (it: Go) => string) => part(go);
 /** Under all that, louder every time. */
-const swell = (go: Go, line: (chord: string) => string, top: string): string => `{0.45>1} ${from(0, go.rungs, (rung) => line(CHORDS[rung] as string), top)} {1} ${wait(go)}`;
+const swell = (go: Go, line: (chord: string) => string, top: string): string => `{0.45>1} ${from(0, go, (rung) => line(CHORDS[rung] as string), top)} {1} ${wait(go)}`;
 
 export const theme: Theme = {
   id: 'burst',
@@ -68,7 +71,7 @@ export const theme: Theme = {
           { by: 'strings', on: 5, up: 0, loud: 0.5, pan: 0 },
         ];
         const oom = (chord: string) => comp(chord, "b*2' x' x'", { mid: 'C4', low: 'C2', size: 3 });
-        const roll = (go: Go) => `${from(1, go.rungs, (rung) => (rung > 3 ? 'X x X x' : 'X . x .'), 'X . . . . . . .')} ${wait(go)}`;
+        const roll = (go: Go) => `${from(1, go, (rung) => (rung > 3 ? 'X x X x' : 'X . x .'), 'X . . . . . . .')} ${wait(go)}`;
         return {
           step: 0.156,
           bar: 4,
@@ -92,8 +95,8 @@ export const theme: Theme = {
             ...crew(seats, 1.05, once(LAST)),
             { by: 'pub', line: swell(LAST, oom, 'C2+C3+G3+C4+E4*4! . . . .'), loud: 0.62, pan: -0.1 },
             { by: 'snare', line: roll(LAST), loud: 0.4 },
-            { by: 'crash', line: `${rest(28)} X ${rest(7)} ${wait(LAST)}`, loud: 0.42 },
-            { by: 'uke', line: `${rest(36)} . . . . . . G4' G4' C5*4'`, loud: 1.1, pan: 0.1 },
+            { by: 'crash', line: `${rest(16)} X ${rest(7)} ${wait(LAST)}`, loud: 0.42 },
+            { by: 'uke', line: `${rest(24)} . . . . . . G4' G4' C5*4'`, loud: 1.1, pan: 0.1 },
           ],
         };
       },
@@ -109,7 +112,7 @@ export const theme: Theme = {
           { by: 'blip', on: 5, up: 12, loud: 0.42, pan: 0.45 },
         ];
         const oom = (chord: string) => comp(chord, "b' b' o' b'", { low: 'C1' });
-        const roll = (go: Go) => `${from(1, go.rungs, (rung) => (rung > 4 ? 'X X X X' : rung > 2 ? 'X . X .' : 'X . . .'), 'X . . . . . . .')} ${wait(go)}`;
+        const roll = (go: Go) => `${from(1, go, (rung) => (rung > 4 ? 'X X X X' : rung > 2 ? 'X . X .' : 'X . . .'), 'X . . . . . . .')} ${wait(go)}`;
         return {
           step: 0.147,
           bar: 4,
@@ -119,7 +122,7 @@ export const theme: Theme = {
             { by: 'reese', line: swell(FIRST, oom, 'C1*6! . .'), loud: 0.5 },
             { by: 'punch', line: roll(FIRST), loud: 0.5 },
             { by: 'boom', line: `${rest(28)} X ${rest(7)} ${wait(FIRST)}`, loud: 0.9 },
-            { by: 'chip', line: `${from(3, 7, () => 'x x X x', 'X . . . . . . .')} ${wait(FIRST)}`, loud: 0.42, pan: 0.3 },
+            { by: 'chip', line: `${from(3, FIRST, () => 'x x X x', 'X . . . . . . .')} ${wait(FIRST)}`, loud: 0.42, pan: 0.3 },
             { by: 'bits', line: `${rest(36)} . . . . ${PECKISH}`, loud: 0.95, pan: 0.1 },
           ],
           body: [
@@ -127,7 +130,7 @@ export const theme: Theme = {
             { by: 'reese', line: all((go) => swell(go, oom, 'C1*6! . .')), loud: 0.4 },
             { by: 'punch', line: all(roll), loud: 0.4 },
             { by: 'boom', line: all((go) => `${go.rungs === 7 ? `${rest(28)} X ${rest(7)}` : rest(go.rungs * 4)} ${wait(go)}`), loud: 0.7 },
-            { by: 'chip', line: all((go) => `${from(3, go.rungs, () => 'x x X x', 'X . . . . . . .')} ${wait(go)}`), loud: 0.32, pan: 0.3 },
+            { by: 'chip', line: all((go) => `${from(3, go, () => 'x x X x', 'X . . . . . . .')} ${wait(go)}`), loud: 0.32, pan: 0.3 },
             { by: 'bits', line: all((go) => `${rest(steps(go) - go.after * 8)} ${eats(go)}`), loud: 0.8, pan: 0.1 },
             { by: 'rubber', line: all((go) => `${rest(steps(go) - go.after * 8)} ${shift(belly(go), -12)}`), loud: 0.6 },
           ],
@@ -135,8 +138,8 @@ export const theme: Theme = {
             ...crew(seats, 1.05, once(LAST)),
             { by: 'reese', line: swell(LAST, oom, 'C1*6! . .'), loud: 0.5 },
             { by: 'punch', line: roll(LAST), loud: 0.5 },
-            { by: 'boom', line: `${rest(28)} X ${rest(7)} ${wait(LAST)}`, loud: 0.9 },
-            { by: 'bits', line: `${rest(36)} . . . . . . G4' G4' C5*4'`, loud: 0.95, pan: 0.1 },
+            { by: 'boom', line: `${rest(16)} X ${rest(7)} ${wait(LAST)}`, loud: 0.9 },
+            { by: 'bits', line: `${rest(24)} . . . . . . G4' G4' C5*4'`, loud: 0.95, pan: 0.1 },
           ],
         };
       },
@@ -152,7 +155,7 @@ export const theme: Theme = {
           { by: 'handbell', on: 5, up: 0, loud: 0.45, pan: 0.45 },
         ];
         const oom = (chord: string) => comp(chord, 'x*4', { mid: 'G3', size: 3 });
-        const roll = (go: Go) => `${from(1, go.rungs, (rung) => (rung > 4 ? 'X X X X' : rung > 2 ? 'X . x x' : 'X . . .'), 'X . . . . . . .')} ${wait(go)}`;
+        const roll = (go: Go) => `${from(1, go, (rung) => (rung > 4 ? 'X X X X' : rung > 2 ? 'X . x x' : 'X . . .'), 'X . . . . . . .')} ${wait(go)}`;
         const by = -2;
         return {
           step: 0.167,
@@ -175,7 +178,7 @@ export const theme: Theme = {
             ...crew(seats.map((seat) => ({ ...seat, up: seat.up + by })), 1.05, once(LAST)),
             { by: 'men', line: shift(swell(LAST, oom, 'C3+G3+E4*7! .'), by), loud: 0.62 },
             { by: 'war', line: roll(LAST), loud: 0.62 },
-            { by: 'lute', line: shift(`${rest(36)} . . . . . . G4' G4' C5*4'`, by), loud: 1.1, pan: 0.1 },
+            { by: 'lute', line: shift(`${rest(24)} . . . . . . G4' G4' C5*4'`, by), loud: 1.1, pan: 0.1 },
           ],
         };
       },

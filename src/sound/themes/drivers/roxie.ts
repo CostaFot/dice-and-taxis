@@ -123,7 +123,7 @@ export const theme: Theme = {
             { by: 'shawm', line: by(`${shift(slam, 12)} | ${rest(12)}`), loud: 0.62, pan: 0.2 },
             { by: 'war', line: `${knock} | ${rest(12)}`, loud: 0.8 },
             { by: 'tabor', line: `${knock} | ${rest(12)}`, loud: 0.5 },
-            { by: 'whistle', line: by(`${rest(12)} | ${sorry}`), loud: 0.6, pan: 0.1 },
+            { by: 'whistle', line: by(`${rest(12)} | ${sorry}`), loud: 0.95, pan: 0.1 },
             { by: 'harp', line: by(`${rest(12)} | F2+C3+E3+A3*12,`), loud: 0.5, pan: 0.35 },
           ],
           body: [
@@ -131,7 +131,7 @@ export const theme: Theme = {
             { by: 'shawm', line: by(`${slams(shift(slam, 12))} | C5 Eb5 C5 G4*2 C5 Eb5 F5 Eb5 C5*3 | Eb5 F5 G5 F5*2 Eb5 C5 Eb5 C5 Bb4*3 | G5 F5 Eb5 Bb4*2 Eb5 G5 F5 Eb5 F5*3 | F5 Eb5 C5 A4*2 C5 F5*3 . . . | C5 Eb5 C5 G4*2 C5 Eb5 F5 Eb5 C5*3 | Eb5 F5 G5 Bb5*2 G5 F5 Eb5 F5 G5*3 | Ab5 G5 F5 Eb5*2 C5 Ab4 C5 Eb5 C5*3 | Bb4 C5 D5 F5*2 D5 Bb4*3 . . . | ${rest(96)}`), loud: 0.5, pan: 0.2 },
             { by: 'cittern', line: by(`${rest(96)} | ${jig('Cm Eb Eb F Cm Eb Ab Bb')} ${rest(96)}`), loud: 0.42, pan: 0.35 },
             { by: 'viol', line: by(`${rest(96)} | ${deep('C3 Eb3 Eb3 F2 C3 Eb3 Ab2 Bb2')} | C3*10, . . | F2*10, . . | A2*10, . . | F2*10, . . | C3*10, . . | E2*10, . . | F2*10, . . | G2*10, . .`), loud: 0.6 },
-            { by: 'whistle', line: by(`${sorries(sorry)} | ${rest(96)} | ${shift(HUMMED, 12)}`), loud: 0.45, pan: 0.1 },
+            { by: 'whistle', line: by(`${sorries(sorry)} | ${rest(96)} | ${shift(HUMMED, 12)}`), loud: 0.62, pan: 0.1 },
             { by: 'harp', line: by(`${DOORS.map((up) => `${rest(12)} | ${shift('F2+C3+E3+A3', up)}*12,`).join(' | ')} | ${rest(96)} | ${comp(MIDDLE, 'b, 1, 2, 3, 2, 1, b, 1, 2, 3, 2, 1, |', { mid: 'E4', low: 'E2' })}`.replace(/ \|$/, '')), loud: 0.42, pan: 0.35 },
             { by: 'war', line: `${again(`${knock} | ${rest(12)} |`, 4)} ${again('X . . . . . x . . . . . |', 8)} ${rest(96)}`, loud: 0.56 },
             { by: 'tabor', line: `${again(`${knock} | ${rest(12)} |`, 4)} ${again('X . x x . x X . x x x x |', 8)} ${rest(96)}`, loud: 0.38 },
@@ -140,7 +140,7 @@ export const theme: Theme = {
             { by: 'crumhorn', line: by(`${fifths(slam)} | ${rest(24)}`), loud: 0.8, pan: -0.25 },
             { by: 'shawm', line: by(`${shift(slam, 12)} | ${rest(24)}`), loud: 0.55, pan: 0.2 },
             { by: 'war', line: `${knock} | ${rest(24)}`, loud: 0.75 },
-            { by: 'whistle', line: by(`${rest(12)} | ${sorry} | G5*12,`), loud: 0.62, pan: 0.1 },
+            { by: 'whistle', line: by(`${rest(12)} | ${sorry} | G5*12,`), loud: 0.9, pan: 0.1 },
             { by: 'harp', line: by(`${rest(12)} | F2+C3+E3+A3*12, | C2+G2+E3+G3+C4+E4*12,`), loud: 0.6, pan: 0.35 },
           ],
         };

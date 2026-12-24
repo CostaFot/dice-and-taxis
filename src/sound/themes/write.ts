@@ -36,7 +36,7 @@ const longest = (parts: readonly Part[]): number => Math.max(...parts.map(({ lin
 const filled = (line: string, steps: number): string => Array.from({ length: steps / lengthOf(line) }, () => line.replace(/[\s|]+$/, '')).join(' | ');
 
 /** And then another stretch. Whoever isn't in it sits it out, and whoever's new has been waiting. */
-export function then(parts: readonly Part[], more: readonly Part[]): Part[] {
+export function andThen(parts: readonly Part[], more: readonly Part[]): Part[] {
   const [before, after] = [longest(parts), longest(more)];
   return [
     ...parts.map((part) => ({ ...part, line: `${filled(part.line, before)} | ${rest(after)}` })),
