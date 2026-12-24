@@ -1100,7 +1100,13 @@ export type Expression =
   | 'panic'
   | 'calm'
   | 'out'
-  | 'golden';
+  | 'golden'
+  // Only when they've been poked.
+  | 'look'
+  | 'blink'
+  | 'wink'
+  | 'huh'
+  | 'rolls';
 
 /** How the day shows on the player. Worked out from the run each time, and never kept in it. */
 export interface Feeling {

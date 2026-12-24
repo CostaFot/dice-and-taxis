@@ -37,6 +37,28 @@ const bursts = {
   /** They cancelled. */
   gone: [{ bit: 'puff', n: 9, colors: ['cream'], size: [16, 30], life: [0.6, 1], speed: [60, 150], from: 'top', arc: 150, over: 0.15, drag: 2.4, pull: -110, grow: 1.8, ends: 'faint' }],
 
+  /* What the city does when it's tapped. See `nearby.ts`. */
+
+  splash: [{ bit: 'dot', n: 6, colors: ['sky', 'cream'], size: [6, 10], life: [0.35, 0.6], speed: [90, 180], arc: 100, pull: 620 }],
+  duck: [
+    { bit: 'duck', n: 1, colors: ['cab'], size: [24, 24], life: [0.75, 0.75], speed: [110, 110], arc: 30, pull: 300 },
+    { bit: 'dot', n: 4, colors: ['sky', 'cream'], size: [5, 8], life: [0.3, 0.5], speed: [80, 150], arc: 110, pull: 620 },
+  ],
+  leaves: [{ bit: 'leaf', n: 4, colors: ['go', 'lime'], size: [12, 17], life: [0.6, 0.95], speed: [70, 150], arc: 150, drag: 1.6, pull: 190, spin: 0.5 }],
+  /** It wasn't doing any harm. */
+  bird: [
+    { bit: 'pigeonUp', n: 1, colors: ['cream'], size: [24, 24], life: [0.9, 0.9], speed: [150, 190], aim: 48, arc: 40, pull: -70, ends: 'faint' },
+    { bit: 'feather', n: 1, colors: ['cream'], size: [12, 12], life: [0.9, 0.9], speed: [40, 60], arc: 120, drag: 1.5, pull: 60, spin: 0.4 },
+  ],
+  dust: [{ bit: 'puff', n: 4, colors: ['cream'], size: [9, 15], life: [0.35, 0.6], speed: [25, 70], from: 'edge', arc: 60, drag: 2.5, grow: 1.6, ends: 'faint' }],
+  windows: [{ bit: 'glint', n: 4, colors: ['cab', 'cream'], size: [11, 18], life: [0.3, 0.5], speed: [0, 12], from: 'inside', over: 0.3 }],
+  litter: [{ bit: 'paper', n: 2, colors: ['cream'], size: [13, 16], life: [0.8, 1.1], speed: [90, 150], arc: 100, drag: 1.4, pull: 120, tumble: true }],
+  frog: [{ bit: 'frog', n: 1, colors: ['go'], size: [24, 24], life: [0.62, 0.62], speed: [170, 170], aim: 24, arc: 20, pull: 540 }],
+  /** Whoever was walking past. They thought it was going to rain. */
+  shopper: [{ bit: 'shopper', n: 1, colors: ['pink', 'teal', 'violet'], size: [26, 26], life: [0.6, 0.6], speed: [130, 130], arc: 0, pull: 460 }],
+  suit: [{ bit: 'suit', n: 1, colors: ['steel', 'blue'], size: [26, 26], life: [0.6, 0.6], speed: [130, 130], arc: 0, pull: 460 }],
+  townie: [{ bit: 'townie', n: 1, colors: ['orange', 'teal', 'violet'], size: [26, 26], life: [0.6, 0.6], speed: [130, 130], arc: 0, pull: 460 }],
+
   /* Bursts */
 
   brilliant: [

@@ -23,11 +23,19 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.8.0',
+    version: '0.9.0',
     date: '2026-12-24',
     changes: [
       { says: 'When a driver turns into something, you see it happen. It comes after you’ve read how it went.', ticket: 'COS-584', issue: 15 },
       { says: 'They’re still like that on the results, if they still are. If they’ve changed back, the driver report mentions it.', ticket: 'COS-584', issue: 15 },
+    ],
+  },
+  {
+    version: '0.8.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Tap your photo during the day and you’ll do something about it. You won’t say anything. That’s being polite.', ticket: 'COS-589', issue: 16 },
+      { says: 'Tap the map and the city notices. It changes nothing, and you’re welcome to keep going.', ticket: 'COS-589', issue: 16 },
     ],
   },
   {
