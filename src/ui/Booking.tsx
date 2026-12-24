@@ -243,7 +243,7 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
 /** What this offer does to your money, starting from what it says you've got at the top of the screen. */
 function Sums({ run, offer }: { run: Run; offer: Offer }) {
   const { amount } = run.market;
-  const { spare, back, change, money: after } = outlookFor(run, offer, amount);
+  const { spare, back, early, change, money: after } = outlookFor(run, offer, amount);
   return (
     <dl className="facts wallet meter">
       <div>
@@ -251,7 +251,7 @@ function Sums({ run, offer }: { run: Run; offer: Offer }) {
         <dd>{money(-amount)}</dd>
       </div>
       <div>
-        <dt>{spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : 'No pay if late'}</dt>
+        <dt>{early > 0 ? 'If this early' : spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : 'No pay if late'}</dt>
         <dd>{back > 0 ? `+${money(back)}` : money(back)}</dd>
       </div>
       <div>

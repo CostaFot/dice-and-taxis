@@ -2,13 +2,15 @@ import { driver } from '../content/drivers.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import { FORMS, MOVES, OWING, POWERS } from '../content/powers.ts';
 import { TRAITS } from '../content/traits.ts';
+import { titlesOf } from './perks.ts';
 import { pick } from './rng.ts';
 import { passMinutes, pay } from './run.ts';
 import type { Debt, DriverId, Effects, Form, FormId, Move, MoveId, MoveTime, Owing, Ride, Run, Tag, TraitId } from './types.ts';
 
 /**
- * What a driver's doing besides driving. Traits, whatever they've turned into, deals and debts all
- * have the same kinds of `Effects`, and `atWork` puts them in one list for the rules to add up.
+ * What a driver's doing besides driving. Traits, whatever they've turned into, deals, debts and what
+ * the player's got to their own name all have the same kinds of `Effects`, and `atWork` puts them in
+ * one list for the rules to add up.
  */
 
 /** One thing at work on a ride. */
@@ -16,7 +18,7 @@ export interface Source extends Effects {
   name: string;
   /** The trait it is, if it is one. */
   is: TraitId | null;
-  /** The trait it's down to. A debt isn't down to anybody here. */
+  /** The trait it's down to. A debt isn't down to anybody here, and nor is a perk. */
   trait: TraitId | null;
 }
 
@@ -29,6 +31,7 @@ export function atWork(run: Run, ride: Ride, all = true): Source[] {
     ...formsOf(run, ride).map((form) => ({ ...form, is: null })),
     ...(ride.boosts ?? []).map(({ move, effects }) => ({ ...effects, name: MOVES[move].label, is: null, trait: MOVES[move].trait })),
     ...(run.debts ?? []).flatMap(debtAsSource),
+    ...titlesOf(run.loadout).map((title) => ({ ...title, is: null, trait: null })),
   ];
 }
 

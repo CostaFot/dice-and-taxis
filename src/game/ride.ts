@@ -6,6 +6,7 @@ import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
 import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { refundOf, toFive } from './money.ts';
 import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, takeStock, useMove } from './powers.ts';
+import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
 import { facing, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
 import { timeLeft } from './time.ts';
@@ -70,12 +71,13 @@ export function advancePickup(run: Run, seconds: number): void {
   if (ride.pickup.cancelAt !== null && progress >= ride.pickup.cancelAt) {
     const d = driver(ride.driver);
     pay(run, 'Refund', ride.fare, 'refund');
+    const sorry = pay(run, 'Compensation', forBeingLeft(run.loadout));
     run.highlights.push({
       driver: d.id,
       title: 'Cancelled on you',
       text: `Reason given: ${d.cancelReason.charAt(0).toLowerCase()}${d.cancelReason.slice(1)}.`,
       minutes: 0,
-      money: 0,
+      money: sorry,
       good: false,
       news: d.cancelNews,
     });
@@ -229,12 +231,13 @@ export const bandFor = (total: number): Band =>
   total >= DICE.brilliant ? 'brilliant' : total >= DICE.fine ? 'fine' : total >= DICE.rough ? 'rough' : 'disaster';
 
 /** What's true right now, for anybody who drives differently because of it. */
-const momentsNow = (run: Run, ride: Ride, conditions: readonly Condition[]): Moment[] => [
+const momentsNow = (run: Run, ride: Ride, item: Encounter, conditions: readonly Condition[]): Moment[] => [
   'always',
   ...(ride.rolls === 0 ? (['first'] as const) : []),
   ...(ride.last === 'good' ? (['afterGood'] as const) : ride.last === 'bad' ? (['afterBad'] as const) : []),
   ...(timeLeft(run).hurry === 'calm' ? [] : (['hurried'] as const)),
   ...(conditions.length > 0 ? (['happening'] as const) : []),
+  ...(item.needs ? (['event'] as const) : []),
   ...(run.journey.night ? (['night'] as const) : []),
 ];
 
@@ -250,7 +253,7 @@ function rollSteps(
   const d = driver(ride.driver);
   const option = choice === null ? undefined : item.choices?.[choice];
   const { district } = spotOn(ride.route, ride.done);
-  const moments = momentsNow(run, ride, conditions);
+  const moments = momentsNow(run, ride, item, conditions);
   const steps: RollStep[] = [];
   const add = (label: string, value: number) => {
     if (value !== 0) steps.push({ label, value });

@@ -282,7 +282,8 @@ thing that happened is the headline. It's called the Daily Detour.
 - **Three stories come from the day as a whole,** and take turns: a driver who kept causing trouble,
   the appointment where the most went wrong, and coming home with a lot more money than you left with,
   which looks suspicious whatever you did. For the first two that's three things going wrong, or two
-  disasters. For money it's two and a half times what you started with. They lead on about one day in
+  disasters. For money it's twice what you started with, and most of that picked up on the way: with a
+  lot of perks you get paid more, and that isn't suspicious. They lead on about one day in
   seven for a careful player and two in five for a careless one. From the design notes on synergy,
   December 2026.
 - **It only counts what really went wrong.** Going the long way round costs time, but it was your idea,
@@ -310,6 +311,32 @@ thing that happened is the headline. It's called the Daily Detour.
   and neither is the long way round, because they were asked to.
 - **It's for laughs.** It isn't worth points and no rule looks at it.
 
+## Perks that change what's worth doing
+
+From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you
+look at a driver and think that's going to be interesting. The perks there were gave you a bit more
+money, time or luck, and none of them had anything to do with who was driving or what happened on the
+way. Four more do.
+
+- **The Godfather** adds 1, then 2, then 3 to rolls with criminals. The file says 20, 40 and 60%, but
+  dice only take whole numbers. With a two star driver it's the difference between going well four times
+  in ten and eight times in ten.
+- **Person of interest** adds the same to whatever's going on in the city, when you run into it. That
+  makes going through the parade worth it. It isn't for everything that happens in the meantime, because
+  something's going on for six encounters in ten and it'd be the only perk anybody wanted.
+- **Early bird** pays for minutes, so somebody fast can be worth the money.
+- **A strongly worded letter** pays when it goes badly or a driver cancels, so somebody terrible can be
+  worth it as well, if you've got the time.
+- **Each rank has a name, and takes the place of the last.** The name is what goes on the dice, so you
+  can see when it was you and not the driver.
+- **There isn't one for sticking with the same drivers.** Nobody should lose out by trying somebody new.
+- **None of them is the one to have.** On its own, all three ranks of the first three get a new player to
+  the end of about one more day in ten. Leaving three minutes earlier is still worth twice that. The
+  letter hardly helps with finishing. You just lose with more money.
+
+Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
+well organised, polite and not very good at it. They're about that and not about where anybody's from.
+
 ## How hard it is
 
 Measured with `npm run simulate`, which plays thousands of days with bots that only see what
@@ -319,7 +346,7 @@ a player sees. The "human" one is the one to balance for.
   about one in nine. Losing is the normal result, and still earns points.
 - The first two appointments are gentle, and the last one is the hardest. The usual first
   finished day is the second.
-- With every perk, nearly every day is finished and four in ten are perfect. Perks make the
+- With every perk, nearly every day is finished and nearly half are perfect. Perks make the
   end reachable. They don't make it automatic.
 
 Nobody has played it for real yet, so expect these to move.

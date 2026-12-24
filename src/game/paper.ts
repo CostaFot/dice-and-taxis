@@ -56,8 +56,11 @@ type Kind = (typeof SELLS)[number][number];
 /** How much has to go wrong with one driver, or on the way to one appointment, to be a story of its own. */
 const TOO_MUCH = { things: 3, disasters: 2 };
 
-/** Coming home with this many times what they left with is suspicious. */
-const RICH = 2.5;
+/**
+ * Coming home with this many times what they left with is suspicious, if they also picked up this many
+ * times that on the way. Somebody with a lot of perks gets paid more, and there's nothing odd about that.
+ */
+const RICH = { home: 2, onTheWay: 1.75 };
 
 interface Item extends Story {
   kind: Kind;
@@ -128,7 +131,8 @@ function overall(run: Run, dice: Rng): Item[] {
   const start = run.loadout.money;
   const journey = run.results.findLastIndex((result) => result.onTime);
   const result = run.results[journey];
-  if (result && run.money >= start * RICH) {
+  const picked = run.results.flatMap(({ ledger }) => ledger).reduce((sum, { kind, amount }) => sum + (kind === 'reward' ? amount : 0), 0);
+  if (result && run.money >= start * RICH.home && picked >= start * RICH.onTheWay) {
     const says = PROFIT.says.replace('{start}', String(start)).replace('{end}', String(run.money));
     items.push({ kind: 'profit', journey, result, section: PROFIT.section, news: pick(dice, PROFIT.news), says });
   }
