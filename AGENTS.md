@@ -116,7 +116,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
   - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
-    the rules looks at it. `you.ts` is who they are.
+    the rules looks at it. `you.ts` is who they are, and `poke.ts` what they do when somebody taps them.
   - `paper.ts` reads a finished day the way the local paper would: which story leads, who's in the
     photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
   - `gossip.ts` is when a driver says something about one of the others, and which thing. It has dice of its
@@ -175,6 +175,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   - What's going on in the city is drawn on the map instead. `outside.ts` has an entry for each
     condition and the loop that runs them, `weather.ts`, `crowds.ts` and `visitors.ts` are what
     they do, and `ground.ts` is what they draw with. Places are in map units and sizes in pixels.
+  - `nearby.ts` is what a bit of the map does when it's tapped. A new city gets the ordinary answers, and its own go in `LOCAL`.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone. `Where.tsx` is where you pick a city. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.

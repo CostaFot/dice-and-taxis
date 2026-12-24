@@ -1,11 +1,11 @@
-import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
+import { type CSSProperties, memo, type ReactNode, useRef, useState } from 'react';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { Layer } from '../fx/Layer.tsx';
 import { useOutside } from '../fx/outside.ts';
-import { alongRoute, CITY_BOUNDS, type City as CityPlan, cityOf, driven, nodeAt, type Point, type Road, roadId, type RoadKind, stretches } from '../game/city.ts';
+import { alongRoute, CITY_BOUNDS, type City as CityPlan, cityOf, driven, nodeAt, offLine, type Point, type Road, roadId, type RoadKind, stretches } from '../game/city.ts';
 import { keyOf, type Trouble, troubleOf, unkey } from '../game/trouble.ts';
-import type { ActiveCondition, CityId, ConditionId, DistrictId, NodeId } from '../game/types.ts';
+import type { ActiveCondition, CityId, ConditionId, DistrictId, LandmarkId, NodeId } from '../game/types.ts';
 import type { Light } from './backdrops.tsx';
 import { buildingsOf, crosses, touches, WIDTHS, type Box } from './buildings.ts';
 import { Drawing as Picture } from './icons.tsx';
@@ -77,14 +77,7 @@ function draw(city: CityPlan) {
       .map((kind) => ({ kind, d: streets.filter((street) => street.deck === deck && street.kind === kind && (!box || touches(street.box, box))).map(({ d }) => d).join('') }))
       .filter(({ d }) => d !== '');
   const decks = (box?: Box) => ({ under: paths('under', box), ground: paths('ground', box), over: paths('over', box) });
-  const wet = (p: Point) =>
-    city.river.some((a, i) => {
-      const b = city.river[i + 1];
-      if (!b) return false;
-      const [dx, dy] = [b.x - a.x, b.y - a.y];
-      const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy)));
-      return Math.hypot(p.x - a.x - dx * t, p.y - a.y - dy * t) < city.plan.riverWidth / 2 + 2;
-    });
+  const wet = (p: Point) => city.river.some((to, i) => i > 0 && offLine(p, city.river[i - 1] as Point, to) < city.plan.riverWidth / 2 + 2);
   // The parts of a road with a river under them.
   const bridges: Record<string, string> = {};
   for (const { a, b, kind, level, tunnel } of city.roads) {
@@ -441,6 +434,7 @@ export function CityMap({
   close,
   routes,
   along = [],
+  nudged,
   children,
 }: {
   city: CityId;
@@ -461,6 +455,8 @@ export function CityMap({
   routes?: ReactNode;
   /** The junctions those go through, so that they don't cover up anybody's name. */
   along?: readonly (readonly NodeId[])[];
+  /** A landmark that somebody's just tapped. `n` is different each time. */
+  nudged?: { id: LandmarkId; n: number };
   children?: ReactNode;
 }) {
   const key = conditions.map(keyOf).join();
@@ -497,6 +493,7 @@ export function CityMap({
       <Layer ref={under} />
       <svg {...paper}>
         <g {...moves} ref={moving}>
+          {nudged && <Nudged key={nudged.n} city={city} id={nudged.id} named={names.split(',').includes(nudged.id)} />}
           {routes}
           {along.length > 0 && <NamesOver city={city} scale={scale} names={names} routes={along} />}
           {conditions.flatMap((item) => signsOf(item).map((sign, i) => <Sign key={`${item.id}${i}`} {...sign} k={1 / scale} />))}
@@ -506,6 +503,25 @@ export function CityMap({
       </svg>
       <Layer ref={over} hidden />
     </div>
+  );
+}
+
+/**
+ * A landmark with its name, jumping up and down on top of itself. The one that's part of the city can't,
+ * because then all of it would have to be drawn again. It never gets smaller than that one, which would show.
+ */
+function Nudged({ city, id, named }: { city: CityId; id: LandmarkId; named: boolean }) {
+  const [over, setOver] = useState(false);
+  const it = drawn(city).landmarks.find((landmark) => landmark.id === id);
+  if (over || !it) return null;
+  const Drawing = LANDMARKS[id];
+  return (
+    <g transform={`translate(${it.x} ${it.y})`}>
+      <g className="map-nudged" onAnimationEnd={() => setOver(true)}>
+        <Drawing />
+        {named && <Name x={0} y={3} rows={it.rows} className="map-name" />}
+      </g>
+    </g>
   );
 }
 
@@ -535,10 +551,12 @@ function Sign({ x, y, id, how, k }: Point & { id: ConditionId; how: string; k: n
   );
 }
 
-export function CarMarker({ city, x, y, angle = 0, color, k, chosen }: Point & { city: CityId; angle?: number; color: string; k: number; chosen?: boolean }) {
+export function CarMarker({ city, x, y, angle = 0, color, k, chosen, hops = 0 }: Point & { city: CityId; angle?: number; color: string; k: number; chosen?: boolean; /** Goes up each time it's tapped. */ hops?: number }) {
   return (
     <g style={{ transform: `translate(${x}px, ${y}px) rotate(${angle}deg) scale(${k * (chosen ? 1.35 : 1)})` }} className="car-marker">
-      <Taxi city={city} color={color} />
+      <g key={hops} className={hops ? 'car-hop' : undefined}>
+        <Taxi city={city} color={color} />
+      </g>
     </g>
   );
 }
