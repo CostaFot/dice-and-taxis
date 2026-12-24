@@ -60,6 +60,7 @@
   --secret-soft: #e5daff;
   --star: var(--pink-deep);
   --check: var(--outline);
+  --lip: var(--outline);
 }
 
 .app-day {
@@ -98,6 +99,7 @@
   --secret-soft: #40276f;
   --star: var(--cab);
   --check: var(--cab);
+  --lip: #f0267a;
   --press: var(--cab);
   --press-down: var(--cab-deep);
   --on-press: var(--outline);
@@ -124,6 +126,7 @@
   --secret: #cdb2ff;
   --secret-soft: #40276f;
   --star: var(--cab);
+  --lip: #9b7f86;
   --press: var(--cab);
   --press-down: var(--cab-deep);
   --on-press: var(--outline);
@@ -165,6 +168,7 @@
   --secret: #5b21c7;
   --secret-soft: #e5daff;
   --star: var(--pink-deep);
+  --lip: var(--outline);
 }
 
 /* The map, which follows the sky and not the theme. */
