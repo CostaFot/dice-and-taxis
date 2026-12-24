@@ -149,7 +149,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'handbrake-voss', category: 'reputation', segments: say`${'voss'} says my set’s a health risk. I put it on the poster.` },
     { id: 'handbrake-kev', category: 'respect', segments: say`${'kev'}’s driving got my hands in the air, mate. Then my feet.` },
     { id: 'handbrake-brenda', category: 'shared_history', segments: say`${'brenda'} came at ten, mate, like it said. She was the crowd.` },
-    { id: 'handbrake-nyx', category: 'respect', segments: say`${'nyx'} came up through my dance floor, mate. Best drop I’ve done.` },
+    { id: 'handbrake-nyx', category: 'respect', segments: say`${'nyx'} came up through my dance floor. Best drop ever.` },
   ]),
 
   // Keeping an eye on all of them, and fonder of them than he's supposed to be.
@@ -261,7 +261,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'vesper-handbrake', category: 'rivalry', segments: say`${'handbrake'} put a ‘drop’ in a minuet. I knew the composer.` },
     { id: 'vesper-brenda', category: 'respect', segments: say`I told ${'brenda'} I’d mislaid a decade. She helped me look for it.` },
     { id: 'vesper-gary', category: 'shared_history', segments: say`${'gary'} telephoned. I said ‘speak’. One regrets very little else.` },
-    { id: 'vesper-unit404', category: 'respect', segments: say`${'unit404'} stood to attention for my licence. It knew the king.` },
+    { id: 'vesper-unit404', category: 'respect', segments: say`${'unit404'} saluted my licence. It remembers the king.` },
     { id: 'vesper-nyx', category: 'shared_history', segments: say`I hold the door for ${'nyx'}. She thanks me from the ceiling.` },
   ]),
 
@@ -297,7 +297,7 @@ export const GOSSIP: readonly Gossip[] = [
 
   // Has written every one of them up, itself included, and let them all off. Doesn't see what's funny about it.
   ...by('unit404', [
-    { id: 'unit404-kev', category: 'shared_history', segments: say`I stopped ${'kev'} at ninety. I was doing ninety-one. We both paid.` },
+    { id: 'unit404-kev', category: 'shared_history', segments: say`${'kev'} was doing ninety. I was doing ninety-one. We both paid.` },
     { id: 'unit404-cabby', category: 'shared_history', segments: say`I gave ${'cabby'} a warning. It asked if we could do it again.` },
     { id: 'unit404-tiny', category: 'respect', segments: say`I told ${'tiny'} not to park there. She picked it up. She’s right.` },
     { id: 'unit404-norman', category: 'rivalry', segments: say`${'norman'} says my department’s shut. I’ve written to it to check.` },
@@ -305,10 +305,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'unit404-doris', category: 'reputation', segments: say`${'doris'} was very helpful with my enquiries. I haven’t any left.` },
     { id: 'unit404-vesper', category: 'respect', segments: say`${'vesper'}’s licence is in order. It was signed by a king.` },
     { id: 'unit404-bernadette', category: 'opinion', segments: say`${'bernadette'} has ten rules. I’ve sent her the rest.` },
-    { id: 'unit404-handbrake', category: 'opinion', segments: say`${'handbrake'} said make some noise. I went and got the permit.` },
+    { id: 'unit404-handbrake', category: 'opinion', segments: say`${'handbrake'} said make some noise. I fetched the permit.` },
     { id: 'unit404-steve', category: 'shared_history', segments: say`I asked ${'steve'} what he does. He said ‘a job’. That’s allowed.` },
     { id: 'unit404-dunmores', category: 'respect', segments: say`${full('dunmores')} have right of way. They’ve had it since Sunday.` },
-    { id: 'unit404-nyx', category: 'rivalry', segments: say`${'nyx'} says the tunnels haven’t any rules. I’ve posted her some.` },
+    { id: 'unit404-nyx', category: 'rivalry', segments: say`${'nyx'} says tunnels have no rules. I’ve posted her some.` },
   ]),
 
   // Judges them the way she would a parcel: what's in it, who's it for, and will it leak. She likes them more than she lets on.
@@ -319,7 +319,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'nyx-doris', category: 'shared_history', segments: say`Took a parcel round for ${'doris'}. It was a policeman’s hat.` },
     { id: 'nyx-barry', category: 'shared_history', segments: say`Left a parcel with ${'barry'}. It was cheese. That’s on me.` },
     { id: 'nyx-vesper', category: 'shared_history', segments: say`${'vesper'} holds the door for me. I’m usually in by then.` },
-    { id: 'nyx-norman', category: 'shared_history', segments: say`Told ${'norman'} his tunnel map’s wrong. Never seen him so happy.` },
+    { id: 'nyx-norman', category: 'shared_history', segments: say`Told ${'norman'} his map’s wrong. Never seen him so happy.` },
     { id: 'nyx-voss', category: 'personal_revelation', segments: say`${'voss'} did my shoulder. For the knee, she rang a helpline.` },
     { id: 'nyx-bernadette', category: 'opinion', segments: say`${'bernadette'} says every door’s open. I’ve not tried one.` },
     { id: 'nyx-gloria', category: 'reputation', segments: say`${'gloria'}’s got nine photos of me. They’re all of a hatch.` },
