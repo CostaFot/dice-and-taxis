@@ -376,8 +376,8 @@ From the design notes on driver dossiers, December 2026.
   It's never two at once, and never on the first journey, which is when you learn what they're hiding.
 - **A few turn out to be good at something,** after five. They always were. It's been in the sums as
   “Something” since the first time you got in, and all that changes is that you know what it is. One is
-  worth no more than an ordinary trait. Between them they get a new player to the end of the day about
-  two times more in a hundred, and nobody needs one to finish.
+  worth no more than an ordinary trait. There are four of them among fifty drivers, and between them they get
+  a new player to the end of the day about one time more in a hundred. Nobody needs one to finish.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **“You and Doris” only has things that happened:** the first journey and the latest, the last thing she
