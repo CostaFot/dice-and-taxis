@@ -658,26 +658,26 @@ export const NORMAL_CAST: Covers = {
     ['Passenger is given a hat, with a map in it', 'Neither the hat nor the map was there a moment before, and Flashstep’s old rival was gone. One’s milliner charges for the fitting.'],
   ],
 
-  /* Grit, and somebody from the bridge */
+  /* Ruts, and somebody from the bridge */
   'Toll paid, gate saluted': [
-    ['Troll takes passenger’s money, salutes gate!', 'The gate is the one that Grit keeps on his roof. The passenger got nothing, not even a nod, and they had paid the toll.'],
-    ['Gate is saluted at the bridge', 'The gate was Grit’s, and the troll knew it, while the passenger had only paid. One can buy a great deal, but one cannot buy that.'],
+    ['Troll takes passenger’s money, salutes gate!', 'The gate is the one that Ruts keeps on his roof. The passenger got nothing, not even a nod, and they had paid the toll.'],
+    ['Gate is saluted at the bridge', 'The gate was Ruts’s, and the troll knew it, while the passenger had only paid. One can buy a great deal, but one cannot buy that.'],
   ],
   'Two stand in rain that isn’t there': [
-    ['Two hard men stand in rain on a dry day!', 'Grit and the troll never said a word. We sent a man down with an umbrella, and he is standing there now as well.'],
-    ['Two old friends stand in the rain', 'There was no rain, and nobody liked to mention it to Grit, or to the troll. One found that one had put one’s umbrella up.'],
+    ['Two hard men stand in rain on a dry day!', 'Ruts and the troll never said a word. We sent a man down with an umbrella, and he is standing there now as well.'],
+    ['Two old friends stand in the rain', 'There was no rain, and nobody liked to mention it to Ruts, or to the troll. One found that one had put one’s umbrella up.'],
   ],
   'Arm-wrestle with troll goes nowhere': [
-    ['Cabbie arm-wrestles troll, and nobody moves!', 'Grit is arm-wrestling a troll for the toll. The passenger must not breathe, and we do hope that somebody is timing it.'],
-    ['Grit and a troll fail to move each other', 'The two of them are arm-wrestling for the toll, and the passenger may not breathe. One had a dress like that.'],
+    ['Cabbie arm-wrestles troll, and nobody moves!', 'Ruts is arm-wrestling a troll for the toll. The passenger must not breathe, and we do hope that somebody is timing it.'],
+    ['Ruts and a troll fail to move each other', 'The two of them are arm-wrestling for the toll, and the passenger may not breathe. One had a dress like that.'],
   ],
   'Troll waives toll for old friend': [
-    ['Troll lets Grit off, and will not say why!', 'The troll says that Grit “did the bridge”. We ask what he did to it, and if it is the one that we are standing on.'],
-    ['Troll will not take money from Grit', 'The troll said that Grit had done the bridge, and nobody explained. One lowered one’s voice, and has not quite raised it again.'],
+    ['Troll lets Ruts off, and will not say why!', 'The troll says that Ruts “did the bridge”. We ask what he did to it, and if it is the one that we are standing on.'],
+    ['Troll will not take money from Ruts', 'The troll said that Ruts had done the bridge, and nobody explained. One lowered one’s voice, and has not quite raised it again.'],
   ],
   'Troll tilts bridge for taxi': [
-    ['Troll picks up whole bridge to help a taxi!', 'The troll tilted the bridge so that Grit could roll down. We have been driving up it for years, and he never said that he could.'],
-    ['Troll holds the bridge at a better angle', 'The troll had lifted the barrier, and then the rest, so that Grit should have the slope. One has only ever had a door held.'],
+    ['Troll picks up whole bridge to help a taxi!', 'The troll tilted the bridge so that Ruts could roll down. We have been driving up it for years, and he never said that he could.'],
+    ['Troll holds the bridge at a better angle', 'The troll had lifted the barrier, and then the rest, so that Ruts should have the slope. One has only ever had a door held.'],
   ],
 
   /* Barry Burst, and some soup */
@@ -926,8 +926,8 @@ export const NORMAL_CAST: Covers = {
     ['Flashstep has sat in a low chair', 'Flashstep was unable to get up again, and his passenger was not collected. One has lost better evenings than that to a sofa.'],
   ],
   'Darkness calls wrong number': [
-    ['Darkness rings cabbie, and it is a wrong number!', 'Grit had cancelled on his passenger to answer it. We do not know who it wanted, but if anybody asks, we are out.'],
-    ['The darkness telephones Grit in error', 'Grit had answered the telephone, so his passenger was not collected. One hopes that it said sorry. People so often just ring off.'],
+    ['Darkness rings cabbie, and it is a wrong number!', 'Ruts had cancelled on his passenger to answer it. We do not know who it wanted, but if anybody asks, we are out.'],
+    ['The darkness telephones Ruts in error', 'Ruts had answered the telephone, so his passenger was not collected. One hopes that it said sorry. People so often just ring off.'],
   ],
   'Man shouts on cliff until teatime': [
     ['Cabbie cancels so he can shout on a cliff!', 'Barry Burst could be there until teatime, and he is not even shouting about anything. We have offered him a column.'],

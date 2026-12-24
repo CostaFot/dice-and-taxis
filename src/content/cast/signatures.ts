@@ -721,7 +721,7 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'History', shows: 'The veteran' },
     onlyTrait: 'berserker',
     weight: 3,
-    setup: 'The toll troll puts his hand out. Then he sees the gate on Grit’s roof. “You still holding that?” says the troll.',
+    setup: 'The toll troll puts his hand out. Then he sees the gate on Ruts’s roof. “You still holding that?” says the troll.',
     choices: [
       { label: 'Let them talk' },
       {
