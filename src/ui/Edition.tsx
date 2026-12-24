@@ -128,10 +128,10 @@ const SQUEEZES = 3;
 /** And how many sizes the reading can go up when there's too much. */
 const SPARES = [2, 1, 0];
 
-/** Sets a paper with the biggest headline that leaves room for everything else. */
-function setPaper(paper: HTMLElement): void {
+/** Sets a paper with the biggest headline that leaves room for everything else. False if there wasn't any. */
+function setPaper(paper: HTMLElement): boolean {
   const headline = paper.querySelector('h2');
-  if (!headline) return;
+  if (!headline) return true;
   const fits = (size: number): boolean => {
     headline.style.fontSize = `${size}px`;
     return paper.scrollHeight <= paper.clientHeight && headline.scrollWidth <= headline.clientWidth;
@@ -149,10 +149,11 @@ function setPaper(paper: HTMLElement): void {
     const size = Math.floor(low * 2) / 2;
     for (const spare of SPARES) {
       paper.dataset.spare = String(spare);
-      if (fits(size)) return;
+      if (fits(size)) break;
     }
-    return;
+    return true;
   }
+  return false;
 }
 
 /** Keeps both papers set, whatever the phone does. True once they've been done in the right type. */
@@ -162,7 +163,13 @@ function useSetting(ref: RefObject<HTMLElement | null>, city: CityId): boolean {
     const page = ref.current;
     if (!page) return;
     const papers = [...page.querySelectorAll<HTMLElement>('.edition-pair > .rival')];
-    const setAll = () => papers.forEach(setPaper);
+    const setAll = () => {
+      delete page.dataset.tight;
+      if (!papers.map(setPaper).includes(false)) return;
+      // A tall story under two long ones, on a short phone. The slogans make room.
+      page.dataset.tight = '';
+      papers.forEach(setPaper);
+    };
     const done = () => {
       setAll();
       setReady(true);

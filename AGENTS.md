@@ -28,6 +28,9 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run simulate -- 400` | 400 days for each kind of player. `-- 400 future` plays them there. Run it after touching `tuning.ts`, or what any condition does |
 | `npm run screens` | Every city to choose from, every driver, everything they can turn into, everything they say about each other, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and both papers in every city on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about half an hour. `ONLY=cast,choices npm run screens` does just those parts, and the parts are at the bottom of the script |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and up to three minutes |
+| `npm run themes` | Reads every driver's theme and says what's wrong with it on paper. Then it plays them all, turns each one up or down until they're as loud as each other (`src/sound/themes/volumes.ts`), and writes [docs/themes.md](docs/themes.md). `npm run themes -- doris kev` does only those, `--paper` doesn't play anything, and `--save=folder` keeps the recordings with a picture of each. Run it after touching one. Needs Chromium and up to ten minutes |
+| `npm run instruments` | The same for what the themes are played on (`src/sound/themes/trims.ts`). Then run `npm run themes` |
+| `npm run listen` | Makes a page with every theme in every city, to listen to and mark. It's `/listen.html` while you're developing |
 | `npm run build` | Typecheck, then build to `dist/` |
 
 For looking at rare things while developing:
@@ -108,7 +111,8 @@ pull request (Costa, 23 December 2026).
   looks for the player. Data only. `powers.ts` is the drivers who change, make deals or need feeding,
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
-  a quiet one. `papers/` has a file for each city, with everything its two papers have ever written.
+  a quiet one. `papers/` has a file for each city, with everything its two papers have ever written, and
+  another each in `papers/cast/` for the 35 drivers who came later.
   `gossip.ts` is what the drivers say about each other, and what they make of each other.
   - `cast/` is the 35 drivers who came later: `town.ts` is people from round here, `legends.ts` champions and
     anybody else who's very fast, and `wonders.ts` the ones who change, make deals or need feeding. Their traits
@@ -153,6 +157,12 @@ pull request (Costa, 23 December 2026).
   - `cues.ts` decides what to play by comparing the game now with a moment ago, and `desk.ts` plays
     it. The rules don't know there's any sound. Something they can't see happen, like the boot
     opening, asks for its own with `play` from `desk.ts`.
+  - `themes/` is the drivers' own music. `drivers/` has a file for each of them, with one tune and a band
+    for each city. `theme.ts` is how one goes: an opening with the tune in it, a middle that can go round,
+    and an ending whose last note lands as you get there. `orchestra.ts` is the instruments, `samples.ts`
+    works out what their notes sound like, and `write.ts` is shorthand for writing parts. `pit.ts` gets a
+    band ready while you wait for the car, and `worker.ts` does the sums out of the way of the screen.
+    None of it's fetched until somebody's on their way.
   - What lands on the screen lands in `cues.ts` as well. Move one and move the other.
 - `scripts/`: the bots and the simulator, and the checks that look at the screens and listen to the
   sounds.
@@ -165,7 +175,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A driver:** who they are, in [docs/cast.md](docs/cast.md), before any of their lines.
   Then an id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
   `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
-  a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
+  a horn in `cast.ts`, a radio station in `tunes.ts` and a theme. They say their lines by themselves.
   (There are a lot of them, so each of those files gets most of its drivers from a `cast/` folder.)
   A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
   one for that encounter's id. Where hardly anybody's would, the encounter's `about` leaves the tag out.
@@ -202,7 +212,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   on a ride has `titles`: for each rank, a name, what it does and the same `Effects` a trait has. Those
   need nothing else. One that changes what you start with goes in `loadoutFor` (`progress.ts`).
 - **An encounter:** an entry in `encounters.ts`. `needs` ties it to a condition, `districts` to a
-  place, `onlyTrait` to a driver, `settles` to a debt, and `specials` is where a trait beats the dice.
+  place, `onlyTrait` to a driver, `settles` to a debt, and `specials` is where a trait beats the dice. `saysAs` is
+  for when one of its tags is only there for the dice, and nobody's line about it would make sense.
   Reuse a scene or add one to `scenes.tsx` and `SceneId`, with a second or two of sound in
   `sound/scenes.ts`. Without one it gets a surprised pizzicato. Every way it can go needs its `news`,
   and it needs a `press`: the part of the paper it goes in, and what's on the left of the photo. What each
@@ -212,7 +223,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **What the two papers make of it:** nothing, unless you want to. A headline they've never seen goes in a
   sentence they keep for that. One that's been written for has a pair in `covers` (`papers/normal.ts`),
   under the headline word for word, so change both together or the tests will tell you which. `about` is
-  for a whole encounter. Each paper has a voice, which is at the top of its file. No new facts and no amounts.
+  for a whole encounter, with a pair for when it went well and one for when it didn't. Each paper has a
+  voice, which is at the top of its file. No new facts and no amounts.
 - **A city's papers:** a file in `papers/`, two ids in `TitleId`, two journalists, two mastheads, and what
   each of them looks like in `edition.css`.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
@@ -233,6 +245,14 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   and a line in `cues.ts` for when to play it. Buttons all click by themselves, and one that shouldn't
   has `data-sound`. Make it, don't download it: the repo and the game are public, and the famous ones
   belong to somebody.
+- **A driver's theme:** a file in `src/sound/themes/drivers/`, named after them. Read who they are in
+  [docs/cast.md](docs/cast.md) first. The `motif` belongs to the driver and never changes: the same notes in the
+  same order with the same gaps, in whatever key suits the band. What the city does with it is written from
+  scratch each time, and never the same parts with the instruments swapped. Normal City is a small band in a
+  room, Future City is machines keeping a straight face, and Fantasy City is a theatre pit that takes itself
+  seriously. Somebody who only works in one city only needs one. The tune has to be in the opening, because
+  you might not be in the car long. It says what they're like, and never where they're from or what they've
+  just said. `npm run themes -- <id>` checks it, sets how loud it is, and says whose it's too much like.
 - **Hair, clothes or anything else for the player:** its id in `types.ts`, an entry in `looks.ts` and
   a drawing in `You.tsx`. It has to work at 36px, and with every beard.
 - **A look on the player's face:** its name in `Expression`, a pose in `You.tsx`, and when to pull it

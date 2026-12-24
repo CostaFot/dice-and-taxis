@@ -186,9 +186,9 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'It’s a nine-minute solo. The lights have changed four times, and nobody’s dared.', news: 'Guitar solo outlasts green light', minutes: 10 },
+      disaster: { text: 'It’s a seven-minute solo. The lights have changed four times, and nobody’s dared.', news: 'Guitar solo outlasts green light', minutes: 10 },
       rough: { text: 'Everybody’s got out to dance. One of them’s left the handbrake off.', news: 'Drivers get out to dance', minutes: 7 },
-      fine: { text: 'Eleven cars nod in time. Somewhere a baby wakes up, and approves.', news: 'Eleven cars nod in time' },
+      fine: { text: 'Six cars nod in time. Somewhere a baby wakes up, and approves.', news: 'Six cars nod in time' },
       brilliant: { text: 'It gets to the high note, and every light in the street goes green.', news: 'High note turns lights green', minutes: -6 },
     },
   },
@@ -205,7 +205,7 @@ export const SIGNATURES: readonly Encounter[] = [
       { label: 'Speak up for yourself' },
       {
         label: 'Agree with everything',
-        certain: { text: 'It’s quicker. You’ve got eleven targets, and you’re seeing them both on Friday.', news: 'Passenger set eleven targets', minutes: 3 },
+        certain: { text: 'It’s quicker. You’ve got fourteen targets, and you’re seeing them both on Friday.', news: 'Passenger set fourteen targets', minutes: 3 },
       },
     ],
     outcomes: {
@@ -255,7 +255,7 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'He’s magnificent. He’s done it nine times. He’d stop, but the man’s clapping.', news: 'Pensioner goes round cone nine times', minutes: 10 },
+      disaster: { text: 'He’s magnificent. He’s done it twelve times. He’d stop, but the man’s clapping.', news: 'Pensioner goes round cone twelve times', minutes: 10 },
       rough: { text: 'He’s clipped it. He’d like to go again, and he’d like you to get out, for the weight.', news: 'Passenger asked to get out, for speed', minutes: 7 },
       fine: { text: 'He goes round it sideways, and gives the man his hat back.', news: 'Workman gets hat back from driver', minutes: -1 },
       brilliant: { text: 'The cone doesn’t move, but the road does. You’re somewhere much better.', news: 'Cone stays put, road moves', minutes: -7 },
@@ -487,8 +487,8 @@ export const SIGNATURES: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: {
-        text: 'It’s come off in his hands, and it’s still flashing. You look surprised in all nineteen.',
-        news: 'Passenger surprised nineteen times',
+        text: 'It’s come off in his hands, and it’s still flashing. You look surprised in all twelve.',
+        news: 'Passenger surprised twelve times',
         minutes: 5,
         money: -20,
         label: 'Speeding fines',
@@ -587,7 +587,7 @@ export const SIGNATURES: readonly Encounter[] = [
       disaster: { text: 'He wins, and stops for the trophy. There isn’t a trophy. He says he’ll wait.', news: 'Champion waits for trophy', minutes: 9 },
       rough: { text: 'That was a false start. He makes everybody reverse and do it again properly.', news: 'Traffic asked to start again', minutes: 6 },
       fine: { text: 'You lead into the first corner. A pigeon’s second.', news: 'Pigeon second at first corner', minutes: -1 },
-      brilliant: { text: 'It’s nine seconds from lights to lights. A man on the pavement has lost his hat, and doesn’t mind.', news: 'Man loses hat, doesn’t mind', minutes: -7 },
+      brilliant: { text: 'It’s six seconds from lights to lights. A man on the pavement has lost his hat, and doesn’t mind.', news: 'Man loses hat, doesn’t mind', minutes: -7 },
     },
   },
   {

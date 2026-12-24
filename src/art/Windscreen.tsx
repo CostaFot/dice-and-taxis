@@ -246,8 +246,10 @@ function Dashboard({ color, meter }: { color: string; meter: string }) {
       <path d="M-10 186q190-28 380 0v70H-10z" fill="#4A1B2B" />
       <path d="M-10 198q190-28 380 0" stroke={color} strokeWidth={6} />
       <path d="M-10 194q190-28 380 0M-10 202q190-28 380 0" strokeWidth={2} />
-      <rect x={20} y={206} width={62} height={25} rx={5} fill="#17060C" />
-      <Words x={51} y={219} size={17} fill="var(--cab)" lines={[meter]} weight={700} />
+      <g className="dashboard-fare">
+        <rect x={20} y={206} width={62} height={25} rx={5} fill="#17060C" />
+        <Words x={51} y={219} size={17} fill="var(--cab)" lines={[meter]} weight={700} />
+      </g>
       <rect x={98} y={204} width={58} height={27} rx={6} fill="#6B2F3F" />
       <path d="M106 212h42M106 218h42M106 224h42" strokeWidth={2.6} />
       <circle cx={174} cy={214} r={6} fill="#6B2F3F" strokeWidth={2.6} />

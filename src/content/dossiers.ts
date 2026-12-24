@@ -1,4 +1,5 @@
 import type { DriverId } from '../game/types.ts';
+import { CAST_DOSSIERS } from './cast/dossiers.ts';
 
 /** Something that comes out about a driver, once the player's ridden with them enough. */
 export interface Fact {
@@ -348,7 +349,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The phone book',
         text: 'He used to deliver it. Then he’d ring everybody in it, to see if it had got there all right.',
-        says: 'That’s how I met Dave. Lovely bloke. Page nine.',
+        says: 'That’s how I met Dave. Lovely bloke. Page four.',
       },
       {
         title: 'What Lee says',
@@ -441,4 +442,5 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
     ],
   },
+  ...CAST_DOSSIERS,
 };
