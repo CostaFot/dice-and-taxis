@@ -29,6 +29,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'Tattie and Misty start the day one donation short of the goal. Tattie’s mum sent the first two.', ticket: 'COS-625', issue: 17 },
       { says: 'Misty gets a donation whenever a stop goes badly. It used to be only when there were dice in it.', ticket: 'COS-625', issue: 17 },
       { says: 'The card about their donations no longer says that they help with every roll. It’s one roll.', ticket: 'COS-626', issue: 17 },
+      { says: 'Commander Flockhart’s fare stays on the screen when it’s over ƒ100. It used to go off the side.', ticket: 'COS-614', issue: 34 },
       { says: 'You can’t pay for a sandwich when Barry’s full, or for sea water when the tide’s in. The button says so.', ticket: 'COS-627' },
     ],
   },

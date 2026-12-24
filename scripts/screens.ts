@@ -197,6 +197,15 @@ async function cast(page: Page): Promise<void> {
       }
     }
   }
+  // Once you're in, their name's next to what they're charging, and at the end of a bad day that's three figures.
+  const [narrowest] = PHONES;
+  await page.size(...narrowest);
+  for (const d of DRIVERS) {
+    const run = riding(d.id, d.city ? { city: d.city } : {});
+    (run.ride as Ride).fare = 125;
+    await open(page, run);
+    await check(page, `${narrowest.join('×')}, on the way with ${d.id}`);
+  }
 }
 
 /** Everybody's dossier, with nothing in it, some of it and all of it, saying everything they've got to say. */
