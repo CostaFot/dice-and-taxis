@@ -258,4 +258,110 @@ export const HAPPENING: Record<ConditionId, ReactNode> = {
       <path d="M10 23l-1.5 5M20 23l-1.5 5" stroke="var(--blue)" strokeWidth={3} />
     </>
   ),
+  frogfall: (
+    <>
+      <path d="M8 1.5v4M16 0.5v4M24 1.5v4" stroke="var(--teal)" strokeWidth={3} />
+      <path d="M4 24c0-11 24-11 24 0 0 8-24 8-24 0z" fill="#7BD14A" />
+      <circle cx={10} cy={14} r={5} fill="#FFF" />
+      <circle cx={22} cy={14} r={5} fill="#FFF" />
+      <path d="M10.5 14v.01M21.5 14v.01" strokeWidth={4.5} />
+      <path d="M10 24q6 3.5 12 0" strokeWidth={2.4} />
+    </>
+  ),
+  spellstorm: (
+    <>
+      {cloud('#C9A8F5')}
+      <path d="M18 17l-7 8h5l-2 6 8-9h-5l3-5z" fill="var(--cab)" strokeWidth={2.2} />
+      <path d="M25 22v5M22.5 24.5h5M6 23v4M4 25h4" stroke="var(--pink)" strokeWidth={2.6} />
+    </>
+  ),
+  tailwind: (
+    <>
+      <circle cx={8} cy={16} r={7} fill="#DDEBFF" />
+      <path d="M5 14.5q1.5-1.5 3 0" strokeWidth={2} />
+      <circle cx={12.5} cy={18} r={2} fill="var(--maroon)" strokeWidth={1.6} />
+      <path d="M17 11h7c5 0 5-6 1-6M18 17h11M17 23h6c5 0 4 6 0 5" stroke="var(--blue)" strokeWidth={3} />
+    </>
+  ),
+  wishes: (
+    <>
+      <path d="M1.5 26C1.5 2 30.5 2 30.5 26h-5.5C25 9 7 9 7 26z" fill="var(--flame)" />
+      <path d="M7 26C7 9 25 9 25 26h-4.5c0-11-9-11-9 0z" fill="var(--cab)" />
+      <path d="M11.5 26c0-11 9-11 9 0z" fill="#46D7C8" />
+      <path d="M24 17l2 4 4.5.5-3.3 3.2.8 4.5-4-2.2-4 2.2.8-4.5-3.3-3.2 4.5-.5z" fill="#FFF" strokeWidth={2.2} />
+    </>
+  ),
+  glitterhail: (
+    <>
+      {cloud('#FFC2E6')}
+      <path d="M8 22l3 3.5L8 29l-3-3.5zM17 23l3 3.5-3 3.5-3-3.5zM26 21.5l3 3.5-3 3.5-3-3.5z" fill="var(--cab)" strokeWidth={2} />
+    </>
+  ),
+  wizardsWar: (
+    <>
+      <path d="M8 23C10 10 14 3 22 2c-3 4-1 11 2 21z" fill="#8A4FD0" />
+      <path d="M2 24q14 8 28 0-3-4-7-3.5-7 2-14 0Q5 20 2 24z" fill="#8A4FD0" />
+      <path d="M15.5 10l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.7 1.4.5-3-2.1-2.1 3-.4z" fill="var(--cab)" strokeWidth={1.6} />
+    </>
+  ),
+  dragon: (
+    <>
+      <path d="M7 9L2.5 1.5 12 5zM25 9l4.5-7.5L20 5z" fill="#FFE0A8" />
+      <path d="M4 14c0-12.5 24-12.5 24 0 0 4-3 6-3 9 0 9.5-18 9.5-18 0 0-3-3-5-3-9z" fill="var(--flame)" />
+      <circle cx={10.5} cy={13} r={3.9} fill="#FFF" strokeWidth={2.2} />
+      <circle cx={21.5} cy={13} r={3.9} fill="#FFF" strokeWidth={2.2} />
+      <path d="M11 12v2M21 12v2" strokeWidth={3} />
+      <path d="M12.5 22.5v.01M19.5 22.5v.01" strokeWidth={3.2} />
+      <path d="M12 27q4 2.5 8 0" strokeWidth={2.2} />
+    </>
+  ),
+  guildsProcession: (
+    <>
+      <path d="M8 30V3" strokeWidth={5} />
+      <path d="M8 30V3" stroke="#D28633" strokeWidth={2} />
+      <path d="M9 4h20l-5 6.5 5 6.5H9z" fill="var(--violet)" />
+      <path d="M13 10.5h6M16 7.5v6" stroke="var(--cab)" strokeWidth={3} />
+      <circle cx={8} cy={3} r={2.2} fill="var(--cab)" strokeWidth={1.8} />
+    </>
+  ),
+  portal: (
+    <>
+      <ellipse cx={16} cy={16} rx={11.5} ry={14} fill="#46E0D8" />
+      <ellipse cx={16} cy={16} rx={7.5} ry={10} fill="#6A3FC0" strokeWidth={2.2} />
+      <path d="M16 11c5 0 5 8 0 8-3 0-3-4-.5-4.5" stroke="#EBDCFF" strokeWidth={2.4} />
+    </>
+  ),
+  trollStrike: (
+    <>
+      <path d="M6 13C5 1 27 1 26 13l3 1c0 4-2 5-4 4-1 14-17 14-18 0-2 1-4 0-4-4z" fill="#93A98A" />
+      <path d="M9 11q3-2 6 0M23 11q-3-2-6 0" strokeWidth={3} />
+      <path d="M12 14v.01M20 14v.01" strokeWidth={3.6} />
+      <path d="M14.5 14h3l1.5 5h-6z" fill="#C5D4B4" strokeWidth={2} />
+      <path d="M11 24.5q5-3 10 0" strokeWidth={2.4} />
+    </>
+  ),
+  broomJam: (
+    <>
+      <path d="M5 4l14 14M27 4L13 18" strokeWidth={5.5} />
+      <path d="M5 4l14 14M27 4L13 18" stroke="#D28633" strokeWidth={2.4} />
+      <path d="M17 19l3-3c4 2 7 5 9 9l-5 4c-2-4-4-7-7-10zM15 19l-3-3c-4 2-7 5-9 9l5 4c2-4 4-7 7-10z" fill="#F2C14E" />
+    </>
+  ),
+  deadQuestions: (
+    <>
+      <path d="M4 14C4-1 28-1 28 14c0 4-2 5-3 7v7H7v-7c-1-2-3-3-3-7z" fill="#F6F0DF" />
+      <circle cx={11} cy={14} r={3.2} fill={INK} stroke="none" />
+      <circle cx={21} cy={14} r={3.2} fill={INK} stroke="none" />
+      <path d="M12 23.5V28M16 23.5V28M20 23.5V28" strokeWidth={2.2} />
+    </>
+  ),
+  broomInspection: (
+    <>
+      <path d="M8 2v14" strokeWidth={5.5} />
+      <path d="M8 2v14" stroke="#D28633" strokeWidth={2.4} />
+      <path d="M5 15h6c1 5 3 8 4 13H1c1-5 3-8 4-13z" fill="#F2C14E" />
+      <path d="M16 14l4 5 9-12" strokeWidth={6.5} />
+      <path d="M16 14l4 5 9-12" stroke="var(--go)" strokeWidth={3.2} />
+    </>
+  ),
 };
