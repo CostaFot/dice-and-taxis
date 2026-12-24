@@ -506,6 +506,7 @@
   position: absolute;
   bottom: 0;
   height: auto;
+  overflow: visible;
 }
 
 @keyframes turn-rattle {
