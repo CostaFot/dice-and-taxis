@@ -216,6 +216,9 @@
   .rival-by {
     min-height: 150px;
   }
+  .rival-face {
+    flex-basis: min(200px, 100cqw - 22px);
+  }
   .rival[data-spare='1'] {
     --scale: 1.22;
   }
@@ -262,13 +265,13 @@
   gap: 6px;
   background: var(--spot);
   color: #f5f0e6;
-  font: 400 21cqw/0.9 Anton, Impact, sans-serif;
+  font: 400 20cqw/0.9 Anton, Impact, sans-serif;
   text-transform: uppercase;
 }
 
 .rival-redLight .rival-name small {
-  margin-bottom: -1px;
-  font-size: 12px;
+  margin-bottom: 3px;
+  font-size: 11px;
   letter-spacing: 0.12em;
 }
 
@@ -328,9 +331,10 @@
 .rival-gildedGazette .rival-name {
   flex-direction: column;
   margin: 0 14px;
+  padding-top: 8px;
   border-bottom: 1px solid var(--spot);
   color: var(--print);
-  font: italic 800 20cqw/0.8 'Playfair Display', Georgia, serif;
+  font: italic 800 19cqw/0.76 'Playfair Display', Georgia, serif;
   text-align: center;
 }
 
@@ -353,6 +357,13 @@
 
 .rival-gildedGazette .rival-by {
   font-family: Newsreader, Georgia, serif;
+}
+
+/* Hers is the longest name there is. */
+.rival-gildedGazette:is([data-squeeze='2'], [data-squeeze='3']) .rival-by {
+  gap: 5px;
+  margin-inline: 11px 9px;
+  font-size: 12px;
 }
 
 .rival-gildedGazette .rival-by strong,
@@ -531,8 +542,9 @@
 .rival-bentQuill .rival-name {
   gap: 2px;
   background: var(--spot);
+  padding-bottom: 5px;
   color: #f3e8cb;
-  font: 700 25cqw/0.76 Almendra, Georgia, serif;
+  font: 700 23cqw/0.76 Almendra, Georgia, serif;
 }
 
 .rival-bentQuill .rival-name svg {
@@ -602,8 +614,9 @@
 .rival-royalChronicle .rival-name {
   gap: 4px;
   margin: 0 12px;
+  padding-top: 5px;
   border-bottom: 3px double var(--spot);
-  font: 700 19.5cqw/0.72 UnifrakturCook, Georgia, serif;
+  font: 700 19cqw/0.72 UnifrakturCook, Georgia, serif;
 }
 
 .rival-royalChronicle .rival-name svg {

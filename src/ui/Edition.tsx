@@ -120,7 +120,7 @@ function Rival({ title: { id, name, by, stamp }, piece: { headline, story, mark,
 }
 
 /** Headlines are somewhere between these, in pixels. */
-const HEADLINE = { least: 17, most: 46 };
+const HEADLINE = { least: 17, most: 54 };
 
 /** How many things can go when there isn't room: what they've scribbled on it, then some of the picture, then a size of type. */
 const SQUEEZES = 3;
