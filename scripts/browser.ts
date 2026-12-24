@@ -1,7 +1,8 @@
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import type { Readable, Writable } from 'node:stream';
 
 /** Just enough of a browser to look at the game with. Uses the Chromium that's installed, or `CHROME`. */
 export interface Page {
@@ -33,27 +34,36 @@ interface Message {
 
 export const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
+/**
+ * Nothing's left behind, however a check ends. The browser is on the other end of a pipe, and shuts itself when
+ * there's nobody on this one, which goes for a check that's been killed as well as one that's finished. The
+ * shell that started it clears up its folder afterwards, and is on its own so that nobody stops it by accident.
+ */
 export async function browser(): Promise<Page> {
+  const name = process.env.CHROME ?? 'chromium';
   const profile = mkdtempSync(join(tmpdir(), 'dice-and-taxis-'));
-  const flags = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${profile}`, '--remote-debugging-port=0'];
-  const child = spawn(process.env.CHROME ?? 'chromium', [...flags, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-  const address = await new Promise<string>((done, fail) => {
-    let text = '';
-    child.on('error', fail);
-    child.stderr.on('data', (chunk: Buffer) => {
-      text += chunk.toString();
-      const found = text.match(/ws:\/\/\S+/);
-      if (found) done(found[0]);
-    });
+  const flags = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${profile}`, '--remote-debugging-pipe'];
+  const child = spawn('sh', ['-c', '"$@"; code=$?; rm -rf "$0"; exit $code', profile, name, ...flags, 'about:blank'], {
+    detached: true,
+    stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'],
   });
-
-  const socket = new WebSocket(address);
-  await new Promise((done) => socket.addEventListener('open', done, { once: true }));
+  const [to, from] = child.stdio.slice(3) as [Writable, Readable];
   const waiting = new Map<number, { done: (result: unknown) => void; fail: (error: Error) => void }>();
+  let over: Error | undefined;
+  const gone = new Promise<void>((done) =>
+    child.once('exit', (code) => {
+      over = new Error(code === 127 ? `There's no ${name} to look with` : `${name} has gone (${code})`);
+      for (const { fail } of waiting.values()) fail(over);
+      done();
+    }),
+  );
+  // It can't be written to once it's gone, which is said above.
+  to.on('error', () => {});
+
   let complaints: string[] = [];
   let sent = 0;
-  socket.addEventListener('message', ({ data }) => {
-    const { id, method, params, result, error } = JSON.parse(String(data)) as Message;
+  const hear = (text: string) => {
+    const { id, method, params, result, error } = JSON.parse(text) as Message;
     if (id !== undefined) {
       const call = waiting.get(id);
       waiting.delete(id);
@@ -64,12 +74,23 @@ export async function browser(): Promise<Page> {
     } else if (method === 'Runtime.consoleAPICalled' && (params?.type === 'error' || params?.type === 'warning')) {
       complaints.push((params.args ?? []).map((item) => item.value ?? item.description).join(' '));
     }
+  };
+  // Everything it says ends in a \0, and turns up in whatever pieces it likes.
+  let half = '';
+  from.setEncoding('utf8').on('data', (chunk: string) => {
+    const [rest = '', ...more] = chunk.split('\0');
+    half += rest;
+    for (const next of more) {
+      hear(half);
+      half = next;
+    }
   });
   const send = <T>(method: string, params: object = {}, sessionId?: string) =>
     new Promise<T>((done, fail) => {
+      if (over) return fail(over);
       sent += 1;
       waiting.set(sent, { done: done as (result: unknown) => void, fail });
-      socket.send(JSON.stringify({ id: sent, method, params, sessionId }));
+      to.write(`${JSON.stringify({ id: sent, method, params, sessionId })}\0`);
     });
 
   const { targetId } = await send<{ targetId: string }>('Target.createTarget', { url: 'about:blank' });
@@ -114,10 +135,8 @@ export async function browser(): Promise<Page> {
       return said;
     },
     async close() {
-      const gone = new Promise((done) => child.once('exit', done));
-      child.kill();
+      to.end();
       await gone;
-      rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     },
   };
   return page;
