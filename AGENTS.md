@@ -203,7 +203,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
     `boot.ts` the boot with the perks in it, `cast.ts` and `speech.ts` how the drivers talk,
-    `tunes.ts` the hold music and every car radio, `changes.ts` a driver turning into something or doing
+    `tunes.ts` the hold music and every car radio, `march.ts` winning, `changes.ts` a driver turning into something or doing
     what they've been asked. `oddities.ts` is what plays in the band and isn't an instrument.
   - `cues.ts` decides what to play by comparing the game now with a moment ago, and `desk.ts` plays
     it. The rules don't know there's any sound. Something they can't see happen, like the boot

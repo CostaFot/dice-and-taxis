@@ -362,6 +362,73 @@
   }
 }
 
+/* The ones on the sign, when somebody taps one. It hops up its string and knocks the other one away. */
+.die-hit {
+  fill: none;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.die-tapped {
+  --far: 7deg;
+  animation: die-swing 0.8s ease-out;
+}
+
+.die-nudged {
+  --far: -13deg;
+  animation: die-swing 1s 0.07s ease-out;
+}
+
+/* They hang from the top of their strings, one either side. */
+:is(.die-tapped, .die-nudged) {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+@keyframes die-swing {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(calc(var(--side) * var(--far)));
+  }
+  48% {
+    transform: rotate(calc(var(--side) * var(--far) * -0.45));
+  }
+  74% {
+    transform: rotate(calc(var(--side) * var(--far) * 0.2));
+  }
+}
+
+.die-tapped .die-hop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: die-hop 0.62s ease-in-out;
+}
+
+@keyframes die-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  9% {
+    transform: scale(1.14, 0.84);
+  }
+  32% {
+    transform: translateY(-17px) scale(0.96, 1.05);
+  }
+  54% {
+    transform: scale(1.08, 0.92);
+  }
+  73% {
+    transform: translateY(-6px);
+  }
+  88% {
+    transform: translateY(1px) scale(1.03, 0.97);
+  }
+}
+
 .dice-rolling .dice-string {
   animation: fling 0.42s ease-in-out infinite;
 }

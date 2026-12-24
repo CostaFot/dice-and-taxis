@@ -13,6 +13,7 @@ import { feelingOf } from '../game/feeling.ts';
 import { levelFor, perksOwed, type Save } from '../game/progress.ts';
 import { FAMILIAR, JOURNEYS } from '../game/tuning.ts';
 import type { CityId, DriverId, Run } from '../game/types.ts';
+import { play } from '../sound/desk.ts';
 import { Boot } from './Boot.tsx';
 import { CityStage } from './CityStage.tsx';
 import { LevelCard } from './DayOver.tsx';
@@ -197,6 +198,8 @@ const ChangeLog = () => (
   </>
 );
 
+const bounce = (): void => play([{ play: 'bounce' }]);
+
 /** Fair warning. */
 const Loud = () => (
   <span className="where-to-loud">
@@ -244,7 +247,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
   return (
     <>
       <CityStage city={run?.city}>
-        <Logo className="logo" />
+        <Logo className="logo" onKnock={bounce} />
         <Corner />
         <ChangeLog />
       </CityStage>

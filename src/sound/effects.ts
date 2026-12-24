@@ -1,6 +1,7 @@
 import { brass, chip, cymbal, flute, harp, kazoo, keys, kick, musicBox, pitch, playLine, snare, strings, timpani, tom, tuba } from './band.ts';
 import { pursued } from './inspector.ts';
 import { about, crunch, hiss, judder, knocks, level, mouth, type Points, type Sound, struck, through, tone, up, volume } from './kit.ts';
+import { fanfare, flatFanfare } from './march.ts';
 import { applause, bubbles, clang, coins, crowd, ding, door, engine, glass, hoot, hubcap, raspberry, settling, shutter, skid, thud } from './props.ts';
 
 /** What the app does, how a roll went, and how the day's going. `n` is explained where it's used. */
@@ -435,24 +436,6 @@ const power: Sound = (k, t) => {
   return 0.8;
 };
 
-const fanfare: Sound = (k, t) => {
-  const step = 0.1;
-  playLine(k, t, brass, 'G4+C5+E5 . G4+C5+E5 G4+C5+E5 G4+C5+E5 - . Ab4+C5+Eb5 - . Bb4+D5+F5 - . . C5+E5+G5+C6 - - - - - - - -', step, 0.32);
-  playLine(k, t, timpani, 'C3 . C3 C3 C3 . . Ab2 . . Bb2 . C3 C3 C3', step, 0.6);
-  cymbal(k, t + 14 * step, 0, 1.4, 0.6);
-  crowd(k, t + 14 * step, { seconds: 1.3, loud: 0.4, says: ['e', 'e', 'i'], hz: 330, slide: 2, many: 8, size: 0.8 });
-  return 2.9;
-};
-
-/** The same band, after lunch. */
-const flatFanfare: Sound = (k, t) => {
-  const step = 0.12;
-  playLine(k, t, brass, 'G4+C5 . G4+C5 G4+C5 G4+C5 - . Ab4+C5 - . Bb4+C#5 - . . B4+Eb5 - - - - -', step, 0.42);
-  playLine(k, t, tuba, 'C3 . . . C3 . . Ab2 . . Bb2 . . . C3 - - - B2 -', step, 0.5);
-  hoot(k, t + 21 * step, [392, 440], 0.12, 0.45);
-  return 2.8;
-};
-
 /** For the day. It was so young. */
 const funeral: Sound = (k, t) => {
   const step = 0.125;
@@ -525,11 +508,19 @@ const toot: Sound = (k, t) => {
   return 0.24;
 };
 
+/** A fuzzy die on a bit of string, and the other one getting it a moment later. You hear the string more than the die. */
+const bounce: Sound = (k, t) => {
+  const hz = about(208);
+  tone(k, t, { wave: [1, 0.45, 0.2, 0.08], hz: [[0, hz], [0.05, hz * 1.75], [0.13, hz * 1.2], [0.22, hz * 1.5], [0.32, hz * 1.35]], vol: [[0.006, 0.55], [0.1, 0.3], [0.34, 0]] });
+  for (const [at, loud] of [[0, 0.6], [0.085, 0.35]] as const) hiss(k, t + at, { vol: [[0.004, loud], [0.05, 0]], pass: [['bandpass', 620, 0.9]] });
+  return 0.34;
+};
+
 export const EFFECTS = {
   tap, pip, photo, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, engineStart, cardoor, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, gulp,
   rattle, drumroll, clack, good, bad,
   airhorn, tada, heavens, rimshot, polite, deskBell, slide, boing, whoopee, trombone, pipe, boom, crash,
-  poke, toot,
+  poke, toot, bounce,
   stamp, star, level: level_, levelUp, power, fanfare, flatFanfare, funeral, crickets, cough, broken, pursued,
 } satisfies Record<string, Sound>;
 
