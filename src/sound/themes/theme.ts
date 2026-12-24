@@ -1,3 +1,4 @@
+import type { CityId } from '../../game/types.ts';
 import { type Note, readLine } from '../band.ts';
 import { type Kit, level } from '../kit.ts';
 import { type Instrument, type InstrumentId, ORCHESTRA } from './orchestra.ts';
@@ -7,7 +8,7 @@ import { TRIMS } from './trims.ts';
  * The drivers' themes, and what plays them. Each driver has one tune, which is theirs, and every city
  * has its own band. The band gets its own arrangement and never just the same notes on something else.
  */
-export type CityId = 'normal' | 'future' | 'fantasy';
+export type { CityId };
 
 export interface Part {
   by: InstrumentId;

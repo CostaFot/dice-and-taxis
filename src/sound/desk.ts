@@ -2,13 +2,14 @@ import type { DriverId } from '../game/types.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
 import { BOOT, opening } from './boot.ts';
 import { HORNS, hums, says } from './cast.ts';
-import { type Cue, cuesFor, isSmall, type Score, scoreFor } from './cues.ts';
+import { type Cue, cuesFor, isSmall, type Score, scoreFor, type Theming } from './cues.ts';
 import { type EffectId, EFFECTS } from './effects.ts';
 import { type Kit, level, place, type Sound } from './kit.ts';
 import { LEVELS } from './levels.ts';
-import { play as startTune, type Playing } from './music.ts';
+import { play as startTune } from './music.ts';
 import { NEWS_SOUNDS } from './news.ts';
 import { SCENE_SOUNDS, surprise } from './scenes.ts';
+import type { Band as Theirs } from './themes/pit.ts';
 import { LATE, type Tune } from './tunes.ts';
 
 /** The mixing desk. Watches the game, plays what `cues.ts` asks for, and knows when to shut up. */
@@ -18,19 +19,38 @@ interface Desk {
   /** Everything goes through here, so muting is one knob. */
   master: GainNode;
   room: Kit;
-  /** Music makes way for whatever's being said over it. */
+  /** Music makes way for whatever's being said over it. A driver's own doesn't go as far away as the radio does. */
   duck: GainNode;
+  under: GainNode;
   opened: number;
 }
 
+/** How loud, and the highest and lowest it lets through, in Hz. */
+interface Knobs {
+  loud: number;
+  top: number;
+  bottom: number;
+}
+
 interface Band {
-  id: string;
-  tune: Tune;
-  playing: Playing;
+  /** A tune, or a driver's own band. */
+  what: Tune | Theirs;
+  /** Writes the next bit of it. */
+  tick(score: Score): void;
+  /** Says how it'd like to go: how long it's left alone for, and then how quickly it fades. */
+  leave(): { rings: number; fades: number };
+  score: Score;
+  set: Knobs;
   loud: GainNode;
   top: BiquadFilterNode;
   bottom: BiquadFilterNode;
-  score: Score;
+}
+
+/** Whoever's driving next, and their band once it's ready. It's null if they haven't got one. */
+interface Seat {
+  who: Theming['who'];
+  city: Theming['city'];
+  band?: Theirs | null;
 }
 
 /** Somebody who's got the floor, and how to take it back off them. */
@@ -42,6 +62,9 @@ interface Turn {
 let desk: Desk | null = null;
 let band: Band | null = null;
 let turn: Turn | null = null;
+let seat: Seat | null = null;
+/** When the stage is clear, after somebody's last note. */
+let clear = 0;
 /** How far everybody's got with their tapes, so a radio carries on where it was. */
 const places = new Map<Tune, number>();
 let stuck = 0;
@@ -67,10 +90,11 @@ function open(): Desk {
   master.connect(cap);
   const room = place(ctx, master);
   const duck = level(room, 1, master);
+  const under = level(room, 1, master);
   ctx.addEventListener('statechange', () => {
     if (ctx.state === 'running') stuck = 0;
   });
-  return { ctx, master, room, duck, opened: performance.now() };
+  return { ctx, master, room, duck, under, opened: performance.now() };
 }
 
 /**
@@ -107,6 +131,14 @@ const ofCue = (cue: Exclude<Cue, { buzz: unknown }>): { id: string; sound: Sound
   return { id: `voice/${cue.who}`, sound: (k, t) => says(k, t, cue.who, cue.says) };
 };
 
+/** Turns the music down from one time until another. */
+function makeWay({ duck, under }: Desk, from: number, until: number, [radio, theirs]: readonly [radio: number, theirs: number] = [0.16, 0.55]): void {
+  duck.gain.setTargetAtTime(radio, from, 0.05);
+  duck.gain.setTargetAtTime(1, until, 0.35);
+  under.gain.setTargetAtTime(theirs, from, 0.12);
+  under.gain.setTargetAtTime(1, until, 0.6);
+}
+
 /** Takes the floor back, quickly but without a click. */
 export function hush(seconds = 0.07): void {
   for (const buzz of buzzes) clearTimeout(buzz);
@@ -119,12 +151,15 @@ export function hush(seconds = 0.07): void {
     gain.setTargetAtTime(0, t, seconds / 3);
   }
   setTimeout(() => outs.forEach((node) => node.disconnect()), seconds * 1000 + 400);
-  desk.duck.gain.cancelScheduledValues(t);
-  desk.duck.gain.setTargetAtTime(1, t, 0.2);
+  for (const { gain } of [desk.duck, desk.under]) {
+    gain.cancelScheduledValues(t);
+    gain.setTargetAtTime(1, t, 0.2);
+  }
   turn = null;
 }
 
-function perform({ ctx, room, duck }: Desk, cues: readonly Cue[]): void {
+function perform(on: Desk, cues: readonly Cue[]): void {
+  const { ctx, room } = on;
   const floor = cues.some((cue) => !isSmall(cue));
   if (floor) hush();
   const out = level(room, 1, room.out);
@@ -142,8 +177,7 @@ function perform({ ctx, room, duck }: Desk, cues: readonly Cue[]): void {
   }
   if (!floor) return;
   turn = { outs: [out, hall], ends: last };
-  duck.gain.setTargetAtTime(0.16, start, 0.05);
-  duck.gain.setTargetAtTime(1, last, 0.35);
+  makeWay(on, start, last);
 }
 
 /** Phones that can, and people who haven't asked for things to keep still. */
@@ -170,31 +204,77 @@ export function test(id: string, sound: Sound): void {
   wake();
   if (!desk) return;
   hush();
-  const { ctx, room, duck } = desk;
+  const { ctx, room } = desk;
   const out = level(room, 1, room.out);
   const hall = level(room, 1, room.hall);
   const loud = LEVELS[id] ?? 0.4;
   const start = ctx.currentTime + 0.02;
   const ends = start + sound({ ctx, out: level(room, loud, out), hall: level(room, loud, hall) }, start);
   turn = { outs: [out, hall], ends };
-  duck.gain.setTargetAtTime(0, start, 0.03);
-  duck.gain.setTargetAtTime(1, ends, 0.35);
+  makeWay(desk, start, ends, [0, 0]);
 }
 
 /* Music */
 
+/** Turns a driver's own music down until it's about as loud as their radio was. */
+const THEIRS = 0.5;
+
+const pit = () => import('./themes/pit.ts');
+
+/** A driver's own band, if it's ready. It's undefined while it's still tuning up, and null if there isn't one. */
+function bandFor({ ctx }: Desk, { who, city }: Theming): Theirs | null | undefined {
+  if (seat?.who === who && seat.city === city) return seat.band;
+  const mine: Seat = { who, city };
+  seat = mine;
+  // It has to be fetched, and there's always the radio if it can't be.
+  void pit()
+    .then((it) => it.seat(who, city, ctx.sampleRate))
+    .catch(() => null)
+    .then((it) => {
+      mine.band = it;
+      if (seat === mine) conduct(scoreFor(now()));
+    });
+  return undefined;
+}
+
 function strike(): void {
   if (!band || !desk) return;
-  const { tune, playing, loud } = band;
-  // Panic starts from the beginning every time.
-  if (tune !== LATE) places.set(tune, playing.at());
+  const { leave, loud } = band;
+  const { rings, fades } = leave();
   const t = desk.ctx.currentTime;
   loud.gain.cancelScheduledValues(t);
-  loud.gain.setTargetAtTime(0, t, 0.05);
-  setTimeout(() => loud.disconnect(), 900);
+  loud.gain.setTargetAtTime(0, t + rings, fades);
+  setTimeout(() => loud.disconnect(), (rings + fades * 6) * 1000 + 600);
   band = null;
 }
 
+/** Puts somebody on the stage, and says how to work them. */
+function start(ctx: AudioContext, what: Tune | Theirs, to: AudioNode): Pick<Band, 'tick' | 'leave'> {
+  if ('play' in what) {
+    // Once the door's shut.
+    const playing = what.play(ctx, to, ctx.currentTime + 0.3);
+    return {
+      tick: ({ theme }) => playing.tick(theme?.left),
+      // The last note's allowed to ring. If they never got to it, they still don't stop dead.
+      leave() {
+        const [rings, fades] = playing.over() ? [0.8, 0.4] : [0, 0.3];
+        clear = performance.now() + (rings + fades) * 1000;
+        return { rings, fades };
+      },
+    };
+  }
+  const playing = startTune({ ctx, out: to, hall: to }, what, places.get(what) ?? 0);
+  return {
+    tick: ({ rate }) => playing.tick(rate),
+    leave() {
+      // Panic starts from the beginning every time.
+      if (what !== LATE) places.set(what, playing.at());
+      return { rings: 0, fades: 0.05 };
+    },
+  };
+}
+
+/** One band at a time. */
 function conduct(score: Score | null): void {
   const on = awake();
   const ask = now().sound.music ? score : null;
@@ -202,32 +282,38 @@ function conduct(score: Score | null): void {
     strike();
     return;
   }
-  const { ctx, room, duck } = on;
+  const { ctx, room } = on;
+  const { theme } = ask;
+  const ready = theme && bandFor(on, theme);
+  const theirs = theme?.waits ? null : ready;
+  // They won't be long. If the radio's on it can stay on, but it isn't worth turning on.
+  if (theme && theirs === undefined && !band) return;
+  const what = theirs ?? ask.tune;
+  const want: Knobs = theme && theirs ? { loud: theme.loud * theirs.loud * THEIRS, top: theme.top, bottom: 20 } : { loud: ask.loud * (LEVELS[ask.id] ?? 0.2), top: ask.top, bottom: ask.bottom };
   const t = ctx.currentTime;
-  if (band?.tune !== ask.tune) {
+  if (band?.what !== what) {
     strike();
-    const loud = level(room, 0, duck);
+    if (performance.now() < clear) return;
+    // Their first note's the start of their tune, so there's no creeping in.
+    const loud = level(room, theirs ? want.loud : 0, theirs ? on.under : on.duck);
     const top = ctx.createBiquadFilter();
     const bottom = ctx.createBiquadFilter();
     top.type = 'lowpass';
     bottom.type = 'highpass';
-    top.frequency.value = ask.top;
-    bottom.frequency.value = ask.bottom;
+    top.frequency.value = want.top;
+    bottom.frequency.value = want.bottom;
     top.connect(bottom);
     bottom.connect(loud);
-    loud.gain.setTargetAtTime(ask.loud * (LEVELS[ask.id] ?? 0.2), t, 0.25);
-    const playing = startTune({ ctx, out: top, hall: top }, ask.tune, places.get(ask.tune) ?? 0);
-    band = { id: ask.id, tune: ask.tune, playing, loud, top, bottom, score: ask };
+    loud.gain.setTargetAtTime(want.loud, t, 0.25);
+    band = { what, ...start(ctx, what, top), score: ask, set: want, loud, top, bottom };
     return;
   }
-  const was = band.score;
+  const { set } = band;
+  const slow = theirs ? 3 : 1;
   // This runs every frame while a car's moving, so only bother the knobs when there's something to hear.
-  if (Math.abs(was.top / ask.top - 1) > 0.04) band.top.frequency.setTargetAtTime(ask.top, t, 0.08);
-  else ask.top = was.top;
-  if (Math.abs(was.bottom - ask.bottom) > 6) band.bottom.frequency.setTargetAtTime(ask.bottom, t, 0.08);
-  else ask.bottom = was.bottom;
-  if (Math.abs(was.loud - ask.loud) > 0.03) band.loud.gain.setTargetAtTime(ask.loud * (LEVELS[ask.id] ?? 0.2), t, 0.1);
-  else ask.loud = was.loud;
+  if (Math.abs(set.top / want.top - 1) > 0.04) band.top.frequency.setTargetAtTime((set.top = want.top), t, 0.08 * slow);
+  if (Math.abs(set.bottom - want.bottom) > 6) band.bottom.frequency.setTargetAtTime((set.bottom = want.bottom), t, 0.08);
+  if (Math.abs(set.loud - want.loud) > 0.03 * (LEVELS[ask.id] ?? 0.2)) band.loud.gain.setTargetAtTime((set.loud = want.loud), t, 0.1 * slow);
   band.score = ask;
 }
 
@@ -250,6 +336,8 @@ function changed(before: State, after: State): void {
       }, 250);
     }
   }
+  // So that the bands are here by the time anybody books a car.
+  if (after.screen === 'day' && before.screen !== 'day' && wanted() && after.sound.music) void pit().catch(() => {});
   // Walking out on somebody mid-sentence.
   if (before.screen === 'day' && after.screen === 'home') hush();
   play(cuesFor(before, after));
@@ -287,7 +375,7 @@ export function listen(): void {
     else if (wanted()) void desk.ctx.resume().catch(() => {});
   });
   setInterval(() => {
-    if (awake() && band) band.playing.tick(band.score.rate);
+    if (awake() && band) band.tick(band.score);
     else if (awake()) conduct(scoreFor(now()));
   }, 60);
 }

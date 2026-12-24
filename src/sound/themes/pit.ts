@@ -1,6 +1,6 @@
 import type { Sample } from './samples.ts';
 import { forget, has, keep, prepare } from './orchestra.ts';
-import { type Arrangement, build, type CityId, type Theme, wants } from './theme.ts';
+import { build, type CityId, perform, type Playing, type Theme, wants } from './theme.ts';
 import { VOLUMES } from './volumes.ts';
 
 /**
@@ -10,14 +10,22 @@ import { VOLUMES } from './volumes.ts';
 const FILES = import.meta.glob<{ theme: Theme }>('./drivers/*.ts');
 
 export interface Band {
-  music: Arrangement;
-  city: CityId;
   /** How far to turn it up, so that they're all as loud as each other. */
   loud: number;
+  /** From the beginning, which is the bit with the tune in it. */
+  play(ctx: BaseAudioContext, to: AudioNode, start?: number): Playing;
 }
 
-/** Null once it's turned out there can't be one. */
-let worker: Worker | null | undefined;
+function hire(): Worker | null {
+  try {
+    return new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+  } catch {
+    return null;
+  }
+}
+
+/** Null if there can't be one, and then it's done by hand. */
+let worker = hire();
 /** The notes that somebody's waiting for, and what to do when they've all turned up. */
 let waiting: { names: Set<string>; done: () => void } | null = null;
 
@@ -39,14 +47,10 @@ async function byHand(names: readonly string[]): Promise<void> {
 }
 
 function rehearse(names: readonly string[]): void {
-  if (worker === undefined) {
-    try {
-      worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
-    } catch {
-      worker = null;
-    }
+  if (!worker) {
+    void byHand(names);
+    return;
   }
-  if (!worker) return void byHand(names);
   worker.onmessage = ({ data: { name, sample } }: MessageEvent<{ name: string; sample: Sample }>) => {
     keep(name, sample);
     arrived(name);
@@ -77,5 +81,5 @@ export async function seat(who: string, city: CityId, rate: number): Promise<Ban
   });
   rehearse(all.filter((name) => !has(name)));
   await ready;
-  return { music, city, loud: VOLUMES[`${who}/${city}`] ?? 1 };
+  return { loud: VOLUMES[`${who}/${city}`] ?? 1, play: (ctx, to, start) => perform(ctx, to, city, music, start) };
 }
