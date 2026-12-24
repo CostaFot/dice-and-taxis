@@ -37,12 +37,22 @@ export const RELEASES: readonly [Release, ...Release[]] = [
   },
   {
     version: '0.24.0',
-    date: '2026-12-24',
+    date: '2026-12-25',
     changes: [
       { says: 'Every button now has a thick edge and goes down when you press it. Nothing else does.', ticket: 'COS-624', issue: 37 },
       { says: 'New faces, Sob story and Check look like buttons. They always were.', ticket: 'COS-624', issue: 37 },
       { says: 'An empty place in the list of drivers doesn’t look like one. There’s nobody there to press.', ticket: 'COS-624', issue: 37 },
-      { says: 'Commander Flockhart’s price fits on a narrow phone.' },
+    ],
+  },
+  {
+    version: '0.23.1',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Tattie and Misty start the day one donation short of the goal. Tattie’s mum sent the first two.', ticket: 'COS-625', issue: 17 },
+      { says: 'Misty gets a donation whenever a stop goes badly. It used to be only when there were dice in it.', ticket: 'COS-625', issue: 17 },
+      { says: 'The card about their donations no longer says that they help with every roll. It’s one roll.', ticket: 'COS-626', issue: 17 },
+      { says: 'Commander Flockhart’s fare stays on the screen when it’s over ƒ100. It used to go off the side.', ticket: 'COS-614', issue: 34 },
+      { says: 'You can’t pay for a sandwich when Barry’s full, or for sea water when the tide’s in. The button says so.', ticket: 'COS-627' },
     ],
   },
   {

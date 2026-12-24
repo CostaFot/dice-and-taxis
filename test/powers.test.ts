@@ -167,6 +167,18 @@ describe('Hexa’s sulk', () => {
   });
 });
 
+describe('a stop without any dice in it', () => {
+  it('only moves the meters that say so', () => {
+    for (const undiced of [undefined, true] as const) {
+      give({ meter: { ...METER, adds: { good: 1, bad: 2, disaster: 1 }, undiced } });
+      const run = riding('steve');
+      const how = (good: boolean, rolled: boolean) => meterMove(run, rideOf(run), { good, went: 'fine', outcome: null, rolled });
+      expect([how(true, true), how(false, true)]).toEqual([1, 2]);
+      expect([how(true, false), how(false, false)]).toEqual(undiced ? [1, 2] : [0, 0]);
+    }
+  });
+});
+
 describe('a move', () => {
   it('says what it costs, and costs that', () => {
     move('roast', { price: 5, minutes: 2, meter: 3, bill: { money: 10, label: 'Gravy' } });
@@ -203,6 +215,29 @@ describe('a move', () => {
     give({ meter: { ...METER, better: 'down', start: 0 }, moves: ['roast', 'earth'] });
     const other = riding('steve');
     expect(movesNow(other).map(({ gains, costs }) => [gains.length, costs.length])).toEqual([[0, 1], [0, 0]]);
+  });
+
+  it('takes nobody’s money when the meter can’t go any further', () => {
+    move('roast', { price: 5, meter: 3 });
+    move('earth', { price: 5, meter: -3 });
+    move('bun', { price: 5, meter: 3, boost: { rolls: 1, effects: { when: { always: 1 } } } });
+    give({ meter: METER, moves: ['roast', 'earth', 'bun'] });
+    const run = riding('steve');
+    const ride = rideOf(run);
+    const why = () => movesNow(run).map((offer) => offer.why);
+    expect(why()).toEqual([null, null, null]);
+    // One step's still a step.
+    ride.gauge = 5;
+    expect(why()).toEqual([null, null, null]);
+    ride.gauge = 6;
+    // There's more to a bun than that.
+    expect(why()).toEqual(['Steam’s already full', null, null]);
+    const { money } = run;
+    perform(run, { type: 'move', move: 'roast' });
+    expect([run.money, ride.moves, ride.gauge]).toEqual([money, undefined, 6]);
+    expect(run.notice).toMatchObject({ text: 'Steam’s already full.', tone: 'bad' });
+    ride.gauge = 0;
+    expect(why()).toEqual([null, 'Steam’s already at 0', null]);
   });
 
   it('isn’t billed for a ride that never got there', () => {
