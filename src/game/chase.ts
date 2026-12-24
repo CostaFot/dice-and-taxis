@@ -27,8 +27,8 @@ export const gapAfter = (seed: number): number => whole(diceFor(~seed), ...CHASE
 export const isChased = ({ chase, index }: Pick<Run, 'chase' | 'index'>): boolean => chase !== undefined && chase.on === index && !chase.ended;
 
 /** How far behind he starts, and ends up, on the map. */
-const FAR = 170;
-const CLOSE = 58;
+export const FAR = 170;
+export const CLOSE = 58;
 
 /** How he is in this city. */
 export const inspectorIn = (run: Pick<Run, 'city'>): Incarnation => INSPECTOR.cities[cityFor(run).id];

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon, Picture } from '../art/icons.tsx';
+import { CityMark, Icon, Picture } from '../art/icons.tsx';
 import { Logo } from '../art/Logo.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
@@ -76,6 +76,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
             return (
               <button key={d.id} type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={unmetIn(d.city)}>
                 ?
+                {d.city && <CityMark id={d.city} />}
               </button>
             );
           }
