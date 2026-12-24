@@ -56,19 +56,19 @@ export function Opens({ id, first, out, done = false, choosing = false }: OpensP
 }
 
 /** One thing about them. It's blacked out until it's come out, and the first time anybody looks they see it happen. */
-function Entry({ fact, out, fresh }: { fact: Fact; out: boolean; fresh: boolean }) {
+function Entry({ id, fact, out, fresh }: { id: DriverId; fact: Fact; out: boolean; fresh: boolean }) {
   return (
     <li className="entry">
       <h3>
         {fact.title}
-        {fresh && <small>new</small>}
+        {fresh && <small>New</small>}
       </h3>
       {out ? (
         <>
           <p>
             <span className={fresh ? 'uncovered' : undefined}>{fact.text}</span>
           </p>
-          <Speech className="speech-plain">{fact.says}</Speech>
+          <Speech by={id} says={fact.says} className="speech-plain" />
         </>
       ) : (
         <p role="img" aria-label="Blacked out">
@@ -106,7 +106,7 @@ function Past({ d, history }: { d: Driver; history: History }) {
         {review && (
           <div className="past-review">
             <Stars n={review.stars} of={5} size={16} />
-            <Speech className="speech-plain">{review.text}</Speech>
+            <Speech by={d.id} says={review.text} className="speech-plain" />
           </div>
         )}
         {news && (
@@ -134,7 +134,7 @@ function Talent({ d, fresh }: { d: Driver; fresh: boolean }) {
       <p>
         <span className={fresh ? 'uncovered' : undefined}>{talent.text}</span>
       </p>
-      <Speech className="speech-plain">{talent.says}</Speech>
+      <Speech by={d.id} says={talent.says} className="speech-plain" />
       <p className="talent-does">{blurb}</p>
     </section>
   );
@@ -189,7 +189,7 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
           <button type="button" className="dossier-face" aria-label={`Poke ${d.short}`} onClick={poke}>
             <Portrait key={pokes} id={id} mood={pokes === 0 ? moodOf(history) : pokes % PATIENCE === 0 ? 'bad' : 'good'} forms={forms} />
           </button>
-          <Speech key={pokes}>{lines[pokes % lines.length]}</Speech>
+          <Speech key={pokes} by={id} says={lines[pokes % lines.length] as string} />
         </header>
         <div className="dossier-name meter">
           <h1>{d.name}</h1>
@@ -225,7 +225,7 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
               <h2>On file</h2>
               <ul className="entries">
                 {file.facts.map((fact, i) => (
-                  <Entry key={fact.title} fact={fact} out={i < out.facts} fresh={i < out.facts && i >= read} />
+                  <Entry key={fact.title} id={id} fact={fact} out={i < out.facts} fresh={i < out.facts && i >= read} />
                 ))}
               </ul>
             </section>

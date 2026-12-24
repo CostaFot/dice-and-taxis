@@ -362,6 +362,13 @@
   background: var(--card);
 }
 
+/* There's room for it here, and it's a lot to read. */
+.dossier-about .trait-line {
+  font-size: 15px;
+  line-height: 1.26;
+  text-wrap: pretty;
+}
+
 .dossier-about > p:first-child {
   font-size: 16px;
   text-wrap: pretty;
@@ -390,17 +397,14 @@
 
 .entry h3 small {
   margin-left: 6px;
-  padding: 0 6px 1px;
-  border-radius: 5px;
-  background: var(--secret-soft);
-  color: var(--secret);
-  font: 700 13px/1.2 var(--text);
+  padding-bottom: 1px;
+  font-size: 13px;
+  line-height: 1.2;
   vertical-align: 2px;
 }
 
 .dossier .speech-plain {
   color: var(--ink);
-  font-size: 15.5px;
 }
 
 /* A thick black pen. Every line of it is its own stroke. */

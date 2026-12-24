@@ -187,7 +187,10 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   something to tap. Every picture of one gets it.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
+  `RedLight.tsx` is what the map does about it when it's Grit. `RED_LIGHT` in `sound/cues.ts` has its times.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
+  Whatever a driver says goes through `Words` or `Speech` (`parts.tsx`), which puts it in quote marks. `byHand` on a
+  driver is for one who writes instead.
   `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
   from the numbers, so it can't be wrong about them. `cards.ts` stops the clock for anything with `popover` on it
   and makes sure that a tap to close one doesn't press what's behind.
@@ -200,7 +203,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
     `boot.ts` the boot with the perks in it, `cast.ts` and `speech.ts` how the drivers talk,
-    `tunes.ts` the hold music and every car radio, `changes.ts` a driver turning into something or doing
+    `tunes.ts` the hold music and every car radio, `march.ts` winning, `changes.ts` a driver turning into something or doing
     what they've been asked. `oddities.ts` is what plays in the band and isn't an instrument.
   - `cues.ts` decides what to play by comparing the game now with a moment ago, and `desk.ts` plays
     it. The rules don't know there's any sound. Something they can't see happen, like the boot
@@ -211,6 +214,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     works out what their notes sound like, and `write.ts` is shorthand for writing parts. `pit.ts` gets a
     band ready while you wait for the car, and `worker.ts` does the sums out of the way of the screen.
     None of it's fetched until somebody's on their way.
+  - `themes/rage.ts` is the drums that go over a tune while the lights are red. The rhythm's in the driver's own file.
   - The inspector's music goes under theirs. `themes/inspector.ts` is what he plays, and `shade.ts` fits it to whoever's
     driving: their speed, their bars, and the key it clashes with least. `scoreFor` says how close he is.
   - What lands on the screen lands in `cues.ts` as well. Move one and move the other.
@@ -265,7 +269,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   A debt goes in `OWING`, and follows the player from cab to cab until it's paid. Their portrait gets `forms`,
   so somebody who turns into something can look like it. Every form and move has a sound in `changes.ts`.
   A form that `shakes` the screen should be one that costs something to get to. One with a `report` is one you couldn't
-  miss: `Turn.tsx` makes something of the moment, and the results have a line about it.
+  miss: `Turn.tsx` makes something of the moment, and the results have a line about it. `redLight` darkens the whole
+  map as well, and there should only ever be one of those.
 - **A perk:** its id in `PerkId`, an entry in `perks.ts` and a picture in `icons.tsx`. One that's at work
   on a ride has `titles`: for each rank, a name, what it does and the same `Effects` a trait has. Those
   need nothing else. One that changes what you start with goes in `loadoutFor` (`progress.ts`).

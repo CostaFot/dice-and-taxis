@@ -581,6 +581,8 @@ export interface Form extends Effects {
    * it: one line for when they still are by the time you get there, and one for when they were and aren't.
    */
   report?: { still: string; was: string };
+  /** The whole city hears about it. The first time on a ride, the map goes dark and there's a red light over it. Only for looking at. */
+  redLight?: true;
 }
 
 /** What a meter's remembered by, once somebody's been told how it works. */
@@ -735,6 +737,8 @@ export interface Driver {
   /** Car and dice colours. */
   car: string;
   dice: string;
+  /** Writes things down instead of saying them, so their words are in their own handwriting. It has to be who they are. */
+  byHand?: boolean;
   quote: string;
   accept: readonly string[];
   reject: readonly string[];

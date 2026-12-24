@@ -196,7 +196,13 @@ either.
 - **Flat blocks and a checker strip** do the work that borders, shadows and rounded cards did. The
   strip rolls while a car is moving.
 - **One typeface, Barlow, in two widths.** The condensed one is why a driver's name, stars, traits
-  and price fit on two lines. Drivers still talk in handwriting.
+  and price fit on two lines.
+- **Drivers talk in the same type as everything else, in quote marks.** They all had handwriting until
+  Costa's brother pointed out that three typefaces were fighting over the same card. Big slanted type is for
+  names and headings, the plain one's for reading, and the quote marks say that it's somebody talking.
+- **Handwriting's for Pablo,** because he writes things down. It's his own words and nothing else: what he does and
+  why he took a star off are in plain type. Anybody else would need a reason as good as his. The papers have typefaces
+  of their own, because they're printed.
 - **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
@@ -267,6 +273,11 @@ react. Tap the map and the city does.
   Nothing that looks like one of the city's conditions, and nothing that looks like money, or it'd mean something.
 - **Landmarks bounce and the taxi hops and toots.** A sign still opens its card and a landmark still says its line.
 - **A drag isn't a tap,** and a new tap takes over from the last one, so nothing queues up.
+- **The dice under the sign bounce as well** (issue 32). The one you tap hops up its string and knocks the other one
+  away. The sign in the front page's advert doesn't, because it's a picture of a sign.
+- **So do the ones hanging from the driver's mirror,** but only while they're hanging there. From the moment you
+  choose until the sum's done they can't be tapped, so nobody thinks a tap changes the roll. The numbers on them never
+  change either way.
 
 ## What flies about
 
@@ -387,6 +398,11 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   while it's still playing, and somebody cancelling puts you back on hold instead of leaving you in silence.
   It still ducks under a horn or a voice, but not so far that it sounds like it's stopped, because there's a
   horn every time you look at somebody.
+- **A day you've finished ends with a march.** It used to get a three-second fanfare and then the hold music, and Costa's
+  brother found that relaxing ([issue 27](https://github.com/CostaFot/dice-and-taxis/issues/27)). Now a brass band plays
+  the hold music as if it had won something. The fanfare is its first four notes, and the fourth lands with the paper. If
+  you missed any it's the same band, tired, and they find the last chord on the second go. It's every day you finish,
+  whatever happened in it. A lost day still gets the short sad one, and with the music off you still get the fanfare.
 - **Every driver has a theme of their own,** from the music brief, December 2026. It's one short tune, or a
   rhythm, or a gap in the right place, and it's the same in all three cities. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
@@ -610,6 +626,16 @@ look perfectly calm about it on the results.
   after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
   that's enough. Having a `report` in `content/powers.ts` is what makes it one.
 - **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
+- **Grit gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
+  and there's an eclipse over the streets. Then the amber comes on underneath it, and it was a traffic light.
+  Costa's brother asked for an eclipse, and a red one over a man in a rage is somebody else's picture, so this
+  is ours. It's over in three seconds, because half the time that's all the road there is. The first go took
+  six and a half, and only one in twenty got to the end of it. The way there, the signs, the names and the
+  taxi can be read all through it, nothing flashes, and there's none of it for anybody who's asked for less
+  movement or has hardly any map.
+- **And drums.** They go over his own tune, in its time, with more of them once the amber's on, and they fade with the
+  light. Costa's brother sent a track he likes. Nothing's taken from it: the rhythm is ours, and so is everything that
+  plays it. No drums for anybody who's asked for less movement, because there's no light either.
 
 ## Perks that change what's worth doing
 

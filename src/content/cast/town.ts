@@ -742,6 +742,7 @@ export const TOWN: readonly Driver[] = [
     cancels: 0.09,
     car: '#C65B7C',
     dice: '#F7E1C6',
+    byHand: true,
     quote: 'The road is long, the meter is cruel.',
     accept: ['Yes! O, yes! Thrice yes! Mind the door.', 'Enter, muse. Your shoelace is undone. I’ll use that.'],
     reject: ['You offer coins. I asked for rain.', 'No. It doesn’t even scan.'],
