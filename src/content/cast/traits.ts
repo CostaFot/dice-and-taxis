@@ -349,7 +349,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     blurb: 'Two bad results in five turn out to have been a dream.',
     shrugs: {
       chance: 0.4,
-      text: 'Mr Snooze turns over. It was a dream. You’re all still in the car, and it’s still moving.',
+      text: 'Mr Snooze turns over. It was only a dream. You’re still in the car, and he’s still asleep.',
       news: 'It was all a dream',
     },
   },
@@ -374,7 +374,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     blurb: 'Three bad results in ten are undone before they’ve happened.',
     shrugs: {
       chance: 0.3,
-      text: 'Professor Chronos pulls the lever. None of that happened. You’re wearing a different hat.',
+      text: 'Professor Chronos pulls the lever. That never happened to you. It happened to somebody in 1642.',
       news: 'Accident fails to have happened',
     },
   },

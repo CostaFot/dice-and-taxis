@@ -647,7 +647,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: '{They} goes round one eleven times, to show you.', news: 'Taxi proves point, eleven times', minutes: 8 },
+      disaster: { text: '{driver} goes round one eleven times, to show you.', news: 'Taxi proves point, eleven times', minutes: 8 },
       rough: { text: 'There are leaflets. There’s a quiz about the leaflets.', news: 'Taxi ride now includes quiz', minutes: 4 },
       fine: { text: 'You nod in the right places. {driver} takes something off the fare.', news: 'Passenger nods in right places', refund: 0.35 },
       brilliant: { text: '“That’s what they want us to think,” you say. {driver} turns off the meter.', news: '“That’s what they want us to think”', refund: 1 },

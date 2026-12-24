@@ -23,7 +23,7 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'There was a fridge in it. You carry the fridge up to the fourth floor, and say sorry to it.', news: 'Fridge carried up four floors', minutes: 9 },
+      disaster: { text: 'There was a fridge in it. You carry the fridge up to the fourth floor. It’s the wrong fourth floor.', news: 'Fridge carried up four floors', minutes: 9 },
       rough: { text: 'It fits. It says “this way up”, and it isn’t.', news: 'Car door is wrong way up', minutes: 5 },
       fine: { text: 'He’s fitted it in a minute. It’s better than the other three.', news: 'Cardboard door beats real ones', minutes: 1 },
       brilliant: { text: 'It weighs nothing. It’s the fastest the car’s ever been.', news: 'Taxi faster without real door', minutes: -6 },
@@ -46,7 +46,7 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'They go through his whole career. There are slides. Don Vito isn’t happy with the spelling on the sack.', news: 'Robber’s spelling criticised', minutes: 9 },
+      disaster: { text: 'They go through his whole career. Don Vito would like to see more ambition, and better spelling on the sack.', news: 'Robber’s spelling criticised', minutes: 9 },
       rough: { text: 'He’s got to put it all back. You’re holding the sack open.', news: 'Bank robbery reversed', minutes: 5 },
       fine: { text: 'Don Vito gets the sack, and you get an apology. It’s a very good apology.', news: 'Robber apologises to passenger', minutes: 1 },
       brilliant: { text: 'He’s offered a job. He starts now. He’s in front of you, and nobody’s getting in his way.', news: 'Robber gets job clearing roads', minutes: -6 },
@@ -95,7 +95,7 @@ export const SIGNATURES: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'One of them’s getting married. It’s now. You’re in the photos. You’ve made a speech.', news: 'Passenger gives wedding speech', minutes: 10 },
-      rough: { text: 'They’ve each got a bag of lemons for you. You can’t say no to a lemon. Nobody’s ever managed it.', news: 'Passenger given too many lemons', minutes: 5 },
+      rough: { text: 'They’ve each got a bag of lemons for you. It isn’t possible to say no to a lemon.', news: 'Passenger given too many lemons', minutes: 5 },
       fine: { text: 'You’ve got five new cousins, and something hot in foil.', news: 'Passenger gains five cousins', minutes: 1 },
       brilliant: { text: 'The one on the end looks after the tunnel. “There’s a tunnel?” you say. Stavros just laughs.', news: 'Tunnel opened for friend of friend', minutes: -7 },
     },
@@ -211,7 +211,7 @@ export const SIGNATURES: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'Your mum’s got photos. Ms Tanaka’s got a projector.', news: 'Mother has photos of passenger', minutes: 8 },
       rough: { text: 'They’d like to hear that again, without the word “but”.', news: 'Passenger told not to say “but”', minutes: 5 },
-      fine: { text: 'You’ve met expectations. Your mum’s crying. They were very low expectations.', news: 'Passenger meets low expectations' },
+      fine: { text: 'You’ve met expectations. Your mum would like that in writing, for the fridge.', news: 'Passenger meets expectations' },
       brilliant: { text: 'They agree that it’s the roads. Ms Tanaka has a word with the roads.', news: 'Roads told to do better', minutes: -6 },
     },
   },
