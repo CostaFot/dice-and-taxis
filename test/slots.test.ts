@@ -94,6 +94,18 @@ describe('three passengers', () => {
     expect(now().run?.seed).toBe(third);
   });
 
+  it('remembers what each of them has been told, and not what the others have', async () => {
+    const told = [['doris-default-1', 'kev-cabby'], ['tiny-default-2'], []];
+    for (const [who, heard] of told.entries()) put(who, { ...had(who + 1), heard });
+    const { game, now } = await visit();
+    for (const [who, heard] of told.entries()) {
+      game.switchTo(who);
+      game.go('normal');
+      expect(now().run?.overheard, `${who}`).toEqual(heard);
+      game.home();
+    }
+  });
+
   it('opens with whoever it was last time, unless they never started', async () => {
     put(0, had(5));
     let app = await visit();
