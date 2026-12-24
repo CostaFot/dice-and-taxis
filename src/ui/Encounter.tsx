@@ -241,6 +241,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   const busy = item.choices?.some((option) => option.certain) === false;
   // Somebody who can put it right has more to say when it's gone wrong, and nothing may jump when it does.
   const more = useRef(pleads(run, ride)).current;
+  const wordy = useRef(active.says.length > 62).current;
   const forms = formsOf(run, ride);
   const bursting = forms.some(({ shakes }) => shakes);
 
@@ -249,7 +250,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
       <MapStage run={run}>
         <TopBar run={run} onHome={game.home} />
       </MapStage>
-      <div className={`view ${busy ? 'view-busy' : ''} ${first ? 'view-first' : ''} ${more ? 'view-more' : ''} ${bursting ? 'view-bursting' : ''}`}>
+      <div className={`view ${busy ? 'view-busy' : ''} ${first ? 'view-first' : ''} ${more ? 'view-more' : ''} ${wordy ? 'view-wordy' : ''} ${bursting ? 'view-bursting' : ''}`}>
         <Windscreen
           scene={item.scene}
           id={d.id}

@@ -1109,6 +1109,9 @@ strong {
     padding-inline: 5px;
     font-size: 12.5px;
   }
+  .row-name:not(.row-name-long) {
+    font-size: 20px;
+  }
 }
 
 /* Just enough for a joke is a bit short for the longest no, with the name above it. */
@@ -1610,7 +1613,7 @@ strong {
 
 /* On the shortest phones the dashboard goes, and a bit of roof, because the words can't. */
 .view {
-  --room: max(142px - var(--tip), 100cqh - var(--strip) - var(--words));
+  --room: max(142px - var(--tip) - var(--says), 100cqh - var(--strip) - var(--words));
   /* How far the drawing goes up under the roof. */
   --up: min(0px, (var(--room) - 65.6cqw) / 4);
 
@@ -1637,13 +1640,20 @@ strong {
 .view,
 .sheet-encounter {
   --tip: 0px;
-  --words: calc(382px + var(--tip));
+  --says: 0px;
+  --words: calc(386px + var(--tip) + var(--says));
 }
 
 /* Two gambles have more to say. */
 .view-busy,
 .view-busy + .sheet-encounter {
-  --words: calc(392px + var(--tip));
+  --words: calc(396px + var(--tip) + var(--says));
+}
+
+/* And some people need three lines to say hello. */
+.view-wordy,
+.view-wordy + .sheet-encounter {
+  --says: 20px;
 }
 
 /* Somebody who can put it right has something to say when it's gone wrong. */

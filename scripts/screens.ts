@@ -394,7 +394,7 @@ async function choices(page: Page): Promise<void> {
       if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
       if (!choices.some(({ cost }) => cost)) continue;
       // Not being able to afford one of them, and pressing it anyway.
-      run.money = 5;
+      run.money = 0;
       await open(page, run);
       await sleep(400);
       await page.ask(`document.querySelector('.choice[aria-disabled="true"]').click()`);
