@@ -5,8 +5,8 @@ import { TRAITS } from '../content/traits.ts';
 import { knownTraits, knowsTalent, traitIdsOf } from './familiar.ts';
 import { titlesOf } from './perks.ts';
 import { pick } from './rng.ts';
-import { passMinutes, pay } from './run.ts';
-import type { Debt, DriverId, Effects, Form, FormId, Move, MoveId, MoveTime, Owing, Ride, Run, Tag, TraitId } from './types.ts';
+import { notify, passMinutes, pay } from './run.ts';
+import type { ActiveEncounter, Debt, DriverId, Effects, Form, FormId, Move, MoveId, MoveTime, Owing, Ride, Run, Tag, TraitId } from './types.ts';
 
 /**
  * What a driver's doing besides driving. Traits, whatever they've turned into, deals, debts and what
@@ -112,22 +112,45 @@ export function changing(run: Run, ride: Ride, change: () => void): void {
   ride.left *= speed() / before;
 }
 
-/** What an encounter does to the meter, once it's over. */
-export function takeStock(run: Run, ride: Ride): void {
-  const { encounter } = run;
-  const { adds = {} } = POWERS[ride.driver]?.meter ?? {};
-  if (!encounter) return;
-  const { good, went, roll } = encounter;
+/** What a meter's made of somebody since the last time, if that isn't how they'd usually turn up. */
+export function leftAs(run: Run, id: DriverId): Form | null {
+  const meter = POWERS[id]?.meter;
+  const gauge = run.gauges?.[id];
+  if (!meter?.keeps || gauge === undefined) return null;
+  const state = stateOf(run, { driver: id, gauge });
+  return state === stateOf(run, { driver: id, gauge: meter.start }) ? null : state;
+}
+
+/** How an encounter went, as far as the meter's concerned. */
+type Went = Pick<ActiveEncounter, 'good' | 'went' | 'outcome'> & { rolled: boolean };
+
+/** How far a stop that went like this moves the meter. Null for a driver without one, or with one that's a debt. */
+export function meterMove(run: Run, ride: Ride, { good, went, outcome, rolled }: Went): number | null {
+  const meter = POWERS[ride.driver]?.meter;
+  if (!meter || meter.owed) return null;
+  const { adds = {}, most } = meter;
   // Mega Barry burns it, and so on. That's for the stop they've just had, so it goes by what they were in it.
-  let by = (adds.stop ?? 0) + formsOf(run, ride).reduce((sum, form) => sum + (form.meter ?? 0), 0);
-  if (roll) {
+  let by = (adds.stop ?? 0) + (outcome?.meter ?? 0) + formsOf(run, ride).reduce((sum, form) => sum + (form.meter ?? 0), 0);
+  if (rolled) {
     by += (good ? adds.good : adds.bad) ?? 0;
     if (went === 'brilliant' && good) by += adds.brilliant ?? 0;
     if (went === 'disaster' && !good) by += adds.disaster ?? 0;
+  }
+  const gauge = gaugeOf(run, ride) ?? 0;
+  return Math.max(0, Math.min(most, gauge + by)) - gauge;
+}
+
+/** What an encounter does to the meter and to whatever's been paid for, once it's over. */
+export function takeStock(run: Run, ride: Ride): void {
+  const { encounter } = run;
+  if (!encounter) return;
+  const { good, roll } = encounter;
+  const by = meterMove(run, ride, { ...encounter, rolled: roll !== null });
+  if (roll) {
     ride.last = good ? 'good' : 'bad';
     if (ride.boosts) ride.boosts = ride.boosts.map((boost) => ({ ...boost, rolls: boost.rolls - 1 })).filter((boost) => boost.rolls > 0);
   }
-  turn(run, ride, by);
+  if (by) turn(run, ride, by);
 }
 
 /** The ride's over, and the meter's left where it is. Bills are for arriving, so nobody pays one from a hard shoulder. */
@@ -212,7 +235,20 @@ export function movesNow(run: Run): Offered[] {
       if (amount !== 0) (welcome ? gains : costs).push({ of: 'meter', amount, name: meter.name });
     }
     const why = (move.price ?? 0) > run.money ? `You haven’t got ƒ${move.price}` : null;
-    return [{ move, gains, costs, smallPrint: move.owes && owing ? owing.does : null, why }];
+    return [{ move, gains, costs, smallPrint: move.owes && owing ? owing.does.replace('{n}', `${owed + 1}`) : null, why }];
+  });
+}
+
+/** Whether they'd have something to offer if this one went badly. */
+export function pleads(run: Run, ride: Ride): boolean {
+  const { encounter } = run;
+  const { moves = [] } = POWERS[ride.driver] ?? {};
+  if (!encounter) return false;
+  const { tags } = encounterById(encounter.id);
+  return moves.some((id) => {
+    const { at, limit = Infinity, rescues } = MOVES[id];
+    const used = ride.moves?.filter((made) => made === id).length ?? 0;
+    return at.includes('bad') && used < limit && (!rescues?.tags || covers(rescues.tags, tags));
   });
 }
 
@@ -281,7 +317,12 @@ export function settleDebt(run: Run, to: DriverId): void {
 
 export function repay(run: Run, to: DriverId): void {
   const debt = debtTo(run, to);
-  if (!debt || debt.amount > run.money) return;
+  if (!debt) return;
+  if (debt.amount > run.money) {
+    notify(run, `That’s ƒ${debt.amount}. You’ve got ƒ${run.money}.`, 'bad');
+    return;
+  }
+  run.notice = null;
   pay(run, OWING[to]?.name ?? 'A debt', -debt.amount);
   settleDebt(run, to);
 }

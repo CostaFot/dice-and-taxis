@@ -1,8 +1,8 @@
 import type { Driver, DriverId } from '../game/types.ts';
-
-const she = { they: 'she', them: 'her', their: 'her' };
-const he = { they: 'he', them: 'him', their: 'his' };
-const it = { they: 'it', them: 'it', their: 'its' };
+import { LEGENDS } from './cast/legends.ts';
+import { he, it, she } from './cast/pronouns.ts';
+import { TOWN } from './cast/town.ts';
+import { WONDERS } from './cast/wonders.ts';
 
 /** The cast. Fixed, so players get to know them: who's worth it, who's cheap, and who's lying. */
 export const DRIVERS: readonly Driver[] = [
@@ -33,10 +33,11 @@ export const DRIVERS: readonly Driver[] = [
     says: {
       default: 'Well, isn’t this nice.',
       police: 'Leave this to me. I’ve got a face for it.',
-      crime: 'Pop the sack on my lap, dear.',
+      crime: 'Is that the plan? Ours had sandwiches.',
       mechanical: 'It’s only the engine. We don’t need all of it.',
       animal: 'Hello, my darlings.',
     },
+    saysAt: { loot: 'Pop the sack on my lap, dear.' },
     good: ['Still got it.', 'There we are. Not a fingerprint on it.'],
     bad: ['Oh, bother.', 'You’d have hanged for that in my day.'],
     cancelReason: 'Stopped to help a man with his safe',
@@ -223,7 +224,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['I’ll crop that out.', 'Nobody saw. I checked.'],
     cancelReason: 'Someone from television bought a melon',
     cancelNews: 'TV person buys melon',
-    review: { good: 'Good bones. Not famous, though.', bad: 'Blinked in every single one.' },
+    review: { good: 'Gets out of a car like a star. Isn’t one.', bad: 'Blinked in every single one.' },
   },
   {
     id: 'handbrake',
@@ -292,6 +293,7 @@ export const DRIVERS: readonly Driver[] = [
       crime: 'Nobody move. I say that as a friend.',
       opportunity: 'Finders keepers. That’s the law. I’d imagine.',
     },
+    saysAt: { 'speed-camera': 'That’ll go straight to my desk. To a desk. Somewhere.' },
     good: ['Good result for the taxi community.', 'As you were.'],
     bad: ['I’ll need you to forget that.', 'That’s coming out of the budget. My budget. At home.'],
     cancelReason: 'Following somebody, socially',
@@ -328,11 +330,12 @@ export const DRIVERS: readonly Driver[] = [
       animal: 'Nobody hurts the birds.',
       medical: 'I’ve done that to people. It’s fixable.',
     },
+    saysAt: { tentacle: 'Nobody hurts it. It’s only waving.' },
     good: ['Group hug. No? OK.', 'I barely touched it.'],
     bad: ['I’m not crying. It’s sweat, from my eyes.', 'I feel awful. Take some money.'],
     cancelReason: 'Saw a small dog, needed a minute',
     cancelNews: 'Small dog stops taxi',
-    review: { good: 'Kind eyes. Fragile hands.', bad: 'Flinches.' },
+    review: { good: 'Didn’t flinch. There’ll be a poem.', bad: 'Flinches.' },
   },
   {
     id: 'voss',
@@ -438,6 +441,10 @@ export const DRIVERS: readonly Driver[] = [
       animal: 'Unknown objects: 19. Attitude: poor.',
       conversation: 'I am listening. I am always listening.',
     },
+    saysAt: {
+      gull: 'Unknown user logged in. Attitude: poor.',
+      tentacle: 'Unknown object: 1. Length: still counting.',
+    },
     good: ['Success. I felt something. Deleting it.', 'Logged as “skill”.'],
     bad: ['Recalculating. Everything.', 'That was a feature.'],
     cancelReason: 'Road not found',
@@ -474,6 +481,7 @@ export const DRIVERS: readonly Driver[] = [
       animal: 'They know. Birds always know.',
       medical: 'I’d better stay in the car.',
     },
+    saysAt: { tentacle: 'Oh, it’s you. You’ve grown.' },
     good: ['How refreshing.', 'I felt almost alive.'],
     bad: ['We’ll laugh about this in a century.', 'I’ve buried better evenings.'],
     cancelReason: 'The sun came out, briefly',
@@ -562,6 +570,9 @@ export const DRIVERS: readonly Driver[] = [
     cancelNews: 'Driver takes other call, goes there',
     review: { good: 'Said hello to the group.', bad: 'Didn’t say hello to the group.' },
   },
+  ...TOWN,
+  ...LEGENDS,
+  ...WONDERS,
 ];
 
 const byId = new Map<DriverId, Driver>(DRIVERS.map((driver) => [driver.id, driver]));

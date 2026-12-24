@@ -45,6 +45,12 @@ export function fill(text: string, d: Driver): string {
     .replaceAll('{They}', capital(d.pronouns.they));
 }
 
+/** What a driver says when something starts: about this in particular, or this kind of thing, or anything. */
+export function remark({ says, saysAt }: Driver, { id, tags }: Encounter): string {
+  const tag = tags.find((each) => says[each]);
+  return saysAt?.[id] ?? (tag && says[tag]) ?? says.default;
+}
+
 const share = (tags: readonly Tag[], weights: Partial<Record<Tag, number>> | undefined): number =>
   tags.reduce((all, tag) => all * (weights?.[tag] ?? 1), 1);
 
@@ -207,13 +213,12 @@ function startEncounter(run: Run, ride: Ride): void {
     notify(run, fill(missed.avoids.text, d), 'good');
     return;
   }
-  const tag = found.tags.find((item) => d.says[item]);
   run.seen.push(found.id);
   run.encounter = {
     id: found.id,
     stage: 'setup',
     timer: 0,
-    says: (tag && d.says[tag]) || d.says.default,
+    says: remark(d, found),
     choice: null,
     roll: null,
     outcome: null,
@@ -603,7 +608,12 @@ function again(run: Run, ride: Ride, active: ActiveEncounter): void {
 export function makeMove(run: Run, id: MoveId): void {
   const { ride, encounter: active } = run;
   const { move, why } = movesNow(run).find((offer) => offer.move.id === id) ?? {};
-  if (!ride || !move || why) return;
+  if (!ride || !move) return;
+  if (why) {
+    notify(run, `That’s ƒ${move.price}. You’ve got ƒ${run.money}.`, 'bad');
+    return;
+  }
+  run.notice = null;
   const says = useMove(run, ride, move);
   if (!active) {
     ride.says = says;

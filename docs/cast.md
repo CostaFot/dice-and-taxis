@@ -92,8 +92,40 @@ than starting a new one.
 | The wrong number | Doris gave Gary hers with a digit missing. He's met nine lovely people | Both of them |
 | “Speak” | It's how Mr Vesper answers the phone. It was Gary | Both of them |
 | The way | Keith and Marge ask Gary, who asks his cousin, who asks Keith and Marge | Both of them |
-| The group | Gary's. Kev can't lose it, Steve reads every word, and the phones have got one without Gary | Kev, Steve, Gary |
+| The group | Gary's. Kev can't lose it, Steve reads every word, nobody's typed since Don Vito joined, and the phones have got one without Gary | Kev, Steve, Don Vito, Gary |
 | The voice notes | Tiny saves Gary's for bedtime. It's like having somebody in | Both of them |
+| Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Pompom ate Sunday | Stavros, Ms Tanaka, Grit, Pompom |
+| The loaf | Momentum Bird wouldn't stop and eat, so Stavros threw her one. She caught it | Both of them |
+| The race | The Blur beat Zip by nothing, and says she had time to learn the cello. Momentum Bird beat everybody, and hadn't heard it was on | Zip, The Blur, Momentum Bird, Rex Rocket |
+| Sideways | Kenji beat Rex Rocket by a door, with the back of his car | Both of them |
+| The corner | Kenji showed Momentum Bird one. She's still got it | Both of them |
+| The car park | Maximus holds it. Xandria's got the trolleys | Both of them |
+| The nice car | Don Vito told Uncle Cardboard it'd be a shame if it rained | Both of them |
+| The jump start | Voltage gave Uncle Cardboard's car one. It's smaller now | Both of them |
+| Never having met | Doris and Don Vito. They've both said so | Both of them |
+| The hour of shouting | Barry Burst's, at Grit. Grit asked if he'd finished | Both of them |
+| The bun | Pompom gave Grit one, and it was hard for Pompom. He saw its face | Both of them |
+| The horse | Big Teddy asks Grit how it is. Nobody else does | Both of them |
+| The mittens | Big Teddy's knitted Mr Vesper some. He wears them | Both of them |
+| The waving | Big Teddy waves till you've gone, so Alex went past him three times | Both of them |
+| The traffic lights | Big Teddy tucked Mr Snooze in at some | Both of them |
+| The geography lessons | Singh taught Kev | Both of them |
+| The poem | Singh found a lesson in Pablo's, about editing. Pablo's adding ten verses | Both of them |
+| The small print | Don Vito read all of Hexa's | Both of them |
+| The haggling | Hexa wanted Sister Bernadette's soul. She got it down to a biscuit | Both of them |
+| The box | Mr Mortimer measured Mr Vesper, who's already got one. He admired the hinges | Both of them |
+| “Man, lost” | The Influencer gets in all of Gloria's pictures, and that's what she sells them as | Both of them |
+| The same second | Brenda and Ms Tanaka arrived in it. Brenda's kept it | Both of them |
+| The timetable | Ms Tanaka sent Keith and Marge one, with their row on it, at twenty past. They're never late for it | Both of them |
+| The pigeon | Auntie Cassandra asked Captain Altitude if he'd ever hit one, and if it beeped | Both of them |
+| The entrance | Old Man Flashstep taught Miss Behave to make one that nobody sees. She thinks it's a waste | Both of them |
+| The fridge | Zip keeps going back to look at the light in Voltage's | Both of them |
+| “Loud” | What Alex said about DJ Handbrake's set. He took it very well | Both of them |
+| The two-hour inspection | The Examiner's, of Gearshift. They both enjoyed it | Both of them |
+| Hide and seek | The Blur looked everywhere for Old Man Flashstep. He was in her car, and he left a mint | Both of them |
+| The guns | Lady Overdrive asked Gearshift for his. He's got an umbrella | Both of them |
+| “Always” | What CABBY said when Auntie Cassandra asked if it was listening. She was very pleased | Both of them |
+| The park | Steve followed Old Man Flashstep round it, or it was the other way about | Both of them |
 
 ## The regulars
 
@@ -117,7 +149,7 @@ than starting a new one.
   her a new hobby.
 - **Music:** a comfortable tune that's always on its way to the obvious last note, and always leaves by a
   different one. It never hurries.
-- **Not settled:** who she drove for.
+- **Not settled:** who she drove for. They had a plan, and it had sandwiches in it.
 
 ### Kev Pickett
 
@@ -148,9 +180,11 @@ than starting a new one.
 - **Laughs at:** maps. Never at anybody who isn't believed.
 - **Pleased:** grimly. “I've been saying this for years.”
 - **When it goes wrong:** he did say. “See? That's how they do it.”
-- **Caught out:** not seen yet. He's never noticed being wrong.
+- **Caught out:** “She could do better than Clive. That's all I'm saying.” It's a radio soap, and he'd never
+  admit to it.
 - **Means it:** all of it, all the time.
-- **People:** he's met the man who drew the map, and he knows who told you to ask.
+- **People:** he's met the man who drew the map, and he knows who told you to ask. The only one he trusts is
+  Steve.
 - **Secret:** who drew the map, and who rings him on a Friday. He's also in somebody else's dossier, with no
   name on him.
 - **Music:** low, close together, and going round and round one note without ever playing it. It stops when
@@ -192,7 +226,7 @@ than starting a new one.
 - **Caught out:** only ever about money, and he gets out of it by sounding wise. “Money's not everything.
   Trust me.”
 - **Means it:** he likes the company. He'd do this for nothing, and he's very nearly said so.
-- **People:** he's never mentioned anybody. Dr Voss once took a spoon out of him.
+- **People:** everybody, by what they were eating. Dr Voss once took a spoon out of him.
 - **Secret:** what he spent the money on.
 - **Music:** an easy, friendly phrase that stops halfway for as long as it likes, and then finishes what it
   was saying. The last chord's far more expensive than the others.
@@ -209,7 +243,7 @@ than starting a new one.
 - **Pleased:** “Gorgeous. One more.” There's always one more.
 - **When it goes wrong:** “I'll crop that out.”
 - **Caught out:** “Nobody saw. I checked.”
-- **Means it:** not seen yet.
+- **Means it:** “Finally, darling. Finally.” Somebody had said something nice about her. It was her spleen.
 - **People:** a duke who once ate a normal sandwich, and a duck. “Quite a famous one.” Mr Vesper, who won't
   keep still.
 - **Secret:** what's hanging in the gallery.
@@ -248,7 +282,7 @@ than starting a new one.
 - **Pleased:** “Good result for the taxi community.”
 - **When it goes wrong:** “That's coming out of the budget. My budget. At home.”
 - **Caught out:** he corrects himself, which is worse. “Affirmative. I mean yes, mate.”
-- **Means it:** not seen yet. He might have to clear it with somebody.
+- **Means it:** “Negative. I've got a fare.” He likes the driving, and people are pleased to see him.
 - **People:** Linda, who's an officer, and who he's never seen before. A wife, “who exists”. Doris, who's been
   a great support.
 - **Secret:** what's happened to the case. He's never worked out who he's after, and nobody tells him.
@@ -269,7 +303,8 @@ than starting a new one.
 - **When it goes wrong:** “I feel awful. Take some money.”
 - **Caught out:** “I'm not crying. It's sweat, from my eyes.”
 - **Means it:** nearly always. “I was world champion twice. It's very lonely.”
-- **People:** nobody by name. There was a small dog, and she needed a minute.
+- **People:** anybody who's ever been kind to her, and she's kept count. A small dog, who she needed a minute
+  over.
 - **Secret:** how she lost her last fight.
 - **Music:** very low and very soft: something big, being careful. A few notes a long way apart, and each
   one's put down as if it might break.
@@ -327,7 +362,7 @@ without it.
 - **When it goes wrong:** “Recalculating. Everything.”
 - **Caught out:** “That was a feature.”
 - **Means it:** by accident, in passing. “I can see in every direction. I'd rather not.”
-- **People:** it's mostly only read about them. There's Norman, who it records.
+- **People:** Doris, who said “good boy” once. Norman, who it records. It's mostly only read about the rest.
 - **Secret:** why it records Norman.
 - **Music:** every note's exactly as long and as loud as the last, except for one that comes out warm. Next
   time round it's been corrected, and it's happened to a different one.
@@ -345,8 +380,8 @@ without it.
 - **When it goes wrong:** “We'll laugh about this in a century.”
 - **Caught out:** he answers before anybody's asked. “Is that garlic? No. Good. No reason.”
 - **Means it:** “I felt almost alive.” Everybody can see what he is. He's never said the word himself.
-- **People:** Sister Bernadette, on Thursdays, for cards. Dr Voss, who wrote him a reference. Nobody else he's
-  mentioned is still about.
+- **People:** Sister Bernadette, on Thursdays, for cards. Dr Voss, who wrote him a reference. Nobody from
+  before is still about, except whatever's in the harbour. It's grown.
 - **Secret:** why he drives a taxi.
 - **Music:** an old-fashioned, courteous phrase that takes the long way round between two notes right next to
   each other. He isn't sinister, and nor is it.
@@ -648,7 +683,7 @@ audience is never going to know.
 
 *BoJack Horseman.* He's asleep, he's dreaming the driving, and now and then he says something true.
 
-- **In the data:** `snooze` · Half asleep · Lucky, somehow · hiding Unconscious.
+- **In the data:** `snooze` · Half asleep · Oddly lucky · hiding Unconscious.
 - **Sounds:** mild and mumbled, from a long way off. Dreams don't explain themselves, so he doesn't.
 - **Notices:** things that aren't there, and once in a while the one thing that is.
 - **Laughs at:** something you'd have had to be there for. Never at whatever's keeping you up.
@@ -835,7 +870,7 @@ three lines each, and those stay as they are.
 
 *The IT Crowd.* She's already done it, and it wasn't what anybody wanted.
 
-- **In the data:** `blur` · Lightning reflexes · Impatient · hiding Time dilation.
+- **In the data:** `blur` · Lightning reflexes · Overshoots · hiding Time dilation.
 - **Sounds:** past tense. She's telling you about something that you haven't noticed yet.
 - **Gets wrong:** how long things take everybody else.
 - **Laughs at:** queues, and her statue. Never at anybody for being slow, because that's everybody.

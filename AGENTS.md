@@ -26,8 +26,8 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
-| `npm run screens` | Every driver, everything they say about each other, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and both papers in every city on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about ten minutes. `ONLY=cast,papers` does part of it |
-| `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and about ten seconds |
+| `npm run screens` | Every driver, everything they can turn into, everything they say about each other, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and both papers in every city on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about twenty minutes. `ONLY=cast,choices npm run screens` does just those parts, and the parts are at the bottom of the script |
+| `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and up to three minutes |
 | `npm run build` | Typecheck, then build to `dist/` |
 
 For looking at rare things while developing:
@@ -38,6 +38,7 @@ For looking at rare things while developing:
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
   when you press them. It isn't part of the build.
+- `/gallery.html?only=forms` is the drivers who change, in everything they change into.
 - `/gallery.html?only=events` is the map with things going on in it. `&city=market,flood` picks which,
   `market@2` picks which of its places, and `&stage=normal` the city.
 - `/gallery.html?only=paper` is the front page after eight days that the bots played. `&seed=24,27`
@@ -105,6 +106,10 @@ pull request (Costa, 23 December 2026).
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `papers/` has a file for each city, with everything its two papers have ever written.
   `gossip.ts` is what the drivers say about each other, and what they make of each other.
+  - `cast/` is the 35 drivers who came later: `town.ts` is people from round here, `legends.ts` champions and
+    anybody else who's very fast, and `wonders.ts` the ones who change, make deals or need feeding. Their traits
+    are in there too, and so is the encounter each of them has to themselves, in `signatures.ts`. The pictures
+    of them are in `src/art/cast/`, in files with the same names, and what they sound like is in `src/sound/cast/`.
   - `normal/`, `future/` and `fantasy/` have what belongs to one city: its streets and landmarks in
     `map.ts`, what goes on there in `conditions.ts` and what comes of it in `encounters.ts`. Its
     pictures are in the folder with the same name in `src/art/`, its sounds in `src/sound/normal.ts`
@@ -128,15 +133,17 @@ pull request (Costa, 23 December 2026).
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it.
+  `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
-  player, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
+  player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
     `boot.ts` the boot with the perks in it, `cast.ts` and `speech.ts` how the drivers talk,
-    `tunes.ts` the hold music and every car radio.
+    `tunes.ts` the hold music and every car radio, `changes.ts` a driver turning into something or doing
+    what they've been asked. `oddities.ts` is what plays in the band and isn't an instrument.
   - `cues.ts` decides what to play by comparing the game now with a moment ago, and `desk.ts` plays
     it. The rules don't know there's any sound. Something they can't see happen, like the boot
     opening, asks for its own with `play` from `desk.ts`.
@@ -153,7 +160,11 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   Then an id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
   `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
   a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
-  `cancelNews` is what the paper says when they don't turn up. With a `city` they only work there. Who
+  (There are a lot of them, so each of those files gets most of its drivers from a `cast/` folder.)
+  A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
+  one for that encounter's id.
+  `cancelNews` is what the paper says when they don't turn up. `farewell` is for as you get out, and can't
+  say how it went, because it might not have. With a `city` they only work there. Who
   they are goes in `dossiers.ts`, with three facts in the order they come out. The titles are on show from
   the start, so they can't give anything away. Then give them something to say about at least five of the
   others, and three of the others something to say about them.
@@ -165,7 +176,10 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A talent:** `talent` on the driver, and how they came by it in `dossiers.ts`. It's an ordinary trait
   that's always at work, and nobody's told about it until they've done enough journeys. Keep it to about
   2, on something their other traits don't help with, and keep it to a few drivers.
-- **A trait:** its id in `TraitId`, an entry in `traits.ts` and somebody who has it. What it does is a
+- **A trait:** its id in `TraitId`, an entry in `traits.ts` and somebody who has it. If two of them don't fit
+  on one line of the list next to a question mark, give the longer one a `short`. All of a driver's
+  descriptions have to fit on four lines of the panel at 360 wide. If it's what somebody good at a city's
+  conditions would have, it goes in `good-at.ts`. What it does is a
   mixture of `Effects` (`types.ts`), and the comments there say what each of them is. Something that
   isn't in there needs a rule in `ride.ts` or `booking.ts` and a test in `effects.test.ts`, but look
   twice first. Anything that costs the player goes on a trait they can see, not on a hidden one. If it's
@@ -174,7 +188,9 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A driver who changes, makes deals or needs feeding:** an entry in `POWERS` (`powers.ts`), with a
   meter, some moves, or both. What they turn into is a `Form` and what the player can ask for is a
   `Move`, and those are made of `Effects` too. The buttons work out what a move costs from its numbers.
-  A debt goes in `OWING`, and follows the player from cab to cab until it's paid.
+  A debt goes in `OWING`, and follows the player from cab to cab until it's paid. Their portrait gets `forms`,
+  so somebody who turns into something can look like it. Every form and move has a sound in `changes.ts`.
+  A form that `shakes` the screen should be one that costs something to get to.
 - **A perk:** its id in `PerkId`, an entry in `perks.ts` and a picture in `icons.tsx`. One that's at work
   on a ride has `titles`: for each rank, a name, what it does and the same `Effects` a trait has. Those
   need nothing else. One that changes what you start with goes in `loadoutFor` (`progress.ts`).

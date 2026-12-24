@@ -28,6 +28,12 @@ function minutesWith(run: Run, id: DriverId, route: readonly NodeId[]): number {
 
 const wanderOf = (id: DriverId): readonly [number, number] => traitsOf(driver(id)).find(({ wander }) => wander)?.wander ?? [1, 1];
 
+/** Whether anybody can say when they'd get there. */
+export const wanders = (id: DriverId): boolean => {
+  const [quickest, slowest] = wanderOf(id);
+  return quickest !== slowest;
+};
+
 /** Minutes the ride itself takes this driver, if nothing happens. With some of them that's only an average. */
 export function rideMinutes(run: Run, id: DriverId): number {
   const [quickest, slowest] = wanderOf(id);
@@ -52,14 +58,15 @@ const working = (run: Run, d: Driver): boolean => (run.journey.night || !nightsO
 function chooseDriver(run: Run): DriverId | null {
   const { market } = run;
   const about = DRIVERS.filter((d) => working(run, d));
-  const regulars = about.filter((d) => !d.city && !nightsOnly(d));
+  const sharing = new Map<Driver['stars'], number>();
+  for (const d of about) if (!d.city && !nightsOnly(d)) sharing.set(d.stars, (sharing.get(d.stars) ?? 0) + 1);
   const visible = market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
   const found = pickWeighted(run, about, (d) => {
     if (visible.includes(d.id) || market.recent.includes(d.id)) return 0;
     if (nightsOnly(d)) return MARKET.nights;
     if (d.city) return MARKET.locals;
     // Everybody with the same rating shares it, so taking somebody on doesn't make it any commoner.
-    return MARKET.mix[d.stars] / regulars.filter((other) => other.stars === d.stars).length;
+    return MARKET.mix[d.stars] / (sharing.get(d.stars) ?? 1);
   });
   return found?.id ?? null;
 }

@@ -12,6 +12,7 @@ import './styles/art.css';
 import './styles/map.css';
 import './styles/app.css';
 import './styles/countdown.css';
+import './styles/power.css';
 import './styles/you.css';
 import './styles/fx.css';
 import './styles/paper.css';

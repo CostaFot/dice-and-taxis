@@ -1,6 +1,7 @@
 import { memo, type ReactNode } from 'react';
 import { driver } from '../content/drivers.ts';
-import type { ConditionId, DriverId, Roll, SceneId } from '../game/types.ts';
+import { TRAITS } from '../content/traits.ts';
+import type { ConditionId, DriverId, FormId, Roll, SceneId } from '../game/types.ts';
 import { BACKDROPS, type Light } from './backdrops.tsx';
 import { HangingDice } from './Dice.tsx';
 import { INK, Ink, type Mood } from './kit.tsx';
@@ -127,7 +128,7 @@ function Dashboard({ color, meter }: { color: string; meter: string }) {
 }
 
 /** The driver's face, in the mirror. Vesper isn't in it, for anyone paying attention. */
-function Mirror({ id, mood }: { id: DriverId; mood: Mood }) {
+function Mirror({ id, mood, forms }: { id: DriverId; mood: Mood; forms?: readonly FormId[] }) {
   return (
     <g>
       <path d="M262 6v16" stroke={INK} strokeWidth={9} />
@@ -146,7 +147,7 @@ function Mirror({ id, mood }: { id: DriverId; mood: Mood }) {
             </Ink>
           ) : (
             <g transform="translate(200 -3)">
-              <Face id={id} mood={mood} />
+              <Face id={id} mood={mood} forms={forms} />
             </g>
           )}
           <path d="M204 14l-22 74h20l22-74z" fill="#fff" opacity={0.28} />
@@ -180,23 +181,29 @@ export function Windscreen({
   scene,
   id,
   mood,
+  forms,
   light,
   conditions,
   meter,
   roll,
+  seen,
   rolling,
 }: {
   scene: SceneId;
   id: DriverId;
   mood: Mood;
+  /** What they've turned into, for the ones who do. */
+  forms?: readonly FormId[];
   light: Light;
   conditions: readonly ConditionId[];
   meter: string;
   roll: Roll | null;
+  /** The dice somebody already knows they're going to throw. */
+  seen?: readonly number[];
   rolling: boolean;
 }) {
   const d = driver(id);
-  const faces = roll?.dice ?? (d.traits.includes('lucky') ? LOOSE : LOOSE.slice(0, 2));
+  const faces = roll?.dice ?? seen ?? (d.traits.some((trait) => TRAITS[trait].bestOfThree) ? LOOSE : LOOSE.slice(0, 2));
   return (
     <svg className="windscreen" viewBox="0 0 360 236" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <Outside scene={scene} light={light} conditions={conditions} />
@@ -206,7 +213,7 @@ export function Windscreen({
       <path d="M-10-10h380v256h-380zM22 10Q8 90 4 190Q180 160 356 190Q352 90 338 10Q180-2 22 10z" fill="var(--leather)" fillRule="evenodd" stroke={INK} strokeWidth={3.2} />
       <Dashboard color={d.car} meter={meter} />
       {SCENES[scene].inside?.({ light })}
-      <Mirror id={id} mood={mood} />
+      <Mirror id={id} mood={mood} forms={forms} />
       <HangingDice x={262} y={90} color={d.dice} faces={faces} kept={roll?.kept} rolling={rolling} />
     </svg>
   );

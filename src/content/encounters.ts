@@ -1,4 +1,5 @@
 import type { Encounter } from '../game/types.ts';
+import { SIGNATURES } from './cast/signatures.ts';
 import { NORMAL_ENCOUNTERS } from './normal/encounters.ts';
 
 /**
@@ -623,7 +624,7 @@ const list: readonly Encounter[] = [
       { label: 'Draw the line' },
       {
         label: 'Say it’s fine as it is',
-        certain: { text: 'They look at it for a long time. They decide to decide on Thursday.', news: 'Gangs agree to agree on Thursday', minutes: 4 },
+        certain: { text: 'They look at it for a long time. They decide to decide on Monday.', news: 'Gangs agree to agree on Monday', minutes: 4 },
       },
     ],
     outcomes: {
@@ -815,7 +816,7 @@ const list: readonly Encounter[] = [
         trait: 'lunch',
         choice: 0,
         good: true,
-        outcome: { text: 'It’s Barry’s lunch. He’s been looking for it since Thursday. He’s so happy he halves the fare.', news: 'Missing lunch found safe', refund: 0.5 },
+        outcome: { text: 'It’s Barry’s lunch. He’s been looking for it since Sunday. He’s so happy he halves the fare.', news: 'Missing lunch found safe', refund: 0.5 },
       },
       {
         trait: 'onCall',
@@ -837,7 +838,7 @@ const list: readonly Encounter[] = [
     tags: ['conversation'],
     scene: 'phone',
     press: { section: 'Family', shows: 'The driver’s mother' },
-    not: ['cabby', 'vesper'],
+    not: ['cabby', 'vesper', 'flashstep', 'gearshift', 'hexa', 'maximus', 'momentum', 'mortimer', 'pompom', 'zip'],
     setup: '{driver}’s mum is on speakerphone. She knows you’re there.',
     choices: [
       { label: 'Say hello' },
@@ -878,7 +879,7 @@ const list: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: '{They} goes round one eleven times, to show you.', news: 'Taxi proves point, eleven times', minutes: 10 },
+      disaster: { text: '{driver} goes round one eleven times, to show you.', news: 'Taxi proves point, eleven times', minutes: 10 },
       rough: { text: 'There are leaflets. There’s a quiz about the leaflets.', news: 'Taxi ride now includes quiz', minutes: 6 },
       fine: { text: 'You nod in the right places. {driver} takes something off the fare.', news: 'Passenger nods in right places', refund: 0.35 },
       brilliant: { text: '“That’s what they want us to think,” you say. {driver} turns off the meter.', news: '“That’s what they want us to think”', refund: 1 },
@@ -1469,6 +1470,7 @@ const list: readonly Encounter[] = [
       },
     ],
   },
+  ...SIGNATURES,
 ];
 
 export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS];
