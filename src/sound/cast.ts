@@ -3,8 +3,9 @@ import { pitch } from './band.ts';
 import { CAST_HORNS } from './cast/horns.ts';
 import { CAST_VOICES, echo } from './cast/voices.ts';
 import { EFFECTS } from './effects.ts';
+import { snore } from './fantasy.ts';
 import { crunch, hiss, judder, type Kit, level, mouth, type Points, type Sound, struck, through, tone } from './kit.ts';
-import { bell, crowd, ding, hoot, raspberry, shutter, slurp } from './props.ts';
+import { bell, clang, crowd, ding, hoot, raspberry, shutter, slurp } from './props.ts';
 import { speak, type Voice } from './speech.ts';
 
 /** What each driver sounds like: how they talk, and what they've got instead of a horn. */
@@ -82,6 +83,31 @@ export const VOICES: Record<DriverId, Voice> = {
       collar.delayTime.value = 0.006;
       both.connect(collar);
       collar.connect(through(k, t, [['highpass', 500], ['peaking', 2600, 1.6, 7]], level(k, 0.55)));
+      return both;
+    },
+  },
+  hester: {
+    hz: 158, range: 2.3, speed: 0.92, size: 0.91, breath: 0.26,
+    // Dennis, on her shoulder.
+    via: (k, t, seconds) => {
+      snore(k, t + seconds * 0.45, 1);
+      return k.out;
+    },
+  },
+  pouncealot: {
+    hz: 138, range: 8.8, speed: 0.98, size: 1.02, breath: 0.1, wobble: [5, 0.25], loud: 1.1,
+    // The visor comes down halfway through. He carries on.
+    via: (k, t, seconds) => {
+      const shuts = t + seconds * 0.55;
+      const both = k.ctx.createGain();
+      both.gain.value = 0.3;
+      const open = level(k, 1);
+      const visor = level(k, 0, through(k, t, [['peaking', 520, 3, 9], ['lowpass', 1050, 1], ['lowpass', 1300]], level(k, 0.42)));
+      open.gain.setValueAtTime(0.015, shuts);
+      visor.gain.setValueAtTime(1, shuts);
+      both.connect(open);
+      both.connect(visor);
+      clang(k, shuts, 330, 0.14, 0.5);
       return both;
     },
   },
@@ -264,6 +290,29 @@ const reboot: Sound = (k, t) => {
   return 1.2;
 };
 
+/** A blade of grass, between her thumbs. Dennis turns over. */
+const grass: Sound = (k, t) => {
+  const blade = through(k, t, [['highpass', 700], ['peaking', 1900, 1.4, 9], ['peaking', 3300, 2, 6]]);
+  for (const [at, seconds, from, to] of [[0, 0.2, 560, 690], [0.28, 0.42, 610, 540]] as const) {
+    for (const off of [0.99, 1.012]) tone(k, t + at, { wave: 'sawtooth', hz: [[0, from * off * 0.8], [0.04, from * off], [seconds, to * off]], shake: 1.4, vol: [[0.015, 0.3], [seconds * 0.85, 0.28], [seconds, 0]], to: judder(k, t + at, seconds, 47, 0.35, blade) });
+  }
+  return 0.86 + snore(k, t + 0.86, 1.7);
+};
+
+/** He knocks on his own breastplate. The visor comes down by itself. */
+const breastplate: Sound = (k, t) => {
+  for (const at of [0, 0.19]) {
+    clang(k, t + at, 205, 0.3, 0.55);
+    struck(k, t + at, 176, [[1, 0.7, 0.2], [2.1, 0.4, 0.12]]);
+  }
+  tone(k, t + 0.52, { wave: [1, 0.6, 0.4, 0.2], hz: [[0, 1150], [0.12, 1780], [0.24, 820]], shake: 0.9, vol: [[0.03, 0.2], [0.2, 0.16], [0.25, 0]] });
+  clang(k, t + 0.78, 330, 0.24, 0.7);
+  // Sorry.
+  const visor = through(k, t, [['lowpass', 850, 1], ['peaking', 480, 3, 9]]);
+  for (const [at, hz, says] of [[1.02, 150, 'o'], [1.17, 126, 'i']] as const) mouth(k, t + at, { hz: [[0, hz], [0.13, hz * 0.94]], vol: [[0.015, 0.36], [0.1, 0.3], [0.14, 0]], says: [[0, says], [0.13, says]], breath: 0.15, to: visor });
+  return 1.4;
+};
+
 export const HORNS: Record<DriverId, Sound> = {
   doris: klaxon,
   kev: cucaracha,
@@ -282,5 +331,7 @@ export const HORNS: Record<DriverId, Sound> = {
   gary: phones,
   unit404: announcement,
   nyx: reboot,
+  hester: grass,
+  pouncealot: breastplate,
   ...CAST_HORNS,
 };

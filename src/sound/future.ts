@@ -64,7 +64,7 @@ const print = (k: Kit, t: number, seconds: number, loud: number) => {
   tone(k, t, { wave: 'square', hz: 212, vol: [[0.01, loud * 0.14], [seconds, 0]] });
 };
 
-const stamp = (k: Kit, t: number, loud: number) => {
+export const stamp = (k: Kit, t: number, loud: number) => {
   thud(k, t, loud, 92);
   struck(k, t, 300, [[1, 0.4, 0.08], [2.4, 0.25, 0.05]], loud);
 };
@@ -74,7 +74,7 @@ const servo = (k: Kit, t: number, from: number, to: number, seconds: number, lou
   tone(k, t, { wave: [1, 0.35, 0.5, 0.2, 0.15], hz: [[0, from], [seconds, to]], vol: [[0.015, loud * 0.3], [seconds * 0.85, loud * 0.26], [seconds, 0]], to: judder(k, t, seconds, 47, 0.3) });
 
 /** A great many tonnes of concrete, popping out for a bit. */
-const grind = (k: Kit, t: number, seconds: number, loud: number) => {
+export const grind = (k: Kit, t: number, seconds: number, loud: number) => {
   const vol: Points = [[0.15, loud], [seconds * 0.85, loud * 0.9], [seconds, 0]];
   hiss(k, t, { vol, pass: [['lowpass', 620], ['peaking', 170, 1, 9]], to: judder(k, t, seconds, 13, 0.6) });
   tone(k, t, { wave: 'sawtooth', hz: [[0, 41], [seconds, 53]], shake: 1.4, vol: [[0.15, loud * 0.5], [seconds, 0]], to: through(k, t, [['lowpass', 520]]) });
