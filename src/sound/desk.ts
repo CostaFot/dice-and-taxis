@@ -84,7 +84,8 @@ let buzzes: ReturnType<typeof setTimeout>[] = [];
 const wanted = (): boolean => now().sound.on === true;
 
 function open(): Desk {
-  const ctx = new AudioContext({ latencyHint: 'interactive' });
+  // Any quicker than this and a phone can't keep up, and there are gaps in it.
+  const ctx = new AudioContext({ latencyHint: 'balanced' });
   // The last thing before the speaker: catches anything that's too much, like two horns at once.
   const cap = ctx.createDynamicsCompressor();
   cap.threshold.value = -7;
@@ -128,6 +129,9 @@ function wake(): void {
 
 /** Whether anybody would hear it. A desk that's asleep would save it all up and play it at once. */
 const awake = (): Desk | null => (desk && wanted() && !document.hidden && (desk.ctx.state === 'running' || performance.now() - desk.opened < 800) ? desk : null);
+
+/** The soonest anything can start. Phones make sound a bit at a time, and a start that's inside a bit they've already done gets cut off. */
+const soon = ({ currentTime, baseLatency }: AudioContext): number => currentTime + Math.max(0.02, baseLatency || 0);
 
 /* Effects */
 
@@ -177,7 +181,7 @@ function perform(on: Desk, cues: readonly Cue[]): void {
   if (floor) hush();
   const out = level(room, 1, room.out);
   const hall = level(room, 1, room.hall);
-  const start = ctx.currentTime + 0.02;
+  const start = soon(ctx);
   let end = start;
   let last = start;
   for (const cue of cues) {
@@ -221,7 +225,7 @@ export function test(id: string, sound: Sound): void {
   const out = level(room, 1, room.out);
   const hall = level(room, 1, room.hall);
   const loud = LEVELS[id] ?? 0.4;
-  const start = ctx.currentTime + 0.02;
+  const start = soon(ctx);
   const ends = start + sound({ ctx, out: level(room, loud, out), hall: level(room, loud, hall) }, start);
   turn = { outs: [out, hall], ends };
   makeWay(desk, start, ends, [0, 0]);
