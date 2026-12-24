@@ -368,10 +368,13 @@ in Fantasy City.
   that day, and starts from the Detour's headline for it. They can be wrong about how much it matters
   and never about what happened. They don't say what anything cost, and never give away a trait nobody's
   found out about.
-- **In Normal City every headline in the game has a version from each of them.** Whatever's new, or
-  hasn't got one yet, goes in a sentence they keep for the purpose, with the real headline inside it. In
-  the other two cities they've written about each thing that can happen on the way, once for when it goes
-  well and once for when it doesn't, and about why any of the 35 later drivers didn't turn up.
+- **Anything that only happens in one city has a version from each of its papers.** So does everything
+  else, in Normal City. In the other two, whatever can happen anywhere has one for when it goes well and
+  one for when it doesn't, and there's one for why each of the 35 later drivers didn't turn up. Whatever's
+  new, or hasn't got one yet, goes in a sentence they keep for the purpose, with the real headline inside.
+- **Five out of five isn't always the story.** Somebody who's good at this has a lot of those days, so
+  something that happened on the way usually beats it. When it does lead, each paper has eight ways to
+  say so.
 - **What each of them does to a page** (the stamp, the footnote, the black bars, the question at the
   bottom) turns up a bit less than half the time, and is the first thing to go on a short phone. The
   slogans are the last.

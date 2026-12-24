@@ -40,17 +40,17 @@ const takes: { where: string; paper: string; take: Take; voice?: Voice }[] = pre
 
 const days = new Map<string, Run>();
 
-/** A day that somebody's been through. The same one's read in every city, because playing it takes a while. */
+/** A day that somebody's been through. It's worked out once, and everybody who asks gets a copy. */
 const played = (seed: number, style = 0, city: CityId = 'normal'): Run => {
   const which = style % STYLES.length;
-  const name = `${seed} ${which}`;
+  const name = `${city} ${seed} ${which}`;
   let run = days.get(name);
   if (!run) {
-    run = newRun({ seed, firstDay: false });
+    run = newRun({ seed, city, firstDay: false });
     play(run, STYLES[which] as (typeof STYLES)[number]);
     days.set(name, run);
   }
-  return { ...run, city };
+  return { ...run };
 };
 
 const saveWith = (number: number, city: CityId = 'normal', rest: Partial<Save> = {}): Save => ({ ...newSave(), days: number, editions: { [city]: number }, ...rest });

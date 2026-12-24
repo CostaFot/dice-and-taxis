@@ -1,5 +1,6 @@
 import type { About, Press, Title } from '../../game/edition.ts';
 import { FUTURE_CAST, FUTURE_EXCUSES } from './cast/future.ts';
+import { FUTURE_LOCAL } from './local/future.ts';
 
 /** Vera has never seen a failure. She’s seen a great many exciting transitions. */
 const OPTIMISED_TIMES: Title = {
@@ -59,6 +60,12 @@ const OPTIMISED_TIMES: Title = {
   perfect: [
     ['Passenger completes all five objectives', 'Every appointment was kept, on time. We thank them for being our example.'],
     ['Perfect day proves the system works', 'It was five out of five. Everybody else is being asked what they did wrong.'],
+    ['Five arrivals achieved, none outstanding', 'Every appointment was kept. There is nothing left to improve, so a team has been set up to improve it.'],
+    ['Passenger reaches one hundred per cent', 'They were on time for everything. The target for tomorrow has been raised to one hundred and ten.'],
+    ['Demand for excuses falls to zero', 'All five appointments were kept. Our excuse department has been thanked, and shown the stairs.'],
+    ['Perfect customer identified', 'They were on time five times out of five. We are contacting all the others, to tell them about this one.'],
+    ['Punctuality reaches full capacity', 'The passenger was on time everywhere that there was to be on time. We are looking at opening more places.'],
+    ['City’s clocks respond to perfect day', 'All five appointments were kept. We asked the clocks for a comment, and they said what they always say.'],
   ],
   none: [
     ['Passenger saves hours by attending nothing', '{Count} appointments were missed. Several meetings are now thinking of doing the same.'],
@@ -127,6 +134,12 @@ const NULL_SIGNAL: Title = {
   perfect: [
     ['five out of five. check for batteries', 'Nobody’s that punctual. Somebody look at the back of their neck for a [serial number].'],
     ['they were on time for everything. think', 'Five appointments and no mistakes. I’ve met people. That wasn’t [people].'],
+    ['nobody’s luck is that tidy', 'Five appointments, and they kept them all. Somebody’s moving the other cars. Somebody’s moving the [places].'],
+    ['a perfect day. they always start with one', 'They kept all five. That’s how it gets people. One good day, and then [years] looking for the next one.'],
+    ['who’s got five appointments? in one day?', 'And got to all of them? On time? I’ve got one. It’s with a [dentist]. I’ve been putting it off since the spring.'],
+    ['not one mistake. that’s the mistake', 'Real people are late for something. Five out of five’s what it looks like when somebody’s [practised].'],
+    ['I followed them all day', 'Five places, and they were on time for every one. I was [late] for three of them.'],
+    ['all five, on time. don’t tell anybody', 'If it gets out that it can be done, they’ll start to [expect] it. From everybody. Every day.'],
   ],
   none: [
     ['they got to none of it. that takes planning', '{Count} appointments, all missed. Once is traffic. {Count} is a [policy].'],
@@ -443,4 +456,4 @@ const ABOUT: About = {
   },
 };
 
-export const FUTURE: Press = { city: 'Future City', titles: [OPTIMISED_TIMES, NULL_SIGNAL], covers: FUTURE_EXCUSES, about: { ...ABOUT, ...FUTURE_CAST } };
+export const FUTURE: Press = { city: 'Future City', titles: [OPTIMISED_TIMES, NULL_SIGNAL], covers: { ...FUTURE_EXCUSES, ...FUTURE_LOCAL }, about: { ...ABOUT, ...FUTURE_CAST } };

@@ -1,5 +1,6 @@
 import type { About, Press, Title } from '../../game/edition.ts';
 import { FANTASY_CAST, FANTASY_EXCUSES } from './cast/fantasy.ts';
+import { FANTASY_LOCAL } from './local/fantasy.ts';
 
 /** Marnie went to see for herself, and came back with a different question. */
 const BENT_QUILL: Title = {
@@ -59,6 +60,12 @@ const BENT_QUILL: Title = {
   perfect: [
     ['Passenger does everything, and in order', 'They had five appointments, and went to five. A wizard has been asked to look into it.'],
     ['Person not late, all day', 'It happened five times in a row. Once is a clock. Five is a prophecy.'],
+    ['Five appointments end with somebody in them', 'The passenger went to them all. An appointment is a small box made of time, and they were the right size for it.'],
+    ['Every appointment is kept, nobody says where', 'There were five. We asked where they are being kept, and were told that it is not that sort of keeping.'],
+    ['Passenger is early enough to be on time', 'It worked five times. Being on time is when nobody says anything about it, so we are sorry to bring it up.'],
+    ['Day found to have no holes in it', 'The passenger was where they said, all five times. A day like that would hold water. What do people put in theirs?'],
+    ['Passenger does five things out of five', 'That was all of them. It would have been fewer with a bigger number.'],
+    ['Passenger and time seen together all day', 'They were at five places, and it was there each time. They looked happy. Has anybody told the moon?'],
   ],
   none: [
     ['Passenger visits none of the places', 'There were {count}, and they were not at any of them. It is hard to say which one they were not at most.'],
@@ -133,6 +140,12 @@ const ROYAL_CHRONICLE: Title = {
   perfect: [
     ['Five appointments kept, as people used to', 'Every one of them was on time. We have not had to set that sentence since the old king.'],
     ['The passenger does not disgrace us', 'They were punctual five times in a single day. A small bell will be rung.'],
+    ['A whole day without an apology', 'The passenger was punctual five times. The last to manage it was Queen Ottoline, in 1374, and she had a horse.'],
+    ['We find nothing to correct', 'Five appointments were kept, and all on time. We read the report four times, and had to sit down.'],
+    ['The trumpeter is sent for', 'Every appointment was kept. That calls for a fanfare, and in 1488 it got one. We are looking for the trumpet.'],
+    ['The passenger’s word is good five times', 'It was given at breakfast, and it had not gone off by supper. Words were better made in our day, but this one held.'],
+    ['Punctuality is seen again in the city', 'It was thought to have died out in 1703. It has been reported at five addresses, and should not be startled.'],
+    ['Nobody is kept waiting, or thanks us', 'All five appointments were kept. We have been asking for this since 1211, and should have liked a card.'],
   ],
   none: [
     ['{Count} absences in a single day', 'The passenger did not keep one appointment. The record had been held by a ghost.'],
@@ -155,7 +168,7 @@ const ABOUT: About = {
   'pulled-over': {
     good: [
       ['Law stops taxi, to see what it is', '{news}. The police are a kind of knight, except that they write it down.', 'The law has a long arm, but where is the rest of it?'],
-      ['A carriage is halted, and released', '{news}. In the second Duke’s day this was done with a trumpet. We have kept the halting, and lost the trumpet.'],
+      ['A carriage is halted, and released', '{news}. It was done with a lantern, and a noise by mouth. The second Duke had a trumpet.'],
     ],
     bad: [
       ['Taxi questioned for being a taxi', '{news}. Anything can be against the law, if enough people have stopped to look at it.', 'The law has a long arm, but where is the rest of it?'],
@@ -174,12 +187,12 @@ const ABOUT: About = {
   },
   roadworks: {
     good: [
-      ['Road still being invented', '{news}. It was begun in 1987, so it is one of the newer ones.', 'If it is a road, why does it need work?'],
+      ['Road still being invented', '{news}. It was begun in 1342, so it is one of the newer ones.', 'If it is a road, why does it need work?'],
       ['Progress upon the road, such as it is', '{news}. The city wall took nine years. We draw no comparison. Nine years.'],
     ],
     bad: [
       ['Cone protects road from being finished', '{news}. Nobody knows what a cone is for, but it has never lost.', 'If it is a road, why does it need work?'],
-      ['The road is under repair, as it was in 1987', '{news}. The cathedral was finished sooner, and that fell down twice.'],
+      ['The road is under repair, as it was in 1342', '{news}. The cathedral was finished sooner, and that fell down twice.'],
     ],
   },
   geese: {
@@ -234,12 +247,12 @@ const ABOUT: About = {
   },
   stranger: {
     good: [
-      ['Man gets into taxi, becomes part of it', '{news}. Nobody knew his name, so historians will have to give him one.', 'How many is too many, if they are all sitting down?'],
-      ['A gentleman shares a carriage, unintroduced', '{news}. There were once four forms to complete before anybody sat down.'],
+      ['Man in crown gets in, with false moustache', '{news}. Nobody knew who he was, because of the moustache. The crown may have been a hat.', 'If the king is in disguise, who is being the king?'],
+      ['A gentleman travels in disguise, and a crown', '{news}. He wore a false moustache. We knew him at once, and have been asked to say that we did not.'],
     ],
     bad: [
-      ['Taxi fills up with other people', '{news}. A stranger is only a friend who has not given a reason yet.', 'How many is too many, if they are all sitting down?'],
-      ['Persons unknown occupy a private carriage', '{news}. An introduction takes eleven minutes, if it is done properly. Nobody had begun one.'],
+      ['Man in false moustache sits next to passenger', '{news}. A moustache is a small hat for the mouth. His was not his.', 'If the king is in disguise, who is being the king?'],
+      ['A person of rank rides with the public', '{news}. The old king also went about in disguise, as himself, and nobody noticed.'],
     ],
   },
   loot: {
@@ -444,4 +457,4 @@ const ABOUT: About = {
   },
 };
 
-export const FANTASY: Press = { city: 'Fantasy City', titles: [BENT_QUILL, ROYAL_CHRONICLE], covers: FANTASY_EXCUSES, about: { ...ABOUT, ...FANTASY_CAST } };
+export const FANTASY: Press = { city: 'Fantasy City', titles: [BENT_QUILL, ROYAL_CHRONICLE], covers: { ...FANTASY_EXCUSES, ...FANTASY_LOCAL }, about: { ...ABOUT, ...FANTASY_CAST } };

@@ -416,7 +416,7 @@ function Editions({ presses }: { presses: readonly (readonly [CityId, Press])[] 
       {presses.flatMap(([city, press]) =>
         seeds.map((seed, i) => {
           const how = STYLES[styles[i % styles.length] ?? 0];
-          const run = startRun({ seed, loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
+          const run = startRun({ seed, city: city, loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
           if (how) play(run, how);
           run.city = city;
           return (

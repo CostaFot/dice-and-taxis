@@ -495,12 +495,14 @@ async function landed(page: Page, paper: string): Promise<boolean> {
 /** Gets everything to where it's going, except whatever goes round for ever. */
 const settle = (page: Page) => page.ask(`document.getAnimations().forEach((each) => each.effect.getTiming().iterations !== Infinity && each.finish())`);
 
-/** A few hundred days that the bots have been through. */
-const played = Array.from({ length: 400 }, (_, seed) => {
-  const run = startRun({ seed, loadout: loadoutFor(newSave()) });
-  playedBy(run, STYLES[seed % STYLES.length] as Style);
-  return run;
-});
+/** A few hundred days in each city that the bots have been through. */
+const played = (Object.keys(PRESSES) as CityId[]).flatMap((city) =>
+  Array.from({ length: 400 }, (_, seed): Run => {
+    const run = startRun({ seed, city, loadout: loadoutFor(newSave()) });
+    playedBy(run, STYLES[seed % STYLES.length] as Style);
+    return run;
+  }),
+);
 
 /** The wordiest front pages of the lot, because they leave the least room for the photo. */
 async function papers(page: Page): Promise<void> {
@@ -512,11 +514,12 @@ async function papers(page: Page): Promise<void> {
       return { run, words: [lead.news, lead.says, ...stories.slice(0, 6).map(({ news }) => news)].join('').length };
     });
   days.sort((a, b) => b.words - a.words);
+  const longest = OPEN.flatMap((city) => days.filter(({ run }) => run.city === city).slice(0, 8));
   for (const [width, height] of PHONES) {
     await page.size(width, height);
-    for (const { run } of days.slice(0, 12)) {
+    for (const { run } of longest) {
       await printed(page, run, VETERAN, '.paper');
-      await check(page, `${width}×${height}, the front page of day ${run.seed}`);
+      await check(page, `${width}×${height}, the front page in ${run.city} on day ${run.seed}`);
     }
   }
 }
@@ -550,8 +553,7 @@ async function editions(page: Page): Promise<void> {
   for (const city of Object.keys(PRESSES) as CityId[]) {
     const press = await PRESSES[city]();
     const save = { editions: {}, days: 1 };
-    const days = played.map((day) => {
-      const run = { ...day, city };
+    const days = played.filter((run) => run.city === city).map((run) => {
       const { leads, extra } = edition(run, { ...newSave(), ...save }, press);
       return { run, words: leads.map(({ headline, story }) => headline.length * 2 + story.length), small: extra.headline.length + extra.story.length };
     });

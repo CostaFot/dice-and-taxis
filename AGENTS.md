@@ -112,7 +112,8 @@ pull request (Costa, 23 December 2026).
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `papers/` has a file for each city, with everything its two papers have ever written, and
-  another each in `papers/cast/` for the 35 drivers who came later.
+  another each in `papers/cast/` for the 35 drivers who came later. `papers/local/` is what they make of
+  whatever only ever happens in Future City or Fantasy City.
   `gossip.ts` is what the drivers say about each other, and what they make of each other.
   - `cast/` is the 35 drivers who came later: `town.ts` is people from round here, `legends.ts` champions and
     anybody else who's very fast, and `wonders.ts` the ones who change, make deals or need feeding. Their traits
@@ -223,7 +224,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   paper calls the passenger. It says what happened and doesn't let on that it's funny.
 - **What the two papers make of it:** nothing, unless you want to. A headline they've never seen goes in a
   sentence they keep for that. One that's been written for has a pair in `covers` (`papers/normal.ts`),
-  under the headline word for word, so change both together or the tests will tell you which. `about` is
+  under the headline word for word, so change both together or the tests will tell you which. Something that
+  only happens in one of the other two cities has its pair in `papers/local/`. `about` is
   for a whole encounter, with a pair for when it went well and one for when it didn't. Each paper has a
   voice, which is at the top of its file. No new facts and no amounts.
 - **A city's papers:** a file in `papers/`, two ids in `TitleId`, two journalists, two mastheads, and what
