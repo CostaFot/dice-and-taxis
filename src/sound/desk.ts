@@ -226,6 +226,9 @@ export function play(cues: readonly Cue[]): void {
 /** Somebody's been poked, and has something to say about it. */
 export const say = (who: DriverId, says: string): void => play([{ who, says }]);
 
+/** Somebody's tapped some fuzzy dice. */
+export const bounce = (): void => play([{ play: 'bounce' }]);
+
 /** Plays any one sound. For the soundboard. */
 export function test(id: string, sound: Sound): void {
   wake();

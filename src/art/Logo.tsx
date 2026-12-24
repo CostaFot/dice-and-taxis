@@ -1,5 +1,4 @@
-import { type CSSProperties, useState } from 'react';
-import { Die } from './Dice.tsx';
+import { Die, Hanging, useKnock } from './Dice.tsx';
 import { INK } from './kit.tsx';
 
 /** The left one, then the right one. */
@@ -16,12 +15,7 @@ interface LogoProps {
 
 /** A taxi's roof sign with fuzzy dice hanging off it. It reads as a taxi whatever is written on it. */
 export function Logo({ className, onKnock }: LogoProps) {
-  /** Which one was tapped last, and how many times they've been tapped. */
-  const [knock, setKnock] = useState({ die: 0, nth: 0 });
-  const tap = (die: number) => {
-    setKnock(({ nth }) => ({ die, nth: nth + 1 }));
-    onKnock?.();
-  };
+  const [knock, tap] = useKnock(onKnock);
   return (
     <svg className={className} viewBox="0 0 340 200" role="img" aria-label="Get in the Fkin Taxi">
       <defs>
@@ -31,16 +25,11 @@ export function Logo({ className, onKnock }: LogoProps) {
       </defs>
       <g transform="translate(170 136)" className="dice">
         {DICE.map(({ side, string, at, value, color, delay }, i) => (
-          <g key={side} className="dice-string" style={{ animationDelay: delay, '--side': side } as CSSProperties}>
-            <g key={knock.nth} className={knock.nth === 0 ? undefined : knock.die === i ? 'die-tapped' : 'die-nudged'}>
-              <path d={string} fill="none" stroke={INK} strokeWidth={3} />
-              <g className="die-hop">
-                <g transform={at}>
-                  <Die value={value} color={color} />
-                </g>
-              </g>
+          <Hanging key={side} i={i} knock={knock} side={side} delay={delay} string={<path d={string} fill="none" stroke={INK} strokeWidth={3} />}>
+            <g transform={at}>
+              <Die value={value} color={color} />
             </g>
-          </g>
+          </Hanging>
         ))}
         {/* Bigger than they are, and they swing. The change log's right up against the pink one, so that's as far as it goes. */}
         {onKnock && DICE.map(({ side }, die) => <rect key={side} className="die-hit" x={side < 0 ? -50 : 0} y={0} width={side < 0 ? 50 : 60} height={70} onPointerDown={() => tap(die)} />)}
