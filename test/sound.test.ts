@@ -9,9 +9,10 @@ import { startRun, wayOf } from '../src/game/run.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
 import type { Action, Run } from '../src/game/types.ts';
 import { readLine } from '../src/sound/band.ts';
-import { BAR, type Cue, cuesFor, levelCues, scoreFor, TURN } from '../src/sound/cues.ts';
+import { BAR, type Cue, cuesFor, levelCues, scoreFor, RED_LIGHT, startsRedLight } from '../src/sound/cues.ts';
 import { SOUNDS } from '../src/sound/all.ts';
 import { LEVELS } from '../src/sound/levels.ts';
+import { GOT_THERE, WON } from '../src/sound/march.ts';
 import { lengthOf } from '../src/sound/music.ts';
 import { phones } from '../src/sound/speech.ts';
 import { LATE, LOUNGE, RADIO } from '../src/sound/tunes.ts';
@@ -135,8 +136,28 @@ describe('cues', () => {
       perform(next, { type: 'continue' });
       return cuesFor(before, { ...before, run: next }).find((cue) => 'form' in cue);
     };
-    expect(cueFor(1)).toEqual({ at: TURN, form: 'berserker' });
+    // By the time his eyes are on the map.
+    expect(cueFor(1)).toEqual({ at: RED_LIGHT.starts + RED_LIGHT.eyes[0], form: 'berserker' });
+    expect(cueFor(3)).toEqual({ at: 1, form: 'roadRage' });
     expect(cueFor(0)).toEqual({ then: -0.1, form: 'irritated' });
+  });
+
+  it('puts the red light on once a ride, when Grit’s first livid', () => {
+    const run = riding('grit');
+    Object.assign(run.ride ?? {}, { gauge: 0 });
+    const lit: number[] = [];
+    for (let stop = 1; stop <= 5; stop++) {
+      meet(run, 'geese');
+      Object.assign(run.encounter ?? {}, { dice: [6, 6] });
+      perform(run, { type: 'choose', choice: 0 });
+      until(run, () => run.encounter?.stage === 'result');
+      expect(startsRedLight(run, run)).toBe(false);
+      const next = structuredClone(run);
+      perform(next, { type: 'continue' });
+      if (startsRedLight(run, next)) lit.push(stop);
+      Object.assign(run, next);
+    }
+    expect(lit).toEqual([2]);
   });
 
   it('has a clock ticking for the last few minutes, unless the music’s doing that, and one cuckoo', () => {
@@ -224,7 +245,7 @@ describe('cues', () => {
 });
 
 describe('music', () => {
-  const tunes = { lounge: LOUNGE, late: LATE, ...RADIO };
+  const tunes = { lounge: LOUNGE, late: LATE, won: WON, gotThere: GOT_THERE, ...RADIO };
 
   it('is played by people who finish together', () => {
     for (const [id, tune] of Object.entries(tunes)) {
@@ -273,7 +294,22 @@ describe('music', () => {
   });
 
   it('is in eights when you’re on hold, so one tune can take over from the other on the beat', () => {
-    for (const tune of [LOUNGE, LATE]) expect(lengthOf(tune) % 8).toBe(0);
+    for (const tune of [LOUNGE, LATE, WON, GOT_THERE]) expect(lengthOf(tune) % 8).toBe(0);
+  });
+
+  it('is a march at the end of a day that got finished, and nobody else gets one', () => {
+    const over = (ending: Run['ending'], misses: number) => scoreFor({ ...home, screen: 'over', finished: { run: { ...booking(), phase: 'over', ending, misses }, before: newSave() } })?.tune;
+    expect(over('complete', 0)).toBe(WON);
+    for (const misses of [1, 2]) expect(over('complete', misses)).toBe(GOT_THERE);
+    for (const ending of ['late', 'broke'] as const) expect(over(ending, 2)).toBe(LOUNGE);
+    // And it's back on hold as soon as they've put the paper down.
+    expect(scoreFor({ ...home, screen: 'home', finished: null })?.tune).toBe(LOUNGE);
+  });
+
+  it('is the hold music they’ve won with', () => {
+    // Which notes, and not how long for.
+    const tune = (line: string) => readLine(line).notes.slice(0, 4).map(({ hz }) => Math.round(Math.max(...hz)));
+    for (const { parts } of [WON, GOT_THERE]) expect(tune(parts[0]?.line ?? '')).toEqual(tune(LOUNGE.parts[0]?.line ?? ''));
   });
 
   it('has a radio in every car, and nobody’s is on for an encounter', () => {

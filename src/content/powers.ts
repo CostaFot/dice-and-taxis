@@ -22,6 +22,7 @@ const forms: Form[] = [
     does: 'Adds 3 to every roll. A good one breaks ƒ10 of something.',
     when: { always: 3 },
     tips: { good: -10, label: 'Collateral damage' },
+    redLight: true,
     report: { still: 'Grit lost his temper on the way, and he hasn’t got it back.', was: 'Grit was still livid the last time you saw him.' },
   },
   {

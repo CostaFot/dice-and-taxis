@@ -4,6 +4,7 @@ import { HORNS, says } from './cast.ts';
 import { FORM_SOUNDS, MOVE_SOUNDS } from './changes.ts';
 import { EFFECTS } from './effects.ts';
 import type { Sound } from './kit.ts';
+import { GOT_THERE, WON } from './march.ts';
 import { taster } from './music.ts';
 import { NEWS_SOUNDS } from './news.ts';
 import { SCENE_SOUNDS, surprise } from './scenes.ts';
@@ -24,5 +25,5 @@ export const SOUNDS: Record<string, Sound> = {
   ...under('form', FORM_SOUNDS),
   ...under('move', MOVE_SOUNDS),
   ...under('voice', Object.fromEntries(DRIVERS.map((driver) => [driver.id, (k, t) => says(k, t, driver.id, driver.quote)]))),
-  ...under('music', { lounge: taster(LOUNGE, 20), late: taster(LATE, 12, 1.4), ...each(RADIO, (tune: Tune) => taster(tune, 16)) }),
+  ...under('music', { lounge: taster(LOUNGE, 20), late: taster(LATE, 12, 1.4), won: taster(WON, 20), gotThere: taster(GOT_THERE, 20), ...each(RADIO, (tune: Tune) => taster(tune, 16)) }),
 };
