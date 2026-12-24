@@ -22,6 +22,15 @@ not mentioned here. Balance numbers live in `src/game/tuning.ts`, not in this fi
 The city-state edition of the brief arrived the same day, partway through the build. It adds
 districts and city conditions and changes nothing above.
 
+## The name
+
+It's **Get in the Fkin Taxi**, picked by Costa on 24 December 2026 and spelled the way Costa typed it.
+It was Dice & Taxis until then. The brief for it was irreverent, and not mediocre.
+
+- **Nothing under the sign changed.** The app is as polite as it ever was, which is the joke.
+- **Under the icon on a phone it's “Fkin Taxi”,** because phones cut the whole name short.
+- **The sign is two lines tall.** The dice used to hang from the ampersand, and now they hang from the strip.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It
@@ -39,6 +48,16 @@ districts and city conditions and changes nothing above.
 - **Encounters it hasn't shown you come up first.** After that, the one you had longest ago. A
   joke is only new once, and with 33 of them most are repeats by the third day. More are on
   the board.
+
+## Choosing
+
+From Costa's notes on the choices, 23 December 2026.
+
+- **A chance is High, Even or Low,** and never a percentage. 72% that goes wrong twice running feels
+  like a cheat, and a number asks for sums. Even is anything between about one in three and two in
+  three, and two dice never land near either edge. It's the same for a driver saying yes.
+- **It's the real chance, as far as you know.** What a driver's hiding is left out until you've found
+  out, because a label that knew would give it away.
 
 ## How it looks
 

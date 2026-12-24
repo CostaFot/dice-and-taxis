@@ -12,7 +12,7 @@ import { DICE } from '../game/tuning.ts';
 import type { Action, ActiveEncounter, Band, Choice, Outcome, Ride, Roll, Run } from '../game/types.ts';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
+import { Chance, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
 import { game } from './store.ts';
 
 const BANDS: Record<Band, string> = { disaster: 'Disaster', rough: 'Rough', fine: 'Fine', brilliant: 'Brilliant' };
@@ -82,11 +82,13 @@ const HOPE: readonly Choice[] = [{ label: 'Hope for the best' }];
 
 function Choices({ run, options }: { run: Run; options: readonly Choice[] | undefined }) {
   const d = driver((run.ride as Ride).driver);
+  // Nothing's certain with somebody who's still hiding something.
+  const knows = run.known.includes(d.id);
   return (
     <div className="choices">
       {(options ?? HOPE).map((option, i) => {
         const odds = oddsFor(run, options ? i : null);
-        const chance = Math.round(odds.good * 100);
+        const first = price(option);
         return (
           <button key={option.label} type="button" className="choice" disabled={!canChoose(run, option)} onClick={() => game.act({ type: 'choose', choice: i })}>
             <span className="choice-label">{fill(option.label, d)}</span>
@@ -96,11 +98,11 @@ function Choices({ run, options }: { run: Run; options: readonly Choice[] | unde
                 {TRAITS[odds.trait].name}
               </span>
             ) : option.certain ? (
-              <span className="choice-odds">{canChoose(run, option) ? price(option) || 'No harm done' : `You haven’t got ƒ${option.cost}`}</span>
+              <span className="choice-odds">{canChoose(run, option) ? first || 'No harm done' : `You haven’t got ƒ${option.cost}`}</span>
             ) : (
               <span className="choice-odds">
-                {price(option) && `${price(option)}, then `}
-                {chance}% goes well
+                {knows && odds.good >= 1 ? 'Sure to go well' : knows && odds.good <= 0 ? 'Sure to go badly' : <Chance of={odds.good} />}
+                {first && ` · ${first} first`}
               </span>
             )}
           </button>

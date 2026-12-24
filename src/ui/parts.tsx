@@ -5,9 +5,11 @@ import { YourFace } from '../art/You.tsx';
 import type { Mood } from '../art/kit.tsx';
 import { CONDITIONS } from '../content/conditions.ts';
 import { TRAITS } from '../content/traits.ts';
+import { CHANCES } from '../content/words.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
 import { feelingOf } from '../game/feeling.ts';
+import { likely } from '../game/likely.ts';
 import { timeLeft } from '../game/time.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId } from '../game/types.ts';
@@ -71,6 +73,12 @@ export function TraitLine({ id, hidden }: { id: TraitId; hidden?: boolean }) {
       <strong className={hidden ? 'secret' : undefined}>{trait.name}.</strong> {trait.blurb}
     </p>
   );
+}
+
+/** How likely something is, for anything that's down to luck. Nobody ever gets the number. */
+export function Chance({ of }: { of: number }) {
+  const how = likely(of);
+  return <span className={`chance chance-${how}`}>{CHANCES[how]}</span>;
 }
 
 /** One thing worth knowing, said once, at the moment it matters. */

@@ -32,6 +32,7 @@ export interface SoundChoice {
   music: boolean;
 }
 
+// The game's old name. Changing these would lose everybody's progress.
 const SAVE_KEY = 'dice-and-taxis:save';
 const RUN_KEY = 'dice-and-taxis:run';
 const SOUND_KEY = 'dice-and-taxis:sound';

@@ -1,6 +1,6 @@
 {
-  "name": "Dice & Taxis",
-  "short_name": "Dice & Taxis",
+  "name": "Get in the Fkin Taxi",
+  "short_name": "Fkin Taxi",
   "description": "A comedy game about getting to five appointments in the wrong taxis.",
   "start_url": "/",
   "display": "standalone",

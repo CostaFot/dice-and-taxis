@@ -1,7 +1,11 @@
-# Dice & Taxis
+# Get in the Fkin Taxi
 
 A comedy roguelite played inside a taxi app. You've got five appointments, a bit of cash and
 no car. A web game for phones, in portrait.
+
+It was called Dice & Taxis until 24 December 2026. The repo, the folder, the Linear project, the
+Railway project and the address still have that name, and so do the keys that saves are kept under.
+Leave the keys alone, because changing them loses everybody's progress.
 
 - [docs/brief.md](docs/brief.md) is the concept, including the city state edition.
 - [docs/decisions.md](docs/decisions.md) is what was settled since, and where the game departs
@@ -67,6 +71,7 @@ pull request (Costa, 23 December 2026).
     the rules looks at it. `you.ts` is who they are.
   - `paper.ts` reads a finished day the way the local paper would: which story leads, who's in the
     photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
+  - `likely.ts` turns a chance into High, Even or Low. That's all a player is ever told about one.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
   looks for the player. Data only. `powers.ts` is the drivers who change, make deals or need feeding.
@@ -148,6 +153,12 @@ condition with no encounter, a trait nobody has, a headline that doesn't fit.
 Changing the shape of `Run` or `Save` in a way old ones can't survive needs a new `version`. A
 day that can't be played is dropped. A save that can't be read loses somebody their progress,
 so convert those.
+
+## Choices
+
+- **Nobody sees a percentage.** `<Chance of={…} />` draws the label, wherever a chance turns up. It has
+  to be the real chance, going by what the player knows. When something's certain, say what happens
+  instead of calling it high.
 
 ## Colour
 
