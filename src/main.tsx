@@ -14,6 +14,7 @@ import './styles/app.css';
 import './styles/countdown.css';
 import './styles/power.css';
 import './styles/you.css';
+import './styles/where.css';
 import './styles/fx.css';
 import './styles/paper.css';
 import './styles/dossier.css';

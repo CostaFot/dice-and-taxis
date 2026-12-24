@@ -43,5 +43,9 @@ export const DISTRICTS = Object.fromEntries(
     .map((district) => [district.id, district]),
 ) as Record<DistrictId, District>;
 
+/** Some words that name districts in Normal City, for somebody who isn’t there. It’s the nearest thing to each of them. */
+export const nearestTo = (text: string, city: CityId): string =>
+  list[city].reduce((said, { name, like }) => (like ? said.replace(DISTRICTS[like].name, name.replace(/^The /, 'the ')) : said), text);
+
 /** What a list that goes by district has for this one. Away from Normal City that's often what it has for the nearest thing to it. */
 export const forDistrict = <T>(list: Partial<Record<DistrictId, T>> | undefined, id: DistrictId): T | undefined => list?.[id] ?? list?.[DISTRICTS[id].like ?? id];

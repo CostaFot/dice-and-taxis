@@ -6,6 +6,11 @@ import { Lamp } from './props.tsx';
 
 export type Light = 'day' | 'dusk' | 'night';
 
+export type BackdropId = 'street' | 'old' | 'field' | 'harbour' | 'bridge' | 'underpass' | 'roundabout';
+
+/** One of each, for a city. */
+export type Backdrops = Record<BackdropId, (props: { light: Light }) => ReactNode>;
+
 export interface Tones {
   sky: string;
   far: string;
@@ -278,7 +283,8 @@ function Roundabout({ light }: { light: Light }) {
   );
 }
 
-export const BACKDROPS = {
+/** Normal City's. The others have their own of each, and `views.ts` knows which is whose. */
+export const BACKDROPS: Backdrops = {
   street: Street,
   old: OldTown,
   field: Field,
@@ -287,5 +293,3 @@ export const BACKDROPS = {
   underpass: Underpass,
   roundabout: Roundabout,
 };
-
-export type BackdropId = keyof typeof BACKDROPS;

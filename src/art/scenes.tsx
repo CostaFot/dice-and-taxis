@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import type { SceneId } from '../game/types.ts';
+import type { SceneId, You } from '../game/types.ts';
 import { type BackdropId, type Light, TONES } from './backdrops.tsx';
+import { FUTURE_SCENES } from './future/scenes.tsx';
 import { INK, Ink, Puff } from './kit.tsx';
 import { NORMAL_SCENES } from './normal/scenes.tsx';
 import { At, Board, Car, Cone, Goose, Limb, Person, Smoke, Suitcase, Words } from './props.tsx';
@@ -12,7 +13,8 @@ import { At, Board, Car, Cone, Goose, Limb, Person, Smoke, Suitcase, Words } fro
  */
 export interface SceneArt {
   back?: BackdropId;
-  outside?: (props: { light: Light }) => ReactNode;
+  /** `you` is for anywhere the player's face might turn up. */
+  outside?: (props: { light: Light; you?: You }) => ReactNode;
   inside?: (props: { light: Light }) => ReactNode;
   /** Degrees the world leans by. */
   lean?: number;
@@ -49,6 +51,7 @@ const TrafficLight = ({ x, y, s = 1, on = 'red' }: { x: number; y: number; s?: n
 
 export const SCENES: Record<SceneId, SceneArt> = {
   ...NORMAL_SCENES,
+  ...FUTURE_SCENES,
   police: {
     outside: () => (
       <>

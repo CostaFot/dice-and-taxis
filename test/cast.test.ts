@@ -189,6 +189,30 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
   ],
 };
 
+/** The same for the ones who only work in one city, from his note about those. These can turn up anywhere. */
+const LOCAL_SAYINGS: Partial<Record<DriverId, readonly string[]>> = {
+  brenda: [
+    'We are now eleven seconds behind schedule.',
+    'I have accounted for traffic. I have not accounted for you.',
+    'Please finish your sentence before the next junction.',
+  ],
+  gary: [
+    'One second, I’m on the other phone.',
+    'I know a shortcut. Dave sent it.',
+    'You’re on speaker. Say hello to the group.',
+  ],
+  unit404: [
+    'Your journey has been classified as mostly legal.',
+    'I detected an unauthorised left turn. It was mine.',
+    'Please do not tap the glass. I am technically the driver.',
+  ],
+  nyx: [
+    'Shortcut found. Legality not included.',
+    'My left knee is running an older operating system.',
+    'I can get you there in record time. Please ignore the smoke.',
+  ],
+};
+
 /** Every number in one of these that somebody would want to be told, without its sign. */
 const numbersIn = ({ mods, when, places, laterRolls, optionMods, whim, tips, stops, overtime, minutes }: Effects): number[] =>
   [
@@ -239,8 +263,16 @@ describe('what they’re known for saying', () => {
     expect([...Object.values(d.says), ...d.good, ...d.bad, ...asked]).toContain(second);
   });
 
+  it('is still what the locals say', () => {
+    for (const d of DRIVERS.filter(({ city }) => city)) {
+      const said = [d.quote, ...d.accept, ...d.reject, ...d.idle, ...Object.values(d.says), ...d.good, ...d.bad, d.farewell];
+      expect(LOCAL_SAYINGS[d.id], d.name).toHaveLength(3);
+      for (const line of LOCAL_SAYINGS[d.id] ?? []) expect(said, d.name).toContain(line);
+    }
+  });
+
   it('is there for everybody who says goodbye', () => {
-    expect(DRIVERS.filter((d) => d.farewell && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
+    expect(DRIVERS.filter((d) => d.farewell && !d.city && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
     expect(Object.keys(SAYINGS)).toHaveLength(35);
   });
 });

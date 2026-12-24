@@ -5,7 +5,7 @@ import { encounter as encounterById } from '../content/encounters.ts';
 import { ADS, DUE, ELSEWHERE, FILLERS, NO_TAXI, NUMBERS, PROFIT, SHAMBLES, TROUBLE } from '../content/paper.ts';
 import { TRAITS } from '../content/traits.ts';
 import { feelingOf } from './feeling.ts';
-import { fill } from './ride.ts';
+import { fill, tale } from './ride.ts';
 import { pick, type Rng, shuffled } from './rng.ts';
 import { wentWrong } from './run.ts';
 import type { ConditionId, DriverId, Expression, Feeling, Highlight, JourneyResult, Run, SceneId } from './types.ts';
@@ -191,7 +191,7 @@ function photoOf(run: Run, item: Item): Photo {
   }
   // Some stories haven't got a picture, so they run one from the same ride.
   const encounter = item.highlight?.encounter ?? result.highlights.findLast((highlight) => highlight.encounter)?.encounter;
-  const { scene, press } = encounter ? encounterById(encounter.id) : { scene: null, press: { shows: NO_TAXI } };
+  const { scene, press } = encounter ? tale(run, encounter) : { scene: null, press: { shows: NO_TAXI } };
   return { ...shared, of: scene && { scene }, caption: `${press.shows}, left. The passenger, right.`, conditions: encounter?.conditions ?? result.conditions ?? [] };
 }
 

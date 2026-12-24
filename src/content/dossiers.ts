@@ -358,5 +358,47 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
     ],
   },
+  unit404: {
+    role: 'Officer, until told otherwise',
+    about: 'It was built to look after the traffic. It’s very fair. It’s given itself more tickets than anybody, and it pays them on the day.',
+    facts: [
+      {
+        title: 'The traffic lights',
+        text: 'It thanks every one of them. If it’s red it waits, and then thanks it again when it’s green, in case that’s somebody else.',
+        says: 'They never get to sit down. I think about that a lot.',
+      },
+      {
+        title: 'The department',
+        text: 'There used to be a whole department. It was shut down on a Friday, over lunch. Somebody was going to come back and tell Unit 404.',
+        says: 'It’s been a long lunch. I’ve kept their chairs.',
+      },
+      {
+        title: 'The nightly report',
+        text: 'It posts one every night. The address is a launderette now. The woman there reads it, writes “Good work” on the back and sends it home.',
+        says: 'My supervisor has lovely handwriting. It always smells of clean sheets.',
+      },
+    ],
+  },
+  nyx: {
+    role: 'Courier, nights and basements',
+    about: 'She used to deliver parcels. Now she delivers people, and she hasn’t changed how she does it. You’ll be asked which way up you go.',
+    facts: [
+      {
+        title: 'The left knee',
+        text: 'It’s nine updates behind. There was a game on the old version, and they took it off the new one. She’s on the last level.',
+        says: 'I’m not being sentimental. There’s a dragon.',
+      },
+      {
+        title: 'The sorting office',
+        text: 'She was the whole of the night shift. When it shut there were four parcels left, so she took them round herself. One was fourteen years late.',
+        says: 'People cry, with a parcel. Nobody warns you.',
+      },
+      {
+        title: 'The front seat',
+        text: 'There’s a parcel on it, with its seat belt done up. It’s the only one she’s never delivered. It’s got her own name on it.',
+        says: 'I know who it’s from. It’s all right where it is.',
+      },
+    ],
+  },
   ...CAST_DOSSIERS,
 };

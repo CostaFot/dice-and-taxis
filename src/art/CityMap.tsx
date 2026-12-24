@@ -98,17 +98,31 @@ function drawn(id: CityId) {
   return drawing;
 }
 
-/** The roads something's been done to. */
+/** The roads something's been done to. What's over the top of everything stays that way. */
 function marked(city: CityPlan, { shut, slow, quick }: Trouble) {
   const roads = [];
-  for (const [how, ids] of [['slow', slow], ['quick', quick], ['shut', shut]] as const) {
-    for (const kind of ['lane', 'side', 'main', 'ferry'] as const) {
-      const d = city.roads.filter((road) => road.kind === kind && ids.has(roadId(road.a, road.b))).map(({ a, b }) => line([city.node(a), city.node(b)])).join('');
-      if (d) roads.push({ how, kind, d });
+  for (const over of [false, true]) {
+    for (const [how, ids] of [['slow', slow], ['quick', quick], ['shut', shut]] as const) {
+      for (const kind of ['lane', 'side', 'main', 'ferry'] as const) {
+        const d = city.roads
+          .filter((road) => road.kind === kind && ids.has(roadId(road.a, road.b)) && (deckOf(road) === 'over') === over)
+          .map(({ a, b }) => line([city.node(a), city.node(b)]))
+          .join('');
+        if (d) roads.push({ over, how, kind, d });
+      }
     }
   }
   return roads;
 }
+
+const Marks = ({ marks, widths }: { marks: ReturnType<typeof marked>; widths: Record<RoadKind, number> }) =>
+  marks.map(({ how, kind, d }) => (
+    <g key={`${how}-${kind}`} className={`map-${how}`} fill="none">
+      <path d={d} strokeWidth={widths[kind] + 1} />
+      <path d={d} strokeWidth={widths[kind] - 4} />
+      <path d={d} strokeWidth={widths[kind] - 4} />
+    </g>
+  ));
 
 export const routeLine = (route: readonly NodeId[]) => line(route.map(nodeAt));
 
@@ -236,17 +250,12 @@ const City = memo(function City({ city: id, conditions, names }: { city: CityId;
         );
       })}
       <Streets roads={under} widths={widths} className="map-under" />
+      <Marks marks={marks.filter((mark) => !mark.over)} widths={widths} />
       {over.map(({ kind, d }) => (
         <path key={kind} d={d} className="map-deck-shadow" strokeWidth={widths[kind] - 4} transform="translate(9 14)" />
       ))}
       <Streets roads={over} widths={widths} className="map-over" />
-      {marks.map(({ how, kind, d }) => (
-        <g key={`${how}-${kind}`} className={`map-${how}`} fill="none">
-          <path d={d} strokeWidth={widths[kind] + 1} />
-          <path d={d} strokeWidth={widths[kind] - 4} />
-          <path d={d} strokeWidth={widths[kind] - 4} />
-        </g>
-      ))}
+      <Marks marks={marks.filter((mark) => mark.over)} widths={widths} />
       {districts.filter((district) => busy.has(district.id)).map(({ id: district, d }) => (
         <path key={district} d={d} className={`map-busy map-busy-${busy.get(district)}`} />
       ))}

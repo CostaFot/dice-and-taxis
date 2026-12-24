@@ -25,8 +25,8 @@ has the commands. Follow-ups become issues there before the session ends.
 | --- | --- |
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
-| `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
-| `npm run screens` | Every driver, everything they can turn into, everything they say about each other, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and both papers in every city on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about twenty minutes. `ONLY=cast,choices npm run screens` does just those parts, and the parts are at the bottom of the script |
+| `npm run simulate -- 400` | 400 days for each kind of player. `-- 400 future` plays them there. Run it after touching `tuning.ts`, or what any condition does |
+| `npm run screens` | Every city to choose from, every driver, everything they can turn into, everything they say about each other, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and both papers in every city on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about half an hour. `ONLY=cast,choices npm run screens` does just those parts, and the parts are at the bottom of the script |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and up to three minutes |
 | `npm run themes` | Reads every driver's theme and says what's wrong with it on paper. Then it plays them all, turns each one up or down until they're as loud as each other (`src/sound/themes/volumes.ts`), and writes [docs/themes.md](docs/themes.md). `npm run themes -- doris kev` does only those, `--paper` doesn't play anything, and `--save=folder` keeps the recordings with a picture of each. Run it after touching one. Needs Chromium and up to ten minutes |
 | `npm run instruments` | The same for what the themes are played on (`src/sound/themes/trims.ts`). Then run `npm run themes` |
@@ -35,8 +35,8 @@ has the commands. Follow-ups become issues there before the session ends.
 
 For looking at rare things while developing:
 
-- `/?city=aliens,rain` starts days with those conditions, and `/?seed=7` repeats a day. Both
-  apply when a day starts, so finish or forget the current one first.
+- `/?stage=future` starts days in that city without asking, `/?city=aliens,rain` with those conditions,
+  and `/?seed=7` repeats a day. They apply when a day starts, so finish or forget the current one first.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
@@ -61,8 +61,12 @@ pull request (Costa, 23 December 2026).
   serve `dist/` and there's no server running.
 - There's no Railway config in the repo. It spots Vite and runs `npm run build`, which includes the
   typecheck but not the tests, so run `npm test` before pushing.
-- Phones check for a new `index.html` on every visit and keep everything in `assets/` for good.
-  `public/_headers` is what does the second part.
+- Phones check for a new `index.html` on every visit and keep everything in `assets/` for good. Railway
+  does both by itself. Don't put a `_headers` back to do it: that covers files that aren't there as well.
+- Anything that isn't there gets `public/404.html`. Without one Railway answers with the game's own page,
+  and a phone that asked for the code in the middle of a push would keep that page in place of it for a
+  year. The script in `index.html` is for the few seconds when half of the site's new: it gets what's missing
+  again and starts over, five times at most.
 - Progress lives in the browser and belongs to the address, so a new address starts everybody from
   scratch.
 
@@ -116,12 +120,14 @@ pull request (Costa, 23 December 2026).
     of them are in `src/art/cast/`, in files with the same names, and what they sound like is in `src/sound/cast/`.
   - `normal/`, `future/` and `fantasy/` have what belongs to one city: its streets and landmarks in
     `map.ts`, what goes on there in `conditions.ts` and what comes of it in `encounters.ts`. Its
-    pictures are in the folder with the same name in `src/art/`, its sounds in `src/sound/normal.ts`
-    and what moves on the map in `src/fx/normal.ts`. `good-at.ts` says who “anyone who knows the
-    city” is, and `districts.ts` which district in Normal City each of the others is most like.
+    pictures are in the folder with the same name in `src/art/`, and there's a file with that name in
+    `src/sound/` for its sounds and in `src/fx/` for what moves on the map. What Normal City had before
+    there were others is still in the files they share. `cities.ts` has their cards and which are open:
+    any that has appointments. `good-at.ts` says who “anyone who knows the city” is, and `districts.ts`
+    which district in Normal City each of the others is most like.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths. `bits.ts` is
   the exception: small things that fly about, drawn on a canvas. `press.tsx` is what they used
-  instead of you, for each appointment. `journalists.tsx` and `mastheads.tsx` are the two papers'.
+  instead of you, for each appointment, and `photo.tsx` what all of those have. `journalists.tsx` and `mastheads.tsx` are the two papers'.
   - The map is `CityMap.tsx`, with `buildings.ts`, `landmarks.tsx`, `taxis.tsx` and `happenings.tsx`,
     which is what's in the road and the sign over it.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
@@ -131,7 +137,7 @@ pull request (Costa, 23 December 2026).
     condition and the loop that runs them, `weather.ts`, `crowds.ts` and `visitors.ts` are what
     they do, and `ground.ts` is what they draw with. Places are in map units and sizes in pixels.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
-  rules change the copy, and saves it to the phone. `FrontPage.tsx` is the paper and `headline.ts`
+  rules change the copy, and saves it to the phone. `Where.tsx` is where you pick a city. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
   `Edition.tsx` is the two papers, and measures itself instead. It comes in a piece of its own with its
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
@@ -172,7 +178,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   a horn in `cast.ts`, a radio station in `tunes.ts` and a theme. They say their lines by themselves.
   (There are a lot of them, so each of those files gets most of its drivers from a `cast/` folder.)
   A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
-  one for that encounter's id.
+  one for that encounter's id. Where hardly anybody's would, the encounter's `about` leaves the tag out.
   `cancelNews` is what the paper says when they don't turn up. `farewell` is for as you get out, and can't
   say how it went, because it might not have. With a `city` they only work there. Who
   they are goes in `dossiers.ts`, with three facts in the order they come out. The titles are on show from
@@ -182,7 +188,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   goes, or `${full('kev')}` for all of it. Never type a name: the game puts it in, in the colour of their car.
   `needs` ties a line to a condition. It has to fit three lines of the bubble on a phone 360 wide, which is
   about 60 letters, and `npm run screens` says if it doesn't. If it's a story, it goes under “Stories they
-  tell” in [docs/cast.md](docs/cast.md), so that anybody else who tells it gets it right.
+  tell” in [docs/cast.md](docs/cast.md), so that anybody else who tells it gets it right. A line about
+  somebody who only works in one city is only said there, so they don't count towards anybody's five.
 - **A talent:** `talent` on the driver, and how they came by it in `dossiers.ts`. It's an ordinary trait
   that's always at work, and nobody's told about it until they've done enough journeys. Keep it to about
   2, on something their other traits don't help with, and keep it to a few drivers.
@@ -231,7 +238,9 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
     (`happenings.tsx`). The tests drive round every one of them, and say so if a way round's too long.
   - Who's good in it goes through `goodAt` (`good-at.ts`), so the same words always mean the same drivers.
 - **A street or a landmark:** a line in the city's `map.ts`. Streets on the same level have a junction
-  wherever they cross, and `npm test` finds anything you can't get to.
+  wherever they cross, and `npm test` finds anything you can't get to. `brisk` makes one quicker than it
+  looks. `near` and `along` only find junctions on the ground, so to shut a skyway or a tunnel use
+  `{ street, around }`.
 - **A sound:** a function in one of the files in `src/sound/`, then `npm run sounds` to set its level,
   and a line in `cues.ts` for when to play it. Buttons all click by themselves, and one that shouldn't
   has `data-sound`. Make it, don't download it: the repo and the game are public, and the famous ones
@@ -249,7 +258,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A look on the player's face:** its name in `Expression`, a pose in `You.tsx`, and when to pull it
   in `feeling.ts`.
 - **An appointment:** an entry in `appointments.ts`. `tier` is which journey of the day it can be, 0 to
-  4. `press` is how the paper covers it, with you there and without, and `press.tsx` needs a picture
+  4, and it only comes up if it's the right distance from one of the ones before (`TIERS` in `tuning.ts`).
+  The tests say if it never could. `press` is how the paper covers it, with you there and without, and `press.tsx` needs a picture
   of what they used instead.
 - **A burst:** an entry in `bursts.ts`, then `<Burst of="…" />` inside whatever it comes out of, or
   `setOff('…', element)`. Give it `once` with a name if coming back to the screen shouldn't set it

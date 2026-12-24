@@ -10,6 +10,39 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="Fkin Taxi" />
+    <script>
+      // For a few seconds while a new version's going live, this page can be the new one and the site still the old
+      // one, without the files this page asks for. So get them again, past whatever the phone's kept, and start over.
+      {
+        const TRIES = 'dice-and-taxis:tries';
+        const missing = new Set();
+        // Over the top of everything, in case the game's there and it's only the styles that aren't.
+        const say = (words) => {
+          const card = document.body.appendChild(document.createElement('p'));
+          card.style = 'position: fixed; inset: 0; z-index: 99; margin: 0; padding: 38vh 36px 0; background: #ffd60a; color: #1c060d; font: italic 700 22px/1.3 system-ui; text-align: center';
+          card.innerHTML = words;
+        };
+        const startOver = async (tries) => {
+          sessionStorage.setItem(TRIES, tries + 1);
+          say('One moment. We’re changing a wheel.');
+          await new Promise((done) => setTimeout(done, 1000 * 2 ** tries));
+          await Promise.allSettled([...missing].map((file) => fetch(file, { cache: 'reload' })));
+          location.reload();
+        };
+        addEventListener('error', ({ target }) => String(target.src).includes('/assets/') && missing.add(target.src), true);
+        addEventListener('load', () => {
+          for (const { href, sheet } of document.querySelectorAll('link[rel="stylesheet"]')) if (!sheet?.cssRules.length) missing.add(href);
+          try {
+            const tries = Number(sessionStorage.getItem(TRIES));
+            if (missing.size > 0 && tries < 5) return void startOver(tries);
+            sessionStorage.removeItem(TRIES);
+          } catch {
+            // Nowhere to keep count, so it's safer not to start.
+          }
+          if (missing.size > 0) say('It’s going to need more than a wheel. <a href="" style="color: inherit">Try again</a> in a minute.');
+        });
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

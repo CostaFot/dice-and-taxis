@@ -4,6 +4,9 @@ import type { Plan } from '../../game/city.ts';
  * The Metroplex. Blocks as big as towns, roads over them called Skyways, and roads under them that
  * aren't on the leaflet. Every way up or down is a ramp with a name.
  */
+/** What there is to gain from going over everybody's heads, and under their feet. */
+const [OVER, UNDER] = [0.45, 0.5];
+
 export const FUTURE: Plan = {
   id: 'future',
   home: [220, 610],
@@ -58,13 +61,13 @@ export const FUTURE: Plan = {
     { name: 'Bay 3', kind: 'lane', sharp: true, via: [[125, 610], [125, 800]] },
 
     // Over it.
-    { name: 'Skyway 4', kind: 'main', level: 1, via: [[-900, 520], [-200, 515], [30, 515], [150, 512], [315, 515], [400, 560], [505, 660], [620, 640], [700, 545], [800, 512], [885, 515], [1010, 545], [1130, 590], [1300, 620], [2100, 640]] },
-    { name: 'Skyway 9', kind: 'main', level: 1, via: [[505, -900], [505, -200], [505, 0], [500, 120], [420, 220], [330, 320], [312, 420], [315, 515], [318, 640], [316, 760], [340, 880], [430, 960], [500, 1050], [508, 1180], [508, 1500], [508, 2100]] },
-    { name: 'Skyway 12', kind: 'main', level: 1, via: [[885, -900], [885, -200], [885, 0], [885, 150], [885, 330], [885, 515]] },
+    { name: 'Skyway 4', kind: 'main', level: 1, brisk: OVER, via: [[-900, 520], [-200, 515], [30, 515], [150, 512], [315, 515], [400, 560], [505, 660], [620, 640], [700, 545], [800, 512], [885, 515], [1010, 545], [1130, 590], [1300, 620], [2100, 640]] },
+    { name: 'Skyway 9', kind: 'main', level: 1, brisk: OVER, via: [[505, -900], [505, -200], [505, 0], [500, 120], [420, 220], [330, 320], [312, 420], [315, 515], [318, 640], [316, 760], [340, 880], [430, 960], [500, 1050], [508, 1180], [508, 1500], [508, 2100]] },
+    { name: 'Skyway 12', kind: 'main', level: 1, brisk: OVER, via: [[885, -900], [885, -200], [885, 0], [885, 150], [885, 330], [885, 515]] },
 
     // Under it.
-    { name: 'the Lower Loop', kind: 'side', level: -1, loop: true, via: [[470, 652], [600, 646], [790, 646], [915, 652], [944, 690], [946, 800], [942, 915], [910, 950], [790, 954], [600, 954], [476, 950], [448, 915], [446, 800], [446, 690]] },
-    { name: 'Service Level B', kind: 'side', level: -1, via: [[446, 700], [330, 704], [180, 700], [84, 700]] },
+    { name: 'the Lower Loop', kind: 'side', level: -1, brisk: UNDER, loop: true, via: [[470, 652], [600, 646], [790, 646], [915, 652], [944, 690], [946, 800], [942, 915], [910, 950], [790, 954], [600, 954], [476, 950], [448, 915], [446, 800], [446, 690]] },
+    { name: 'Service Level B', kind: 'side', level: -1, brisk: UNDER, via: [[446, 700], [330, 704], [180, 700], [84, 700]] },
 
     // Up and down.
     { name: 'Ramp 4 West', kind: 'side', ramp: [0, 1], via: [[125, 420], [132, 466], [172, 512]] },
@@ -72,10 +75,13 @@ export const FUTURE: Plan = {
     { name: 'Ramp 4 East', kind: 'side', ramp: [0, 1], via: [[980, 460], [966, 496], [932, 520]] },
     { name: 'Ramp 9 North', kind: 'side', ramp: [0, 1], via: [[410, 130], [446, 118], [496, 134]] },
     { name: 'Ramp 9 South', kind: 'side', ramp: [0, 1], via: [[220, 700], [262, 706], [317, 690]] },
+    { name: 'Ramp 9 Far South', kind: 'side', ramp: [0, 1], via: [[600, 990], [548, 1010], [499, 1048]] },
     { name: 'Ramp 12 North', kind: 'side', ramp: [0, 1], via: [[790, 130], [834, 120], [885, 136]] },
     { name: 'the West Spiral', kind: 'side', ramp: [0, -1], via: [[410, 780], [436, 768], [446, 800]] },
     { name: 'the East Spiral', kind: 'side', ramp: [0, -1], via: [[980, 870], [958, 858], [946, 826]] },
     { name: 'the South Spiral', kind: 'side', ramp: [0, -1], via: [[660, 990], [672, 972], [700, 954]] },
+    { name: 'the North Spiral', kind: 'side', ramp: [0, -1], via: [[790, 710], [812, 684], [802, 646]] },
+    { name: 'the B Stairs', kind: 'side', ramp: [0, -1], via: [[220, 800], [246, 766], [262, 702]] },
     { name: 'the B Lift', kind: 'side', ramp: [0, -1], via: [[30, 700], [84, 700]] },
 
     // Past the last of the planning permission.

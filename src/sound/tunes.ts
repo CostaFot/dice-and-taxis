@@ -4,7 +4,7 @@ import {
   rave, rim, shaker, snare, squeezebox, strings, tambourine, timpani, tuba, wah,
 } from './band.ts';
 import { CAST_RADIO } from './cast/radios.ts';
-import { about, hiss, judder, through, up } from './kit.ts';
+import { about, hiss, judder, type Points, tone, through, up } from './kit.ts';
 import { beep, hum, slam, static_ } from './oddities.ts';
 import { hoot, raspberry, shutter, slurp } from './props.ts';
 import { comp, oom, pah, part, type Tune } from './score.ts';
@@ -97,6 +97,17 @@ const ether: Player = (k, t, _hz, seconds, loud) => hiss(k, t, { vol: [[0.1, lou
 const hooter: Player = (k, t, hz, seconds, loud) => hoot(k, t, [hz, up(hz, 4)], Math.min(seconds, 0.22), loud);
 const snap: Player = (k, t, _hz, _seconds, loud) => shutter(k, t, loud);
 const pong: Player = (k, t, hz, _seconds, loud) => raspberry(k, t, 0.16, loud, about(hz / 2, 0.05));
+/** With a pea in it. */
+const whistle: Player = (k, t, hz, _seconds, loud) => {
+  const pea = judder(k, t, 0.36, 31, 0.6);
+  for (const off of [0, 0.9]) tone(k, t, { wave: [1, 0.12], hz: [[0, up(hz, off - 2)], [0.03, up(hz, off)], [0.32, up(hz, off)]], vol: [[0.012, loud * 0.5], [0.28, loud * 0.45], [0.34, 0]], to: pea });
+};
+/** Something large and in no hurry, coming the other way. */
+const passing: Player = (k, t, hz, seconds, loud) => {
+  const swell: Points = [[seconds * 0.5, loud], [seconds, 0]];
+  tone(k, t, { wave: 'sawtooth', hz: [[0, up(hz, -5)], [seconds * 0.45, up(hz, -5)], [seconds * 0.6, up(hz, -8)], [seconds, up(hz, -8.5)]], shake: 0.4, vol: swell, to: through(k, t, [['lowpass', [[0, 500], [seconds * 0.5, 1700], [seconds, 420]], 1]]) });
+  hiss(k, t, { vol: [[seconds * 0.5, loud * 0.5], [seconds, 0]], pass: [['bandpass', [[0, 500], [seconds * 0.5, 1500], [seconds, 450]], 0.8]] });
+};
 const sip: Player = (k, t, _hz, seconds, loud) => slurp(k, t, seconds, loud);
 
 export const RADIO: Record<DriverId, Tune> = {
@@ -380,6 +391,56 @@ export const RADIO: Record<DriverId, Tune> = {
          ${'. . . . . . . . . . . . . . . . | '.repeat(3)} E6 G#6 E6 G#6 E6 G#6 E6 G#6 . . . . . . . .`,
       ),
       part(shaker, 0.18, 'X . x . x . x .'),
+    ],
+  },
+  /** Ours. A march for one. It gives way, and then it’s back to the beginning, because those are the rules. */
+  unit404: {
+    step: 0.21,
+    parts: [
+      part(
+        brass,
+        0.3,
+        `C5 . G4 . E4 . G4 . | C5 - C5 D5 E5 - - . | D5 . B4 . G4 . B4 . | D5 - D5 E5 F5 - - . |
+         E5 . C5 . A4 . C5 . | F5 - E5 D5 C5 - B4 . | A4 - B4 C5 D5 - F5 - | E5 - D5 - C5 - . . |
+         ${'. . . . . . . . | '.repeat(4)}`,
+      ),
+      part(
+        tuba,
+        0.45,
+        `C3 . G2 . C3 . G2 . | C3 . G2 . C3 . G2 . | G2 . D3 . G2 . D3 . | G2 . D3 . G2 . B2 . |
+         A2 . E3 . A2 . E3 . | D3 . A2 . G2 . G2 . | F2 . C3 . G2 . D3 . | C3 . G2 . C3 . . . |
+         ${'. . . . . . . . | '.repeat(4)}`,
+      ),
+      part(snare, 0.3, `${'X . x x X . x . | X . x x X x x x | '.repeat(4)} ${'. . . . . . . . | '.repeat(4)}`),
+      // After you.
+      part(whistle, 0.4, `${'. . . . . . . . | '.repeat(8)} D6 . . . . . . . | ${'. . . . . . . . | '.repeat(2)} . . . . D6 . D6 .`),
+      part(passing, 0.5, `${'. . . . . . . . | '.repeat(8)} . . A2 - - - - - | - - - - - - - - | - - - - - - . . | . . . . . . . .`),
+    ],
+  },
+  /** Ours. It gets there before the tune does, a bit higher every time, until it doesn’t get there at all. */
+  nyx: {
+    step: 0.118,
+    bend: (step) => Math.floor((step % 128) / 32) * 0.7,
+    parts: [
+      part(
+        bass,
+        0.62,
+        `E2 . E2 E2 . E2 G2 . A2 . G2 . E2 . D2 . | E2 . E2 E2 . E2 B2 . A2 . G2 . B2 . D3 . |
+         C2 . C3 C2 . C2 G2 . A2 . G2 . E2 . G2 . | D2 . D3 D2 . D2 A2 . B2 . A2 . F#2 . B2 . |
+         E2 . E2 E2 . E2 G2 . A2 . G2 . E2 . D2 . | E2 . E2 E2 . E2 B2 . A2 . G2 . B2 . D3 . |
+         C2 . C3 C2 . C2 G2 . A2 . G2 . E2 . G2 . | D2 . D3 D2 . . . . . . . . . . . .`,
+      ),
+      part(
+        wah,
+        0.2,
+        `. . . B4 - - - - - - A4 - - G4 - - | - . . . . . F#4 - - G4 - - E4 - - - | . . . E5 - - - - - - D5 - - B4 - - | - . . . . . A4 - - B4 - - F#4 - - - |
+         . . . B4 - - - - - - A4 - - G4 - - | - . . . . . F#4 - - G4 - - E4 - - - | . . . E5 - - - - - - D5 - - B4 - - | - . . . . . . . . . . . . . . .`,
+      ),
+      part(kick, 0.6, `${'X . . . X . . . X . . . X . . . | '.repeat(7)} X . . . . . . . . . . . . . . .`),
+      part(clap, 0.26, `${'. . . . X . . . . . . . X . . . | '.repeat(7)} . . . . . . . . . . . . . . . .`),
+      part(hat, 0.24, `${'. . x . . . x . . . x . . . x x | '.repeat(7)} . . . . . . . . . . . . . . . .`),
+      // The small circle, going round.
+      part(beep, 0.06, `${'. . . . . . . . . . . . . . . . | '.repeat(7)} . . . . . . B6 . . B6 . . B6 . . .`),
     ],
   },
   ...CAST_RADIO,

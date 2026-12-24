@@ -197,6 +197,11 @@
   --golden: rgb(255 176 0 / 0.2);
   --frost: rgb(205 228 255 / 0.5);
   --snow: #ffffff;
+  --acid-wet: rgb(120 190 0 / 0.2);
+  --acid: #4f9400;
+  --acid-puddle: #b9f227;
+  --dust: rgb(226 148 52 / 0.32);
+  --sand: #f0b25c;
 }
 
 .map-dusk {
@@ -223,6 +228,11 @@
   --golden: rgb(255 200 40 / 0.24);
   --frost: rgb(255 236 246 / 0.36);
   --snow: #fff0f6;
+  --acid-wet: rgb(110 170 0 / 0.24);
+  --acid: #e4ff7a;
+  --acid-puddle: #9ed100;
+  --dust: rgb(224 120 40 / 0.34);
+  --sand: #ffc07a;
 }
 
 .map-night {
@@ -251,4 +261,9 @@
   --golden: rgb(255 170 60 / 0.16);
   --frost: rgb(190 200 255 / 0.2);
   --snow: #d5d9ff;
+  --acid-wet: rgb(120 210 0 / 0.14);
+  --acid: #c6ff4a;
+  --acid-puddle: #6f9e00;
+  --dust: rgb(200 120 50 / 0.24);
+  --sand: #c98a4c;
 }

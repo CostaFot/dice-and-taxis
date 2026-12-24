@@ -33,7 +33,12 @@ export type Paint =
   | 'sucker'
   | 'golden'
   | 'frost'
-  | 'snow';
+  | 'snow'
+  | 'acid'
+  | 'acid-wet'
+  | 'acid-puddle'
+  | 'sand'
+  | 'dust';
 
 /** What a paint looks like at this spot. It depends on the time of day. */
 export function paints(element: Element): (name: Paint) => string {

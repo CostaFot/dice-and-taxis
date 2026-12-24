@@ -503,7 +503,7 @@ const Brenda: Drawing = ({ mood }) => (
     <path d="M57 99h6v5h-6z" fill="#D5D3DA" strokeWidth={2.4} />
     <circle cx={60} cy={112} r={9.5} fill="#D5D3DA" strokeWidth={3} />
     <circle cx={60} cy={112} r={5.8} fill="#FFF" strokeWidth={1.8} />
-    <path d="M60 112v-4M60 112l3 1.500" stroke="var(--flame)" strokeWidth={2} />
+    <path d="M60 112v-4M60 112l3 1.5" stroke="var(--flame)" strokeWidth={2} />
   </Ink>
 );
 
@@ -555,6 +555,85 @@ const Gary: Drawing = ({ mood }) => (
   </Ink>
 );
 
+/** One of its eyes has been on its way out for years. */
+const Unit404: Drawing = ({ mood }) => (
+  <Ink>
+    <path d="M8 122c0-18 12-27 28-28h48c16 1 28 10 28 28z" fill="#F4F6FA" />
+    <path d="M8 122c0-15 7-23 18-27l9 27zM112 122c0-15-7-23-18-27l-9 27z" fill="#1F47B8" />
+    <path d="M44 84h32v15l-16 8-16-8z" fill="#7B8A9C" />
+    <path d="M44 92h32" strokeWidth={2.4} />
+    <g transform="rotate(-13 74 110)">
+      <path d="M65 102h18v9q-2 8-9 11-7-3-9-11z" fill="var(--cab)" strokeWidth={2.6} />
+      <path d="M70 110h8" strokeWidth={2.2} />
+    </g>
+    <path d="M50 13V7q0-5 5-5h10q5 0 5 5v6z" fill={mood === 'bad' ? 'var(--flame)' : 'var(--orange)'} />
+    {mood === 'bad' && <path d="M42 5l-7-3M78 5l7-3M41 12h-8M79 12h8" stroke="var(--cab)" strokeWidth={3} />}
+    <path d="M60 11c-31 0-45 18-45 42 0 19 7 31 17 36h56c10-5 17-17 17-36 0-24-14-42-45-42z" fill="#F4F6FA" />
+    <path d="M51 11.4c5-.6 13-.6 18 0l3 31H48z" fill="#1F47B8" />
+    <path d="M60 12v28" stroke="#5E86F2" strokeWidth={3} />
+    <path d="M12 47c-6 1-6 19 1 20M108 47c6 1 6 19-1 20" fill="#7B8A9C" />
+    <path d="M17 44q43-9 86 0l-3 26q-40 7-80 0z" fill="#13203E" />
+    <circle cx={42} cy={57} r={11.5} fill={mood === 'bad' ? '#FFF' : '#FFB02E'} strokeWidth={3} />
+    {mood === 'good' ? (
+      <path d="M35 59q7-9 14 0" />
+    ) : (
+      <>
+        <circle cx={42} cy={57} r={mood === 'bad' ? 2.8 : 5} fill={INK} stroke="none" />
+        <circle cx={45} cy={53.5} r={2.2} fill="#FFF" stroke="none" />
+      </>
+    )}
+    <circle cx={77} cy={57} r={9} fill="#5B4A3A" strokeWidth={3} />
+    <g className="flash-a">
+      <circle cx={77} cy={57} r={7.5} fill={mood === 'bad' ? 'var(--flame)' : '#FFB02E'} stroke="none" />
+      {mood === 'good' ? <path d="M72 59q5-7 10 0" strokeWidth={3} /> : <circle cx={77} cy={57} r={mood === 'bad' ? 2 : 3.6} fill={INK} stroke="none" />}
+    </g>
+    <path d="M73 48l4 6-3 4 5 7" stroke="#FFF" strokeWidth={1.8} />
+    <path d={mood === 'good' ? 'M42 75h36q0 11-18 11T42 75z' : 'M44 75h32v10H44z'} fill="#7B8A9C" strokeWidth={3} />
+    <path d={mood === 'good' ? 'M50 76v7M56.7 76v9M63.3 76v9M70 76v7' : 'M50.5 75v10M57 75v10M63 75v10M69.5 75v10'} strokeWidth={2.4} />
+    <path d="M25 31l6-6M30 35l4-4M94 78l5-6M21 78l5 4" stroke="#A9B6C6" strokeWidth={2.6} />
+  </Ink>
+);
+
+/** She picked the arm. It came with a light. */
+const Nyx: Drawing = ({ mood }) => (
+  <Ink>
+    <path d="M80 26c22 4 30 26 27 48-1 11-6 20-13 26l-22-6z" fill="#7A2BE0" />
+    <path d="M94 100c7-6 12-15 13-26l-14 4c0 9-3 16-9 20z" fill="#35E6FF" />
+    {mood === 'bad' && (
+      <g className="smoke">
+        <Puff width={2.8} fill="#D9D3E6" dots={[[22, 88, 8], [14, 76, 9], [24, 66, 7], [13, 58, 6]]} />
+      </g>
+    )}
+    <path d="M10 122c2-20 16-28 50-28s48 8 50 28z" fill="#FF3D9A" />
+    <path d="M10 122c1-11 6-18 14-22l12 22zM110 122c-1-11-6-18-14-22l-12 22z" fill="#8C98AB" />
+    <path d="M16 113l14-3M104 113l-14-3" stroke="#35E6FF" strokeWidth={3} />
+    <path d="M46 84h28v16l-14 9-14-9z" fill="#8C98AB" />
+    <path d="M46 91h28M47 97h26" strokeWidth={2.2} />
+    <path d="M44 92l-10 4 14 26h24l14-26-10-4-16 18z" fill="#FF7FBF" />
+    <path d="M42 100l10 20M78 100l-10 20" stroke="var(--lime)" strokeWidth={3.4} />
+    <path d="M60 18c-19 0-28 14-28 34 0 22 11 38 28 38s28-16 28-38c0-20-9-34-28-34z" fill="#A46B45" />
+    <path d="M32 56c-6-2-7 11 1 13" fill="#A46B45" />
+    <path d="M31 55c-1-24 9-38 27-39l-4 20c-8 2-15 8-17 19z" fill="#2C1A55" />
+    <path d="M37 41q3-7 9-11M35 48q2-4 5-7" stroke="#6B4DB0" strokeWidth={2.4} />
+    <path d="M42 27C50 8 78 4 92 20c9 11 9 26 5 40-5-14-13-22-26-25-12-3-21-1-29-8z" fill="#7A2BE0" />
+    <path d="M57 19c11-5 22-1 29 9M66 26c9 1 16 6 21 13" stroke="#B98BFF" strokeWidth={3} />
+    <path d="M97 60c2-7 3-13 2-20" stroke="#35E6FF" strokeWidth={4} />
+    <path d="M30 51q30-7 61 0l-3 15q-27 6-55 0z" fill={mood === 'bad' ? '#2B58F0' : '#35E6FF'} />
+    <path d="M36 55q10-2.5 19-2.5" stroke="#FFF" strokeWidth={3} />
+    {mood === 'bad' ? (
+      <>
+        <circle cx={60} cy={59.5} r={4.6} stroke="#8FB0FF" strokeWidth={2.6} />
+        <path d="M60 54.9a4.6 4.6 0 0 1 4.6 4.6" stroke="#FFF" strokeWidth={2.6} />
+      </>
+    ) : (
+      <path d={mood === 'good' ? 'M43 62q5-6 10 0M68 62q5-6 10 0' : 'M43 60h10M68 60h10'} strokeWidth={3.4} />
+    )}
+    <path d="M81 71l-6 5v7" stroke="#6E4328" strokeWidth={2.4} />
+    <circle className="glow" cx={81} cy={71} r={2.4} fill="var(--lime)" strokeWidth={1.6} />
+    <path d={mood === 'good' ? 'M50 77q9 8 18-2' : mood === 'bad' ? 'M52 80h14' : 'M52 78q8 3 15-3'} />
+  </Ink>
+);
+
 const DRAWINGS: Record<DriverId, Drawing> = {
   doris: Doris,
   kev: Kev,
@@ -571,6 +650,8 @@ const DRAWINGS: Record<DriverId, Drawing> = {
   vesper: Vesper,
   brenda: Brenda,
   gary: Gary,
+  unit404: Unit404,
+  nyx: Nyx,
   ...TOWN_ART,
   ...LEGENDS_ART,
   ...WONDERS_ART,

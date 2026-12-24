@@ -45,7 +45,7 @@ them enough. `gossip.ts` is what the drivers think of each other.
 | --- | --- |
 | Norman and Auntie Cassandra | He mutters about lamp posts. She tells the whole bus about birds, and she's got a folder |
 | Barry Crumb and Barry Burst | Crumb eats because it's nice. Burst eats because he's run out |
-| CABBY and Gearshift | CABBY wants to be liked. Gearshift wants you to arrive |
+| CABBY, Gearshift and Unit 404 | CABBY wants to be liked. Gearshift wants you to arrive. Unit 404 wants it done properly |
 | Zip, The Blur and Momentum Bird | Zip can't wait. The Blur's been, and she's back. Momentum Bird doesn't know that you can stop |
 | Kev and Rex Rocket | Kev would like his nan to hear about it. Rex would like everybody to |
 | DJ Handbrake, Miss Behave and Rex Rocket | Handbrake hopes there's a crowd. Miss Behave knows there is. Rex can hear one |
@@ -53,6 +53,8 @@ them enough. `gossip.ts` is what the drivers think of each other.
 | Ms Tanaka and Brenda Stopwatch | Ms Tanaka expects you to keep to time. Brenda expects time to keep to her |
 | Stavros and Gary Two Phones | Everybody Stavros knows is pleased to see him. Everybody Gary knows says they've never met |
 | Ms Tanaka and The Examiner | Ms Tanaka minds what time it is. The Examiner minds how you're sitting |
+| Steve and Unit 404 | Steve's a policeman and hopes that nobody can tell. Unit 404 hopes that somebody will ask |
+| Alex and Nyx-9 | Alex isn't bothered. Nyx-9's busy |
 | Tiny and Big Teddy | Tiny cries. Teddy's got a blanket |
 | Dr Voss and Mr Mortimer | She's in a hurry, and he's never been in one |
 | Don Vito and Mr Vesper | Lovely manners, both of them. Don Vito would like you to notice something, and Mr Vesper would rather you didn't |
@@ -95,6 +97,15 @@ than starting a new one.
 | The way | Keith and Marge ask Gary, who asks Dave, who asks Keith and Marge | Both of them |
 | The group | Gary's. Kev can't lose it, Steve reads every word, nobody's typed since Don Vito joined, and the phones have got one without Gary | Kev, Steve, Don Vito, Gary |
 | The voice notes | Tiny saves Gary's for bedtime. It's like having somebody in | Both of them |
+| The ticket | Unit 404 stopped Kev for speeding, and then itself. They both paid | Both of them |
+| The warning | Unit 404 let CABBY off with one. CABBY's framed it | Both of them |
+| Not parked | Unit 404 told Tiny that she couldn't park there, so she picked the car up. It looked up whether that counts | Both of them |
+| The department | Norman says that Unit 404's was shut years ago. Unit 404's written to it, to check | Both of them |
+| The cheese | Nyx-9 left Barry a parcel to look after | Both of them |
+| The knee | It gets on with CABBY. Dr Voss rang a helpline about it, and it rang Dr Voss | CABBY, Nyx-9, Dr Voss |
+| The tunnels | Keith and Marge were in them. So was Nyx-9. Somebody was lost | Keith & Marge, Nyx-9 |
+| The map of the tunnels | It's Norman's. Nyx-9 told him it's wrong, so now he's sure | Both of them |
+| The door | Mr Vesper holds it for Nyx-9, who's already in | Both of them |
 | Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Pompom ate Sunday | Stavros, Ms Tanaka, Grit, Pompom |
 | The loaf | Momentum Bird wouldn't stop and eat, so Stavros threw her one. She caught it | Both of them |
 | The race | The Blur beat Zip by nothing, and says she had time to learn the cello. Momentum Bird beat everybody, and hadn't heard it was on | Zip, The Blur, Momentum Bird, Rex Rocket |
@@ -793,6 +804,48 @@ three lines each, and those stay as they are.
 - **Music:** two cheerful tunes, one in each hand. Neither of them gets to the end, because the other one rings.
 - **Not settled:** what's on the group, and what the horse means.
 
+### Unit 404
+
+*Discworld.* Future City. The last officer of a department that isn't there any more. It's still on shift.
+
+- **In the data:** `unit404` · Right of way · hiding Enforces old laws.
+- **Sounds:** an announcement, read out by somebody who believes every word of it.
+- **Notices:** whatever's standing still. Benches, bollards, you.
+- **Gets wrong:** which laws there still are. A lot of the ones it knows are about sheep.
+- **Takes seriously:** being fair. It's given more tickets to itself than to anybody.
+- **Laughs at:** nothing yet. It's keeping an open mind. The joke's on the rules, and never on it for
+  keeping them.
+- **Pleased:** “I've let everybody off with a warning. It felt nice.”
+- **When it goes wrong:** “I followed every rule. One of them was for boats.”
+- **Caught out:** it says so straight away, and writes itself a ticket. “It was mine.”
+- **Means it:** “That was legal. I'm as surprised as anybody.”
+- **People:** a supervisor, who it's never met.
+- **Secret:** who reads its reports.
+- **Music:** a march for one, very smart and exactly in time. Halfway through it stops to let something past,
+  and then it goes back to the beginning, because those are the rules.
+- **Not settled:** what happened to the other four hundred and three.
+
+### Nyx-9
+
+*The IT Crowd.* Future City. She'd be the coolest person in the city, if her knee would only stay out of it.
+
+- **In the data:** `nyx` · Knows the tunnels · hiding Runs hot.
+- **Sounds:** short. She's busy, and she's already said it once.
+- **Notices:** hatches, ducts and loading bays. She's never used a front door.
+- **Gets wrong:** you. She used to carry parcels, and she hasn't changed how she does it.
+- **Takes seriously:** getting it there in one piece. That's you as well.
+- **Laughs at:** lifts, software, and anybody who goes in at the front. Never at the arms and legs. She picked
+  them, and they're better than anybody's. The knee's a joke about updates and that's all it is.
+- **Pleased:** “Still sealed. Good.”
+- **When it goes wrong:** “That was the knee. I'll have a word with it.”
+- **Caught out:** “Please ignore the smoke.”
+- **Means it:** “I'll allow it. The knee's very pleased.”
+- **People:** her left knee, which she talks about the way you'd talk about a flatmate.
+- **Secret:** who the parcel's for.
+- **Music:** a cool line that stays underneath, where nobody's looking, and gets there before the tune does. It
+  creeps a little higher each time round, until it stops dead and starts again where it should have been.
+- **Not settled:** whether there's a Nyx-8.
+
 ## Legends
 
 ### Zip
@@ -1108,10 +1161,10 @@ They're meant to be as different as the drivers are, and not all of them are tun
 | One small thing, again and again | Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst |
 | Too big for a taxi | Miss Behave, Pablo, Xandria, Rex Rocket, Hexa, Lady Overdrive |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit |
-| Goes one way and won't be told | Ms Tanaka, Kenji, Maximus, Momentum Bird |
+| Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie |
-| Something isn't right | Norman, Auntie Cassandra, The Blur, Voltage, Madoria, Pompom |
+| Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Blur, Voltage, Madoria, Pompom |
 
 The ones to check against each other by ear are Keith & Marge, Madoria, Zip and The Blur, who've all got an
 echo in them, Priya and Gearshift, who both share a line out, and Miss Behave and The Examiner, who both keep

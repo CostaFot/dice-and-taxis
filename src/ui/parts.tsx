@@ -4,6 +4,7 @@ import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
 import type { Mood } from '../art/kit.tsx';
 import { CONDITIONS } from '../content/conditions.ts';
+import { nearestTo } from '../content/districts.ts';
 import { TRAITS } from '../content/traits.ts';
 import { CHANCES } from '../content/words.ts';
 import { Burst } from '../fx/Burst.tsx';
@@ -14,7 +15,7 @@ import { wayOf } from '../game/run.ts';
 import { timeLeft } from '../game/time.ts';
 import { told, troubleOf } from '../game/trouble.ts';
 import { JOURNEYS } from '../game/tuning.ts';
-import type { ActiveCondition, Driver, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
+import type { ActiveCondition, CityId, Driver, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { money, time } from './format.ts';
 import { game, useStore } from './store.ts';
@@ -80,16 +81,18 @@ export function Traits({ run, driver, known }: { run: Run; driver: Driver; known
 
 interface TraitLineProps {
   id: TraitId;
+  /** Where they are, because some of them are better in some parts of it. */
+  city: CityId;
   hidden?: boolean;
   /** What it's come to since the last time you saw them, which is more use to know. */
   now?: { name: string; does: string };
 }
 
-export function TraitLine({ id, hidden, now }: TraitLineProps) {
+export function TraitLine({ id, city, hidden, now }: TraitLineProps) {
   const { name, blurb } = TRAITS[id];
   return (
     <p className="trait-line">
-      <strong className={hidden ? 'secret' : undefined}>{now?.name ?? name}.</strong> {now?.does ?? blurb}
+      <strong className={hidden ? 'secret' : undefined}>{now?.name ?? name}.</strong> {now?.does ?? nearestTo(blurb, city)}
     </p>
   );
 }

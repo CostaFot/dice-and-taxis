@@ -1,3 +1,4 @@
+import { OPEN } from '../src/content/cities.ts';
 import { CONDITIONS } from '../src/content/conditions.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
 import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
@@ -9,8 +10,11 @@ import { play, STYLES, type Style, type Trace } from './bot.ts';
 /**
  * npm run simulate           a few thousand days for each kind of player
  * npm run simulate -- 500    fewer days
+ * npm run simulate -- 500 future    somewhere else
  */
 const DAYS = Number(process.argv[2] ?? 2000);
+const CITY = OPEN.find((id) => id === (process.argv[3] ?? 'normal'));
+if (!CITY) throw new Error(`There’s ${OPEN.join(', ')}`);
 
 const maxed: Save = { ...newSave(), perks: Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks])) };
 
@@ -21,7 +25,7 @@ function report(label: string, save: Save, style: Style) {
   const runs: Run[] = [];
   const traces: Trace[] = [];
   for (let seed = 1; seed <= DAYS; seed++) {
-    const run = startRun({ seed: seed * 7907, loadout: loadoutFor(save), known: save.known });
+    const run = startRun({ seed: seed * 7907, city: CITY, loadout: loadoutFor(save), known: save.known });
     traces.push(play(run, style));
     runs.push(run);
   }
@@ -40,7 +44,7 @@ function report(label: string, save: Save, style: Style) {
   return { runs, traces };
 }
 
-console.log(`${DAYS} days each. "on time" is per journey, for those who got that far.\n`);
+console.log(`${DAYS} days each, in ${CITY}. "on time" is per journey, for those who got that far.\n`);
 for (const style of STYLES) report(`${style.name}, new player`, newSave(), style);
 console.log();
 for (const style of STYLES) report(`${style.name}, every perk`, maxed, style);
@@ -79,7 +83,7 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   const repeats: number[] = [];
   for (let day = 1; day <= 20; day++) {
     const { known, met, heard } = save;
-    const run = startRun({ seed: career * 1000 + day, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), firstDay: day === 1 });
+    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), firstDay: day === 1 });
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
     save = bank(save, run);

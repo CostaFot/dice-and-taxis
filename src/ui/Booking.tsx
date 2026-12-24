@@ -7,6 +7,7 @@ import { acceptChance, cooldownOf, highestBid, inUse, offerBy, priceOf, refreshC
 import { COIN } from '../game/money.ts';
 import { outlookFor } from '../game/outlook.ts';
 import { formsAtFirst, leftAs } from '../game/powers.ts';
+import { cityFor } from '../game/run.ts';
 import { hurryFor } from '../game/time.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
@@ -179,14 +180,15 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
   const waiting = bid?.key === offer.key;
   const gone = offer.patience <= 0;
   const state = leftAs(run, d.id);
+  const { id: city } = cityFor(run);
   return (
     <div className="panel">
       <div className="panel-traits">
         {d.traits.map((id) => (
-          <TraitLine key={id} id={id} now={state?.trait === id ? state : undefined} />
+          <TraitLine key={id} id={id} city={city} now={state?.trait === id ? state : undefined} />
         ))}
         {run.known.includes(d.id) ? (
-          <TraitLine id={d.hidden} hidden />
+          <TraitLine id={d.hidden} city={city} hidden />
         ) : (
           <p className="trait-line">
             <strong className="secret">Hiding something.</strong> Check, or ride with {d.pronouns.them} and see.

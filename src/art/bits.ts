@@ -256,6 +256,115 @@ const art = {
     ink(circle(1.5, -9.5, 5), '#E8AE7C', 2.2),
     mark('M-3-11.5h9', 'flame', 2.6),
   ],
+
+  /* Future City */
+  /* What the sky isn't advertising. */
+  offer: [
+    ink('M-15 0l8-10h21v20H-7z', 'tint', 2.4),
+    ink(circle(-8.5, 0, 2), '#fff', 1.6),
+    mark('M0 6L8-6', 'outline', 2.6),
+    mark('M0.5-4.5v.01M7.5 4.5v.01', 'outline', 4.6),
+  ],
+  bolt: [ink('M4-16L-9 2h7l-4 14L10-4H2.5l4.5-12z', 'tint', 2.6)],
+  tumbleweed: [
+    ink(circle(0, 0, 12.5), '#E0B064', 2.2),
+    mark('M-11-3c7-8 15-4 21 3M-10 6c6 4 14 3 19-3M-3-12c-6 8-4 17 3 23M5-11c4 7 3 15-2 21', '#7A4B1E', 2),
+  ],
+  /* It says who it's from. */
+  adCloud: [ink('M-8 9C-18 9-17-3-9-3-8-13 7-14 9-4 18-4 17 9 9 9z', '#fff', 2.4), mark(circle(0.5, 1.5, 3.8), 'pink', 3.2)],
+  cloud: [ink('M-8 9C-18 9-17-3-9-3-8-13 7-14 9-4 18-4 17 9 9 9z', 'tint', 2.4), mark('M-10 2c1-2 3-3 5-3', '#ffffff90', 2)],
+  /* It'd like to be asked how it is. */
+  meter: [
+    mark('M-7 3l-6-8M7 3l6-8', 'outline', 5.6),
+    mark('M-7 3l-6-8M7 3l6-8', 'steel', 2.6),
+    ink('M-8 14V-4C-8-17 8-17 8-4v18z', 'tint', 2.4),
+    flat(circle(-3.4, -3.4, 2.7) + circle(3.4, -3.4, 2.7), '#fff'),
+    flat(circle(-2.9, -2.9, 1.2) + circle(2.9, -2.9, 1.2), 'outline'),
+    mark('M-6.5-8.5l4.5 2M6.5-8.5l-4.5 2', 'outline', 2),
+    mark('M-3.5 3h7', 'outline', 2.6),
+    ink('M-3.5 7.5h7v4h-7z', '#fff', 1.6),
+  ],
+  suit: [
+    mark('M-3 8v6M3 8v6', 'outline', 5.4),
+    ink('M-6.5-2h13v11.5h-13z', '#4B4468', 2.4),
+    flat('M-3.5-2h7L0 4z', '#fff'),
+    mark('M0-1v6', 'tint', 2.6),
+    ink(circle(0, -7.5, 5.4), '#E8AE7C', 2.2),
+    flat('M-5.8-8.5a5.8 5.8 0 0 1 11.6 0c-4 .5-7-1-11.6 0z', 'outline'),
+    ink('M7 4.5h8v7H7z', '#905826', 2),
+  ],
+  paper: [ink('M-9-12H4l5 5v19H-9z', '#fff', 2.2), mark('M-5-4H4M-5 1h9M-5 6h6', 'steel', 2)],
+  /* Two companies, very happy together. */
+  rings: [
+    mark(circle(-5.5, 1, 8), 'outline', 7.4),
+    mark(circle(-5.5, 1, 8), 'pink', 3.4),
+    mark(circle(5.5, 1, 8), 'outline', 7.4),
+    mark(circle(5.5, 1, 8), 'cab', 3.4),
+    mark('M-1.5-5.5A8 8 0 0 1 2.5 1', 'pink', 3.4),
+  ],
+  /* From above, across the road. */
+  gate: [
+    ink('M-13-3h26V3h-26z', 'steel', 2.4),
+    mark('M-8 0H8', 'tint', 2.6),
+    ink('M-16-6h7V6h-7zM9-6h7V6H9z', '#4B5563', 2.4),
+    ink(circle(0, 0, 4), '#fff', 2),
+    flat(circle(0, 0, 1.8), 'flame'),
+  ],
+  eye: [ink('M-16 0Q0-19 16 0 0 19-16 0z', '#fff', 2.4)],
+  pupil: [ink(circle(0, 0, 13), 'tint', 3.2), flat(circle(0, 0, 6), 'outline'), flat(circle(-4.5, -5, 2.8), '#fff')],
+  /* Everybody's facing the front. */
+  cabin: [
+    mark('M0-13v-4', 'outline', 3),
+    ink('M-11-13h22v27h-22z', 'steel', 2.6),
+    ink('M-7-8H7v22H-7z', '#FFE45C', 2.2),
+    flat(`${circle(-3.2, 1, 2.6)}${circle(3.2, 1, 2.6)}M-6 14V8c0-4 5.5-4 5.5 0v6zM.5 14V8c0-4 5.5-4 5.5 0v6z`, '#4A2B3A'),
+    mark('M0-8v22', 'outline', 1.6),
+    flat(circle(0, -10.6, 1.5), 'flame'),
+  ],
+  queuer: [
+    mark('M-4 8v6M2 8v6', 'outline', 5.4),
+    ink('M-7.5-1H5v10H-7.5z', 'tint', 2.4),
+    ink(circle(-1, -6.5, 5.6), '#E8AE7C', 2.2),
+    flat('M-7-7.5a6 6 0 0 1 12 0z', 'outline'),
+    ink('M5 5h10l-1.5 8.5h-7z', 'sky', 2.2),
+    mark('M6 5c0-6 8-6 8 0', 'outline', 1.8),
+  ],
+  /* From above. It isn't stopping. */
+  tanker: [
+    ink('M-13-8.5h5v3h-5zM-5-8.5h5v3h-5zM9-8.5h4v3H9zM-13 5.5h5v3h-5zM-5 5.5h5v3h-5zM9 5.5h4v3H9z', 'outline', 1),
+    ink('M-16-3.5c0-2 1-3.5 3-3.5H4v14h-17c-2 0-3-1.5-3-3.5z', 'tint', 2.4),
+    ink('M6-6h6c3 0 4 2.5 4 6s-1 6-4 6H6z', '#fff', 2.2),
+    mark('M10.5-4c1.5 2.5 1.5 5.5 0 8', 'outline', 2),
+    mark('M-12-3H1', '#ffffffb0', 2.4),
+  ],
+  /* Arms folded. */
+  drone: [
+    mark('M-16-11h10M6-11h10', 'outline', 2.8),
+    mark('M-11-11v4h22v-4', 'outline', 2.8),
+    ink('M-8-8H8l3.5 7L7 9H-7l-4.5-10z', 'tint', 2.4),
+    ink(circle(0, -2, 3.8), '#fff', 2),
+    flat(circle(0, -1.4, 1.6), 'outline'),
+    mark('M-4.5-7.5l3 1.5M4.5-7.5l-3 1.5', 'outline', 1.8),
+    mark('M-10 3L6 8.5M10 3L-6 8.5', 'outline', 5),
+    mark('M-10 3L6 8.5M10 3L-6 8.5', 'steel', 2.2),
+    mark('M-4 11v3M4 11v3', 'outline', 2.6),
+  ],
+  parcel: [ink('M-12-9h24V11h-24z', '#D28633', 2.4), flat('M-3-7.8h6v17.6h-6z', '#FFE0A8'), mark('M5 6.5h4', 'outline', 1.8)],
+  /* It denies this is unusual. */
+  tower: [
+    ink('M-11-12h5v-3.5h4v3.5h13v26h-22z', '#B7A9C9', 1.5),
+    flat('M7-11.3h3.3v24.6H7z', '#8F7FA8'),
+    ...[-8, -3.5, 1, 5.5].flatMap((y) => [flat(`M-8.5 ${y}h2.8v2.4h-2.8z`, 'cab'), flat(`M-3.8 ${y}h2.8v2.4h-2.8z`, y === 1 ? 'pink' : '#5A4A72'), flat(`M.9 ${y}h2.8v2.4H.9z`, y === -8 ? '#5A4A72' : 'cab')]),
+    ink('M-3.5 14v-4h3.5v4z', '#905826', 1),
+    mark('M-4.5-15.5v-1.5', 'outline', 1.2),
+  ],
+  signals: [
+    mark('M0 5v10', 'outline', 4.4),
+    ink('M-6-15H6V6H-6z', 'tarmac', 2.6),
+    flat(circle(0, -10.5, 2.9), '#6B2A32'),
+    flat(circle(0, -4.5, 2.9), '#6A5320'),
+    flat(circle(0, 1.5, 2.9), '#24552F'),
+  ],
 } satisfies Record<string, readonly Layer[]>;
 
 export type BitId = keyof typeof art;

@@ -7,7 +7,7 @@ import type { Trait } from '../../game/types.ts';
  */
 export const CAST_TRAITS: readonly Trait[] = [
   /* Uncle Cardboard */
-  { id: 'almostFree', name: 'Almost free', blurb: 'The cheapest ride in Meterborough.', price: 0.3 },
+  { id: 'almostFree', name: 'Almost free', blurb: 'The cheapest ride in the city.', price: 0.3 },
   {
     id: 'surpriseDetours',
     name: 'Surprise detours',

@@ -218,8 +218,14 @@ on slightly too long, and the last thing to stop is the one you're watching.
 ## Three cities
 
 From Costa's note on city stages, 24 December 2026: Normal City, Future City and the City of Unreason,
-picked before the day starts. Normal City is the one that's in the game. The other two have their
-streets and landmarks, and wait for something to happen in them.
+picked before the day starts. The City of Unreason only has its streets and landmarks so far, so it
+isn't on the list yet.
+
+- **You pick one every day,** on a screen of its own after “Where to?”. One tap and you're there. A card
+  shows the roads, a few of the landmarks and the two drivers who are only ever in that city. Those two
+  don't open their dossiers from here, because the whole card's one button.
+- **Your level, your perks and who you know go with you.** There's nothing to unlock in one city by playing
+  in another, and nothing one of them is better for.
 
 - **A city is somewhere else, and not another game.** The booking, the dice, the money and the length
   of the day are the same everywhere. What's different is the roads, the landmarks, what's on, the
@@ -241,6 +247,12 @@ streets and landmarks, and wait for something to happen in them.
   their trait while it counts. Nobody should have to guess who it means.
 - **The two locals turn up more than their share.** You'd have to be lucky to see them otherwise.
 - **The app points landmarks out as you pass them,** once each. Tap one to hear it again.
+- **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and
+  a tunnel half. At full length nobody was ever sent up or down one, and two of Future City's events are
+  about being unable to. Now three in ten of the ways across the city use a skyway.
+- **They're about as hard as each other.** Over 400 days somebody new finishes 37% of them in Normal City
+  and 46% in Future City. It was 54% before the storms there were as slow as the ones here.
+- **Where the note says a fare's slightly higher, it's a minus,** because it's the player who pays it.
 - **What was there already stayed.** The festival, the derby, the strike, the dead, the ships and the
   harbour are all Normal City's, so it has more going on than the other two.
 - **Golden Hour and the school run are over by dark.**

@@ -35,6 +35,8 @@ export interface Happening {
   over?(scene: Scene): void;
   /** There's nothing to see until something moves. */
   quiet?(): boolean;
+  /** It stands in front of the barriers. Most things are down between them. */
+  tall?: boolean;
 }
 
 /** Things shrink with the map, but not as quickly, or you couldn't tell what they were. */

@@ -60,22 +60,28 @@ describe('what the drivers say about each other', () => {
     for (const kind of kinds) expect(new Set(GOSSIP.filter(({ category }) => category === kind).map(({ speaker }) => speaker)).size, kind).toBeGreaterThan(3);
   });
 
-  it('comes from everybody who has any, about plenty of the others, whatever the weather', () => {
+  it('comes from everybody who has any, about plenty of the others, whatever the weather and whichever city it is', () => {
     expect(talkers.length).toBeGreaterThanOrEqual(13);
-    for (const id of talkers) {
-      const always = saidBy(id).filter(({ needs }) => !needs);
-      expect(always.length, id).toBeGreaterThanOrEqual(5);
-      expect(new Set(always.flatMap(mentions)).size, id).toBeGreaterThanOrEqual(5);
+    for (const city of ['normal', 'future', 'fantasy'] as const) {
+      const here = (id: DriverId) => (driver(id).city ?? city) === city;
+      for (const id of talkers.filter(here)) {
+        const always = saidBy(id).filter((line) => !line.needs && mentions(line).every(here));
+        expect(always.length, `${id}, ${city}`).toBeGreaterThanOrEqual(5);
+        expect(new Set(always.flatMap(mentions)).size, `${id}, ${city}`).toBeGreaterThanOrEqual(5);
+      }
     }
   });
 
   it('gets round to all of them, and picks on nobody', () => {
-    const total = GOSSIP.flatMap(mentions).length;
-    for (const id of talkers) {
-      const about = GOSSIP.filter((line) => mentions(line).includes(id));
-      expect(new Set(about.map(({ speaker }) => speaker)).size, id).toBeGreaterThanOrEqual(3);
-      // The regulars have been about for longer, so they come up more.
-      expect(about.length, id).toBeLessThan((total / talkers.length) * 2.2);
+    for (const city of ['normal', 'future', 'fantasy'] as const) {
+      const here = (id: DriverId) => (driver(id).city ?? city) === city;
+      const heard = GOSSIP.filter((line) => here(line.speaker) && mentions(line).every(here));
+      for (const id of talkers.filter(here)) {
+        const about = heard.filter((line) => mentions(line).includes(id));
+        expect(new Set(about.map(({ speaker }) => speaker)).size, `${id}, ${city}`).toBeGreaterThanOrEqual(3);
+        // The regulars have been about for longer, so they come up more.
+        expect(about.length, `${id}, ${city}`).toBeLessThan((heard.flatMap(mentions).length / talkers.filter(here).length) * 2.2);
+      }
     }
   });
 });

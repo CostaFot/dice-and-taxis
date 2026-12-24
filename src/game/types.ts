@@ -111,7 +111,20 @@ export type ConditionId =
   | 'market'
   | 'motorcade'
   | 'flood'
-  | 'marathon';
+  | 'marathon'
+  | 'aurora'
+  | 'acidRain'
+  | 'surgeStorm'
+  | 'sandstorm'
+  | 'paidRain'
+  | 'parkingRevolt'
+  | 'merger'
+  | 'calibration'
+  | 'liftFailure'
+  | 'rationing'
+  | 'drones'
+  | 'buildingMoved'
+  | 'climateWorks';
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'legendary';
 
@@ -222,6 +235,8 @@ export type DriverId =
   | 'vesper'
   | 'brenda'
   | 'gary'
+  | 'unit404'
+  | 'nyx'
   | 'cardboard'
   | 'vito'
   | 'stavros'
@@ -291,6 +306,10 @@ export type TraitId =
   | 'contingency'
   | 'connected'
   | 'otherPhone'
+  | 'rightOfWay'
+  | 'oldRules'
+  | 'backDoors'
+  | 'overclocked'
   | 'readsLips'
   | 'perfectPitch'
   | 'everyTurning'
@@ -804,11 +823,36 @@ export type SceneId =
   | 'runners'
   | 'stopwatch'
   | 'phones'
+  | 'skyAd'
+  | 'survey'
+  | 'purple'
+  | 'dune'
+  | 'freeTrial'
+  | 'machine'
+  | 'acquired'
+  | 'gate'
+  | 'lift'
+  | 'fountain'
+  | 'drones'
+  | 'lobby'
+  | 'smallCloud'
+  | 'bollard'
+  | 'reboot'
+  | 'thursday'
+  | 'blink'
+  | 'billboard'
+  | 'washer'
+  | 'levelCrossing'
+  | 'permit'
+  | 'personality'
+  | 'loading'
+  | 'wall'
   | 'crossing';
 
-/** The same encounter, told differently because of what's going on in the city. */
+/** The same encounter, told differently because of what's going on in the city, or which city it is. */
 export interface Variant {
-  when: ConditionId;
+  when: ConditionId | CityId;
+  scene?: SceneId;
   setup?: string;
   outcomes?: Partial<Record<Band, Outcome>>;
 }
@@ -817,7 +861,7 @@ export interface Encounter {
   id: string;
   title: string;
   tags: readonly Tag[];
-  /** The ones a driver would have something to say about, when the rest are only there for the dice. */
+  /** The ones a driver would have something to say about, when the rest are only there for the dice. None of them, if it's empty. */
   saysAs?: readonly Tag[];
   scene: SceneId;
   /** Which part of the paper it belongs in, and what's on the left of the photo. */
@@ -829,6 +873,8 @@ export interface Encounter {
   specials?: readonly Special[];
   /** Only happens while all of these are going on where the car is. */
   needs?: readonly ConditionId[];
+  /** Only happens in these cities. One that `needs` a condition is already where that is. */
+  cities?: readonly CityId[];
   /** Only happens in these districts. */
   districts?: readonly DistrictId[];
   variants?: readonly Variant[];

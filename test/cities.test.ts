@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { PLANS } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
+import { DISTRICTS, forDistrict, nearestTo } from '../src/content/districts.ts';
+import { FORMS } from '../src/content/powers.ts';
+import { TRAITS } from '../src/content/traits.ts';
 import { cityOf, findRoute, routeLength, roadId, type RoadId } from '../src/game/city.ts';
 import { minutesFor, waysBetween } from '../src/game/run.ts';
 import { keyOf, steps, streetsNow, told, type Trouble, troubleOf } from '../src/game/trouble.ts';
-import { LONGEST_DIVERSION } from '../src/game/tuning.ts';
+import { LONGEST_DIVERSION, TIERS } from '../src/game/tuning.ts';
 import type { CityId, NodeId } from '../src/game/types.ts';
 
 const cities = (Object.keys(PLANS) as CityId[]).map(cityOf);
@@ -41,6 +44,19 @@ describe.each(cities.map((city) => [city.id, city] as const))('the streets of %s
     }
   });
 
+  it('are what anything that names a district means there', () => {
+    const here = Object.values(DISTRICTS).filter((district) => plan.centres.some((centre) => centre.id === district.id));
+    const elsewhere = Object.values(DISTRICTS).filter((district) => !here.includes(district));
+    for (const { name, blurb, pace, places } of [...Object.values(TRAITS), ...Object.values(FORMS).map((form) => ({ ...form, blurb: form.does }))]) {
+      const said = nearestTo(blurb, id);
+      for (const district of elsewhere) expect(said, name).not.toContain(district.name);
+      const list = pace ?? places;
+      if (!list || blurb === said) continue;
+      // Whatever's named is somewhere that it does something.
+      for (const district of here) if (said.toLowerCase().includes(district.name.toLowerCase())) expect(forDistrict(list, district.id), `${name}: ${said}`).toBeDefined();
+    }
+  });
+
   it('go past ten landmarks, with a line about each', () => {
     expect(new Set(plan.landmarks.map((landmark) => landmark.id)).size).toBe(10);
     for (const { name, short, line, at } of plan.landmarks) {
@@ -54,6 +70,21 @@ describe.each(cities.map((city) => [city.id, city] as const))('the streets of %s
   it('have an appointment in every district, once there are any', () => {
     const used = new Set(placesIn(id).slice(1).map((node) => city.node(node).district));
     if (used.size > 0) expect([...used].sort()).toEqual(plan.centres.map((centre) => centre.id).sort());
+  });
+
+  it('are the right length for every appointment to come up on some day or other', () => {
+    let from = [city.near(...plan.home)];
+    for (const [tier, { distance: [shortest, longest] }] of TIERS.entries()) {
+      const here = APPOINTMENTS.filter((item) => item.tier === tier && (item.city ?? 'normal') === id);
+      const reached = here.filter(({ at }) =>
+        from.some((start) => {
+          const length = routeLength(findRoute(start, city.near(...at)));
+          return length >= shortest && length <= longest;
+        }),
+      );
+      expect(here.filter((item) => !reached.includes(item)).map((item) => item.id)).toEqual([]);
+      from = reached.map(({ at }) => city.near(...at));
+    }
   });
 });
 

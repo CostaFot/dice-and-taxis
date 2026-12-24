@@ -1,5 +1,6 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
+import { OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
@@ -17,6 +18,7 @@ import { remark } from '../src/game/ride.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
+import { SOMEBODY } from '../src/game/you.ts';
 import type { CityId, ConditionId, Driver, DriverId, Gossip, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
@@ -25,7 +27,7 @@ import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, everything that can be going on, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -45,8 +47,8 @@ const PHONES = [
 /** Enough of them for anything that takes a while. */
 const THREE = [PHONES[0], PHONES[2], PHONES[3]];
 
-/** Something in each city that you can go through or round. */
-const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons' };
+/** Something in each city that you can go through or round, on the first journey of the day. */
+const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons', future: 'parkingRevolt' };
 
 /** Runs in the page. */
 function look(): string[] {
@@ -137,7 +139,9 @@ async function cast(page: Page): Promise<void> {
   const refusals = Math.max(...DRIVERS.map(({ reject }) => reject.length));
   for (const slots of [3, 4]) {
     for (const city of new Set(DRIVERS.map((d) => d.city ?? 'normal'))) {
-      const people = DRIVERS.filter((d) => (d.city ?? 'normal') === city);
+      const locals = DRIVERS.filter((d) => (d.city ?? 'normal') === city);
+      // A list with nobody else on it would be shorter than it ever is.
+      const people = [...locals, ...DRIVERS.filter((d) => !locals.includes(d)).slice(0, Math.max(0, slots - locals.length))];
       const day = startRun({ seed: 1, city, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
       perform(day, { type: 'start' });
       for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
@@ -414,7 +418,8 @@ async function choices(page: Page): Promise<void> {
     const run = fork(1, CROSSROADS[city]);
     // Some of them hardly ever ask on the first journey of a day, so they all borrow a crossroads that does.
     run.conditions = run.conditions.map((item) => ({ ...item, id }));
-    Object.assign(run.journey, { event: id, appointment: APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id });
+    const wordiest = APPOINTMENTS.filter((item) => (item.city ?? 'normal') === city).reduce((a, b) => (words(b) > words(a) ? b : a));
+    Object.assign(run.journey, { event: id, appointment: wordiest.id });
     for (const way of run.journey.ways) way.meets = way.meets.map(() => id);
     return { id, run };
   });
@@ -448,6 +453,18 @@ async function photo(page: Page): Promise<void> {
         await check(page, `${width}×${height}, photo`);
       }
     }
+  }
+}
+
+/** Every city there is to go to, all on the one screen. */
+async function where(page: Page): Promise<void> {
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    await start(page, { ...newSave(), days: 1, you: SOMEBODY });
+    await page.ask(`document.querySelector('.where-to').click()`);
+    await sleep(200);
+    if ((await page.ask<number>(`document.querySelectorAll('.where-city').length`)) !== OPEN.length) throw new Error('No cities');
+    await check(page, `${width}×${height}, which city`);
   }
 }
 
@@ -582,6 +599,7 @@ async function play(page: Page, days: number): Promise<void> {
     if (await press(page, '.dossier-shut')) await sleep(40);
     else if (Math.random() < 0.04) await press(page, '.opens');
     else if (screen === 'home') await press(page, '.where-to');
+    else if (screen === 'where') await press(page, '.where-city');
     else if (screen === 'photo') await press(page, Math.random() < 0.8 ? '.photo-tabs button, .photo-options button, .photo-top button:last-child' : '.actions .button');
     else if (screen === 'encounter-setup') await press(page, '.choice');
     else if (screen.startsWith('perks')) await press(page, '.perk');
@@ -606,7 +624,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, powers, dossiers, papers, editions, gossip, photo })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, powers, dossiers, papers, editions, gossip, photo, where })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
