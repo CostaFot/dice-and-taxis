@@ -233,6 +233,31 @@ describe('music', () => {
     expect(at(-1)?.rate).toBeLessThan(1);
   });
 
+  it('doesn’t change the tune for looking at somebody, or stop it when they cancel', () => {
+    const run = booking();
+    const [near, far] = run.market.slots;
+    if (!near || !far) throw new Error('Nobody about');
+    Object.assign(near, { away: 1 });
+    Object.assign(far, { away: 14 });
+    const at = (spare: number, selected: number | null) => {
+      run.journey.deadline = run.clock + wayOf(run.journey).minutes + 6 + spare;
+      run.market.selected = selected;
+      return scoreFor({ ...home, screen: 'day', run });
+    };
+    for (const [spare, tune] of [[6, LOUNGE], [2, LATE], [-1, LOUNGE]] as const) {
+      for (const who of [null, near.key, far.key]) expect(at(spare, who)?.tune).toBe(tune);
+      // It calms down a bit for somebody who's round the corner, though.
+      if (spare > 0) expect(at(spare, near.key)?.rate).toBeLessThan(at(spare, null)?.rate ?? 0);
+    }
+    run.phase = 'cancelled';
+    expect(at(6, null)?.tune).toBe(LOUNGE);
+    expect(at(2, null)?.tune).toBe(LATE);
+  });
+
+  it('is in eights when you’re on hold, so one tune can take over from the other on the beat', () => {
+    for (const tune of [LOUNGE, LATE]) expect(lengthOf(tune) % 8).toBe(0);
+  });
+
   it('has a radio in every car, and nobody’s is on for an encounter', () => {
     for (const { id } of DRIVERS) expect(RADIO[id]).toBeDefined();
     const run = riding('doris');

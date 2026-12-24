@@ -11,7 +11,7 @@ import { play as startTune } from './music.ts';
 import { NEWS_SOUNDS } from './news.ts';
 import { SCENE_SOUNDS, surprise } from './scenes.ts';
 import type { Band as Theirs } from './themes/pit.ts';
-import { LATE, type Tune } from './tunes.ts';
+import { LATE, LOUNGE, type Tune } from './tunes.ts';
 
 /** The mixing desk. Watches the game, plays what `cues.ts` asks for, and knows when to shut up. */
 
@@ -33,13 +33,21 @@ interface Knobs {
   bottom: number;
 }
 
+/** In seconds. */
+interface Exit {
+  rings: number;
+  fades: number;
+}
+
 interface Band {
   /** A tune, or a driver's own band. */
   what: Tune | Theirs;
   /** Writes the next bit of it. */
   tick(score: Score): void;
-  /** Says how it'd like to go: how long it's left alone for, and then how quickly it fades. */
-  leave(): { rings: number; fades: number };
+  /** When it could hand over to another tune without missing a beat. Not yet, if it's null. */
+  bar(): number | null;
+  /** Says how it'd like to go: how long it's left alone for, and then how quickly it fades. That's quicker if somebody else is coming on. */
+  leave(next?: Tune | Theirs, beat?: number): Exit;
   score: Score;
   set: Knobs;
   loud: GainNode;
@@ -63,6 +71,8 @@ interface Turn {
 let desk: Desk | null = null;
 let band: Band | null = null;
 let turn: Turn | null = null;
+/** Whether another tune's waiting for this one to get to the end of its bar. */
+let waiting = false;
 let seat: Seat | null = null;
 /** When the stage is clear, after somebody's last note. */
 let clear = 0;
@@ -134,10 +144,10 @@ const ofCue = (cue: Exclude<Cue, { buzz: unknown }>): { id: string; sound: Sound
   return { id: `voice/${cue.who}`, sound: (k, t) => says(k, t, cue.who, cue.says) };
 };
 
-/** Turns the music down from one time until another. */
-function makeWay({ duck, under }: Desk, from: number, until: number, [radio, theirs]: readonly [radio: number, theirs: number] = [0.16, 0.55]): void {
-  duck.gain.setTargetAtTime(radio, from, 0.05);
-  duck.gain.setTargetAtTime(1, until, 0.35);
+/** Turns the music down from one time until another. Not so far that it sounds like it's stopped, because there's a horn every time you look at somebody. */
+function makeWay({ duck, under }: Desk, from: number, until: number, [radio, theirs]: readonly [radio: number, theirs: number] = [0.42, 0.55]): void {
+  duck.gain.setTargetAtTime(radio, from, 0.09);
+  duck.gain.setTargetAtTime(1, until, 0.45);
   under.gain.setTargetAtTime(theirs, from, 0.12);
   under.gain.setTargetAtTime(1, until, 0.6);
 }
@@ -219,8 +229,8 @@ export function test(id: string, sound: Sound): void {
 
 /* Music */
 
-/** Turns a driver's own music down until it's about as loud as their radio was. */
-const THEIRS = 0.5;
+/** Turns a driver's own music down until it's about as loud as their radio was. How loud that is is in `scripts/sounds.ts`, so change both together. */
+const THEIRS = 0.8;
 
 const pit = () => import('./themes/pit.ts');
 
@@ -240,10 +250,11 @@ function bandFor({ ctx }: Desk, { who, city }: Theming): Theirs | null | undefin
   return undefined;
 }
 
-function strike(): void {
+/** Takes them off, for whoever's next, who might be coming in on a beat. */
+function strike(next?: Tune | Theirs, beat?: number): void {
   if (!band || !desk) return;
   const { leave, loud } = band;
-  const { rings, fades } = leave();
+  const { rings, fades } = leave(next, beat);
   const t = desk.ctx.currentTime;
   loud.gain.cancelScheduledValues(t);
   loud.gain.setTargetAtTime(0, t + rings, fades);
@@ -252,12 +263,13 @@ function strike(): void {
 }
 
 /** Puts somebody on the stage, and says how to work them. */
-function start(ctx: AudioContext, what: Tune | Theirs, to: AudioNode): Pick<Band, 'tick' | 'leave'> {
+function start(ctx: AudioContext, what: Tune | Theirs, to: AudioNode, beat?: number): Pick<Band, 'tick' | 'bar' | 'leave'> {
   if ('play' in what) {
     // Once the door's shut.
     const playing = what.play(ctx, to, ctx.currentTime + 0.3);
     return {
       tick: ({ theme }) => playing.tick(theme?.left),
+      bar: () => null,
       // The last note's allowed to ring. If they never got to it, they still don't stop dead.
       leave() {
         const [rings, fades] = playing.over() ? [0.8, 0.4] : [0, 0.3];
@@ -266,19 +278,29 @@ function start(ctx: AudioContext, what: Tune | Theirs, to: AudioNode): Pick<Band
       },
     };
   }
-  const playing = startTune({ ctx, out: to, hall: to }, what, places.get(what) ?? 0);
+  const playing = startTune({ ctx, out: to, hall: to }, what, places.get(what) ?? 0, beat);
+  let going = 1;
   return {
-    tick: ({ rate }) => playing.tick(rate),
-    leave() {
+    tick: ({ rate }) => playing.tick((going = rate)),
+    bar: playing.bar,
+    leave(next, on) {
       // Panic starts from the beginning every time.
       if (what !== LATE) places.set(what, playing.at());
-      return { rings: 0, fades: 0.05 };
+      if (on !== undefined) return { rings: Math.max(0, on - ctx.currentTime), fades: 0.08 };
+      // The car door shuts on the radio, and anybody who's been switched off just stops. Otherwise they go on playing while they're faded out.
+      if (!next || 'play' in next) return { rings: 0, fades: 0.1 };
+      playing.tick(going, 1);
+      return { rings: 0, fades: 0.22 };
     },
   };
 }
 
+/** The app's own two tunes, which take over from each other on the beat. */
+const isHold = (what: Tune | Theirs): boolean => what === LOUNGE || what === LATE;
+
 /** One band at a time. */
 function conduct(score: Score | null): void {
+  waiting = false;
   const on = awake();
   const ask = now().sound.music ? score : null;
   if (!on || !ask) {
@@ -295,10 +317,17 @@ function conduct(score: Score | null): void {
   const want: Knobs = theme && theirs ? { loud: theme.loud * theirs.loud * THEIRS, top: theme.top, bottom: 20 } : { loud: ask.loud * (LEVELS[ask.id] ?? 0.2), top: ask.top, bottom: ask.bottom };
   const t = ctx.currentTime;
   if (band?.what !== what) {
-    strike();
+    let beat: number | undefined;
+    if (band && isHold(band.what) && isHold(what)) {
+      const bar = band.bar();
+      waiting = bar === null;
+      if (bar === null) return;
+      beat = bar;
+    }
+    strike(what, beat);
     if (performance.now() < clear) return;
-    // Their first note's the start of their tune, so there's no creeping in.
-    const loud = level(room, theirs ? want.loud : 0, theirs ? on.under : on.duck);
+    // Their first note's the start of their tune, so there's no creeping in. There isn't on a beat either.
+    const loud = level(room, theirs || beat !== undefined ? want.loud : 0, theirs ? on.under : on.duck);
     const top = ctx.createBiquadFilter();
     const bottom = ctx.createBiquadFilter();
     top.type = 'lowpass';
@@ -307,8 +336,8 @@ function conduct(score: Score | null): void {
     bottom.frequency.value = want.bottom;
     top.connect(bottom);
     bottom.connect(loud);
-    loud.gain.setTargetAtTime(want.loud, t, 0.25);
-    band = { what, ...start(ctx, what, top), score: ask, set: want, loud, top, bottom };
+    loud.gain.setTargetAtTime(want.loud, t, 0.4);
+    band = { what, ...start(ctx, what, top, beat), score: ask, set: want, loud, top, bottom };
     return;
   }
   const { set } = band;
@@ -378,7 +407,8 @@ export function listen(): void {
     else if (wanted()) void desk.ctx.resume().catch(() => {});
   });
   setInterval(() => {
-    if (awake() && band) band.tick(band.score);
-    else if (awake()) conduct(scoreFor(now()));
+    if (!awake()) return;
+    band?.tick(band.score);
+    if (!band || waiting) conduct(scoreFor(now()));
   }, 60);
 }
