@@ -1050,6 +1050,7 @@ const list: readonly Encounter[] = [
     tags: ['conversation'],
     scene: 'roundabout',
     press: { section: 'Opinion', shows: 'The roundabout' },
+    not: ['driverGuy'],
     setup: '{driver} asks if you’ve ever really looked at a roundabout.',
     choices: [
       { label: '“Go on.”' },

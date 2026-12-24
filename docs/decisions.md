@@ -688,6 +688,28 @@ Tantrum. They drive taxis in every city like anybody else, and he settled which 
   Home. It opens a card first, because a picture of a glow doesn't explain itself. It's on until somebody turns it off,
   and the phone remembers. If the phone's been asked for less movement it's off, and the card says why.
 
+## Four from science fiction
+
+Costa's brother asked for them on 24 December 2026 (issue 34): Sergeant Mariner, DriverGuy, Commander Flockhart and Una
+Ware. A lot of their lines are his, and so are their colours.
+
+- **They're ordinary drivers.** They're in every city, with the same kinds of skill as everybody else, an encounter each
+  and a tune each. No new gauges, forms, money or screens.
+- **They're ours.** He named films, games and tracks that he likes, and nothing's been taken from any of them. What each
+  of them must never wear is at the top of their part of [cast.md](cast.md).
+- **Mariner's in capitals,** all of it, and nobody else ever is. His lines are shorter to make up for it, and
+  `shouts` puts a name in capitals when he's the one saying it. Where the game's talking about him it doesn't shout. In a
+  headline the papers keep to their own style.
+- **DriverGuy never speaks.** `silent` puts what he does in italics wherever anybody else would be quoted, and with no
+  quotation marks: the card, the ride, the results, the front page, the chat and the gossip. You hear his armour instead of
+  a voice, one move for each sentence. He's left out of two encounters where the driver says something, and the
+  papers have a piece of their own for when he cancels, because the usual ones quote the driver.
+- **Una's sunglasses are never explained,** and there's never a joke about what she can see.
+- **DriverGuy's guitar is made the way that a real one is:** a string, turned up far too loud, squashed flat twice, and out
+  through a speaker in a wooden box. It's in code like everything else that you hear, and the phone makes it once.
+- **Claude picked** which skills they've got, what they're each hiding, their prices, their encounters, what's in their
+  dossiers and what's on their radios.
+
 ## Perks that change what's worth doing
 
 From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you

@@ -3,15 +3,15 @@ import type { TraitId } from '../game/types.ts';
 /** Who comes into their own when the city's being difficult. No driver is on the same line twice. */
 const GOOD_AT = {
   theCity: ['localExpert', 'getaway', 'nightsOnly', 'connected', 'knowsEveryone', 'localNetwork'],
-  beingCareful: ['grandma', 'selfDriving', 'timetable', 'strict', 'calmPresence', 'precision'],
+  beingCareful: ['grandma', 'selfDriving', 'timetable', 'strict', 'calmPresence', 'precision', 'headCount'],
   engines: ['nansBoy', 'onCall', 'questionableVehicle', 'oldSchool', 'literal', 'goodEar'],
-  animals: ['intimidating', 'cuteDistraction', 'charisma', 'hedgeMagic', 'tidal', 'bigHug'],
-  technology: ['selfDriving', 'rightOfWay', 'backDoors', 'comboStreak', 'alternateMode', 'combatProtocols', 'feelGood', 'sympathyVote'],
+  animals: ['intimidating', 'cuteDistraction', 'charisma', 'hedgeMagic', 'tidal', 'bigHug', 'goodShepherd'],
+  technology: ['selfDriving', 'rightOfWay', 'backDoors', 'comboStreak', 'alternateMode', 'combatProtocols', 'feelGood', 'sympathyVote', 'sunglasses'],
   electricity: ['selfDriving', 'rightOfWay', 'backDoors', 'electricBoost', 'alternateMode'],
-  lowerLevels: ['getaway', 'nightsOnly', 'backDoors', 'familyBusiness', 'unofficialShortcut', 'silentArrival'],
+  lowerLevels: ['getaway', 'nightsOnly', 'backDoors', 'familyBusiness', 'unofficialShortcut', 'silentArrival', 'theLook'],
   magic: ['hedgeMagic', 'nightsOnly', 'wishGranted', 'temptingOffer', 'temporalShift'],
-  heavyVehicles: ['grandma', 'bickering', 'greekTime', 'alternateMode', 'noFear', 'knightErrant'],
-  stayingDry: ['selfDriving', 'rightOfWay', 'nightsOnly', 'noFear', 'efficiency', 'runwayMentality', 'tidal', 'straightThrough'],
+  heavyVehicles: ['grandma', 'bickering', 'greekTime', 'alternateMode', 'noFear', 'knightErrant', 'missionContinues', 'hugeGloves'],
+  stayingDry: ['selfDriving', 'rightOfWay', 'nightsOnly', 'noFear', 'efficiency', 'runwayMentality', 'tidal', 'straightThrough', 'neverLeftBehind'],
 } as const satisfies Record<string, readonly TraitId[]>;
 
 /** For a condition's `traitMods`: everybody who's good at this adds so much to every roll. */

@@ -598,6 +598,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     scene: 'personality',
     press: { section: 'Health', shows: 'The old personality' },
     cities: ['future'],
+    not: ['driverGuy', 'mariner'],
     weight: 1.5,
     setup: 'A woman at the lights is giving out free personality upgrades. {driver} has already said yes.',
     choices: [

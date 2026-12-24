@@ -979,4 +979,10 @@ export const NORMAL_CAST: Covers = {
     ['Taxi accident sent back to 1642!', 'Professor Chronos pulled a lever, and it happened to somebody there instead. Nobody had seen a taxi yet, and one still got them.'],
     ['Accident is moved to 1642', 'Professor Chronos pulled a lever, and it happened to somebody there. One has an ancestor who could never explain something.'],
   ],
+
+  /* DriverGuy, who’d never tell them why */
+  'Driver points at sky, leaves': [
+    ['Cabbie points at sky, and drives off!', 'DriverGuy had a passenger to collect. We have been looking up for three hours, and all that we have got is a stiff neck.'],
+    ['DriverGuy points at the sky, and leaves', 'He was on his way to a passenger at the time. One looked up, naturally. One is still not sure what one was meant to see.'],
+  ],
 };

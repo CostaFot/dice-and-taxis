@@ -637,4 +637,10 @@ export const ELDRITCH_EXCUSES: Covers = {
     ['Barry Crumb has always known the numbers', 'Barry Crumb won the lottery years ago, and drives a taxi for the company. Nobody asks who gave him the six numbers.'],
     ['Rich man drives taxi, for ordinary reasons', 'Barry Crumb won the lottery, and he only drives a taxi for the company. The money was luck. The company is mostly soup.'],
   ],
+
+  /* DriverGuy, who’d never tell them why */
+  'Driver points at sky, leaves': [
+    ['Driver points at sky, and we wish he had not', 'DriverGuy pointed up, and left without his passenger. It is cloudy tonight. We have asked the clouds to stay where they are.'],
+    ['Driver leaves after pointing at the sky', 'DriverGuy had a passenger to collect, and he pointed up instead. The council has looked. The sky is where it was left.'],
+  ],
 };
