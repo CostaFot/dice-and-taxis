@@ -42,7 +42,8 @@ cars. Swearing's fine from a driver who would.
 | `reject` | They've said no | It's the offer that's wrong, not the player |
 | `leave` | They've gone before you booked them | It's a notice, so it's the app talking |
 | `idle` | On the way, before anything's happened | It's the best place to get to know somebody. Each one's about something different |
-| `says` | Something's just started | Nobody knows how it ends yet. `default` has to fit anything at all |
+| `says` | Something's just started | Nobody knows how it ends yet. It's said at everything with that tag, so it can't name a thing that's only there sometimes: a speed camera is `police`, and there's no officer. `default` has to fit anything at all |
+| `saysAt` | The same, at one encounter in particular | For when the usual line is good and doesn't fit there, or when there's a better one |
 | `good`, `bad` | After everything that happens, and quoted in the paper | People see these the most. They have to work after a goose, an arrest and a flat tyre, with nothing round them |
 | `cancelReason` | “Reason given: …”, and in the paper | It loses its capital letter in the first one |
 | `cancelNews` | The headline for it | It's the app again |
@@ -108,4 +109,7 @@ those stay.
 - A boast, and then “small ones”.
 - Something suspicious, and then “just making conversation”.
 - Blinking, in a review.
+- “Yes. Hold this.” “Yes. Don't touch that.”
+- “There. Nobody…”, when it's gone well, and “That's going in the…”
+- Nine, eleven and nineteen, as the funny number, and Thursday, as the funny day.
 - “Textbook.”

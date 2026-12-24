@@ -10,10 +10,11 @@ import { edition } from '../src/game/edition.ts';
 import { nameIn, plain } from '../src/game/gossip.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
+import { remark } from '../src/game/ride.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
-import type { CityId, Driver, DriverId, Gossip, Ride, Run } from '../src/game/types.ts';
+import type { CityId, DriverId, Gossip, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { fork, meet, riding } from '../test/helpers.ts';
@@ -254,15 +255,15 @@ async function choices(page: Page): Promise<void> {
   const scrolls = `(() => { const words = document.querySelector('.sheet .scroll'); return words.scrollHeight > words.clientHeight + 1; })()`;
   for (const [width, height] of PHONES) {
     await page.size(width, height);
-    for (const { id, tags, needs, not, onlyTrait, choices } of ENCOUNTERS) {
+    for (const item of ENCOUNTERS) {
+      const { id, needs, not, onlyTrait, choices } = item;
       if (!choices) continue;
       const cast = DRIVERS.filter((d) => !not?.includes(d.id) && (!onlyTrait || [...d.traits, d.hidden].includes(onlyTrait)));
-      const says = (d: Driver) => tags.map((tag) => d.says[tag]).find(Boolean) ?? d.says.default;
-      const chatty = cast.reduce((a, b) => (says(b).length > says(a).length ? b : a));
+      const chatty = cast.reduce((a, b) => (remark(b, item).length > remark(a, item).length ? b : a));
       const run = riding(chatty.id);
       run.money = 995;
       meet(run, id, needs?.slice());
-      if (run.encounter) run.encounter.says = says(chatty);
+      if (run.encounter) run.encounter.says = remark(chatty, item);
       // Anything that can happen on an ordinary day could be the first ever, and that comes with a tip.
       run.seen = [id];
       await open(page, run, needs ? 1 : 0);

@@ -70,7 +70,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'norman-tiny', category: 'shared_history', segments: say`${'tiny'} says my secret’s safe with her. I never told her one.` },
     { id: 'norman-dunmores', category: 'rumour', segments: say`${full('dunmores')} aren’t arguing. It’s code. ‘Left’ means ‘right’.` },
     { id: 'norman-bernadette', category: 'opinion', segments: say`${'bernadette'} says I’m watched from above. Lamp posts.` },
-    { id: 'norman-gloria', category: 'rumour', segments: say`${'gloria'}’s taken nine thousand photos. She’s not in one. Why?` },
+    { id: 'norman-gloria', category: 'rumour', segments: say`${'gloria'}’s taken six thousand photos. She’s not in one. Why?` },
     { id: 'norman-barry', category: 'reputation', segments: say`${'barry'} says it’s only soup. It’s always only soup.` },
     { id: 'norman-cabby-aliens', category: 'rumour', needs: ['aliens'], segments: say`They’ve got everybody looking up. Nobody’s watching ${'cabby'}.` },
     { id: 'norman-doris-festival', category: 'rumour', needs: ['festival'], segments: say`I asked ${'doris'} why it’s lids. She offered me a sweet. She knows.` },

@@ -276,7 +276,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The small print',
         text: 'It’s read its own terms and conditions, all four hundred pages. It doesn’t accept them.',
-        says: 'Clause nine was unkind.',
+        says: 'Clause four was unkind.',
       },
       {
         title: 'Its first job',

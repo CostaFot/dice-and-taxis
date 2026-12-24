@@ -107,7 +107,7 @@ than starting a new one.
   her a new hobby.
 - **Music:** a comfortable tune that's always on its way to the obvious last note, and always leaves by a
   different one. It never hurries.
-- **Not settled:** who she drove for.
+- **Not settled:** who she drove for. They had a plan, and it had sandwiches in it.
 
 ### Kev Pickett
 
@@ -339,7 +339,7 @@ without it.
 - **Caught out:** he answers before anybody's asked. “Is that garlic? No. Good. No reason.”
 - **Means it:** “I felt almost alive.” Everybody can see what he is. He's never said the word himself.
 - **People:** Sister Bernadette, on Thursdays, for cards. Dr Voss, who wrote him a reference. Nobody from
-  before is still about.
+  before is still about, except whatever's in the harbour. It's grown.
 - **Secret:** why he drives a taxi.
 - **Music:** an old-fashioned, courteous phrase that takes the long way round between two notes right next to
   each other. He isn't sinister, and nor is it.
