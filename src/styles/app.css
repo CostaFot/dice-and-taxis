@@ -1664,7 +1664,7 @@ strong {
 /* Somebody who can put it right has something to say when it's gone wrong. */
 .view-more,
 .view-more + .sheet-encounter {
-  --tip: 32px;
+  --tip: 42px;
 }
 
 /* So has the first one anybody ever gets. */

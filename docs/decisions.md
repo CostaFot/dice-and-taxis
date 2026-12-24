@@ -95,6 +95,9 @@ From Costa's notes on the choices, 23 December 2026.
   They're the least and the most that can happen with this driver, going by what you know about them, and never
   more money than you've got. Something certain says one thing, and so does a driver you know will manage it. If
   they'd manage it whichever you pressed there's one button, because two that do the same thing aren't a choice.
+- **That goes for “Hope for the best” as well,** since 24 December 2026. It only said how likely, because there was
+  nothing to choose, and Costa's brother took it for a mistake. He was right: you still want to know what you're
+  hoping for.
 - **A gamble that goes wrong costs more than playing safe.** Before this a bad roll often cost less than the
   safe option, so gambling was nearly free and the safe button was a trap. Now a rough roll costs at least two
   minutes more than playing safe, a disaster at least two more than that, and a good one is clearly worth
@@ -103,6 +106,7 @@ From Costa's notes on the choices, 23 December 2026.
 - **When both are gambles, one asks for something up front** and has better dice for it. Barry's soup and the
   Dunmores' argument are the exceptions. There, one side pays in money and the other in time.
 - **The dice show their working:** what was rolled, what each thing added or took off, and what it came to.
+  What a driver's stars do is called “Driver skill”, because “−1 1 star” looked like a rating.
 - **One tap picks and does it.** Nothing asks you to confirm, so a new screen ignores you for a third of a
   second, in case the last tap was a double one.
 - **A choice of way is only offered when it is one.** Going through the parade is quicker, but the parade is
@@ -434,6 +438,11 @@ thirteen who were there first. Booking, the road and the money work the way they
 - **Ten of them have more to them than traits.** They change, make deals or need feeding. Whatever they've got
   too much or too little of is a gauge on the map. It says what it's doing to you now, and tapping it says
   what it could turn into.
+- **A gauge has its number on it, and so does the bad end.** Costa's brother couldn't tell what Pompom's bars
+  meant or how close it was to starving. Now it's “Hunger 2/5”, with “Starving at 4” underneath and a
+  warning on every step from there. He suggested 2/4, but there are five steps, and it can be hungrier than
+  starving. It's the same for anybody whose gauge is better empty. The gauge also used to wait for “Carry on”
+  before it moved, so for a moment it disagreed with the “+1 Hunger” underneath it. Now it moves with it.
 - **You know what it costs before you ask.** The button has the money, the minutes and what it does to the
   gauge, now and later. One you can't use says why.
 - **Some gauges are how you left them** when you get in again later the same day. Barry Burst stays fed,
