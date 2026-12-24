@@ -762,6 +762,8 @@ async function home(page: Page): Promise<void> {
     'home, the first day': newSave(),
     'home, after a lot of them': { ...newSave(), days: 99, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
   };
+  // Somebody earlier on might have left it on.
+  await page.ask(`localStorage.removeItem('dice-and-taxis:sound')`);
   for (const [width, height] of PHONES) {
     await page.size(width, height);
     for (const [name, save] of Object.entries(saves)) {

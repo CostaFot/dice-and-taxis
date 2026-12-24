@@ -145,7 +145,7 @@ export const ONAIR: readonly Driver[] = [
     says: {
       default: [
         'Ooh, something’s happening! Thank you, whoever’s doing it!',
-        'Everybody wave! I don’t know what it is yet, but it’s never too early to wave.',
+        'Everybody wave! I don’t know what it is. It’s never too early to wave.',
         'Chat wants to know if it’s friendly. So do I. Shall we ask it?',
         'Let’s all be nice to it, and see what it does.',
       ],
