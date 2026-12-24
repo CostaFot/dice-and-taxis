@@ -180,7 +180,6 @@
   --route: var(--outline);
   --route-edge: #ffffff;
   --route-done: #c9a98f;
-  --route-other: #a8785c;
   --route-pickup: var(--blue);
   --pin: var(--pink-deep);
 
@@ -208,7 +207,6 @@
   --label: #5a0f2c;
   --label-halo: #ffc3d5;
   --route-done: #b85a72;
-  --route-other: #a33c60;
   --route-pickup: #3a1fd1;
   --pin: var(--cab);
   --wet: rgb(70 10 110 / 0.22);
@@ -234,7 +232,6 @@
   --route: var(--cab);
   --route-edge: #16040f;
   --route-done: #8a4a6d;
-  --route-other: #a0647f;
   --route-pickup: #5fd0ff;
   --pin: var(--pink);
   --wet: rgb(30 40 170 / 0.24);

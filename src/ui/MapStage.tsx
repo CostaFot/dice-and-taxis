@@ -92,8 +92,8 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   return (
     <div className="stage" ref={frame}>
       <CityMap view={view} shape={shape} light={lightFor(run)} conditions={run.conditions} place={there} focus={car ?? pickup ?? (arrived ? there : here)} smooth={!riding}>
-        {phase === 'brief' &&
-          journey.ways.map((way, i) => (i === journey.way ? null : <Route key={i} route={way.route} k={k} kind="other" />))}
+        {/* Before you've picked a way they both look the same, so neither looks picked. */}
+        {phase === 'brief' && journey.event && journey.ways.slice(1).map((way, i) => <Route key={i} route={way.route} k={k} kind="main" />)}
         <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />
         {phase === 'booking' && selected && <Route route={findRoute(selected.node, journey.from)} k={k} kind="pickup" />}
         {phase === 'pickup' && ride && <Route route={ride.pickup.route} k={k} kind="pickup" />}

@@ -1,3 +1,4 @@
+import { CONDITIONS } from '../src/content/conditions.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
 import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
@@ -56,6 +57,10 @@ console.log('money after each journey:', Array.from({ length: JOURNEYS }, (_, i)
   mean(runs.flatMap((run) => (run.results[i] ? [run.results[i].moneyAfter] : []))).toFixed(0)).join(' → '));
 const missed = Object.groupBy(journeys, (journey) => journey.missed ?? 'onTime');
 console.log('journeys:', Object.entries(missed).map(([why, list]) => `${why} ${percent((list?.length ?? 0) / journeys.length).trim()}`).join(', '));
+
+const asked = traces.flatMap((trace) => trace.ways);
+const went = journeys.filter((journey) => (journey.conditions ?? []).some((id) => CONDITIONS[id].districts)).length;
+console.log(`which way: asked on ${((asked.length / journeys.length) * 100).toFixed(1)}% of journeys, which is ${percent(asked.length / Math.max(1, went)).trim()} of those with something local going on`);
 
 const tally = (key: 'encounters' | 'bands') => {
   const all: Record<string, number> = {};

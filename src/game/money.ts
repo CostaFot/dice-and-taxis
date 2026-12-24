@@ -12,3 +12,13 @@ export const toFive = (amount: number): number =>
 /** What a share of the fare comes to when it's given back. Nobody gets back more than they paid. */
 export const refundOf = (ride: { fare: number; refunded: number }, share: number): number =>
   Math.max(0, Math.min(toFive(ride.fare * share), ride.fare - ride.refunded));
+
+/** What a few amounts really come to for somebody with this much, in the order they happen. Nobody can take what they haven't got. */
+export function taken(purse: number, amounts: readonly number[]): number[] {
+  let left = purse;
+  return amounts.map((amount) => {
+    const change = Math.max(-left, amount);
+    left += change;
+    return change;
+  });
+}

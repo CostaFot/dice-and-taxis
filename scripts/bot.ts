@@ -8,7 +8,9 @@ import { type Likely, likely } from '../src/game/likely.ts';
 import { movesNow, type Offered } from '../src/game/powers.ts';
 import { canChoose, oddsFor, refusalOf } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
+import { type Range, type Stake, stakesFor } from '../src/game/stakes.ts';
 import { timeLeft } from '../src/game/time.ts';
+import { START_MONEY } from '../src/game/tuning.ts';
 import type { Offer, Run, Stars } from '../src/game/types.ts';
 
 /**
@@ -23,24 +25,45 @@ export interface Style {
   holdOut: number;
   /** What they offer, as a share of the asking price. */
   offer: number;
-  /** Below this chance of going well, take the safe option. */
-  nerve: number;
+  /** Reads what the buttons say before pressing one. Anybody else goes for the first. */
+  reads: boolean;
   usesAbilities: boolean;
   chooses: 'first' | 'cheapest' | 'best';
 }
 
 export const STYLES: readonly Style[] = [
   // The one to balance for: reads the cards, dithers, and still mostly makes good choices.
-  { name: 'human', reaction: 4.5, holdOut: 16, offer: 1, nerve: 0.45, usesAbilities: true, chooses: 'best' },
-  { name: 'hasty', reaction: 1, holdOut: 0, offer: 1, nerve: 0, usesAbilities: false, chooses: 'first' },
-  { name: 'cheap', reaction: 1.5, holdOut: 4, offer: 0.85, nerve: 0.4, usesAbilities: false, chooses: 'cheapest' },
-  { name: 'sensible', reaction: 1.5, holdOut: 11, offer: 1, nerve: 0.45, usesAbilities: true, chooses: 'best' },
-  { name: 'haggler', reaction: 1.2, holdOut: 11, offer: 0.75, nerve: 0.45, usesAbilities: true, chooses: 'best' },
+  { name: 'human', reaction: 4.5, holdOut: 16, offer: 1, reads: true, usesAbilities: true, chooses: 'best' },
+  { name: 'hasty', reaction: 1, holdOut: 0, offer: 1, reads: false, usesAbilities: false, chooses: 'first' },
+  { name: 'cheap', reaction: 1.5, holdOut: 4, offer: 0.85, reads: true, usesAbilities: false, chooses: 'cheapest' },
+  { name: 'sensible', reaction: 1.5, holdOut: 11, offer: 1, reads: true, usesAbilities: true, chooses: 'best' },
+  { name: 'haggler', reaction: 1.2, holdOut: 11, offer: 0.75, reads: true, usesAbilities: true, chooses: 'best' },
 ];
 
 /** What somebody takes the words to mean. */
 const MEANS: Record<Likely, number> = { high: 0.8, even: 0.5, low: 0.2 };
 const looks = (chance: number): number => (chance >= 1 ? 1 : chance <= 0 ? 0 : MEANS[likely(chance)]);
+
+/** Roughly what a good result is worth over a bad one, and a minute, in florins. */
+const WORTH = { result: 36, minute: START_MONEY / 20 };
+/** What finding another car costs, in minutes. */
+const ON_FOOT = 10;
+
+/** Minutes this seems to cost, taking the middle of whatever it says. */
+function middle({ minutes, money, onFoot }: Stake): number {
+  const halfway = ([least, most]: Range) => (least + most) / 2;
+  const riding = halfway(minutes) - halfway(money) / WORTH.minute;
+  return onFoot === 'surely' ? ON_FOOT : onFoot === 'maybe' ? (riding + ON_FOOT) / 2 : riding;
+}
+
+/** What an option looks like costing, in minutes, going by its button. */
+export function looksLike(run: Run, choice: number | null): number {
+  const stakes = stakesFor(run, choice);
+  if (!stakes) return 0;
+  const { first, well, badly } = stakes;
+  const chance = well && badly ? looks(oddsFor(run, choice).good) : well ? 1 : 0;
+  return first.minutes - first.money / WORTH.minute + (well ? chance * middle(well) : 0) + (badly ? (1 - chance) * middle(badly) : 0);
+}
 
 /** Rough minutes lost per encounter, which is what the stars are for. */
 const TROUBLE: Record<Stars, number> = { 1: 3.4, 2: 2.4, 3: 0.9 };
@@ -68,9 +91,6 @@ function chooseOffer(run: Run, style: Style, waited: number): Offer | null {
   const good = driver(best.driver).stars === 3 || worth(run, best) > run.journey.pay + 140 - 52;
   return good || waited >= style.holdOut ? best : null;
 }
-
-/** Roughly what a good result is worth over a bad one, and a minute, in florins. */
-const WORTH = { result: 36, minute: 4 };
 
 /** What a move looks like it's worth, going by what's on the button. */
 function gainFrom(run: Run, { move, costs }: Offered): number {
@@ -109,6 +129,8 @@ export interface Trace {
   cancellations: number;
   encounters: Record<string, number>;
   bands: Record<string, number>;
+  /** Which way, each time there was a choice. */
+  ways: number[];
 }
 
 export function play(run: Run, style: Style): Trace {
@@ -121,6 +143,7 @@ export function play(run: Run, style: Style): Trace {
     cancellations: 0,
     encounters: {},
     bands: {},
+    ways: [],
   };
   const step = 0.1;
   let think = 0;
@@ -133,9 +156,11 @@ export function play(run: Run, style: Style): Trace {
       case 'brief': {
         // Nobody likes owing anybody, but they'd like to be able to get home.
         for (const { to, amount } of [...(run.debts ?? [])]) if (run.money - amount >= 60) perform(run, { type: 'repay', to });
-        const [direct, detour] = run.journey.ways;
-        if (detour && direct && detour.minutes < direct.minutes + 1) perform(run, { type: 'way', way: 1 });
-        perform(run, { type: 'start' });
+        const [through, round] = run.journey.ways;
+        // Something quieter is worth a few minutes, up to a point.
+        const longer = through && round ? Math.round(round.minutes) - Math.round(through.minutes) : 0;
+        perform(run, { type: 'start', way: round && longer <= 3 ? 1 : 0 });
+        if (round) trace.ways.push(run.journey.way);
         trace.seconds += 5;
         think = style.reaction;
         waited = 0;
@@ -204,12 +229,9 @@ export function play(run: Run, style: Style): Trace {
           }
           trace.encounters[active.id] = (trace.encounters[active.id] ?? 0) + 1;
           trace.seconds += 6;
-          const first = looks(oddsFor(run, 0).good);
           const second = encounter(active.id).choices?.[1];
-          const other = looks(oddsFor(run, 1).good);
           const can = second !== undefined && canChoose(run, second) && !refusalOf(run, 1);
-          const choice = !can ? 0 : second.certain ? (first >= style.nerve ? 0 : 1) : other > first ? 1 : 0;
-          perform(run, { type: 'choose', choice });
+          perform(run, { type: 'choose', choice: can && style.reads && looksLike(run, 1) < looksLike(run, 0) ? 1 : 0 });
           break;
         }
         if (active.stage === 'result') {

@@ -134,8 +134,17 @@ export const CONDITION_ENCOUNTER_WEIGHT = 5;
  * has never had: the one they had longest ago, and the one they had last.
  */
 export const HEARD = { longAgo: 0.35, lately: 0.04 };
-/** A detour is offered when it's no more than this many times longer than ploughing through. */
-export const LONGEST_DETOUR = 1.7;
+/**
+ * When going round something is a real choice. It has to be at least `least` minutes longer, or it's simply
+ * better, and no more than `most`, or nobody would. In between it depends on who's driving: what's waiting
+ * on the way through costs a bad driver about that much, and a good one next to nothing.
+ */
+export const DETOUR = {
+  least: 1,
+  most: 6,
+  /** It has to miss at least this much of the trouble to count as going round. */
+  misses: 0.45,
+};
 
 export const RATING = {
   /** Minutes to spare that earn a third star. */
