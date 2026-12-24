@@ -3,8 +3,10 @@ import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { Burst } from '../fx/Burst.tsx';
+import { forBeingLeft } from '../game/perks.ts';
 import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
+import { Opens } from './Dossier.tsx';
 import { mins, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Conditions, Sheet, Speech, Stars, Toast, TopBar, Traits } from './parts.tsx';
@@ -28,6 +30,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
         <div className="driving">
           <Portrait id={d.id} mood={waiting ? 'calm' : ride.mood} className="portrait-big" />
           {waiting && <Burst of="yes" beside wait={0.1} once={`${run.seed} ${run.index} ${run.rode.length} ${d.id}`} />}
+          <Opens id={d.id} />
           <div className="driving-who">
             <h1>{d.name}</h1>
             <span className="fare">{money(ride.fare - ride.refunded)}</span>
@@ -50,6 +53,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
 export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
   const d = driver(ride.driver);
   const left = run.journey.deadline - run.clock;
+  const sorry = forBeingLeft(run.loadout);
   return (
     <>
       <MapStage run={run}>
@@ -57,13 +61,16 @@ export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
       </MapStage>
       <Sheet name="cancelled">
         <div className="scroll">
-          <Portrait id={d.id} mood="bad" className="portrait-big" />
-          <Burst of="gone" beside />
+          <div className="gone">
+            <Portrait id={d.id} mood="bad" className="portrait-big" />
+            <Burst of="gone" beside />
+            <Opens id={d.id} />
+          </div>
           <h1>{d.short} cancelled</h1>
           <p className="small">Reason given</p>
           <Speech className="speech-plain">{d.cancelReason}</Speech>
           <p className="lead">
-            You’ve got your {money(ride.fare)} back, and {mins(left)} left.
+            You’ve got your {money(ride.fare)} back, {sorry > 0 && `${money(sorry)} compensation `}and {mins(left)} left.
           </p>
         </div>
         <footer className="actions">

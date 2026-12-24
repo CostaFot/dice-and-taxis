@@ -4,18 +4,18 @@ import { Logo } from '../art/Logo.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
 import { appointment } from '../content/appointments.ts';
-import { DRIVERS, driver } from '../content/drivers.ts';
-import { PERK_LIST } from '../content/perks.ts';
+import { DRIVERS } from '../content/drivers.ts';
+import { PERK_LIST, perkAt } from '../content/perks.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { levelFor, perksOwed, type Save } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
-import type { DriverId, Run } from '../game/types.ts';
-import { ring } from '../sound/desk.ts';
+import type { Run } from '../game/types.ts';
 import { Boot } from './Boot.tsx';
 import { CityStage } from './CityStage.tsx';
 import { LevelCard } from './DayOver.tsx';
+import { Opens } from './Dossier.tsx';
 import { count, money, time } from './format.ts';
-import { Corner, Sheet, Speech, Stars, TraitLine } from './parts.tsx';
+import { Corner, Sheet } from './parts.tsx';
 import { Photo } from './Photo.tsx';
 import { game, useStore } from './store.ts';
 
@@ -33,13 +33,7 @@ function Profile({ save, run, onPhoto }: { save: Save; run: Run | null; onPhoto:
 }
 
 function People({ save }: { save: Save }) {
-  const [open, setOpen] = useState<DriverId | null>(null);
   const met = DRIVERS.filter((d) => save.met.includes(d.id));
-  const chosen = open && save.met.includes(open) ? driver(open) : null;
-  const tap = (id: DriverId) => {
-    if (open !== id) ring(id);
-    setOpen(open === id ? null : id);
-  };
   return (
     <section className="people">
       <h2>
@@ -48,9 +42,10 @@ function People({ save }: { save: Save }) {
       <div className="people-grid">
         {DRIVERS.map((d) =>
           save.met.includes(d.id) ? (
-            <button key={d.id} type="button" aria-pressed={open === d.id} aria-label={d.name} onClick={() => tap(d.id)}>
+            <span key={d.id} className="met">
               <Portrait id={d.id} />
-            </button>
+              <Opens id={d.id} />
+            </span>
           ) : (
             <span key={d.id} className="stranger" aria-hidden="true">
               ?
@@ -58,18 +53,6 @@ function People({ save }: { save: Save }) {
           ),
         )}
       </div>
-      {chosen && (
-        <article className="person">
-          <h3>
-            {chosen.name} <Stars n={chosen.stars} />
-          </h3>
-          <Speech className="speech-plain">{chosen.quote}</Speech>
-          {chosen.traits.map((id) => (
-            <TraitLine key={id} id={id} />
-          ))}
-          {save.known.includes(chosen.id) ? <TraitLine id={chosen.hidden} hidden /> : <p className="trait-line">Hiding something. Finish a ride to find out what.</p>}
-        </article>
-      )}
     </section>
   );
 }
@@ -81,18 +64,23 @@ function Perks({ save }: { save: Save }) {
     <section>
       <h2>Your perks</h2>
       <ul className="owned">
-        {owned.map((perk) => (
-          <li key={perk.id}>
-            <Picture name={perk.id} size={30} />
-            <span>
-              <strong>
-                {perk.name}
-                {perk.ranks > 1 && ` ×${save.perks[perk.id]}`}
-              </strong>
-              {perk.blurb}
-            </span>
-          </li>
-        ))}
+        {owned.map((perk) => {
+          const rank = save.perks[perk.id] ?? 0;
+          const { title, blurb } = perkAt(perk, rank);
+          return (
+            <li key={perk.id}>
+              <Picture name={perk.id} size={30} />
+              <span>
+                <strong>
+                  {perk.name}
+                  {perk.ranks > 1 && !title && ` ×${rank}`}
+                </strong>
+                {title && <em>{title}</em>}
+                {blurb}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

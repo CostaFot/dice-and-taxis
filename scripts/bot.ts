@@ -3,6 +3,7 @@ import { encounter } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, offerBy, priceOf, ready } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { knownTraits } from '../src/game/familiar.ts';
 import { type Likely, likely } from '../src/game/likely.ts';
 import { movesNow, type Offered } from '../src/game/powers.ts';
 import { canChoose, oddsFor, refusalOf } from '../src/game/ride.ts';
@@ -69,7 +70,7 @@ const TROUBLE: Record<Stars, number> = { 1: 3.4, 2: 2.4, 3: 0.9 };
 
 function worth(run: Run, offer: Offer): number {
   const d = driver(offer.driver);
-  const seen = run.known.includes(d.id) ? [...d.traits, d.hidden] : [...d.traits];
+  const seen = knownTraits(run, d);
   const drive = wayOf(run.journey).minutes * seen.reduce((all, id) => all * (TRAITS[id].drive ?? 1), 1);
   const spare =
     run.journey.deadline - run.clock - offer.away - drive - TROUBLE[d.stars] * run.journey.encounters;
@@ -228,9 +229,11 @@ export function play(run: Run, style: Style): Trace {
           }
           trace.encounters[active.id] = (trace.encounters[active.id] ?? 0) + 1;
           trace.seconds += 6;
-          const second = encounter(active.id).choices?.[1];
+          const [gamble, second] = encounter(active.id).choices ?? [];
           const can = second !== undefined && canChoose(run, second) && !refusalOf(run, 1);
-          perform(run, { type: 'choose', choice: can && style.reads && looksLike(run, 1) < looksLike(run, 0) ? 1 : 0 });
+          // Nobody can put up money they haven't got.
+          const must = gamble !== undefined && !canChoose(run, gamble);
+          perform(run, { type: 'choose', choice: must || (can && style.reads && looksLike(run, 1) < looksLike(run, 0)) ? 1 : 0 });
           break;
         }
         if (active.stage === 'result') {

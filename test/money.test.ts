@@ -175,13 +175,17 @@ describe('an offer', () => {
         there(run, offer, amount);
         const [result] = run.results;
         expect(result?.onTime).toBe(!late);
-        expect(run.money).toBe(guess.money);
+        // It's a second or two later than they said, which can be one less lot of being early.
+        const early = (result?.ledger ?? []).filter(({ kind }) => kind === 'early').reduce((sum, { amount: paid }) => sum + paid, 0);
+        const slip = guess.early - early;
+        expect([0, COIN]).toContain(slip);
+        expect(run.money).toBe(guess.money - slip);
         // The answer takes a second or two, and nothing else does.
         expect(result?.arrivedAt ?? 0).toBeGreaterThanOrEqual(guess.arrival);
         expect((result?.arrivedAt ?? 0) - guess.arrival).toBeLessThan(1);
         const lines = result?.ledger ?? [];
-        expect(lines.map((line) => line.kind)).toEqual(['fare', ...(late ? (guess.back > 0 ? ['refund'] : []) : ['pay'])]);
-        expect(lines.reduce((sum, line) => sum + line.amount, 0)).toBe(guess.change);
+        expect(lines.map((line) => line.kind)).toEqual(['fare', ...(late ? (guess.back > 0 ? ['refund'] : []) : ['pay', ...(early > 0 ? ['early'] : [])])]);
+        expect(lines.reduce((sum, line) => sum + line.amount, 0)).toBe(guess.change - slip);
       }
     }
   });
