@@ -519,7 +519,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   /* Barry Burst */
   { id: 'powerSurge', name: 'Power surge', blurb: 'Good rolls fill his Power. His hair goes mint at 5, and strawberry at 8.' },
   { id: 'hungry', name: 'Hungry', blurb: 'Bad rolls drain it. Under 2 Power, takes 2 off.' },
-  { id: 'overcharge', name: 'Overcharge', blurb: 'At 9 Power he can go Extremely Vanilla, for ƒ20.' },
+  { id: 'overcharge', name: 'Overcharge', blurb: 'Extremely Vanilla at 9 Power, for ƒ20.' },
 
   /* Clementine */
   { id: 'wishGranted', name: 'Wish granted', blurb: 'Once a ride, turns a bad result into the best.' },

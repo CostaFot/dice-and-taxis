@@ -41,7 +41,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
         )}
       </Ring>
       <span className="row-who">
-        <span className={d.name.length > 20 ? 'row-name row-name-long' : 'row-name'}>
+        <span className={d.name.length > 18 ? 'row-name row-name-long' : 'row-name'}>
           {d.name}
           <span className="row-stars" role="img" aria-label={`${d.stars} ${d.stars === 1 ? 'star' : 'stars'}`}>
             {Array.from({ length: d.stars }, (_, i) => (
