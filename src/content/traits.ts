@@ -247,7 +247,7 @@ const list: Trait[] = [
   },
   {
     id: 'sideEffects',
-    name: 'Side effects',
+    name: 'Side effects may vary',
     blurb: 'A third of bad results get mended. Animals can tell, and turn up twice as often.',
     weights: { animal: 2 },
     shrugs: {
@@ -266,7 +266,7 @@ const list: Trait[] = [
   {
     id: 'codeOfHonour',
     name: 'Code of honour',
-    blurb: 'The first disaster of a ride hits his shield. Takes 2 off finding the way and making money. It’s beneath him.',
+    blurb: 'The first disaster hits his shield. Takes 2 off finding the way, and making money. It’s beneath him.',
     mods: { route: -2, opportunity: -2 },
     saves: { text: 'Sir Pouncealot takes it on the shield. He tells the shield that it was very brave.', news: 'Shield “very brave”, says knight' },
   },

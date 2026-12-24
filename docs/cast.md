@@ -862,7 +862,7 @@ three lines each, and those stay as they are.
 
 *Blackadder.* Fantasy City. A hedge witch, which is to magic what a good plumber is to plumbing.
 
-- **In the data:** `hester` · Hedge witch · hiding Side effects.
+- **In the data:** `hester` · Hedge witch · hiding Side effects may vary.
 - **Sounds:** somebody who's been called out to look at another person's work, and is trying to be nice about it.
 - **Notices:** who did the last repair, and what they used. It's never what she'd have used.
 - **Gets wrong:** nothing, and then there are daisies. She doesn't bring them up until you do.
