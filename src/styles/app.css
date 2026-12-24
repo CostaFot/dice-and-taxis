@@ -875,7 +875,7 @@ strong {
   /* Tall enough for a joke first, then some map, then a bit more air. */
   grid-auto-rows: clamp(
     58px,
-    max(min(73px, (100cqh - 409px) / var(--slots) - 4px), (100cqh - 424px) / var(--slots) - 4px),
+    max(min(73px, (100cqh - 409px - var(--warning, 0px)) / var(--slots) - 4px), (100cqh - 424px - var(--warning, 0px)) / var(--slots) - 4px),
     58px + 72px / var(--slots)
   );
   gap: 4px;

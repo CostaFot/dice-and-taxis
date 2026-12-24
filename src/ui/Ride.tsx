@@ -50,12 +50,12 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
         <Conditions run={run}>
           <DebtBadges run={run} />
         </Conditions>
-        <Pursuit run={run} id={ride.driver} />
         <p className="going">
           <Icon name="pin" size={15} /> {ride.asking ? 'Not on the way to you yet' : waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
         </p>
         <Toast notice={run.notice} />
       </MapStage>
+      <Pursuit run={run} id={ride.driver} />
       <Sheet name={waiting ? 'pickup' : 'ride'}>
         <div className="driving">
           <Portrait id={d.id} mood={waiting ? 'calm' : ride.mood} forms={formsOf(run, ride).map(({ id }) => id)} className="portrait-big" />

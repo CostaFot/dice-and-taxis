@@ -526,12 +526,20 @@ async function inspector(page: Page): Promise<void> {
         await check(page, `${where}, brief`);
         const market = newRun({ ...day, chase });
         perform(market, { type: 'start' });
+        await open(page, market);
+        await check(page, `${where}, nobody picked`);
+        const places = `JSON.stringify([...document.querySelectorAll('.stage, .pursuit, .trip, .rows, .row-slot, .ability')].map((element) => { const { top, left, bottom, right } = element.getBoundingClientRect(); return [top, left, bottom, right].map(Math.round); }))`;
+        const before = await page.ask<string>(places);
+        await page.ask(`document.querySelector('.row:not(.row-empty)').click()`);
+        await sleep(400);
+        if ((await page.ask<string>(places)) !== before) report('moves when a driver’s tapped, with the inspector about', where);
         perform(market, { type: 'select', key: market.market.slots.find((offer) => offer)?.key ?? 0 });
         const driving = riding('norman', { ...day, chase });
         for (const [run, screen] of [[market, 'booking'], [driving, 'ride']] as const) {
           await open(page, run);
           await check(page, `${where}, ${screen}`);
-          for (const other of ['.me', '.badges', '.toast', '.going']) if (await page.ask<boolean>(touching('.pursuit', other))) report(`${other} is on top of the inspector`, `${where}, ${screen}`);
+          // On the shortest one there's no map for the first two to be on, so the strip cuts them off.
+          for (const other of [...(height > 600 ? ['.badges', '.me'] : []), '.toast', '.going', '.trip']) if (await page.ask<boolean>(touching('.pursuit > span', other))) report(`${other} is on top of the inspector`, `${where}, ${screen}`);
         }
         driving.chase = { ...chase, ended: 'caught' };
         meet(driving, 'inspector');

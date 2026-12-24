@@ -314,9 +314,9 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
         <Conditions run={run}>
           <DebtBadges run={run} />
         </Conditions>
-        <Pursuit run={run} id={selected?.driver} />
         <Toast notice={run.notice} />
       </MapStage>
+      <Pursuit run={run} id={selected?.driver} />
       <Sheet name="booking">
         <Countdown run={run} {...(selected ? notesFor(run, selected) : { spare: 'to book someone', late: 'late with most of them' })}>
           <h1>{appointment(journey.appointment).title}</h1>
