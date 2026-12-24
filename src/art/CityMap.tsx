@@ -1,6 +1,7 @@
 import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
+import { Layer } from '../fx/Layer.tsx';
 import { useOutside } from '../fx/outside.ts';
 import { alongRoute, CITY_BOUNDS, type City as CityPlan, cityOf, nodeAt, type Point, type Road, roadId, type RoadKind, stretches } from '../game/city.ts';
 import { keyOf, type Trouble, troubleOf, unkey } from '../game/trouble.ts';
@@ -493,7 +494,7 @@ export function CityMap({
           </g>
         </svg>
       )}
-      <canvas ref={under} />
+      <Layer ref={under} />
       <svg {...paper}>
         <g {...moves} ref={moving}>
           {routes}
@@ -503,7 +504,7 @@ export function CityMap({
           {place && <PinMarker place={place} k={1 / scale} />}
         </g>
       </svg>
-      <canvas ref={over} hidden />
+      <Layer ref={over} hidden />
     </div>
   );
 }
