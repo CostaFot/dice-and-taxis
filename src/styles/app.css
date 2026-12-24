@@ -1049,6 +1049,17 @@ strong {
   vertical-align: -1px;
 }
 
+/* Hester Bramblewick, on the narrowest phone, when she'd be ten minutes early. */
+@media (max-width: 374px) {
+  .row-name-long:has(.row-only) {
+    font-size: 17px;
+  }
+
+  .row-name-long .row-only {
+    margin-left: 4px;
+  }
+}
+
 .row-stars {
   display: inline-flex;
   margin-left: 5px;
