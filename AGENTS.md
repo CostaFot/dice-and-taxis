@@ -221,7 +221,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   that's always at work, and nobody's told about it until they've done enough journeys. Keep it to about
   2, on something their other traits don't help with, and keep it to a few drivers.
 - **A trait:** its id in `TraitId`, an entry in `traits.ts` and somebody who has it. If two of them don't fit
-  on one line of the list next to a question mark, give the longer one a `short`. All of a driver's
+  on one line of the list next to “Hidden”, give the longer one a `short`. All of a driver's
   descriptions have to fit on four lines of the panel at 360 wide. If it's what somebody good at a city's
   conditions would have, it goes in `good-at.ts`. What it does is a
   mixture of `Effects` (`types.ts`), and the comments there say what each of them is. Something that

@@ -501,7 +501,7 @@ export interface Effects {
 export interface Trait extends Effects {
   id: TraitId;
   name: string;
-  /** For the list of drivers, where two of these and a question mark go on one line. */
+  /** For the list of drivers, where two of these and “Hidden” go on one line. */
   short?: string;
   /** What it does to you, in the player's terms. All of a driver's have to fit on four lines. */
   blurb: string;

@@ -139,6 +139,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'calmPresence',
     name: 'Calm presence',
+    short: 'Calm',
     blurb: 'Half as many arguments, and adds 3 to those. Adds 2 to conversations.',
     weights: { conflict: 0.5 },
     mods: { conflict: 3, conversation: 2 },
