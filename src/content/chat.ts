@@ -75,7 +75,7 @@ export const CHAT: readonly Chat[] = [
 
   ...by('bernadette', [
     toYou('cards', 'Do you play cards, my child? Do you play them badly?'),
-    toYou('ten', 'I’m counting to ten, dear. It isn’t about you. Six.'),
+    toYou('ten', 'I’m counting to ten, my child. It isn’t about you. Six.'),
     toYou('again', 'You came back, my child. I had money on that.', { when: ['again'] }),
     picked('gamble', 'That was a gamble, my child. I’d have doubled it.', { chose: 'risked' }),
     picked('that-word', 'We don’t say that word, my child. I said it for both of us.', { chose: 'risked', went: 'bad' }),
@@ -97,7 +97,7 @@ export const CHAT: readonly Chat[] = [
     picked('gravy', 'You took your time. That’s how you do a gravy.', { chose: 'safe', went: 'bad' }),
     picked('paid', 'It’s only money. You can’t dip it in anything.', { chose: 'paid' }),
     onTheWay('market', 'Market day. I’ll need both windows down.', { needs: ['market'] }),
-    onTheWay('early', 'We’re early. You know what that is? That’s elevenses.', { when: ['early'] }),
+    onTheWay('early', 'We’re early. That’s a gap. You can get a pie in that.', { when: ['early'] }),
     onTheWay('late', 'We’re late. I’ve put the lid back on. That’s how late.', { when: ['late'] }),
     justThem('favourite', 'I don’t have a favourite pie. They’d hear.'),
   ]),
@@ -135,7 +135,7 @@ export const CHAT: readonly Chat[] = [
 
   // He's reading it off a card.
   ...by('steve', [
-    toYou('weekend', 'How was your weekend? I’ll be checking. I mean, how was it?'),
+    toYou('weekend', 'How was your weekend? I’ll check. I mean, how was it?'),
     toYou('mint', 'I’d offer you a mint. It’s evidence. It’s a mint. Help yourself.'),
     toYou('again', 'We meet again. By chance. Like last time. I’ve got the times.', { when: ['again'] }),
     picked('backup', 'Bold. I’d have called for backup. I mean my wife.', { chose: 'risked' }),
@@ -143,7 +143,7 @@ export const CHAT: readonly Chat[] = [
     picked('court', 'A sensible choice. I’d say so in court. At the tennis.', { chose: 'safe' }),
     picked('paid', 'Money changed hands. I saw nothing. I’ve written it all down.', { chose: 'paid' }),
     onTheWay('golden', 'The sun’s out. I’m going to say ‘phew’. Phew.', { needs: ['golden'] }),
-    onTheWay('late', 'We’re running late, as civilians do.', { when: ['late'] }),
+    onTheWay('late', 'We’re late. I’d radio ahead. If I had a radio. Ignore the radio.', { when: ['late'] }),
     onTheWay('night', 'Evening. That’s when I relax, by sitting in a parked car.', { when: ['night'] }),
     justThem('fishing', 'I’ve got a hobby. It’s fishing. I’ve got the leaflet.'),
   ]),
@@ -210,7 +210,7 @@ export const CHAT: readonly Chat[] = [
     picked('beta', 'You chose what I would choose. Are you also in beta?', { chose: 'safe' }),
     picked('paid', 'Payment noted. So money does solve it. Updating everything.', { chose: 'paid' }),
     picked('shouted', 'You raised your voice. I have raised the heating. We are even.', { chose: 'shouted' }),
-    onTheWay('rain', 'It is raining. I brake for water. This may take some time.', { needs: ['rain', 'paidRain', 'acidRain'] }),
+    onTheWay('rain', 'It is raining. I had counted the drops. Now there are more.', { needs: ['rain', 'paidRain', 'acidRain'] }),
     onTheWay('night', 'It is dark. I have turned your brightness down.', { when: ['night'] }),
     onTheWay('early', 'We are early. I do not have a screen for this.', { when: ['early'] }),
     justThem('car-parks', 'I dream in car parks. They are all full. I am so proud.'),
@@ -221,7 +221,7 @@ export const CHAT: readonly Chat[] = [
     toYou('age', 'You may ask how old I am. You may sit down first.'),
     toYou('again', 'You returned. People generally say that they will.', { when: ['again'] }),
     picked('bold', 'How bold. I knew somebody like you. Briefly.', { chose: 'risked' }),
-    picked('plague', 'One learns. I’ve been learning since the plague. One of them.', { chose: 'risked', went: 'bad' }),
+    picked('new-one', 'A new mistake. One so rarely gets a new one.', { chose: 'risked', went: 'bad' }),
     picked('prudence', 'Prudence. It’s how one gets to my age. That, and one other thing.', { chose: 'safe' }),
     picked('paid', 'You paid at once. I’ve a debt from 1612 that I’m letting ripen.', { chose: 'paid' }),
     picked('tipped', 'More than I asked for. I shall remember it for centuries.', { when: ['tipped'] }),
@@ -422,7 +422,7 @@ export const CHAT: readonly Chat[] = [
   // You're one of hers now. There's no form.
   ...by('roxie', [
     toYou('water', 'When did you last drink water? Don’t you lie to me.'),
-    toYou('wet-wipe', 'There’s a wet wipe behind your head. You’ll need it. Don’t ask.'),
+    toYou('hat', 'If you’re going to be sick, use the hat. It was my ex’s.'),
     toYou('again', 'You again. You never said you got home. I was up till two.', { when: ['again'] }),
     toYou('let-down', 'Who left you on the bloody pavement? What do they drive?', { when: ['letDown'] }),
     picked('proud', 'That was bloody stupid. I’m so proud I could cry. I won’t.', { chose: 'risked' }),
@@ -497,7 +497,7 @@ export const CHAT: readonly Chat[] = [
 
   ...by('jiyoon', [
     toYou('sitting', 'You’re very good at sitting. No notes.'),
-    toYou('tutorial', 'Don’t touch anything till the tutorial’s over. It’s never over.'),
+    toYou('stuck', 'You’ve not moved since we set off. Are you stuck?'),
     toYou('again', 'You respawned. Same seat. Nice.', { when: ['again'] }),
     picked('unread', 'You pressed it without reading it. That’s how I play.', { chose: 'risked' }),
     picked('walk-it-off', 'We took damage there. Walk it off. You’re sitting. Sit it off.', { chose: 'risked', went: 'bad' }),
@@ -516,7 +516,7 @@ export const CHAT: readonly Chat[] = [
     toYou('knee', 'You’re in the thumbnail. Only your knee. The knee’s doing great.'),
     toYou('again', 'You’re BACK! The chat went mad! It said ‘who?’', { when: ['again'] }),
     picked('content', 'Did you do that for the content? You did that for the content.', { chose: 'risked' }),
-    picked('prank', 'Guys, we’re going to say that was a prank.', { chose: 'risked', went: 'bad' }),
+    picked('clip', 'Guys. Nobody clip that. Somebody clip that.', { chose: 'risked', went: 'bad' }),
     picked('mature', 'That was so mature. I’ve had to put music under it.', { chose: 'safe' }),
     picked('paid', 'Guys, they PAID. I thought you just filmed it and left.', { chose: 'paid' }),
     onTheWay('golden', 'Golden hour, guys. This is my whole wage.', { needs: ['golden'] }),
@@ -530,7 +530,7 @@ export const CHAT: readonly Chat[] = [
     toYou('looked-up', 'I’ve looked you up, dear. There’s nothing. That’s the worry.'),
     toYou('again', 'Twice, dear? There’s no such thing as twice.', { when: ['again'] }),
     picked('trust', 'You didn’t trust the safe one, dear. Who’s been teaching you?', { chose: 'risked' }),
-    picked('shoes', 'That was too easy, dear. Check your shoes.', { chose: 'risked', went: 'good' }),
+    picked('let-us', 'They let us have that one, dear. Ask yourself what for.', { chose: 'risked', went: 'good' }),
     picked('wanted', 'That’s the one they wanted you to pick, dear. So did I. Odd.', { chose: 'safe' }),
     picked('coins', 'You paid cash, dear. Good. Coins can’t hear.', { chose: 'paid' }),
     onTheWay('pigeons', 'A convention, dear. They’ve got LANYARDS.', { needs: ['pigeons'] }),
@@ -544,7 +544,7 @@ export const CHAT: readonly Chat[] = [
   ...by('mortimer', [
     toYou('lively', 'You’re very lively. Don’t worry. I’m quite used to it now.'),
     toYou('warm', 'Are you warm enough? I never know what to set it to.'),
-    toYou('again', 'You’re back! They don’t, as a rule.', { when: ['again'] }),
+    toYou('again', 'You’re back! I’ve never had to say that before.', { when: ['again'] }),
     picked('oak', 'Splendid nerve. May I ask, do you prefer oak?', { chose: 'risked' }),
     picked('date', 'You got away with it! Good for you. I’ll rub out the date.', { chose: 'risked', went: 'good' }),
     picked('careful', 'Very careful. You’ll put me out of business.', { chose: 'safe' }),
@@ -582,8 +582,8 @@ export const CHAT: readonly Chat[] = [
     picked('buttons', 'You paid them in buttons. They were very pleased.', { chose: 'paid' }),
     onTheWay('snow', 'Somebody’s put a clean sheet on.', { needs: ['snow'] }),
     onTheWay('night', 'It’s dark. Oh, good. It matches.', { when: ['night'] }),
-    onTheWay('late', 'Late for what? I’ve not got any trousers on there, either.', { when: ['late'] }),
-    justThem('sheep', 'I counted the sheep. They counted me. We agreed to differ.'),
+    onTheWay('late', 'Are we late? It’s all right. The clock’s a fish.', { when: ['late'] }),
+    justThem('woke-up', 'I woke up once. It was very noisy, and nobody could fly.'),
   ]),
 
   // This is all being written down.
@@ -706,7 +706,7 @@ export const CHAT: readonly Chat[] = [
     picked('change', 'You paid. I’d already got your change.', { chose: 'paid' }),
     onTheWay('late', 'We’re late. I’ve been, and said sorry for you.', { when: ['late'] }),
     onTheWay('snow', 'I’ve caught most of it. It’s in the boot.', { needs: ['snow'] }),
-    onTheWay('pigeons', 'They’re a nice crowd. One of them’s nearly finished a coo.', { needs: ['pigeons'] }),
+    onTheWay('pigeons', 'Lovely lot. I’ve learned all their names. I’ve met the mums.', { needs: ['pigeons'] }),
     justThem('kettle', 'I boiled a kettle once. I grew up waiting for it.'),
   ]),
 
@@ -819,7 +819,7 @@ export const CHAT: readonly Chat[] = [
   ]),
 
   ...by('gearshift', [
-    toYou('form', 'Are you comfortable? There’s a form. ‘Yes’ is the short one.'),
+    toYou('hazards', 'If you thank me, my hazard lights come on. I can’t help it.'),
     toYou('hand', 'If you’re nervous, you may hold my hand. It’s the gearstick.'),
     toYou('again', 'You returned! I’ve kept your seat belt at your length.', { when: ['again'] }),
     toYou('let-down', 'I’m sorry you were left. I’d have waited. I’m good at it.', { when: ['letDown'] }),
