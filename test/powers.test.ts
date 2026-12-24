@@ -145,6 +145,28 @@ describe('a meter', () => {
   });
 });
 
+describe('Hexa’s sulk', () => {
+  it('comes after the first stop, and a deal or an ear rub gets rid of all of it', () => {
+    const run = riding('hexa');
+    const ride = rideOf(run);
+    expect(stateOf(run, ride)?.id).toBe('purring');
+    past(run, GOOD);
+    expect(gaugeOf(run, ride)).toBe(2);
+    expect(stateOf(run, ride)?.id).toBe('sulking');
+    for (const id of POWERS.hexa?.moves ?? []) expect(MOVES[id].meter, id).toBe(-(POWERS.hexa?.meter?.most ?? 0));
+  });
+
+  it('carries on in a ride from when there was room for 3', () => {
+    const run = riding('hexa');
+    const ride = rideOf(run);
+    ride.gauge = 3;
+    expect(gaugeOf(run, ride)).toBe(2);
+    expect(stateOf(run, ride)?.id).toBe('sulking');
+    perform(run, { type: 'move', move: 'earRub' });
+    expect(gaugeOf(run, ride)).toBe(0);
+  });
+});
+
 describe('a move', () => {
   it('says what it costs, and costs that', () => {
     move('roast', { price: 5, minutes: 2, meter: 3, bill: { money: 10, label: 'Gravy' } });
