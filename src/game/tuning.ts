@@ -16,9 +16,11 @@ export const STEP = 0.1;
 export const JOURNEYS = 5;
 /** Missing this many appointments ends the day. */
 export const LIVES = 2;
-export const START_MONEY = 40;
+export const START_MONEY = 80;
+/** And this much more for each rank of the rainy day fund. */
+export const SAVINGS = 10;
 /** Nobody will drive you anywhere for less than this. */
-export const CHEAPEST_RIDE = 5;
+export const CHEAPEST_RIDE = 10;
 
 /** Minutes to drive 100 units of map. */
 export const PACE = 2.3;
@@ -37,21 +39,21 @@ export interface Tier {
 }
 
 export const TIERS: readonly [Tier, Tier, Tier, Tier, Tier] = [
-  { distance: [380, 720], slack: 20, pay: 18, surge: 1, encounters: 2, due: 9 * 60 + 40, night: false },
-  { distance: [380, 800], slack: 18, pay: 21, surge: 1.05, encounters: 2, due: 12 * 60 + 15, night: false },
-  { distance: [700, 1100], slack: 16.5, pay: 28, surge: 1.1, encounters: 3, due: 15 * 60 + 30, night: false },
-  { distance: [650, 1100], slack: 14, pay: 34, surge: 1.2, encounters: 3, due: 18 * 60 + 45, night: true },
-  { distance: [800, 1260], slack: 12, pay: 45, surge: 1.3, encounters: 3, due: 21 * 60 + 30, night: true },
+  { distance: [380, 720], slack: 20, pay: 35, surge: 1, encounters: 2, due: 9 * 60 + 40, night: false },
+  { distance: [380, 800], slack: 18, pay: 40, surge: 1.05, encounters: 2, due: 12 * 60 + 15, night: false },
+  { distance: [700, 1100], slack: 16.5, pay: 55, surge: 1.1, encounters: 3, due: 15 * 60 + 30, night: false },
+  { distance: [650, 1100], slack: 14, pay: 70, surge: 1.2, encounters: 3, due: 18 * 60 + 45, night: true },
+  { distance: [800, 1260], slack: 12, pay: 90, surge: 1.3, encounters: 3, due: 21 * 60 + 30, night: true },
 ];
 
 export const FARE = {
-  flat: 5,
-  perMinute: 0.85,
+  flat: 10,
+  perMinute: 1.7,
   stars: { 1: 0.75, 2: 1, 3: 1.4 } satisfies Record<Stars, number>,
   /** Each asking price is nudged by up to this much either way. */
   spread: 0.12,
   /** Nobody asks for less than this, whatever they're driving. */
-  least: 5,
+  least: 10,
 };
 
 export const MARKET = {
@@ -72,9 +74,9 @@ export const MARKET = {
   wave: [30, 42],
   /** Map distance a driver starts from you. */
   distance: [90, 330],
-  refreshCost: 3,
+  refreshCost: 5,
   /** Each refresh in the same trip costs this much more. */
-  refreshStep: 2,
+  refreshStep: 5,
   /** Drivers to leave out before they can come back. */
   memory: 4,
 } as const;
@@ -170,7 +172,7 @@ export const SCORE = {
   onTime: 100,
   star: 25,
   spareMinute: 3,
-  florin: 1,
+  florin: 0.5,
   complete: 250,
   /** For turning up at all. */
   tried: 60,

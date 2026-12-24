@@ -4,6 +4,7 @@ import { DRIVERS, driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
 import { findRoute, junctionsWithin, nodeAt } from './city.ts';
+import { COIN, toFive } from './money.ts';
 import { atFirst, formsAtFirst } from './powers.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
 import { cityFor, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
@@ -67,7 +68,7 @@ function askingPrice(run: Run, d: Driver): number {
   const going = FARE.flat + FARE.perMinute * wayOf(run.journey).minutes;
   const nudge = between(run, 1 - FARE.spread, 1 + FARE.spread);
   const rate = traitsOf(d).reduce((all, { price = 1, nightPrice = 1 }) => all * price * (run.journey.night ? nightPrice : 1), d.price);
-  return Math.max(FARE.least, Math.round(going * FARE.stars[d.stars] * rate * run.journey.surge * local * nudge));
+  return Math.max(FARE.least, toFive(going * FARE.stars[d.stars] * rate * run.journey.surge * local * nudge));
 }
 
 function addDriver(run: Run, slot: number): void {
@@ -141,7 +142,7 @@ export const offerBy = (run: Run, key: number | null): Offer | null =>
 
 /** What they want, after a voucher. */
 export const priceOf = (offer: Offer): number =>
-  offer.voucher ? Math.max(1, Math.round(offer.ask * (1 - BID.voucher))) : offer.ask;
+  offer.voucher ? Math.max(COIN, toFive(offer.ask * (1 - BID.voucher))) : offer.ask;
 
 export const highestBid = (run: Run, offer: Offer): number => Math.min(run.money, offer.ask * 2);
 
@@ -176,13 +177,13 @@ export function select(run: Run, key: number): void {
 export function setBid(run: Run, amount: number): void {
   const offer = offerBy(run, run.market.selected);
   if (!offer || run.market.bid) return;
-  run.market.amount = clamp(Math.round(amount), 1, Math.max(1, highestBid(run, offer)));
+  run.market.amount = clamp(toFive(amount), COIN, Math.max(COIN, highestBid(run, offer)));
 }
 
 export function makeOffer(run: Run): void {
   const { market } = run;
   const offer = offerBy(run, market.selected);
-  if (!offer || market.bid || offer.patience <= 0 || market.amount > run.money || market.amount < 1) return;
+  if (!offer || market.bid || offer.patience <= 0 || market.amount > run.money || market.amount < COIN) return;
   // You can't send an offer without a signal.
   run.paused = 0;
   offer.says = null;
@@ -194,9 +195,20 @@ export function makeOffer(run: Run): void {
   };
 }
 
+/** Everything else waits while somebody makes their mind up. Says so, for anyone who presses it anyway. */
+function thinking(run: Run): boolean {
+  const offer = offerBy(run, run.market.bid?.key ?? null);
+  if (offer) notify(run, `${driver(offer.driver).short}’s still thinking.`);
+  return offer !== null;
+}
+
 export function refresh(run: Run): void {
   const cost = refreshCost(run);
-  if (run.market.bid || run.money < cost) return;
+  if (thinking(run)) return;
+  if (run.money < cost) {
+    notify(run, `That’s ƒ${cost}. You’ve got ƒ${run.money}.`, 'bad');
+    return;
+  }
   pay(run, 'Refreshing the app', -cost);
   run.market.refreshes += 1;
   replaceEveryone(run);
@@ -205,7 +217,7 @@ export function refresh(run: Run): void {
 
 function book(run: Run, offer: Offer, amount: number): void {
   const d = driver(offer.driver);
-  pay(run, `Fare, ${d.short}`, -amount);
+  pay(run, `Fare, ${d.short}`, -amount, 'fare');
   if (!run.met.includes(d.id)) run.met.push(d.id);
   run.rode.push(d.id);
   run.market.recent = [...run.market.recent, d.id].slice(-MARKET.memory);
@@ -266,12 +278,27 @@ function answer(run: Run): void {
 export const ready = (run: Run, id: AbilityId): boolean =>
   run.loadout.abilities.includes(id) && (run.cooldowns[id] ?? 0) <= 0;
 
+/** Whether it's doing something at the moment. */
+export const inUse = (run: Run, id: AbilityId): boolean =>
+  (id === 'sobStory' && run.sobStory) || (id === 'airplane' && run.paused > 0);
+
+/** Minutes from using it to using it again. */
+export const cooldownOf = (run: Run, id: AbilityId): number => ABILITIES[id].cooldown * run.loadout.cooldownScale;
+
 export function startCooldown(run: Run, id: AbilityId): void {
-  run.cooldowns[id] = ABILITIES[id].cooldown * run.loadout.cooldownScale;
+  run.cooldowns[id] = cooldownOf(run, id);
 }
 
 export function useBookingAbility(run: Run, id: AbilityId): void {
-  if (!ready(run, id) || run.market.bid) return;
+  if (!run.loadout.abilities.includes(id) || thinking(run)) return;
+  if (inUse(run, id)) {
+    notify(run, id === 'airplane' ? 'The clock’s already stopped.' : 'They’ve heard. It’s for your next offer.');
+    return;
+  }
+  if (!ready(run, id)) {
+    notify(run, `${ABILITIES[id].name}’s back in ${Math.ceil(run.cooldowns[id] ?? 0)} min.`);
+    return;
+  }
   const offer = offerBy(run, run.market.selected);
   if (ABILITIES[id].needsDriver && !offer) {
     notify(run, 'Choose a driver first.');
@@ -279,7 +306,6 @@ export function useBookingAbility(run: Run, id: AbilityId): void {
   }
   switch (id) {
     case 'sobStory':
-      if (run.sobStory) return;
       run.sobStory = true;
       notify(run, 'You’ve told everyone about your knee.', 'good');
       break;

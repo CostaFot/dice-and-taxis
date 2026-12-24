@@ -794,6 +794,8 @@ export interface Ability {
   /** For the button, where the name doesn't fit. */
   short?: string;
   blurb: string;
+  /** The same in a few words, for the list next to the button. */
+  does: string;
   /** Game minutes. */
   cooldown: number;
   usedIn: 'booking' | 'encounter';
@@ -1006,7 +1008,7 @@ export interface ActiveEncounter {
   /** Something a trait did on top of the outcome. */
   aside: string | null;
   /** Money that comes or goes on top of the outcome's. */
-  extras?: LedgerLine[];
+  extras?: Due[];
   /** How it went in the end, once a trait's had its say. */
   went?: Band | null;
   /** Thrown before the player chose, by somebody who's seen it already. */
@@ -1046,14 +1048,22 @@ export interface Ride {
   moves?: MoveId[];
   boosts?: { move: MoveId; rolls: number; effects: Effects; form?: FormId }[];
   /** Due on arrival. */
-  bills?: LedgerLine[];
+  bills?: Due[];
   /** They won't set off until they've had an answer. */
   asking?: boolean;
 }
 
-export interface LedgerLine {
+/** What a line on the receipt is for, which is also the order they're printed in. */
+export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay';
+
+/** Money on its way in or out, before it's happened. */
+export interface Due {
   label: string;
   amount: number;
+}
+
+export interface LedgerLine extends Due {
+  kind: LedgerKind;
 }
 
 export interface Highlight {
@@ -1117,7 +1127,8 @@ export type Phase =
   | 'over';
 
 export interface Run {
-  version: 1;
+  /** 1 was from before everything went in fives, when a florin bought twice as much. */
+  version: 2;
   /** Missing from days that started when there was only one. */
   city?: CityId;
   seed: number;

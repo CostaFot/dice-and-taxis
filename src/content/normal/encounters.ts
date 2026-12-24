@@ -12,7 +12,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     setup: 'The sun’s out, so the café has put its tables out. They’re in the road. A waiter hands you a menu.',
     choices: [
       { label: 'Drive between the tables' },
-      { label: 'Order something', cost: 4, costLabel: 'A small coffee', certain: { text: 'It’s a very small coffee. They move the table for you afterwards.', news: 'Taxi stops for very small coffee', minutes: 1 } },
+      { label: 'Order something', cost: 10, costLabel: 'A small coffee', certain: { text: 'It’s a very small coffee. They move the table for you afterwards.', news: 'Taxi stops for very small coffee', minutes: 1 } },
     ],
     outcomes: {
       disaster: { text: 'You’ve got a tablecloth, a candle and a couple on their second date. It’s going well. They’d like to stay.', news: 'Second date continues on taxi', minutes: 10 },
@@ -30,7 +30,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
         trait: 'celebrityHunter',
         choice: 0,
         good: true,
-        outcome: { text: 'Table six is somebody off the telly, with somebody else. Gloria sells it before the bill comes.', news: 'Table six not alone', minutes: 2, money: 18, label: 'Photo sales' },
+        outcome: { text: 'Table six is somebody off the telly, with somebody else. Gloria sells it before the bill comes.', news: 'Table six not alone', minutes: 2, money: 35, label: 'Photo sales' },
       },
     ],
   },
@@ -226,13 +226,13 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A man leans in through the window with a marrow. It’s his last one. He’d like to go home.',
     choices: [
       { label: 'Haggle' },
-      { label: 'Buy the marrow', cost: 6, costLabel: 'A marrow', certain: { text: 'It’s a good marrow. You put its seatbelt on.', news: 'Marrow buckled up' } },
+      { label: 'Buy the marrow', cost: 10, costLabel: 'A marrow', certain: { text: 'It’s a good marrow. You put its seatbelt on.', news: 'Marrow buckled up' } },
     ],
     outcomes: {
       disaster: { text: 'He’s talked you into the stall. It’s yours. People want carrots.', news: 'Passenger now runs vegetable stall', minutes: 10 },
       rough: { text: 'He says you’re robbing him. A crowd gathers. They all take turns to hold the marrow.', news: 'Crowd holds marrow', minutes: 5 },
-      fine: { text: 'He pays you to take it. You don’t ask what’s wrong with it.', news: 'Man pays to be rid of marrow', money: 6, label: 'A marrow' },
-      brilliant: { text: 'You get the marrow. The next stall buys it for a competition. It comes second.', news: 'Marrow comes second', money: 20, label: 'A marrow' },
+      fine: { text: 'He pays you to take it. You don’t ask what’s wrong with it.', news: 'Man pays to be rid of marrow', money: 10, label: 'A marrow' },
+      brilliant: { text: 'You get the marrow. The next stall buys it for a competition. It comes second.', news: 'Marrow comes second', money: 40, label: 'A marrow' },
     },
     specials: [
       {
@@ -244,7 +244,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
         trait: 'connected',
         choice: 0,
         good: true,
-        outcome: { text: 'It’s Gary’s uncle. He says it isn’t. You get the marrow and a bit for your trouble.', news: 'Man isn’t driver’s uncle, he says', minutes: 1, money: 16, label: 'Not an uncle' },
+        outcome: { text: 'It’s Gary’s uncle. He says it isn’t. You get the marrow and a bit for your trouble.', news: 'Man isn’t driver’s uncle, he says', minutes: 1, money: 30, label: 'Not an uncle' },
       },
     ],
   },
@@ -276,7 +276,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
         trait: 'celebrityHunter',
         choice: 0,
         good: true,
-        outcome: { text: 'Gloria gets the mayor asleep, dribbling on a treaty. She sells it to him.', news: 'Mayor buys photo of mayor', minutes: 2, money: 20, label: 'Photo sales' },
+        outcome: { text: 'Gloria gets the mayor asleep, dribbling on a treaty. She sells it to him.', news: 'Mayor buys photo of mayor', minutes: 2, money: 40, label: 'Photo sales' },
       },
     ],
   },
@@ -335,7 +335,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'onCall',
         good: true,
-        outcome: { text: 'Dr Voss does eleven knees without getting out. The race pays her, and she pays you for holding them.', news: 'Eleven knees done from taxi', minutes: 3, money: 14, label: 'Assisting fee' },
+        outcome: { text: 'Dr Voss does eleven knees without getting out. The race pays her, and she pays you for holding them.', news: 'Eleven knees done from taxi', minutes: 3, money: 30, label: 'Assisting fee' },
       },
     ],
   },

@@ -58,7 +58,7 @@ function write(key: string, value: unknown): void {
 
 /** A day saved by an older version can mention things that have gone. Looking them up throws, and the day is dropped. */
 function playable(run: Run): boolean {
-  if (run.version !== 1 || run.phase === 'over') return false;
+  if (run.version !== 2 || run.phase === 'over') return false;
   appointment(run.journey.appointment);
   // The streets have been moved about since some days started.
   const routes = [...run.journey.ways.map((way) => way.route), ...(run.ride ? [run.ride.route, run.ride.pickup.route] : []), ...run.market.slots.flatMap((offer) => (offer ? [[offer.node]] : []))];

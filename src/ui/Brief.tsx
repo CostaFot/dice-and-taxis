@@ -4,6 +4,7 @@ import { CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { nodeAt } from '../game/city.ts';
+import { timeLeft } from '../game/time.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
 import { money, time } from './format.ts';
@@ -16,7 +17,6 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
   const { journey } = run;
   const going = appointment(journey.appointment);
   const { district } = nodeAt(journey.to);
-  const window = Math.round(journey.deadline - journey.startsAt);
   const way = journey.ways[journey.way] ?? journey.ways[0];
   return (
     <>
@@ -39,15 +39,15 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
               <dd>{time(journey.deadline)}</dd>
             </div>
             <div>
-              <dt>You’ve got</dt>
-              <dd>{window} min</dd>
+              <dt>Time to book</dt>
+              <dd>{Math.max(0, Math.floor(timeLeft(run).spare))} min</dd>
             </div>
             <div>
-              <dt>The ride</dt>
+              <dt>Ride, about</dt>
               <dd>{Math.round(way?.minutes ?? 0)} min</dd>
             </div>
             <div>
-              <dt>Pays</dt>
+              <dt>Pays if on time</dt>
               <dd>{money(journey.pay)}</dd>
             </div>
           </dl>
