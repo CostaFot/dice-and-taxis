@@ -200,6 +200,9 @@ either.
 - **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
+- **The home screen starts with which day it is,** from 24 December 2026, because the days matter now that
+  somebody's counting them. It's the day you're on and not how many you've finished, the same as the number on
+  that evening's papers. It never hints at when the inspector's coming.
 - **On a big screen it sits on plain asphalt grey.** It was maroon for an hour, and that much of any
   colour is too much.
 
@@ -625,6 +628,12 @@ way. Four more do.
 - **None of them is the one to have.** On its own, all three ranks of the first three get a new player to
   the end of about one more day in ten. Leaving three minutes earlier is still worth twice that. The
   letter hardly helps with finishing. You just lose with more money.
+
+**On the home screen they're in three groups:** permanent bonuses, abilities and special perks. MikeFot asked for
+that, and for it to stay one list with nothing to open and rows no taller than they were. Special perks are the
+ones with names for their ranks and whatever beats the inspector. No shame sits with the abilities, because it's
+no use without one, and hasn't got the label that says there's a button for it. The groups are only for looking
+at: picking a perk and what it does are the same as before.
 
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
