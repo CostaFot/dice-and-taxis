@@ -204,7 +204,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
-  `report.css` the driver report,
+  `report.css` the driver report, `buttons.css` the edge round anything you can press,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
@@ -395,6 +395,9 @@ depends on what the game is called.
 - **Outlines in the drawings are `INK`**, which is maroon and not black. Drivers' `car` and `dice`
   have to stay hex, because the dice work out their own pips from them.
 - **`--press` is the one thing to press** on a screen. Nothing else that looks like a button gets it.
+- **Everything you can press has an edge,** thicker along the bottom, and goes down when it's pressed. Nothing else gets
+  one. It's all in `buttons.css`: put anything new in the list at the top, and leave the edge out of its own styles.
+  It's drawn outside the button, so leave 3px under it. Pictures and underlined words are the exceptions.
 
 ## Writing
 

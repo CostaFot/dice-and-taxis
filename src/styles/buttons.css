@@ -24,7 +24,7 @@
 .badge > span,
 .badge-trait .trait,
 .dossier-shut span,
-.opens-tab,
+.opens > .opens-tab,
 .pursuit > span,
 .top > button:not(.me)::before,
 .mute::before {
@@ -40,7 +40,7 @@
 .log-open span,
 .badge > span,
 .dossier-shut span,
-.opens-tab,
+.opens > .opens-tab,
 .top > button:not(.me)::before,
 .mute::before {
   --deep: 2px;
@@ -83,6 +83,11 @@
 .photo-tabs .picked,
 .picked > .row-pick {
   box-shadow: 0 var(--deep) 0 var(--field);
+}
+
+/* These are the same colour all day long, so what's round them is as well. */
+.opens > :is(.opens-stranger, .opens-done) {
+  --lip: var(--outline);
 }
 
 /* Along the top there's only room for the picture, so this goes behind it. */

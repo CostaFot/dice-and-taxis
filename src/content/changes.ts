@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.24.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Every button now has a thick edge and goes down when you press it. Nothing else does.', ticket: 'COS-624', issue: 37 },
+      { says: 'New faces, Sob story and Check look like buttons. They always were.', ticket: 'COS-624', issue: 37 },
+    ],
+  },
+  {
     version: '0.23.0',
     date: '2026-12-24',
     changes: [
