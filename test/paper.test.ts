@@ -3,14 +3,14 @@ import { play, STYLES } from '../scripts/bot.ts';
 import { PRESS } from '../src/art/press.tsx';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
-import { DRIVERS } from '../src/content/drivers.ts';
+import { DRIVERS, driver } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
-import { FILLERS } from '../src/content/paper.ts';
+import { FILLERS, NUMBERS, PROFIT, TROUBLE } from '../src/content/paper.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import { frontPage } from '../src/game/paper.ts';
+import { counted, frontPage } from '../src/game/paper.ts';
 import { fill } from '../src/game/ride.ts';
-import type { ConditionId, DriverId, Highlight, Run, TraitId } from '../src/game/types.ts';
+import type { Band, ConditionId, DriverId, Highlight, Run, TraitId } from '../src/game/types.ts';
 import { CAPITAL, GAP, setHeadline, widthOf } from '../src/ui/headline.ts';
 import { meet, newRun, outcomesOf, riding, until } from './helpers.ts';
 
@@ -30,6 +30,8 @@ const written = [
   ...DRIVERS.map(({ cancelNews }) => cancelNews),
   ...Object.values(TRAITS).flatMap(({ saves }) => (saves ? [saves.news] : [])),
   ...FILLERS.map(({ news }) => news),
+  ...PROFIT.news,
+  ...new Set(TROUBLE.flatMap((news) => DRIVERS.flatMap((driver) => NUMBERS.slice(3).map((_, i) => fill(counted(news, i + 3), driver))))),
 ];
 
 const played = (seed: number, style = 0): Run => {
@@ -90,15 +92,33 @@ describe('the photo', () => {
   });
 });
 
+/** Something that went wrong, or didn't. */
+const wrong = (driver: DriverId, band: Band | null, n: number): Highlight => ({
+  driver,
+  title: 'Geese',
+  text: '',
+  minutes: 3,
+  money: 0,
+  good: false,
+  news: `Goose number ${n}`,
+  encounter: { id: 'geese', band, because: null, conditions: [] },
+});
+
+/** Three kinds of story that need the whole day, or a whole journey, to go one way. */
+const special = (run: Run): boolean => {
+  const { lead } = frontPage(run);
+  return PROFIT.news.some((news) => news === lead.news) || /went wrong on the way/.test(lead.says) || TROUBLE.some((news) => new RegExp(`^${news.replace(/\{\w+\}/g, '.+')}$`).test(lead.news));
+};
+
 describe('the front page', () => {
-  it('leads with a disaster if there was one', () => {
+  it('leads with a disaster if there was one, and nothing bigger', () => {
     let seen = 0;
-    for (let seed = 1; seed < 80; seed++) {
+    for (let seed = 1; seed < 160; seed++) {
       const run = played(seed, 1);
       const things = run.results.flatMap((result) => result.highlights);
       const strange = things.some(({ encounter }) => encounter?.conditions.some((id) => ['zombies', 'aliens', 'deepOne'].includes(id)));
       const disasters = things.filter(({ encounter }) => encounter?.band === 'disaster' && !encounter.because);
-      if (strange || disasters.length === 0) continue;
+      if (strange || disasters.length === 0 || special(run)) continue;
       seen++;
       expect(disasters.map(({ news }) => news)).toContain(frontPage(run).lead.news);
     }
@@ -113,6 +133,44 @@ describe('the front page', () => {
     expect(frontPage(run).lead).toMatchObject({ news: 'Norman was right', photo: { of: { scene: 'ufo' }, conditions: ['aliens'] } });
     if (first?.encounter) first.encounter = { ...first.encounter, band: null, because: null };
     expect(frontPage(run).lead.news).toBe('Crime scene was soup');
+  });
+
+  it('remembers a driver who kept causing trouble', () => {
+    const run = after('road-rage', 'kev');
+    const [result] = run.results;
+    if (!result) throw new Error('No journey');
+    result.highlights = [1, 2, 3].map((n) => wrong('kev', 'rough', n));
+    const { lead, stories } = frontPage(run);
+    expect(TROUBLE.map((news) => fill(counted(news, 3), driver('kev')))).toContain(lead.news);
+    expect(lead).toMatchObject({ by: 'Kev Pickett, driving', photo: { of: { scene: 'geese' } } });
+    expect(stories.map(({ news }) => news)).toContain('Goose number 1');
+    // Between three of them it's just a bad day, and going the long way round was your idea.
+    result.highlights = (['kev', 'doris', 'tiny'] as const).map((id, n) => wrong(id, 'rough', n));
+    expect(special(run)).toBe(result.missed !== null);
+    result.highlights = [1, 2, 3].map((n) => wrong('kev', null, n));
+    expect(special(run)).toBe(false);
+  });
+
+  it('counts what went wrong on the way to the day’s worst appointment', () => {
+    const run = after('road-rage', 'kev');
+    const [result] = run.results;
+    if (!result) throw new Error('No journey');
+    Object.assign(result, { onTime: false, missed: 'late', arrivedAt: result.deadline + 12 });
+    result.highlights = (['kev', 'doris', 'tiny'] as const).map((id, n) => wrong(id, 'rough', n));
+    const { lead } = frontPage(run);
+    expect(lead.news).toBe(APPOINTMENTS.find(({ id }) => id === result.appointment)?.press.late);
+    expect(lead.says).toMatch(/^Due at .+ at \d\d:\d\d\. Arrived \d\d:\d\d\. Three things went wrong on the way\.$/);
+    expect(lead.photo.of).toEqual({ missed: result.appointment });
+  });
+
+  it('finds it suspicious when somebody comes home with a lot more than they left with', () => {
+    const run = after('road-rage', 'tiny');
+    run.money = Math.ceil(run.loadout.money * 2.5);
+    const { lead } = frontPage(run);
+    expect(PROFIT.news).toContain(lead.news);
+    expect(lead.says).toContain(`ƒ${run.loadout.money}. Came back with ƒ${run.money}.`);
+    run.money = run.loadout.money * 2;
+    expect(PROFIT.news).not.toContain(frontPage(run).lead.news);
   });
 
   it('names the driver when it’s about them, and quotes them', () => {
@@ -172,7 +230,7 @@ describe('the front page', () => {
       }
     }
     const { lead, stories } = frontPage(run);
-    expect(APPOINTMENTS.flatMap(({ press }) => [press.onTime, press.late])).toContain(lead.news);
+    expect([...APPOINTMENTS.flatMap(({ press }) => [press.onTime, press.late]), ...PROFIT.news]).toContain(lead.news);
     expect(stories).toHaveLength(8);
   });
 });
