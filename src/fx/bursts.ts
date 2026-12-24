@@ -85,6 +85,12 @@ const bursts = {
     { bit: 'query', n: 7, colors: ['secret', 'pink', 'violet'], size: [20, 34], life: [0.7, 1.1], speed: [140, 300], from: 'edge', arc: 60, drag: 1.8, pull: 300, spin: 0.35 },
     { bit: 'glint', n: 10, colors: ['violet', 'pink', 'cream'], size: [12, 26], life: [0.4, 0.8], speed: [80, 240], from: 'edge', arc: 50, over: 0.2, drag: 2.6 },
   ],
+  /** A driver's turned into something else. */
+  turn: [
+    { bit: 'ring', n: 1, colors: ['cream'], size: [230, 230], life: [0.36, 0.36], speed: [0, 0] },
+    { bit: 'puff', n: 9, colors: ['cream', 'steel'], size: [20, 34], life: [0.5, 0.9], speed: [70, 190], from: 'edge', arc: 50, drag: 2.8, grow: 1.8, ends: 'faint' },
+    { bit: 'spike', n: 16, colors: ['cab', 'pink', 'cream'], size: [22, 42], life: [0.28, 0.46], speed: [220, 460], from: 'edge', arc: 30, drag: 4.8, aimed: true },
+  ],
   /** Something that hardly ever happens is happening. */
   strange: [
     { bit: 'glint', n: 16, colors: ['lime', 'violet', 'cream'], size: [12, 30], life: [0.7, 1.4], speed: [20, 90], from: 'edge', arc: 40, over: 0.7, drag: 1, pull: -40 },

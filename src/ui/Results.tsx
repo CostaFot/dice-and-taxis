@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
@@ -6,14 +6,15 @@ import { driver } from '../content/drivers.ts';
 import { PERKS } from '../content/perks.ts';
 import { canWait, couldWait } from '../game/booking.ts';
 import { Burst } from '../fx/Burst.tsx';
+import { partedFrom } from '../game/powers.ts';
 import { cityOf } from '../game/progress.ts';
 import { JOURNEYS, MARKET } from '../game/tuning.ts';
-import type { JourneyResult, LedgerKind, Run } from '../game/types.ts';
+import type { Highlight, JourneyResult, LedgerKind, Run } from '../game/types.ts';
 import { Opens } from './Dossier.tsx';
 import { count, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Change, Pips, Purse, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
-import { DriverReport } from './Report.tsx';
+import { DriverReport, TurnLine } from './Report.tsx';
 import { sendFor } from './rivals.ts';
 import { game } from './store.ts';
 
@@ -101,6 +102,28 @@ function Waiting({ run }: { run: Run }) {
   );
 }
 
+/** Whoever that was, looking the way they did when you got out. */
+const Face = ({ of: { driver: id, good }, result }: { of: Highlight; result: JourneyResult }) => (
+  <span className="highlight-face">
+    <Portrait id={id} mood={good ? 'good' : 'bad'} forms={partedFrom(result, id)?.forms} />
+    <Opens id={id} />
+  </span>
+);
+
+/** What somebody had turned into by the last of what happened with them. Whoever got you there has that in their report. */
+function Turned({ after, result }: { after: number; result: JourneyResult }) {
+  const item = result.highlights[after];
+  if (!item || item.driver === result.review?.driver || result.highlights.findLastIndex(({ driver: id }) => id === item.driver) !== after) return null;
+  const { turned } = partedFrom(result, item.driver) ?? {};
+  if (!turned) return null;
+  return (
+    <li className="highlight">
+      <Face of={item} result={result} />
+      <TurnLine form={turned} />
+    </li>
+  );
+}
+
 /** How it went, and what it cost. */
 export function Results({ run }: { run: Run }) {
   const result = run.results[run.results.length - 1];
@@ -150,19 +173,17 @@ export function Results({ run }: { run: Run }) {
               <h2>On the way</h2>
               <ul className="highlights">
                 {result.highlights.map((item, i) => (
-                  <li key={i} className={item.good ? 'highlight highlight-good' : 'highlight highlight-bad'}>
-                    {/* Faces only help when there was more than one. */}
-                    {result.drivers.length > 1 && (
-                      <span className="highlight-face">
-                        <Portrait id={item.driver} mood={item.good ? 'good' : 'bad'} />
-                        <Opens id={item.driver} />
-                      </span>
-                    )}
-                    <p>
-                      <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}{' '}
-                      {item.minutes !== 0 && <Change minutes={item.minutes} />} {item.money !== 0 && <Change money={item.money} />}
-                    </p>
-                  </li>
+                  <Fragment key={i}>
+                    <li className={item.good ? 'highlight highlight-good' : 'highlight highlight-bad'}>
+                      {/* Faces only help when there was more than one. */}
+                      {result.drivers.length > 1 && <Face of={item} result={result} />}
+                      <p>
+                        <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}{' '}
+                        {item.minutes !== 0 && <Change minutes={item.minutes} />} {item.money !== 0 && <Change money={item.money} />}
+                      </p>
+                    </li>
+                    <Turned after={i} result={result} />
+                  </Fragment>
                 ))}
               </ul>
             </section>

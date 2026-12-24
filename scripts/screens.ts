@@ -7,13 +7,13 @@ import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
-import { MOVES, POWERS } from '../src/content/powers.ts';
+import { FORMS, MOVES, POWERS } from '../src/content/powers.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
 import { edition } from '../src/game/edition.ts';
 import { nameIn, plain } from '../src/game/gossip.ts';
 import { frontPage } from '../src/game/paper.ts';
-import { movesNow, owe } from '../src/game/powers.ts';
+import { isTurn, movesNow, owe } from '../src/game/powers.ts';
 import { slipIn } from '../src/game/familiar.ts';
 import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
 import { remark } from '../src/game/ride.ts';
@@ -21,7 +21,7 @@ import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
 import { SOMEBODY } from '../src/game/you.ts';
-import type { CityId, ConditionId, Driver, DriverId, Gossip, Ride, Run } from '../src/game/types.ts';
+import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
@@ -70,6 +70,8 @@ function look(): string[] {
     const least = element.matches('.badge-trait') ? 26 : 43.5;
     if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait')) && box.height < least) say('too small to press', element);
   }
+  // A browser lets people select what's in a dialog, whatever the app says about the rest.
+  for (const box of document.querySelectorAll('dialog[open], [popover]')) if (![...box.querySelectorAll('*'), box].every((part) => getComputedStyle(part).userSelect === 'none')) say('can be selected', box);
   for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
   // The paper hides whatever's off the bottom of it, and the photo gives way before that. It might still
   // be on its way in, so these go by the size it's going to be.
@@ -438,6 +440,7 @@ async function reports(page: Page): Promise<void> {
     { label: 'Two disasters', stars: -4 },
   ];
   const words = (run: Run) => Object.values(slipIn(run) ?? {}).join('').length;
+  const OOPS = (id: DriverId): Highlight => ({ driver: id, title: 'That noise', text: 'The engine falls out. It looks relieved.', minutes: 0, money: 35, good: false, news: '' });
   const states = Object.fromEntries(
     DRIVERS.flatMap(({ id, short, review, hidden, city = 'normal' }) => {
       const after = (trips: number, set: (run: Run) => void = () => {}): Run => {
@@ -450,18 +453,24 @@ async function reports(page: Page): Promise<void> {
         set(run);
         return run;
       };
+      // Everything they could have turned into, for whoever brought you and for whoever didn't quite.
+      const forms = [...(POWERS[id]?.meter?.forms.map(({ form }) => form) ?? []), ...(POWERS[id]?.moves.flatMap((move) => MOVES[move].form ?? MOVES[move].boost?.form ?? []) ?? [])];
+      const turned = forms.filter((form) => isTurn(FORMS[form])).flatMap((form) => [
+        [`${short}, still ${form}`, after(1, (run) => Object.assign(run.results[0] ?? {}, { partings: [{ driver: id, forms: [form], turned: form }] }))],
+        [`${short}, ${form} until then`, after(1, (run) => Object.assign(run.results[0] ?? {}, { review: null, partings: [{ driver: id, forms: [form], turned: form }], highlights: [OOPS(id)], drivers: [id, 'doris'] }))],
+      ]);
       const learned = (run: Run) => Object.assign(run.results[0] ?? {}, { learned: { driver: id, trait: hidden } });
       // Whichever of their facts has the most to it, and then what they turn out to be good at, for the few who are.
       const facts = FAMILIAR.facts.map((trips) => after(trips)).sort((a, b) => words(b) - words(a));
       const talent = after(FAMILIAR.talent);
-      return [[`${short}’s secret`, after(1, learned)], [`something about ${short}`, facts[0]], ...(slipIn(talent) ? [[`${short}’s talent`, talent]] : [])];
+      return [[`${short}’s secret`, after(1, learned)], [`something about ${short}`, facts[0]], ...(slipIn(talent) ? [[`${short}’s talent`, talent]] : []), ...turned];
     }),
   ) as Record<string, Run>;
   for (const [width, height] of THREE) {
     await page.size(width, height);
     for (const [name, run] of Object.entries(states)) {
       await open(page, run);
-      if ((await page.ask<number>(`document.querySelectorAll('.report > .portrait').length`)) !== 1) report('not one picture of the driver', name);
+      if (run.results[0]?.review && (await page.ask<number>(`document.querySelectorAll('.report > .portrait').length`)) !== 1) report('not one picture of the driver', name);
       await check(page, `${width}×${height}, the report from ${name}`);
       await page.ask(`document.querySelector('.sheet .scroll').scrollTop = 9999`);
       await check(page, `${width}×${height}, the end of the report from ${name}`);
@@ -635,12 +644,20 @@ async function inspector(page: Page): Promise<void> {
         await check(page, `${where}, brief`);
         const market = newRun({ ...day, chase });
         perform(market, { type: 'start' });
+        await open(page, market);
+        await check(page, `${where}, nobody picked`);
+        const places = `JSON.stringify([...document.querySelectorAll('.stage, .pursuit, .trip, .rows, .row-slot, .ability')].map((element) => { const { top, left, bottom, right } = element.getBoundingClientRect(); return [top, left, bottom, right].map(Math.round); }))`;
+        const before = await page.ask<string>(places);
+        await page.ask(`document.querySelector('.row:not(.row-empty)').click()`);
+        await sleep(400);
+        if ((await page.ask<string>(places)) !== before) report('moves when a driver’s tapped, with the inspector about', where);
         perform(market, { type: 'select', key: market.market.slots.find((offer) => offer)?.key ?? 0 });
         const driving = riding('norman', { ...day, chase });
         for (const [run, screen] of [[market, 'booking'], [driving, 'ride']] as const) {
           await open(page, run);
           await check(page, `${where}, ${screen}`);
-          for (const other of ['.me', '.badges', '.toast', '.going']) if (await page.ask<boolean>(touching('.pursuit', other))) report(`${other} is on top of the inspector`, `${where}, ${screen}`);
+          // On the shortest one there's no map for the first two to be on, so the strip cuts them off.
+          for (const other of [...(height > 600 ? ['.badges', '.me'] : []), '.toast', '.going', '.trip']) if (await page.ask<boolean>(touching('.pursuit > span', other))) report(`${other} is on top of the inspector`, `${where}, ${screen}`);
         }
         driving.chase = { ...chase, ended: 'caught' };
         meet(driving, 'inspector');

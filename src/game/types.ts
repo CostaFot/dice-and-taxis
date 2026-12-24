@@ -616,6 +616,11 @@ export interface Form extends Effects {
   meter?: number;
   /** The whole car can feel it. */
   shakes?: boolean;
+  /**
+   * Only for the ones you couldn't miss. There's a moment when they turn into it, and the results say something about
+   * it: one line for when they still are by the time you get there, and one for when they were and aren't.
+   */
+  report?: { still: string; was: string };
 }
 
 /** What a meter's remembered by, once somebody's been told how it works. */
@@ -1376,6 +1381,8 @@ export interface Ride {
   bills?: Due[];
   /** They won't set off until they've had an answer. */
   asking?: boolean;
+  /** Everything they've been on this ride that you couldn't miss. */
+  been?: FormId[];
   /** Which of the stops is where the inspector gets to them, while he's behind this car. */
   catches?: number;
 }
@@ -1416,6 +1423,15 @@ export interface Review {
   why?: { label: string; stars: number }[];
 }
 
+/** How somebody was when you got out, for the ones who turn into things. */
+export interface Parting {
+  driver: DriverId;
+  /** What they were by then, for drawing them. */
+  forms: FormId[];
+  /** The most of anything they'd been on the way. If it isn't one of `forms`, they've changed back. */
+  turned?: FormId;
+}
+
 export interface JourneyResult {
   appointment: string;
   onTime: boolean;
@@ -1433,6 +1449,8 @@ export interface JourneyResult {
   moneyAfter: number;
   /** What was going on in the city. Missing from days that started before there was a paper to put it in. */
   conditions?: ConditionId[];
+  /** Missing when nobody on this one turns into anything, and from days that started before anybody wrote it down. */
+  partings?: Parting[];
 }
 
 export interface Notice {
@@ -1500,6 +1518,8 @@ export interface Run {
   ledger: LedgerLine[];
   highlights: Highlight[];
   rode: DriverId[];
+  /** The ones on this journey who turn into things, as they were when you got out. */
+  partings?: Parting[];
   results: JourneyResult[];
   notice: Notice | null;
   ending: Ending | null;

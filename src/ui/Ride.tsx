@@ -19,6 +19,7 @@ import { Conditions, Sheet, Speech, Stars, Toast, TopBar } from './parts.tsx';
 import { DebtBadges, Gauge, MoveChoices, MoveRow } from './Power.tsx';
 import { game } from './store.ts';
 import { Traits } from './Traits.tsx';
+import { Turning, useTurn } from './Turn.tsx';
 
 /** What they're saying. When it's about another driver, the name's in the colour of that driver's car. */
 export function Says({ says, gossip }: Pick<RideState, 'says' | 'gossip'>) {
@@ -44,6 +45,7 @@ export function Says({ says, gossip }: Pick<RideState, 'says' | 'gossip'>) {
 export function Ride({ run, ride }: { run: Run; ride: RideState }) {
   const d = driver(ride.driver);
   const waiting = run.phase === 'pickup';
+  const turn = useTurn(run, ride);
   return (
     <>
       <MapStage run={run}>
@@ -51,15 +53,15 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
         <Conditions run={run}>
           <DebtBadges run={run} />
         </Conditions>
-        <Pursuit run={run} id={ride.driver} />
         <p className="going">
           <Icon name="pin" size={15} /> {ride.asking ? 'Not on the way to you yet' : waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
         </p>
         <Toast notice={run.notice} />
       </MapStage>
-      <Sheet name={waiting ? 'pickup' : 'ride'}>
+      <Pursuit run={run} id={ride.driver} />
+      <Sheet name={waiting ? 'pickup' : 'ride'} className={turn && turn.wait > 0 ? 'sheet-turning' : ''}>
         <div className="driving">
-          <Portrait id={d.id} mood={waiting ? 'calm' : ride.mood} forms={formsOf(run, ride).map(({ id }) => id)} className="portrait-big" />
+          <Turning id={d.id} mood={waiting ? 'calm' : ride.mood} forms={formsOf(run, ride).map(({ id }) => id)} turn={turn} />
           {waiting && <Burst of="yes" beside wait={0.1} once={`${run.seed} ${run.index} ${run.rode.length} ${d.id}`} />}
           <Opens id={d.id} />
           <div className="driving-who">
@@ -110,7 +112,7 @@ export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
       <Sheet name="cancelled">
         <div className="scroll">
           <div className="gone">
-            <Portrait id={d.id} mood="bad" className="portrait-big" />
+            <Portrait id={d.id} mood="bad" forms={formsOf(run, ride).map(({ id }) => id)} className="portrait-big" />
             <Burst of="gone" beside />
             <Opens id={d.id} />
           </div>

@@ -880,7 +880,7 @@ strong {
   /* Tall enough for a joke first, then some map, then a bit more air. */
   grid-auto-rows: clamp(
     58px,
-    max(min(73px, (100cqh - 409px) / var(--slots) - 4px), (100cqh - 424px) / var(--slots) - 4px),
+    max(min(73px, (100cqh - 409px - var(--warning, 0px)) / var(--slots) - 4px), (100cqh - 424px - var(--warning, 0px)) / var(--slots) - 4px),
     58px + 72px / var(--slots)
   );
   gap: 4px;
@@ -1356,10 +1356,13 @@ strong {
   line-height: 1.16;
 }
 
-/* Has a background of its own because it turns up on every colour there is. */
+/* Has a background of its own because it turns up on every colour there is. It's no taller than the line, or
+   it covers the bottoms of the letters above it. */
 .trait-line .secret {
-  padding: 0 4px 1px;
-  margin-left: -4px;
+  display: inline-block;
+  padding: 0 4px 2px;
+  margin: 0 0 -1px -4px;
+  line-height: 1;
   border-radius: 4px;
   background: var(--secret-soft);
   color: var(--secret);
@@ -1574,10 +1577,12 @@ strong {
   min-height: 104px;
 }
 
+/* The frame's taller than the drawing, and helmets stick out of the top of that. The frame does the cutting off. */
 .driving > .portrait svg {
   position: absolute;
   bottom: 0;
   height: auto;
+  overflow: visible;
 }
 
 .portrait-big {

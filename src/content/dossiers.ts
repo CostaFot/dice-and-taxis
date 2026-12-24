@@ -39,7 +39,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'Her clean record',
-        text: 'In nineteen years of getaways she never got a parking fine. She always paid for the full hour, and they were only ever four minutes.',
+        text: 'In nineteen years of getaways she never got a parking fine. She always paid for a full hour, and the robbery only ever took four minutes.',
         says: 'I’d give the ticket to somebody nice. It had fifty-six minutes left on it.',
       },
       {
@@ -61,11 +61,11 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The hearse',
         text: 'He drove a hearse for one morning. He was so quick that he got there before the man had died.',
-        says: 'He’s fine now, Derek. He rides in the front.',
+        says: 'Derek’s fine now. He rides in the front.',
       },
       {
         title: 'The driving test',
-        text: 'He failed it seven times. The eighth time he passed, in a cardigan and a grey wig, and called the examiner “dear”.',
+        text: 'He failed his test seven times. The eighth time he passed, in a cardigan and a grey wig, and called the examiner “dear”.',
         says: 'That was me. Nan was at home. She told me to say that.',
       },
     ],
@@ -76,7 +76,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     facts: [
       {
         title: 'The hat',
-        text: 'It’s meant to keep the signals out. It picks up a radio soap. He’d never say so, but he’s worried about Janet.',
+        text: 'His hat’s meant to keep the signals out. What it does is pick up a soap opera, on the radio. He’d never say so, but he’s worried about Janet.',
         says: 'She could do better than Clive. That’s all I’m saying.',
       },
       {
@@ -86,7 +86,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The Friday phone call',
-        text: 'Every Friday the government rings him up and tells him all its secrets. It’s the safest place they’ve got. Nobody believes Norman.',
+        text: 'Every Friday the government rings him up and tells him all its secrets. It’s the safest place to keep them. Nobody believes Norman.',
         says: 'I’ve said too much. I always do. That’s the job.',
       },
     ],
@@ -97,18 +97,18 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     facts: [
       {
         title: 'The swear box',
-        text: 'There’s a swear box under her dashboard, and nobody else uses it. So far it’s paid for a roof, a bell and a car park.',
+        text: 'There’s a box under her dashboard, and she puts a coin in it whenever she swears. So far it’s paid for a roof, a bell and a car park.',
         says: 'The car park was all one gentleman in a van.',
       },
       {
         title: 'The car',
-        text: 'She won it off a bishop, at cards. She’d have stopped at the hat, but he wanted to win it back.',
+        text: 'She won the car from a bishop, at cards. She’d already won his hat, and she’d have stopped there, but he wanted to win it back.',
         says: 'The Lord provides. That night it was three queens.',
       },
       {
         title: 'Thursdays',
         text: 'She plays cards with Mr Vesper every Thursday. He’s lost the castle and the horses. They’re playing for his soul now, and she’s ahead.',
-        says: 'He’s got a tell. It’s the fangs.',
+        says: 'I always know when he’s got a good hand. It’s the fangs.',
       },
     ],
   },
@@ -124,7 +124,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'His usual order',
         text: 'His lottery numbers were his order from the takeaway. He won nine million, went back in and had the same again.',
-        says: 'A 36 still does something to me.',
+        says: 'A number 36 still does something to me.',
       },
       {
         title: 'The pie shop',
@@ -139,7 +139,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     facts: [
       {
         title: 'The pigeons',
-        text: 'She keeps her eye in by photographing pigeons. Most of them have signed something. One of them’s got an agent.',
+        text: 'She practises on pigeons. Most of them have signed a form to say she can. One of them’s got an agent.',
         says: 'He’s difficult. But look at him.',
       },
       {
@@ -154,7 +154,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
     ],
     talent: {
-      text: 'She’s spent twenty years on the far end of a long lens, and never once been close enough to hear. So she learned.',
+      text: 'She’s spent twenty years photographing people from a long way off, where she couldn’t hear a word. So she learned to read their lips.',
       says: 'He’s saying your exhaust’s gone. Now he’s saying something about his wife.',
     },
   },
@@ -169,7 +169,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The organ',
-        text: 'He was Sister Bernadette’s organist, for one wedding. He put a drop in the wedding march. It took out a window.',
+        text: 'He was Sister Bernadette’s organist, for one wedding. He put a bass drop in the wedding march, and it broke a window.',
         says: 'She called it a sin. She never said it wasn’t a tune.',
       },
       {
@@ -185,7 +185,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   steve: {
     role: 'Taxi driver, definitely',
-    about: 'A normal man with a normal car and a normal moustache. Yesterday it was on the other way up.',
+    about: 'A normal man with a normal car and a normal moustache. Yesterday he had it on upside down.',
     facts: [
       {
         title: 'The card in the sun visor',
@@ -199,7 +199,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The case',
-        text: 'They closed it four years ago and told him to come in. He’s still out here. He likes the driving, and people are pleased to see him.',
+        text: 'The police closed his case four years ago and told him to come in. He’s still out here. He likes the driving, and people are pleased to see him.',
         says: 'Negative. I’ve got a fare.',
       },
     ],
@@ -292,7 +292,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
     ],
     talent: {
-      text: 'It’s learned how to talk to people, from nine hundred hours of Norman. They’ll agree to anything if it’ll stop.',
+      text: 'It’s learned how to talk to people, from nine hundred hours of Norman. They’ll agree to anything if it’ll stop talking.',
       says: 'Have you ever really looked at a roundabout?',
     },
   },
@@ -307,7 +307,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The blood bank',
-        text: 'He worked nights at the blood bank, right up to the stocktake. Dr Voss wrote him a lovely reference.',
+        text: 'He worked nights at the blood bank, until somebody counted the bags. Dr Voss wrote him a lovely reference.',
         says: 'I miss the canteen.',
       },
       {
@@ -329,7 +329,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The town hall clock',
         text: 'She used to look after the town hall clock. One day it was four minutes fast. She didn’t correct the clock. She corrected the city.',
-        says: 'We’re all still four minutes up. You’re welcome.',
+        says: 'We’re all still four minutes ahead. You’re welcome.',
       },
       {
         title: 'The eleven seconds',
@@ -354,8 +354,8 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'What Lee says',
-        text: 'Lee tells everybody that they’ve never met. He rings Gary every night at ten, and they talk for an hour. He’s asked Gary not to say anything.',
-        says: 'I haven’t told a soul. Only the group.',
+        text: 'Lee tells everybody that he’s never met Gary. He rings him every night at ten, and they talk for an hour. He’s asked Gary not to say anything.',
+        says: 'I haven’t told a soul. Only the group chat.',
       },
     ],
   },
@@ -365,7 +365,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     facts: [
       {
         title: 'The traffic lights',
-        text: 'It thanks every one of them. If it’s red it waits, and then thanks it again when it’s green, in case that’s somebody else.',
+        text: 'It thanks every one of them. If a light’s red it says thank you, and then it says it again to the green one, in case that’s somebody else.',
         says: 'They never get to sit down. I think about that a lot.',
       },
       {
@@ -375,7 +375,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The nightly report',
-        text: 'It posts one every night. The address is a launderette now. The woman there reads it, writes “Good work” on the back and sends it home.',
+        text: 'It posts a report every night. The address is a launderette now. The woman there reads it, writes “Good work” on the back and returns it.',
         says: 'My supervisor has lovely handwriting. It always smells of clean sheets.',
       },
     ],
@@ -386,13 +386,13 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     facts: [
       {
         title: 'The left knee',
-        text: 'It’s nine updates behind. There was a game on the old version, and they took it off the new one. She’s on the last level.',
+        text: 'Her left knee’s nine updates behind. There was a game on the old version, and they took it off the new one. She’s on the last level.',
         says: 'I’m not being sentimental. There’s a dragon.',
       },
       {
         title: 'The sorting office',
         text: 'She was the whole of the night shift. When it shut there were four parcels left, so she took them round herself. One was fourteen years late.',
-        says: 'People cry, with a parcel. Nobody warns you.',
+        says: 'People cry when you hand them a parcel. Nobody warns you.',
       },
       {
         title: 'The front seat',
@@ -403,7 +403,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   hester: {
     role: 'Hedge witch, and small repairs',
-    about: 'People call her when the magic’s gone off. She looks at it, breathes in through her teeth, and asks who did it.',
+    about: 'People call her when magic’s gone wrong. She looks at it, breathes in through her teeth, and asks who did it.',
     facts: [
       {
         title: 'The string',
@@ -412,19 +412,19 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'Her father',
-        text: 'He was a hedge. It was only meant to be for the afternoon. He said that he’d never been so well looked after, and he stayed.',
+        text: 'He was turned into a hedge. It was only meant to be for the afternoon. He said that he’d never been so well looked after, and he stayed.',
         says: 'He’s the one by the gate. Give him a wave. If it’s windy, he’ll wave back.',
       },
       {
         title: 'Dennis',
-        text: 'Dennis is a hedgehog. He used to be the wizard who touched the shiny bit. He’s been asleep ever since, and she’s kept his hat aired.',
+        text: 'Dennis is a hedgehog. He used to be a wizard, until he touched the shiny bit of a spell. He’s been asleep ever since, and she’s looked after his hat.',
         says: 'He was ever so cross, before. He snores now. It suits him.',
       },
     ],
   },
   pouncealot: {
     role: 'Knight, retired from questing',
-    about: 'He was on a quest for thirty years. Now he drives a taxi, to pay for his horse’s retirement. She’s got a field. He’s saving up for the view.',
+    about: 'He was on a quest for thirty years. Now he drives a taxi, to pay for his horse’s retirement. She’s got a field. He’s saving up for a better view.',
     facts: [
       {
         title: 'The armour',

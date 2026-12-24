@@ -22,6 +22,7 @@ import { MapStage } from './MapStage.tsx';
 import { Gauge, MoveChoices, Moves } from './Power.tsx';
 import { Chance, Change, Choice, SecretCard, Sheet, Speech, Tip, Toast, TopBar } from './parts.tsx';
 import { game, useStore } from './store.ts';
+import { TurnName, useTurn } from './Turn.tsx';
 
 const BANDS: Record<Band, string> = { disaster: 'Disaster', rough: 'Rough', fine: 'Fine', brilliant: 'Brilliant' };
 
@@ -246,6 +247,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   const wordy = useRef(active.says.length > 62).current;
   const forms = formsOf(run, ride);
   const bursting = forms.some(({ shakes }) => shakes);
+  const turn = useTurn(run, ride);
 
   return (
     <>
@@ -269,6 +271,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
         />
         {live.current && active.roll?.band === 'disaster' && shown === active.roll.steps.length && <Jolt />}
         {bursting && <Jolt />}
+        {turn && <TurnName turn={turn} />}
         <Gauge run={run} ride={ride} small />
         {/* Their face is in the mirror. Not while the dice are going, when everybody's tapping. */}
         {active.stage !== 'rolling' && <Opens id={d.id} />}
