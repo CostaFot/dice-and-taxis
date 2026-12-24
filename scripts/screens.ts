@@ -511,9 +511,12 @@ async function photo(page: Page): Promise<void> {
 async function home(page: Page): Promise<void> {
   const perks = Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks]));
   const everybody = DRIVERS.map(({ id }) => id);
+  // They've read all of it for every other one.
+  const history = Object.fromEntries(everybody.map((id) => [id, { trips: FAMILIAR.talent, first: null, last: null, review: null, news: null }]));
+  const read = Object.fromEntries(everybody.map((id, i) => [id, i % 2 === 0 ? 9 : 0]));
   const saves: Record<string, Save> = {
     'home, the first day': newSave(),
-    'home, after a lot of them': { ...newSave(), days: 99, best: 9999, points: 99999, perks, met: everybody, known: everybody, you: SOMEBODY },
+    'home, after a lot of them': { ...newSave(), days: 99, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
   };
   for (const [width, height] of PHONES) {
     await page.size(width, height);

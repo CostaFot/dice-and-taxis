@@ -23,21 +23,24 @@ interface OpensProps {
   id: DriverId;
   /** Something else that tapping their face does. */
   first?: () => void;
+  /** There's nothing left to find out, so it's a tick and not a folder. Anything they haven't read yet still comes first. */
+  done?: boolean;
 }
 
 /** Goes over a driver's picture and makes it something to tap. Purple when there's something new to read. */
-export function Opens({ id, first }: OpensProps) {
+export function Opens({ id, first, done = false }: OpensProps) {
   const { save, run } = useStore();
   const news = hasNews(save, run, id);
   const { name } = driver(id);
+  const about = news ? ', with something new in it' : done ? ', which has everything in it' : '';
   const open = () => {
     first?.();
     game.open(id);
   };
   return (
-    <button type="button" className="opens" aria-haspopup="dialog" aria-label={news ? `${name}’s dossier, with something new in it` : `${name}’s dossier`} onClick={open}>
-      <span className={news ? 'opens-tab opens-new' : 'opens-tab'}>
-        <Icon name="folder" size={14} />
+    <button type="button" className="opens" aria-haspopup="dialog" aria-label={`${name}’s dossier${about}`} onClick={open}>
+      <span className={news ? 'opens-tab opens-new' : done ? 'opens-tab opens-done' : 'opens-tab'}>
+        <Icon name={done && !news ? 'check' : 'folder'} size={14} />
       </span>
     </button>
   );
