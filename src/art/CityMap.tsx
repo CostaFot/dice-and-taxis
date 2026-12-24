@@ -439,6 +439,7 @@ export function CityMap({
   focus,
   smooth = true,
   close,
+  over,
   routes,
   along = [],
   children,
@@ -457,6 +458,8 @@ export function CityMap({
   smooth?: boolean;
   /** Where the map's about to be following a car, and how close up. From there on it's done with `Squares`. */
   close?: View;
+  /** Between the streets and everything that's on them. */
+  over?: ReactNode;
   /** They go under the signs, and everything else goes on top. */
   routes?: ReactNode;
   /** The junctions those go through, so that they don't cover up anybody's name. */
@@ -475,7 +478,7 @@ export function CityMap({
   const sizesAt = (scale: number) => ({ '--name': `${nameSize(scale) / scale}px`, '--landmark': `${LANDMARK_NAME / scale}px` }) as CSSProperties;
   const moves = { className: `map-camera ${smooth ? 'map-camera-smooth' : ''} ${scale < NAMED ? 'map-camera-wide' : ''}`, style: { ...sizesAt(scale), transform } };
   const moving = useRef<SVGGElement>(null);
-  const { under, over } = useOutside(city, key, light, focus ?? place ?? view, place, moving);
+  const { under, over: above } = useOutside(city, key, light, focus ?? place ?? view, place, moving);
   const paper = { width: '100%', height: '100%', viewBox: `0 0 ${shape.width} ${shape.height}`, preserveAspectRatio: 'xMidYMid slice' };
   const streets = { city, conditions: key };
   const names = named(city, scale, place);
@@ -495,6 +498,7 @@ export function CityMap({
         </svg>
       )}
       <Layer ref={under} />
+      {over}
       <svg {...paper}>
         <g {...moves} ref={moving}>
           {routes}
@@ -504,7 +508,7 @@ export function CityMap({
           {place && <PinMarker place={place} k={1 / scale} />}
         </g>
       </svg>
-      <Layer ref={over} hidden />
+      <Layer ref={above} hidden />
     </div>
   );
 }

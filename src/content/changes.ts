@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.9.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The first time Grit’s livid on a ride, the city goes dark and something red comes up over it. Look twice.', ticket: 'COS-594', issue: 20 },
+    ],
+  },
+  {
     version: '0.8.0',
     date: '2026-12-24',
     changes: [

@@ -3,7 +3,7 @@ import { MOVES } from '../content/powers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
 import { isChased } from '../game/chase.ts';
 import { slipIn } from '../game/familiar.ts';
-import { isTurn, stateOf } from '../game/powers.ts';
+import { formsOf, isTurn, stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { tale } from '../game/ride.ts';
 import { cityFor, droppedBy } from '../game/run.ts';
@@ -151,6 +151,20 @@ function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
 
 /** Seconds until a driver turns into something, once they've carried on. The minutes and the money go first. */
 export const TURN = 1;
+
+/**
+ * The red light over the whole city, for somebody who's lost their temper (`redLight` on their form). It's this many
+ * seconds after `startsRedLight` says so, and this long from the first of the dark to the last of it. It's over sooner
+ * if the run's not in its `ride` phase any more. `RedLight.tsx` draws it.
+ */
+export const RED_LIGHT = { starts: TURN, lasts: 5.4 };
+
+/** Whether they've just carried on with somebody who's turned into that, for the first time on this ride. */
+export function startsRedLight(was: Run, run: Run): boolean {
+  if (was.phase !== 'encounter' || run.phase !== 'ride' || !run.ride) return false;
+  const before = was.ride?.been ?? [];
+  return formsOf(run, run.ride).some(({ id, redLight }) => redLight && !before.includes(id));
+}
 
 /** What the meter's made of them, if it's something else now. */
 function turnCues(was: Run, run: Run): Cue[] {

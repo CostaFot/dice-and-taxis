@@ -48,7 +48,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
   const turn = useTurn(run, ride);
   return (
     <>
-      <MapStage run={run}>
+      <MapStage run={run} raging={turn && turn.wait > 0 && turn.into.redLight ? turn.into.id : null}>
         <TopBar run={run} onHome={game.home} />
         <Conditions run={run}>
           <DebtBadges run={run} />

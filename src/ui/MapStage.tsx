@@ -3,13 +3,15 @@ import { CarMarker, CityMap, type Place, Route, type Spot, tagSize, type View, v
 import { FromAbove } from '../art/inspector.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
+import { still } from '../fx/Burst.tsx';
 import { routeToYou } from '../game/booking.ts';
 import { behindBy } from '../game/chase.ts';
 import { alongRoute, cityOf, nodeAt, routeLength } from '../game/city.ts';
 import { troubleOf } from '../game/trouble.ts';
-import type { Offer, Run } from '../game/types.ts';
+import type { FormId, Offer, Run } from '../game/types.ts';
 import { lightFor } from './format.ts';
 import { UNMEASURED, useShape } from './hooks.ts';
+import { CutIn, RedLight } from './RedLight.tsx';
 import { Sight, useSight } from './Sights.tsx';
 
 /** What the top bar and the checker strip cover, plus a little air. */
@@ -48,7 +50,15 @@ function useCamera(target: View, following: boolean, measured: boolean): View {
   return camera.current;
 }
 
-export function MapStage({ run, selected, children }: { run: Run; selected?: Offer | null; children?: ReactNode }) {
+interface MapStageProps {
+  run: Run;
+  selected?: Offer | null;
+  /** Somebody's just turned into something that the whole city has to stop for. */
+  raging?: FormId | null;
+  children?: ReactNode;
+}
+
+export function MapStage({ run, selected, raging, children }: MapStageProps) {
   const frame = useRef<HTMLDivElement>(null);
   const shape = useShape(frame);
   const tight = shape.height < 170;
@@ -130,6 +140,8 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
     </>
   );
 
+  const rages = raging && measured && !tight && !still();
+
   return (
     <div className="stage" ref={frame} onClick={ask}>
       {measured && (
@@ -144,6 +156,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
           smooth={!riding}
           close={riding || (phase === 'pickup' && view.width === CLOSE_UP) ? { ...view, width: CLOSE_UP } : phase === 'pickup' ? closeUp(here) : undefined}
           routes={routes}
+          over={rages && <RedLight shape={shape} />}
           along={[...others, route, ...(theirs ? [theirs] : [])]}
         >
           {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
@@ -176,6 +189,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
           {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} />}
         </CityMap>
       )}
+      {rages && ride && <CutIn id={ride.driver} form={raging} />}
       {children}
       {sight && !tight && <Sight of={sight} />}
     </div>
