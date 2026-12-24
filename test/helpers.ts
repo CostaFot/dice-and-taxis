@@ -46,6 +46,15 @@ export function riding(driver: DriverId, options: Partial<StartOptions> = {}): R
   return run;
 }
 
+/** The nth day that begins with a real choice of way. */
+export function fork(nth = 1): Run {
+  let found = 0;
+  for (let seed = 1; ; seed++) {
+    const run = newRun({ seed, conditions: ['festival'], firstDay: false });
+    if (run.journey.event && ++found === nth) return run;
+  }
+}
+
 /** Starts one particular encounter now. */
 export function meet(run: Run, id: string, conditions: Run['conditions'][number]['id'][] = []): void {
   run.phase = 'encounter';
