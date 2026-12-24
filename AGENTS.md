@@ -156,6 +156,11 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   instead of you, for each appointment, and `photo.tsx` what all of those have. `journalists.tsx` and `mastheads.tsx` are the two papers'.
   - The map is `CityMap.tsx`, with `buildings.ts`, `landmarks.tsx`, `taxis.tsx` and `happenings.tsx`,
     which is what's in the road and the sign over it.
+  - While it's following a car the city is squares that get drawn once and slid along (`Squares`), because
+    Firefox draws all of an SVG again whenever anything in it moves. Nothing in `City` may change from one
+    frame to the next. Whatever does goes in the second SVG, with the route and the car.
+    They come in one size, so while the map zooms in at the start it's the whole city, and they're got ready
+    behind it from the moment the car's on its way to you.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
   it moves, and `Burst.tsx` sets it off. It's all drawn on one canvas in front of the phone, which
   does nothing while there's nothing in the air.

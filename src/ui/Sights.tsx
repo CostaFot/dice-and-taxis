@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Light } from '../art/backdrops.tsx';
-import { LANDMARKS } from '../art/landmarks.tsx';
 import { cityOf, type Landmark, type Point } from '../game/city.ts';
-import type { CityId, LandmarkId } from '../game/types.ts';
+import type { CityId, LandmarkId, Notice } from '../game/types.ts';
 
 /** Map units from the car to something worth pointing out. */
 const NOTICED = 80;
 /** Seconds it's up for, and how many of those count as having read it. */
 const UP = 6;
 const READ = 3.5;
+/** And how many a notice gets to itself, because they go in the same place. `.toast` in app.css. */
+const NEWS = 3.6;
 
 /** What's been pointed out already. It's the same joke the second time. */
 const seen = new Set<LandmarkId>();
 
 /** The landmark you're driving past, the first time you do, or whichever one's been asked about. */
-export function useSight(city: CityId, car: Point | null): [sight: Landmark | null, show: (landmark: Landmark) => void] {
+export function useSight(city: CityId, car: Point | null, notice: Notice | null): [sight: Landmark | null, show: (landmark: Landmark) => void] {
   const [sight, setSight] = useState<Landmark | null>(null);
   const up = useRef<{ id: LandmarkId; since: number; timer: ReturnType<typeof setTimeout> }>(undefined);
 
@@ -36,7 +36,17 @@ export function useSight(city: CityId, car: Point | null): [sight: Landmark | nu
     setSight(landmark);
   };
 
-  const past = car && !sight ? cityOf(city).plan.landmarks.find(({ id, at: [x, y] }) => !seen.has(id) && Math.hypot(x - car.x, y - car.y) < NOTICED) : undefined;
+  // Something's happened, which matters more than a building does. It'll still be there afterwards.
+  const news = notice?.id;
+  const quiet = useRef(0);
+  useEffect(() => {
+    if (news === undefined) return;
+    quiet.current = performance.now() + NEWS * 1000;
+    down();
+    setSight(null);
+  }, [news]);
+
+  const past = car && !sight && performance.now() > quiet.current ? cityOf(city).plan.landmarks.find(({ id, at: [x, y] }) => !seen.has(id) && Math.hypot(x - car.x, y - car.y) < NOTICED) : undefined;
   useEffect(() => {
     if (past) show(past);
   }, [past]);
@@ -44,15 +54,9 @@ export function useSight(city: CityId, car: Point | null): [sight: Landmark | nu
   return [sight, show];
 }
 
-export const Sight = ({ of: { id, name, line }, city, light }: { of: Landmark; city: CityId; light: Light }) => (
+/** It's standing right there on the map, so this only has to say what it is. */
+export const Sight = ({ of: { id, name, line } }: { of: Landmark }) => (
   <p key={id} className="sight" role="status">
-    <span className={`map-${city} map-${light}`} aria-hidden="true">
-      <svg viewBox="-44 -88 88 92" width={44} height={46}>
-        {LANDMARKS[id]()}
-      </svg>
-    </span>
-    <span>
-      <strong>{name}.</strong> {line}
-    </span>
+    <strong>{name}.</strong> {line}
   </p>
 );

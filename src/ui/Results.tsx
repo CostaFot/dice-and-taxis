@@ -123,34 +123,6 @@ export function Results({ run }: { run: Run }) {
               <Speech>{dropped.farewell}</Speech>
             </div>
           )}
-          {/* Takes seven journeys and happens once, so it isn't waiting underneath the receipt. */}
-          {slip?.talent && cameOut}
-
-          <Receipt result={result} />
-
-          {result.highlights.length > 0 && (
-            <section>
-              <h2>On the way</h2>
-              <ul className="highlights">
-                {result.highlights.map((item, i) => (
-                  <li key={i} className={item.good ? 'highlight highlight-good' : 'highlight highlight-bad'}>
-                    {/* Faces only help when there was more than one. */}
-                    {result.drivers.length > 1 && (
-                      <span className="highlight-face">
-                        <Portrait id={item.driver} mood={item.good ? 'good' : 'bad'} />
-                        <Opens id={item.driver} />
-                      </span>
-                    )}
-                    <p>
-                      <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}{' '}
-                      {item.minutes !== 0 && <Change minutes={item.minutes} />} {item.money !== 0 && <Change money={item.money} />}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
           {result.review && (
             <section className="review">
               <Portrait id={result.review.driver} mood={result.review.stars >= 4 ? 'good' : 'bad'} />
@@ -177,7 +149,32 @@ export function Results({ run }: { run: Run }) {
               {nearestTo(TRAITS[result.learned.trait].blurb, cityOf(run))}
             </SecretCard>
           )}
-          {!slip?.talent && cameOut}
+          {cameOut}
+
+          <Receipt result={result} />
+
+          {result.highlights.length > 0 && (
+            <section>
+              <h2>On the way</h2>
+              <ul className="highlights">
+                {result.highlights.map((item, i) => (
+                  <li key={i} className={item.good ? 'highlight highlight-good' : 'highlight highlight-bad'}>
+                    {/* Faces only help when there was more than one. */}
+                    {result.drivers.length > 1 && (
+                      <span className="highlight-face">
+                        <Portrait id={item.driver} mood={item.good ? 'good' : 'bad'} />
+                        <Opens id={item.driver} />
+                      </span>
+                    )}
+                    <p>
+                      <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}{' '}
+                      {item.minutes !== 0 && <Change minutes={item.minutes} />} {item.money !== 0 && <Change money={item.money} />}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {!result.onTime && !over && (
             <p className="warning">

@@ -331,6 +331,16 @@
   transform-origin: 0 0;
 }
 
+/* Drawn once and then only moved. See `Squares` in CityMap.tsx. */
+.map-squares {
+  will-change: transform;
+}
+.map-square,
+.map-square > svg {
+  position: absolute;
+  overflow: hidden;
+}
+
 .map-camera-smooth,
 .map-camera-smooth .map-label,
 .map-camera-smooth .map-name,
