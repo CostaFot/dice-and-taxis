@@ -50,10 +50,15 @@ export function Icon({ name, size = 20, className }: { name: LineIcon; size?: nu
   );
 }
 
+/** Filled in, or only the outline of one. */
 export function Star({ on = true, size = 14 }: { on?: boolean; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className={on ? 'star' : 'star star-off'}>
-      <path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="currentColor" />
+      {on ? (
+        <path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="currentColor" />
+      ) : (
+        <path d="M12 3.9l2.5 5.2 5.6.7-4.1 3.9 1.1 5.6L12 16.6l-5.1 2.7L8 13.7 3.9 9.8l5.6-.7z" fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" />
+      )}
     </svg>
   );
 }

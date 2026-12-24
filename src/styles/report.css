@@ -1,0 +1,151 @@
+/* The driver's part of the results: one card with one picture of them, and anything new about them along the bottom of it. */
+
+.report {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--card);
+}
+
+.report > :is(.portrait, .opens) {
+  grid-area: 1 / 1;
+}
+
+.report > .portrait {
+  width: 100%;
+  height: 100%;
+  min-height: 92px;
+}
+
+.report > .opens {
+  align-self: stretch;
+}
+
+.report .over {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.report-rating {
+  align-self: center;
+  padding: 6px 10px 8px 11px;
+}
+
+.report-rating .stars {
+  display: flex;
+  margin: 1px 0;
+}
+
+.report-rating .speech {
+  margin-top: 2px;
+}
+
+/* What each star went on. */
+.report-why {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.report-why li {
+  white-space: nowrap;
+}
+
+.report-said,
+.report-news {
+  grid-column: 1 / -1;
+  padding: 6px 12px 9px;
+}
+
+.report-said {
+  border-top: 2px dashed var(--line);
+}
+
+/* Something new */
+
+.report-news {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  background: var(--secret-soft);
+  font-size: 15px;
+  line-height: 1.26;
+}
+
+.report-news .over {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--secret);
+}
+
+.report-news h3 {
+  font-size: 25px;
+}
+
+.report-news .speech-plain {
+  color: var(--ink);
+  font-size: 15.5px;
+}
+
+/* All of it opens their dossier. The folder's in the words already. */
+.report-news > .opens {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: 0;
+}
+
+.report-news .opens-tab {
+  display: none;
+}
+
+/* What they turn out to be good at. The lights go down for this one. */
+.report-lit {
+  isolation: isolate;
+  justify-items: center;
+  gap: 4px;
+  overflow: hidden;
+  border-radius: 0;
+  padding: 10px 14px 12px;
+  text-align: center;
+}
+
+.report-lit::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 48px;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  margin: -320px;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--car) 26%, #0000) 0 12deg, #0000 0 24deg);
+  mask: radial-gradient(circle, #000 40px, #0000 210px);
+}
+
+.report-lit h3 {
+  color: var(--press);
+  font-size: 32px;
+  line-height: 0.95;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .report-lit::before {
+    animation: spin 26s linear infinite;
+  }
+  .report-lit h3 {
+    animation: report-lit 0.5s var(--wait, 0s) cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+  }
+}
+
+@keyframes report-lit {
+  from {
+    transform: scale(0.2) rotate(-8deg);
+    opacity: 0;
+  }
+}

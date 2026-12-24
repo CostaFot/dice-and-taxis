@@ -464,6 +464,28 @@ export const NORMAL_CAST: Covers = {
     ['Speed camera takes its picture rather early', 'The picture shows Zip and his passenger where they were about to be. One would like one of next spring, to see what one is wearing.'],
   ],
 
+  /* Zip, and somebody's shoe */
+  'Shoe left in road, driver not over it': [
+    ['Tap shoe abandoned in the road!', 'Zip wanted to rescue a tap shoe, and his passenger said no. He watched it in the mirror, and then he looked at their feet.'],
+    ['Zip leaves a shoe behind, with an effort', 'The passenger asked Zip not to stop for a tap shoe. One left a hat in Vienna once, and one still thinks of it when it rains.'],
+  ],
+  'Chorus line stops traffic over shoe': [
+    ['Thirty dancers block road over one shoe!', 'Zip picked up a tap shoe, and the chorus line will not move until they are even. They could all take one off. Nobody asked us.'],
+    ['Chorus line declines to go on uneven', 'Zip had rescued a tap shoe that belonged to one of them. All thirty stopped the traffic, and one has never seen it done so neatly.'],
+  ],
+  'Driver searches whole road for shoe': [
+    ['Cabbie hunts for a shoe while passenger waits!', 'Zip found a tap shoe, and then he wanted the other one. He has done the whole road twice. Has he tried the end of a leg?'],
+    ['Zip believes that there is a second shoe', 'Zip had found a tap shoe, and searched the whole road for its friend. One admires the logic. It is the same with gloves.'],
+  ],
+  'Driver now louder on one side': [
+    ['Cabbie wears tap shoe on top of his own!', 'Zip found a tap shoe in the road, and now he is loud on one side. We could hear him from here, but only when he turned left.'],
+    ['Zip tries on a shoe, over a shoe', 'The tap shoe is a size eleven, and Zip is a three. One can hear half of him coming, which is more warning than one usually gets.'],
+  ],
+  'Taxi crosses stage to applause': [
+    ['Taxi drives across stage, and crowd loves it!', 'Zip gave a dancer her shoe back, and she showed him the quick way. We have paid good money for shows with less in them.'],
+    ['Taxi makes its first appearance on the stage', 'A dancer had her shoe back from Zip, and sent him through the theatre. The taxi was applauded, and did not milk it.'],
+  ],
+
   /* Xandria, and a pyramid */
   'Warrior salutes roundabout': [
     ['Warrior salutes a roundabout, both ways round!', 'Xandria went all the way round it, and then she went the wrong way round. It is a flower bed with a kerb.'],

@@ -6,7 +6,7 @@ import { DOSSIERS, type Fact } from '../content/dossiers.ts';
 import { driver } from '../content/drivers.ts';
 import { PAPER } from '../content/paper.ts';
 import { TRAITS } from '../content/traits.ts';
-import { hasNews, isOpenBook, outAfter, type Slip } from '../game/familiar.ts';
+import { hasNews, isOpenBook, outAfter } from '../game/familiar.ts';
 import { type History, historyWith, type Trip } from '../game/progress.ts';
 import { REVIEW } from '../game/tuning.ts';
 import type { Driver, DriverId } from '../game/types.ts';
@@ -220,36 +220,5 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
         </div>
       </div>
     </dialog>
-  );
-}
-
-/** Something came out on the way here. This is it, and it's in their dossier from now on. */
-export function Discovery({ slip, wait }: { slip: Slip; wait: number }) {
-  const { id, title, text, says, talent } = slip;
-  const { short, car } = driver(id);
-  const style = { '--car': car, '--wait': `${wait}s` } as CSSProperties;
-  if (!talent) {
-    return (
-      <section className="slip" style={style}>
-        <p className="over">{short} let something slip</p>
-        <h2>{title}</h2>
-        <p>
-          <span className="uncovered">{text}</span>
-        </p>
-        <Speech className="speech-plain">{says}</Speech>
-        <Opens id={id} />
-      </section>
-    );
-  }
-  return (
-    <section className="reveal meter" style={style}>
-      <Portrait id={id} mood="good" />
-      <p className="over">It turns out {short}’s good at something</p>
-      <h2>{title}</h2>
-      <p>{text}</p>
-      <Speech className="speech-plain">{says}</Speech>
-      <p className="talent-does">{TRAITS[talent].blurb}</p>
-      <Opens id={id} />
-    </section>
   );
 }

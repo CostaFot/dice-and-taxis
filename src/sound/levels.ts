@@ -96,6 +96,7 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'scene/oneWay': 0.74,
   'scene/gull': 1.8,
   'scene/crossing': 0.8,
+  'scene/shoe': 1.2,
   'scene/cafe': 0.71,
   'scene/blowers': 0.62,
   'scene/snowman': 1.3,
