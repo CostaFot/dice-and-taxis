@@ -77,7 +77,7 @@ describe('what the drivers say about each other', () => {
 
   it('comes from everybody who has any, about plenty of the others, whatever the weather and whichever city it is', () => {
     expect(talkers.length).toBeGreaterThanOrEqual(13);
-    for (const city of ['normal', 'future', 'fantasy'] as const) {
+    for (const city of OPEN) {
       const here = (id: DriverId) => (driver(id).city ?? city) === city;
       for (const id of talkers.filter(here)) {
         const always = saidBy(id).filter((line) => !line.needs && mentions(line).every(here));
@@ -88,7 +88,7 @@ describe('what the drivers say about each other', () => {
   });
 
   it('gets round to all of them, and picks on nobody', () => {
-    for (const city of ['normal', 'future', 'fantasy'] as const) {
+    for (const city of OPEN) {
       const here = (id: DriverId) => (driver(id).city ?? city) === city;
       const heard = GOSSIP.filter((line) => here(line.speaker) && mentions(line).every(here));
       for (const id of talkers.filter(here)) {

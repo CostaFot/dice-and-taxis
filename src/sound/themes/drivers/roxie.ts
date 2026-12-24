@@ -146,5 +146,44 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'She slams it, and it’s a door that wasn’t there this morning. The little knock afterwards comes from the other side.',
+      band: () => {
+        const knock = 'X . . X . X . . X X . .';
+        const small = 'x . . x . x . . x x . .';
+        const roll = (chords: string) => comp(chords, 'b, 1, 2, 3, 2, 1, b, 1, 2, 3, 2, 1, |', { mid: 'E4', low: 'E2' }).replace(/ \|$/, '');
+        return {
+          step: 0.164,
+          bar: 12,
+          beat: 3,
+          open: [
+            { by: 'cello', line: `${fifths(slam)} | ${rest(12)}`, loud: 0.95, pan: -0.25 },
+            { by: 'bassoon', line: `${slam} | ${rest(12)}`, loud: 0.7, pan: 0.2 },
+            { by: 'box', line: `${knock} | ${rest(12)}`, loud: 0.8 },
+            { by: 'celesta', line: `${rest(12)} | ${sorry}`, loud: 0.95, pan: 0.1 },
+            { by: 'wood', line: `${rest(12)} | ${small}`, loud: 0.42, pan: 0.35 },
+            { by: 'glassy', line: `${rest(12)} | A4+C5+E5*10, . .`, loud: 0.36 },
+          ],
+          body: [
+            { by: 'cello', line: `${slams(fifths(slam))} | ${rest(96)} | ${fifths(slam)} | ${rest(12)} | ${shift(fifths(slam), 3)} | ${rest(12)}`, loud: 0.76, pan: -0.25 },
+            { by: 'bassoon', line: `${slams(slam)} | C3*10, . . | F2*10, . . | A2*10, . . | F2*10, . . | C3*10, . . | E2*10, . . | F2*10, . . | G2*10, . . | ${slam} | ${rest(12)} | ${shift(slam, 3)} | ${rest(12)}`, loud: 0.56, pan: 0.2 },
+            { by: 'celesta', line: `${sorries(sorry)} | ${rest(96)} | ${rest(12)} | ${sorry} | ${rest(12)} | ${shift(sorry, 3)}`, loud: 0.68, pan: 0.1 },
+            { by: 'wood', line: `${again(`${rest(12)} | ${small} |`, 4)} ${rest(96)} | ${rest(12)} | ${small} | ${rest(12)} | ${small}`, loud: 0.3, pan: 0.35 },
+            { by: 'glassy', line: `${DOORS.map((up) => `${rest(12)} | ${shift('A4+C5+E5', up)}*10, . .`).join(' | ')} | ${rest(96)} | ${rest(12)} | A4+C5+E5*10, . . | ${rest(12)} | C5+Eb5+G5*10, . .`, loud: 0.28 },
+            // Whoever's on the other side, humming.
+            { by: 'clarinet', line: `${rest(96)} | ${HUMMED} | ${rest(48)}`, loud: 0.76, pan: -0.05 },
+            { by: 'sunk', line: `${rest(96)} | ${roll(MIDDLE)} | ${rest(48)}`, loud: 0.46, pan: 0.3 },
+            { by: 'box', line: `${again(`${knock} | ${rest(12)} |`, 4)} ${rest(96)} | ${knock} | ${rest(12)} | ${knock} | ${rest(12)}`, loud: 0.56 },
+          ],
+          close: [
+            { by: 'cello', line: `${fifths(slam)} | ${rest(24)}`, loud: 0.95, pan: -0.25 },
+            { by: 'box', line: `${knock} | ${rest(24)}`, loud: 0.75 },
+            { by: 'celesta', line: `${rest(12)} | ${sorry} | G5*12,`, loud: 0.95, pan: 0.1 },
+            { by: 'wood', line: `${rest(12)} | ${small} | ${rest(12)}`, loud: 0.42, pan: 0.35 },
+            { by: 'sunk', line: `${rest(12)} | F2+C3+E3+A3*12, | C3+G3+C4+E4*12,`, loud: 0.62, pan: 0.3 },
+          ],
+        };
+      },
+    },
   },
 };

@@ -100,5 +100,38 @@ export const theme: Theme = {
         ],
       }),
     },
+    eldritch: {
+      how: 'Something enormous crossing the harbour on tiptoe. There’s a bell under the water for every step, and a glass on the bar that hasn’t spilled yet.',
+      band: () => {
+        const ring = (...notes: string[]) => notes.map((note) => `. . . ${note}*5,`).join(' | ');
+        const glass = (...notes: string[]) => notes.map((note) => `. . . . . ${note}, ${note}, .`).join(' | ');
+        return {
+          step: 0.288,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'organ', line: 'G2*5, . . . | D3*5, . . . | B2*5, . . . | C3*6, . .', loud: 1.05 },
+            { by: 'bassClarinet', line: steps, loud: 0.7, pan: -0.15 },
+            { by: 'buoy', line: ring('G4', 'D4', 'B3', 'C4'), loud: 0.42, pan: 0.35 },
+            { by: 'celesta', line: glass('B5', 'A5', 'G5', 'G5'), loud: 0.35, pan: -0.4 },
+            { by: 'tide', line: `x ${rest(15)}`, loud: 0.4 },
+          ],
+          body: [
+            { by: 'organ', line: `G2*5, . . . | D3*5, . . . | B2*5, . . . | C3*6, . . | G2*5, . . . | E3*5, . . . | A2*5, . . . | D3*6, . . | ${rest(32)} | G2*5, . . . | D3*5, . . . | B2*5, . . . | C3*6, . . | A2*5, . . . | D3*6, . .`, loud: 0.82 },
+            { by: 'bassClarinet', line: `${steps} | G2*3, . . . . . | E3*3, . . . . . | A2*3, . . . . . | D3*4, . . . . | E2*7, . | C3*7, . | A2*7, . | D3*7, . | ${steps} | A2*3, . . . . . | D3*4, . . . .`, loud: 0.55, pan: -0.15 },
+            { by: 'buoy', line: `${ring('G4', 'D4', 'B3', 'C4', 'G4', 'E4', 'A3', 'D4')} | ${rest(32)} | ${ring('G4', 'D4', 'B3', 'C4', 'A3', 'D4')}`, loud: 0.34, pan: 0.35 },
+            { by: 'humming', line: `${rest(64)} | B3*4, D4*2, E4*2, | E4*4, C4*4, | C4*4, B3*2, A3*2, | A3*7, . | ${rest(48)}`, loud: 0.62 },
+            { by: 'celesta', line: `${glass('B5', 'A5', 'G5', 'G5', 'B5', 'B5', 'C6', 'A5')} | . B4, E5, G5, . B4, E5, G5, | . C5, E5, G5, . C5, E5, G5, | . C5, E5, A5, . C5, E5, A5, | . D5, F#5, A5, F#5, D5, . . | ${glass('B5', 'A5', 'G5', 'G5', 'C6', 'A5')}`, loud: 0.3, pan: -0.4 },
+            { by: 'tide', line: `x ${rest(23)}`, loud: 0.32 },
+          ],
+          close: [
+            { by: 'organ', line: 'C3*5, . . . | D3*5, . . . | G2*8,', loud: 1 },
+            { by: 'bassClarinet', line: 'C3*3, . . . . . | D3*3, . . . . . | G2*8,', loud: 0.6, pan: -0.15 },
+            { by: 'buoy', line: `${ring('C4', 'D4')} | G4*8,`, loud: 0.42, pan: 0.35 },
+            { by: 'celesta', line: `${glass('G5', 'A5')} | B5*8,`, loud: 0.35, pan: -0.4 },
+          ],
+        };
+      },
+    },
   },
 };

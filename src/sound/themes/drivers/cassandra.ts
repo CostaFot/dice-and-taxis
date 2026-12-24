@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { comp, rest, shift } from '../write.ts';
+import { again, comp, rest, shift } from '../write.ts';
 
 const asks = 'E4 G4 B4 D#5*3';
 const wanders = 'F#5 E5 C5 A4 F#4 D4';
@@ -134,6 +134,42 @@ export const theme: Theme = {
             { by: 'bassoon', line: `${rest(6)} | ${shift(answers, -12)} | E3*6`, loud: 0.7 },
             { by: 'harp', line: `E3*6 | ${rest(6)} | E2+B2+E3+G#3+B3+E4*6`, loud: 0.7, pan: 0.35 },
             { by: 'frame', line: `x . . . . . | X . . x . . | X . . . . .`, loud: 0.5 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'A musical saw asks, a wet piano wanders off down the steps to have a look, and a harmonium answers somebody else. After a while the answers start coming first.',
+      band: () => {
+        const looks = (down: number) => shift(wanders, down);
+        const says = (down: number) => shift('F3+A3+C4 F3+C4+Eb4 A3+C4+F4 Bb3+D4+F4*3', down);
+        const low = (down: number) => shift(answers, down - 12);
+        return {
+          step: 0.25,
+          bar: 6,
+          beat: 3,
+          open: [
+            { by: 'saw', line: `${asks} | ${rest(18)}`, loud: 0.95, pan: -0.2 },
+            { by: 'sunk', line: `${rest(6)} | ${wanders} | ${rest(12)}`, loud: 1.05, pan: 0.3 },
+            { by: 'harmonium', line: `${rest(12)} | ${says(0)} | -*3 . . .`, loud: 0.75 },
+            { by: 'bassClarinet', line: `${rest(12)} | ${low(0)} | -*3 . . .`, loud: 0.85, pan: 0.1 },
+            { by: 'viol', line: `E2*6 | F#2*6 | F2*3 Bb2*3 | -*3 . . .`, loud: 0.5 },
+            { by: 'drip', line: `${rest(21)} x . x`, loud: 0.45, pan: 0.45 },
+          ],
+          body: [
+            { by: 'saw', line: `${round((down) => `${shift(asks, down)} | ${rest(18)}`)} | ${round((down) => `${rest(12)} | ${shift(asks, down)} | ${rest(6)}`)}`, loud: 0.68, pan: -0.2 },
+            { by: 'sunk', line: `${round((down) => `${rest(6)} | ${looks(down)} | ${rest(12)}`)} | ${round((down) => `${rest(18)} | ${looks(down)}`)}`, loud: 0.82, pan: 0.3 },
+            { by: 'harmonium', line: `${round((down) => `${rest(12)} | ${says(down)} | -*3 . . .`)} | ${round((down) => `${says(down)} | -*3 . . . | ${rest(12)}`)}`, loud: 0.52 },
+            { by: 'bassClarinet', line: `${round((down) => `${rest(12)} | ${low(down)} | -*3 . . .`)} | ${round((down) => `${low(down)} | -*3 . . . | ${rest(12)}`)}`, loud: 0.66, pan: 0.1 },
+            { by: 'viol', line: `${round((down) => shift('E2*6 | F#2*6 | F2*3 Bb2*3 | Bb2*3 . . .', down))} | ${round((down) => shift('F2*3 Bb2*3 | Bb2*3 . . . | E2*6 | F#2*6', down))}`, loud: 0.5 },
+            { by: 'glassy', line: `${rest(96)} | ${round((down) => `${rest(12)} | ${shift('G4+B4*12,', down)}`)}`, loud: 0.3, pan: -0.35 },
+            { by: 'drip', line: `${again(`${rest(21)} x . x |`, 4)} ${again(`${rest(9)} x . x | ${rest(12)} |`, 4)}`.replace(/ ?\|$/, ''), loud: 0.36, pan: 0.45 },
+          ],
+          close: [
+            { by: 'saw', line: `${asks} | ${rest(12)}`, loud: 0.95, pan: -0.2 },
+            { by: 'harmonium', line: `${rest(6)} | ${says(0)} | E3+B3+E4+G#4*6`, loud: 0.75 },
+            { by: 'bassClarinet', line: `${rest(6)} | ${low(0)} | E3*6`, loud: 0.8, pan: 0.1 },
+            { by: 'sunk', line: `${rest(12)} | E2+B2+E3+G#3+B3*6`, loud: 0.8, pan: 0.3 },
           ],
         };
       },

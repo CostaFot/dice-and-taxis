@@ -14,7 +14,7 @@ import type { DriverId, Highlight, JourneyResult, Run } from './types.ts';
  * Detour it’s a readout: no rule looks at it, and the same day always makes the same edition.
  */
 
-export type TitleId = 'redLight' | 'gildedGazette' | 'optimisedTimes' | 'nullSignal' | 'bentQuill' | 'royalChronicle';
+export type TitleId = 'redLight' | 'gildedGazette' | 'optimisedTimes' | 'nullSignal' | 'bentQuill' | 'royalChronicle' | 'drownedHerald' | 'rationalObserver';
 
 /** What a paper has to say about something. The headline has to do on its own, because it's all the third story gets. */
 export type Take = readonly [headline: string, story: string, question?: string];

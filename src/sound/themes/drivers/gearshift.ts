@@ -1,6 +1,6 @@
 import type { InstrumentId } from '../orchestra.ts';
 import type { Part, Theme } from '../theme.ts';
-import { rest, shift } from '../write.ts';
+import { again, rest, shift } from '../write.ts';
 
 /** Every part, tapped once, from the bottom. All of it's there. */
 const CHECK = "D3' A3' D4' F#4' A4' . D3+A3+D4+F#4+A4*6 . . . .";
@@ -147,6 +147,44 @@ export const theme: Theme = {
           close: [
             ...works(bays, 1, CLOSE),
             { by: 'wood', line: `${rest(16)} | x x x x x . X ${rest(9)}`, loud: 0.34, pan: 0.3 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'A pump house, starting up. Pedal, bellows, valve, wheel and a whistle, and one at a time they fall in. There’s a drip as well. He hasn’t found the drip.',
+      band: () => {
+        const by = -4;
+        const bays: Bay[] = [
+          { by: 'bassClarinet', up: by, loud: 1, pan: -0.2 },
+          { by: 'harmonium', up: by, loud: 0.7, pan: 0.45 },
+          { by: 'sunk', up: by, loud: 0.95, pan: -0.5 },
+          { by: 'clarinet', up: by, loud: 0.62, pan: 0.15 },
+          { by: 'xylo', up: by, loud: 0.62, pan: 0.6 },
+        ];
+        const tapped = `x x x x x . X ${rest(9)}`;
+        const steady = again('X . . x X . x . |', 8).replace(/ \|$/, '');
+        return {
+          step: 0.194,
+          bar: 8,
+          beat: 2,
+          open: [
+            ...works(bays, 1, OPEN),
+            { by: 'rim', line: `X ${rest(7)} | X ${rest(7)} | X ${rest(7)} | ${tapped}`, loud: 0.3, pan: 0.3 },
+            { by: 'drip', line: `. . . . . x ${rest(14)}`, loud: 0.5, pan: -0.6 },
+          ],
+          body: [
+            ...works(bays, 0.85, BODY),
+            { by: 'rim', line: `${clicks(ORDER, 'X')} | ${tapped} | ${rest(64)} | ${tapped} | ${clicks(REBUILD, 'X')} | ${rest(64)} | ${tapped}`, loud: 0.27, pan: 0.3 },
+            { by: 'horn', line: shift(`${rest(64)} | F#4*6 A4*2 | A4*8 | B4*6 A4*2 | F#4*8 | G4*6 F#4*2 | D4*8 | E4*6 F#4*2 | E4*8 | ${rest(64)} | G4*6 B4*2 | B4*8 | D5*6 B4*2 | G4*8 | F#4*6 G4*2 | A4*8 | C#4*6 E4*2 | A4*8 | ${rest(16)}`, by), loud: 0.7, pan: -0.05 },
+            { by: 'frame', line: `${rest(64)} | ${steady} | ${rest(64)} | ${steady} | ${rest(16)}`, loud: 0.4 },
+            // It isn't on any of the beats. It never will be.
+            { by: 'drip', line: `. . . . . x ${rest(11)}`, loud: 0.42, pan: -0.6 },
+          ],
+          close: [
+            ...works(bays, 1, CLOSE),
+            { by: 'rim', line: `${rest(16)} | ${tapped}`, loud: 0.3, pan: 0.3 },
+            { by: 'drip', line: `${rest(29)} x . .`, loud: 0.7, pan: -0.6 },
           ],
         };
       },

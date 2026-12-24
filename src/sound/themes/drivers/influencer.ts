@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, comp, rest, shift } from '../write.ts';
+import { again, comp, rest, shift, slow } from '../write.ts';
 
 /** Two seconds of it, and a run-up to the second line. */
 const HOOK = "E5' E5' . B4' D5*2 . C#5' | B4' . A4' B4 . E5 F#5 G#5'!";
@@ -148,6 +148,47 @@ export const theme: Theme = {
             { by: 'tabor', line: `${drum} | ${rest(32)}`, loud: 0.5 },
             { by: 'whistle', line: by(`${shift(HOOK, 15)} | ${rest(32)}`), loud: 0.4, pan: 0.15 },
             { by: 'lute', line: by(`${rest(32)} ${shift('A4*4, E4*4,', 3)} ${shift('A3+C#4*8,', 3)}`), loud: 1.05, pan: 0.1 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'He’s filming it on the beach. Every time he stops to check how it’s doing, something out past the buoys has a go at it, slowly and very well.',
+      band: () => {
+        const by = (line: string) => shift(line, -2);
+        const strum = (up: number) => by(shift(comp(CHORDS, "x' . x x'", { mid: 'B3', size: 3 }), up));
+        const bass = (up: number) => by(shift("E2' . . E2' D2*2' . D2' A2' . . A2' B2' . B2' B2'", up));
+        const drum = 'X . x x X . x . X . x x X x X X';
+        const theirs = (up: number) => by(shift(slow(HOOK.replace(/['!|]/g, ''), 2), up - 12));
+        const past = (gap: number, up: number) => (gap < 20 ? rest(gap) : `${rest((gap - 32) / 2)} ${theirs(up)} ${rest((gap - 32) / 2)}`);
+        return {
+          step: 0.133,
+          bar: 4,
+          beat: 4,
+          open: [
+            { by: 'xylo', line: by(`${HOOK} | ${rest(8)} | ${shift(HOOK, 1)} | ${rest(8)}`), loud: 1.05, pan: -0.1 },
+            { by: 'harmonium', line: `${strum(0)} | ${rest(8)} | ${strum(1)} | ${rest(8)}`, loud: 0.55, pan: 0.3 },
+            { by: 'bassClarinet', line: `${bass(0)} | ${rest(8)} | ${bass(1)} | ${rest(8)}`, loud: 0.7, pan: -0.25 },
+            { by: 'frame', line: `${drum} | ${rest(8)} | ${drum} | ${rest(8)}`, loud: 0.5 },
+            { by: 'clarinet', line: by(`${rest(24)} | ${shift(HOOK, 1)} | ${rest(8)}`), loud: 0.6, pan: 0.15 },
+          ],
+          body: [
+            { by: 'xylo', line: takes((up) => by(shift(HOOK, up))), loud: 0.82, pan: -0.1 },
+            { by: 'harmonium', line: takes(strum), loud: 0.42, pan: 0.3 },
+            { by: 'bassClarinet', line: takes(bass), loud: 0.55, pan: -0.25 },
+            { by: 'frame', line: takes(() => drum), loud: 0.4 },
+            { by: 'wood', line: takes(brighter(1, () => 'x x X x x x X x x x X x x x X X')), loud: 0.28, pan: -0.35 },
+            { by: 'clarinet', line: takes(brighter(2, (up) => by(shift(HOOK, up)))), loud: 0.5, pan: 0.15 },
+            { by: 'celesta', line: takes(brighter(3, (up) => by(shift('G#5*4 F#5*4 | E5*4 F#5*4', up)))), loud: 0.4, pan: 0.4 },
+            { by: 'horn', line: takes(() => rest(16), past), loud: 0.62, pan: 0.2, wet: 0.8 },
+            { by: 'tide', line: takes(() => rest(16), (gap) => (gap < 20 ? rest(gap) : `x ${rest(gap - 1)}`)), loud: 0.4, pan: -0.2 },
+          ],
+          close: [
+            { by: 'xylo', line: by(`${shift(HOOK, 3)} | ${rest(32)}`), loud: 1, pan: -0.1 },
+            { by: 'harmonium', line: `${strum(3)} | ${rest(32)}`, loud: 0.55, pan: 0.3 },
+            { by: 'bassClarinet', line: `${bass(3)} | ${rest(32)}`, loud: 0.7, pan: -0.25 },
+            { by: 'frame', line: `${drum} | ${rest(32)}`, loud: 0.5 },
+            { by: 'horn', line: `${rest(16)} | ${theirs(3)}`, loud: 0.8, pan: 0.2, wet: 0.8 },
           ],
         };
       },

@@ -156,5 +156,51 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A brass band on a pontoon that’s come undone. They finish, and they finish again, a bit further out. When it’s over there’s one small plop.',
+      band: () => {
+        const by = (line: string, up = 0) => shift(line, up - 5);
+        const long = (end: Ending) => chords(end).replace(/\*2' \. \./g, '*4');
+        const drums = 'X . . X . . X . | X . . X . . X . | X x X x X x X X | X . . . X . . .';
+        const plop = '. . . . X . . .';
+        const small = `. . . . Bb4' . . .`;
+        const TWICE = slow(FINALE.replace(/['!]/g, ''), 2);
+        return {
+          step: 0.172,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'flugel', line: by(`${FINALE} | ${rest(8)}`), loud: 1.05, pan: -0.2 },
+            { by: 'horn', line: by(`${under()} | ${rest(8)}`), loud: 0.6, pan: 0.2 },
+            { by: 'harmonium', line: by(`${long('C')} | ${rest(8)}`), loud: 0.42 },
+            { by: 'tuba', line: by(shift(`${bass('C')} | ${rest(8)}`, 12)), loud: 0.6, pan: 0.1 },
+            { by: 'timpani', line: `${drums} | ${rest(8)}`, loud: 0.5 },
+            { by: 'drip', line: `${rest(32)} | ${plop}`, loud: 1.1, pan: 0.25 },
+            { by: 'pizz', line: by(`${rest(32)} | ${small}`), loud: 0.7, pan: 0.25 },
+          ],
+          body: [
+            { by: 'flugel', line: by(`${FINALE} | {0.85} ${FINALE} {1} | ${rest(120)} | {0.8} ${shift(FINALE, 2)} | {0.65} ${shift(FINALE, 2)} {1} | ${rest(8)}`), loud: 0.76, pan: -0.2 },
+            { by: 'horn', line: by(`${under('Eb4')} | {0.85} ${under('F4')} {1} | ${rest(120)} | {0.8} ${shift(under(), 2)} | {0.65} ${shift(under(), 2)} {1} | ${rest(8)}`), loud: 0.46, pan: 0.2 },
+            // It carries on below deck.
+            { by: 'sunk', line: by(`${rest(72)} | ${FINALE} | ${rest(8)} | ${rest(144)}`), loud: 0.95, pan: 0.15 },
+            { by: 'cello', line: by(`${rest(112)} | ${shift(TWICE, -12)} | ${rest(80)}`), loud: 0.76, pan: -0.1 },
+            { by: 'harmonium', line: by(`${long('Ab')} | ${long('F')} | ${rest(48)} | E3+G3+C4*16 | F3+G3+B3*16 | E3+G3+C4*8 | F3+A3+D4*4 F3+G3+B3*4 | E3+G3+C4*8 | E3+A3+C4*8 | ${rest(8)} | ${shift(long('Am'), 2)} | ${shift(long('C'), 2)} | ${rest(8)}`), loud: 0.34 },
+            { by: 'tuba', line: by(shift(`${bass('Ab')} | ${bass('F')} | ${rest(120)} | ${shift(bass('Am'), 2)} | ${shift(bass('C'), 2)} | ${rest(8)}`, 12)), loud: 0.46, pan: 0.1 },
+            { by: 'timpani', line: `${drums} | ${drums} | ${rest(120)} | ${drums} | ${drums} | ${rest(8)}`, loud: 0.38 },
+            { by: 'drip', line: `${rest(64)} | ${plop} | ${rest(32)} | ${plop} | ${rest(64)} | ${plop} | ${rest(64)} | ${plop}`, loud: 0.95, pan: 0.25 },
+            { by: 'pizz', line: by(`${rest(64)} | ${small} | ${rest(32)} | ${small} | ${rest(64)} | ${small} | ${rest(64)} | ${shift(small, 2)}`), loud: 0.6, pan: 0.25 },
+          ],
+          close: [
+            { by: 'flugel', line: by(`${FINALE} | ${rest(8)}`), loud: 1, pan: -0.2 },
+            { by: 'horn', line: by(`${under()} | ${rest(8)}`), loud: 0.6, pan: 0.2 },
+            { by: 'harmonium', line: by(`${long('C')} | ${rest(8)}`), loud: 0.42 },
+            { by: 'tuba', line: by(shift(`${bass('C')} | ${rest(8)}`, 12)), loud: 0.6, pan: 0.1 },
+            { by: 'timpani', line: `${drums} | ${rest(8)}`, loud: 0.5 },
+            { by: 'drip', line: `${rest(32)} | . . X . . . . .`, loud: 1.1, pan: 0.25 },
+            { by: 'pizz', line: by(`${rest(32)} | . . Bb4' . . . . .`), loud: 0.7, pan: 0.25 },
+          ],
+        };
+      },
+    },
   },
 };

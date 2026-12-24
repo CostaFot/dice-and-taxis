@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, rest, shift } from '../write.ts';
+import { again, comp, rest, shift } from '../write.ts';
 
 /** Everything up to it: twelve steps, and the last of them's one semitone short. */
 const nearly = "G4*2 F#4 G4 Bb4*2 A4 Bb4 B4*4";
@@ -132,6 +132,47 @@ export const theme: Theme = {
             { by: 'chorus', line: down(`${rest(24)} E4+G4+C5*8!`), loud: 0.7 },
             { by: 'timpani', line: down(`C3 ${rest(23)} C3! ${rest(7)}`), loud: 0.7 },
             { by: 'zills', line: `${rest(24)} X ${rest(7)}`, loud: 0.42 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'She waits so long that the sea goes out to see what’s happening. Then there’s the note, and it all comes back in.',
+      band: () => {
+        const strut = (rhythm = "b' . x' . f' . x' .") => `${comp('Cm', rhythm, { mid: 'E4', low: 'C3' })} | ${comp('Fm G7', "b' . x' .", { mid: 'E4', low: 'C3' })} | ${comp('Cm', "b' . x' . b' . . .", { mid: 'E4', low: 'C3' })}`;
+        const SAID = [
+          'Eb5*3, D5 C5*2, G4*2, | Ab4*2, C5*2, B4*3, . | C5*4, . . . .',
+          '. . Eb5 D5 C5*3, . | F5*2, Eb5*2, D5*3, . | C5*2, G4*2, C5*3, .',
+          'G5*4, F5*2, Eb5*2, | D5*2, Eb5 F5 D5*2, B4*2, | C5*4, . . . .',
+          'C5 . Eb5 . G5*3, . | Ab5*3, F5 D5*2, B4*2, | C5*5, . . .',
+        ];
+        return {
+          step: 0.21,
+          bar: 1,
+          beat: 2,
+          open: [
+            { by: 'muted', line: `${nearly} ${rest(9)} ${it} . .`, loud: 1.05 },
+            { by: 'sunk', line: `C3+G3+Eb4*4 ${rest(17)} C3+G3+C4+E4+G4*6 . .`, loud: 0.7, pan: 0.25 },
+            { by: 'viols', line: `${rest(21)} E4+G4+C5*7 .`, loud: 0.62, pan: -0.2 },
+            { by: 'tide', line: `${rest(12)} x ${rest(7)} X ${rest(8)}`, loud: 0.62 },
+            { by: 'timpani', line: `${rest(21)} C3 ${rest(7)}`, loud: 0.5 },
+          ],
+          body: [
+            { by: 'muted', line: show(nearly, quiet, (i) => `${it} . . | ${SAID[i]}`), loud: 0.78 },
+            { by: 'sunk', line: show(`C3+G3+Eb4*4 ${rest(NEARLY - 4)}`, quiet, () => `C3+G3+C4+E4+G4*6 . . | ${strut()}`), loud: 0.5, pan: 0.25 },
+            { by: 'viols', line: show(rest(NEARLY), quiet, () => `E4+G4+C5*7 . | ${rest(24)}`), loud: 0.46, pan: -0.2 },
+            { by: 'harmonium', line: show(rest(NEARLY), quiet, () => `${rest(8)} | Eb3+G3+C4*7, . | F3+Ab3+C4*4, D3+G3+B3*3, . | Eb3+G3+C4*6, . .`), loud: 0.32, pan: 0.4 },
+            // Out, and in again.
+            { by: 'tide', line: show(rest(NEARLY), (long) => `x ${rest(long - 2)} X`, () => rest(32)), loud: 0.5 },
+            { by: 'timpani', line: show(rest(NEARLY), quiet, () => `C3 ${rest(31)}`), loud: 0.36 },
+            { by: 'frame', line: show(rest(NEARLY), quiet, () => `${rest(8)} | ${again('X . . x . x . .', 3)}`), loud: 0.36 },
+          ],
+          close: [
+            { by: 'muted', line: `${nearly} ${rest(11)} C5*8`, loud: 1 },
+            { by: 'sunk', line: `C3+G3+Eb4*4 ${rest(19)} C3+G3+C4+E4+G4*8`, loud: 0.7, pan: 0.25 },
+            { by: 'viols', line: `${rest(23)} E4+G4+C5*8`, loud: 0.62, pan: -0.2 },
+            { by: 'tide', line: `${rest(12)} x ${rest(9)} X ${rest(8)}`, loud: 0.62 },
+            { by: 'timpani', line: `${rest(23)} C3 ${rest(7)}`, loud: 0.5 },
           ],
         };
       },

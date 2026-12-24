@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { andThen, again, rest, shift } from '../write.ts';
+import { again, andThen, rest, shift } from '../write.ts';
 
 /** One note for each number, all the way to ten. */
 const ten = 'D4*2 E4*2 F#4*2 A4*2 B4*2 A4*2 F#4*2 E4*2 D4*4';
@@ -114,6 +114,40 @@ export const theme: Theme = {
           { by: 'viols', line: 'D3+G3+B3*4, C#3+E3+A3*4, D3+F#3+A3*8,', loud: 0.45 },
         ],
       }),
+    },
+    eldritch: {
+      how: 'She’s counting fathoms, and there’s a bell on the rope. Something comes up it, has a look round, and goes back down.',
+      band: () => {
+        const under = 'D3+F#3+A3*8, D3+G3+B3*8, D3+F#3+A3*4,';
+        const nearlyUnder = 'D3+F#3+A3*8, D3+G3+B3*4, C#3+E3+A3*8,';
+        const rope = 'D4*8, B3*8, D4*4,';
+        const nearlyRope = 'D4*8, B3*4, A3*8,';
+        return {
+          step: 0.252,
+          bar: 20,
+          beat: 2,
+          open: [
+            { by: 'harmonium', line: ten, loud: 1.05 },
+            { by: 'buoy', line: rope, loud: 0.45, pan: 0.35 },
+            { by: 'tide', line: `x ${rest(19)}`, loud: 0.4, pan: -0.3 },
+          ],
+          body: [
+            { by: 'harmonium', line: `${ten} | ${nearly} | {0.6} ${ten} {1} | ${seven} ${rest(6)} | ${rest(20)} | ${ten} | ${nearly} | ${ten}`, loud: 0.82 },
+            { by: 'buoy', line: `${rope} | ${nearlyRope} | ${rest(60)} | ${rope} | ${nearlyRope} | ${rope}`, loud: 0.36, pan: 0.35 },
+            // Up, a look, and down again.
+            { by: 'bassClarinet', line: `${rest(40)} | {0.3>1.1} D2*2 Eb2*2 E2*2 F2*2 F#2*2 G2*2 Ab2*2 A2*2 Bb2*2 B2*2 | {1.1} C3*2 C#3*2 D3*6 .*4 F#3' . A3' . F#3' . | {1>0.3} D3*2 C#3*2 C3*2 B2*2 Bb2*2 A2*2 Ab2*2 G2*2 F#2*2 D2*2 | {1} ${rest(60)}`, loud: 0.85, pan: -0.2 },
+            { by: 'humming', line: `${rest(20)} | ${nearlyUnder} | ${rest(60)} | ${under} | ${nearlyUnder} | ${under}`, loud: 0.38 },
+            { by: 'viol', line: `D3*4 A2*4 G2*4 B2*4 D3*4 | D3*4 A2*4 G2*4 A2*4 A2*4 | ${rest(60)} | D3*4 A2*4 G2*4 B2*4 D3*4 | D3*4 A2*4 G2*4 A2*4 A2*4 | D3*4 A2*4 G2*4 B2*4 D3*4`, loud: 0.5, pan: 0.15 },
+            { by: 'tide', line: `x ${rest(19)}`, loud: 0.3, pan: -0.3 },
+          ],
+          close: [
+            { by: 'harmonium', line: 'B4*2 A4*2 F#4*2 E4*2 D4*12', loud: 1 },
+            { by: 'buoy', line: `${rest(8)} D4*12`, loud: 0.62, pan: 0.35 },
+            { by: 'humming', line: 'D3+G3+B3*4, C#3+E3+A3*4, D3+F#3+A3*12,', loud: 0.45 },
+            { by: 'viol', line: 'G2*4 A2*4 D2*12', loud: 0.55, pan: 0.15 },
+          ],
+        };
+      },
     },
   },
 };

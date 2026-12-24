@@ -1,12 +1,13 @@
 import type { Plan } from '../game/city.ts';
 import type { CityId, LandmarkId } from '../game/types.ts';
 import { APPOINTMENTS } from './appointments.ts';
+import { ELDRITCH } from './eldritch/map.ts';
 import { FANTASY } from './fantasy/map.ts';
 import { FUTURE } from './future/map.ts';
 import { NORMAL } from './normal/map.ts';
 
 /** The streets of every city. */
-export const PLANS: Record<CityId, Plan> = { normal: NORMAL, future: FUTURE, fantasy: FANTASY };
+export const PLANS: Record<CityId, Plan> = { normal: NORMAL, future: FUTURE, fantasy: FANTASY, eldritch: ELDRITCH };
 
 /** What it says on a city's card, when you're choosing one. */
 interface Card {
@@ -36,6 +37,12 @@ export const CITIES: Record<CityId, Card> = {
     line: 'Here be dragons. Also roadworks.',
     middle: [560, 520],
     skyline: [['college', 44], ['taxOffice', 116], ['mayor', 184], ['tankard', 252]],
+  },
+  eldritch: {
+    name: 'Eldritch City',
+    line: 'It shouldn’t be here. It has planning permission.',
+    middle: [600, 560],
+    skyline: [['library', 44], ['lighthouse', 112], ['cathedral', 180], ['foldedHouse', 252]],
   },
 };
 

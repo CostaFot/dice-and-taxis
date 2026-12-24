@@ -29,8 +29,8 @@ const who = (id: string): Driver | undefined => DRIVERS.find((it) => it.id === i
 const nameOf = (id: string) => who(id)?.name ?? `${id.slice(0, 1).toUpperCase()}${id.slice(1)}, who isn’t in the game yet`;
 
 type Which = CityId | 'radio';
-const CITIES: readonly (readonly [Which, string])[] = [['normal', 'Normal City'], ['future', 'Future City'], ['fantasy', 'Fantasy City'], ['radio', 'Radio']];
-const LIGHT: Record<Which, string> = { normal: 'app-day', future: 'app-night', fantasy: 'app-dusk', radio: 'app-day' };
+const CITIES: readonly (readonly [Which, string])[] = [['normal', 'Normal City'], ['future', 'Future City'], ['fantasy', 'Fantasy City'], ['eldritch', 'Eldritch City'], ['radio', 'Radio']];
+const LIGHT: Record<Which, string> = { normal: 'app-day', future: 'app-night', fantasy: 'app-dusk', eldritch: 'app-night', radio: 'app-day' };
 
 /** Everything there is, in order, for listening straight through. */
 const ALL = THEMES.flatMap(({ id, cities }) => CITIES.filter(([which]) => which !== 'radio' && cities[which]).map(([which]) => ({ id, which })));

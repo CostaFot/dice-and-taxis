@@ -115,5 +115,37 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'She sings it on the bandstand. Her shadow’s under the bandstand, with a musical saw, and it’s the first time it’s ever had the better room.',
+      band: () => {
+        const by = (line: string) => shift(line, -2);
+        const rolled = (chords: string) => by(comp(chords, 'b 1 2 3 4 3 2 1 |', { mid: 'E4', low: 'C2', size: 4 }));
+        const long = (notes: string) => by(notes.split(' ').map((note) => `${note}*7, .`).join(' | '));
+        const under = (line: string, loud: number): Part => ({ ...shadow('saw', line, loud, -2), wet: 0.9 });
+        return {
+          step: 0.226,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'flute', line: by(`${WISH} | ${rest(8)}`), loud: 1, pan: -0.05 },
+            { by: 'sunk', line: `${rolled('C G7')} ${by('C2 E3 G3 C4*5,')}`, loud: 0.55, pan: 0.3 },
+            under(`${rest(3)} ${WISH} ${rest(5)}`, 0.46),
+          ],
+          body: [
+            { by: 'flute', line: by(`${THANKS} | ${WISH} | ${STARS} | ${rest(32)} | ${WISH} | ${THANKS} | ${PROMISE} | ${rest(16)}`), loud: 0.74, pan: -0.05 },
+            { by: 'sunk', line: `${rolled('C F C G7 Am G F G')} ${by('C2 E3 G3 C4*5,')} | ${rest(24)} | ${rolled('C G7 C F Am F G C')} ${by('C2 E3 G3 C4*5,')} | ${rest(8)}`, loud: 0.46, pan: 0.3 },
+            { by: 'harmonium', line: `${rest(96)} | ${by(comp('C G7 C F Am F G C', 'x*7, . |', { mid: 'E4', size: 3 }))} ${rest(16)}`, loud: 0.3, pan: 0.15 },
+            { by: 'viol', line: `${long('C3 F2 C3 G2 A2 G2 F2 G2 C3 A2 F2 G2 C3 G2 C3 F2 A2 F2 G2 C3 C3')} | ${rest(8)}`, loud: 0.42 },
+            { by: 'tide', line: `x ${rest(87)}`, loud: 0.32, pan: -0.4 },
+            under(BEHIND, 0.5),
+          ],
+          close: [
+            { by: 'flute', line: by(`G4*2 A4 B4 C5*4 | ${rest(8)}`), loud: 1, pan: -0.05 },
+            { by: 'sunk', line: by(`G2 B3 D4 F4 C2 E3 G3 C4 | ${rest(8)}`), loud: 0.55, pan: 0.3 },
+            under(`${rest(4)} G4*2 A4 B4 C5*8`, 0.56),
+          ],
+        };
+      },
+    },
   },
 };

@@ -7,6 +7,7 @@ import { type Bit, drift, toss } from './air.ts';
 import { still } from './Burst.tsx';
 import { type Camera, fit, paintAir } from './canvas.ts';
 import { derby, festival, strike, zombies } from './crowds.ts';
+import { bookCollection, greenSun, highTide, longThing, refolded, regatta, returnsDay, risingRain, roofCount, secondMoon, starsRight, visitingFog, wrongDoors } from './eldritch.ts';
 import { broomInspection, broomJam, deadQuestions, dragon, frogfall, glitterhail, guildsProcession, portal, spellstorm, tailwind, trollStrike, wishes, wizardsWar } from './fantasy.ts';
 import { acidRain, aurora, buildingMoved, calibration, climateWorks, drones, liftFailure, merger, paidRain, parkingRevolt, rationing, sandstorm, surgeStorm } from './future.ts';
 import type { Happening, Scene } from './ground.ts';
@@ -22,9 +23,11 @@ export const OUTSIDE: Record<ConditionId, (city: City, trouble: Trouble) => Happ
   flood, pothole, roadworks, market, schoolRun, motorcade, marathon, pigeons,
   buildingMoved, rationing, merger, parkingRevolt, drones, calibration, liftFailure, climateWorks,
   portal, trollStrike, deadQuestions, guildsProcession, wizardsWar, broomInspection, broomJam, dragon,
+  highTide, refolded, returnsDay, longThing, regatta, bookCollection, wrongDoors, roofCount,
   golden, leaves, snow, rain, fog,
   aurora, sandstorm, acidRain, paidRain, surgeStorm,
   wishes, tailwind, glitterhail, frogfall, spellstorm,
+  greenSun, secondMoon, starsRight, risingRain, visitingFog,
 };
 
 /** Map units a second. Slower than this isn't going anywhere, and faster than that is a different car. */

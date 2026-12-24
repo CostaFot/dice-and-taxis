@@ -110,5 +110,42 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'Something in the harbour plays his three notes back to him with the last one put right. He won’t have it. In the end it moves the harbour instead.',
+      band: () => {
+        const right = 'C4*2 E4*2 G4*3';
+        const said = (by: number) => shift(three, by);
+        const says = (by: number) => shift(right, by - 12);
+        const pick = (chords: string) => comp(chords, "b' 2' 3' 1' b' 3' 2' |", { mid: 'E4', low: 'C3' });
+        const deep = (notes: string) => notes.split(' ').map((note) => `${note}*4 ${shift(note, note === 'D3' || note === 'G2' ? 7 : -5)}*3`).join(' | ');
+        return {
+          step: 0.258,
+          bar: 7,
+          beat: 1,
+          open: [
+            { by: 'banjo', line: `${three} | ${rest(7)} | ${three} | ${rest(7)}`, loud: 1, pan: -0.25 },
+            { by: 'horn', line: `${rest(7)} | ${says(0)} | ${rest(7)} | ${says(0)}`, loud: 0.8, pan: 0.3 },
+            { by: 'buoy', line: `${rest(7)} | . . . . G4*3 | ${rest(7)} | . . . . G4*3`, loud: 0.55, pan: 0.4 },
+            { by: 'frame', line: 'X . x . X . x', loud: 0.42 },
+          ],
+          body: [
+            { by: 'banjo', line: `${said(0)} | ${rest(7)} | ${said(0)} | ${rest(7)} | ${said(5)} | ${rest(7)} | ${said(7)} | ${rest(7)} | ${pick('C Am F G')} ${said(0)} | ${rest(7)} | ${said(0)} | ${rest(7)} | ${said(0)} | ${said(0)} | ${said(12)} | ${said(0)}`, loud: 0.78, pan: -0.25 },
+            { by: 'horn', line: `${rest(7)} | ${says(0)} | ${rest(7)} | ${says(0)} | ${rest(7)} | ${says(5)} | ${rest(7)} | ${says(7)} | G3*4 E3*3 | A3*4 C4*3 | A3*4 F3*3 | B3*4 D4*3 | ${rest(7)} | ${says(0)} | ${rest(7)} | ${says(0)} | ${said(-12)} | ${said(-12)} | ${rest(7)} | ${said(-12)}`, loud: 0.62, pan: 0.3 },
+            { by: 'buoy', line: `${rest(7)} | . . . . G4*3 | ${rest(7)} | . . . . G4*3 | ${rest(7)} | . . . . C5*3 | ${rest(7)} | . . . . D5*3 | ${rest(28)} | ${rest(7)} | . . . . G4*3 | ${rest(7)} | . . . . G4*3 | . . . . F#4*3 | ${rest(7)} | . . . . F#4*3 | ${rest(7)}`, loud: 0.42, pan: 0.4 },
+            // It's the bit underneath that's given way.
+            { by: 'viol', line: `${deep('C3 C3 C3 C3 F2 F2 G2 G2 C3 A2 F2 G2 C3 C3 C3 C3')} | ${deep('D3 D3 G2 D3')}`, loud: 0.62 },
+            { by: 'harmonium', line: `${rest(56)} | G3+C4+E4*7, | A3+C4+E4*7, | A3+C4+F4*7, | B3+D4+G4*7, | ${rest(28)} | A3+C4+E4*7, | A3+C4+E4*7, | B3+D4+G4*7, | A3+C4+F#4*7,`, loud: 0.36 },
+            { by: 'frame', line: 'X . x . X . x', loud: 0.34 },
+            { by: 'tide', line: `x ${rest(34)}`, loud: 0.3, pan: -0.4 },
+          ],
+          close: [
+            { by: 'banjo', line: `${three} | D4+F#4+C5*7`, loud: 1, pan: -0.25 },
+            { by: 'horn', line: `${said(-12)} | F#3*7`, loud: 0.75, pan: 0.3 },
+            { by: 'viol', line: 'D3*4 A2*3 | D2+D3*7', loud: 0.7 },
+            { by: 'frame', line: 'X . x . X . x | X . . . . . .', loud: 0.45 },
+          ],
+        };
+      },
+    },
   },
 };

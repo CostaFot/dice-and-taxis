@@ -532,6 +532,131 @@ const art = {
   gem: [ink('M0-13L11 0 0 13-11 0z', 'tint', 2.6), mark('M-5-2L0-8', '#fff', 2.4)],
   tick: [mark('M-9 1l6 7L10-8', 'outline', 9.5), mark('M-9 1l6 7L10-8', 'go', 4.8)],
   cross: [mark('M-8-8L8 8M8-8L-8 8', 'outline', 9.5), mark('M-8-8L8 8M8-8L-8 8', 'flame', 4.8)],
+
+  /* Eldritch City */
+  /* Here on business. */
+  fogman: [
+    ink('M-9 13c-6 0-6-7-1-8-3-6 2-10 6-9 1-5 9-5 10 0 5 0 7 5 4 9 5 2 4 8-2 8z', '#E6EEE6', 2.2),
+    ink('M-5.4-6.4c-.6-8.6 11-8.6 10.4 0z', '#22355C', 2),
+    ink('M-9.5-6.8H9l-1.5 3H-8z', '#22355C', 1.8),
+    flat(circle(-2.8, -0.4, 1.3) + circle(2.6, -0.4, 1.3), 'outline'),
+    mark('M8 4.5v-2.5h5v2.5', 'outline', 2),
+    ink('M4.5 4.5h12v8.5h-12z', '#905826', 2),
+  ],
+  /* The new one. It's got the better figure. */
+  moon: [
+    ink(circle(0, 0, 14), '#FFF6D4', 2.6),
+    flat('M3-12.6a13 13 0 0 1 0 25.2 17 17 0 0 0 0-25.2z', '#DCE3C2'),
+    flat(circle(-5, -2, 1.9) + circle(4, -2, 1.9), 'outline'),
+    mark('M-4 5q3.5 3 7 0', 'outline', 2),
+    flat(circle(-8.5, 2.5, 2) + circle(7.5, 2.5, 2), 'pink'),
+  ],
+  /* The right way up, for here. */
+  brolly: [
+    mark('M0 5v-16q0-3.5-3.5-3.5T-7-11', 'outline', 4),
+    mark('M0 5v-16q0-3.5-3.5-3.5T-7-11', '#D28633', 1.6),
+    ink('M-14-2C-12 9-6 13 0 13S12 9 14-2c-3 3-6 3-9 0-3 3-7 3-10 0-3 3-6 3-9 0z', 'tint', 2.4),
+    mark('M-5-1Q-4 8 0 12.5 4 8 5-1', 'outline', 1.4),
+  ],
+  robed: [
+    ink('M-9 14C-8.5 2-6-3 0-3s8.5 5 9 17z', 'tint', 2.4),
+    ink('M-7-3C-9-14-3-16 0-16s9 2 7 13c-2 3-12 3-14 0z', 'tint', 2.2),
+    ink('M-4.4-4.5c-1.5-9 10.3-9 8.8 0-1.5 2.5-7.3 2.5-8.8 0z', '#E8AE7C', 1.8),
+    flat(circle(-1.9, -6.5, 1.1) + circle(1.9, -6.5, 1.1), 'outline'),
+    mark('M7 2l7-10', 'outline', 4.6),
+    mark('M7 2l7-10', 'tint', 2),
+  ],
+  lounger: [
+    ink('M-15 11l5-9h25l-5 9z', 'tint', 2.2),
+    mark('M-9.5 10.5l4-8M-1 10.5l4-8M7 10.5l4-8', '#fff', 2.2),
+    mark('M2 4h8M2 5l4-6 4 6', 'outline', 5),
+    mark('M2 4h8M2 5l4-6 4 6', '#E8AE7C', 2.4),
+    ink('M-6 0h9v6h-9z', 'blue', 2),
+    ink(circle(-8.5, 1.5, 4.6), '#E8AE7C', 2),
+    mark('M-11 .8h4.5', 'outline', 2.8),
+  ],
+  armchair: [
+    mark('M-8 11v3M8 11v3', 'outline', 4.4),
+    ink('M-9 5c-3-12-2-19 9-19S12-7 9 5z', 'tint', 2.4),
+    ink('M-14 11V1c0-5 6-5 6 0v3H8V1c0-5 6-5 6 0v10z', 'tint', 2.4),
+    flat(circle(-3.5, -5.5, 1.7) + circle(3.5, -5.5, 1.7), 'outline'),
+    mark('M-6-9l4 1.5M6-9L2-7.5M-2 0q2-1.6 4 0', 'outline', 1.8),
+  ],
+  /* In the lead. */
+  wardrobe: [
+    ink('M-13 1l24-4 4 4-3 9-23 2-4-4z', '#B46A34', 2.4),
+    mark('M-13 1l2 11M1-1l1 12M-7 4.5l5-.6M5 3.5l5-.6', 'outline', 1.6),
+    mark('M-1-1v-13', 'outline', 3),
+    ink('M-1-14.5l-7 3-2.5 5 3 1.5 1.5-1.5V-1l11-1.5V-7l2 1 2-3.5-5-5z', 'tint', 2),
+  ],
+  bathtub: [
+    ink(circle(0, -8, 4.4), '#E8AE7C', 2),
+    mark('M-5-1q-5-3-4-9M5-1q5-3 4-9', 'outline', 5),
+    mark('M-5-1q-5-3-4-9M5-1q5-3 4-9', '#E8AE7C', 2.4),
+    flat(circle(-1.5, -8.5, 1) + circle(1.7, -8.5, 1), 'outline'),
+    ink('M-13 0h26c0 8-4 11-8 11H-5c-4 0-8-3-8-11z', '#fff', 2.4),
+    mark('M-14.5 0h29', 'outline', 5),
+    mark('M-14.5 0h29', 'tint', 2.2),
+  ],
+  door: [
+    ink('M-9.5 14v-25q9.5-7 19 0v25z', '#FFF3DC', 2.4),
+    ink('M-6.5 14v-23h13v23z', 'tint', 2),
+    mark('M-3.5-5.5h7v6h-7zM-3.5 4.5h7v5h-7z', 'outline', 1.4),
+    flat(circle(4.2, 2.5, 1.5), 'cab'),
+    ink('M-12 13.5h24', 'outline', 2.4),
+  ],
+  book: [
+    ink('M0 6c-4-3-9-3-14-1v-13c5-2 10-2 14 1 4-3 9-3 14-1V5C9 3 4 3 0 6z', '#fff', 2.2),
+    mark('M-14 6.5c5-2 10-2 14 1.5C4 4.5 9 4.5 14 6.5', 'tint', 3.6),
+    mark('M0-7V6M-10.5-4.5q3-.8 6 .5M-10.5-.5q3-.8 6 .5M4.5-4q3-1.3 6-.5M4.5 0q3-1.3 6-.5', 'outline', 1.3),
+  ],
+  librarian: [
+    ink('M-8 14C-7.5 4-5.5-2 0-2s7.5 6 8 16z', 'tint', 2.4),
+    ink(circle(0, -12.5, 3), '#C9D3CF', 1.8),
+    ink(circle(0, -6.4, 5.2), '#E8AE7C', 2.2),
+    ink('M-5.5-7.5c.6-6 10.4-6 11 0-3-2.2-8-2.2-11 0z', '#C9D3CF', 1.8),
+    flat(circle(-2.1, -5.8, 1.5) + circle(2.1, -5.8, 1.5), 'outline'),
+    ink('M1.5 2h10v10.5h-10z', 'flame', 2),
+    mark('M4 5h5M4 7.8h3', '#fff', 1.4),
+  ],
+  /* What's on the roofs. This one's down as “other”. */
+  roofer: [
+    ink('M-9 13C-12-2-8-13 0-13S12-2 9 13c-3 2-15 2-18 0z', 'tint', 2.4),
+    ink(circle(-3.4, -4, 3), '#fff', 1.6),
+    ink(circle(3.4, -4, 3), '#fff', 1.6),
+    flat(circle(-2.7, -3.6, 1.3) + circle(4.1, -3.6, 1.3), 'outline'),
+    mark('M-2 3q2 1.5 4 0', 'outline', 1.6),
+  ],
+  counter: [
+    mark('M-7 14L-3-6M7 14L3-6M-6 9.5h12M-5 5h10', 'outline', 3.6),
+    mark('M-7 14L-3-6M7 14L3-6M-6 9.5h12M-5 5h10', '#D28633', 1.4),
+    ink('M-5 4c0-7 1-10 5-10s5 3 5 10z', 'tint', 2.2),
+    ink(circle(0, -9, 4.6), '#E8AE7C', 2),
+    ink('M-5-10.5c.5-6 9.5-6 10 0z', 'cab', 1.8),
+    ink('M2.5-3.5h8v8.5h-8z', '#fff', 1.8),
+    mark('M4.8-1.5v3.5M6.6-1.5v3.5M8.4-1.5v3.5', 'outline', 1.1),
+  ],
+  /* From Low Tide. They thought the street was a bit dry. */
+  swimmer: [
+    ink('M-6-4.5c-5-4-8-4-10-2.5 3 2 3 4 3 6 3 0 5 1 6 3zM6-4.5c5-4 8-4 10-2.5-3 2-3 4-3 6-3 0-5 1-6 3z', 'tint', 1.8),
+    ink('M-4-9c-1-5 2-7 6-7-1 3 1 4 2 7z', 'tint', 1.8),
+    ink(circle(0, -2.5, 6.6), '#5FBFB2', 2.2),
+    flat(circle(-2.5, -3, 1.4) + circle(2.5, -3, 1.4), 'outline'),
+    mark('M-2 .8q2 1.8 4 0', 'outline', 1.6),
+    flat('M-14 11q0-6 5-6 2 0 3 1.5 6 2 12 0Q7 5 9 5q5 0 5 6z', 'foam'),
+  ],
+  mapSheet: [
+    ink('M-14-9l9 3 10-4 9 3V9l-9-3L-5 10l-9-3z', '#FFF3DC', 2.4),
+    mark('M-5-6v16M5-10V6', 'outline', 1.6),
+    mark('M-11-3l4 5 5-3M1-2l3 4 7-4', 'tint', 2.4),
+    mark('M8 1l3 3M11 1L8 4', 'flame', 1.8),
+  ],
+  /* Upside down. It's somebody's street. */
+  roofDown: [
+    ink('M-10-13H10V1H-10z', '#F5ECD2', 2.4),
+    ink('M-13 0h26L7 12H-7z', 'tint', 2.4),
+    ink('M-6.5-9h4.5v5h-4.5zM2-9h4.5v5H2z', 'cab', 1.6),
+  ],
 } satisfies Record<string, readonly Layer[]>;
 
 export type BitId = keyof typeof art;

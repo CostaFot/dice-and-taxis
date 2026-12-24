@@ -63,6 +63,10 @@ them enough. `gossip.ts` is what the drivers think of each other, and `chat.ts` 
 | Singh and Pablo | Singh thinks that it's a lesson. Pablo thinks that it's about him |
 | Xandria and Sir Pouncealot | Either of them would fight a roundabout. He'd introduce himself first, and thank it after |
 | Dr Voss and Hester Bramblewick | Neither of them will tell you what's in it. Hester knows |
+| Evelyn Tide and Steve | They're both two people. He hopes that you haven't noticed, and she's sent you a form about it |
+| Evelyn Tide and Brenda Stopwatch | Brenda would tell the tide off for being early. Evelyn would ask it if everything was all right at home |
+| Mr Gloopkins, Dollop and CABBY | Dollop wants a bun, CABBY wants to be liked, and Mr Gloopkins would like to know where to put this |
+| Mr Gloopkins and Tiny | They both hug. She's afraid of breaking you, and he's afraid of letting go too soon |
 | Uncle Cardboard, Priya and Hester Bramblewick | Any of them can mend it with what's in the glovebox. Priya's stays mended, and Hester's comes into leaf |
 
 ## Stories they tell
@@ -116,6 +120,11 @@ than starting a new one.
 | The cauldron | Hester had left it to soak. Barry says that it was lovely soup | Both of them |
 | The jars | Hester and Dr Voss swap them. One of them writes down what's inside, and the other one gives it a name | Both of them |
 | The cloak | Sir Pouncealot puts one over a puddle whenever Doris goes by. She's got six | Doris |
+| The locker | Mr Vesper and Evelyn share one, and he sleeps in it. He says that hers gets the weekends off | Both of them |
+| The towel | Tiny holds it up for Evelyn, and shuts her eyes. She's been trusted with the glasses | Both of them |
+| “Well done” | What Mr Gloopkins said when somebody told him that Evelyn had changed | Evelyn |
+| The dance floor | DJ Handbrake says that Mr Gloopkins was one. Mr Gloopkins says that he was told to drop the bass, so he dropped it, and it's in bits | Both of them |
+| The good cry | Tiny and Mr Gloopkins had one. They had to be wrung out | Tiny |
 | Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Dollop ate Sunday | Stavros, Ms Tanaka, Grit, Dollop |
 | The loaf | Momentum Bird wouldn't stop and eat, so Stavros threw her one. She caught it | Both of them |
 | The race | The Smudge beat Zip by nothing, and says she had time to learn the cello. Momentum Bird beat everybody, and hadn't heard it was on | Zip, The Smudge, Momentum Bird, Roland Rocket |
@@ -905,6 +914,53 @@ the next one.
 - **Music:** a gallant fanfare that trips over the kerb, gets up, and does it again properly. He always finishes.
   It's sometimes on the second go. The quiet part's for the horse.
 - **Not settled:** who it was that knighted him.
+
+### Evelyn Tide
+
+*The IT Crowd.* Eldritch City. She used to look after the staff at the Department of Unusual Affairs. When the tide
+comes in she turns into something else, and she treats it as a change of address.
+
+- **In the data:** `evelyn` · Comes in with the tide · hiding It was the other one.
+- **Sounds:** the nicest person in an office, explaining a policy that happens to be about her.
+- **Notices:** paperwork, damp, and whether anybody's been told.
+- **Gets wrong:** how surprised you are. She's got a leaflet, so she thinks that's been dealt with.
+- **Takes seriously:** time off in lieu, the towel, and which of them was driving.
+- **Laughs at:** forms with one box. Never at what she turns into, and never at anybody who's looked away.
+- **Pleased:** “That's gone very smoothly. I'll tell myself later.”
+- **When it goes wrong:** “That'll need two forms. One for each of me.”
+- **Caught out:** “Good afternoon, officer. Which of us was speeding?”
+- **Means it:** “I've got two birthdays, and I've asked for both of them off.”
+- **People:** the other one, who's her. They leave each other notes.
+- **Secret:** which way round it is.
+- **Music:** a tidy little office tune that goes out, and comes back a bit lower each time with its shoes wet. The
+  same six notes both ways. It's never in a hurry, and it's never quite on the same shelf.
+- **Not settled:** whether the two of them have ever met.
+
+She changes, and nothing's wrong with either of her. The joke's the form and never the body. She keeps her glasses
+and her badge on, whichever she is.
+
+### Mr Gloopkins
+
+*The Office (US).* Eldritch City. Somebody made him, a long time ago, to be useful. He's big and soft, and he does
+exactly what he's told.
+
+- **In the data:** `shoggoth` · Takes things literally · hiding Big hug.
+- **Sounds:** a very large present that's pleased to be yours.
+- **Notices:** what you said. Not what you meant.
+- **Gets wrong:** every saying there is. He's got the thing you mentioned, and he's holding it.
+- **Takes seriously:** signs, instructions, and his supervisor, who he carries.
+- **Laughs at:** nothing. He's delighted, which isn't the same. Never at anybody who's asked for a hug.
+- **Pleased:** “I helped! Did you see which bit was me?”
+- **When it goes wrong:** “I did exactly what I was told. I think that somebody told me wrong.”
+- **Caught out:** “I've done nothing wrong today. It took me all morning.”
+- **Means it:** “This is you. You're here. I'll let go when you're ready.”
+- **People:** his supervisor, who's very light. The buses, who never complained.
+- **Secret:** what he was made to hold up, and where he goes on his day off.
+- **Music:** a big soft step and a squeeze, and then the same thing again because you smiled. Somebody told him to
+  play it by ear, and he's looking for the ear.
+- **Not settled:** who made him.
+
+He's got two eyes and a bow tie, and he's never wet, sticky or full of anything. What's funny is what he was told.
 
 ## Legends
 

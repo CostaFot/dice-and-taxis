@@ -102,5 +102,40 @@ export const theme: Theme = {
         ],
       }),
     },
+    eldritch: {
+      how: 'A seaside hotel out of season, with some of the sea in it. The piano’s been under twice and she’s dusted it both times. A musical saw joins in from the landing, and she lets it.',
+      band: () => {
+        const by = (line: string) => shift(line, -2);
+        const tray = (chords: string) => by(comp(chords, "x*3, .", { mid: 'A3', size: 3 }));
+        const feet = (chords: string) => by(comp(chords, "b*3' .", { low: 'F2' }));
+        // The first two are where they've always been. After that the last chord's in a different room.
+        const FIRST = 'F6 F/A C7 Dm7 F6 D7 C7 A7';
+        const MOVED = 'F6 F/A C7 Bbm6 F6 F/A C7 G7';
+        const LANDING = 'Dm7 Am7 Bb6 F/A Gm7 C7 F/A C7';
+        return {
+          step: 0.268,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'sunk', line: by(home('D5')), loud: 1.1, pan: -0.1 },
+            { by: 'harmonium', line: tray('F6 F/A C7 Dm7'), loud: 0.45, pan: 0.3 },
+            { by: 'viol', line: feet('F6 F/A C7 Dm7'), loud: 0.6 },
+          ],
+          body: [
+            { by: 'sunk', line: by(`${home('D5')} | ${home('E5')} | ${rest(32)} | ${home('Db5')} | ${home('B4')} | ${rest(16)} | ${home('D5')}`), loud: 0.85, pan: -0.1 },
+            { by: 'saw', line: by(`${rest(32)} | F5*2 E5 D5 C5*3~ A4 | Bb4*2 C5 D5 A4*4~ | G4*2 A4 Bb4 D5*2~ C5 Bb4 | A4 G4 F4 E4 G4*4~ | ${rest(32)} | . . . . D5*4 | C5*4~ A4*4~ | ${rest(16)}`), loud: 0.5, pan: 0.35 },
+            { by: 'harmonium', line: `${tray(FIRST)} ${tray(LANDING)} ${tray(MOVED)} ${tray('F6 F6 F6 F6')} ${tray('F6 F/A C7 Dm7')}`, loud: 0.36, pan: 0.3 },
+            { by: 'viol', line: `${feet(FIRST)} ${feet(LANDING)} ${feet(MOVED)} ${rest(16)} ${feet('F6 F/A C7 Dm7')}`, loud: 0.55 },
+            { by: 'tide', line: `x ${rest(15)}`, loud: 0.3, pan: -0.4 },
+          ],
+          close: [
+            { by: 'sunk', line: by('A4*2 C5 D5 C5*2 . A4 | C5 Bb4 A4 G4*3 . . | A4*8'), loud: 1.05, pan: -0.1 },
+            { by: 'saw', line: by(`${rest(16)} | C5*8`), loud: 0.45, pan: 0.35 },
+            { by: 'harmonium', line: `${tray('F6 F/A C7 C7')} ${by('F3+A3+D4*8,')}`, loud: 0.45, pan: 0.3 },
+            { by: 'viol', line: `${feet('F6 F/A C7 C7')} ${by('F2*8')}`, loud: 0.6 },
+          ],
+        };
+      },
+    },
   },
 };

@@ -172,5 +172,45 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'The road’s in a loop tonight, so it keeps catching itself up. By the third time round it’s waving. Then the harbour bridge goes up, and all three of it have to wait.',
+      band: () => {
+        const by = -4;
+        const seats: Seat[] = [
+          { by: 'pizz', up: by, loud: 1.1, pan: -0.55 },
+          { by: 'xylo', up: by, loud: 0.8, pan: 0.55 },
+          { by: 'clarinet', up: by, loud: 0.8, pan: 0 },
+        ];
+        const oom = (chords: string) => comp(chords, "b' . x' b' . f' x' . |", { mid: 'B3', low: 'E2', size: 2 }).replace(/ \|$/, '');
+        const chain = (up: number) => `${shift(oom('Em G Am C'), up + by)} | ${shift('D3', up + by)}' ${rest(7)}`;
+        const go = 'X . x x X . x x';
+        const run = `${again(`${go} |`, 4)} X . . . . . . .`;
+        const bridge = (up: number) => shift(`E5*4, B4*4, | E5*4, B4*4, | E5*4, B4*4, | E5*4, B4*4, | ${rest(8)}`, up + by);
+        return {
+          step: 0.142,
+          bar: 8,
+          beat: 4,
+          open: [
+            ...three(seats, [OFF], 1.05),
+            { by: 'sunk', line: chain(0), loud: 0.6, pan: 0.2 },
+            { by: 'box', line: run, loud: 0.42 },
+          ],
+          body: [
+            ...three(seats, CHAINS, 0.85),
+            { by: 'sunk', line: KEYS.map((up, i) => (STOPPED[i] ? `${shift('E2+B2*16, | E2+B2*16,', up + by)} | ${rest(8)}` : chain(up))).join(' | '), loud: 0.5, pan: 0.2 },
+            { by: 'bassClarinet', line: KEYS.map((up, i) => (STOPPED[i] ? rest(40) : shift("E2' . . B2' . . E2' . | G2' . . D3' . . G2' . | A2' . . E3' . . A2' . | C3' . . G2' . . C3' . | D3' . . . . . . .", up + by))).join(' | '), loud: 0.5, pan: -0.25 },
+            { by: 'box', line: STOPPED.map((stopped) => (stopped ? `${rest(32)} | ${go}` : run)).join(' | '), loud: 0.34 },
+            { by: 'buoy', line: KEYS.map((up, i) => (STOPPED[i] ? bridge(up) : rest(40))).join(' | '), loud: 0.42, pan: 0.4 },
+          ],
+          close: [
+            { by: 'pizz', line: shift(`${PHRASE} | ${PHRASE.slice(0, -4)} E5' | E4+B4+E5*8`, by), loud: 1.1, pan: -0.55 },
+            { by: 'xylo', line: shift(`. . . ${PHRASE.slice(0, -10)} | ${PHRASE.slice(0, -4)} E5' | E5*8`, by), loud: 0.8, pan: 0.55 },
+            { by: 'clarinet', line: shift(`. . . . . . E5' E5' | ${PHRASE.slice(0, -4)} E5' | E5*8`, by), loud: 0.8, pan: 0 },
+            { by: 'sunk', line: `${shift(oom('Am B7'), by)} | ${shift('E2+B2+E3+B3*8', by)}`, loud: 0.62, pan: 0.2 },
+            { by: 'box', line: `${go} | ${go} | X . . . . . . .`, loud: 0.42 },
+          ],
+        };
+      },
+    },
   },
 };

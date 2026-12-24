@@ -1,7 +1,10 @@
 import { Fragment, type ReactNode, type RefObject, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import '@fontsource/alice/400.css';
 import '@fontsource/almendra/400.css';
 import '@fontsource/almendra/700.css';
 import '@fontsource/anton/400.css';
+import '@fontsource/archivo-narrow/500.css';
+import '@fontsource/archivo-narrow/700.css';
 import '@fontsource/im-fell-english/400.css';
 import '@fontsource/michroma/400.css';
 import '@fontsource/newsreader/500.css';
@@ -9,8 +12,10 @@ import '@fontsource/playfair-display/700.css';
 import '@fontsource/playfair-display/800-italic.css';
 import '@fontsource/saira-condensed/500.css';
 import '@fontsource/saira-condensed/700.css';
+import '@fontsource/spirax/400.css';
 import '@fontsource/unifrakturcook/700.css';
 import '@fontsource/vt323/400.css';
+import '@fontsource/zilla-slab/700.css';
 import '../styles/edition.css';
 import { Journalist } from '../art/journalists.tsx';
 import { Emblem } from '../art/mastheads.tsx';
@@ -30,6 +35,7 @@ const TYPE: Record<CityId, readonly string[]> = {
   normal: ['400 20px Anton', '700 20px "Playfair Display"', 'italic 800 20px "Playfair Display"', '500 20px Newsreader'],
   future: ['400 20px Michroma', '700 20px "Saira Condensed"', '500 20px "Saira Condensed"', '400 20px VT323'],
   fantasy: ['400 20px Almendra', '700 20px Almendra', '700 20px UnifrakturCook', '400 20px "IM Fell English"'],
+  eldritch: ['400 20px Spirax', '400 20px Alice', '700 20px "Zilla Slab"', '500 20px "Archivo Narrow"', '700 20px "Archivo Narrow"'],
 };
 
 export const typeFor = (city: CityId): Promise<unknown> => Promise.all(TYPE[city].map((font) => document.fonts.load(font)));
@@ -49,6 +55,8 @@ const NAMES: Record<TitleId, readonly [small: string, big: string]> = {
   nullSignal: ['', 'Null Signal'],
   bentQuill: ['The Bent', 'Quill'],
   royalChronicle: ['The Royal', 'Chronicle'],
+  drownedHerald: ['The Drowned', 'Herald'],
+  rationalObserver: ['The Rational', 'Observer'],
 };
 
 /** Words that stay small in a headline. */

@@ -111,5 +111,33 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'There’s a band on the pier, playing something slow about the sea. There’s somebody under the boards, keeping up with it. The band think that’s the sea.',
+      band: () => {
+        const by = (line: string) => shift(line, -1);
+        return {
+          step: 0.138,
+          bar: 8,
+          beat: 4,
+          open: [
+            { by: 'pizz', line: by(quietly(FIRST)), loud: 0.5, pan: 0.45 },
+            { by: 'flugel', line: by(tune(FIRST)), loud: 1, pan: -0.1 },
+            { by: 'harmonium', line: by(low(FIRST)), loud: 0.5, pan: -0.3 },
+          ],
+          body: [
+            { by: 'pizz', line: by(all(quietly)), loud: 0.43, pan: 0.45 },
+            { by: 'flugel', line: by(only([0, 3], tune)), loud: 0.78, pan: -0.1 },
+            { by: 'saw', line: by(only([1, 4], tune)), loud: 0.58, pan: -0.2 },
+            { by: 'horn', line: by(only([2], tune)), loud: 0.7 },
+            { by: 'harmonium', line: by(all(low)), loud: 0.42, pan: -0.3 },
+            { by: 'viol', line: by(all(low)), loud: 0.42, pan: 0.1 },
+          ],
+          close: [
+            { by: 'harmonium', line: by(`D3*14, ${rest(18)}`), loud: 0.42, pan: -0.3 },
+            { by: 'pizz', line: by(`${STEPS} | ${STEPS} | D4' A4' E4' . . . . . | D4*8,`), loud: 0.6, pan: 0.2 },
+          ],
+        };
+      },
+    },
   },
 };

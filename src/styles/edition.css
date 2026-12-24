@@ -665,6 +665,151 @@
   font: 400 12.5px/1.08 'IM Fell English', Georgia, serif;
 }
 
+/* The Drowned Herald: it was down there for a while, and it's dried out nicely. The tide got as far as the middle. */
+
+.rival-drownedHerald {
+  --stock: #dcebdf;
+  --print: #12343a;
+  --spot: #1f7d7f;
+  --tint: #a5d2c2;
+  --body: 400 calc(14.5px * var(--scale)) / 1.14 Alice, Georgia, serif;
+}
+
+/* The line's a row of dips in the wet half, filled in with the dry one. */
+.edition-pair > .rival-drownedHerald {
+  background:
+    radial-gradient(ellipse 13px 8px at 50% 0, var(--stock) 97%, #0000) 0 56% / 26px 9px repeat-x,
+    linear-gradient(#0000 56%, #c3dfd1 0),
+    var(--stock);
+}
+
+.rival-drownedHerald .rival-name {
+  position: relative;
+  gap: 5px;
+  background: var(--print);
+  color: #eaf6ee;
+  font: 400 21.5cqw/0.86 Spirax, Georgia, serif;
+}
+
+/* It's still got its feet in the water. */
+.rival-drownedHerald .rival-name::after {
+  content: '';
+  position: absolute;
+  inset: 66% 0 0;
+  background: radial-gradient(ellipse 11px 6px at 50% 0, #0000 96%, rgb(31 125 127 / 0.7)) 0 0 / 22px 100% repeat-x;
+}
+
+.rival-drownedHerald .rival-name svg {
+  height: 36px;
+  --outline: #eaf6ee;
+  --stock: var(--spot);
+}
+
+.rival-drownedHerald .rival-name small {
+  margin: 3px 0 -1px;
+  color: var(--tint);
+  font-size: 14px;
+  line-height: 1.05;
+}
+
+.rival-drownedHerald :is(h2, h3) {
+  font-family: Spirax, Georgia, serif;
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.rival-drownedHerald h2 {
+  text-align: center;
+}
+
+.rival-drownedHerald .rival-by {
+  font: 400 13px/1.08 Alice, Georgia, serif;
+}
+
+.rival-drownedHerald .rival-face {
+  overflow: hidden;
+  border: 3px solid var(--print);
+  border-radius: 50% 50% 10px 10px;
+}
+
+.rival-drownedHerald .rival-stamp {
+  bottom: 7%;
+  left: 50%;
+  padding: 0.12em 0.6em 0.2em;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  background: rgb(220 235 223 / 0.94);
+  color: var(--print);
+  font: 400 clamp(13px, 15cqw, 23px)/1.1 Spirax, Georgia, serif;
+  rotate: -8deg;
+  translate: -50% 0;
+}
+
+.rival-drownedHerald b {
+  color: #14595c;
+  font-weight: 400;
+}
+
+/* The Rational Observer: straight lines, four holes for the ring binder, and nothing wrong with the corner. */
+
+.rival-rationalObserver {
+  --stock: #ece8dc;
+  --print: #2c2b2f;
+  --spot: #8a6f4d;
+  --tint: #cfd0c4;
+  --body: 500 calc(14.5px * var(--scale)) / 1.17 'Archivo Narrow', 'Arial Narrow', sans-serif;
+}
+
+.rival-rationalObserver .rival-name {
+  gap: 5px;
+  margin: 0 var(--side);
+  border-bottom: 4px solid var(--print);
+  font: 700 18.5cqw/0.82 'Zilla Slab', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.rival-rationalObserver .rival-name svg {
+  height: 32px;
+}
+
+.rival-rationalObserver .rival-name small {
+  margin-bottom: 1px;
+  color: #6b5436;
+  font: 700 12px/1 'Archivo Narrow', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.rival-rationalObserver :is(h2, h3) {
+  font-family: 'Zilla Slab', Georgia, serif;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.rival-rationalObserver .rival-by {
+  font: 500 13px/1.1 'Archivo Narrow', 'Arial Narrow', sans-serif;
+}
+
+.rival-rationalObserver .rival-face {
+  border: 2px solid var(--print);
+}
+
+.rival-rationalObserver .rival-story {
+  padding-top: 6px;
+  border-top: 1.5px solid var(--print);
+}
+
+.rival-rationalObserver b {
+  font-weight: 700;
+}
+
+.rival-rationalObserver .rival-mark {
+  padding: 4px 6px;
+  border: 1.5px solid var(--print);
+  font: 700 12.5px/1.12 'Archivo Narrow', 'Arial Narrow', sans-serif;
+  text-align: center;
+}
+
 /* What each of them says at the bottom */
 
 .slogan-redLight {
@@ -690,6 +835,14 @@
 
 .slogan-royalChronicle {
   font: 400 14.5px/1 'IM Fell English', Georgia, serif;
+}
+
+.slogan-drownedHerald {
+  font: 400 14.5px/1.05 Spirax, Georgia, serif;
+}
+
+.slogan-rationalObserver {
+  font: 700 13.5px/1.1 'Zilla Slab', Georgia, serif;
 }
 
 /* One from each side, and then whatever's been stamped on it. The paper lands when the Detour does. */

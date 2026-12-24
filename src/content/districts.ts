@@ -35,6 +35,16 @@ const list: Record<CityId, readonly District[]> = {
     { id: 'gravely', name: 'Gravely', plain: 'Cemetery', like: 'hardShoulder', weights: { conversation: 1.5, crime: 1.4 } },
     { id: 'misspell', name: 'Misspell', plain: 'Wizards', like: 'culDeSac', weights: { route: 1.6, mechanical: 1.4 } },
   ],
+  eldritch: [
+    { id: 'oldMarket', name: 'Old Market', plain: 'Shops', like: 'muchHonking', weights: { crowd: 1.5, opportunity: 1.6 } },
+    { id: 'unusualAffairs', name: 'Unusual Affairs', plain: 'Government', like: 'contraflow', weights: { police: 1.9, conversation: 1.3 } },
+    { id: 'folded', name: 'The Folded Quarter', plain: 'Old streets, mostly', like: 'oldToll', weights: { route: 2.2 } },
+    { id: 'sunkenCathedral', name: 'Sunken Cathedral', plain: 'An island, usually', like: 'extraTime', weights: { crowd: 1.7, traffic: 1.3 } },
+    { id: 'drownedHarbour', name: 'Drowned Harbour', plain: 'Docks', like: 'laybyOnSea', weights: { animal: 1.7, crime: 1.5 } },
+    { id: 'university', name: 'University Quarter', plain: 'Students', like: 'upperIdling', weights: { conversation: 1.7, animal: 1.3 } },
+    { id: 'lowTide', name: 'Low Tide', plain: 'Flats, mostly wet', like: 'hardShoulder', weights: { mechanical: 1.6, errand: 1.5 } },
+    { id: 'ordinary', name: 'Ordinary Heights', plain: 'Suburbs, they say', like: 'culDeSac', weights: { errand: 1.6, conflict: 1.4 } },
+  ],
 };
 
 export const DISTRICTS = Object.fromEntries(

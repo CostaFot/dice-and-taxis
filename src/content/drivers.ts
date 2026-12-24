@@ -3,6 +3,7 @@ import { LEGENDS } from './cast/legends.ts';
 import { he, it, she, they } from './cast/pronouns.ts';
 import { TOWN } from './cast/town.ts';
 import { WONDERS } from './cast/wonders.ts';
+import { ELDRITCH_DRIVERS } from './eldritch/cast.ts';
 
 /** The cast. Fixed, so players get to know them: who's worth it, who's cheap, and who's lying. */
 export const DRIVERS: readonly Driver[] = [
@@ -811,6 +812,7 @@ export const DRIVERS: readonly Driver[] = [
     farewell: 'A noble journey deserves a noble tip.',
     review: { good: 'Bowed on the way out. Mended a gate.', bad: 'Slammed the drawbridge. Didn’t bow.' },
   },
+  ...ELDRITCH_DRIVERS,
   ...TOWN,
   ...LEGENDS,
   ...WONDERS,

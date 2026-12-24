@@ -138,5 +138,47 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'It goes off the end of the pier with its arms out. The sea’s a foot deep there, and it’s a tuba.',
+      band: () => {
+        const skies: Sky[] = ['F', 'Am', 'D'];
+        const airs: Record<Sky, string> = { C: 'G3+D4+F4*8,', Ab: 'G3+C4+Eb4*8,', F: 'A3+C4+E4*8,', D: 'A3+C4+F#4*8,', Am: 'G3+C4+E4*8,' };
+        const feet: Record<Sky, string> = { C: 'G2*16,', Ab: 'Ab2*16,', F: 'F2*16,', D: 'D3*16,', Am: 'A2*16,' };
+        const each = (line: (sky: Sky) => string) => [...skies.map(line), 'VERSES', line('Ab'), line('C')];
+        const plain = shift(PLAIN, -12);
+        const verses = (parts: string[], middle: string) => parts.map((part) => (part === 'VERSES' ? middle : part)).join(' | ');
+        const pluck = comp('C Am F C F Am G7', 'b 1 2 3 2 1 2 3 |', { mid: 'E4', low: 'C3', size: 3 }).replace(/ \|$/, '');
+        return {
+          step: 0.176,
+          bar: 8,
+          beat: 4,
+          open: [
+            { by: 'clarinet', line: `${SWOOP} | ${rest(8)}`, loud: 1, pan: -0.1 },
+            { by: 'celesta', line: `${shift(SWOOP, 12).replace(' | B6*7~ A6', '')} | ${rest(16)}`, loud: 0.45, pan: 0.35 },
+            { by: 'harmonium', line: `${rest(8)} | ${airs.C} | ${rest(8)}`, loud: 0.5, pan: 0.15 },
+            { by: 'viol', line: `${feet.C} | ${rest(8)}`, loud: 0.5, pan: -0.25 },
+            { by: 'tuba', line: `${rest(16)} | ${plain}`, loud: 1.1 },
+            { by: 'drip', line: `${rest(20)} x . . .`, loud: 0.5, pan: 0.3 },
+          ],
+          body: [
+            { by: 'clarinet', line: verses(each((sky) => `${SWOOPS[sky]} | ${rest(8)}`), `${VERSE} | ${rest(72)}`), loud: 0.76, pan: -0.1 },
+            { by: 'saw', line: verses(each(() => rest(24)), `${rest(64)} | ${shift(VERSE, 12)} | ${rest(8)}`), loud: 0.55, pan: 0.2 },
+            { by: 'celesta', line: verses(each((sky) => `${shift(SWOOPS[sky], 12).replace(/ \|.*$/, '')} | ${rest(16)}`), rest(128)), loud: 0.34, pan: 0.35 },
+            { by: 'harmonium', line: verses(each((sky) => `${rest(8)} | ${airs[sky]} | ${rest(8)}`), rest(128)), loud: 0.42, pan: 0.15 },
+            { by: 'sunk', line: verses(each(() => rest(24)), `${pluck} | ${rest(8)} | ${pluck} | ${rest(8)}`), loud: 0.52, pan: 0.25 },
+            { by: 'viol', line: verses(each((sky) => `${feet[sky]} | ${rest(8)}`), `C3*8, | A2*8, | F2*8, | C3*8, | F2*8, | A2*8, | G2*8, | ${rest(8)} | C3*8, | A2*8, | F2*8, | C3*8, | F2*8, | A2*8, | G2*8, | ${rest(8)}`), loud: 0.5, pan: -0.25 },
+            { by: 'tuba', line: verses(each(() => `${rest(16)} | ${plain}`), `${rest(56)} | ${plain} | ${rest(56)} | ${plain}`), loud: 0.95 },
+            { by: 'drip', line: verses(each(() => `${rest(20)} x . . .`), `${rest(60)} x . . . | ${rest(60)} x . . .`), loud: 0.4, pan: 0.3 },
+          ],
+          close: [
+            { by: 'clarinet', line: `${SWOOPS.Am} | ${rest(8)}`, loud: 1, pan: -0.1 },
+            { by: 'celesta', line: `${shift(SWOOPS.Am, 12).replace(/ \|.*$/, '')} | ${rest(16)}`, loud: 0.45, pan: 0.35 },
+            { by: 'harmonium', line: `${rest(8)} | ${airs.Am} | ${rest(8)}`, loud: 0.5, pan: 0.15 },
+            { by: 'viol', line: `${feet.Am} | ${rest(8)}`, loud: 0.5, pan: -0.25 },
+            { by: 'tuba', line: `${rest(16)} | C3*8`, loud: 1.1 },
+          ],
+        };
+      },
+    },
   },
 };

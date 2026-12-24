@@ -1,4 +1,5 @@
 import type { Appointment } from '../game/types.ts';
+import { ELDRITCH_APPOINTMENTS } from './eldritch/appointments.ts';
 import { FANTASY_APPOINTMENTS } from './fantasy/appointments.ts';
 import { FUTURE_APPOINTMENTS } from './future/appointments.ts';
 
@@ -193,7 +194,7 @@ const list: readonly Appointment[] = [
 ];
 
 /** You said yes to five things today. One is drawn from each tier, in order, for whichever city it is. */
-export const APPOINTMENTS: readonly Appointment[] = [...list, ...FUTURE_APPOINTMENTS, ...FANTASY_APPOINTMENTS];
+export const APPOINTMENTS: readonly Appointment[] = [...list, ...FUTURE_APPOINTMENTS, ...FANTASY_APPOINTMENTS, ...ELDRITCH_APPOINTMENTS];
 
 export const appointment = (id: string): Appointment => {
   const found = APPOINTMENTS.find((item) => item.id === id);

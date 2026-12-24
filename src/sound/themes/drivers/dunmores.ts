@@ -138,5 +138,36 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'He’s got the chart and she’s got the tide table. The same street’s in two different places, and they’re both right.',
+      band: () => {
+        const down = (line: string) => shift(line, -12);
+        const strum = (chords: string) => comp(chords, "b*3, . 1, 2, 3*2, |", { mid: 'E4', low: 'E2' });
+        return {
+          step: 0.25,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'cello', line: `${down(said)} | ${rest(8)} | ${down(his)}`, loud: 1.1, pan: -0.35 },
+            { by: 'oboe', line: `${rest(8)} | ${meant} | ${hers}`, loud: 0.85, pan: 0.35 },
+            { by: 'sunk', line: `${strum('A')} ${strum('A')} ${comp('E7 A', 'b*2, x*2,', { mid: 'E4', low: 'E2' })}`, loud: 0.55 },
+          ],
+          body: [
+            // The street's in A, then it's in C, then it's in E flat, and then it's back. They haven't noticed.
+            { by: 'cello', line: `${down(said)} | ${rest(8)} | ${down(his)} | ${down(shift(said, 3))} | ${rest(8)} | ${down(shift(his, 3))} | ${down(shift(said, 6))} | ${rest(8)} | ${rest(32)} | ${down(meant)} | ${rest(8)} | ${down(his)} | ${down(his)} | ${rest(16)}`, loud: 0.85, pan: -0.35 },
+            { by: 'oboe', line: `${rest(8)} | ${meant} | ${hers} | ${rest(8)} | ${shift(meant, 3)} | ${shift(hers, 3)} | ${rest(8)} | ${shift(meant, 6)} | ${rest(32)} | ${rest(8)} | ${said} | ${hers} | ${shift(hers, 0)} | ${rest(16)}`, loud: 0.7, pan: 0.35 },
+            { by: 'sunk', line: `${strum('A A')} ${comp('E7 A', 'b*2, x*2,', { mid: 'E4', low: 'E2' })} | ${strum('C C')} ${comp('G7 C', 'b*2, x*2,', { mid: 'E4', low: 'E2' })} | ${strum('Eb Eb')} A4, C#5*2, B4, G#4*4, | F#4, A4*2, G#4, E4*2, F#4*2, | D4, F#4*2, A4, G#4*2, B4*2, | A4*8, | ${strum('A A')} ${comp('E7 A E7 A', 'b*2, x*2,', { mid: 'E4', low: 'E2' })} | A2, E3, A3, C#4, E4, A4, C#5*2, | A2+E3+A3*8,`, loud: 0.5 },
+            { by: 'harmonium', line: `${rest(64)} | E3+A3+C#4*4, D3+G#3+B3*4, | D3+F#3+A3*4, C#3+E3+A3*4, | D3+F#3+B3*4, D3+G#3+B3*4, | C#3+E3+A3*8, | ${rest(48)}`, loud: 0.4, pan: 0.1 },
+            { by: 'clock', line: 'x . . . x . . .', loud: 0.3, pan: 0.15 },
+            { by: 'tide', line: `x ${rest(23)}`, loud: 0.3, pan: -0.15 },
+          ],
+          close: [
+            { by: 'cello', line: `${down('E4 F#4*2 G#4 G#4*4,')} | ${down('A4*8,')}`, loud: 1.05, pan: -0.35 },
+            { by: 'oboe', line: 'G#4 A4*2 B4 B4*4, | C#5*8,', loud: 0.8, pan: 0.35 },
+            { by: 'sunk', line: `${strum('E7')} A2+E3+A3+C#4+E4*8`, loud: 0.55 },
+          ],
+        };
+      },
+    },
   },
 };

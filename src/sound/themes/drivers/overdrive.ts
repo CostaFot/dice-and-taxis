@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { andThen, again, comp, rest, shift } from '../write.ts';
+import { again, andThen, comp, rest, shift } from '../write.ts';
 
 /** Nine storeys of it. */
 const STEP = 'D2*3! D2 F2*2! G2*2 | A2*7! .';
@@ -146,6 +146,49 @@ export const theme: Theme = {
             { by: 'bassoon', line: `${by(STEP).replace(/!/g, '')} | ${rest(16)}`, loud: 0.62, pan: 0.3 },
             { by: 'war', line: `${tread} | ${rest(16)}`, loud: 0.85 },
             { by: 'recorder', line: `${rest(16)} | ${by(SALUTE.replace('D6*7 .', 'D6*8'))}`, loud: 0.85, pan: 0.05 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'Something nine storeys tall is wading across the bay, being careful of the boats. There’s somebody on top in a very small hat, and they salute the lighthouse.',
+      band: () => {
+        const by = (line: string) => shift(line, -1);
+        const up = (line: string) => by(shift(line, 12));
+        const tread = 'X . . . X . . . | X . x . X . x .';
+        const hall = (chords: string) => by(comp(chords, 'x*8, |', { mid: 'A3', size: 3 })).replace(/ \|$/, '');
+        const VIEWS = 'Dm Bb C F Gm Dm A7 Dm';
+        return {
+          step: 0.23,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'tuba', line: `${up(STEP)} | ${rest(16)}`, loud: 1, pan: -0.15 },
+            { by: 'organ', line: `${up(STEP).replace(/!/g, '')} | ${rest(16)}`, loud: 0.6, pan: 0.2 },
+            { by: 'timpani', line: `${tread} | ${rest(16)}`, loud: 0.6 },
+            { by: 'tide', line: `X ${rest(7)} | X ${rest(23)}`, loud: 0.6 },
+            { by: 'clarinet', line: `${rest(16)} | ${by(SALUTE)}`, loud: 0.8, pan: 0.05 },
+          ],
+          body: andThen([
+            { by: 'tuba', line: `${up(SECOND)} | ${rest(16)} | ${up(THIRD)} | ${rest(16)} | ${rest(64)} | ${up(STEP)} | ${rest(16)}`, loud: 0.8, pan: -0.15 },
+            { by: 'organ', line: `${up(SECOND).replace(/!/g, '')} | ${rest(16)} | ${up(THIRD).replace(/!/g, '')} | ${rest(16)} | ${hall(VIEWS)} | ${up(STEP).replace(/!/g, '')} | ${rest(16)}`, loud: 0.44, pan: 0.2 },
+            { by: 'timpani', line: `${tread} | ${rest(16)} | ${tread} | ${rest(16)} | ${rest(64)} | ${tread} | ${rest(16)}`, loud: 0.46 },
+            { by: 'tide', line: `X ${rest(7)} | X ${rest(23)} | X ${rest(7)} | X ${rest(23)} | x ${rest(63)} | X ${rest(7)} | X ${rest(23)}`, loud: 0.44 },
+            { by: 'clarinet', line: by(`${rest(16)} | ${REPORT} | ${rest(16)} | ${NOTED} | ${rest(64)} | ${rest(16)} | ${SALUTE}`), loud: 0.64, pan: 0.05 },
+            { by: 'horn', line: by(`${rest(64)} | ${VIEW} | ${rest(32)}`), loud: 0.76, pan: -0.05 },
+            { by: 'sunk', line: `${rest(64)} | ${by(comp(VIEWS, 'b . 1 . 2 . 3 . |', { mid: 'F4', low: 'C3', size: 3 }))} ${rest(32)}`, loud: 0.5, pan: 0.35 },
+          ], [
+            { by: 'clarinet', line: by(TIPTOE), loud: 0.56, pan: 0.05 },
+            { by: 'pizz', line: by(`D3' . A3' . D3' . A3' . | A2' . E3' . A2' . . . | ${rest(16)}`), loud: 0.6, pan: 0.35 },
+            { by: 'tuba', line: by(`${rest(16)} | ${shift(SALUTE, -24)}`), loud: 0.7, pan: -0.15 },
+            { by: 'timpani', line: `${rest(24)} | {0.3>1} x x x x x x x x`, loud: 0.42 },
+          ]),
+          close: [
+            { by: 'tuba', line: `${up(STEP)} | ${rest(16)}`, loud: 1, pan: -0.15 },
+            { by: 'organ', line: `${up(STEP).replace(/!/g, '')} | ${rest(16)}`, loud: 0.6, pan: 0.2 },
+            { by: 'timpani', line: `${tread} | ${rest(16)}`, loud: 0.6 },
+            { by: 'tide', line: `X ${rest(7)} | X ${rest(23)}`, loud: 0.6 },
+            { by: 'clarinet', line: `${rest(16)} | ${by(SALUTE.replace('D6*7 .', 'D6*8'))}`, loud: 0.8, pan: 0.05 },
           ],
         };
       },

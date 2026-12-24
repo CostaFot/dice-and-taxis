@@ -43,20 +43,23 @@
 .where-says {
   display: grid;
   gap: 1px;
-  padding: 7px 126px 9px 11px;
+  padding: 7px 11px 9px;
   border-top: 3px solid var(--outline);
   font-size: 15.5px;
   line-height: 1.2;
 }
 
 .where-says strong {
+  padding-right: 124px;
   font: italic 800 27px/1 var(--display);
 }
 
+/* Beside the name and up over the edge of the map, so that what's under the name gets the whole width and stays on
+   one line. The map's top left corner is clear at every size, for whatever a city has to say about itself. */
 .where-locals {
   position: absolute;
   right: 9px;
-  bottom: 8px;
+  bottom: 31px;
   display: flex;
   gap: 6px;
 }

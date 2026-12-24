@@ -1,12 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { hunt, PLACES, relay, slips } from '../scripts/score.ts';
+import { OPEN } from '../src/content/cities.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { advance } from '../src/game/engine.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { CLOCK } from '../src/game/tuning.ts';
-import type { CityId, Run } from '../src/game/types.ts';
+import type { Run } from '../src/game/types.ts';
 import { readLine } from '../src/sound/band.ts';
 import { scoreFor } from '../src/sound/cues.ts';
 import { type Arrangement, readSection, type Theme } from '../src/sound/themes/theme.ts';
@@ -15,7 +16,6 @@ import { VOLUMES } from '../src/sound/themes/volumes.ts';
 import type { State } from '../src/ui/store.ts';
 import { riding } from './helpers.ts';
 
-const CITIES: readonly CityId[] = ['normal', 'future', 'fantasy'];
 const FILES = import.meta.glob<{ theme: Theme }>('../src/sound/themes/drivers/*.ts', { eager: true });
 const themes = Object.values(FILES).map(({ theme }) => theme);
 const played = themes.flatMap((theme) => Object.entries(theme.cities).map(([city, { band }]) => ({ name: `${theme.id} in ${city}`, theme, music: band() })));
@@ -25,7 +25,7 @@ describe('drivers’ themes', () => {
     for (const { id, city } of DRIVERS) {
       const theme = FILES[`../src/sound/themes/drivers/${id}.ts`]?.theme;
       expect(theme?.id, `a theme for ${id}`).toBe(id);
-      expect(Object.keys(theme?.cities ?? {}).sort(), id).toEqual([...(city ? [city] : CITIES)].sort());
+      expect(Object.keys(theme?.cities ?? {}).sort(), id).toEqual([...(city ? [city] : OPEN)].sort());
     }
   });
 

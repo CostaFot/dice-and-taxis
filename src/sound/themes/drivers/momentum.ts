@@ -153,5 +153,41 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'It’s going straight across the harbour, along the bottom. Other people’s tunes go over the top of it, and one of them looks down.',
+      band: () => {
+        const by = -4;
+        const walk = (chords: string) => shift(comp(chords, "b*2' . f' b*2' . f' |", { low: 'E2' }), by).replace(/ \|$/, '');
+        const chords = 'Am Am F F C C G G Dm Dm Am Am F F G G Am Am C C F F Dm Dm Em Em Am Am F F C C G G Am';
+        const tread = 'X . x . X . x x';
+        return {
+          step: 0.164,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'cello', line: shift(onward(OPEN, 0, ''), by), loud: 1 },
+            { by: 'tuba', line: walk('Am Am F F G'), loud: 0.55, pan: 0.15 },
+            { by: 'frame', line: tread, loud: 0.45 },
+            { by: 'tide', line: `x ${rest(39)}`, loud: 0.35, pan: -0.3 },
+          ],
+          body: [
+            { by: 'cello', line: shift(onward(BODY, OPEN, ''), by), loud: 0.84 },
+            { by: 'tuba', line: walk(chords), loud: 0.46, pan: 0.15 },
+            { by: 'harmonium', line: shift(comp(chords, ". . x' . . . x' . |", { mid: 'E4', size: 3 }), by).replace(/ \|$/, ''), loud: 0.36, pan: -0.3 },
+            ...passing('sunk', shift(DORIS, by), 34, BODY, 0.95),
+            ...passing('clarinet', shift(STEVE, by), 98, BODY, 0.75),
+            ...passing('saw', shift(BARRY, by + 12), 164, BODY, 0.55),
+            ...passing('kalimba', shift(CABBY, by), 232, BODY, 0.95),
+            { by: 'frame', line: tread, loud: 0.36 },
+            { by: 'tide', line: `x ${rest(69)}`, loud: 0.3, pan: -0.3 },
+          ],
+          close: [
+            { by: 'cello', line: shift(onward(CLOSE, OPEN + BODY, ''), by), loud: 1 },
+            { by: 'tuba', line: `${walk('F G')} | ${shift('A2*16,', by)}`, loud: 0.55, pan: 0.15 },
+            { by: 'frame', line: `${tread} | ${tread} | X ${rest(15)}`, loud: 0.45 },
+          ],
+        };
+      },
+    },
   },
 };

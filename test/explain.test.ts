@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS, driver } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
@@ -81,7 +82,7 @@ describe('a badge', () => {
   });
 
   it('has no blanks left in it, and no numbers that got lost on the way', () => {
-    for (const city of ['normal', 'future', 'fantasy'] as const) {
+    for (const city of OPEN) {
       const run = newRun({ city, known: DRIVERS.map(({ id }) => id) });
       for (const d of DRIVERS) for (const id of [...d.traits, d.hidden]) expect(card(id, run, d), id).not.toMatch(/[{}]|undefined|NaN|\.\.|\+0|−0/);
     }

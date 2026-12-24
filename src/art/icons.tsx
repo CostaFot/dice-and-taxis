@@ -50,11 +50,12 @@ export function Icon({ name, size = 20, className }: { name: LineIcon; size?: nu
   );
 }
 
-/** What a city goes by when there's only room for a full stop: a traffic cone, a chip and a castle. One solid shape each, because it has to work at 14px. */
+/** What a city goes by when there's only room for a full stop: a traffic cone, a chip, a castle and an octopus. One solid shape each, because it has to work at 14px. */
 const MARKS: Record<CityId, string> = {
   normal: 'M10 2h4l1.4 5H8.6zM7.9 9.5h8.2l1.3 4.5H6.6zM5.9 16.5h12.2l.7 2.5H22v3H2v-3h3.2z',
   future: 'M8 1.5h2.5V5h3V1.5H16V5h3v3h3.5v2.5H19v3h3.5V16H19v3h-3v3.5h-2.5V19h-3v3.5H8V19H5v-3H1.5v-2.5H5v-3H1.5V8H5V5h3zM9 9v6h6V9z',
   fantasy: 'M2.5 3h4v3H9V3h6v3h2.5V3h4v8l-2.5 2v9h-4.5v-4.5a2.5 2.5 0 0 0-5 0V22H5v-9l-2.5-2z',
+  eldritch: 'M12 1.5a7.6 7.6 0 0 1 7.6 7.6c0 2.6-1 3.9-1 5.4 0 1.9 1.2 2.6 2.4 2.6.9 0 1.5.7 1.5 1.5s-.7 1.6-1.7 1.6c-2.5 0-4-1.5-4.6-3.3-.1 2.3.3 5.6-1.6 5.6-1.2 0-1.5-1-1.5-2.3v-2.7h-2.2v2.7c0 1.3-.3 2.3-1.5 2.3-1.9 0-1.5-3.3-1.6-5.6-.6 1.8-2.1 3.3-4.6 3.3-1 0-1.7-.7-1.7-1.6s.6-1.5 1.5-1.5c1.2 0 2.4-.7 2.4-2.6 0-1.5-1-2.8-1-5.4A7.6 7.6 0 0 1 12 1.5z',
 };
 
 /** Next to somebody who only works there. */

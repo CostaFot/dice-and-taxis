@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { comp, rest, shift } from '../write.ts';
+import { again, comp, rest, shift } from '../write.ts';
 
 /** Four big strides, and after each of them there's somebody he knows. */
 const STRIDES = ['D4*2 A4*3 B4 A4*2', 'G4*2 B4*3 D5 B4*2', 'A4*2 D5*3 E5 F#5*2', 'E5*2 C#5*3 B4 A4*2'] as const;
@@ -137,6 +137,46 @@ export const theme: Theme = {
             { by: 'chorus', line: down("C#4+E4+A4*6, D4+F#4+A4*2, | F#4+A4' D4+F#4' . F#4+A4' D4+F#4+A4*4"), loud: 0.6 },
             { by: 'hurdy', line: down('A3+E4*8 | D3+A3*8'), loud: 0.34, pan: -0.4 },
             { by: 'cittern', line: down(`${comp('A', 'b . x x f . x x |', { mid: 'E4', low: 'D3' })} D4+F#4+A4' . . D4+F#4+A4' D3+A3+D4+F#4*4`), loud: 0.45, pan: 0.2 },
+            { by: 'frame', line: 'X . . x X . . . | X . . x X . . .', loud: 0.5 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'He says hello to the harbour wall, a bollard and somebody’s boat, and they all say it back. By the second time round, one of them’s saying it first.',
+      band: () => {
+        const early = (which: readonly number[], by = 0) => HELLOS.map((hello, i) => `${rest(8)} | ${which.includes(i) ? `${shift(hello, by)} . . . . . .` : rest(8)}`).join(' | ');
+        const strum = (chords: string) => comp(chords, 'b . x x f . x x |', { mid: 'E4', low: 'D3' }).replace(/ \|$/, '');
+        const ROAD = 'D D G G D D A A';
+        const down = (line: string) => shift(line, -12);
+        const end = `${STRIDES[0]} | . . ${HELLOS[0]} . . . . | ${last}`;
+        return {
+          step: 0.234,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'horn', line: down(`${STRIDES[0]} | . . ${HELLOS[0]} . . . . | ${STRIDES[1]} | . . ${HELLOS[1]} . . . .`), loud: 1.05 },
+            { by: 'buoy', line: `${rest(8)} | . . . . . F#4' D4' . | ${rest(16)}`, loud: 0.85, pan: 0.4 },
+            { by: 'bassoon', line: down(`${rest(24)} | . . . . . B4' G4' .`), loud: 0.75, pan: -0.4 },
+            { by: 'sunk', line: strum('D D G G'), loud: 0.42, pan: 0.2 },
+          ],
+          body: [
+            { by: 'horn', line: down(`${walk} | ${walk} | ${end}`), loud: 0.76 },
+            { by: 'sunk', line: `${strum(ROAD)} | ${strum(ROAD)} | ${strum('D D A D')}`, loud: 0.38, pan: 0.2 },
+            { by: 'buoy', line: `${back([0, 2])} | ${back([0, 1, 2, 3])} | ${rest(8)} | . . . . . F#4' D4' . | ${rest(8)} | . . . . . F#4' D4' .`, loud: 0.62, pan: 0.4 },
+            { by: 'bassoon', line: down(`${back([1, 3])} | ${back([0, 1, 2, 3])} | ${rest(8)} | . . . . . F#4' D4' . | ${rest(8)} | . . . . . F#4' D4' .`), loud: 0.55, pan: -0.4 },
+            // This one's got there before him.
+            { by: 'saw', line: `${rest(64)} | ${early([1, 3])} | ${rest(8)} | F#5' D5' . . . . . . | ${rest(16)}`, loud: 0.62, pan: -0.15 },
+            { by: 'humming', line: `${rest(64)} | F#3+A3*8, | F#3+A3*6, . . | G3+B3*8, | G3+B3*6, . . | F#3+A3*8, | F#3+A3*6, . . | E3+A3*8, | E3+A3*6, . . | F#3+A3*8, | F#3+A3*6, . . | E3+A3*6, F#3+A3*2, | F#3+A3*6, . .`, loud: 0.45 },
+            { by: 'frame', line: 'X . . x X . . .', loud: 0.42 },
+            { by: 'wood', line: `${rest(64)} | ${again('x . x . x . x x |', 12)}`.replace(/ ?\|$/, ''), loud: 0.26, pan: 0.15 },
+          ],
+          close: [
+            { by: 'horn', line: down("E5*2 C#5*3 E5 D5*2 | F#5' D5' . F#5' D5*4"), loud: 1 },
+            { by: 'saw', line: `${rest(8)} | . . . F#5' D5*4`, loud: 0.62, pan: -0.15 },
+            { by: 'humming', line: "C#3+E3+A3*6, D3+F#3+A3*2, | F#3+A3' D3+F#3' . F#3+A3' D3+F#3+A3*4", loud: 0.62 },
+            { by: 'buoy', line: `${rest(8)} | F#4' D4' . . D4*4`, loud: 0.6, pan: 0.4 },
+            { by: 'sunk', line: `${strum('A')} | D3+F#3+A3' . . D3+F#3+A3' D3+A3+D4+F#4*4`, loud: 0.45, pan: 0.2 },
             { by: 'frame', line: 'X . . x X . . . | X . . x X . . .', loud: 0.5 },
           ],
         };
