@@ -57,18 +57,32 @@ const nightsOnly = (d: Driver): boolean => traitsOf(d).some((trait) => trait.nig
 /** Whether they're working at all right now. */
 const working = (run: Run, d: Driver): boolean => (run.journey.night || !nightsOnly(d)) && (!d.city || d.city === cityFor(run).id);
 
+/** Puts somebody at the end of the list of who's been about, which outlasts the day. */
+function seen({ market }: Run, id: DriverId): void {
+  market.recent = [...market.recent.filter((other) => other !== id), id].slice(-MARKET.forgotten);
+}
+
+/** How ready somebody is to turn up again, going by how many others have since. It's never long before it's something. */
+function rested({ market }: Run, id: DriverId): number {
+  const at = market.recent.indexOf(id);
+  const since = at < 0 ? MARKET.forgotten : market.recent.length - 1 - at;
+  if (since < MARKET.memory) return 0;
+  return Math.max(MARKET.again, Math.min(1, (since - MARKET.memory) / (MARKET.forgotten - MARKET.memory)));
+}
+
 function chooseDriver(run: Run): DriverId | null {
-  const { market } = run;
   const about = DRIVERS.filter((d) => working(run, d));
+  const visible = run.market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
+  const ready = new Map(about.map((d) => [d.id, visible.includes(d.id) ? 0 : rested(run, d.id)]));
   const sharing = new Map<Driver['stars'], number>();
-  for (const d of about) if (!d.city && !nightsOnly(d)) sharing.set(d.stars, (sharing.get(d.stars) ?? 0) + 1);
-  const visible = market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
+  for (const d of about) if (!d.city && !nightsOnly(d)) sharing.set(d.stars, (sharing.get(d.stars) ?? 0) + (ready.get(d.id) ?? 0));
   const found = pickWeighted(run, about, (d) => {
-    if (visible.includes(d.id) || market.recent.includes(d.id)) return 0;
-    if (nightsOnly(d)) return MARKET.nights;
-    if (d.city) return MARKET.locals;
-    // Everybody with the same rating shares it, so taking somebody on doesn't make it any commoner.
-    return MARKET.mix[d.stars] / (sharing.get(d.stars) ?? 1);
+    const rest = ready.get(d.id) ?? 0;
+    if (nightsOnly(d)) return MARKET.nights * rest;
+    if (d.city) return MARKET.locals * rest;
+    // Everybody with the same rating shares it, so taking somebody on doesn't make it any commoner. Neither does
+    // having seen most of them lately: it's which of them that changes, and not how good they are.
+    return rest && (MARKET.mix[d.stars] * rest) / (sharing.get(d.stars) ?? 1);
   });
   return found?.id ?? null;
 }
@@ -85,6 +99,7 @@ function addDriver(run: Run, slot: number): void {
   const { market, journey } = run;
   const id = chooseDriver(run);
   if (!id) return;
+  seen(run, id);
   const d = driver(id);
   const nearby = junctionsWithin(journey.from, MARKET.distance[0], MARKET.distance[1], streetsNow(run.conditions));
   const node = nearby.length > 0 ? pick(run, nearby) : journey.from;
@@ -114,7 +129,7 @@ function vacate(run: Run, slot: number): void {
   const { market } = run;
   const offer = market.slots[slot];
   if (!offer) return;
-  market.recent = [...market.recent, offer.driver].slice(-MARKET.memory);
+  seen(run, offer.driver);
   market.slots[slot] = null;
   market.fill[slot] = nextGap(run);
   if (market.selected === offer.key) market.selected = null;
@@ -230,7 +245,7 @@ function book(run: Run, offer: Offer, amount: number): void {
   pay(run, `Fare, ${d.short}`, -amount, 'fare');
   if (!run.met.includes(d.id)) run.met.push(d.id);
   run.rode.push(d.id);
-  run.market.recent = [...run.market.recent, d.id].slice(-MARKET.memory);
+  seen(run, d.id);
   const [quickest, slowest] = wanderOf(d.id);
   // Asked only of people who wander, so it doesn't change anybody else's day.
   const wandering = quickest === slowest ? 1 : between(run, quickest, slowest) / ((quickest + slowest) / 2);

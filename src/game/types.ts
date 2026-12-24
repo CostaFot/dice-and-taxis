@@ -1164,7 +1164,7 @@ export interface Market {
   amount: number;
   bid: Bid | null;
   refreshes: number;
-  /** Drivers seen lately, so the same faces don't come straight back. */
+  /** Drivers seen lately, latest last, so the same faces don't come straight back. It starts with whoever was about the day before. */
   recent: DriverId[];
 }
 

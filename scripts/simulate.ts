@@ -92,7 +92,7 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   const inspected: number[] = [];
   for (let day = 1; day <= 40; day++) {
     const { known, met, heard } = save;
-    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), firstDay: day === 1, ...chaseFor(save) });
+    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1, ...chaseFor(save) });
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
     save = bank(save, run);

@@ -48,6 +48,8 @@ export interface Save {
   read: Partial<Record<DriverId, number>>;
   /** How often each city's two papers have come out. */
   editions: Partial<Record<CityId, number>>;
+  /** Drivers who've been on offer lately, latest last. */
+  shown: DriverId[];
   /** Which of the player's days they last saw the inspector on, in each city they've seen him in. */
   inspector: Partial<Record<CityId, number>>;
   /** Which of their days he's next due on. Nobody knows until they've had a day. */
@@ -67,6 +69,7 @@ export const newSave = (): Save => ({
   history: {},
   read: {},
   editions: {},
+  shown: [],
   inspector: {},
   inspectorDue: null,
 });
@@ -228,6 +231,7 @@ export function bank(save: Save, run: Run): Save {
     days: day,
     best: Math.max(save.best, total),
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
+    shown: run.market.recent,
     inspector: inspected ? { ...save.inspector, [city]: day } : save.inspector,
     inspectorDue: inspected || save.inspectorDue === null ? day + gapAfter(run.seed) : save.inspectorDue,
   };

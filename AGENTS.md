@@ -32,6 +32,7 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run instruments` | The same for what the themes are played on (`src/sound/themes/trims.ts`). Then run `npm run themes` |
 | `npm run listen` | Makes a page with every theme in every city, to listen to and mark. It's `/listen.html` while you're developing |
 | `npm run build` | Typecheck, then build to `dist/` |
+| `npm run ship` | Brings in main, builds, tests, tags the version and puts it live. See Shipping |
 
 For looking at rare things while developing:
 
@@ -55,7 +56,7 @@ For looking at rare things while developing:
 
 Live at https://dice-and-taxis-production.up.railway.app. The repo is public, and every push to
 `main` goes live by itself within a minute or so. Finished work goes straight to `main`, with no
-pull request (Costa, 23 December 2026).
+pull request (Costa, 23 December 2026), and by `npm run ship` and never by `git push`.
 
 - Railway project `dice-and-taxis`, one service with the same name. It's a Railway Website: they
   serve `dist/` and there's no server running.
@@ -69,6 +70,27 @@ pull request (Costa, 23 December 2026).
   again and starts over, five times at most.
 - Progress lives in the browser and belongs to the address, so a new address starts everybody from
   scratch.
+
+## Shipping
+
+Every push that changes the game is a version: a number, a tag and an entry in the change log (Costa, 24
+December 2026). Whoever did the work writes the entry, as part of the work.
+
+1. Put a release at the top of [src/content/changes.ts](src/content/changes.ts): the next number, today's date and
+   a line for each thing a player could notice, with its ticket and its GitHub issue if it's got them. That's the
+   only place the number is written down. Something new to do or look at is the middle number, and anything else is
+   the last one. Something nobody could notice still gets a number and a line, such as “Tidied up behind the scenes.”
+2. Commit it with the work, and run `npm run ship`. It brings in main, builds, runs the tests, tags the commit and
+   pushes the two together. If anything fails, nothing's been pushed.
+3. If somebody else shipped first, git finds a conflict in `changes.ts`. Keep both. Theirs has gone out, so it stays
+   as it is, and yours goes above it with the next number. Commit the merge and run it again.
+
+- **Never move, delete or reuse a tag that's been pushed.** Something wrong with a version is put right in the next one.
+- **Only docs, tests or scripts?** No entry. `npm run ship` can tell, and pushes without a tag.
+- **It's the app talking,** so docs/writing.md goes for every line. Players don't see the ticket or the issue.
+- **Never put “fixes”, “closes” or “resolves” next to an issue's number,** in an entry, a tag or a commit. GitHub
+  would close it.
+- `npm run screens` isn't part of it, because it takes half an hour. Run the parts you've touched first.
 
 ## Layout
 
@@ -108,7 +130,7 @@ pull request (Costa, 23 December 2026).
     moves any.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
-  looks for the player. Data only. `powers.ts` is the drivers who change, make deals or need feeding,
+  looks for the player. Data only. `changes.ts` is the change log, and the version. `powers.ts` is the drivers who change, make deals or need feeding,
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `papers/` has a file for each city, with everything its two papers have ever written, and

@@ -1,0 +1,57 @@
+/**
+ * What went into every build that players got, newest first. The home screen shows all of it, and the version it's on
+ * is whichever one's at the top, so there's nowhere else to change the number. `npm run ship` tags the commit with it.
+ *
+ * - The middle number goes up when there's something new to do or look at. The last one's for everything else.
+ * - `says` is for players, and it's the app talking. See docs/writing.md.
+ * - `ticket` and `issue` are for us. Players don't see them.
+ */
+export interface Change {
+  says: string;
+  /** Where it came from on the board. */
+  ticket?: `COS-${number}`;
+  /** Where it came from on GitHub. */
+  issue?: number;
+}
+
+export interface Release {
+  version: `${number}.${number}.${number}`;
+  /** The day it went live. */
+  date: string;
+  changes: readonly Change[];
+}
+
+export const RELEASES: readonly [Release, ...Release[]] = [
+  {
+    version: '0.2.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Every version has a number, and this list says what’s in it.', ticket: 'COS-564', issue: 1 },
+      { says: 'Drivers who’ve just been on offer give somebody else a turn. It carries on from one day to the next.', ticket: 'COS-556', issue: 1 },
+    ],
+  },
+  {
+    version: '0.1.2',
+    date: '2026-12-24',
+    changes: [
+      { says: 'What a driver’s stars do to the dice is called “Driver skill”. It used to say “−1 1 star”.', ticket: 'COS-553', issue: 5 },
+      { says: 'Pompom’s hunger has a number on it, and a warning where the starving starts. So has everybody’s gauge.', ticket: 'COS-554', issue: 4 },
+      { says: '“Hope for the best” says what the best is, and the worst.', ticket: 'COS-555', issue: 1 },
+    ],
+  },
+  {
+    version: '0.1.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The music’s louder. Everything else is as loud as it was.', ticket: 'COS-551', issue: 2 },
+      { says: 'The music carries on while you look at drivers, and one tune waits for a good moment to take over from another.', ticket: 'COS-552', issue: 2 },
+    ],
+  },
+  {
+    version: '0.1.0',
+    date: '2026-12-24',
+    changes: [{ says: 'The first one with a number. It has three cities, 54 drivers and a theme tune for each of them.' }],
+  },
+];
+
+export const { version: VERSION } = RELEASES[0];
