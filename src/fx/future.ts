@@ -2,7 +2,7 @@ import type { BitId } from '../art/bits.ts';
 import { type City, type Point, roadId } from '../game/city.ts';
 import type { Trouble } from '../game/trouble.ts';
 import { type Bit, toss } from './air.ts';
-import { among, type Happening, inView, lot, onMap, onScreen, oval, put, type Scene, shadow, sized, stand, thin, wash } from './ground.ts';
+import { among, type Happening, hides, inView, lot, onMap, onScreen, oval, point, put, type Scene, shadow, SIGN, sized, solid, stand, thin, wash } from './ground.ts';
 import type { Paint } from './paint.ts';
 import { crowd, flying, jam, kerbs, procession, runs, spread, type Standing } from './streetlife.ts';
 import { falling, heaps, PUDDLES, raining } from './weather.ts';
@@ -12,27 +12,6 @@ import { falling, heaps, PUDDLES, raining } from './weather.ts';
 const CARS: readonly Paint[] = ['steel', 'teal', 'violet', 'cream', 'pink', 'blue'];
 const CLOTHES: readonly Paint[] = ['violet', 'teal', 'orange', 'pink', 'cream', 'lime', 'sky'];
 const TIES: readonly Paint[] = ['pink', 'cab', 'teal', 'flame'];
-
-const point = ([x, y]: readonly [number, number]): Point => ({ x, y });
-
-/** How far over the place itself its sign is, in pixels, and how much room that needs. */
-const SIGN = { up: 36, room: 20 };
-
-/** Whether something this wide on the screen would be in front of the sign. */
-function hides(scene: Scene, site: Point, { x, y }: Point, wide: number): boolean {
-  const at = onScreen(scene, site);
-  return Math.abs(at.x - x) < SIGN.room + wide * 0.5 && Math.abs(at.y - SIGN.up - y) < SIGN.room + wide * 0.35;
-}
-
-/** How solid something in the air should be, so that you can always see yourself and where you're going. */
-function solid(scene: Scene, { x, y }: Point, reach: number): number {
-  const near = [scene.focus, scene.pin].map((spot) => {
-    if (!spot) return 1;
-    const at = onScreen(scene, spot);
-    return Math.hypot(at.x - x, at.y - y) / reach;
-  });
-  return Math.max(0.24, Math.min(1, Math.min(...near) * 1.7 - 0.7));
-}
 
 /* The weather */
 

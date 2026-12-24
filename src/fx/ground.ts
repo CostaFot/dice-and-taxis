@@ -55,6 +55,27 @@ export const among = (own: number, share: number): number => Math.max(0, Math.mi
 /** How many of the things there are to show. Fewer when the whole city's in view. */
 export const thin = ({ camera }: Scene): number => Math.min(1, camera.scale * 1.15);
 
+export const point = ([x, y]: readonly [number, number]): Point => ({ x, y });
+
+/** How far over the place itself its sign is, in pixels, and how much room that needs. */
+export const SIGN = { up: 36, room: 20 };
+
+/** Whether something this wide on the screen would be in front of the sign. */
+export function hides(scene: Scene, site: Point, { x, y }: Point, wide: number): boolean {
+  const at = onScreen(scene, site);
+  return Math.abs(at.x - x) < SIGN.room + wide * 0.5 && Math.abs(at.y - SIGN.up - y) < SIGN.room + wide * 0.35;
+}
+
+/** How solid something in the air should be, so that you can always see yourself and where you're going. */
+export function solid(scene: Scene, { x, y }: Point, reach: number): number {
+  const near = [scene.focus, scene.pin].map((spot) => {
+    if (!spot) return 1;
+    const at = onScreen(scene, spot);
+    return Math.hypot(at.x - x, at.y - y) / reach;
+  });
+  return Math.max(0.24, Math.min(1, Math.min(...near) * 1.7 - 0.7));
+}
+
 /** Covers the whole map in something you can see through. */
 export function wash({ context, width, height, color }: Scene, paint: Paint): void {
   context.fillStyle = color(paint);
