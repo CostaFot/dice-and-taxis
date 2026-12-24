@@ -225,8 +225,10 @@ async function dossiers(page: Page): Promise<void> {
           await page.ask(`document.querySelector('.dossier-face').click()`);
         }
         await page.ask(`document.querySelector('.dossier-shut').click()`);
-        await sleep(20);
-        if (await page.ask<boolean>(`document.querySelector('.dossier') !== null`)) throw new Error(`Can’t shut ${d.name}’s dossier`);
+        // It takes a moment when the machine's busy.
+        const open = () => page.ask<boolean>(`document.querySelector('.dossier') !== null`);
+        for (let waited = 0; waited < 50 && (await open()); waited++) await sleep(20);
+        if (await open()) throw new Error(`Can’t shut ${d.name}’s dossier`);
       }
     }
   }
