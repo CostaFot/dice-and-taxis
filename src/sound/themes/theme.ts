@@ -1,6 +1,6 @@
 import { type Note, readLine } from '../band.ts';
 import { type Kit, level } from '../kit.ts';
-import { type InstrumentId, ORCHESTRA } from './orchestra.ts';
+import { type Instrument, type InstrumentId, ORCHESTRA } from './orchestra.ts';
 import { TRIMS } from './trims.ts';
 
 /**
@@ -69,25 +69,33 @@ const ROOMS: Record<CityId, Walls> = {
   fantasy: { seconds: 1.8, dull: 0.5, bounces: [[0.017, 0.5], [0.029, 0.42], [0.043, 0.34], [0.061, 0.26]], loud: 0.85 },
 };
 
-function room(ctx: BaseAudioContext, { seconds, dull, bounces }: Walls): ConvolverNode {
-  const size = Math.ceil(ctx.sampleRate * seconds);
-  const buffer = ctx.createBuffer(2, size, ctx.sampleRate);
+const built = new Map<string, AudioBuffer>();
+
+/** The echo off a city's walls. It's kept once it's been worked out, so do it before anybody's listening. */
+export function build(city: CityId, rate: number): AudioBuffer {
+  const name = `${city} ${rate}`;
+  const found = built.get(name);
+  if (found) return found;
+  const { seconds, dull, bounces } = ROOMS[city];
+  const size = Math.ceil(rate * seconds);
+  const buffer = new AudioBuffer({ length: size, numberOfChannels: 2, sampleRate: rate });
+  const fades = 10 ** (-2.6 / size);
   for (const side of [0, 1]) {
     const data = buffer.getChannelData(side);
     let held = 0;
+    let loud = 1;
     for (let i = 0; i < size; i++) {
-      const gone = i / size;
-      held += (Math.random() * 2 - 1 - held) * (1 - dull * (0.55 + 0.42 * gone));
-      data[i] = held * 10 ** (-2.6 * gone) * Math.min(1, i / (ctx.sampleRate * 0.012));
+      held += (Math.random() * 2 - 1 - held) * (1 - dull * (0.55 + (0.42 * i) / size));
+      data[i] = held * loud * Math.min(1, i / (rate * 0.012));
+      loud *= fades;
     }
     for (const [at, share] of bounces) {
-      const spot = Math.floor(ctx.sampleRate * at * (side ? 1.13 : 1));
+      const spot = Math.floor(rate * at * (side ? 1.13 : 1));
       data[spot] = (data[spot] ?? 0) + share * 4 * (side ? -1 : 1);
     }
   }
-  const node = ctx.createConvolver();
-  node.buffer = buffer;
-  return node;
+  built.set(name, buffer);
+  return buffer;
 }
 
 /* Reading it */
@@ -152,7 +160,8 @@ const GIVE = 1.16;
 export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, music: Arrangement, start = ctx.currentTime + 0.06): Playing {
   const bus = ctx.createGain();
   bus.connect(to);
-  const walls = room(ctx, ROOMS[city]);
+  const walls = ctx.createConvolver();
+  walls.buffer = build(city, ctx.sampleRate);
   const back = ctx.createGain();
   back.gain.value = ROOMS[city].loud;
   walls.connect(back);
@@ -280,21 +289,13 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
   };
 }
 
-/** Every note a band will want, so they can be worked out before it's time. */
-export function wants(music: Arrangement): (() => void)[] {
-  const seen = new Set<string>();
-  const jobs: (() => void)[] = [];
+/** The name of everything a band's going to want worked out, in the order it'll want it. */
+export function wants(music: Pick<Arrangement, Place>): string[] {
+  const names = new Set<string>();
   for (const parts of [music.open, music.body, music.close]) {
     for (const { part, hz, grace = [] } of readSection(parts).events) {
-      const { ready } = ORCHESTRA[part.by] as { ready?: (hz: number) => void };
-      if (!ready) continue;
-      for (const note of [...hz, ...grace]) {
-        const key = `${part.by} ${note.toFixed(1)}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        jobs.push(() => ready(note));
-      }
+      for (const note of [...hz, ...grace]) for (const which of (ORCHESTRA[part.by] as Instrument).needs(note)) names.add(`${part.by} ${which}`);
     }
   }
-  return jobs;
+  return [...names];
 }

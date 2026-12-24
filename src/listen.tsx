@@ -8,6 +8,7 @@ import { readLine } from './sound/band.ts';
 import { place } from './sound/kit.ts';
 import { LEVELS } from './sound/levels.ts';
 import { play as startRadio } from './sound/music.ts';
+import { prepare } from './sound/themes/orchestra.ts';
 import { type CityId, type Event, perform, type Place, readSection, type Section, type Theme, wants } from './sound/themes/theme.ts';
 import { VOLUMES } from './sound/themes/volumes.ts';
 import { RADIO } from './sound/tunes.ts';
@@ -91,7 +92,7 @@ function playTheme(theme: Theme, city: CityId, tell: (state: Going['state'] | nu
     if (stopped) return;
     if (jobs.length > 0) {
       const until = performance.now() + 14;
-      while (jobs.length > 0 && performance.now() < until) jobs.shift()?.();
+      while (jobs.length > 0 && performance.now() < until) prepare(jobs.shift() as string);
       timer = setTimeout(tick, 0);
       return;
     }

@@ -16,8 +16,10 @@ export interface Instrument {
   strum?: number;
   /** How much of the room gets in, 0 to 1. */
   wet?: number;
-  /** Works a note out before it's needed. */
-  ready?(hz: number): void;
+  /** Which of its samples it'd use for this: the nearest note there is, or any of the ways it's hit. */
+  needs(hz: number): number[];
+  /** Works one of those out. It takes a while, so it's done before it's wanted. See `pit.ts`. */
+  make(which: number): Sample;
   /** For hitting, or shaking. It hasn't got notes. */
   drum?: true;
 }
@@ -45,46 +47,60 @@ interface How {
 
 interface Kept {
   buffer: AudioBuffer;
-  hz: number;
   loop?: Sample['loop'];
 }
 
-const kept = new Map<string, Kept>();
+/** What's been worked out so far, by who plays it and which one it is: `piano 60`, or `snare 2`. */
+const shelf = new Map<string, Kept>();
 
 const midi = (hz: number): number => 69 + 12 * Math.log2(hz / 440);
 const ofMidi = (note: number): number => 440 * 2 ** ((note - 69) / 12);
 
-function keep(id: string, hz: number, make: (hz: number) => Sample): Kept {
-  const found = kept.get(id);
-  if (found) return found;
-  const { data, loop } = make(hz);
+export const has = (name: string): boolean => shelf.has(name);
+
+export function keep(name: string, { data, loop }: Sample): Kept {
   const buffer = new AudioBuffer({ length: data[0]?.length ?? 1, numberOfChannels: data.length, sampleRate: RATE });
   data.forEach((channel, i) => buffer.copyToChannel(channel, i));
-  const made = { buffer, hz, loop };
-  kept.set(id, made);
+  const made = { buffer, loop };
+  shelf.set(name, made);
   return made;
 }
 
-/** Forgets every note except the ones these instruments might want. A phone hasn't got all day, or all that memory. */
-export function forget(except: ReadonlySet<InstrumentId>): void {
-  for (const id of kept.keys()) if (!except.has(id.split(' ')[0] as InstrumentId)) kept.delete(id);
+/** Works one out from its name. Doesn't need a browser, so it can be done somewhere else. */
+export function workOut(name: string): Sample {
+  const [by, which] = name.split(' ') as [InstrumentId, string];
+  return ORCHESTRA[by].make(Number(which));
 }
 
-let made = 0;
+/** The same, right here and now, unless it's been done. */
+export function prepare(name: string): void {
+  if (!has(name)) keep(name, workOut(name));
+}
+
+/** Forgets everything except these. A phone hasn't got all that much memory. */
+export function forget(except: readonly string[]): void {
+  const wanted = new Set(except);
+  for (const name of shelf.keys()) if (!wanted.has(name)) shelf.delete(name);
+}
+
+const names = new Map<Instrument, string>();
+
+/** Somebody's sample, even if nobody got it ready. */
+function find(self: Instrument, which: number): Kept {
+  if (names.size === 0) for (const [id, it] of Object.entries(ORCHESTRA)) names.set(it, id);
+  const name = `${names.get(self)} ${which}`;
+  return shelf.get(name) ?? keep(name, self.make(which));
+}
 
 function sampled(make: (hz: number) => Sample, { every = 3, rings = false, rise = 0, fall = 0.07, soft, blooms, glide = 0.07, ...rest }: How = {}): Instrument {
-  const name = () => (Object.keys(ORCHESTRA) as InstrumentId[]).find((id) => ORCHESTRA[id] === self) ?? `extra${made++}`;
-  let id = '';
-  const near = (hz: number): Kept => {
-    id ||= name();
-    const note = Math.round(midi(hz) / every) * every;
-    return keep(`${id} ${note}`, ofMidi(note), make);
-  };
+  const near = (hz: number): number => Math.round(midi(hz) / every) * every;
   const self: Instrument = {
     ...rest,
-    ready: (hz) => void near(hz),
+    needs: (hz) => [near(hz)],
+    make: (note) => make(ofMidi(note)),
     play(k, t, hz, seconds, hard, from) {
-      const { buffer, hz: base, loop } = near(hz);
+      const base = ofMidi(near(hz));
+      const { buffer, loop } = find(self, near(hz));
       const source = k.ctx.createBufferSource();
       source.buffer = buffer;
       const { playbackRate } = source;
@@ -121,21 +137,15 @@ function sampled(make: (hz: number) => Sample, { every = 3, rings = false, rise 
 /** A drum, or anything else that isn't a note. There are a few of each, because nobody hits a thing the same way twice. */
 function drum(what: Hit, { kinds = 3, tuned = false, wet, rig }: { kinds?: number; tuned?: boolean; wet?: number; rig?: How['rig'] } = {}): Instrument & { drum: true } {
   let turn = 0;
-  let id = '';
-  const take = (which: number): Kept => {
-    id ||= (Object.keys(ORCHESTRA) as InstrumentId[]).find((name) => ORCHESTRA[name] === self) ?? `extra${made++}`;
-    return keep(`${id} ${which}`, 220, () => hit(what, which + 1));
-  };
   const self: Instrument & { drum: true } = {
     drum: true,
     wet,
     rig,
-    ready: () => {
-      for (let i = 0; i < kinds; i++) take(i);
-    },
+    needs: () => Array.from({ length: kinds }, (_, i) => i),
+    make: (which) => hit(what, which + 1),
     play(k, t, hz, _seconds, hard) {
       turn = (turn + 1) % kinds;
-      const { buffer } = take(turn);
+      const { buffer } = find(self, turn);
       const source = k.ctx.createBufferSource();
       source.buffer = buffer;
       source.playbackRate.value = (tuned ? hz / 220 : 1) * (1 + (Math.random() - 0.5) * 0.02);

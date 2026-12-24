@@ -1,6 +1,6 @@
 import { pitch } from '../src/sound/band.ts';
 import type { Kit } from '../src/sound/kit.ts';
-import { type InstrumentId, ORCHESTRA } from '../src/sound/themes/orchestra.ts';
+import { type InstrumentId, ORCHESTRA, prepare } from '../src/sound/themes/orchestra.ts';
 import { type Arrangement, type CityId, perform, wants } from '../src/sound/themes/theme.ts';
 import { filtered, gated, loudest, loudness, SPEAKER, toWav } from './render.ts';
 
@@ -64,7 +64,7 @@ export interface Heard {
 /** A whole ride: sets off, goes on for this long, and arrives. */
 export async function ride(music: Arrangement, city: CityId, seconds: number, save = false, known = 5): Promise<Heard> {
   const began = performance.now();
-  for (const job of wants(music)) job();
+  wants(music).forEach(prepare);
   const ready = performance.now() - began;
   const total = seconds + 2.5;
   const ctx = new OfflineAudioContext(2, Math.ceil(RATE * total), RATE);
@@ -97,7 +97,7 @@ export async function ride(music: Arrangement, city: CityId, seconds: number, sa
 /** One player, a line of music and a room. */
 export async function solo(by: InstrumentId, line: string, step: number, city: CityId): Promise<string> {
   const music: Arrangement = { step, bar: 8, beat: 2, open: [{ by, line, loud: 1 }], body: [{ by, line: '.*8', loud: 1 }], close: [] };
-  for (const job of wants(music)) job();
+  wants(music).forEach(prepare);
   const seconds = 5;
   const ctx = new OfflineAudioContext(2, RATE * seconds, RATE);
   const playing = perform(ctx, ctx.destination, city, music, 0.05);
@@ -111,7 +111,7 @@ export async function effort(by: InstrumentId): Promise<number> {
   const seconds = 10;
   const line = 'drum' in ORCHESTRA[by] ? 'x x x x' : 'C4 E4 G4 A4';
   const music: Arrangement = { step: 0.25, bar: 4, beat: 1, open: [], body: [{ by, line, loud: 1 }], close: [] };
-  for (const job of wants(music)) job();
+  wants(music).forEach(prepare);
   const go = async (parts: Arrangement) => {
     const ctx = new OfflineAudioContext(2, RATE * seconds, RATE);
     const playing = perform(ctx, ctx.destination, 'normal', parts, 0.05);
