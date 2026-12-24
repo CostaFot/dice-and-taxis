@@ -1,6 +1,7 @@
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
+import { gapAfter } from './chase.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import { JOURNEYS, levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
@@ -47,6 +48,10 @@ export interface Save {
   read: Partial<Record<DriverId, number>>;
   /** How often each city's two papers have come out. */
   editions: Partial<Record<CityId, number>>;
+  /** Which of the player's days they last saw the inspector on, in each city they've seen him in. */
+  inspector: Partial<Record<CityId, number>>;
+  /** Which of their days he's next due on. Nobody knows until they've had a day. */
+  inspectorDue: number | null;
 }
 
 export const newSave = (): Save => ({
@@ -62,6 +67,8 @@ export const newSave = (): Save => ({
   history: {},
   read: {},
   editions: {},
+  inspector: {},
+  inspectorDue: null,
 });
 
 export interface Level {
@@ -89,7 +96,7 @@ const owned = (save: Save): number => PERK_LIST.reduce((sum, perk) => sum + rank
 
 const available = (save: Save): Perk[] => {
   const level = levelFor(save.points).number;
-  return PERK_LIST.filter((perk) => rank(save, perk.id) < perk.ranks && perk.fromLevel < level);
+  return PERK_LIST.filter((perk) => rank(save, perk.id) < perk.ranks && perk.fromLevel < level && (!perk.after || save.inspector[perk.after] !== undefined));
 };
 
 /** One perk per level gained, for as long as there are any left. */
@@ -199,11 +206,18 @@ export function historyWith({ history, days }: Save, run: Run | null): Save['his
 export const tripsIn = (save: Save): NonNullable<Run['trips']> =>
   Object.fromEntries(Object.entries(save.history).flatMap(([id, { trips }]) => (trips > 0 ? [[id, trips]] : [])));
 
+/** The inspector, if he's due on their next day. He stays due until he's been seen, since a day can end before he gets there. */
+export const chaseFor = ({ inspector, inspectorDue, days }: Save): { chase?: { again: boolean } } =>
+  inspectorDue !== null && days + 1 >= inspectorDue ? { chase: { again: Object.keys(inspector).length > 0 } } : {};
+
 /** Banks a finished run. Even a terrible day is worth something. */
 export function bank(save: Save, run: Run): Save {
   const { total } = scoreRun(run);
   const had = [...(run.overheard ?? []), ...run.seen];
   const city = cityOf(run);
+  const day = save.days + 1;
+  // Getting away from him counts. You've got to have seen him to do it.
+  const inspected = run.chase?.ended !== undefined;
   return {
     ...save,
     points: save.points + total,
@@ -211,8 +225,10 @@ export function bank(save: Save, run: Run): Save {
     met: [...new Set([...save.met, ...run.met])],
     heard: [...save.heard.filter((id) => !had.includes(id)), ...had],
     history: historyWith(save, run),
-    days: save.days + 1,
+    days: day,
     best: Math.max(save.best, total),
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
+    inspector: inspected ? { ...save.inspector, [city]: day } : save.inspector,
+    inspectorDue: inspected || save.inspectorDue === null ? day + gapAfter(run.seed) : save.inspectorDue,
   };
 }

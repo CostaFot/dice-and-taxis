@@ -201,6 +201,32 @@ const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch' | 'ga
       <path d="M7.5 10h17v4.6h-17z" fill={INK} strokeWidth={1} />
     </>
   ),
+  unofficialPen: (
+    <>
+      <path d="M4 28l2.5-9.5L21 4l7 7-14.5 14.5z" fill="#A3213A" />
+      <path d="M4 28l2.5-9.5 7 7z" fill="#FFE1A0" strokeWidth={2.2} />
+      <path d="M17 8l7 7" stroke="var(--cab)" strokeWidth={3.4} />
+      <path d="M17 29h11" strokeWidth={2.2} strokeDasharray="1 4" />
+    </>
+  ),
+  filingDevice: (
+    <>
+      <path d="M4 9h24v19H4z" fill="#4B5A74" />
+      <path d="M9 9V2.5h14V9" fill="#FFF" strokeWidth={2.2} />
+      <circle cx={16} cy={18.5} r={6.5} fill="#8CFFEA" strokeWidth={2.2} />
+      <path d="M16 14.5v4l-3 2" strokeWidth={2.4} />
+      <path d="M8 13.5v.01M24 13.5v.01" stroke="#FF5B8E" strokeWidth={3} />
+    </>
+  ),
+  rubberStamp: (
+    <>
+      <path d="M12.5 12h7l2 8h-11z" fill="#A8632B" />
+      <circle cx={16} cy={8} r={5.5} fill="#A8632B" />
+      <path d="M6 20h20v6H6z" fill="#A3213A" />
+      <path d="M8 29.5h16" stroke="#A3213A" strokeWidth={2.6} />
+      <path d="M27 5v6M24 8h6M5 9v5M2.5 11.5h5" stroke="var(--cab)" strokeWidth={2.4} />
+    </>
+  ),
   excuse: (
     <>
       <path d="M4 5h24v16H15l-7 7v-7H4z" fill="#FFF" />

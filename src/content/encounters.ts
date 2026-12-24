@@ -2,6 +2,7 @@ import type { Encounter } from '../game/types.ts';
 import { SIGNATURES } from './cast/signatures.ts';
 import { FANTASY_ENCOUNTERS } from './fantasy/encounters.ts';
 import { FUTURE_ENCOUNTERS } from './future/encounters.ts';
+import { INSPECTIONS } from './inspector.ts';
 import { NORMAL_ENCOUNTERS } from './normal/encounters.ts';
 
 /**
@@ -1636,7 +1637,7 @@ const list: readonly Encounter[] = [
   ...SIGNATURES,
 ];
 
-export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS, ...FANTASY_ENCOUNTERS];
+export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS, ...FANTASY_ENCOUNTERS, ...INSPECTIONS];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));
 

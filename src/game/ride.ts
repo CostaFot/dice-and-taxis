@@ -1,8 +1,10 @@
 import { DISTRICTS, forDistrict } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
 import { ENCOUNTERS, encounter as encounterById } from '../content/encounters.ts';
+import { AGAIN, INSPECTOR } from '../content/inspector.ts';
 import { TRAITS } from '../content/traits.ts';
 import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
+import { inspectorIn, isChased, losing, whereHeCatches } from './chase.ts';
 import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { gossip } from './gossip.ts';
 import { refundOf, toFive } from './money.ts';
@@ -98,6 +100,10 @@ export function advancePickup(run: Run, seconds: number): void {
     ride.stops = placeStops(run.journey, run.conditions, planStops(run, Math.min(count, run.journey.encounters)));
     ride.says = pick(run, driver(ride.driver).idle);
     gossip(run, ride);
+    if (isChased(run)) {
+      ride.catches = whereHeCatches(run, ride.stops, facing(run.journey, run.conditions));
+      notify(run, inspectorIn(run).behind, 'bad');
+    }
     run.phase = 'ride';
   }
 }
@@ -116,9 +122,11 @@ export function advanceRide(run: Run, seconds: number): void {
     arrive(run, ride);
     return;
   }
-  if (ride.stops[0] !== undefined && ride.done >= ride.stops[0]) {
+  const [next] = ride.stops;
+  if (next !== undefined && ride.done >= next) {
     ride.stops.shift();
-    startEncounter(run, ride);
+    if (next === ride.catches) catchUp(run, ride);
+    else startEncounter(run, ride);
   }
 }
 
@@ -166,7 +174,7 @@ export function encounterWeight(run: Run, ride: Ride, item: Encounter): number {
   const { district } = spotOn(ride.route, ride.done);
   const here = conditionsAround(run, ride);
   // Those turn up when they're owed, and not by chance.
-  if (item.settles) return 0;
+  if (item.settles || item.chases) return 0;
   if (run.seen.includes(item.id)) return 0;
   if (item.not?.includes(ride.driver)) return 0;
   if (item.onlyTrait && !work.some(({ is }) => is === item.onlyTrait)) return 0;
@@ -198,8 +206,11 @@ export function told(item: Encounter, conditions: readonly string[], city?: City
 }
 
 /** One that's happening to them, or that did. */
-export const tale = (run: Pick<Run, 'city'>, { id, conditions }: Pick<ActiveEncounter, 'id' | 'conditions'>): Encounter =>
-  told(encounterById(id), conditions, cityFor(run).id);
+export function tale(run: Pick<Run, 'city' | 'chase'>, { id, conditions }: Pick<ActiveEncounter, 'id' | 'conditions'>): Encounter {
+  const city = cityFor(run).id;
+  const item = told(encounterById(id), conditions, city);
+  return item.chases && run.chase?.again ? { ...item, setup: AGAIN[city] } : item;
+}
 
 function startEncounter(run: Run, ride: Ride): void {
   const d = driver(ride.driver);
@@ -220,12 +231,44 @@ function startEncounter(run: Run, ride: Ride): void {
     notify(run, fill(missed.avoids.text, d), 'good');
     return;
   }
-  run.seen.push(found.id);
+  begin(run, ride, found);
+}
+
+/** He's as close as he's going to get. Either they lose him here, or he's got them. */
+function catchUp(run: Run, ride: Ride): void {
+  delete ride.catches;
+  if (!run.chase) return;
+  if (!chance(run, losing(run, ride, true))) {
+    run.chase.ended = 'caught';
+    begin(run, ride, encounterById(INSPECTOR.id));
+    return;
+  }
+  run.chase.ended = 'away';
+  const d = driver(ride.driver);
+  const { away } = inspectorIn(run);
+  const text = fill(away.text, d);
+  notify(run, text, 'good');
+  run.highlights.push({
+    driver: d.id,
+    title: INSPECTOR.name,
+    text,
+    minutes: 0,
+    money: 0,
+    good: true,
+    news: away.news,
+    encounter: { id: INSPECTOR.id, band: null, because: null, conditions: conditionsAround(run, ride).map(({ id }) => id) },
+  });
+}
+
+/** Stops the car for this. */
+function begin(run: Run, ride: Ride, item: Encounter): void {
+  const work = atWork(run, ride);
+  run.seen.push(item.id);
   run.encounter = {
-    id: found.id,
+    id: item.id,
     stage: 'setup',
     timer: 0,
-    says: remark(d, found),
+    says: remark(driver(ride.driver), item),
     choice: null,
     roll: null,
     outcome: null,
@@ -253,6 +296,7 @@ const momentsNow = (run: Run, ride: Ride, item: Encounter, conditions: readonly 
   ...(conditions.length > 0 ? (['happening'] as const) : []),
   ...(item.needs ? (['event'] as const) : []),
   ...(run.journey.night ? (['night'] as const) : []),
+  ...(item.chases ? (['chased'] as const) : []),
 ];
 
 /** Everything added to the dice, and why. `work` is what's being taken into account. */

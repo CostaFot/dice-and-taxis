@@ -158,6 +158,22 @@ export const DETOUR = {
   misses: 0.45,
 };
 
+/**
+ * Inspector Yesterday. Being caught is meant to cost about a quarter of an hour when it goes badly, and to be
+ * worth an ordinary appointment when it doesn't.
+ */
+export const CHASE = {
+  /** The fewest and most days from one visit to the next. A new gap's picked after each, so nobody can set a watch by him. */
+  every: [9, 11],
+  /** The first and last journeys he can turn up on, counting from 0. You get to start the day, and to finish it. */
+  journeys: [1, 3],
+  /**
+   * The chance of losing him: in an ordinary taxi, how much of that a quicker one adds for the share of the time
+   * it saves, and the least and most it can ever be. Taking a fifth off the drive makes it about even.
+   */
+  losing: { ordinary: 0.2, faster: 1.2, least: 0.05, most: 0.75 },
+} as const;
+
 export const RATING = {
   /** Minutes to spare that earn a third star. */
   early: 6,

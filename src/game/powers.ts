@@ -24,7 +24,7 @@ export interface Source extends Effects {
 }
 
 /** Everything that counts right now. `all` includes whatever the player hasn't found out about them. */
-export function atWork(run: Run, ride: Ride, all = true): Source[] {
+export function atWork(run: Run, ride: Powered, all = true): Source[] {
   const d = driver(ride.driver);
   // What they're good at takes a lot longer to come out than one lucky throw. Until then there's just something about them.
   const nameOf = (id: TraitId) => (id === d.talent && !knowsTalent(run, d.id) ? 'Something' : TRAITS[id].name);
@@ -51,7 +51,7 @@ export const covers = (what: readonly Tag[] | true | undefined, tags: readonly T
 /* Meters and forms */
 
 /** The part of a ride that says what state the driver's in. */
-type Powered = Pick<Ride, 'driver' | 'gauge' | 'forms' | 'boosts'>;
+export type Powered = Pick<Ride, 'driver' | 'gauge' | 'forms' | 'boosts'>;
 
 const debtTo = (run: Run, to: DriverId): Debt | undefined => run.debts?.find((debt) => debt.to === to);
 

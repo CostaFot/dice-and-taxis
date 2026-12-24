@@ -3,6 +3,7 @@ import type { SceneId, You } from '../game/types.ts';
 import { type BackdropId, type Light, TONES } from './backdrops.tsx';
 import { FANTASY_SCENES } from './fantasy/scenes.tsx';
 import { FUTURE_SCENES } from './future/scenes.tsx';
+import { INSPECTOR_SCENES } from './inspector.tsx';
 import { INK, Ink, Puff } from './kit.tsx';
 import { NORMAL_SCENES } from './normal/scenes.tsx';
 import { At, Board, Car, Cone, Goose, Limb, Person, Smoke, Suitcase, Words } from './props.tsx';
@@ -54,6 +55,7 @@ export const SCENES: Record<SceneId, SceneArt> = {
   ...NORMAL_SCENES,
   ...FUTURE_SCENES,
   ...FANTASY_SCENES,
+  ...INSPECTOR_SCENES,
   police: {
     outside: () => (
       <>
