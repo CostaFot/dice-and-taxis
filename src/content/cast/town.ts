@@ -46,8 +46,8 @@ export const TOWN: readonly Driver[] = [
   },
   {
     id: 'vito',
-    name: 'Don Vito Meteretti',
-    short: 'Don Vito',
+    name: 'Don Meteretti',
+    short: 'Don Meteretti',
     pronouns: he,
     stars: 3,
     traits: ['protection', 'familyBusiness'],
@@ -62,7 +62,7 @@ export const TOWN: readonly Driver[] = [
     quote: 'We can discuss the fare. We can discuss anything.',
     accept: ['Please. Sit in the back. Everybody sits in the back.', 'Agreed. There’s no need to write it down.'],
     reject: ['That number makes me sad. My sister will ask why I’m sad.', 'I’ll pretend I didn’t hear that. Once.'],
-    leave: 'Don Vito has left. The space he was in is still his.',
+    leave: 'Don Meteretti has left. The space he was in is still his.',
     idle: [
       'I’m in deliveries. People get delivered.',
       'The seats are new. Don’t ask about the old seats.',
@@ -128,8 +128,8 @@ export const TOWN: readonly Driver[] = [
   },
   {
     id: 'missBehave',
-    name: 'Miss Behave',
-    short: 'Miss Behave',
+    name: 'Carrie Mehome',
+    short: 'Carrie Mehome',
     pronouns: she,
     stars: 3,
     traits: ['showstopper', 'drama'],
@@ -144,7 +144,7 @@ export const TOWN: readonly Driver[] = [
     quote: 'Darling, we’re not late. We’re making an entrance.',
     accept: ['Get in, gorgeous. Mind the train. It’s mine.', 'Sold. Hold this wig. No, the big one.'],
     reject: ['Not for that, darling. I’d have to do it in flats.', 'Oh, sweetheart. And you said it so nicely.'],
-    leave: 'Miss Behave has left the stage. To applause.',
+    leave: 'Carrie Mehome has left the stage. To applause.',
     idle: [
       'The heels are for driving. The flats are for emergencies.',
       'Everybody’s looking. No, darling, at me.',

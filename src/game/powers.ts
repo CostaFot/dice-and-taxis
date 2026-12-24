@@ -129,7 +129,7 @@ export function meterMove(run: Run, ride: Ride, { good, went, outcome, rolled }:
   const meter = POWERS[ride.driver]?.meter;
   if (!meter || meter.owed) return null;
   const { adds = {}, most } = meter;
-  // Mega Barry burns it, and so on. That's for the stop they've just had, so it goes by what they were in it.
+  // Strawbarry burns it, and so on. That's for the stop they've just had, so it goes by what they were in it.
   let by = (adds.stop ?? 0) + (outcome?.meter ?? 0) + formsOf(run, ride).reduce((sum, form) => sum + (form.meter ?? 0), 0);
   if (rolled) {
     by += (good ? adds.good : adds.bad) ?? 0;

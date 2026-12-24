@@ -976,7 +976,7 @@ export const SCENES: Record<SceneId, SceneArt> = {
       </g>
     ),
   },
-  // Somebody Madoria used to be. Nothing here moves.
+  // Somebody Clementine used to be. Nothing here moves.
   crossing: {
     outside: ({ light }) => (
       <>

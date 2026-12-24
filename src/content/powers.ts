@@ -17,7 +17,7 @@ const forms: Form[] = [
   {
     id: 'berserker',
     trait: 'berserker',
-    name: 'Berserker',
+    name: 'Livid',
     does: 'Adds 3 to every roll. A good one breaks ƒ10 of something.',
     when: { always: 3 },
     tips: { good: -10, label: 'Collateral damage' },
@@ -34,25 +34,25 @@ const forms: Form[] = [
 
   // Barry Burst. Runs on success and pasties.
   { id: 'hungryBarry', trait: 'hungry', name: 'Barry, hungry', does: 'Takes 2 off every roll until he’s fed.', when: { always: -2 } },
-  { id: 'barry', trait: 'powerSurge', name: 'Barry', does: 'Super Barry at 5 Power.' },
+  { id: 'barry', trait: 'powerSurge', name: 'Barry', does: 'Mint at 5 Power.' },
   {
     id: 'superBarry',
     trait: 'powerSurge',
-    name: 'Super Barry',
-    does: 'Adds 2 to every roll, and a tenth faster. Mega Barry at 8.',
+    name: 'Mint Barry',
+    does: 'Adds 2 to every roll, and a tenth faster. Strawberry at 8.',
     when: { always: 2 },
     drive: 0.9,
   },
   {
     id: 'megaBarry',
     trait: 'powerSurge',
-    name: 'Mega Barry',
+    name: 'Strawbarry',
     does: 'Adds 3 to every roll, and a fifth faster. Burns 1 Power a stop.',
     when: { always: 3 },
     drive: 0.8,
     meter: -1,
   },
-  { id: 'beyondReason', trait: 'overcharge', name: 'Barry Beyond Reason', does: 'Adds 6 to this roll. Then he’s empty.', drive: 0.7, shakes: true },
+  { id: 'beyondReason', trait: 'overcharge', name: 'Extremely Vanilla', does: 'Adds 6 to this roll. Then he’s empty.', drive: 0.7, shakes: true },
 
   // Jiyoon. One bad result and it's gone.
   { id: 'noCombo', trait: 'comboStreak', name: 'No combo', does: 'Every good result adds one.' },
@@ -74,7 +74,7 @@ const forms: Form[] = [
     meter: -1,
   },
 
-  // Madoria. It goes by how much you owe her.
+  // Clementine. It goes by how much you owe her.
   { id: 'smiling', trait: 'contractualObligation', name: 'Nothing owed', does: 'She’s smiling.' },
   { id: 'strained', trait: 'dreadAccumulation', name: 'One wish owed', does: 'She’s still smiling. Another 1 off her rolls.', when: { always: -1 } },
   { id: 'dread', trait: 'dreadAccumulation', name: 'Too many wishes', does: 'Something’s smiling. Another 2 off her rolls.', when: { always: -2 } },
@@ -119,7 +119,7 @@ const forms: Form[] = [
   { id: 'defence', trait: 'combatProtocols', name: 'Defence', does: 'Adds 1. No disasters, and half the charges.', softens: true, charges: 0.5, when: { always: 1 } },
   { id: 'analysis', trait: 'combatProtocols', name: 'Target Analysis', does: 'Tells you how the dice will land.', foresight: true },
 
-  // Pompom. Do not let it get to 4.
+  // Dollop. Do not let it get to 4.
   { id: 'fed', trait: 'snackPower', name: 'Full', does: 'Adds 1 to every roll.', when: { always: 1 } },
   { id: 'peckish', trait: 'bottomlessAppetite', name: 'Peckish', does: 'Starving at 4.' },
   {
@@ -128,7 +128,7 @@ const forms: Form[] = [
     name: 'Starving',
     does: 'Takes 2 off every roll, and ƒ10 a stop for lunch.',
     when: { always: -2 },
-    stops: { money: -10, label: 'Pompom’s lunch' },
+    stops: { money: -10, label: 'Dollop’s lunch' },
   },
 ];
 
@@ -141,7 +141,7 @@ const moves: Move[] = [
   {
     id: 'beyond',
     trait: 'overcharge',
-    label: 'Beyond Reason',
+    label: 'Extremely Vanilla',
     does: 'Adds 6 to this roll',
     says: 'I’ve never done this sitting down. Open a window.',
     at: ['setup'],
@@ -154,7 +154,7 @@ const moves: Move[] = [
   /* Voltage */
   { id: 'earth', trait: 'overload', label: 'Earth it', does: 'No blown fuses', says: 'Fine. Stand back. Further than that.', at: ANY_TIME, from: 4, meter: -2 },
 
-  /* Madoria */
+  /* Clementine */
   {
     id: 'wish',
     trait: 'wishGranted',
@@ -167,7 +167,7 @@ const moves: Move[] = [
     owes: true,
   },
 
-  /* Don Vito */
+  /* Don Meteretti */
   {
     id: 'quietWord',
     trait: 'protection',
@@ -179,7 +179,7 @@ const moves: Move[] = [
     rescues: {
       tags: ['police', 'crime'],
       outcome: {
-        text: 'Don Vito has a quiet word. He straightens somebody’s collar. Nobody remembers anything, and there was never anything to remember.',
+        text: 'Don Meteretti has a quiet word. He straightens somebody’s collar. Nobody remembers anything, and there was never anything to remember.',
         news: 'Nothing happened, say witnesses',
       },
     },
@@ -272,21 +272,21 @@ const moves: Move[] = [
     also: true,
   },
 
-  /* Pompom */
+  /* Dollop */
   {
     id: 'bun',
     trait: 'snackPower',
     label: 'A bun',
     does: 'Adds 1 to the next roll, and a small surprise',
-    says: 'Bun! Round! Like Pompom!',
+    says: 'Bun! Round! Like Dollop!',
     at: ANY_TIME,
     price: 10,
     meter: -2,
     boost: { rolls: 1, effects: { when: { always: 1 } } },
     surprises: [
-      { says: 'Pompom does a small lap of the traffic. You’re 2 minutes further on.', minutes: -2 },
-      { says: 'Pompom finds ƒ10 under the seat. It isn’t yours. It is now.', money: 10 },
-      { says: 'Pompom glows, slightly. Another 2 on the next roll.', boost: { when: { always: 2 } } },
+      { says: 'Dollop does a small lap of the traffic. You’re 2 minutes further on.', minutes: -2 },
+      { says: 'Dollop finds ƒ10 under the seat. It isn’t yours. It is now.', money: 10 },
+      { says: 'Dollop glows, slightly. Another 2 on the next roll.', boost: { when: { always: 2 } } },
     ],
   },
   {
@@ -300,9 +300,9 @@ const moves: Move[] = [
     meter: -5,
     boost: { rolls: 1, effects: { when: { always: 2 } } },
     surprises: [
-      { says: 'Pompom leaves the ground. So does the taxi. You’re 5 minutes further on.', minutes: -5 },
-      { says: 'Pompom sneezes, and it’s money. ƒ30 of it.', money: 30 },
-      { says: 'Pompom lights up like a lamp. Another 4 on the next roll.', boost: { when: { always: 4 } } },
+      { says: 'Dollop leaves the ground. So does the taxi. You’re 5 minutes further on.', minutes: -5 },
+      { says: 'Dollop sneezes, and it’s money. ƒ30 of it.', money: 30 },
+      { says: 'Dollop lights up like a lamp. Another 4 on the next roll.', boost: { when: { always: 4 } } },
     ],
   },
 ];
@@ -464,7 +464,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
 export const OWING: Partial<Record<DriverId, Owing>> = {
   madoria: {
     to: 'madoria',
-    name: 'Madoria’s wish',
+    name: 'Clementine’s wish',
     first: 20,
     more: 10,
     most: 3,
@@ -473,7 +473,7 @@ export const OWING: Partial<Record<DriverId, Owing>> = {
   },
   vito: {
     to: 'vito',
-    name: 'Don Vito’s favour',
+    name: 'Don Meteretti’s favour',
     first: 20,
     more: 0,
     most: 1,

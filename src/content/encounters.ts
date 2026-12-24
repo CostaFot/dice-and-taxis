@@ -562,7 +562,7 @@ const list: readonly Encounter[] = [
         choice: 0,
         good: true,
         outcome: {
-          text: '“I know a man who does that,” says Don Vito. They know him as well. It’s him, and they’re a month behind.',
+          text: '“I know a man who does that,” says Don Meteretti. They know him as well. It’s him, and they’re a month behind.',
           news: 'Racket behind with its protection',
           money: 40,
           label: 'What they owed',
@@ -620,7 +620,7 @@ const list: readonly Encounter[] = [
         choice: 0,
         good: true,
         outcome: {
-          text: 'Don Vito winds his window down. “Wednesday,” he says. “I said Wednesday.” They’re very sorry, and they put it all back.',
+          text: 'Don Meteretti winds his window down. “Wednesday,” he says. “I said Wednesday.” They’re very sorry, and they put it all back.',
           news: 'Robbers put it all back till Wednesday',
           minutes: -3,
         },
@@ -696,7 +696,7 @@ const list: readonly Encounter[] = [
         choice: 0,
         good: true,
         outcome: {
-          text: '“That’s my nephew’s work,” says Don Vito. “Look at the ears.” He’s so proud. It’s going on the fridge.',
+          text: '“That’s my nephew’s work,” says Don Meteretti. “Look at the ears.” He’s so proud. It’s going on the fridge.',
           news: 'Horse’s head goes on uncle’s fridge',
         },
       },
@@ -764,8 +764,8 @@ const list: readonly Encounter[] = [
         choice: 0,
         good: true,
         outcome: {
-          text: 'Don Vito folds the map up and puts it in his pocket. “Very nice,” he says. “Whose is it?” They both say it’s his.',
-          news: 'Both gangs say city’s Don Vito’s',
+          text: 'Don Meteretti folds the map up and puts it in his pocket. “Very nice,” he says. “Whose is it?” They both say it’s his.',
+          news: 'Both gangs say city’s Don Meteretti’s',
           minutes: -5,
           money: 20,
           label: 'Respect',
@@ -835,7 +835,7 @@ const list: readonly Encounter[] = [
         choice: 0,
         good: true,
         outcome: {
-          text: 'Don Vito says he can’t see a stall. The man’s very grateful, and pays you not to see it either.',
+          text: 'Don Meteretti says he can’t see a stall. The man’s very grateful, and pays you not to see it either.',
           news: 'Nobody saw money stall, says everybody',
           money: 50,
           label: 'For not seeing it',

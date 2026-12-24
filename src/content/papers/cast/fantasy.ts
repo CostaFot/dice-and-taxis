@@ -360,7 +360,7 @@ export const FANTASY_CAST: About = {
   },
   'the-cake': {
     good: [
-      ['Cake makes somebody very happy', '{news}. It is not known what Pompom is. It is not really known what cake is, either.', 'What did people have on birthdays, before cake?'],
+      ['Cake makes somebody very happy', '{news}. It is not known what Dollop is. It is not really known what cake is, either.', 'What did people have on birthdays, before cake?'],
       ['A cake is received with proper feeling', '{news}. The old king once said “thank you” for a cake, and it was carved over the door.'],
     ],
     bad: [
@@ -452,9 +452,9 @@ export const FANTASY_EXCUSES: Covers = {
     ['Journey goes off by itself', '{news}. The passenger was still at the beginning, which is the part that journeys leave behind.'],
     ['The carriage arrives, unencumbered', '{news}. The old coaches also left without people, but they would come back round and gloat.'],
   ],
-  'Princess busy slaying, back by tea': [
+  'Duchess busy slaying, back by tea': [
     ['Something is having a worse day', '{news}. To slay a thing is like killing it, but in better boots.'],
-    ['A princess attends to her duties', '{news}. At last. We have wept on the type, and this may smudge.'],
+    ['A duchess attends to her duties', '{news}. At last. We have wept on the type, and this may smudge.'],
   ],
   'Taxi recalled to Rome': [
     ['Rome wants one of its people back', '{news}. Rome was not built in a day, so they may still be short of hands.'],

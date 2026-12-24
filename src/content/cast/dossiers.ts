@@ -430,7 +430,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     ],
   },
   xandria: {
-    role: 'Princess of the Highway',
+    role: 'Duchess of the Highway',
     about: 'She’s conquered seven kingdoms and a cycle lane. The axe is real. She’ll ask you to hold it.',
     facts: [
       {
@@ -508,7 +508,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The crowd',
-        text: 'It’s on a cassette. He recorded it on the day he won. About halfway through, a man shouts “sit down, Rex”.',
+        text: 'It’s on a cassette. He recorded it on the day he won. About halfway through, a man shouts “sit down, Roland”.',
         says: 'I never found out who he was. You can hear how much he cared.',
       },
     ],
@@ -742,7 +742,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The museum',
         text: 'There’s a stone in the museum with a picture of it on. The stone’s four thousand years old. In the picture, it’s holding a bun.',
-        says: 'That’s Pompom! That’s Pompom’s BUN!',
+        says: 'That’s Dollop! That’s Dollop’s BUN!',
       },
     ],
   },

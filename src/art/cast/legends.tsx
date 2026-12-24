@@ -280,7 +280,7 @@ const Voltage: Drawing = ({ mood, forms }) => {
           strokeWidth={4}
         />
       )}
-      <path d="M8 124c0-22 18-31 52-31s52 9 52 31z" fill="#FF9A2E" />
+      <path d="M8 124c0-22 18-31 52-31s52 9 52 31z" fill="#12A594" />
       <path d="M24 100l6 24M96 100l-6 24" stroke="#FFF04A" strokeWidth={6} />
       <path d="M34 92c8 9 44 9 52 0l4 10c-12 12-48 12-60 0z" fill="#3B2F66" />
       <path d="M38 98l6 6M50 102l5 6M65 103l5 5M78 99l5 5" stroke="#FFF04A" strokeWidth={3.5} />
