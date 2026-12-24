@@ -26,10 +26,14 @@ const FILES = import.meta.glob<{ theme: Theme }>('./sound/themes/drivers/*.ts', 
 const order = (id: string) => (DRIVERS.findIndex((it) => it.id === id) + 1 || 999) as number;
 const THEMES = Object.values(FILES).map(({ theme }) => theme).sort((a, b) => order(a.id) - order(b.id));
 const who = (id: string): Driver | undefined => DRIVERS.find((it) => it.id === id);
+const nameOf = (id: string) => who(id)?.name ?? `${id.slice(0, 1).toUpperCase()}${id.slice(1)}, who isn’t in the game yet`;
 
 type Which = CityId | 'radio';
-const CITIES: readonly (readonly [Which, string])[] = [['normal', 'Normal'], ['future', 'Futuristic'], ['fantasy', 'Fantasy'], ['radio', 'Radio']];
+const CITIES: readonly (readonly [Which, string])[] = [['normal', 'Normal City'], ['future', 'Future City'], ['fantasy', 'Fantasy City'], ['radio', 'Radio']];
 const LIGHT: Record<Which, string> = { normal: 'app-day', future: 'app-night', fantasy: 'app-dusk', radio: 'app-day' };
+
+/** Everything there is, in order, for listening straight through. */
+const ALL = THEMES.flatMap(({ id, cities }) => CITIES.filter(([which]) => which !== 'radio' && cities[which]).map(([which]) => ({ id, which })));
 
 /* Playing */
 
@@ -257,7 +261,6 @@ interface Mark {
 }
 
 type Marks = Record<string, Mark>;
-const RIDE = 'ride';
 const KEY = 'taxi-themes';
 
 interface Snap {
@@ -322,12 +325,6 @@ function useMarks(): { marks: Marks; put(id: string, mark: Mark): void; shared: 
   };
 }
 
-const ANSWERS = [
-  ['theme', 'Their own theme', 'Their radio while you wait for them, then the theme once you’re in.'],
-  ['radio', 'Their radio', 'As it is now. Themes stay in the box.'],
-  ['both', 'It depends', 'Say who in the box below.'],
-] as const;
-
 function App() {
   const [going, setGoing] = useState<Going | null>(null);
   const [road, setRoad] = useState<Road | null>(null);
@@ -352,14 +349,16 @@ function App() {
   const theme = going && THEMES.find((it) => it.id === going.id);
   const mark = going ? (marks[`${going.id}-${going.which}`] ?? {}) : {};
   const set = (value: Mark) => going && put(`${going.id}-${going.which}`, value);
+  const at = going ? ALL.findIndex(({ id, which }) => id === going.id && which === going.which) : -1;
+  const next = at < 0 ? undefined : ALL[at + 1];
   const said = Object.entries(marks).filter(([, it]) => it.verdict || it.note);
-  const list = said.map(([id, it]) => `${id === RIDE ? 'In the ride' : id.replace('-', ', ')}: ${[it.verdict, it.note].filter(Boolean).join('. ')}`).join('\n');
+  const list = said.map(([id, it]) => `${id.replace('-', ', ')}: ${[it.verdict, it.note].filter(Boolean).join('. ')}`).join('\n');
 
   return (
     <main className={going ? LIGHT[going.which] : 'app-day'}>
       <header>
         <h1>Theme music</h1>
-        <p>Every driver has one tune, and every city has its own band to play it. {THEMES.length} drivers so far. Tap a city to set off.</p>
+        <p>All {THEMES.length} drivers have a tune each, and every city has its own band to play it. In the game you hear their radio while you wait, and this once you’re in the car. Tap a city to set off.</p>
       </header>
 
       <section className="stage" aria-live="polite">
@@ -368,7 +367,7 @@ function App() {
             <div className="on">
               <Face id={going.id} />
               <div>
-                <h2>{who(going.id)?.name ?? going.id}</h2>
+                <h2>{nameOf(going.id)}</h2>
                 <p>{going.which === 'radio' ? 'What’s on the radio in their car now.' : theme.cities[going.which]?.how}</p>
               </div>
             </div>
@@ -384,6 +383,7 @@ function App() {
               ) : (
                 <button type="button" onClick={() => current?.stop()}>Stop</button>
               )}
+              {next && <button type="button" onClick={() => go(next.id, next.which)}>Next</button>}
               {going.which !== 'radio' && (
                 <>
                   <button type="button" aria-pressed={mark.verdict === 'keep'} onClick={() => set({ verdict: mark.verdict === 'keep' ? '' : 'keep' })}>Keep it</button>
@@ -404,7 +404,7 @@ function App() {
             <div className="on">
               <Face id={it.id} />
               <div>
-                <h2>{who(it.id)?.name ?? it.id}</h2>
+                <h2>{nameOf(it.id)}</h2>
                 <p>{it.idea}</p>
               </div>
             </div>
@@ -422,19 +422,6 @@ function App() {
           </li>
         ))}
       </ul>
-
-      <section className="ask">
-        <h2>During the ride, which would you rather hear?</h2>
-        <div className="answers">
-          {ANSWERS.map(([id, title, what]) => (
-            <button key={id} type="button" aria-pressed={marks[RIDE]?.verdict === (id as string)} onClick={() => put(RIDE, { verdict: id as Mark['verdict'] })}>
-              <b>{title}</b>
-              <span>{what}</span>
-            </button>
-          ))}
-        </div>
-        <input id="ride-note" aria-label="Anything else about the ride" placeholder="Anything else" value={marks[RIDE]?.note ?? ''} onChange={({ target }) => put(RIDE, { note: target.value })} />
-      </section>
 
       <footer>
         <p>{said.length === 0 ? 'Nothing marked yet.' : `${said.length} marked.`} {shared ? 'Marks are saved with the page, so there’s nothing to send.' : 'Marks are saved on this device.'}</p>
