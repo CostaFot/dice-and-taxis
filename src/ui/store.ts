@@ -10,8 +10,9 @@ import { outAfter, tripsSoFar } from '../game/familiar.ts';
 import { bank, chaseFor, loadoutFor, newSave, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
 import { STEP } from '../game/tuning.ts';
-import type { Action, CityId, ConditionId, DriverId, PerkId, Run, You } from '../game/types.ts';
+import type { Action, CityId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
 import { recognise } from '../game/you.ts';
+import { reading, watchCards } from './cards.ts';
 import { sideways } from './hooks.ts';
 
 /**
@@ -214,6 +215,13 @@ export const game = {
     write(SAVE_KEY, save);
   },
   shut: (): void => set({ dossier: null }),
+  /** They've read how a gauge works, so it doesn't have to open by itself again. */
+  explain(id: MeterId): void {
+    if (state.save.explained.includes(id)) return;
+    const save = { ...state.save, explained: [...state.save.explained, id] };
+    set({ save });
+    write(SAVE_KEY, save);
+  },
   /** Everything: levels, perks, who you've met and what you look like. */
   forget(): void {
     set({ save: newSave(), run: null, screen: 'home', finished: null });
@@ -232,6 +240,7 @@ const live = ({ screen, run, dossier }: State): boolean =>
   screen === 'day' &&
   dossier === null &&
   !sideways() &&
+  !reading() &&
   run !== null &&
   !run.ride?.asking &&
   (run.phase === 'booking' || run.phase === 'pickup' || run.phase === 'ride' || (run.phase === 'encounter' && (run.encounter?.timer ?? 0) > 0));
@@ -255,6 +264,7 @@ function frame(now: number): void {
 }
 
 export function run(): void {
+  watchCards();
   requestAnimationFrame((now) => {
     last = now;
     frame(now);

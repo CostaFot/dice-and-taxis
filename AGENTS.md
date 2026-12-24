@@ -116,7 +116,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
   - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
-    the rules looks at it. `you.ts` is who they are.
+    the rules looks at it. `you.ts` is who they are, and `poke.ts` what they do when somebody taps them.
   - `paper.ts` reads a finished day the way the local paper would: which story leads, who's in the
     photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
   - `gossip.ts` is when a driver says something about one of the others, and which thing. It has dice of its
@@ -177,6 +177,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   - What's going on in the city is drawn on the map instead. `outside.ts` has an entry for each
     condition and the loop that runs them, `weather.ts`, `crowds.ts` and `visitors.ts` are what
     they do, and `ground.ts` is what they draw with. Places are in map units and sizes in pixels.
+  - `nearby.ts` is what a bit of the map does when it's tapped. A new city gets the ordinary answers, and its own go in `LOCAL`.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone. `Where.tsx` is where you pick a city. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
@@ -186,6 +187,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   something to tap. Every picture of one gets it.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
+  `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
+  from the numbers, so it can't be wrong about them. `cards.ts` stops the clock for anything with `popover` on it
+  and makes sure that a tap to close one doesn't press what's behind.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
@@ -249,10 +253,12 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   isn't in there needs a rule in `ride.ts` or `booking.ts` and a test in `effects.test.ts`, but look
   twice first. Anything that costs the player goes on a trait they can see, not on a hidden one. If it's
   sure to change when you'd arrive or what you'd have then, `outlook.ts` has to know, or the offer panel
-  guesses wrong.
+  guesses wrong. Its card says what the blurb leaves out by itself, and a new kind of `Effects` won't compile
+  until `SAYS` (`explain.ts`) knows how to put it. `rules` is only for something that isn't a number.
 - **A driver who changes, makes deals or needs feeding:** an entry in `POWERS` (`powers.ts`), with a
   meter, some moves, or both. What they turn into is a `Form` and what the player can ask for is a
   `Move`, and those are made of `Effects` too. The buttons work out what a move costs from its numbers.
+  A meter needs an id in `MeterId`, because its card opens by itself once and a save remembers which have.
   A debt goes in `OWING`, and follows the player from cab to cab until it's paid. Their portrait gets `forms`,
   so somebody who turns into something can look like it. Every form and move has a sound in `changes.ts`.
   A form that `shakes` the screen should be one that costs something to get to.

@@ -505,6 +505,8 @@ export interface Trait extends Effects {
   short?: string;
   /** What it does to you, in the player's terms. All of a driver's have to fit on four lines. */
   blurb: string;
+  /** For its card: what it does that isn't one of the numbers here, when the blurb's too short to say. The rest is worked out in explain.ts. */
+  rules?: string;
   /** Turns the first disaster of a ride into something merely fine. */
   saves?: { text: string; news: string };
   /** Share of the fare handed back whenever a roll goes badly. */
@@ -576,9 +578,15 @@ export interface Form extends Effects {
   shakes?: boolean;
 }
 
+/** What a meter's remembered by, once somebody's been told how it works. */
+export type MeterId = 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger';
+
 /** Something about a driver that goes up and down, in plain sight. */
 export interface Meter {
+  id: MeterId;
   name: string;
+  /** What it is, when what moves it isn't in the numbers. */
+  about?: string;
   most: number;
   start: number;
   /** Which way the player wants it to go. */
@@ -676,7 +684,7 @@ export interface Owing extends Effects {
   first: number;
   more: number;
   most: number;
-  /** What it does until it's settled. `{n}` is how many times over. */
+  /** What it does until it's settled. `{n}` is how much that takes off a roll, and `{theirs}` is in their own cab. */
   does: string;
 }
 
@@ -1087,7 +1095,13 @@ export type Expression =
   | 'panic'
   | 'calm'
   | 'out'
-  | 'golden';
+  | 'golden'
+  // Only when they've been poked.
+  | 'look'
+  | 'blink'
+  | 'wink'
+  | 'huh'
+  | 'rolls';
 
 /** How the day shows on the player. Worked out from the run each time, and never kept in it. */
 export interface Feeling {
