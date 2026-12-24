@@ -48,6 +48,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'doris-roxie', category: 'respect', segments: say`${'roxie'} swears like a docker, bless her. I’ve borrowed two.` },
     { id: 'doris-vito', category: 'reputation', segments: say`I’ve never met ${'vito'}, dear. He sends his love.` },
     { id: 'doris-hexa', category: 'shared_history', segments: say`${'hexa'} offered me the whole world. I said no, dear, I’ve got a cat.` },
+    { id: 'doris-hester', category: 'respect', segments: say`${'hester'} did my begonias, bless her. One’s a doorman now.` },
+    { id: 'doris-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} laid his cloak on a puddle for me. I’ve got six now.` },
     { id: 'doris-cardboard-rain', category: 'shared_history', needs: ['rain'], segments: say`${'cardboard'}’s car was out in the rain. I’ve hung it on the line.` },
   ]),
 
@@ -66,6 +68,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'kev-brenda', category: 'respect', segments: say`Beat ${'brenda'} there once. She shook my hand, and timed it.` },
     { id: 'kev-gary', category: 'shared_history', segments: say`Lost the police twice. Can’t lose ${'gary'}’s group chat.` },
     { id: 'kev-unit404', category: 'respect', segments: say`${'unit404'} gave me a ticket, then gave itself one. Sound, that.` },
+    { id: 'kev-hester', category: 'shared_history', segments: say`${'hester'} did my bumper with string. It’s the only bit still on.` },
+    { id: 'kev-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} challenged me to a joust. I was doing eighty. He won.` },
     { id: 'kev-cabby-rain', category: 'rivalry', needs: ['rain'], segments: say`${'cabby'} brakes for water. I love racing it in this.` },
     { id: 'kev-kenji', category: 'respect', segments: say`${'kenji'} overtook me sideways. Looking at me. With a cup of TEA.` },
     { id: 'kev-roxie', category: 'shared_history', segments: say`${'roxie'} told me to stand up straight. I was driving. I did it.` },
@@ -90,6 +94,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'norman-gary', category: 'rumour', segments: say`${'gary'} says he carries two phones. It’s the other way round.` },
     { id: 'norman-unit404', category: 'rumour', segments: say`${'unit404'}’s department shut years ago. So who told it to stay?` },
     { id: 'norman-nyx', category: 'rumour', segments: say`${'nyx'} says my map of the tunnels is wrong. So it’s right.` },
+    { id: 'norman-hester', category: 'rumour', segments: say`${'hester'} says there’s nothing in that hedge. So who’s she waving at?` },
+    { id: 'norman-pouncealot', category: 'rumour', segments: say`${'pouncealot'} was thirty years on a quest. Who was paying him?` },
     { id: 'norman-cabby-aliens', category: 'rumour', needs: ['aliens'], segments: say`They’ve got everybody looking up. Nobody’s watching ${'cabby'}.` },
     { id: 'norman-doris-festival', category: 'rumour', needs: ['festival'], segments: say`I asked ${'doris'} why it’s lids. She offered me a sweet. She knows.` },
     { id: 'norman-cassandra', category: 'rivalry', segments: say`${'cassandra'} blames pigeons. That’s what lamp posts want.` },
@@ -117,6 +123,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'bernadette-hexa', category: 'rivalry', segments: say`${'hexa'} offered for my soul. I said it’s on loan.` },
     { id: 'bernadette-mortimer', category: 'shared_history', segments: say`${'mortimer'} and I go back. He did the lid. I did the lift.` },
     { id: 'bernadette-miss-behave', category: 'opinion', segments: say`${'missBehave'} and I both do evenings. She gets the bigger crowd.` },
+    { id: 'bernadette-hester', category: 'respect', segments: say`${'hester'} and I never talk about work. We swap jam.` },
+    { id: 'bernadette-pouncealot', category: 'reputation', segments: say`${'pouncealot'} keeps confessing to things that I’ve done.` },
   ]),
 
   // Likes everybody, and has eaten something of theirs. Never notices that it's odd.
@@ -133,6 +141,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'barry-steve', category: 'shared_history', segments: say`I took ${'steve'} for a pie once. He asked the man for one food.` },
     { id: 'barry-brenda', category: 'opinion', segments: say`${'brenda'} does lunch in four minutes. That’s just finding the spoon.` },
     { id: 'barry-nyx', category: 'shared_history', segments: say`${'nyx'} left me a box. ‘Do not open,’ it said. And then ‘cheese’.` },
+    { id: 'barry-hester', category: 'respect', segments: say`${'hester'} makes a lovely soup. It wasn’t soup. It was lovely.` },
+    { id: 'barry-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} gave me half his sandwich. It was hay. Good hay.` },
     { id: 'barry-voss-deep', category: 'shared_history', needs: ['deepOne'], segments: say`I asked ${'voss'} if you can eat the harbour thing. “Which bit?”` },
     { id: 'barry-burst', category: 'opinion', segments: say`${'burst'} says nine of his rules are lunch. I’ve got the same nine.` },
     { id: 'barry-stavros', category: 'respect', segments: say`${'stavros'} asked if I’d eaten. I had. He asked again. I love him.` },
@@ -153,6 +163,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'gloria-doris', category: 'shared_history', segments: say`I photographed ${'doris'} once. I’ve not seen the camera since.` },
     { id: 'gloria-gary', category: 'reputation', segments: say`${'gary'} can get me anybody, darling. I got his cousin.` },
     { id: 'gloria-nyx', category: 'opinion', segments: say`${'nyx'} won’t use a front door. Darling, that’s an entrance.` },
+    { id: 'gloria-hester', category: 'opinion', segments: say`${'hester'}’s wearing a hedge, darling. On purpose. It’s divine.` },
     { id: 'gloria-vesper-fog', category: 'personal_revelation', needs: ['fog'], segments: say`In this fog they all look like ${'vesper'}. I’ve waved at a bin.` },
     { id: 'gloria-influencer', category: 'reputation', segments: say`${'influencer'} gets in all my pictures. I sell them as ‘Man, lost’.` },
     { id: 'gloria-flashstep', category: 'opinion', segments: say`My best picture of ${'flashstep'}, darling? It’s a hedge.` },
@@ -177,6 +188,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'handbrake-alex', category: 'opinion', segments: say`${'alex'} heard my set and said ‘loud’. From them that’s a love song.` },
     { id: 'handbrake-snooze', category: 'respect', segments: say`${'snooze'} slept through my set, mate. In time. He’s a natural.` },
     { id: 'handbrake-jiyoon', category: 'shared_history', segments: say`${'jiyoon'} muted me, mate. In real life. I still don’t know how.` },
+    { id: 'handbrake-hester', category: 'shared_history', segments: say`${'hester'} put a charm on my speakers. The bass has got leaves.` },
   ]),
 
   // Keeping an eye on all of them, and fonder of them than he's supposed to be.
@@ -193,6 +205,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'steve-barry', category: 'shared_history', segments: say`${'barry'} took me for a pie, as mates do. I ordered it perfectly.` },
     { id: 'steve-gary', category: 'personal_revelation', segments: say`I’ve listened to all of ${'gary'}’s calls, as mates do. I’m very tired.` },
     { id: 'steve-unit404', category: 'opinion', segments: say`${'unit404'} wears its badge on the outside. Bold. I’d never.` },
+    { id: 'steve-hester', category: 'personal_revelation', segments: say`${'hester'} says she’s a witch. Out loud. You can just do that?` },
+    { id: 'steve-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} swore an oath to me. I said, ‘Same.’ He wept.` },
     { id: 'steve-tiny-derby', category: 'opinion', needs: ['derby'], segments: say`I love the derby. ${'tiny'} said she supports the referee, so I said same.` },
     { id: 'steve-stavros', category: 'personal_revelation', segments: say`${'stavros'} introduced me to everybody. By name. I’d rather he hadn’t.` },
     { id: 'steve-flashstep', category: 'opinion', segments: say`I’m keeping an eye on ${'flashstep'}. I think.` },
@@ -216,6 +230,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'tiny-gary', category: 'personal_revelation', segments: say`${'gary'} sends me voice notes. It’s like having somebody in.` },
     { id: 'tiny-unit404', category: 'shared_history', segments: say`It’s not parked if I’m holding it. ${'unit404'} looked it up for me.` },
     { id: 'tiny-nyx', category: 'personal_revelation', segments: say`${'nyx'} gave me her arm to hold while she climbed in. That’s trust.` },
+    { id: 'tiny-hester', category: 'personal_revelation', segments: say`${'hester'} let me hold Dennis. He was asleep. I didn’t breathe.` },
+    { id: 'tiny-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} lost to a gate. I moved the gate. Don’t tell him.` },
     { id: 'tiny-steve-strike', category: 'opinion', needs: ['strike'], segments: say`${'steve'}’s got the name of everyone on strike. He’s sending cards.` },
     { id: 'tiny-teddy', category: 'personal_revelation', segments: say`${'teddy'} asked who looks after me. Nobody. So he’s done a rota.` },
     { id: 'tiny-hexa', category: 'opinion', segments: say`${'hexa'} says it’ll end the world. I’ve knitted it a little hat.` },
@@ -238,6 +254,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'voss-doris', category: 'reputation', segments: say`I asked ${'doris'} for her medical history. She asked for a solicitor.` },
     { id: 'voss-gary', category: 'reputation', segments: say`${'gary'} asked me to look at his ear. There was a phone on it.` },
     { id: 'voss-nyx', category: 'reputation', segments: say`${'nyx'}’s knee rang me by itself. It wanted a second opinion.` },
+    { id: 'voss-hester', category: 'rivalry', segments: say`${'hester'} writes on her jars what’s in them. How trusting.` },
+    { id: 'voss-pouncealot', category: 'opinion', segments: say`${'pouncealot'} rattles. It isn’t the armour. I’d love to know.` },
     { id: 'voss-norman-zombies', category: 'rumour', needs: ['zombies'], segments: say`${'norman'} says the zombies are actors. I signed for two of them.` },
     { id: 'voss-pompom', category: 'shared_history', segments: say`I X-rayed ${'pompom'}. I’ve got my shoe back.` },
     { id: 'voss-mortimer', category: 'rivalry', segments: say`${'mortimer'} waited by my theatre. I saved people out of spite.` },
@@ -267,6 +285,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'dunmores-singh', category: 'shared_history', segments: say`“${'singh'} gave us directions.” “He gave us a look.”` },
     { id: 'dunmores-momentum', category: 'rumour', segments: say`“${'momentum'} asked the way.” “She asked a wall, Keith.”` },
     { id: 'dunmores-chronos', category: 'rumour', segments: say`“${'chronos'} says we’ll get there.” “Ask her WHEN, Keith.”` },
+    { id: 'dunmores-pouncealot', category: 'opinion', segments: say`“${'pouncealot'} bowed to me.” “He bowed to the gate, Marge.”` },
   ]),
 
   // Would like to be liked, and keeps a record. Doris is at the top of it. Kev isn't on it, because of the leaf.
@@ -285,6 +304,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'cabby-brenda', category: 'respect', segments: say`I told ${'brenda'} the time to nine places. She blushed. I have more.` },
     { id: 'cabby-unit404', category: 'personal_revelation', segments: say`${'unit404'} gave me a warning. It was my first. I framed it.` },
     { id: 'cabby-nyx', category: 'personal_revelation', segments: say`${'nyx'}’s knee is running my old version. It says it was happier.` },
+    { id: 'cabby-hester', category: 'personal_revelation', segments: say`${'hester'} looked inside me and said, ‘Tidy.’ I’ve backed that up.` },
+    { id: 'cabby-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} lent me a sword. I’ve filed it under ‘umbrella’.` },
     { id: 'cabby-norman-aliens', category: 'respect', needs: ['aliens'], segments: say`If the ship invites me, I will say no. ${'norman'} would worry.` },
     { id: 'cabby-gearshift', category: 'personal_revelation', segments: say`${'gearshift'} has knees. He says they hurt. I would like that.` },
     { id: 'cabby-voltage', category: 'personal_revelation', segments: say`${'voltage'} charged me. I could hear colours. Again, please.` },
@@ -314,6 +335,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'vesper-teddy', category: 'personal_revelation', segments: say`${'teddy'} knitted me mittens. I was feared, once. One wears them.` },
     { id: 'vesper-chronos', category: 'shared_history', segments: say`${'chronos'} says we met in 1840. She still owes me a hat.` },
     { id: 'vesper-hexa', category: 'opinion', segments: say`${'hexa'} says it’s older than I am. One does so enjoy being the boy.` },
+    { id: 'vesper-hester', category: 'respect', segments: say`${'hester'} oiled my curse. It hasn’t hummed so well since the war.` },
+    { id: 'vesper-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} guarded my door all night, from me. So thoughtful.` },
   ]),
 
   // Judges them all by the clock, and is kinder about it than she sounds. She's on their side. It's time she's watching.
@@ -725,5 +748,39 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'nyx-gloria', category: 'reputation', segments: say`${'gloria'}’s got nine photos of me. They’re all of a hatch.` },
     { id: 'nyx-dunmores', category: 'shared_history', segments: say`Found ${full('dunmores')} in the tunnels. They asked me for the ferry.` },
     { id: 'nyx-steve', category: 'shared_history', segments: say`${'steve'} asked what I carry. I said parcels. He said ‘same’.` },
+  ]),
+
+  // Everybody's got something that wants mending. She's kind about it, unless a wizard's been in.
+  ...by('hester', [
+    { id: 'hester-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} wanted his sword blessed. I sharpened it.` },
+    { id: 'hester-cabby', category: 'respect', segments: say`Had a look inside ${'cabby'}. Lovely and tidy. No wizard’s been in.` },
+    { id: 'hester-vesper', category: 'reputation', segments: say`${'vesper'}’s got a lovely old curse. You can’t get the parts now.` },
+    { id: 'hester-kev', category: 'shared_history', segments: say`I put a slowing charm on ${'kev'}. It’s still trying to catch him.` },
+    { id: 'hester-barry', category: 'shared_history', segments: say`${'barry'} drank a cauldron that I’d left to soak. He asked for salt.` },
+    { id: 'hester-voss', category: 'rivalry', segments: say`${'voss'} and I swap jars. She puts names on hers. First names.` },
+    { id: 'hester-tiny', category: 'opinion', segments: say`Doors open by themselves for ${'tiny'}. There’s no magic. I checked.` },
+    { id: 'hester-steve', category: 'reputation', segments: say`Don’t touch ${'steve'}’s moustache. It’s holding up the rest.` },
+    { id: 'hester-bernadette', category: 'respect', segments: say`${'bernadette'} and I have an arrangement. She does Sundays.` },
+    { id: 'hester-doris', category: 'shared_history', segments: say`I swap cuttings with ${'doris'}. Hers are out of newspapers.` },
+    { id: 'hester-dunmores', category: 'opinion', segments: say`I gave ${full('dunmores')} a quiet charm. They argue over who’s got it.` },
+    { id: 'hester-cardboard', category: 'respect', segments: say`${'cardboard'} understands string. There’s not many of us left.` },
+    { id: 'hester-handbrake-frogfall', category: 'opinion', needs: ['frogfall'], segments: say`Frogs like ${'handbrake'}. It’s the bass. They think it’s a relative.` },
+  ]),
+
+  // Everybody's a worthy foe or a true companion, and nobody's asked to be either.
+  ...by('pouncealot', [
+    { id: 'pouncealot-hester', category: 'shared_history', segments: say`${'hester'} sharpened my sword. I’d asked for a blessing. It’s both.` },
+    { id: 'pouncealot-tiny', category: 'respect', segments: say`I fought ${'tiny'} once. She put me back where she’d found me.` },
+    { id: 'pouncealot-steve', category: 'shared_history', segments: say`${'steve'} and I swore an oath. He read his off his hand.` },
+    { id: 'pouncealot-vesper', category: 'shared_history', segments: say`${'vesper'} and I served the same king. He started earlier.` },
+    { id: 'pouncealot-bernadette', category: 'opinion', segments: say`${'bernadette'} has a ruler. I’ve never felt so nearly knighted.` },
+    { id: 'pouncealot-kev', category: 'opinion', segments: say`${'kev'} drives like a man pursued. I said so. He was being.` },
+    { id: 'pouncealot-dunmores', category: 'respect', segments: say`${full('dunmores')} have never once surrendered. I would have.` },
+    { id: 'pouncealot-norman', category: 'opinion', segments: say`${'norman'} says that there’s no moon. I’ve offered to guard it.` },
+    { id: 'pouncealot-cabby', category: 'shared_history', segments: say`${'cabby'} has no sword and no fear. I’ve lent it the sword.` },
+    { id: 'pouncealot-doris', category: 'shared_history', segments: say`I saw ${'doris'} safely over the road. She drove us both back.` },
+    { id: 'pouncealot-xandria', category: 'rivalry', segments: say`${'xandria'} and I both charged the roundabout. We met in the middle.` },
+    { id: 'pouncealot-maximus', category: 'respect', segments: say`${'maximus'} never breaks step. I tripped, and he waited.` },
+    { id: 'pouncealot-barry-dragon', category: 'respect', needs: ['dragon'], segments: say`${'barry'} faced a dragon with only a pie. The dragon had the pie.` },
   ]),
 ];

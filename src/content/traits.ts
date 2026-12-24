@@ -239,6 +239,37 @@ const list: Trait[] = [
     mods: { mechanical: -2 },
     laterRolls: -1,
   },
+  {
+    id: 'hedgeMagic',
+    name: 'Hedge witch',
+    blurb: 'Adds 3 to rolls about animals, and 2 to engines and finding the way. It’s mostly string.',
+    mods: { animal: 3, mechanical: 2, route: 2 },
+  },
+  {
+    id: 'sideEffects',
+    name: 'Side effects',
+    blurb: 'A third of bad results get mended. Animals can tell, and turn up twice as often.',
+    weights: { animal: 2 },
+    shrugs: {
+      chance: 0.33,
+      text: 'Hester mends it with string, nettles and something she won’t name. It’s fine now. You smell of turnips.',
+      news: 'Taxi mended, smells of turnips',
+    },
+  },
+  {
+    id: 'knightErrant',
+    name: 'Knight errant',
+    blurb: 'Adds 3 to arguments and crime, and 2 to traffic. Stops for anybody who needs a hand.',
+    weights: { errand: 2.5 },
+    mods: { conflict: 3, crime: 3, traffic: 2 },
+  },
+  {
+    id: 'codeOfHonour',
+    name: 'Code of honour',
+    blurb: 'The first disaster of a ride hits his shield. Takes 2 off finding the way and making money. It’s beneath him.',
+    mods: { route: -2, opportunity: -2 },
+    saves: { text: 'Sir Pouncealot takes it on the shield. He tells the shield that it was very brave.', news: 'Shield “very brave”, says knight' },
+  },
 
   // Talents, which take a lot of journeys to come out. No better than anybody else's traits, and no worse.
   {

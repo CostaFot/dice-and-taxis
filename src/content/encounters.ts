@@ -1,5 +1,6 @@
 import type { Encounter } from '../game/types.ts';
 import { SIGNATURES } from './cast/signatures.ts';
+import { FANTASY_ENCOUNTERS } from './fantasy/encounters.ts';
 import { FUTURE_ENCOUNTERS } from './future/encounters.ts';
 import { NORMAL_ENCOUNTERS } from './normal/encounters.ts';
 
@@ -42,6 +43,7 @@ const list: readonly Encounter[] = [
     variants: [
       { when: 'zombies', setup: 'Blue lights in the mirror. An officer walks over. She’d like to check everybody’s pulse.' },
       { when: 'derby', setup: 'Blue lights in the mirror. The officer’s got a scarf on. It’s a different blue from the lights.' },
+      { when: 'fantasy', setup: 'There’s a blue lantern in the mirror. An officer of the Watch walks over slowly, enjoying it.' },
     ],
     specials: [
       {
@@ -130,6 +132,7 @@ const list: readonly Encounter[] = [
     },
     variants: [
       { when: 'aliens', setup: 'The sign says they started in 1987. There’s one man and one cone. They’re both hovering.' },
+      { when: 'fantasy', setup: 'The sign says they started in 1342 and will finish “soon”. There’s one man and one cone.' },
     ],
     specials: [
       {
@@ -334,6 +337,11 @@ const list: readonly Encounter[] = [
           disaster: { text: 'It was a wall. It’s still a wall. There’s a bit less of it.', news: 'Wall slightly smaller', minutes: 10 },
           fine: { text: 'It’s exactly as long as the normal way, but with pipes.', news: 'Shortcut same length, has pipes' },
         },
+      },
+      {
+        when: 'fantasy',
+        setup: '{driver} knows a quicker way. The map doesn’t show it. The map shows a field, and says “Here be dragons”.',
+        outcomes: { disaster: { text: 'It’s only one dragon. It’s asleep on the gate. You came in by the gate.', news: 'Dragon asleep on gate', minutes: 10 } },
       },
     ],
     specials: [
@@ -1498,7 +1506,7 @@ const list: readonly Encounter[] = [
   ...SIGNATURES,
 ];
 
-export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS];
+export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS, ...FANTASY_ENCOUNTERS];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));
 

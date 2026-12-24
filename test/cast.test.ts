@@ -211,6 +211,16 @@ const LOCAL_SAYINGS: Partial<Record<DriverId, readonly string[]>> = {
     'My left knee is running an older operating system.',
     'I can get you there in record time. Please ignore the smoke.',
   ],
+  hester: [
+    'It’s not a curse. It’s just badly maintained magic.',
+    'Hold still. This will either fix it or make it interesting.',
+    'I told the wizard not to touch the shiny bit.',
+  ],
+  pouncealot: [
+    'Fear not! I have faced worse than the ring road.',
+    'A noble journey deserves a noble tip.',
+    'I shall smite the parking meter. After the fare.',
+  ],
 };
 
 /** Every number in one of these that somebody would want to be told, without its sign. */
