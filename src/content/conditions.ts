@@ -1,67 +1,80 @@
 import type { Condition, ConditionId } from '../game/types.ts';
+import { goodAt } from './good-at.ts';
+import { NORMAL_CONDITIONS } from './normal/conditions.ts';
 
 /**
- * What can be going on in Meterborough. To add one: add its id to `ConditionId`, an entry
- * here, an icon in `src/art/icons.tsx`, and an encounter that `needs` it. How often each
- * rarity turns up is in `src/game/tuning.ts`.
+ * What can be going on in the city. To add one: add its id to `ConditionId`, an entry here or in
+ * its city's `conditions.ts`, an icon, something to see and hear, and an encounter that `needs`
+ * it. How often each rarity turns up is in `src/game/tuning.ts`.
  */
-const list: Condition[] = [
+const list: readonly Condition[] = [
   {
     id: 'rain',
-    name: 'Heavy rain',
+    city: 'normal',
+    name: 'Summer Cloudburst',
     rarity: 'common',
     group: 'weather',
-    headline: 'It’s raining on the whole city, and a bit more on you.',
-    news: 'More rain, mostly on one person',
+    outdoors: true,
+    headline: 'Three weeks without rain, then the entire month’s allowance in twelve minutes.',
+    news: 'Month’s rain lasts twelve minutes',
     effects: [
-      { good: false, text: 'Rides are slower and engines don’t like it.' },
+      { good: false, text: 'Rides are slower and finding the way is harder.' },
       { good: false, text: 'Speed demons lose 2 from every roll.' },
+      { good: true, text: 'Careful drivers add 1 to every roll.' },
       { good: true, text: 'Drivers want the company. They’re likelier to say yes.' },
     ],
     lasts: [1, 2],
     traffic: 1.12,
     willing: 0.08,
-    weights: { mechanical: 1.8 },
-    mods: { mechanical: -1 },
-    traitMods: { speedDemon: -2, grandma: 1 },
+    weights: { mechanical: 1.8, route: 1.3 },
+    mods: { route: -1 },
+    traitMods: { speedDemon: -2, ...goodAt('beingCareful', 1) },
   },
   {
     id: 'fog',
-    name: 'Dense fog',
+    city: 'normal',
+    name: 'Municipal Fog',
     rarity: 'common',
     group: 'weather',
-    headline: 'Visibility is one lamp post.',
-    news: 'City down to one lamp post',
+    outdoors: true,
+    headline: 'Visibility is one lamp post. The municipality calls this a privacy improvement.',
+    news: 'One lamp post still visible',
     effects: [
       { good: false, text: 'Rides are slower and finding the way is harder.' },
       { good: true, text: 'The police can’t see you either.' },
-      { good: true, text: 'Anyone who really knows the city adds 2 to every roll.' },
+      { good: true, text: 'Anyone who knows the city adds 2 to every roll.' },
     ],
     lasts: [1, 2],
     traffic: 1.15,
     weights: { route: 1.8, police: 0.2 },
     mods: { route: -2 },
-    traitMods: { localExpert: 2, nightsOnly: 2 },
+    traitMods: goodAt('theCity', 2),
   },
   {
     id: 'festival',
+    city: 'normal',
     name: 'Festival of Lids',
     rarity: 'uncommon',
     group: 'event',
-    districts: ['oldToll', 'muchHonking'],
-    headline: 'Old Toll and Much Honking are shut for the Festival of Lids. Nobody remembers why it’s lids.',
+    districts: ['oldToll'],
+    headline: 'Old Toll is shut for the Festival of Lids. Nobody remembers why it’s lids.',
     news: 'Nobody remembers why it’s lids',
     effects: [
-      { good: false, text: 'Those streets take half as long again.' },
+      { good: false, text: 'Those streets take twice as long.' },
       { good: true, text: 'Crowds are in a good mood. Add 1 to rolls about them.' },
     ],
     lasts: [1, 2],
-    traffic: 1.5,
+    traffic: 2,
     weights: { crowd: 3 },
     mods: { crowd: 1 },
+    ways: {
+      through: { label: 'Go through the parade', text: 'The crowd may stop you, or carry you.' },
+      round: { label: 'Take the detour', text: 'No crowd, and less to go wrong.' },
+    },
   },
   {
     id: 'derby',
+    city: 'normal',
     name: 'Football derby',
     rarity: 'uncommon',
     group: 'event',
@@ -79,6 +92,7 @@ const list: Condition[] = [
   },
   {
     id: 'strike',
+    city: 'normal',
     name: 'Transport strike',
     rarity: 'uncommon',
     group: 'economy',
@@ -96,6 +110,7 @@ const list: Condition[] = [
   },
   {
     id: 'zombies',
+    city: 'normal',
     name: 'Zombie outbreak',
     rarity: 'rare',
     group: 'strange',
@@ -115,6 +130,7 @@ const list: Condition[] = [
   },
   {
     id: 'aliens',
+    city: 'normal',
     name: 'Alien invasion',
     rarity: 'legendary',
     group: 'strange',
@@ -133,6 +149,7 @@ const list: Condition[] = [
   },
   {
     id: 'deepOne',
+    city: 'normal',
     name: 'The Deep One awakens',
     rarity: 'legendary',
     group: 'strange',
@@ -152,8 +169,9 @@ const list: Condition[] = [
   },
 ];
 
-export const CONDITIONS = Object.fromEntries(list.map((condition) => [condition.id, condition])) as Record<
+export const CONDITION_LIST: readonly Condition[] = [...list, ...NORMAL_CONDITIONS];
+
+export const CONDITIONS = Object.fromEntries(CONDITION_LIST.map((condition) => [condition.id, condition])) as Record<
   ConditionId,
   Condition
 >;
-export const CONDITION_LIST: readonly Condition[] = list;

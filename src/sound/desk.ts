@@ -1,5 +1,4 @@
 import type { DriverId } from '../game/types.ts';
-import { driver } from '../content/drivers.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
 import { BOOT, opening } from './boot.ts';
 import { HORNS, hums, says } from './cast.ts';
@@ -8,7 +7,8 @@ import { type EffectId, EFFECTS } from './effects.ts';
 import { type Kit, level, place, type Sound } from './kit.ts';
 import { LEVELS } from './levels.ts';
 import { play as startTune, type Playing } from './music.ts';
-import { NEWS_SOUNDS, SCENE_SOUNDS, surprise } from './scenes.ts';
+import { NEWS_SOUNDS } from './news.ts';
+import { SCENE_SOUNDS, surprise } from './scenes.ts';
 import { LATE, type Tune } from './tunes.ts';
 
 /** The mixing desk. Watches the game, plays what `cues.ts` asks for, and knows when to shut up. */
@@ -162,8 +162,8 @@ export function play(cues: readonly Cue[]): void {
   shake(cues);
 }
 
-/** Somebody's face got tapped. */
-export const ring = (id: DriverId): void => play([{ horn: id }, { then: 0.05, who: id, says: driver(id).quote }]);
+/** Somebody's been poked, and has something to say about it. */
+export const say = (who: DriverId, says: string): void => play([{ who, says }]);
 
 /** Plays any one sound. For the soundboard. */
 export function test(id: string, sound: Sound): void {
@@ -274,7 +274,7 @@ export function listen(): void {
   document.addEventListener(
     'click',
     ({ target }) => {
-      const on = target instanceof Element ? target.closest('button:not(:disabled), .way input') : null;
+      const on = target instanceof Element ? target.closest('button:not(:disabled)') : null;
       if (on?.closest('.stepper, .mute')) return;
       // Nearly everything sounds the same. A button that shouldn't says so.
       if (on instanceof HTMLElement) play([{ play: (on.dataset.sound ?? 'tap') as EffectId }]);

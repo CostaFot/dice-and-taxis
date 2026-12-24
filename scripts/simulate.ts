@@ -1,5 +1,6 @@
+import { CONDITIONS } from '../src/content/conditions.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
-import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk } from '../src/game/progress.ts';
+import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { JOURNEYS } from '../src/game/tuning.ts';
 import type { Run } from '../src/game/types.ts';
@@ -57,6 +58,10 @@ console.log('money after each journey:', Array.from({ length: JOURNEYS }, (_, i)
 const missed = Object.groupBy(journeys, (journey) => journey.missed ?? 'onTime');
 console.log('journeys:', Object.entries(missed).map(([why, list]) => `${why} ${percent((list?.length ?? 0) / journeys.length).trim()}`).join(', '));
 
+const asked = traces.flatMap((trace) => trace.ways);
+const went = journeys.filter((journey) => (journey.conditions ?? []).some((id) => CONDITIONS[id].districts ?? CONDITIONS[id].sites)).length;
+console.log(`which way: asked on ${((asked.length / journeys.length) * 100).toFixed(1)}% of journeys, which is ${percent(asked.length / Math.max(1, went)).trim()} of those with something local going on`);
+
 const tally = (key: 'encounters' | 'bands') => {
   const all: Record<string, number> = {};
   for (const trace of traces) for (const [id, n] of Object.entries(trace[key])) all[id] = (all[id] ?? 0) + n;
@@ -74,7 +79,7 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   const repeats: number[] = [];
   for (let day = 1; day <= 20; day++) {
     const { known, met, heard } = save;
-    const run = startRun({ seed: career * 1000 + day, loadout: loadoutFor(save), known, met, heard, firstDay: day === 1 });
+    const run = startRun({ seed: career * 1000 + day, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), firstDay: day === 1 });
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
     save = bank(save, run);

@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { DRIVERS } from '../src/content/drivers.ts';
-import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { DOSSIERS } from '../src/content/dossiers.ts';
+import { DRIVERS, driver } from '../src/content/drivers.ts';
+import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun, wayOf } from '../src/game/run.ts';
+import { FAMILIAR } from '../src/game/tuning.ts';
 import type { Action, Run } from '../src/game/types.ts';
 import { readLine } from '../src/sound/band.ts';
 import { BAR, type Cue, cuesFor, levelCues, scoreFor } from '../src/sound/cues.ts';
@@ -13,9 +15,9 @@ import { lengthOf } from '../src/sound/music.ts';
 import { phones } from '../src/sound/speech.ts';
 import { LATE, LOUNGE, RADIO } from '../src/sound/tunes.ts';
 import type { State } from '../src/ui/store.ts';
-import { booking, meet, riding } from './helpers.ts';
+import { booking, meet, riding, until } from './helpers.ts';
 
-const home: State = { save: newSave(), run: null, screen: 'home', finished: null, sound: { on: true, music: true } };
+const home: State = { save: newSave(), run: null, screen: 'home', finished: null, dossier: null, sound: { on: true, music: true } };
 
 /** Plays the way the app does, a copy at a time, and keeps what it would have played. */
 function play(seed: number) {
@@ -40,7 +42,7 @@ function play(seed: number) {
     if (run.phase === 'brief') act({ type: 'start' });
     else if (run.phase === 'booking' && !run.market.bid && run.market.selected === null && offer) act({ type: 'select', key: offer.key });
     else if (run.phase === 'booking' && !run.market.bid && offer?.key === run.market.selected) act({ type: 'offer' });
-    else if (run.phase === 'encounter' && run.encounter?.stage === 'setup') act({ type: 'choose', choice: run.encounter.timer === 0 ? 0 : 1 });
+    else if (run.phase === 'encounter' && run.encounter?.stage === 'setup') act({ type: 'choose', choice: (encounter(run.encounter.id).choices?.[0]?.cost ?? 0) > run.money ? 1 : 0 });
     else if ((run.phase === 'encounter' && run.encounter?.stage === 'result') || run.phase === 'results' || run.phase === 'cancelled') act({ type: 'continue' });
     else change((it) => advance(it, 0.1));
   }
@@ -138,6 +140,35 @@ describe('cues', () => {
     }
   });
 
+  it('has a horn and a hello for a dossier, over whatever else is going on, and nothing for shutting it', () => {
+    for (const state of [home, { ...home, screen: 'day', run: booking() } as const]) {
+      const open = { ...state, dossier: { id: 'doris', read: 0 } } as const;
+      expect(cuesFor(state, open)).toEqual([{ horn: 'doris' }, { then: 0.05, who: 'doris', says: driver('doris').quote }]);
+      expect(cuesFor(open, state)).toEqual([]);
+    }
+  });
+
+  it('lets a driver say it themselves when something comes out, late or not', () => {
+    const after = (trips: number, spare: number) => {
+      const run = riding('gloria', { known: ['gloria'], trips: { gloria: trips - 1 } });
+      if (run.ride) run.ride.stops = [];
+      run.clock = run.journey.deadline - (run.ride?.left ?? 0) - spare;
+      let was = run;
+      until(run, () => {
+        if (run.phase === 'ride') was = structuredClone(run);
+        return run.phase === 'results';
+      });
+      const cues = cuesFor({ ...home, screen: 'day', run: was }, { ...home, screen: 'day', run });
+      return { names: names(cues), says: cues.flatMap((cue) => ('says' in cue ? [cue.says] : [])) };
+    };
+    const { facts, talent } = DOSSIERS.gloria ?? {};
+    const [first] = FAMILIAR.facts;
+    expect(after(first, 6)).toMatchObject({ names: expect.arrayContaining(['rip']), says: [facts?.[0]?.says] });
+    expect(after(first, -6)).toMatchObject({ names: expect.arrayContaining(['trombone']), says: [facts?.[0]?.says] });
+    expect(after(FAMILIAR.talent, 6)).toMatchObject({ names: expect.arrayContaining(['heavens']), says: [talent?.says] });
+    expect(after(FAMILIAR.talent + 1, 6).says).toEqual([]);
+  });
+
   it('dings for every level, once the bar gets there', () => {
     const one = levelCues(0, 5000);
     const dings = one.filter((cue) => 'play' in cue && cue.play === 'levelUp');
@@ -194,7 +225,9 @@ describe('sounds', () => {
 
   it('can say everything a driver says', () => {
     for (const d of DRIVERS) {
-      for (const line of [d.quote, d.cancelReason, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says)]) {
+      const { facts = [], talent } = DOSSIERS[d.id] ?? {};
+      const slips = [...facts, ...(talent ? [talent] : [])].map(({ says }) => says);
+      for (const line of [d.quote, d.cancelReason, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says), ...Object.values(d.saysAt ?? {}), ...slips]) {
         expect(phones(line).length, line).toBeGreaterThan(1);
       }
     }

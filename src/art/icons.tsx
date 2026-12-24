@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { AbilityId, ConditionId, PerkId } from '../game/types.ts';
+import { HAPPENING } from './happenings.tsx';
 import { INK, Ink } from './kit.tsx';
 
 /** Two kinds: plain line icons for the app itself, and little drawings for things in the game. */
@@ -22,6 +23,7 @@ const LINES = {
   mute: <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" />,
   noMusic: <path d="M9 13v4.5M9 8V5.5l10-2v8M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM4 4l16 16" />,
   music: <path d="M9 17.5V5.5l10-2v12M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />,
+  folder: <path d="M3 18.5V6h6.5l2.2 2.8H21v9.7z" />,
   up: <path d="M12 20V5M5.5 11L12 4.5l6.5 6.5" strokeWidth={3.4} />,
   down: <path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5" strokeWidth={3.4} />,
   pencil: <path d="M4 20l1.2-4.6L16.4 4.2l3.4 3.4L8.6 18.8zM13.6 7l3.4 3.4" />,
@@ -56,10 +58,9 @@ export function Star({ on = true, size = 14 }: { on?: boolean; size?: number }) 
   );
 }
 
-const cloud = (fill: string) => <path d="M9 19c-7 0-7-9-1-9 1-7 11-8 13-2 7-1 8 11 1 11z" fill={fill} />;
-
 /** 32 × 32, same ink as the drawings. */
 const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch', ReactNode> = {
+  ...HAPPENING,
   // These two sit next to an amount, at about half the size of everything else.
   coin: (
     <>
@@ -71,62 +72,6 @@ const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch', Reac
     <>
       <circle cx={16} cy={16} r={13.5} fill="#FFF" />
       <path d="M16 9v7.5l5 3" strokeWidth={3.4} />
-    </>
-  ),
-  rain: (
-    <>
-      {cloud('#C4D8F5')}
-      <path d="M10 23l-2 5M16.5 23l-2 5M23 23l-2 5" stroke="var(--blue)" strokeWidth={3} />
-    </>
-  ),
-  fog: (
-    <>
-      {cloud('#EFEAEC')}
-      <path d="M5 23.5h18M10 28h17" stroke="#A59298" strokeWidth={3} />
-    </>
-  ),
-  festival: (
-    <>
-      <path d="M4 20c0-13 24-13 24 0z" fill="var(--cab)" />
-      <path d="M3 20h26v4H3z" fill="var(--cab-deep)" />
-      <path d="M13 9.5c0-5 6-5 6 0" />
-      <path d="M9 16q2-4 5-5" stroke="#FFF" />
-    </>
-  ),
-  derby: (
-    <>
-      <circle cx={16} cy={16} r={12.5} fill="#FFF" />
-      <path d="M16 10.5l5 3.7-1.9 5.8h-6.2L11 14.2z" fill={INK} stroke="none" />
-      <path d="M16 10.5V4M21 14.2l6-2.5M19.1 20l4 5.5M12.9 20l-4 5.5M11 14.2l-6-2.5" strokeWidth={2} />
-    </>
-  ),
-  strike: (
-    <>
-      <path d="M16 15v14" strokeWidth={5} />
-      <path d="M16 15v14" stroke="#D28633" strokeWidth={2} />
-      <path d="M4 4h24v13H4z" fill="var(--flame)" />
-      <path d="M11 7.5l9 6M20 7.5l-9 6" stroke="#FFF" strokeWidth={3} />
-    </>
-  ),
-  zombies: (
-    <>
-      <path d="M11 25c0-6-1-8-5-11 1-3 4-2 6 1V6c0-3 4-3 4 0v6-8c0-3 4-3 4 0v8-6c0-3 4-3 4 0v11c0 5-2 6-2 8z" fill="#95CC7F" />
-      <path d="M3 28c2-5 24-5 26 0z" fill="#905826" />
-    </>
-  ),
-  aliens: (
-    <>
-      <path d="M11 18l-4 11h18l-4-11z" fill="#E0FF6B" stroke="none" />
-      <path d="M9 13c0-11 14-11 14 0z" fill="#CCFBF1" />
-      <ellipse cx={16} cy={15} rx={13.5} ry={4.8} fill="#C29BFF" />
-      <path d="M9 15.5v.01M16 16.5v.01M23 15.5v.01" stroke="#FFE45C" strokeWidth={3} />
-    </>
-  ),
-  deepOne: (
-    <>
-      <path d="M10 26C9 18 5 5 17 4c9 0 9 11 2 10-4-1-2-5 0-4" strokeWidth={9} />
-      <path d="M10 26C9 18 5 5 17 4c9 0 9 11 2 10-4-1-2-5 0-4" stroke="#8B46E0" strokeWidth={4.6} />
-      <path d="M3 26q3-3 6.5 0t6.5 0 6.5 0 6.5 0v3H3z" fill="var(--sky)" />
     </>
   ),
   sobStory: (
@@ -210,6 +155,46 @@ const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch', Reac
       <path d="M3 5l1 9 8-3zM29 27l-1-9-8 3z" fill="var(--go)" />
     </>
   ),
+  godfather: (
+    <>
+      <path d="M3 29c0-10 3-14 8-16h10c5 2 8 6 8 16z" fill="#4A3F6B" />
+      <path d="M10.5 12.5L16 25l5.5-12.5z" fill="#FFF" strokeWidth={2} />
+      <path d="M16 13l-4.5-2.5v5zM16 13l4.5-2.5v5z" fill="var(--flame)" strokeWidth={2} />
+      <path d="M10 9.5h12M11.5 9c0-7 9-7 9 0z" fill="#3A1F2C" strokeWidth={2.2} />
+      <circle cx={24} cy={21} r={3} fill="var(--flame)" strokeWidth={2} />
+    </>
+  ),
+  earlyBird: (
+    <>
+      <path d="M12.5 25v4.5M17.5 25v4.5" stroke="var(--orange)" strokeWidth={2.6} />
+      <path d="M8 13L1.5 9.5l1 9.5 6 1z" fill="var(--cab-deep)" />
+      <path d="M22.5 8l8 3.5-7.5 3.5z" fill="var(--orange)" strokeWidth={2.2} />
+      <path d="M5 17C5 9 11 3 17.5 3c5 0 8 3.6 8 8.5 0 9-5 14.5-11.5 14.5S5 22 5 17z" fill="var(--cab)" />
+      <path d="M17 15.5c-1 6-7.5 7-10.5 2.5 3.5.5 4.5-3.5 10.5-2.5z" fill="var(--cab-deep)" strokeWidth={2.2} />
+      <circle cx={19.5} cy={9.5} r={1.9} fill={INK} stroke="none" />
+      <path d="M28.5 13.5c-3 3 2.5 4-.5 8" strokeWidth={5.4} />
+      <path d="M28.5 13.5c-3 3 2.5 4-.5 8" stroke="var(--pink)" strokeWidth={2.6} />
+    </>
+  ),
+  letter: (
+    <>
+      <path d="M3 7h26v19H3z" fill="#FFF" />
+      {/* The flap, which is also how it feels. */}
+      <path d="M3 7l13 9.5L29 7" />
+      <circle cx={10} cy={17.5} r={1.7} fill={INK} stroke="none" />
+      <circle cx={22} cy={17.5} r={1.7} fill={INK} stroke="none" />
+      <path d="M12.5 23q3.5-3.5 7 0" />
+    </>
+  ),
+  interest: (
+    <>
+      <path d="M4 3h24v26H4z" fill="#CFF3FF" />
+      <path d="M4.5 8H28M4.5 13H28M4.5 18H28" strokeWidth={1.4} />
+      <path d="M6 29c0-10 20-10 20 0z" fill="var(--orange)" />
+      <circle cx={16} cy={13} r={6.6} fill="#F1BF98" />
+      <path d="M7.5 10h17v4.6h-17z" fill={INK} strokeWidth={1} />
+    </>
+  ),
   excuse: (
     <>
       <path d="M4 5h24v16H15l-7 7v-7H4z" fill="#FFF" />
@@ -223,7 +208,10 @@ export type PictureId = keyof typeof PICTURES;
 export function Picture({ name, size = 28 }: { name: PictureId; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="picture">
-      <Ink width={2.6}>{PICTURES[name]}</Ink>
+      <Drawing name={name} />
     </svg>
   );
 }
+
+/** The same without its own svg, for inside another one. */
+export const Drawing = ({ name }: { name: PictureId }) => <Ink width={2.6}>{PICTURES[name]}</Ink>;

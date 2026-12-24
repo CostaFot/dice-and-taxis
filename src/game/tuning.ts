@@ -40,10 +40,10 @@ export interface Tier {
 
 export const TIERS: readonly [Tier, Tier, Tier, Tier, Tier] = [
   { distance: [380, 720], slack: 20, pay: 35, surge: 1, encounters: 2, due: 9 * 60 + 40, night: false },
-  { distance: [380, 800], slack: 17, pay: 40, surge: 1.05, encounters: 2, due: 12 * 60 + 15, night: false },
-  { distance: [700, 1100], slack: 18.5, pay: 55, surge: 1.1, encounters: 3, due: 15 * 60 + 30, night: false },
-  { distance: [650, 1100], slack: 15.5, pay: 70, surge: 1.2, encounters: 3, due: 18 * 60 + 45, night: true },
-  { distance: [800, 1260], slack: 13.5, pay: 90, surge: 1.3, encounters: 3, due: 21 * 60 + 30, night: true },
+  { distance: [380, 800], slack: 18, pay: 40, surge: 1.05, encounters: 2, due: 12 * 60 + 15, night: false },
+  { distance: [700, 1100], slack: 16.5, pay: 55, surge: 1.1, encounters: 3, due: 15 * 60 + 30, night: false },
+  { distance: [650, 1100], slack: 14, pay: 70, surge: 1.2, encounters: 3, due: 18 * 60 + 45, night: true },
+  { distance: [800, 1260], slack: 12, pay: 90, surge: 1.3, encounters: 3, due: 21 * 60 + 30, night: true },
 ];
 
 export const FARE = {
@@ -68,6 +68,8 @@ export const MARKET = {
   mix: { 1: 4.4, 2: 4, 3: 3 } satisfies Record<Stars, number>,
   /** The same for anybody who only comes out at night, each. */
   nights: 2,
+  /** And for each of the two who only work in the city you're in. */
+  locals: 1.5,
   /** Seconds between shift changes. */
   wave: [30, 42],
   /** Map distance a driver starts from you. */
@@ -127,6 +129,17 @@ export const CONDITION_ODDS: Record<Rarity, number> = {
   legendary: 0.004,
 };
 export const MOST_CONDITIONS = 2;
+/** How many goes the day has at finding something that's on your way. */
+export const CONDITION_GOES = 3;
+/** Map units from the nearest road it's changed that you can still tell something's going on. */
+export const NEARBY = 75;
+/** How many times longer a road takes when it's shut and you're already on it, and when there's a portal. */
+export const SHUT = 3;
+export const QUICK = 0.05;
+/** Going round something that's shut never takes more minutes than this. It's somewhere else instead. */
+export const LONGEST_DIVERSION = 7;
+/** How much likelier something is to be where it's a choice, and where you'd meet it, than anywhere else. */
+export const IN_THE_WAY = { choice: 24, met: 8 };
 /** How much likelier an encounter is when the city has made it possible. */
 export const CONDITION_ENCOUNTER_WEIGHT = 5;
 /**
@@ -134,8 +147,17 @@ export const CONDITION_ENCOUNTER_WEIGHT = 5;
  * has never had: the one they had longest ago, and the one they had last.
  */
 export const HEARD = { longAgo: 0.35, lately: 0.04 };
-/** A detour is offered when it's no more than this many times longer than ploughing through. */
-export const LONGEST_DETOUR = 1.7;
+/**
+ * When going round something is a real choice. It has to be at least `least` minutes longer, or it's simply
+ * better, and no more than `most`, or nobody would. In between it depends on who's driving: what's waiting
+ * on the way through costs a bad driver about that much, and a good one next to nothing.
+ */
+export const DETOUR = {
+  least: 1,
+  most: 6,
+  /** It has to miss at least this much of the trouble to count as going round. */
+  misses: 0.45,
+};
 
 export const RATING = {
   /** Minutes to spare that earn a third star. */
@@ -169,3 +191,10 @@ export const SCORE = {
 
 /** Score needed to go from one loyalty level to the next. */
 export const levelCost = (level: number): number => 250 + 160 * (level - 1);
+
+/**
+ * How many journeys a driver has to finish with you before each thing about them comes out, and
+ * then their talent. Four or five journeys get finished in a day, by whoever's about. After five
+ * days you've ridden with about seven of the first thirteen twice, and with three of them three times.
+ */
+export const FAMILIAR = { facts: [2, 3, 5], talent: 7 } as const;

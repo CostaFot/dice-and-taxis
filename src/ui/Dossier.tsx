@@ -1,0 +1,251 @@
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
+import { Icon } from '../art/icons.tsx';
+import type { Mood } from '../art/kit.tsx';
+import { Portrait } from '../art/portraits.tsx';
+import { DOSSIERS, type Fact } from '../content/dossiers.ts';
+import { driver } from '../content/drivers.ts';
+import { PAPER } from '../content/paper.ts';
+import { TRAITS } from '../content/traits.ts';
+import { hasNews, isOpenBook, outAfter, type Slip } from '../game/familiar.ts';
+import { type History, historyWith, type Trip } from '../game/progress.ts';
+import { REVIEW } from '../game/tuning.ts';
+import type { Driver, DriverId } from '../game/types.ts';
+import { say } from '../sound/desk.ts';
+import { Speech, Stars, TraitLine } from './parts.tsx';
+import { game, useStore } from './store.ts';
+
+/**
+ * Everything anybody knows about a driver, and a black line through the rest. It opens over
+ * whatever's on screen from any picture of them, and shuts again without anything having moved.
+ */
+
+interface OpensProps {
+  id: DriverId;
+  /** Something else that tapping their face does. */
+  first?: () => void;
+}
+
+/** Goes over a driver's picture and makes it something to tap. Purple when there's something new to read. */
+export function Opens({ id, first }: OpensProps) {
+  const { save, run } = useStore();
+  const news = hasNews(save, run, id);
+  const { name } = driver(id);
+  const open = () => {
+    first?.();
+    game.open(id);
+  };
+  return (
+    <button type="button" className="opens" aria-haspopup="dialog" aria-label={news ? `${name}’s dossier, with something new in it` : `${name}’s dossier`} onClick={open}>
+      <span className={news ? 'opens-tab opens-new' : 'opens-tab'}>
+        <Icon name="folder" size={14} />
+      </span>
+    </button>
+  );
+}
+
+/** One thing about them. It's blacked out until it's come out, and the first time anybody looks they see it happen. */
+function Entry({ fact, out, fresh }: { fact: Fact; out: boolean; fresh: boolean }) {
+  return (
+    <li className="entry">
+      <h3>
+        {fact.title}
+        {fresh && <small>new</small>}
+      </h3>
+      {out ? (
+        <>
+          <p>
+            <span className={fresh ? 'uncovered' : undefined}>{fact.text}</span>
+          </p>
+          <Speech className="speech-plain">{fact.says}</Speech>
+        </>
+      ) : (
+        <p role="img" aria-label="Blacked out">
+          <span className="covered">{fact.text}</span>
+        </p>
+      )}
+    </li>
+  );
+}
+
+const how = (spare: number): string => (spare > 0 ? `${spare} min early` : spare < 0 ? `${-spare} min late` : 'seconds to spare');
+
+const Went = ({ name, trip }: { name: string; trip: Trip }) => (
+  <div>
+    <dt>{name}</dt>
+    <dd>
+      <strong>{trip.to}</strong> day {trip.day}, {how(trip.spare)}
+    </dd>
+  </div>
+);
+
+/** What's happened between the two of you. All of it really did. */
+function Past({ d, history }: { d: Driver; history: History }) {
+  const { trips, first, last, review, news } = history;
+  return (
+    <section>
+      <h2>You and {d.short}</h2>
+      <div className="past">
+        {first && last && (
+          <dl>
+            <Went name={trips > 1 ? 'First' : 'So far'} trip={first} />
+            {trips > 1 && <Went name="Latest" trip={last} />}
+          </dl>
+        )}
+        {review && (
+          <div className="past-review">
+            <Stars n={review.stars} of={5} size={16} />
+            <Speech className="speech-plain">{review.text}</Speech>
+          </div>
+        )}
+        {news && (
+          <figure className="cutting">
+            <figcaption>
+              {PAPER}, day {news.day}
+            </figcaption>
+            <p>{news.text}</p>
+          </figure>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** What somebody turns out to be good at. */
+function Talent({ d, fresh }: { d: Driver; fresh: boolean }) {
+  const talent = DOSSIERS[d.id]?.talent;
+  if (!d.talent || !talent) return null;
+  const { name, blurb } = TRAITS[d.talent];
+  return (
+    <section className="talent meter">
+      <p className="over">What {d.pronouns.they} can do</p>
+      <h2>{name}</h2>
+      <p>
+        <span className={fresh ? 'uncovered' : undefined}>{talent.text}</span>
+      </p>
+      <Speech className="speech-plain">{talent.says}</Speech>
+      <p className="talent-does">{blurb}</p>
+    </section>
+  );
+}
+
+/** How they feel about you, going by the last thing they said. */
+const moodOf = (history: History | undefined): Mood => (!history?.review ? 'calm' : history.review.stars >= REVIEW.happy ? 'good' : 'bad');
+
+/** Pokes before anybody would mind. */
+const PATIENCE = 5;
+
+export function Dossier({ id, read }: { id: DriverId; read: number }) {
+  const { save, run } = useStore();
+  const d = driver(id);
+  const file = DOSSIERS[id];
+  const history = useMemo(() => historyWith(save, run)[id], [save, run, id]);
+  const trips = history?.trips ?? 0;
+  const out = outAfter(id, trips);
+  const known = (run ?? save).known.includes(id);
+  const [pokes, setPokes] = useState(0);
+  const lines = [d.quote, ...d.idle];
+  const poke = () => {
+    say(id, lines[(pokes + 1) % lines.length] as string);
+    setPokes(pokes + 1);
+  };
+  const box = useRef<HTMLDialogElement>(null);
+  const shut = () => box.current?.close();
+  useEffect(() => {
+    const dialog = box.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    // Not on the first button, which is the one that shuts it.
+    dialog.focus();
+    // Whatever's new might be further down.
+    dialog.querySelector('.uncovered')?.closest('li, section')?.scrollIntoView({ block: 'nearest' });
+  }, []);
+
+  return (
+    // A tap that isn't on anything inside is on what's behind it.
+    <dialog ref={box} className="dossier" tabIndex={-1} aria-label={`${d.name}’s dossier`} onClose={game.shut} onClick={(event) => event.target === box.current && shut()}>
+      <div className="dossier-page">
+        <header className="dossier-top" style={{ '--car': d.car } as CSSProperties}>
+          <button type="button" className="dossier-shut" aria-label="Close" onClick={shut}>
+            <span>
+              <Icon name="cross" size={20} />
+            </span>
+          </button>
+          <button type="button" className="dossier-face" aria-label={`Poke ${d.short}`} onClick={poke}>
+            <Portrait key={pokes} id={id} mood={pokes === 0 ? moodOf(history) : pokes % PATIENCE === 0 ? 'bad' : 'good'} />
+          </button>
+          <Speech key={pokes}>{lines[pokes % lines.length]}</Speech>
+        </header>
+        <div className="dossier-name meter">
+          <h1>{d.name}</h1>
+          <p>
+            <Stars n={d.stars} size={15} /> {file?.role}
+          </p>
+          <p className="dossier-trips">
+            <strong>{trips}</strong> {trips === 1 ? 'journey' : 'journeys'}
+          </p>
+        </div>
+        <div className="scroll">
+          <section className="dossier-about">
+            {file && <p>{file.about}</p>}
+            {d.traits.map((trait) => (
+              <TraitLine key={trait} id={trait} />
+            ))}
+            {known ? (
+              <TraitLine id={d.hidden} hidden />
+            ) : (
+              <p className="trait-line">
+                <strong className="secret">Hiding something.</strong> Finish a ride with {d.pronouns.them} to find out what.
+              </p>
+            )}
+          </section>
+          {out.talent && <Talent d={d} fresh={read < out.all} />}
+          {file && (
+            <section>
+              <h2>On file</h2>
+              <ul className="entries">
+                {file.facts.map((fact, i) => (
+                  <Entry key={fact.title} fact={fact} out={i < out.facts} fresh={i < out.facts && i >= read} />
+                ))}
+              </ul>
+            </section>
+          )}
+          {history && <Past d={d} history={history} />}
+          <p className="small center">
+            {isOpenBook(id, trips) ? `That’s everything anybody knows about ${d.short}.` : trips === 0 ? 'The rest only comes out in the car.' : `There’s more to ${d.short} than this.`}
+          </p>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+/** Something came out on the way here. This is it, and it's in their dossier from now on. */
+export function Discovery({ slip, wait }: { slip: Slip; wait: number }) {
+  const { id, title, text, says, talent } = slip;
+  const { short, car } = driver(id);
+  const style = { '--car': car, '--wait': `${wait}s` } as CSSProperties;
+  if (!talent) {
+    return (
+      <section className="slip" style={style}>
+        <p className="over">{short} let something slip</p>
+        <h2>{title}</h2>
+        <p>
+          <span className="uncovered">{text}</span>
+        </p>
+        <Speech className="speech-plain">{says}</Speech>
+        <Opens id={id} />
+      </section>
+    );
+  }
+  return (
+    <section className="reveal meter" style={style}>
+      <Portrait id={id} mood="good" />
+      <p className="over">It turns out {short}’s good at something</p>
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <Speech className="speech-plain">{says}</Speech>
+      <p className="talent-does">{TRAITS[talent].blurb}</p>
+      <Opens id={id} />
+    </section>
+  );
+}

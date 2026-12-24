@@ -128,7 +128,8 @@
 }
 
 /* The paper: newsprint, whatever the time. */
-.paper {
+.paper,
+.cutting {
   --card: #fdf6e7;
   --ink: var(--outline);
   --ink-2: #6f4a50;
@@ -179,7 +180,6 @@
   --route: var(--outline);
   --route-edge: #ffffff;
   --route-done: #c9a98f;
-  --route-other: #a8785c;
   --route-pickup: var(--blue);
   --pin: var(--pink-deep);
 
@@ -194,6 +194,9 @@
   --beam: #8dffb0;
   --foam: #ffffff;
   --sucker: #ffb3d9;
+  --golden: rgb(255 176 0 / 0.2);
+  --frost: rgb(205 228 255 / 0.5);
+  --snow: #ffffff;
 }
 
 .map-dusk {
@@ -207,7 +210,6 @@
   --label: #5a0f2c;
   --label-halo: #ffc3d5;
   --route-done: #b85a72;
-  --route-other: #a33c60;
   --route-pickup: #3a1fd1;
   --pin: var(--cab);
   --wet: rgb(70 10 110 / 0.22);
@@ -218,6 +220,9 @@
   --undead: rgb(110 170 0 / 0.26);
   --eerie: rgb(70 10 160 / 0.2);
   --foam: #ffb9d2;
+  --golden: rgb(255 200 40 / 0.24);
+  --frost: rgb(255 236 246 / 0.36);
+  --snow: #fff0f6;
 }
 
 .map-night {
@@ -233,7 +238,6 @@
   --route: var(--cab);
   --route-edge: #16040f;
   --route-done: #8a4a6d;
-  --route-other: #a0647f;
   --route-pickup: #5fd0ff;
   --pin: var(--pink);
   --wet: rgb(30 40 170 / 0.24);
@@ -244,4 +248,7 @@
   --undead: rgb(120 210 0 / 0.15);
   --eerie: rgb(110 60 255 / 0.18);
   --foam: #8f86ff;
+  --golden: rgb(255 170 60 / 0.16);
+  --frost: rgb(190 200 255 / 0.2);
+  --snow: #d5d9ff;
 }

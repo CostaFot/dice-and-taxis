@@ -1,11 +1,14 @@
-import { type ReactNode, useRef } from 'react';
+import { type MouseEvent, type ReactNode, useRef } from 'react';
 import { CarMarker, CityMap, type Place, Route, type Spot, tagSize, type View, viewOf, YouMarker } from '../art/CityMap.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
-import { alongRoute, findRoute, nodeAt } from '../game/city.ts';
+import { routeToYou } from '../game/booking.ts';
+import { alongRoute, cityOf, nodeAt } from '../game/city.ts';
+import { troubleOf } from '../game/trouble.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { lightFor } from './format.ts';
 import { useShape } from './hooks.ts';
+import { Sight, useSight } from './Sights.tsx';
 
 /** What the top bar and the checker strip cover, plus a little air. */
 const INSET = { top: 52, bottom: 24, sides: 20 };
@@ -42,7 +45,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   const frame = useRef<HTMLDivElement>(null);
   const shape = useShape(frame);
   const tight = shape.height < 170;
-  const { journey, ride, phase, market } = run;
+  const { journey, ride, phase, market, city = 'normal' } = run;
   const arrived = phase === 'results' || run.ending !== null;
   const inset = tight ? TIGHT : arrived ? INSET : FACED;
   const here = nodeAt(journey.from);
@@ -89,25 +92,55 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   const k = view.width / shape.width;
   const pickup = phase === 'pickup' && ride ? alongRoute(ride.pickup.route, 1 - ride.pickup.left / ride.pickup.total) : null;
 
+  const light = lightFor(run);
+  const [sight, show] = useSight(city, phase === 'ride' ? car : null);
+  /** Whatever's under a finger: a sign says what's going on there, and a landmark says what it is. */
+  const ask = ({ clientX, clientY, target: hit, currentTarget }: MouseEvent) => {
+    if (tight || !(hit as Element).closest('.map')) return;
+    const box = currentTarget.getBoundingClientRect();
+    // How far away it is on screen, from halfway up the drawing.
+    const away = ([x, y]: readonly [x: number, y: number], up: number) => Math.hypot(shape.width / 2 + (x - view.x) / k - (clientX - box.left), shape.height / 2 + (y - view.y) / k - up - (clientY - box.top));
+    const sign = run.conditions.find((item) => away(troubleOf(item)?.site.at ?? [Infinity, 0], 32) < 26);
+    if (sign) document.getElementById(`about-${sign.id}`)?.showPopover();
+    const [near] = cityOf(city).plan.landmarks.map((landmark) => ({ landmark, far: away(landmark.at, 40 / k) })).sort((a, b) => a.far - b.far);
+    if (!sign && near && near.far < Math.max(24, 44 / k)) show(near.landmark);
+  };
+
+  const routes = (
+    <>
+      {/* Before you've picked a way they both look the same, so neither looks picked. */}
+      {phase === 'brief' && journey.event && journey.ways.slice(1).map((way, i) => <Route key={i} route={way.route} k={k} kind="main" />)}
+      <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />
+      {phase === 'booking' && selected && <Route route={routeToYou(run, selected.node)} k={k} kind="pickup" />}
+      {phase === 'pickup' && ride && <Route route={ride.pickup.route} k={k} kind="pickup" />}
+    </>
+  );
+
   return (
-    <div className="stage" ref={frame}>
-      <CityMap view={view} shape={shape} light={lightFor(run)} conditions={run.conditions} place={there} focus={car ?? pickup ?? (arrived ? there : here)} smooth={!riding}>
-        {phase === 'brief' &&
-          journey.ways.map((way, i) => (i === journey.way ? null : <Route key={i} route={way.route} k={k} kind="other" />))}
-        <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />
-        {phase === 'booking' && selected && <Route route={findRoute(selected.node, journey.from)} k={k} kind="pickup" />}
-        {phase === 'pickup' && ride && <Route route={ride.pickup.route} k={k} kind="pickup" />}
+    <div className="stage" ref={frame} onClick={ask}>
+      <CityMap
+        city={city}
+        view={view}
+        shape={shape}
+        light={light}
+        conditions={run.conditions}
+        place={there}
+        focus={car ?? pickup ?? (arrived ? there : here)}
+        smooth={!riding}
+        routes={routes}
+      >
         {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
         {phase === 'booking' &&
           market.slots.map((offer) => {
             if (!offer) return null;
             const spot = nodeAt(offer.node);
-            const next = findRoute(offer.node, journey.from)[1];
+            const next = routeToYou(run, offer.node)[1];
             const facing = next === undefined ? here : nodeAt(next);
             const angle = (Math.atan2(facing.y - spot.y, facing.x - spot.x) * 180) / Math.PI;
             return (
               <CarMarker
                 key={offer.key}
+                city={city}
                 x={spot.x}
                 y={spot.y}
                 angle={angle}
@@ -117,10 +150,11 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
               />
             );
           })}
-        {pickup && ride && <CarMarker {...pickup} k={k * 1.25} color={driver(ride.driver).car} />}
-        {car && ride && <CarMarker {...car} k={k * 1.5} color={driver(ride.driver).car} />}
+        {pickup && ride && <CarMarker city={city} {...pickup} k={k * 1.25} color={driver(ride.driver).car} />}
+        {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} />}
       </CityMap>
       {children}
+      {sight && !tight && <Sight of={sight} city={city} light={light} />}
     </div>
   );
 }

@@ -163,14 +163,21 @@ describe('the front page', () => {
     expect(lead.photo.of).toEqual({ missed: result.appointment });
   });
 
-  it('finds it suspicious when somebody comes home with a lot more than they left with', () => {
+  it('finds it suspicious when somebody comes home with a lot more than they left with, and nobody’s paid them for it', () => {
     const run = after('road-rage', 'tiny');
-    run.money = Math.ceil(run.loadout.money * 2.5);
-    const { lead } = frontPage(run);
-    expect(PROFIT.news).toContain(lead.news);
-    expect(lead.says).toContain(`ƒ${run.loadout.money}. Came back with ƒ${run.money}.`);
-    run.money = run.loadout.money * 2;
-    expect(PROFIT.news).not.toContain(frontPage(run).lead.news);
+    const { money } = run.loadout;
+    const [result] = run.results;
+    if (!result) throw new Error('No journey');
+    const suspicious = (made: number, home: number, kind: 'reward' | 'pay' = 'reward') => {
+      result.ledger = [{ kind, label: 'Found money', amount: made }];
+      run.money = home;
+      return (PROFIT.news as readonly string[]).includes(frontPage(run).lead.news);
+    };
+    expect(suspicious(money * 2, money * 2.5)).toBe(true);
+    expect(frontPage(run).lead.says).toContain(`ƒ${money}. Came back with ƒ${money * 2.5}.`);
+    expect(suspicious(money * 2, money)).toBe(false);
+    expect(suspicious(money / 2, money * 2.5)).toBe(false);
+    expect(suspicious(money * 2, money * 2.5, 'pay')).toBe(false);
   });
 
   it('names the driver when it’s about them, and quotes them', () => {
@@ -230,7 +237,7 @@ describe('the front page', () => {
       }
     }
     const { lead, stories } = frontPage(run);
-    expect(APPOINTMENTS.flatMap(({ press }) => [press.onTime, press.late])).toContain(lead.news);
+    expect([...APPOINTMENTS.flatMap(({ press }) => [press.onTime, press.late]), ...PROFIT.news]).toContain(lead.news);
     expect(stories).toHaveLength(8);
   });
 });

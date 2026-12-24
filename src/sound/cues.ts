@@ -1,5 +1,6 @@
 import { driver } from '../content/drivers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
+import { slipIn } from '../game/familiar.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
@@ -187,9 +188,16 @@ function resultCues(was: Run, run: Run): Cue[] {
   const cues: Cue[] = [{ at: STAMP, play: 'stamp' }, { at: STAMP, buzz: 40 }];
   for (let n = 0; n < result.stars; n++) cues.push({ at: STARS.first + STARS.gap * n, play: 'star', n });
   cues.push(...moneyCues(was, run, PAID));
-  // What they'd been hiding all day.
-  if (result.onTime) return result.learned ? [...cues, { at: LEARNED, play: 'drama' }] : cues;
-  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' });
+  // Something they've never told you before, in their own words.
+  const slip = slipIn(run);
+  const slipped: Cue[] = slip ? [{ then: 0.1, who: slip.id, says: slip.says }] : [];
+  if (result.onTime) {
+    if (slip) cues.push({ at: LEARNED, play: slip.talent ? 'heavens' : 'rip' }, ...slipped);
+    // What they'd been hiding all day.
+    else if (result.learned) cues.push({ at: LEARNED, play: 'drama' });
+    return cues;
+  }
+  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' }, ...slipped);
   else if (result.missed === 'broke') cues.push({ then: 0.2, play: 'coin' }, { then: -0.4, play: 'violin' });
   else cues.push({ then: 0.25, play: 'crickets' }, { then: -0.9, play: 'cough' });
   return cues;
@@ -242,6 +250,10 @@ export function cuesFor(before: State, after: State): Cue[] {
   if (after.screen === 'broken') return before.screen === 'broken' ? [] : [{ play: 'broken' }];
   if (after.screen === 'over' && before.screen !== 'over') return overCues(after);
   if (after.save.you && after.save.you !== before.save.you) return [{ play: 'photo' }];
+  if (after.dossier && after.dossier !== before.dossier) {
+    const { id } = after.dossier;
+    return [{ horn: id }, { then: 0.05, who: id, says: driver(id).quote }];
+  }
 
   const { run } = after;
   if (after.screen !== 'day' || !run) return [];

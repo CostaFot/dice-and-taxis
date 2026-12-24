@@ -1,0 +1,115 @@
+# Writing
+
+How to write anything a player reads. Costa wants it irreverent and properly funny, and funny in more
+than one way. Whose voice is whose is in [cast.md](cast.md).
+
+## Two voices
+
+**The app** is polite, competent and unaware that any of this is odd. It writes the encounters, the
+receipts, the notices, the traits, the conditions and the front page. It says what happened, plainly, and
+never lets on that it's funny. It doesn't swear. It's only the sign outside that does.
+
+**The drivers** are people. Everything in a bubble or in quotes is one of them talking. No two of them are
+funny in the same way, and most of them don't know they're funny at all.
+
+## Writing a driver
+
+Start with the person and not with the joke. What would they notice here? What would they get wrong? What
+are they proud of? It's usually in there. A joke that's had a driver's name put on it afterwards always
+sounds like one.
+
+Write five and keep one. Keep it if:
+
+- **Nobody else could have said it.** Cover up the name. If it could be anybody, start again.
+- **It's about something in particular.** “There's a sandwich in the glovebox. It's holding the engine
+  in” is funny. “This car's falling apart” is only information.
+- **It isn't one of their other lines in a different hat.** Read all of theirs together, and then everybody's.
+- **It can be said out loud, in one breath.**
+- **It's true.** It fits what's on the screen, and it never mentions something that didn't happen. The
+  player's a passenger and not an old friend, and drivers don't know anything about their life.
+- **It's better than what's there.** A good line stays.
+
+They don't all have to be jokes. Kind, worried, formal and very tired are all funny on the right person, and
+so is somebody who's simply pleased. If everybody's being sarcastic there's only one driver, with a lot of
+cars. Swearing's fine from a driver who would.
+
+## Where each line turns up
+
+| Line | When | So |
+| --- | --- | --- |
+| `quote` | On their card until you know them, and on the home screen | It's how everybody meets them |
+| `accept` | They've said yes. It's up until they get to you | Say something about them, or about what you're in for |
+| `reject` | They've said no | It's the offer that's wrong, not the player |
+| `leave` | They've gone before you booked them | It's a notice, so it's the app talking |
+| `idle` | On the way, before anything's happened | It's the best place to get to know somebody. Each one's about something different |
+| `says` | Something's just started | Nobody knows how it ends yet. It's said at everything with that tag, so it can't name a thing that's only there sometimes: a speed camera is `police`, and there's no officer. `default` has to fit anything at all |
+| `saysAt` | The same, at one encounter in particular | For when the usual line is good and doesn't fit there, or when there's a better one |
+| `good`, `bad` | After everything that happens, and quoted in the paper | People see these the most. They have to work after a goose, an arrest and a flat tyre, with nothing round them |
+| `cancelReason` | “Reason given: …”, and in the paper | It loses its capital letter in the first one |
+| `cancelNews` | The headline for it | It's the app again |
+| `farewell` | As they drop you off | It can't say how the day went |
+| `review` | At the end of the ride | It's what they made of you. A driver can love you on the day you miss a wedding |
+
+What a driver's hiding can be hinted at in any of these and never said. `npm run screens` finds a line that
+gets cut short on somebody's phone.
+
+## Writing the app
+
+- **Say what happened, and stop.** The odd part goes last, and nothing comes after it to explain.
+- **It's as calm about a tentacle as it is about a toll.** No exclamation marks, and nothing's “crazy”.
+- **It's never unkind to the player.** It can report that it went badly. It can't have an opinion about it.
+- **An encounter's text is 150 letters at most,** and a headline's 38. `npm test` counts.
+
+## Writing the two papers
+
+They come out on a day worth remembering, and every line is somebody's. They can be wrong about what it
+means and never about what happened. If two of them could have written it, it needs another go.
+
+| | | |
+| --- | --- | --- |
+| The Red Light | Rex Ruckus | Shouts, with two or three words in capitals, and it's usually the taxis' fault. Asks questions nobody could answer. He's cross about the wrong part |
+| The Gilded Gazette | Penelope Worthington | “One”, and never “I”. Reviews a disaster as if she'd been to dinner there. She's fond of anybody with manners, robbers included |
+| The Optimised Times | Vera Voltage | It's all good news, and there's an official word for it. She doesn't lie. She just won't call it a crash |
+| Null Signal | Patch Null | Small letters, short sentences, and it's no accident. They're suspicious of the thing next to the thing |
+| The Bent Quill | Marnie Thistle | Explains what everybody knows, carefully and wrong. Never sarcastic, never mean, and often left with a question |
+| The Royal Chronicle | Barnaby Scribble | “We”. It was done properly once, with a trumpet. He gives the year |
+
+A headline's 48 letters at most and a story's 132. The first sentence has to do on its own, because that's
+all the small story gets.
+
+## Drivers on each other
+
+What somebody says about another driver is mostly about themselves: who they look up to, who owes them
+money, what they've misunderstood. A list of insults isn't gossip. Take the facts from what's already
+written about both of them, and don't make up a history that nobody else knows about.
+
+Secrets are off limits. [cast.md](cast.md) says what each driver's is about, and only their dossier gets to
+tell it. If yours comes close by accident, change yours.
+
+## What's never the joke
+
+- **Anybody's body, face, age or skin,** and that includes the player's. What they've chosen to wear can get
+  a kind word, now and then.
+- **Where somebody's from, what they believe, who they love, or a disability.** Nobody's accent is spelled out.
+- **Being poor, homeless, ill, frightened or bereaved.** Mr Mortimer is funny about tape measures. He isn't
+  funny about anybody's loss.
+- **Real people and brands.** The shows in cast.md are a hint about rhythm. Nothing gets borrowed from them.
+
+Dark is fine. Point it at vanity, hypocrisy, forms, terrible ideas and things that don't exist.
+
+## Used up
+
+These have been done, and mostly more than once. A few of the drivers' catchphrases are built on them, and
+those stay.
+
+- “I've done it for less than that” and “I've been paid more than that to stop”, as a no.
+- “That wouldn't buy one…” and “that wouldn't cover the…”, as a no.
+- “That's not a this. That's a that.”
+- “Hold on to something. Not that.”
+- A boast, and then “small ones”.
+- Something suspicious, and then “just making conversation”.
+- Blinking, in a review.
+- “Yes. Hold this.” “Yes. Don't touch that.”
+- “There. Nobody…”, when it's gone well, and “That's going in the…”
+- Nine, eleven and nineteen, as the funny number, and Thursday, as the funny day.
+- “Textbook.”

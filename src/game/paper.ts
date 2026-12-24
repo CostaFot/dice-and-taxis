@@ -51,13 +51,16 @@ const ROOM = 8;
 
 /** What sells papers. Whatever's in the first of these that has anything in it is on the front. */
 const SELLS = [['strange'], ['trouble', 'shambles', 'profit'], ['disaster'], ['trait', 'missed', 'brilliant'], ['ordinary', 'kept']] as const;
-type Kind = (typeof SELLS)[number][number];
+export type Kind = (typeof SELLS)[number][number];
 
 /** How much has to go wrong with one driver, or on the way to one appointment, to be a story of its own. */
 const TOO_MUCH = { things: 3, disasters: 2 };
 
-/** Coming home with this many times what they left with is suspicious. */
-const RICH = 2.5;
+/**
+ * Coming home with this many times what they left with is suspicious, if they also picked up this many
+ * times that on the way. Somebody with a lot of perks gets paid more, and there's nothing odd about that.
+ */
+const RICH = { home: 2, onTheWay: 1.75 };
 
 interface Item extends Story {
   kind: Kind;
@@ -82,9 +85,9 @@ export const counted = (text: string, n: number): string => {
   return text.replace('{count}', word).replace('{Count}', word.charAt(0).toUpperCase() + word.slice(1));
 };
 
-const isStrange = (id: ConditionId): boolean => ['rare', 'legendary'].includes(CONDITIONS[id].rarity);
+export const isStrange = (id: ConditionId): boolean => ['rare', 'legendary'].includes(CONDITIONS[id].rarity);
 
-function kindOf({ encounter }: Highlight): Kind {
+export function kindOf({ encounter }: Highlight): Kind {
   if (!encounter) return 'ordinary';
   const { band, because } = encounter;
   // Unless you kept out of it.
@@ -94,6 +97,10 @@ function kindOf({ encounter }: Highlight): Kind {
   if (trait && !trait.guilt && !trait.fines && !trait.softens) return 'trait';
   return band === 'disaster' || band === 'brilliant' ? band : 'ordinary';
 }
+
+/** How big a story it was, for anybody who keeps cuttings. Nothing beats a strange one. */
+export const sizeOf = (highlight: Highlight): number =>
+  SELLS.length - SELLS.findIndex((kinds) => (kinds as readonly Kind[]).includes(kindOf(highlight)));
 
 const itemsOf = (result: JourneyResult, journey: number): Item[] => {
   const { press } = appointment(result.appointment);
@@ -110,26 +117,42 @@ const itemsOf = (result: JourneyResult, journey: number): Item[] => {
   return [...rides, { ...story, kind: 'missed' }];
 };
 
-/** What only shows once you look at the whole day. */
-function overall(run: Run, dice: Rng): Item[] {
-  const items: Item[] = [];
-  const by = new Map<DriverId, { wrong: Highlight; journey: number; result: JourneyResult }[]>();
+interface Trouble {
+  wrong: Highlight;
+  journey: number;
+  result: JourneyResult;
+}
+
+/** The driver who kept causing trouble, if one did, and all of it. */
+export function troubleOf(run: Run): { id: DriverId; all: Trouble[] } | undefined {
+  const by = new Map<DriverId, Trouble[]>();
   run.results.forEach((result, journey) => {
     for (const wrong of wrongs(result.highlights)) by.set(wrong.driver, [...(by.get(wrong.driver) ?? []), { wrong, journey, result }]);
   });
-  const [worst] = [...by].map(([id, all]) => ({ id, all })).filter(({ all }) => tooMuch(all.map(({ wrong }) => wrong))).sort((a, b) => b.all.length - a.all.length);
+  return [...by].map(([id, all]) => ({ id, all })).filter(({ all }) => tooMuch(all.map(({ wrong }) => wrong))).sort((a, b) => b.all.length - a.all.length)[0];
+}
+
+/** Whether they came home with suspiciously more than they left with. */
+export function gotRich({ money, loadout, results }: Run): boolean {
+  const picked = results.flatMap(({ ledger }) => ledger).reduce((sum, { kind, amount }) => sum + (kind === 'reward' ? amount : 0), 0);
+  return money >= loadout.money * RICH.home && picked >= loadout.money * RICH.onTheWay;
+}
+
+/** What only shows once you look at the whole day. */
+function overall(run: Run, dice: Rng): Item[] {
+  const items: Item[] = [];
+  const worst = troubleOf(run);
   if (worst) {
     // Whichever makes the best picture.
-    const { wrong, ...when } = (worst.all.findLast((item) => isDisaster(item.wrong)) ?? worst.all.findLast((item) => item.wrong.encounter) ?? worst.all.at(-1)) as (typeof worst.all)[number];
+    const { wrong, ...when } = (worst.all.findLast((item) => isDisaster(item.wrong)) ?? worst.all.findLast((item) => item.wrong.encounter) ?? worst.all.at(-1)) as Trouble;
     // Two of anything isn't worth counting.
     const news = pick(dice, worst.all.length > 2 ? TROUBLE : TROUBLE.slice(0, 1));
     items.push({ ...when, kind: 'trouble', section: 'Taxis', highlight: wrong, news: fill(counted(news, worst.all.length), driver(worst.id)) });
   }
-  const start = run.loadout.money;
   const journey = run.results.findLastIndex((result) => result.onTime);
   const result = run.results[journey];
-  if (result && run.money >= start * RICH) {
-    const says = PROFIT.says.replace('{start}', String(start)).replace('{end}', String(run.money));
+  if (result && gotRich(run)) {
+    const says = PROFIT.says.replace('{start}', String(run.loadout.money)).replace('{end}', String(run.money));
     items.push({ kind: 'profit', journey, result, section: PROFIT.section, news: pick(dice, PROFIT.news), says });
   }
   return items;

@@ -142,7 +142,7 @@ const moves: Move[] = [
     trait: 'overcharge',
     label: 'Beyond Reason',
     does: '6 on the next roll',
-    says: 'Hold on to something. Not me. Something else.',
+    says: 'I’ve never done this sitting down. Open a window.',
     at: ['setup'],
     from: 9,
     meter: -10,
@@ -227,7 +227,7 @@ const moves: Move[] = [
   /* Gearshift */
   { id: 'toTaxi', trait: 'alternateMode', label: 'Taxi Mode', does: 'Faster', says: 'Resuming fare-paying configuration. Mind your fingers.', at: ANY_TIME, form: 'taxiMode', meter: 1 },
   { id: 'toRobot', trait: 'alternateMode', label: 'Robot Mode', does: 'People, animals', says: 'Please keep your seat belt on while I stand up.', at: ANY_TIME, form: 'robotMode', meter: 1 },
-  { id: 'toHeavy', trait: 'alternateMode', label: 'Heavy Mode', does: 'Roads, engines', says: 'Reinforced configuration. I’m told it’s slimming.', at: ANY_TIME, form: 'heavyMode', meter: 2 },
+  { id: 'toHeavy', trait: 'alternateMode', label: 'Heavy Mode', does: 'Roads, engines', says: 'Reinforced configuration. I’ve written to the bridges.', at: ANY_TIME, form: 'heavyMode', meter: 2 },
   { id: 'service', trait: 'mechanicalWear', label: 'A service', does: '', says: 'Ah. That’s the spot. That’s actually the exact spot.', at: ANY_TIME, from: 2, price: 10, meter: -3 },
 
   /* Lady Overdrive */

@@ -31,6 +31,39 @@ It was Dice & Taxis until then. The brief for it was irreverent, and not mediocr
 - **Under the icon on a phone it's “Fkin Taxi”,** because phones cut the whole name short.
 - **The sign is two lines tall.** The dice used to hang from the ampersand, and now they hang from the strip.
 
+## What's funny
+
+From Costa's notes on the comedy, 24 December 2026. How it's done is in [writing.md](writing.md), and who
+everybody is is in [cast.md](cast.md).
+
+- **The person comes first and the joke second.** Every driver has a way of being funny that's theirs. They
+  aren't all sarcastic, and not every line has to be a joke.
+- **It goes for all of it:** what drivers say to you, about each other, about what's just happened, and in
+  their reviews.
+- **Nobody's body, face, age or skin is a joke,** and neither is where they're from, what they believe or who
+  they love. What you've chosen to wear can get a kind word.
+- **Dark is fine** when it's about vanity, hypocrisy, forms and terrible ideas. It isn't when it's about
+  somebody having a hard time.
+- **A good line stays.** Fewer and better beats more.
+
+## What they say about each other
+
+From Costa's brief on gossip, 24 December 2026.
+
+- **It's in the bubble they already talk in,** on about one ride in three, in place of what they'd have said
+  as they set off. It waits for a stretch of road that's long enough to read it on.
+- **It never changes anything.** Nobody's fare, dice or stars depend on it, there's nothing to answer and
+  nothing keeps score. A day goes the same way with it as it would have without.
+- **Names are in the colour of that driver's car,** in heavier type with a line round them, so they stand out
+  without the colour as well.
+- **Everybody has an opinion and sticks to it.** Two of them can tell the same story differently. Nobody's
+  everybody's favourite, and nobody's the one they all pick on.
+- **It's never about the passenger,** and it can't say that something's happened today when it might not have.
+  The weather's the exception, because it asks first.
+- **It can hint at what somebody's hiding.** It can't say it.
+- **You hear all of somebody's lines before any of them comes round again.** They're remembered in the same
+  list as the encounters.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It
@@ -58,6 +91,27 @@ From Costa's notes on the choices, 23 December 2026.
   three, and two dice never land near either edge. It's the same for a driver saying yes.
 - **It's the real chance, as far as you know.** What a driver's hiding is left out until you've found
   out, because a label that knew would give it away.
+- **Every button says what it could do to you:** the time and money if it goes well, and if it goes badly.
+  They're the least and the most that can happen with this driver, going by what you know about them, and never
+  more money than you've got. Something certain says one thing, and so does a driver you know will manage it. If
+  they'd manage it whichever you pressed there's one button, because two that do the same thing aren't a choice.
+- **A gamble that goes wrong costs more than playing safe.** Before this a bad roll often cost less than the
+  safe option, so gambling was nearly free and the safe button was a trap. Now a rough roll costs at least two
+  minutes more than playing safe, a disaster at least two more than that, and a good one is clearly worth
+  having. Trusting a one-star driver costs you on average, a two-star one breaks about even, and a three-star
+  one is what you paid for. The game came out as hard as it was before.
+- **When both are gambles, one asks for something up front** and has better dice for it. Barry's soup and the
+  Dunmores' argument are the exceptions. There, one side pays in money and the other in time.
+- **The dice show their working:** what was rolled, what each thing added or took off, and what it came to.
+- **One tap picks and does it.** Nothing asks you to confirm, so a new screen ignores you for a third of a
+  second, in case the last tap was a double one.
+- **A choice of way is only offered when it is one.** Going through the parade is quicker, but the parade is
+  waiting for you there. The detour is one to six minutes longer, with no parade and one thing fewer to go
+  wrong. When a way round is as quick, the app takes it and says so. When it's miles out of the way, or
+  you've already met the parade today, it goes through and doesn't ask. That leaves two in five journeys
+  that cross the festival, and none past the football or the harbour, where there's never a sensible detour.
+  On the bigger map there's nearly always a street as good as the next one, so the festival's only in Old Toll
+  now, and takes twice as long to get through.
 
 ## Who to book
 
@@ -138,8 +192,8 @@ sweat, like the portrait in Doom's status bar.
 - **Sweat follows the countdown**, up and down, so the face and the clock never disagree. Tapping a
   driver who's too slow is enough to bring it on.
 - **It changes nothing.** No rule reads it, and it isn't kept with the day.
-- **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin
-  and hair colour don't, and the headscarf and the turban get kind ones.
+- **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin,
+  freckles and hair colour don't, and the headscarf and the turban get kind ones.
 
 ## What flies about
 
@@ -161,6 +215,36 @@ on slightly too long, and the last thing to stop is the one you're watching.
 - **Anyone who's asked their phone for less movement** gets none of it. The boot is open and the
   three perks are there.
 
+## Three cities
+
+From Costa's note on city stages, 24 December 2026: Normal City, Future City and the City of Unreason,
+picked before the day starts. Normal City is the one that's in the game. The other two have their
+streets and landmarks, and wait for something to happen in them.
+
+- **A city is somewhere else, and not another game.** The booking, the dice, the money and the length
+  of the day are the same everywhere. What's different is the roads, the landmarks, what's on, the
+  weather, two of the drivers and what the taxi looks like.
+- **What's in the road does something to the road.** Every event has a handful of places it can be, and
+  is at one of them. The roads there are shut or slow, rides go round what's shut, and every time on
+  the screen has counted it. There's always another way, and it's never more than seven minutes.
+- **Slow is half as long again.** Any slower and going round is always quicker, so nobody would ever go
+  through, and there'd be nothing to decide.
+- **It's usually in your way,** and best of all where there's a choice about it. The city's big, and news
+  about a road you were never going down isn't news. So it gets three goes at finding a place, and the
+  best one's kept. Over 400 days there was something in the road on 31% of journeys. It was in the way
+  on six in ten of those, and on nearly a quarter of them the game asked which way to go.
+- **The first time you run into something, you meet it.** Drive up to a flood you've never seen before and
+  the duck's there. After that it's up to luck, because the duck's only funny once.
+- **A road that's shut has barriers across it,** one that's slow has a stripe down it, and what's to
+  blame has a sign over it. You can tell without reading the card.
+- **“Anyone who knows the city” is a list,** in `good-at.ts`, and a driver on it has the number next to
+  their trait while it counts. Nobody should have to guess who it means.
+- **The two locals turn up more than their share.** You'd have to be lucky to see them otherwise.
+- **The app points landmarks out as you pass them,** once each. Tap one to hear it again.
+- **What was there already stayed.** The festival, the derby, the strike, the dead, the ships and the
+  harbour are all Normal City's, so it has more going on than the other two.
+- **Golden Hour and the school run are over by dark.**
+
 ## What's going on outside
 
 Costa's brother again, the same day: when it's raining, you should see it on the map. So everything
@@ -170,8 +254,8 @@ that can be going on in the city is there to look at, and not only the weather.
   post through, a parade with lids, supporters walking to the ground, pickets at the junctions,
   zombies on their way to you, ships helping themselves to things, and something in the harbour
   that's watching.
-- **It's only for show.** None of it changes a rule or how long a road takes, and the rules don't know
-  it's there. A zombie you drive into gets up again.
+- **It's only for show.** The rules say which road's shut and the drawing goes by that, never the other
+  way round. A zombie you drive into gets up again.
 - **The taxi's in it too.** It splashes through puddles, pickets wave harder as it goes past, and one
   of the ships follows it about.
 - **The map still has to work.** Your route, the cars and the pin are drawn over everything on the
@@ -218,7 +302,8 @@ thing that happened is the headline. It's called the Daily Detour.
 - **Three stories come from the day as a whole,** and take turns: a driver who kept causing trouble,
   the appointment where the most went wrong, and coming home with a lot more money than you left with,
   which looks suspicious whatever you did. For the first two that's three things going wrong, or two
-  disasters. For money it's two and a half times what you started with. They lead on about one day in
+  disasters. For money it's twice what you started with, and most of that picked up on the way: with a
+  lot of perks you get paid more, and that isn't suspicious. They lead on about one day in
   seven for a careful player and two in five for a careless one. From the design notes on synergy,
   December 2026.
 - **It only counts what really went wrong.** Going the long way round costs time, but it was your idea,
@@ -234,6 +319,35 @@ thing that happened is the headline. It's called the Daily Detour.
 - **It's the same colours at any hour,** because it's printed. On a short phone the advert makes way for
   the photo.
 
+## The two papers
+
+From the brief on rival newspapers, December 2026. Every city has two papers that can't stand each
+other, and on a day worth remembering both of them cover it. The Red Light and The Gilded Gazette in
+Normal City, The Optimised Times and Null Signal in Future City, The Bent Quill and The Royal Chronicle
+in Fantasy City.
+
+- **They come out about one day in three, in the Detour's place.** The first day in each city, five out
+  of five, none at all, and your best day yet. Every other day still ends on the Detour, so it's never
+  two papers' worth of reading in a row. Somebody who was already playing gets theirs after their next day.
+- **Three stories and nothing to press.** One lead each, the same size, and a small one that goes to each
+  paper in turn. They nearly always lead on different things. About one time in four it's the same thing,
+  told two ways.
+- **Different versions of the truth, and the same facts.** Every story is about something that happened
+  that day, and starts from the Detour's headline for it. They can be wrong about how much it matters
+  and never about what happened. They don't say what anything cost, and never give away a trait nobody's
+  found out about.
+- **In Normal City every headline in the game has a version from each of them.** Whatever's new, or
+  hasn't got one yet, goes in a sentence they keep for the purpose, with the real headline inside it. The
+  other two cities mostly work that way.
+- **What each of them does to a page** (the stamp, the footnote, the black bars, the question at the
+  bottom) turns up a bit less than half the time, and is the first thing to go on a short phone.
+- **The headline takes whatever room there is.** Each paper is set on the phone, with the biggest
+  headline that leaves everything else on the page. Nothing scrolls, down to 375 × 553.
+- **They only arrive when they're needed,** with their typefaces, during the last receipt. If they don't
+  turn up in two and a half seconds the day ends on the Detour, and nobody's told.
+- **It isn't a system.** Nobody's counting readers, the journalists don't remember you, and nothing in
+  the rules looks at it. All that's kept is how many editions there have been in each city.
+
 ## What the driver thinks of you
 
 - **The rating says why.** It used to be partly luck, and could look wrong next to a ride that went well.
@@ -246,16 +360,66 @@ thing that happened is the headline. It's called the Daily Detour.
   and neither is the long way round, because they were asked to.
 - **It's for laughs.** It isn't worth points and no rule looks at it.
 
+## Getting to know the drivers
+
+From the design notes on driver dossiers, December 2026.
+
+- **Tap any picture of a driver for their dossier.** It opens over whatever you were doing and shuts
+  again without anything having moved. The clock stops while it's open, so reading about somebody
+  never costs you a ride.
+- **You know somebody by how many journeys you've finished together,** and nothing else. Late counts. A
+  cancellation or a breakdown doesn't. There are no points for it and no levels.
+- **It never makes anybody better.** Nobody's faster, cheaper or kinder because you know them. What you
+  get for coming back is finding out who they are.
+- **Everybody has three things on file,** blacked out, with a title to wonder about. A habit comes out
+  after two journeys, where they came from after three, and the thing they don't tell people after five.
+  It's never two at once, and never on the first journey, which is when you learn what they're hiding.
+- **A few turn out to be good at something,** after seven. They always were. It's been in the sums as
+  “Something” since the first time you got in, and all that changes is that you know what it is. One is
+  worth no more than an ordinary trait. Between them they get a new player to the end of the day about
+  two times more in a hundred, and nobody needs one to finish.
+- **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
+  picture stays purple until you've read it.
+- **“You and Doris” only has things that happened:** the first journey and the latest, the last thing she
+  said about you, and the biggest story you've been in together, in the paper's own words. Progress from
+  before this starts at nothing, because nobody had been counting.
+
+## Perks that change what's worth doing
+
+From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you
+look at a driver and think that's going to be interesting. The perks there were gave you a bit more
+money, time or luck, and none of them had anything to do with who was driving or what happened on the
+way. Four more do.
+
+- **The Godfather** adds 1, then 2, then 3 to rolls with criminals. The file says 20, 40 and 60%, but
+  dice only take whole numbers. With a two star driver it's the difference between going well four times
+  in ten and eight times in ten.
+- **Person of interest** adds the same to whatever's going on in the city, when you run into it. That
+  makes going through the parade worth it. It isn't for everything that happens in the meantime, because
+  something's going on for six encounters in ten and it'd be the only perk anybody wanted.
+- **Early bird** pays for minutes, so somebody fast can be worth the money.
+- **A strongly worded letter** pays when it goes badly or a driver cancels, so somebody terrible can be
+  worth it as well, if you've got the time.
+- **Each rank has a name, and takes the place of the last.** The name is what goes on the dice, so you
+  can see when it was you and not the driver.
+- **There isn't one for sticking with the same drivers.** Nobody should lose out by trying somebody new.
+- **None of them is the one to have.** On its own, all three ranks of the first three get a new player to
+  the end of about one more day in ten. Leaving three minutes earlier is still worth twice that. The
+  letter hardly helps with finishing. You just lose with more money.
+
+Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
+well organised, polite and not very good at it. They're about that and not about where anybody's from.
+
 ## How hard it is
 
 Measured with `npm run simulate`, which plays thousands of days with bots that only see what
 a player sees. The "human" one is the one to balance for.
 
 - A new player gets to the end of about one day in three, and keeps all five appointments on
-  about one in eight. Losing is the normal result, and still earns points.
+  about one in nine. Losing is the normal result, and still earns points.
 - The first two appointments are gentle, and the last one is the hardest. The usual first
   finished day is the second.
-- With every perk, nearly every day is finished and four in ten are perfect. Perks make the
+- With every perk, nearly every day is finished and nearly half are perfect. Perks make the
   end reachable. They don't make it automatic.
 
 Nobody has played it for real yet, so expect these to move.
@@ -266,13 +430,14 @@ Nobody has played it for real yet, so expect these to move.
   eight are the brief's eight.
 - **Route exposure** is one rule: a condition counts where your line crosses it. The
   stretch of road inside an affected district is slower, and an encounter uses the
-  conditions of the district the car is in when it happens. Prices and driver supply
-  follow the district you're standing in.
-- **Route choice** is one tap. When a district condition is in the way and there's a
-  sensible detour, the player picks "through it" or "round it" before booking.
+  conditions of the district the car is in when it happens. Something with a place of its own
+  counts on its own roads and a street or so either side. Prices and driver supply follow
+  where you're standing.
+- **Route choice** is one tap, before booking, and only when both ways have something going for them.
+  See Choosing.
 - **Odds** are one draw per journey, not one per condition, so events can't pile up. At
   most two ordinary conditions run at once. A rare or legendary one pushes the others out
   for as long as it lasts.
 - **In the prototype:** heavy rain, dense fog, the Festival of Lids (the parade), football
   derby, transport strike, zombie outbreak, alien invasion and the Deep One. The rest of
-  the brief's shortlist is on the board.
+  the brief's shortlist is on the board. (See "Three cities" for what's been added since.)

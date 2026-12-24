@@ -1,14 +1,39 @@
+import type { CSSProperties } from 'react';
+import { isDark } from '../art/Dice.tsx';
 import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { Burst } from '../fx/Burst.tsx';
+import { gossipBy, nameIn, plain } from '../game/gossip.ts';
+import { forBeingLeft } from '../game/perks.ts';
 import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
+import { Opens } from './Dossier.tsx';
 import { mins, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Conditions, Sheet, Speech, Stars, Toast, TopBar, Traits } from './parts.tsx';
 import { game } from './store.ts';
+
+/** What they're saying. When it's about another driver, the name's in the colour of that driver's car. */
+export function Says({ says, gossip }: Pick<RideState, 'says' | 'gossip'>) {
+  const line = gossipBy(gossip);
+  // They might have said something else since.
+  if (!line || plain(line) !== says) return says;
+  return (
+    <span>
+      {line.segments.map((segment, i) => {
+        if (segment.type === 'text') return segment.text;
+        const { car } = driver(segment.driver);
+        return (
+          <b key={i} className={`mention ${isDark(car) ? 'mention-dark' : ''}`} style={{ '--car': car } as CSSProperties}>
+            {nameIn(segment)}
+          </b>
+        );
+      })}
+    </span>
+  );
+}
 
 /** Waiting for the car, then sitting in it. */
 export function Ride({ run, ride }: { run: Run; ride: RideState }) {
@@ -28,15 +53,18 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
         <div className="driving">
           <Portrait id={d.id} mood={waiting ? 'calm' : ride.mood} className="portrait-big" />
           {waiting && <Burst of="yes" beside wait={0.1} once={`${run.seed} ${run.index} ${run.rode.length} ${d.id}`} />}
+          <Opens id={d.id} />
           <div className="driving-who">
             <h1>{d.name}</h1>
             <span className="fare">{money(ride.fare - ride.refunded)}</span>
           </div>
           <div className="driving-traits">
             <Stars n={d.stars} size={15} />
-            <Traits driver={d} known={run.known.includes(d.id)} />
+            <Traits run={run} driver={d} known={run.known.includes(d.id)} />
           </div>
-          <Speech key={ride.says}>{ride.says}</Speech>
+          <Speech key={ride.says}>
+            <Says says={ride.says} gossip={ride.gossip} />
+          </Speech>
         </div>
         <Countdown run={run} spare="to spare" late="late">
           <strong>{mins(waiting ? ride.pickup.left : ride.left)}</strong>
@@ -50,6 +78,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
 export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
   const d = driver(ride.driver);
   const left = run.journey.deadline - run.clock;
+  const sorry = forBeingLeft(run.loadout);
   return (
     <>
       <MapStage run={run}>
@@ -57,13 +86,16 @@ export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
       </MapStage>
       <Sheet name="cancelled">
         <div className="scroll">
-          <Portrait id={d.id} mood="bad" className="portrait-big" />
-          <Burst of="gone" beside />
+          <div className="gone">
+            <Portrait id={d.id} mood="bad" className="portrait-big" />
+            <Burst of="gone" beside />
+            <Opens id={d.id} />
+          </div>
           <h1>{d.short} cancelled</h1>
           <p className="small">Reason given</p>
           <Speech className="speech-plain">{d.cancelReason}</Speech>
           <p className="lead">
-            You’ve got your {money(ride.fare)} back, and {mins(left)} left.
+            You’ve got your {money(ride.fare)} back, {sorry > 0 && `${money(sorry)} compensation `}and {mins(left)} left.
           </p>
         </div>
         <footer className="actions">

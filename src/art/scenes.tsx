@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { SceneId } from '../game/types.ts';
 import { type BackdropId, type Light, TONES } from './backdrops.tsx';
 import { INK, Ink, Puff } from './kit.tsx';
+import { NORMAL_SCENES } from './normal/scenes.tsx';
 import { At, Board, Car, Cone, Goose, Limb, Person, Smoke, Suitcase, Words } from './props.tsx';
 
 /**
@@ -47,6 +48,7 @@ const TrafficLight = ({ x, y, s = 1, on = 'red' }: { x: number; y: number; s?: n
 );
 
 export const SCENES: Record<SceneId, SceneArt> = {
+  ...NORMAL_SCENES,
   police: {
     outside: () => (
       <>
@@ -311,6 +313,155 @@ export const SCENES: Record<SceneId, SceneArt> = {
           </Ink>
           <Words x={0} y={-22} size={15} lines={['LOOT']} />
         </At>
+      </>
+    ),
+  },
+  suits: {
+    outside: () => (
+      <>
+        {/* The one who does the talking, and the one who doesn't need to. */}
+        <Person x={142} y={196} s={2.2} top="#2B2440" legs="#2B2440" skin="#E8B08A" arms="hold" look="flat">
+          <path d="M-6-48l6 9 6-9z" fill="#FFF" strokeWidth={1.8} />
+          <path d="M-2-42h4l1.5 14L0-24l-3.5-4z" fill="var(--flame)" strokeWidth={1.6} />
+          <path d="M-13.5-68c0-9 27-9 27 0z" fill="#3A1F2C" />
+          <path d="M-11-65h9v5h-9zM2-65h9v5H2z" fill={INK} />
+          <path d="M-2-63h4" strokeWidth={2} />
+        </Person>
+        <Person x={64} y={198} s={1.6} top="#4A3F6B" legs="#4A3F6B" skin="#F1BF98" arms="out" look="happy">
+          <path d="M-6-48l6 9 6-9z" fill="#FFF" strokeWidth={1.8} />
+          <path d="M-2-42h4l1.5 14L0-24l-3.5-4z" fill="var(--pink)" strokeWidth={1.6} />
+          <path d="M-13-68c0-16 26-16 26 0z" fill="#6B5B8C" />
+          <path d="M-20-68h40" strokeWidth={4.5} />
+          <path d="M-13-71h26" stroke="var(--pink)" strokeWidth={3} />
+          <path d="M-6-56q3-3 6 0 3-3 6 0" stroke="#5E432E" strokeWidth={3} />
+        </Person>
+      </>
+    ),
+  },
+  getaway: {
+    outside: ({ light }) => (
+      <>
+        <At x={88} y={150} s={0.95}>
+          <Ink width={2.6}>
+            <path d="M-46-10v-54l46-24 46 24v54z" fill={light === 'day' ? '#F5EFDF' : '#BEB3D3'} />
+            <path d="M-46-64h92M-34-58v46M-14-58v46M14-58v46M34-58v46" strokeWidth={4} />
+            <path d="M-52-10h104v8H-52z" fill="#DDD0CE" />
+            <path className="flash-a" d="M-10-92c0-12 20-12 20 0z" fill="var(--flame)" />
+          </Ink>
+          <Words x={0} y={-71} size={9} lines={['BANK']} />
+        </At>
+        <Car
+          x={158}
+          y={184}
+          s={1.55}
+          color="#4A3F6B"
+          front
+          roof={
+            <>
+              <path d="M-9-46c-5-9 3-14 6-15l-2-4h10l-2 4c4 1 10 6 6 15z" fill="#DFB06B" strokeWidth={2.2} />
+              <g className="flash-b" fill="var(--orange)">
+                <circle cx={-26} cy={-25} r={3.6} />
+                <circle cx={26} cy={-25} r={3.6} />
+              </g>
+              {/* Somebody has to stay with the car. */}
+              <circle cx={7} cy={-34} r={4.6} fill="#F1BF98" strokeWidth={1.8} />
+              <path d="M2.6-36h9v3h-9z" fill={INK} strokeWidth={1} />
+            </>
+          }
+        />
+        <Person x={32} y={196} s={1.45} top="#FFF" legs="#4A2B3A" skin="#F1BF98" arms="wave" look="happy">
+          <path d="M-13.5-43h27M-14-35h28" stroke={INK} strokeWidth={4.5} />
+          <path d="M-13-70c0-18 26-18 26 0z" fill="#3A1F2C" />
+          <path d="M-15-69h30" strokeWidth={4} />
+          <path d="M-13-66c5-4 21-4 26 0v5c-5 4-10 3-13 0-3 3-8 4-13 0z" fill={INK} strokeWidth={1.6} />
+          <path d="M-8-63q2.5-3 5 0M3-63q2.5-3 5 0" stroke="#FFF" strokeWidth={2} />
+          {/* The pens. */}
+          <path d="M22-74l-5-13M25-75v-14M28-74l5-13" stroke="var(--blue)" strokeWidth={2.6} />
+        </Person>
+      </>
+    ),
+  },
+  horse: {
+    inside: () => (
+      <At x={98} y={240} s={1.75}>
+        <Ink width={2.8}>
+          {/* The neck, which stops. */}
+          <path d="M-6-4c-2-18-2-34 4-46l30-4c8 14 12 32 12 50z" fill="#F3E3CC" />
+          <path d="M-6-4q23-8 46 0-22 9-46 0z" fill="#E2CBA8" />
+          <path d="M34-50c10 10 12 30 8 44l-7-3c1-14-1-26-7-36z" fill="#C85A3E" />
+          {/* The head, looking at you. */}
+          <path d="M-2-86c12-8 28-4 32 8 4 11 0 22-10 26-10 3-16 6-26 12-9 6-22 5-26-3-3-8 1-15 9-19 8-4 14-14 21-24z" fill="#F3E3CC" />
+          <path d="M6-90l3-15 9 11zM19-91l7-13 5 14z" fill="#F3E3CC" />
+          <path d="M8-91c-6 6-9 14-6 22 6-3 10-10 12-20z" fill="#C85A3E" />
+          <circle cx={9} cy={-72} r={6} fill="#FFF" strokeWidth={2.2} />
+          <circle className="look" cx={8} cy={-71} r={2.4} fill={INK} stroke="none" />
+          <circle cx={-24} cy={-52} r={1.6} fill={INK} stroke="none" />
+          <path d="M-29-42q9 9 23-1" strokeWidth={2.6} />
+          <path d="M-22-39l1 4M-16-38v4M-11-39.5l1 4" strokeWidth={1.6} />
+          <circle cx={-2} cy={-54} r={4.5} fill="var(--pink)" stroke="none" opacity={0.5} />
+          {/* Yesterday's paper, showing through. */}
+          <path d="M-14-50l7-3M17-60l8-3M16-56l7-3M6-20h12M4-14h15M22-30h9" stroke="#B9A17F" strokeWidth={1.4} />
+        </Ink>
+        {/* Tied round what there is of its neck. */}
+        <At x={22} y={-7} turn={-4}>
+          <Ink width={2.4}>
+            <path d="M-23-23l5-13M21-23l-3-14" strokeWidth={1.8} />
+            <rect x={-26} y={-24} width={52} height={24} rx={2} fill="#FFF" />
+          </Ink>
+          <Words x={0} y={-12} size={8.5} lines={['THIS IS', 'A WARNING']} />
+        </At>
+      </At>
+    ),
+  },
+  border: {
+    outside: () => (
+      <>
+        <Ink width={2.8}>
+          <path d="M66 126h72l20 48H46z" fill="#FFF7E2" />
+          <path d="M80 128l-8 44M102 128v44M124 128l8 44M62 140h80M54 156h96" stroke="#D9CBB4" strokeWidth={2} />
+          <path d="M54 162q24-16 46-9t48-14" stroke="var(--blue)" strokeWidth={5} opacity={0.7} />
+          <path d="M106 128l-10 12 13 10-10 20" stroke="var(--flame)" strokeWidth={4} strokeDasharray="6 7" />
+        </Ink>
+        <Person x={34} y={190} s={1.65} top="#C23A1E" legs="#3A1F2C" skin="#E8B08A" arms="shake" look="angry">
+          <path d="M-13-68c0-16 26-16 26 0z" fill="#3A1F2C" />
+          <path d="M-20-68h40" strokeWidth={4.5} />
+          <path d="M-13-71h26" stroke="#C23A1E" strokeWidth={3} />
+          <path d="M21-64l8-13" stroke="var(--blue)" strokeWidth={3.4} />
+        </Person>
+        <Person x={170} y={190} s={1.65} flip top="#1F8A5B" legs="#3A1F2C" skin="#F1BF98" arms="shake" look="angry">
+          <path d="M-14-66c-3-18 31-18 28 0-6-5-22-5-28 0z" fill="#F0B83C" />
+          <path d="M-7-49q7 5 14 0" stroke="#F0B83C" strokeWidth={4} />
+          <path d="M21-64l8-13" stroke="var(--blue)" strokeWidth={3.4} />
+        </Person>
+      </>
+    ),
+  },
+  notes: {
+    outside: () => (
+      <>
+        <Ink width={2.8}>
+          <path d="M42 140V52M158 140V52" stroke="var(--steel)" strokeWidth={5} />
+        </Ink>
+        <Person x={98} y={204} s={1.8} top="#8C5BD6" legs="#4A2B3A" skin="#F1BF98" arms="wave" look="happy">
+          <path d="M-13-66c0-16 26-16 26 0-8-4-18-4-26 0z" fill="#5E432E" />
+          <path d="M-6-56q3-3 6 0 3-3 6 0" stroke="#5E432E" strokeWidth={2.6} />
+          <path d="M15-79h21v12H15z" fill="#9BE3A8" strokeWidth={2} />
+          <circle cx={25.5} cy={-73} r={2.6} strokeWidth={1.6} />
+        </Person>
+        <Ink width={2.8}>
+          <path d="M30 134h140v9H30z" fill="#DFB06B" />
+          <path d="M36 143h128v44H36z" fill="#B0733B" />
+          <path d="M26 62l10-28h128l10 28z" fill="#FFF" />
+          <path d="M46 34l-6 28h22l4-28zM84 34l-2 28h22l1-28zM123 34l2 28h22l-4-28z" fill="var(--pink)" strokeWidth={2} />
+          {/* Not quite dry. */}
+          {[46, 134].map((x) => (
+            <path key={x} d={`M${x} 63h21v13h-21zM${x + 8} 67h5v5h-5z`} fill="#9BE3A8" strokeWidth={2} />
+          ))}
+          <path d="M52 116h26v18H52zM56 110h26v18H56z" fill="#9BE3A8" strokeWidth={2} />
+          <rect x={52} y={40} width={96} height={17} rx={3} fill="#FFF7E2" strokeWidth={2.2} />
+        </Ink>
+        <Words x={100} y={48.5} size={12} lines={['GENUINE-ISH']} />
+        <Words x={100} y={159} size={19} fill="#FFF7E2" lines={['ƒ50 FOR ƒ20']} />
       </>
     ),
   },

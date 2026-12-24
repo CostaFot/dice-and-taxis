@@ -20,6 +20,9 @@ export type Tag =
   | 'animal'
   | 'conflict';
 
+/** The three places a day can happen in. */
+export type CityId = 'normal' | 'future' | 'fantasy';
+
 export type DistrictId =
   | 'muchHonking'
   | 'contraflow'
@@ -28,20 +31,114 @@ export type DistrictId =
   | 'laybyOnSea'
   | 'upperIdling'
   | 'hardShoulder'
-  | 'culDeSac';
+  | 'culDeSac'
+  | 'dueProcess'
+  | 'synergyHeights'
+  | 'dryDock'
+  | 'upsell'
+  | 'standardLiving'
+  | 'underneath'
+  | 'output'
+  | 'outOfScope'
+  | 'quibbleHill'
+  | 'misspell'
+  | 'underbridge'
+  | 'littleDues'
+  | 'gravely'
+  | 'edgewise'
+  | 'theShuffle'
+  | 'lastOrders';
+
+export type LandmarkId =
+  | 'clocktower'
+  | 'pigeons'
+  | 'cinema'
+  | 'mall'
+  | 'chapel'
+  | 'docks'
+  | 'airport'
+  | 'laundrette'
+  | 'postOffice'
+  | 'buildingSite'
+  | 'stack'
+  | 'block9000'
+  | 'tribunal'
+  | 'omnicorp'
+  | 'emporium'
+  | 'eye'
+  | 'plant'
+  | 'reservoir'
+  | 'graveyard'
+  | 'platform'
+  | 'college'
+  | 'mayor'
+  | 'guilds'
+  | 'tankard'
+  | 'bridge'
+  | 'shrine'
+  | 'taxOffice'
+  | 'market'
+  | 'cemetery'
+  | 'forestGate';
 
 export interface District {
   id: DistrictId;
   name: string;
   /** What kind of place it is, for anyone who doesn't speak Meterborough. */
   plain: string;
+  /** The one in Normal City it's most like. */
+  like?: DistrictId;
   /** Multiplies how likely encounters with these tags are here. */
   weights: Partial<Record<Tag, number>>;
 }
 
-export type ConditionId = 'rain' | 'fog' | 'festival' | 'derby' | 'strike' | 'zombies' | 'aliens' | 'deepOne';
+export type ConditionId =
+  | 'rain'
+  | 'fog'
+  | 'festival'
+  | 'derby'
+  | 'strike'
+  | 'zombies'
+  | 'aliens'
+  | 'deepOne'
+  | 'golden'
+  | 'leaves'
+  | 'snow'
+  | 'pigeons'
+  | 'schoolRun'
+  | 'pothole'
+  | 'roadworks'
+  | 'market'
+  | 'motorcade'
+  | 'flood'
+  | 'marathon';
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'legendary';
+
+/** A bit of the street plan. Give one of `street`, `along` or `around`, or a street and how much of it. */
+export interface Patch {
+  /** A street by its name, on whatever level it's on. */
+  street?: string;
+  /** The way you'd drive through these points. */
+  along?: readonly (readonly [x: number, y: number])[];
+  /** Everything on the ground within reach of a point. */
+  around?: readonly [x: number, y: number, reach: number];
+}
+
+/** Somewhere a condition can turn up, and what it does to the roads there. */
+export interface Site {
+  /** As it goes in a sentence. It's `{place}` in the effects. */
+  place: string;
+  /** Where its marker goes. */
+  at: readonly [x: number, y: number];
+  /** Nobody gets through. Rides go round. */
+  shut?: readonly Patch[];
+  /** As many times slower as the condition's `traffic` says. */
+  slow?: readonly Patch[];
+  /** In at one end and out at the other, which is `out`, and no time at all in between. */
+  quick?: readonly Patch[];
+  out?: readonly [x: number, y: number];
+}
 
 /**
  * Something going on in the city. Everything a condition does is a number or a list here, so
@@ -49,12 +146,20 @@ export type Rarity = 'common' | 'uncommon' | 'rare' | 'legendary';
  */
 export interface Condition {
   id: ConditionId;
+  /** The only one it happens in. */
+  city: CityId;
   name: string;
   rarity: Rarity;
   /** Two conditions from the same group never run together. The new one takes over. */
   group: 'weather' | 'event' | 'economy' | 'strange';
   /** Where it applies. Leave out for the whole city. */
   districts?: readonly DistrictId[];
+  /** Or it's in one of these places, and does something to the roads there. */
+  sites?: readonly Site[];
+  /** It doesn't reach tunnels and lower levels. */
+  outdoors?: boolean;
+  /** It's over once the sun's gone down. */
+  daylight?: boolean;
   headline: string;
   /** What the paper says about it at the end of the day. */
   news: string;
@@ -77,6 +182,18 @@ export interface Condition {
   mods?: Partial<Record<Tag, number>>;
   /** Added to every roll a driver with this trait makes in it. */
   traitMods?: Partial<Record<TraitId, number>>;
+  /**
+   * The two buttons, for a local one it can be worth going round. It needs an encounter of its own to be
+   * waiting for whoever goes through. Without these the app takes the better way and doesn't ask.
+   */
+  ways?: { through: Road; round: Road };
+}
+
+/** One of two ways to go, as it says on the button. */
+export interface Road {
+  label: string;
+  /** What's good or bad about it. The time's already there, so this is about everything else. */
+  text: string;
 }
 
 export interface ActiveCondition {
@@ -85,6 +202,8 @@ export interface ActiveCondition {
   left: number;
   /** The journey it started on. */
   since: number;
+  /** Which of its sites it's at. */
+  site?: number;
 }
 
 export type DriverId =
@@ -100,7 +219,9 @@ export type DriverId =
   | 'voss'
   | 'dunmores'
   | 'cabby'
-  | 'vesper';
+  | 'vesper'
+  | 'brenda'
+  | 'gary';
 
 export type TraitId =
   | 'grandma'
@@ -131,6 +252,14 @@ export type TraitId =
   | 'updates'
   | 'nightsOnly'
   | 'noReflection'
+  | 'timetable'
+  | 'contingency'
+  | 'connected'
+  | 'otherPhone'
+  | 'readsLips'
+  | 'perfectPitch'
+  | 'everyTurning'
+  | 'smallTalk'
   | 'almostFree'
   | 'questionableVehicle'
   | 'surpriseDetours'
@@ -237,7 +366,8 @@ export type TraitId =
   | 'unexplainedPotential';
 
 /** What can be true when the dice go, for anyone who drives differently because of it. */
-export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'night';
+/** `happening` is anything going on around the car, and `event` is when that's what they've run into. */
+export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'event' | 'night';
 
 /**
  * What a trait does. What a driver has turned into, a deal they've struck and a debt they've left
@@ -489,6 +619,8 @@ export interface Pronouns {
 
 export interface Driver {
   id: DriverId;
+  /** The only one they work in. */
+  city?: CityId;
   name: string;
   /** What the app calls them mid-sentence. */
   short: string;
@@ -497,6 +629,8 @@ export interface Driver {
   traits: readonly TraitId[];
   /** Learned by riding with them, or with a background check. */
   hidden: TraitId;
+  /** One more that a few of them have. It's always at work, and only comes out once you've ridden with them a lot. See `familiar.ts`. */
+  talent?: TraitId;
   /** Multiplies the going rate. */
   price: number;
   /** Chance of saying yes to the asking price. */
@@ -517,6 +651,8 @@ export interface Driver {
   idle: readonly string[];
   /** What they say when an encounter with this tag starts. */
   says: Partial<Record<Tag, string>> & { default: string };
+  /** The same at one encounter in particular, by its id, when the line for its tag wouldn't make sense there. */
+  saysAt?: Readonly<Record<string, string>>;
   good: readonly string[];
   bad: readonly string[];
   cancelReason: string;
@@ -585,6 +721,11 @@ export type SceneId =
   | 'parade'
   | 'stranger'
   | 'loot'
+  | 'suits'
+  | 'getaway'
+  | 'horse'
+  | 'border'
+  | 'notes'
   | 'van'
   | 'toll'
   | 'briefcase'
@@ -606,7 +747,20 @@ export type SceneId =
   | 'tentacle'
   | 'baggage'
   | 'oneWay'
-  | 'gull';
+  | 'gull'
+  | 'cafe'
+  | 'blowers'
+  | 'snowman'
+  | 'keynote'
+  | 'lollipop'
+  | 'basement'
+  | 'diversion'
+  | 'marrow'
+  | 'motorcade'
+  | 'duck'
+  | 'runners'
+  | 'stopwatch'
+  | 'phones';
 
 /** The same encounter, told differently because of what's going on in the city. */
 export interface Variant {
@@ -644,6 +798,8 @@ export interface Encounter {
 
 export interface Appointment {
   id: string;
+  /** Normal City when left out. */
+  city?: CityId;
   tier: 0 | 1 | 2 | 3 | 4;
   title: string;
   place: string;
@@ -683,17 +839,32 @@ export type PerkId =
   | 'excuse'
   | 'voucher'
   | 'airplane'
-  | 'backseat';
+  | 'backseat'
+  | 'godfather'
+  | 'earlyBird'
+  | 'letter'
+  | 'interest';
 
 export interface Perk {
   id: PerkId;
   name: string;
-  /** One line per rank would be noise: this says what each rank adds. */
-  blurb: string;
+  /** What each rank adds. One with titles says it there instead. */
+  blurb?: string;
   ranks: number;
   /** Not offered before this loyalty level. */
   fromLevel: number;
   unlocks?: AbilityId;
+  /** For one that's at work on every ride, what each rank makes the player. */
+  titles?: readonly Title[];
+}
+
+/** A rank with a name. It's made of the same things as a trait, and each one takes the place of the last. */
+export interface Title extends Effects {
+  /** It goes on the dice, so it's what the player sees when it's done something. */
+  name: string;
+  blurb: string;
+  /** Florins for every so many whole minutes early. */
+  early?: { every: number; pays: number };
 }
 
 /** What the player walks into a run with. Built from permanent perks. */
@@ -709,6 +880,8 @@ export interface Loadout {
   acceptBonus: number;
   /** Share of the fare you get back when you arrive late. */
   lateRefund: number;
+  /** How far they've got with each perk, for the ones with titles. */
+  perks?: Partial<Record<PerkId, number>>;
 }
 
 export type SkinId = 'one' | 'two' | 'three' | 'four' | 'five' | 'six';
@@ -792,9 +965,13 @@ export interface Journey {
   from: NodeId;
   to: NodeId;
   fromName: string;
-  /** The direct way, then a detour when there's something worth going round. */
+  /** Usually there's one. When there's a choice, it's through `event` first and round it second. */
   ways: Way[];
   way: number;
+  /** What's in the way, when there's a real choice about it. */
+  event?: ConditionId;
+  /** What the app's gone round without asking, because it's quicker and nobody would say no. */
+  avoided?: ConditionId;
   /** Minutes since midnight. */
   startsAt: number;
   deadline: number;
@@ -887,6 +1064,23 @@ export interface ActiveEncounter {
   conditions: ConditionId[];
 }
 
+export type GossipCategory = 'opinion' | 'rivalry' | 'respect' | 'reputation' | 'shared_history' | 'rumour' | 'personal_revelation';
+
+/** A piece of a line: some words, or somebody else's name, which gets drawn in the colour of their car. */
+export type Segment = { type: 'text'; text: string } | { type: 'driver_ref'; driver: DriverId; full?: true };
+
+/** Something one driver says about another. */
+export interface Gossip {
+  id: string;
+  speaker: DriverId;
+  category: GossipCategory;
+  segments: readonly Segment[];
+  /** Only said while all of these are going on. */
+  needs?: readonly ConditionId[];
+  /** How likely it is. 1 when left out. */
+  weight?: number;
+}
+
 export interface Ride {
   driver: DriverId;
   fare: number;
@@ -906,6 +1100,8 @@ export interface Ride {
   saved: boolean;
   mood: 'calm' | 'good' | 'bad';
   says: string;
+  /** Which line of gossip that is, if it's one. */
+  gossip?: string;
   /** Only for drivers with a `Power`. What the meter says. */
   gauge?: number;
   /** What they've been told to turn into. */
@@ -922,7 +1118,7 @@ export interface Ride {
 }
 
 /** What a line on the receipt is for, which is also the order they're printed in. */
-export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay';
+export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay' | 'early';
 
 /** Money on its way in or out, before it's happened. */
 export interface Due {
@@ -997,6 +1193,8 @@ export type Phase =
 export interface Run {
   /** 1 was from before everything went in fives, when a florin bought twice as much. */
   version: 2;
+  /** Missing from days that started when there was only one. */
+  city?: CityId;
   seed: number;
   rng: number;
   loadout: Loadout;
@@ -1016,11 +1214,15 @@ export interface Run {
   paused: number;
   known: DriverId[];
   met: DriverId[];
+  /** Journeys each driver had finished with the player before today. A day that started before anybody counted hasn't got any. */
+  trips?: Partial<Record<DriverId, number>>;
   conditions: ActiveCondition[];
   /** Encounters that have already happened today. */
   seen: string[];
   /** The ones from earlier days, latest last. */
   heard: string[];
+  /** Gossip the player's been told, today and before, latest last. */
+  overheard?: string[];
   /** This journey's paperwork, turned into a result on arrival. */
   ledger: LedgerLine[];
   highlights: Highlight[];
@@ -1035,8 +1237,8 @@ export interface Run {
 }
 
 export type Action =
-  | { type: 'way'; way: number }
-  | { type: 'start' }
+  /** Which way, when there are two. */
+  | { type: 'start'; way?: number }
   | { type: 'select'; key: number }
   | { type: 'bid'; amount: number }
   | { type: 'offer' }
