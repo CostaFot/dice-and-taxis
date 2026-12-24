@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { driver } from '../src/content/drivers.ts';
+import { APPOINTMENTS } from '../src/content/appointments.ts';
+import { driver, DRIVERS } from '../src/content/drivers.ts';
 import { acceptChance, priceOf, refreshCost } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
-import type { Offer, Run } from '../src/game/types.ts';
+import type { DriverId, Offer, Run } from '../src/game/types.ts';
 import { booking, until } from './helpers.ts';
 
 const firstOffer = (run: Run): Offer => run.market.slots.find((offer) => offer !== null) as Offer;
@@ -109,6 +110,22 @@ describe('offers', () => {
 });
 
 describe('the marketplace', () => {
+  it('keeps the two locals to their own city, and shows you plenty of them there', () => {
+    const cities = [...new Set(APPOINTMENTS.map((item) => item.city ?? 'normal'))];
+    for (const city of cities) {
+      const seen = new Map<DriverId, number>();
+      for (let seed = 1; seed <= 400; seed++) {
+        for (const offer of booking({ city, seed }).market.slots) if (offer) seen.set(offer.driver, (seen.get(offer.driver) ?? 0) + 1);
+      }
+      const locals = DRIVERS.filter((item) => item.city === city);
+      expect(locals).toHaveLength(2);
+      for (const { id } of DRIVERS.filter((item) => item.city && item.city !== city)) expect(seen.has(id), `${id} in ${city}`).toBe(false);
+      const usual = DRIVERS.filter((item) => !item.city && seen.has(item.id)).map((item) => seen.get(item.id) as number);
+      const average = usual.reduce((sum, times) => sum + times, 0) / usual.length;
+      for (const { id } of locals) expect(seen.get(id), id).toBeGreaterThan(average * 0.9);
+    }
+  });
+
   it('never shows the same driver twice', () => {
     const run = booking();
     for (let i = 0; i < 900 && run.phase === 'booking'; i++) {

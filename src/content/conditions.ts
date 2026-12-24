@@ -1,4 +1,5 @@
 import type { Condition, ConditionId } from '../game/types.ts';
+import { goodAt } from './good-at.ts';
 import { NORMAL_CONDITIONS } from './normal/conditions.ts';
 
 /**
@@ -27,8 +28,7 @@ const list: readonly Condition[] = [
     willing: 0.08,
     weights: { mechanical: 1.8, route: 1.3 },
     mods: { route: -1 },
-    traitMods: { speedDemon: -2 },
-    knacks: { careful: 1 },
+    traitMods: { speedDemon: -2, ...goodAt('beingCareful', 1) },
   },
   {
     id: 'fog',
@@ -48,7 +48,7 @@ const list: readonly Condition[] = [
     traffic: 1.15,
     weights: { route: 1.8, police: 0.2 },
     mods: { route: -2 },
-    knacks: { local: 2 },
+    traitMods: goodAt('theCity', 2),
   },
   {
     id: 'festival',

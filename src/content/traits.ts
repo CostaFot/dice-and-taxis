@@ -182,6 +182,32 @@ const list: Trait[] = [
     blurb: 'The police look in and see an empty seat.',
     mods: { police: 4 },
   },
+  {
+    id: 'timetable',
+    name: 'Runs to a timetable',
+    blurb: 'Adds 2 to rolls about traffic or finding the way. Takes 2 off anything that isn’t on the timetable: errands, chats, making money.',
+    mods: { traffic: 2, route: 2, errand: -2, conversation: -2, opportunity: -2 },
+  },
+  {
+    id: 'contingency',
+    name: 'Has allowed for this',
+    blurb: 'The first disaster of a ride turns out to be in the plan.',
+    saves: { text: 'Brenda had allowed for this. She’s got a card for it. It’s laminated.', news: 'Driver has laminated card for this' },
+  },
+  {
+    id: 'connected',
+    name: 'Knows everyone',
+    blurb: 'Adds 2 to rolls about traffic or making money. Everybody’s got something for him.',
+    weights: { opportunity: 2 },
+    mods: { traffic: 2, opportunity: 2 },
+  },
+  {
+    id: 'otherPhone',
+    name: 'On the other phone',
+    blurb: 'Takes 3 off rolls about errands and chats. He’s already in the middle of both.',
+    weights: { errand: 2, conversation: 1.6 },
+    mods: { errand: -3, conversation: -3 },
+  },
 ];
 
 export const TRAITS = Object.fromEntries(list.map((trait) => [trait.id, trait])) as Record<TraitId, Trait>;

@@ -19,7 +19,7 @@ describe('the cast', () => {
   });
 
   it('covers every rating in daylight', () => {
-    const day = DRIVERS.filter((driver) => !driver.traits.some((id) => TRAITS[id].nightsOnly));
+    const day = DRIVERS.filter((driver) => !driver.city && !driver.traits.some((id) => TRAITS[id].nightsOnly));
     for (const stars of [1, 2, 3]) expect(day.filter((driver) => driver.stars === stars).length).toBeGreaterThan(2);
   });
 });
@@ -67,6 +67,15 @@ describe('the city', () => {
   it('gives every condition an upside', () => {
     for (const condition of CONDITION_LIST) {
       expect(condition.effects.some((effect) => effect.good), condition.name).toBe(true);
+    }
+  });
+
+  it('never helps a driver twice for the same thing', () => {
+    for (const { name, traitMods = {} } of CONDITION_LIST) {
+      for (const driver of DRIVERS) {
+        const by = [...driver.traits, driver.hidden].flatMap((id) => traitMods[id] ?? []);
+        expect(by.length, `${driver.name} in the ${name}`).toBeLessThanOrEqual(1);
+      }
     }
   });
 

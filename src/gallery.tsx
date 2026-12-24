@@ -53,7 +53,7 @@ const conditions = active.map(({ id }) => id);
 const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('scene') || query.get('scene')?.split(',').includes(id));
 
 /** Scenes that only happen with one driver. */
-const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper' };
+const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', stopwatch: 'brenda', phones: 'gary' };
 
 /** Somewhere to go in each city, for a picture with a route in it. */
 const TRIPS: Record<CityId, readonly [from: readonly [number, number], to: readonly [number, number], taxi: readonly [number, number]]> = {

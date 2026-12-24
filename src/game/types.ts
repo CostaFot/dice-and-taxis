@@ -140,9 +140,6 @@ export interface Site {
   out?: readonly [x: number, y: number];
 }
 
-/** What a driver can be good at when the city's being difficult. Traits have them and conditions ask for them. */
-export type Knack = 'local' | 'careful' | 'tech' | 'mechanical' | 'electric' | 'lower' | 'animals' | 'magic' | 'heavy' | 'sealed';
-
 /**
  * Something going on in the city. Everything a condition does is a number or a list here, so
  * a new one is a new entry in `src/content/conditions.ts` and usually an encounter to go with it.
@@ -183,8 +180,6 @@ export interface Condition {
   mods?: Partial<Record<Tag, number>>;
   /** Added to every roll a driver with this trait makes in it. */
   traitMods?: Partial<Record<TraitId, number>>;
-  /** The same for anyone with a knack for it. Two knacks don't add up: the better one counts. */
-  knacks?: Partial<Record<Knack, number>>;
 }
 
 export interface ActiveCondition {
@@ -210,7 +205,9 @@ export type DriverId =
   | 'voss'
   | 'dunmores'
   | 'cabby'
-  | 'vesper';
+  | 'vesper'
+  | 'brenda'
+  | 'gary';
 
 export type TraitId =
   | 'grandma'
@@ -240,15 +237,17 @@ export type TraitId =
   | 'selfDriving'
   | 'updates'
   | 'nightsOnly'
-  | 'noReflection';
+  | 'noReflection'
+  | 'timetable'
+  | 'contingency'
+  | 'connected'
+  | 'otherPhone';
 
 export interface Trait {
   id: TraitId;
   name: string;
   /** What it does to you, in the player's terms. */
   blurb: string;
-  /** What it's good for when the city's being difficult. */
-  knacks?: readonly Knack[];
   /** Multiplies the time the ride takes. */
   drive?: number;
   /** Multiplies how likely encounters with these tags are. */
@@ -399,7 +398,20 @@ export type SceneId =
   | 'tentacle'
   | 'baggage'
   | 'oneWay'
-  | 'gull';
+  | 'gull'
+  | 'cafe'
+  | 'blowers'
+  | 'snowman'
+  | 'keynote'
+  | 'lollipop'
+  | 'basement'
+  | 'diversion'
+  | 'marrow'
+  | 'motorcade'
+  | 'duck'
+  | 'runners'
+  | 'stopwatch'
+  | 'phones';
 
 /** The same encounter, told differently because of what's going on in the city. */
 export interface Variant {

@@ -1,7 +1,8 @@
 import type { SceneId } from '../game/types.ts';
 import { clap, harp, kazoo, kick, organ, pitch, pizzicato, playLine, snare, tuba } from './band.ts';
 import { about, crunch, hiss, judder, type Kit, knocks, mouth, type Points, type Sound, struck, through, tone, up, volume, type Wave } from './kit.ts';
-import { bell, bubbles, clang, coins, crowd, door, engine, hoot, shutter, skid, slurp, splash, thud, whoosh } from './props.ts';
+import { NORMAL_SOUNDS } from './normal.ts';
+import { bell, bubbles, clang, coins, crowd, door, engine, hoot, shutter, siren, skid, slurp, splash, thud, whoosh } from './props.ts';
 
 /**
  * What you hear when something happens to the taxi, before anybody's said anything. A second or
@@ -14,14 +15,6 @@ const between = (low: number, high: number) => low + Math.random() * (high - low
 export const surprise: Sound = (k, t) => {
   playLine(k, t, pizzicato, 'E3 G3 Bb3 C#4 . E4+Bb4 . . C#3', 0.09, 0.7);
   return 1;
-};
-
-/** Nee naw nee naw, and then it's parking. */
-export const siren = (k: Kit, t: number, loud = 0.4) => {
-  const [nee, naw] = [622, 466];
-  const hz: Points = [[0, nee], [0.27, nee], [0.29, naw], [0.55, naw], [0.57, nee], [0.83, nee], [0.85, naw], [1.1, naw], [1.45, 150]];
-  const roof = through(k, t, [['highpass', 300], ['peaking', 1500, 1, 8], ['lowpass', 5200]]);
-  tone(k, t, { wave: [1, 0.6, 0.7, 0.35, 0.4, 0.2, 0.2, 0.1], hz, vol: [[0.02, loud], [1.1, loud], [1.45, 0]], to: roof });
 };
 
 const police: Sound = (k, t) => {
@@ -357,4 +350,5 @@ const gull: Sound = (k, t) => {
 export const SCENE_SOUNDS: Partial<Record<SceneId, Sound>> = {
   police, camera, roadworks, geese, parcel, celebrity, engine: noise, field, parade, stranger, loot, van, toll, briefcase, phone, roundabout, hearse,
   arrow, update, soup, argument, race, flood, fog, fans, busStop, drum, zombie, ufo, tentacle, baggage, oneWay, gull,
+  ...NORMAL_SOUNDS,
 };

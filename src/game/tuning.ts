@@ -62,6 +62,8 @@ export const MARKET = {
   stay: { 1: [17, 28], 2: [14, 24], 3: [10, 18] } satisfies Record<Stars, readonly [number, number]>,
   /** How common each rating is. */
   mix: { 1: 1.1, 2: 1, 3: 0.75 } satisfies Record<Stars, number>,
+  /** How much more you see of the two who only work in the city you're in. */
+  locals: 1.6,
   /** Seconds between shift changes. */
   wave: [30, 42],
   /** Map distance a driver starts from you. */

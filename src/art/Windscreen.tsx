@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 import { driver } from '../content/drivers.ts';
 import type { ConditionId, DriverId, Roll, SceneId } from '../game/types.ts';
 import { BACKDROPS, type Light } from './backdrops.tsx';
@@ -8,10 +8,57 @@ import { Face } from './portraits.tsx';
 import { At, Words } from './props.tsx';
 import { type SceneArt, SCENES } from './scenes.tsx';
 
+/** Things coming down, twice over, so they can slip by one windscreen and start again. */
+const falling = (many: number, thing: (x: number, y: number, i: number) => ReactNode) =>
+  Array.from({ length: many }, (_, i) => {
+    const [x, y] = [(i * 67) % 380, (i * 41) % 236];
+    return (
+      <g key={i}>
+        {thing(x, y, i)}
+        {thing(x, y - 236, i)}
+      </g>
+    );
+  });
+
+const LEAVES = ['#FFB21A', '#E07A1F', '#E5281E', '#FFD60A'];
+
+/** What the weather does to the light, and what it drops on the car. */
+const SKY: Partial<Record<ConditionId, { tint?: readonly [color: string, opacity: number]; falls?: ReactNode }>> = {
+  golden: { tint: ['#FFC21A', 0.24] },
+  leaves: {
+    falls: (
+      <g className="flutter">
+        {falling(16, (x, y, i) => (
+          <path d={`M${x} ${y}q6-9 14-4-3 9-14 4z`} fill={LEAVES[i % 4]} stroke={INK} strokeWidth={1.6} transform={`rotate(${(i * 53) % 180} ${x} ${y})`} />
+        ))}
+      </g>
+    ),
+  },
+  snow: {
+    tint: ['#DDF0FF', 0.3],
+    falls: (
+      <g className="flutter" fill="#fff">
+        {falling(40, (x, y, i) => (
+          <circle cx={x} cy={y} r={2 + (i % 3)} />
+        ))}
+      </g>
+    ),
+  },
+};
+
 /** What a city condition does to the view, on top of whatever's happening. */
 function Weather({ conditions }: { conditions: readonly ConditionId[] }) {
   return (
     <>
+      {conditions.map((id) => {
+        const sky = SKY[id];
+        return (
+          <g key={id}>
+            {sky?.tint && <rect x={-20} y={-20} width={400} height={230} fill={sky.tint[0]} opacity={sky.tint[1]} />}
+            {sky?.falls}
+          </g>
+        );
+      })}
       {conditions.includes('zombies') && <rect x={-20} y={-20} width={400} height={230} fill="var(--lime)" opacity={0.17} />}
       {conditions.includes('deepOne') && <rect x={-20} y={-20} width={400} height={230} fill="var(--violet)" opacity={0.2} />}
       {conditions.includes('aliens') && (

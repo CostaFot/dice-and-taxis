@@ -1,0 +1,13 @@
+import type { TraitId } from '../game/types.ts';
+
+/** Who comes into their own when the city's being difficult. No driver is on the same line twice. */
+const GOOD_AT = {
+  theCity: ['localExpert', 'getaway', 'nightsOnly', 'connected'],
+  beingCareful: ['grandma', 'selfDriving', 'timetable'],
+  engines: ['nansBoy', 'onCall'],
+  animals: ['intimidating'],
+} as const satisfies Record<string, readonly TraitId[]>;
+
+/** For a condition's `traitMods`: everybody who's good at this adds so much to every roll. */
+export const goodAt = (what: keyof typeof GOOD_AT, by: number): Partial<Record<TraitId, number>> =>
+  Object.fromEntries(GOOD_AT[what].map((id) => [id, by]));

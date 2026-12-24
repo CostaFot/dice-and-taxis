@@ -983,6 +983,17 @@ strong {
   color: var(--secret);
 }
 
+/* What today does for them. */
+.today-up,
+.today-down {
+  padding-left: 4px;
+  color: var(--good);
+}
+
+.today-down {
+  color: var(--bad);
+}
+
 /* No room for the whole quote means no quote: half a joke is worse than none. */
 @container row (max-height: 69px) {
   .row-line:not(.row-line-says),

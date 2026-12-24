@@ -1,8 +1,8 @@
 import type { ConditionId } from '../game/types.ts';
 import { brass, harp, pitch, playLine } from './band.ts';
-import { about, crunch, hiss, judder, type Kit, mouth, type Sound, struck, through, tone, volume } from './kit.ts';
-import { applause, bell, coins, crowd, hoot, hubcap, thud } from './props.ts';
-import { flood, fog, groan, lid, roadworks, siren, tentacle, ufo } from './scenes.ts';
+import { about, crunch, hiss, judder, mouth, type Sound, struck, through, tone, volume } from './kit.ts';
+import { applause, bell, coins, coo, crowd, hoot, hubcap, quack, siren, thud } from './props.ts';
+import { flood, fog, groan, lid, roadworks, tentacle, ufo } from './scenes.ts';
 
 /** What you hear when something new starts in the city, over the card that says so. */
 
@@ -61,10 +61,6 @@ const sleigh: Sound = (k, t) => {
   return 1.8;
 };
 
-const coo = (k: Kit, t: number, hz: number, loud: number): void => {
-  for (const [at, seconds, up] of [[0, 0.16, 1], [0.2, 0.42, 1.16], [0.68, 0.2, 0.94]] as const) mouth(k, t + at, { hz: [[0, hz * up * 0.9], [seconds * 0.4, hz * up], [seconds, hz * up * 0.88]], wobble: [19, 0.9], vol: [[0.03, loud], [seconds * 0.7, loud * 0.8], [seconds, 0]], says: [[0, 'u'], [seconds, 'o']], size: 0.7, breath: 0.25 });
-};
-
 const delegates: Sound = (k, t) => {
   coo(k, t, 392, 0.9);
   coo(k, t + 0.35, 466, 0.6);
@@ -101,10 +97,6 @@ const important: Sound = (k, t) => {
   playLine(k, t + 0.35, brass, 'C4+E4 . C4+E4 C4+E4 | E4+G4 - - . | G4+C5 - - -', 0.11, 0.8);
   crowd(k, t + 1.5, { seconds: 0.6, loud: 0.4, says: ['er', 'e'], hz: 230, slide: 1, many: 6, breath: 0.5 });
   return 2;
-};
-
-const quack = (k: Kit, t: number, hz: number, loud: number): void => {
-  mouth(k, t, { hz: [[0, hz * 0.9], [0.04, hz], [0.17, hz * 0.8]], vol: [[0.01, loud], [0.1, loud * 0.7], [0.17, 0]], says: [[0, 'a'], [0.17, 'e']], size: 0.62, breath: 0.45, shake: 1.6, wave: Array.from({ length: 24 }, (_, i) => 1 / (i + 1) ** 0.4) });
 };
 
 const ducks: Sound = (k, t) => {

@@ -1,4 +1,5 @@
 import type { Condition } from '../../game/types.ts';
+import { goodAt } from '../good-at.ts';
 
 /**
  * What Normal City does to itself. The first three are weather and the rest are somewhere in
@@ -23,7 +24,7 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     lasts: [1, 2],
     traffic: 0.93,
     weights: { conversation: 1.4 },
-    knacks: { local: 1 },
+    traitMods: goodAt('theCity', 1),
   },
   {
     id: 'leaves',
@@ -41,7 +42,7 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     lasts: [1, 2],
     traffic: 1.12,
     weights: { traffic: 1.3 },
-    knacks: { local: 1 },
+    traitMods: goodAt('theCity', 1),
   },
   {
     id: 'snow',
@@ -62,7 +63,7 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     gaps: 1.3,
     weights: { opportunity: 1.6 },
     mods: { opportunity: 1 },
-    knacks: { local: 1 },
+    traitMods: goodAt('theCity', 1),
   },
   {
     id: 'pigeons',
@@ -79,7 +80,7 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     lasts: [1, 2],
     traffic: 2,
     weights: { animal: 2.5 },
-    knacks: { animals: 2 },
+    traitMods: goodAt('animals', 2),
     sites: [
       { place: 'Pigeon Square', at: [646, 800], slow: [{ around: [640, 800, 118] }] },
       { place: 'the Clocktower', at: [574, 486], slow: [{ around: [556, 480, 116] }] },
@@ -127,7 +128,7 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     traffic: 3,
     weights: { mechanical: 2 },
     mods: { mechanical: -1 },
-    knacks: { mechanical: 2 },
+    traitMods: goodAt('engines', 2),
     sites: [
       { place: 'Toll Street', at: [593, 320], slow: [{ along: [[600, 236], [588, 402]] }] },
       { place: 'Honking Parade', at: [430, 722], slow: [{ along: [[354, 702], [514, 754]] }] },

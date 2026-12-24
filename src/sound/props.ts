@@ -55,6 +55,14 @@ export function skid(k: Kit, t: number, seconds: number, loud: number, hz = 980)
   hiss(k, t, { vol: [[0.005, 0.5], [seconds, 0.5]], pass: [['bandpass', hz * 1.6, 1.4]], to: box });
 }
 
+/** Nee naw nee naw, and then it's parking. */
+export function siren(k: Kit, t: number, loud = 0.4): void {
+  const [nee, naw] = [622, 466];
+  const hz: Points = [[0, nee], [0.27, nee], [0.29, naw], [0.55, naw], [0.57, nee], [0.83, nee], [0.85, naw], [1.1, naw], [1.45, 150]];
+  const roof = through(k, t, [['highpass', 300], ['peaking', 1500, 1, 8], ['lowpass', 5200]]);
+  tone(k, t, { wave: [1, 0.6, 0.7, 0.35, 0.4, 0.2, 0.2, 0.1], hz, vol: [[0.02, loud], [1.1, loud], [1.45, 0]], to: roof });
+}
+
 export function door(k: Kit, t: number, loud: number): void {
   // The catch, then the door, then everything in the door.
   hiss(k, t, { vol: [[0.001, loud * 0.5], [0.02, 0]], pass: [['bandpass', 2600, 1]] });
@@ -175,4 +183,14 @@ export function thud(k: Kit, t: number, loud: number, hz = 90): void {
 
 export function whoosh(k: Kit, t: number, seconds: number, loud: number, from = 500, to = 2600): void {
   hiss(k, t, { vol: [[seconds * 0.55, loud], [seconds, 0]], pass: [['bandpass', [[0, from], [seconds * 0.6, to], [seconds, from]], 1.4]] });
+}
+
+/* Birds */
+
+export function coo(k: Kit, t: number, hz: number, loud: number): void {
+  for (const [at, seconds, up] of [[0, 0.16, 1], [0.2, 0.42, 1.16], [0.68, 0.2, 0.94]] as const) mouth(k, t + at, { hz: [[0, hz * up * 0.9], [seconds * 0.4, hz * up], [seconds, hz * up * 0.88]], wobble: [19, 0.9], vol: [[0.03, loud], [seconds * 0.7, loud * 0.8], [seconds, 0]], says: [[0, 'u'], [seconds, 'o']], size: 0.7, breath: 0.25 });
+}
+
+export function quack(k: Kit, t: number, hz: number, loud: number): void {
+  mouth(k, t, { hz: [[0, hz * 0.9], [0.04, hz], [0.17, hz * 0.8]], vol: [[0.01, loud], [0.1, loud * 0.7], [0.17, 0]], says: [[0, 'a'], [0.17, 'e']], size: 0.62, breath: 0.45, shake: 1.6, wave: Array.from({ length: 24 }, (_, i) => 1 / (i + 1) ** 0.4) });
 }

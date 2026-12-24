@@ -5,7 +5,7 @@ import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
 import { findRoute, junctionsWithin, nodeAt } from './city.ts';
 import { conditionsAt, streetsNow } from './trouble.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
-import { finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
+import { cityFor, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
 import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
 import type { AbilityId, Driver, DriverId, NodeId, Offer, Run, Trait } from './types.ts';
 
@@ -35,9 +35,10 @@ function chooseDriver(run: Run): DriverId | null {
   const visible = market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
   const found = pickWeighted(run, DRIVERS, (d) => {
     if (visible.includes(d.id) || market.recent.includes(d.id)) return 0;
+    if (d.city && d.city !== cityFor(run).id) return 0;
     const nights = traitsOf(d).some((trait) => trait.nightsOnly);
     if (nights) return journey.night ? 2 : 0;
-    return MARKET.mix[d.stars];
+    return MARKET.mix[d.stars] * (d.city ? MARKET.locals : 1);
   });
   return found?.id ?? null;
 }
