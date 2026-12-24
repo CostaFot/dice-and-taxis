@@ -11,7 +11,7 @@ export const FUTURE_APPOINTMENTS: readonly Appointment[] = [
     at: [315, 230],
     blurb: 'Either you owe them something or they owe you something. The letter was very long.',
     onTime: 'The lift only goes to 8,411. You shouted up. They dropped your refund down.',
-    late: 'They’ve closed your file. It had your name in it. You’ll be needing a new one.',
+    late: 'They’ve closed your file. Your name was in it. You’ll need a new name.',
     press: { section: 'Money', onTime: 'Tax refund falls one floor', late: 'Name closed by tax office', shows: 'The file' },
   },
   {
@@ -142,7 +142,7 @@ export const FUTURE_APPOINTMENTS: readonly Appointment[] = [
     place: 'Block 9000',
     at: [125, 990],
     blurb: 'Your cousin’s marrying the building. You’re doing the reading.',
-    onTime: 'You read out the planning permission. Nobody on the east side could look up.',
+    onTime: 'You read out the planning permission. She cried. The east side got soaked.',
     late: 'They did a structural reading instead. He’s moved in with her.',
     press: { section: 'Weddings', onTime: 'Building weeps at own wedding', late: 'Man moves in with new wife', shows: 'The bride' },
   },

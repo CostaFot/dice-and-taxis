@@ -522,7 +522,7 @@ It’s been playing for a while before you notice, quietly, behind something els
 - **Fantasy City:** Viols, at a banquet, playing something about a swan. The lute isn’t on the list of musicians. It isn’t on any list.
 - **Eldritch City:** There’s a band on the pier, playing something slow about the sea. There’s somebody under the boards, keeping up with it. The band think that’s the sea.
 
-## Grit
+## Ruts
 
 One low note that never lets go, whatever comes and goes on top of it. He was told to hold it.
 

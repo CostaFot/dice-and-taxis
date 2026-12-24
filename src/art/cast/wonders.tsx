@@ -24,7 +24,7 @@ const Behind = ({ fill, children }: { fill: string; children?: ReactNode }) => (
   </g>
 );
 
-const Grit: Drawing = ({ mood, forms }) => {
+const Ruts: Drawing = ({ mood, forms }) => {
   const angry = forms.includes('irritated') || mood === 'bad';
   const wild = forms.includes('berserker');
   const gone = forms.includes('roadRage');
@@ -617,7 +617,7 @@ const Pompom: Drawing = ({ mood, forms }) => {
 };
 
 export const WONDERS_ART = {
-  grit: Grit,
+  grit: Ruts,
   burst: BarryBurst,
   madoria: Madoria,
   hexa: Hexa,

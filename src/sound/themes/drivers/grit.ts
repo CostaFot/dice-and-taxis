@@ -144,13 +144,13 @@ export const theme: Theme = {
       },
       rage: {
         dark: [
-          { by: 'war', line: LEANS, loud: 0.6 },
-          { by: 'frame', line: 'X . . . . . X . . . . .', loud: 0.5 },
-          { by: 'finger', line: HAT, loud: 0.85, pan: 0.3 },
+          { by: 'war', line: LEANS, loud: 0.68 },
+          { by: 'frame', line: 'X . . . . . X . . . . .', loud: 0.58 },
+          { by: 'finger', line: HAT, loud: 1.25, pan: 0.3 },
         ],
         amber: [
-          { by: 'tabor', line: ROLLS, loud: 0.8, pan: -0.1 },
-          { by: 'zills', line: OPEN, loud: 0.4, pan: 0.3 },
+          { by: 'tabor', line: ROLLS, loud: 1.15, pan: -0.1 },
+          { by: 'zills', line: OPEN, loud: 0.55, pan: 0.3 },
         ],
       },
     },

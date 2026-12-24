@@ -578,8 +578,8 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
       { label: 'Fill in a form', certain: { text: 'It’s the form for asking for the form. You’ve got lovely handwriting by the end of it.', news: 'Form received for form', minutes: 4 } },
     ],
     outcomes: {
-      disaster: { text: 'He sees it. He’s been there fourteen years, and he sees it. He’s gone. You’re in the booth until they find somebody.', news: 'Man in booth replaced by passenger', minutes: 10 },
-      rough: { text: 'He agrees with everything you say. He always has. He’d still need to see it.', news: 'Man in booth agrees completely', minutes: 7 },
+      disaster: { text: 'He sees the problem. He’s been there fourteen years, and he finally sees it. He’s gone. You’re in the booth until they find somebody.', news: 'Man in booth replaced by passenger', minutes: 10 },
+      rough: { text: 'He agrees with everything you say. He always has. He’d still need to see your permit.', news: 'Man in booth agrees completely', minutes: 7 },
       fine: { text: 'He goes for his lunch. The barrier isn’t attached to anything.', news: 'Barrier not attached to anything' },
       brilliant: { text: 'He asks the booth above. They ask the one above that. It goes up for a long time. “Oh, go on,” says somebody.', news: '“Oh, go on,” says somebody high up', minutes: -5 },
     },

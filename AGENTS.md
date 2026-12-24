@@ -187,7 +187,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   something to tap. Every picture of one gets it.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
-  `RedLight.tsx` is what the map does about it when it's Grit. `RED_LIGHT` in `sound/cues.ts` has its times.
+  `RedLight.tsx` is what the map does about it when it's Ruts. `RED_LIGHT` in `sound/cues.ts` has its times, and
+  `lights.ts` stops the clock for as long as it's there.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
   Whatever a driver says goes through `Words` or `Speech` (`parts.tsx`), which puts it in quote marks. `byHand` on a
   driver is for one who writes instead.
