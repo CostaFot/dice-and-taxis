@@ -534,8 +534,8 @@ From Costa's brother, 24 December 2026, in [issue 6](https://github.com/CostaFot
 Yesterday is after you for driving without a permit. It was sent in next year and turned down last year. He's the same
 brass man in every city, in a filing cabinet, an office with legs or a dragon with number plates.
 
-- **He comes every 9 to 11 days.** A new gap's picked after each visit, so you can't set a watch by him. The first is 9
-  to 11 days in as well. If the day ends before he gets there, he's still due.
+- **He comes every 9 to 11 days.** A new gap's picked after each visit, so you can't set a watch by him. The first
+  gap starts after the first day you finish. If a day ends before he gets there, he's still due.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
   to lose him. It's never certain and never hopeless, and losing him pays nothing. The booking screen says how likely
   it is with whoever you're looking at, in the same three words as everything else.
@@ -543,8 +543,8 @@ brass man in every city, in a filing cabinet, an office with legs or a dragon wi
   the first journey or the last.
 - **It costs about a quarter of an hour when it goes badly,** which is nearly a miss by itself. It never ends the day by
   itself. The issue had him ending it, and Costa's brother agreed to this instead.
-- **It pays ƒ50 or ƒ75 when it goes well.** That's a lot for one encounter and less than an appointment and its tip. It
-  goes well about two times in three, with no perks at all.
+- **It pays ƒ50 or ƒ75 when it goes well.** That's about what the third and fourth appointments pay, for one
+  encounter. It goes well about two times in three, with no perks at all.
 - **There's one perk for each city, and each adds 1.** You're only offered it once you've met him there, because before
   that it'd be a perk against somebody you've never heard of.
 - **Villains on the home screen has three places and nothing to win.** Each one's filled in when he's caught you or
