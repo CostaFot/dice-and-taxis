@@ -561,6 +561,7 @@ export const DRIVERS: readonly Driver[] = [
       geese: 'Unknown objects: 19. Attitude: poor.',
       gull: 'Unknown user logged in. Attitude: poor.',
       tentacle: 'Unknown object: 1. Length: still counting.',
+      update: 'This will only hurt one of us.',
     },
     good: ['Success. I felt something. Deleting it.', 'Logged as “skill”.'],
     bad: ['Recalculating. Everything.', 'That was a feature.'],

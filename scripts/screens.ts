@@ -583,7 +583,8 @@ async function choices(page: Page): Promise<void> {
         const city = because ? because.city : (when as CityId | undefined);
         const cast = DRIVERS.filter((d) => !not?.includes(d.id) && (!onlyTrait || [...d.traits, d.hidden].includes(onlyTrait)) && (!city || (d.city ?? city) === city));
         // Whoever's got the most to say about it, and whoever's name takes up the most room in it.
-        const most = (d: Driver): string => remarks(d, item).flat().reduce((a, b) => (b.length > a.length ? b : a));
+        // If there's a line for this one in particular, it's the only one they'll use.
+        const most = (d: Driver): string => (d.saysAt?.[id] ? [d.saysAt[id]] : remarks(d, item).flat()).reduce((a, b) => (b.length > a.length ? b : a));
         const chatty = cast.reduce((a, b) => (most(b).length > most(a).length ? b : a));
         const longest = cast.reduce((a, b) => (b.short.length > a.short.length ? b : a));
         for (const d of new Set(setup.includes('{driver}') ? [chatty, longest] : [chatty])) {
