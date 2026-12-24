@@ -127,5 +127,41 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A long corridor, and the tiles light up when she gets them right. One wrong one and she’s back on the doormat, and somebody’s moved the far end.',
+      band: () => {
+        const hole = rest(8);
+        const notes = ['A2', 'A2', 'F2', 'G2', 'C3', 'E3', 'F2', 'G2'];
+        let bar = 0;
+        const under = game(() => notes[bar++ % notes.length] as string, () => 'hole').split(' | ');
+        const LIT: Record<string, string> = { A2: 'A3+C4+E4', F2: 'A3+C4+F4', G2: 'G3+B3+D4', C3: 'G3+C4+E4', E3: 'G3+B3+E4' };
+        return {
+          step: 0.2,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'kalimba', line: `${sofar(1)} | ${sofar(2)} | ${sofar(3)} | ${sofar(4)}`, loud: 1.1, pan: -0.1 },
+            { by: 'viol', line: "A2*3 . . E3' A2' . | A2*3 . . E3' A2' . | F2*3 . . C3' F2' . | G2*3 . . D3' G2' .", loud: 0.62, pan: 0.2 },
+            { by: 'harmonium', line: 'A3+C4+E4*7, . | A3+C4+E4*7, . | A3+C4+F4*7, . | G3+B3+D4*7, .', loud: 0.32, pan: -0.3 },
+            { by: 'clock', line: 'x . . . x . . .', loud: 0.36 },
+          ],
+          body: [
+            { by: 'kalimba', line: game((n) => sofar(n), (n) => slip(n)), loud: 0.92, pan: -0.1 },
+            // The far end's been doing it as well.
+            { by: 'celesta', line: game((n) => (n > 3 ? shift(sofar(n), 12) : hole), () => hole), loud: 0.4, pan: 0.45 },
+            { by: 'viol', line: under.map((note) => (note === 'hole' ? hole : `${note}*3 . . ${shift(note, 7)}' ${note}' .`)).join(' | '), loud: 0.56, pan: 0.2 },
+            { by: 'harmonium', line: under.map((note) => (note === 'hole' ? hole : `${LIT[note]}*7, .`)).join(' | '), loud: 0.3, pan: -0.3 },
+            { by: 'clock', line: game(() => 'x . . . x . . .', () => hole), loud: 0.3 },
+            { by: 'drip', line: game(() => hole, () => '. . . . . . x .'), loud: 0.6, pan: 0.3 },
+          ],
+          close: [
+            { by: 'kalimba', line: `${sofar(6)} | ${PATTERN.slice(0, 6).join(' ')} D5*2`, loud: 1.1, pan: -0.1 },
+            { by: 'celesta', line: `${rest(8)} | ${shift(PATTERN.slice(0, 6).join(' '), 12)} D6*2`, loud: 0.5, pan: 0.45 },
+            { by: 'viol', line: "F2*3 . . C3' F2' . | G2*3 . . D3' G2*2", loud: 0.62, pan: 0.2 },
+            { by: 'harmonium', line: 'A3+C4+F4*7, . | G3+B3+D4*8,', loud: 0.36, pan: -0.3 },
+          ],
+        };
+      },
+    },
   },
 };

@@ -116,5 +116,43 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'The road folds over in the middle, and he goes round the fold sideways with one hand. The water underneath’s in a terrible hurry about it.',
+      band: () => {
+        const bend = (from: string, wide: string, near: string, to: string) => `${from}*12 | ${wide}*8~ ${near}*4~ | ${to}*12 | ${to}*9 . . .`;
+        const LEFT = bend('A4', 'E5', 'D5', 'C5');
+        const UNDER = bend('C5', 'F4', 'G4', 'A4');
+        const HOME = bend('E4', 'C5', 'B4', 'A4');
+        const water = (chords: string) => comp(chords, "b' 1' 2' 3' 2' 1' f' 1' 2' 3' 2' 1' |", { mid: 'E4', low: 'E3' }).replace(/ \|$/, '');
+        const bed = (chords: string) => comp(chords, 'b*12, |', { low: 'E2' }).replace(/ \|$/, '');
+        const ON = 'Am C F F F Dm F Dm Em C Am Am';
+        const FOLD = 'Bbm Db Gb Gb Fm Db Bbm Bbm';
+        const OFF = 'Em G Am B7 Em C Am Am';
+        return {
+          step: 0.112,
+          bar: 12,
+          beat: 3,
+          open: [
+            { by: 'saw', line: HOME, loud: 0.95, pan: -0.1 },
+            { by: 'marimba', line: water('Em C Am Am'), loud: 0.6, pan: 0.35 },
+            { by: 'viol', line: bed('Em C Am Am'), loud: 0.55 },
+            { by: 'drip', line: '. x . . x . . x . . x x', loud: 0.3, pan: -0.35 },
+          ],
+          body: [
+            { by: 'saw', line: `${LEFT} | ${UNDER} | ${HOME} | ${shift(LEFT, 1)} | ${shift(HOME, 1)} | ${rest(48)} | ${HOME}`, loud: 0.68, pan: -0.1 },
+            { by: 'marimba', line: `${water(ON)} | ${water(FOLD)} | ${water(OFF)}`, loud: 0.5, pan: 0.35 },
+            { by: 'viol', line: `${bed(ON)} | ${bed(FOLD)} | ${bed(OFF)}`, loud: 0.5 },
+            { by: 'glassy', line: `${rest(144)} | F4+Bb4*12, | F4+Ab4*12, | Gb4+Bb4*12, | Gb4+Bb4*9, . . . | F4+Ab4*12, | F4+Ab4*12, | F4+Bb4*12, | F4+Bb4*9, . . . | G4+B4*12, | G4+B4*12, | E4+A4*12, | D#4+A4*9, . . . | ${rest(48)}`, loud: 0.34, pan: 0.1 },
+            { by: 'drip', line: '. x . . x . . x . . x x', loud: 0.22, pan: -0.35 },
+            { by: 'tide', line: `x ${rest(47)}`, loud: 0.3, pan: 0.2 },
+          ],
+          close: [
+            { by: 'saw', line: 'C5*8~ B4*4~ | E4*9 . . . | G4*8~ F#4*4~ | E4*12~', loud: 0.95, pan: -0.1 },
+            { by: 'marimba', line: `${water('C Em B')} | E3+B3+E4+G4*12`, loud: 0.6, pan: 0.35 },
+            { by: 'viol', line: bed('C Em B Em'), loud: 0.55 },
+          ],
+        };
+      },
+    },
   },
 };

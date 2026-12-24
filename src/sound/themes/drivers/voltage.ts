@@ -145,5 +145,42 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A piano that’s been under water, with one key that’s come up somewhere else. She’s found it twice now, in two different rooms.',
+      band: () => {
+        const by = (line: string) => shift(line, -5);
+        const bass = (list: string) => by(comp(list, "b*2' . . f*2' . . |", { low: 'F2' })).replace(/ \|$/, '');
+        const reeds = (list: string) => by(comp(list, 'x*7, . |', { mid: 'E4', size: 3 })).replace(/ \|$/, '');
+        const works = 'x . x . x . x .';
+        return {
+          step: 0.18,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'sunk', line: by(run(FIRST)), loud: 1.1, pan: -0.05 },
+            { by: 'xylo', line: by(run(FIRST)), loud: 0.35, pan: 0.3 },
+            { by: 'bassoon', line: bass(chords(FIRST)), loud: 0.6, pan: -0.25 },
+            { by: 'clock', line: works, loud: 0.42, pan: 0.35 },
+            { by: 'drip', line: sparks(FIRST, 'X'), loud: 0.7, pan: -0.45 },
+          ],
+          body: [
+            { by: 'sunk', line: by(run(PLAN)), loud: 0.88, pan: -0.05 },
+            { by: 'xylo', line: by(run(PLAN)), loud: 0.27, pan: 0.3 },
+            { by: 'bassoon', line: bass(chords(PLAN)), loud: 0.48, pan: -0.25 },
+            { by: 'harmonium', line: `${rest(64)} | ${reeds(chords(PLAN.slice(8)))}`, loud: 0.34, pan: 0.1 },
+            { by: 'horn', line: by(`${rest(128)} | A4*6 C5*2 | A4*8 | B4*6 G4*2 | E4*8 | F4*6 A4*2 | D5*8 | B4*6 A4*2 | G4*8 | ${rest(48)}`), loud: 0.55, pan: -0.35 },
+            { by: 'clock', line: works, loud: 0.34, pan: 0.35 },
+            { by: 'drip', line: sparks(PLAN, 'X'), loud: 0.6, pan: -0.45 },
+          ],
+          close: [
+            { by: 'sunk', line: by(`${run(LAST)} | C5' E5' D3! G4' C5+E5*4`), loud: 1.1, pan: -0.05 },
+            { by: 'xylo', line: by(`${run(LAST)} | C5' E5' D3! G4' C5+E5*4`), loud: 0.35, pan: 0.3 },
+            { by: 'bassoon', line: `${bass(chords(LAST))} | ${by("C3*2' . . C3*4")}`, loud: 0.6, pan: -0.25 },
+            { by: 'clock', line: `${works} | ${works} | x . x . x . . .`, loud: 0.42, pan: 0.35 },
+            { by: 'drip', line: `${rest(16)} | . . X . . . . .`, loud: 0.7, pan: -0.45 },
+          ],
+        };
+      },
+    },
   },
 };

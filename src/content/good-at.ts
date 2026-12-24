@@ -4,14 +4,14 @@ import type { TraitId } from '../game/types.ts';
 const GOOD_AT = {
   theCity: ['localExpert', 'getaway', 'nightsOnly', 'connected', 'knowsEveryone', 'localNetwork'],
   beingCareful: ['grandma', 'selfDriving', 'timetable', 'strict', 'calmPresence', 'precision'],
-  engines: ['nansBoy', 'onCall', 'questionableVehicle', 'oldSchool'],
-  animals: ['intimidating', 'cuteDistraction', 'charisma', 'hedgeMagic'],
+  engines: ['nansBoy', 'onCall', 'questionableVehicle', 'oldSchool', 'literal'],
+  animals: ['intimidating', 'cuteDistraction', 'charisma', 'hedgeMagic', 'tidal', 'bigHug'],
   technology: ['selfDriving', 'rightOfWay', 'backDoors', 'comboStreak', 'alternateMode', 'combatProtocols'],
   electricity: ['selfDriving', 'rightOfWay', 'backDoors', 'electricBoost', 'alternateMode'],
   lowerLevels: ['getaway', 'nightsOnly', 'backDoors', 'familyBusiness', 'unofficialShortcut', 'silentArrival'],
   magic: ['hedgeMagic', 'nightsOnly', 'wishGranted', 'temptingOffer', 'temporalShift'],
   heavyVehicles: ['grandma', 'bickering', 'greekTime', 'alternateMode', 'noFear', 'knightErrant'],
-  stayingDry: ['selfDriving', 'rightOfWay', 'nightsOnly', 'noFear', 'efficiency', 'runwayMentality'],
+  stayingDry: ['selfDriving', 'rightOfWay', 'nightsOnly', 'noFear', 'efficiency', 'runwayMentality', 'tidal'],
 } as const satisfies Record<string, readonly TraitId[]>;
 
 /** For a condition's `traitMods`: everybody who's good at this adds so much to every roll. */

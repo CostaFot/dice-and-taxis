@@ -1,4 +1,5 @@
 import type { Appointment } from '../game/types.ts';
+import { ELDRITCH_APPOINTMENTS } from './eldritch/appointments.ts';
 import { FANTASY_APPOINTMENTS } from './fantasy/appointments.ts';
 import { FUTURE_APPOINTMENTS } from './future/appointments.ts';
 
@@ -66,7 +67,7 @@ const list: readonly Appointment[] = [
     at: [410, 90],
     blurb: 'You were pet-sitting. The replacement is in your coat.',
     onTime: 'They’ll never know. The new one’s better on the wheel.',
-    late: 'The children got home first. You used the word “farm”.',
+    late: 'The children got home first. You told them the hamster’s gone to live on a farm.',
     press: { section: 'Pets', onTime: 'Hamster suddenly better at wheel', late: 'Hamster has gone to “farm”', shows: 'The “farm”' },
   },
   {
@@ -193,7 +194,7 @@ const list: readonly Appointment[] = [
 ];
 
 /** You said yes to five things today. One is drawn from each tier, in order, for whichever city it is. */
-export const APPOINTMENTS: readonly Appointment[] = [...list, ...FUTURE_APPOINTMENTS, ...FANTASY_APPOINTMENTS];
+export const APPOINTMENTS: readonly Appointment[] = [...list, ...FUTURE_APPOINTMENTS, ...FANTASY_APPOINTMENTS, ...ELDRITCH_APPOINTMENTS];
 
 export const appointment = (id: string): Appointment => {
   const found = APPOINTMENTS.find((item) => item.id === id);

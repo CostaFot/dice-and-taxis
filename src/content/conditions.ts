@@ -1,4 +1,5 @@
 import type { Condition, ConditionId } from '../game/types.ts';
+import { ELDRITCH_CONDITIONS } from './eldritch/conditions.ts';
 import { FANTASY_CONDITIONS } from './fantasy/conditions.ts';
 import { FUTURE_CONDITIONS } from './future/conditions.ts';
 import { goodAt } from './good-at.ts';
@@ -99,7 +100,7 @@ const list: readonly Condition[] = [
     rarity: 'uncommon',
     group: 'economy',
     headline: 'No buses or trains. The bus drivers want what the taxi drivers have.',
-    news: 'Drivers want what drivers have',
+    news: 'Bus drivers want what cabbies have',
     effects: [
       { good: false, text: 'Fares are a fifth higher and cabs are harder to find.' },
       { good: true, text: 'Strangers will pay to share yours.' },
@@ -171,7 +172,7 @@ const list: readonly Condition[] = [
   },
 ];
 
-export const CONDITION_LIST: readonly Condition[] = [...list, ...NORMAL_CONDITIONS, ...FUTURE_CONDITIONS, ...FANTASY_CONDITIONS];
+export const CONDITION_LIST: readonly Condition[] = [...list, ...NORMAL_CONDITIONS, ...FUTURE_CONDITIONS, ...FANTASY_CONDITIONS, ...ELDRITCH_CONDITIONS];
 
 export const CONDITIONS = Object.fromEntries(CONDITION_LIST.map((condition) => [condition.id, condition])) as Record<
   ConditionId,

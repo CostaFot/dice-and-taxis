@@ -133,5 +133,40 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'It goes off underwater, so it’s slow and green and everything holds still for it. In between she’s wading after it with her shoes in her hand.',
+      band: () => {
+        const glow = (from: number) => flash(from);
+        const wade = `${rest(8)} E3*2, . . G#3*2, . . | B3*2, . . A3*2, . . G#3*2, . . E3*2, . . | C#3*2, . . E3*2, . . A3*2, . . F#3*2, . . | E3*4, ${rest(12)}`;
+        const lit = `${rest(16)} | G#3+B3+E4*14, . . | A3+C#4+E4*8, A3+B3+D#4*6, . . | G#3+B3+E4*8, ${rest(8)}`;
+        return {
+          step: 0.134,
+          bar: 16,
+          beat: 4,
+          open: [
+            { by: 'celesta', line: `${glow(0)} ${rest(15)} | ${glow(1)} ${rest(15)}`, loud: 0.95, pan: -0.2 },
+            { by: 'glassy', line: `${glow(0)}*8, ${rest(8)} | ${glow(1)}*10, ${rest(6)}`, loud: 0.55 },
+            { by: 'kalimba', line: `${rest(8)} ${scramble(0)} | ${rest(8)} ${scramble(1)}`, loud: 1.05, pan: 0.25 },
+            { by: 'drip', line: `. . . . x . . . . . . . . . . x`, loud: 0.4, pan: 0.4 },
+          ],
+          body: [
+            { by: 'celesta', line: again(`${FROM.map((from) => `${glow(from)} ${rest(63)}`).join(' | ')} |`, 2).replace(/ ?\|$/, ''), loud: 0.78, pan: -0.2 },
+            { by: 'glassy', line: again(`${FROM.map((from) => `${glow(from)}*12, ${rest(52)}`).join(' | ')} |`, 2).replace(/ ?\|$/, ''), loud: 0.42 },
+            { by: 'kalimba', line: again(`${FROM.map((from) => `${rest(56)} ${scramble(from)}`).join(' | ')} |`, 2).replace(/ ?\|$/, ''), loud: 0.88, pan: 0.25 },
+            { by: 'bassClarinet', line: round(wade), loud: 0.62, pan: -0.25 },
+            { by: 'harmonium', line: round(lit), loud: 0.32, pan: 0.3 },
+            // The second time round there's somebody on the bank with a better one.
+            { by: 'saw', line: `${rest(192)} | ${round(`${rest(16)} | . . . . B4*8 G#4*4~ | A4*8 F#4*8~ | G#4*8~ ${rest(8)}`)}`, loud: 0.42, pan: 0.15 },
+            { by: 'drip', line: '. . . . x . . . . . x . . . . . | . . x . . . . . . . . . x . . x', loud: 0.3, pan: 0.4 },
+          ],
+          close: [
+            { by: 'bassClarinet', line: `E3*2, . . B2*2, . . ${rest(8)} | E2*14, . .`, loud: 0.7, pan: -0.25 },
+            { by: 'kalimba', line: `${rest(8)} ${scramble(2)} | ${rest(16)}`, loud: 1.05, pan: 0.25 },
+            { by: 'celesta', line: `${rest(16)} | ${glow(0)} ${rest(15)}`, loud: 0.95, pan: -0.2 },
+            { by: 'glassy', line: `${rest(16)} | ${glow(0)}*14, . .`, loud: 0.55 },
+          ],
+        };
+      },
+    },
   },
 };

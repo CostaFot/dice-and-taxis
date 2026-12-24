@@ -113,5 +113,32 @@ export const theme: Theme = {
         ],
       }),
     },
+    eldritch: {
+      how: 'An examination by lamplight. There’s one thing fewer on the list each time the lamp comes round, and she’s very pleased with how quick it’s getting.',
+      band: () => ({
+        step: 0.226,
+        bar: 30,
+        beat: 1,
+        open: [
+          { by: 'felt', line: line(), loud: 1.15, pan: -0.1 },
+          { by: 'cello', line: downbeat('E2', 4), loud: 0.62, pan: 0.2 },
+          { by: 'glassy', line: LINES.map((notes) => `B4+E5*3, ${rest(notes.length - 3)}`).join(' '), loud: 0.42, pan: 0.35 },
+        ],
+        body: [
+          { by: 'felt', line: `${line()} | ${line(-2)} | ${line(5)} | ${rest(30)} | ${line(-4)} | ${line()}`, loud: 0.9, pan: -0.1 },
+          // It's looking at the same list from the far side of the lamp.
+          { by: 'saw', line: `${rest(90)} | ${LINES.map(([a, , c], i) => `${a}*${8 - i - 3} ${c}*3~`).join(' ')} | G4*30~ | ${rest(30)}`, loud: 0.45, pan: 0.3 },
+          { by: 'cello', line: `${downbeats('E3', 'G2', 'A2', 'C3', 'B2')} | ${downbeats('D3', 'F2', 'G2', 'Bb2', 'A2')} | ${downbeats('A2', 'C3', 'D3', 'F3', 'E3')} | ${downbeats('E2', 'E2', 'E2', 'E2', 'E2')} | ${downbeats('C3', 'Eb3', 'F3', 'G3', 'B2')} | ${downbeat('E2')}`, loud: 0.62, pan: 0.2 },
+          { by: 'glassy', line: `${['B4+E5', 'A4+D5', 'E5+A5', 'B4+E5', 'G4+C5', 'B4+E5'].map((lamp) => LINES.map((notes) => `${lamp}*3, ${rest(notes.length - 3)}`).join(' ')).join(' | ')}`, loud: 0.32, pan: 0.35 },
+          { by: 'clock', line: `${between('x')}`, loud: 0.28, pan: -0.4 },
+          { by: 'drip', line: `${rest(90)} | ${LINES.map((notes) => `x ${rest(notes.length - 1)}`).join(' ')} | ${rest(60)}`, loud: 0.42 },
+        ],
+        close: [
+          { by: 'felt', line: `${line().split(' ').slice(15).join(' ')} E3+B3+E4*15`, loud: 1.1, pan: -0.1 },
+          { by: 'cello', line: 'A2*4, . . C3*4, . B2*4, E2*15', loud: 0.62, pan: 0.2 },
+          { by: 'glassy', line: 'B4+E5*3, .*3 B4+E5*3, .*2 B4+E5*3, .*1 B4+E5*15,', loud: 0.42, pan: 0.35 },
+        ],
+      }),
+    },
   },
 };

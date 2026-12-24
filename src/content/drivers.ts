@@ -3,6 +3,7 @@ import { LEGENDS } from './cast/legends.ts';
 import { he, it, she, they } from './cast/pronouns.ts';
 import { TOWN } from './cast/town.ts';
 import { WONDERS } from './cast/wonders.ts';
+import { ELDRITCH_DRIVERS } from './eldritch/cast.ts';
 
 /** The cast. Fixed, so players get to know them: who's worth it, who's cheap, and who's lying. */
 export const DRIVERS: readonly Driver[] = [
@@ -31,7 +32,12 @@ export const DRIVERS: readonly Driver[] = [
       'Lovely bank, that. We were only in there four minutes.',
     ],
     says: {
-      default: 'Well, isn’t this nice.',
+      default: [
+        'Well, isn’t this nice.',
+        'I’ll just finish this sweet, love. Then I’ll look worried.',
+        'I’ve had worse than this on the way to a christening.',
+        'Keep your head down, dear, and look like shopping.',
+      ],
       police: 'Leave this to me. I’ve got a face for it.',
       crime: 'Is that the plan? Ours had sandwiches.',
       mechanical: 'It’s only the engine. We don’t need all of it.',
@@ -69,7 +75,12 @@ export const DRIVERS: readonly Driver[] = [
       'Brakes just make it go on for longer.',
     ],
     says: {
-      default: 'Hold on to something. Not that, it comes off.',
+      default: [
+        'Hold on to something. Not that, it comes off.',
+        'I’ve seen this in a film. The car was fine.',
+        'If my nan asks, we were parked.',
+        'I was on for a record there. Did you see?',
+      ],
       police: 'They can only stop what they can catch.',
       traffic: 'There’s a gap. There’s nearly a gap.',
       mechanical: 'That’s meant to happen. I fitted that bit myself.',
@@ -106,7 +117,12 @@ export const DRIVERS: readonly Driver[] = [
       'Left is a direction they made up.',
     ],
     says: {
-      default: 'This was planned.',
+      default: [
+        'This was planned.',
+        'Don’t look surprised. That’s what they’re measuring.',
+        'Count to ten. If it’s still here, it’s the council.',
+        'I wrote to them about this. They wrote back. So that proves it.',
+      ],
       route: 'The map’s wrong. I’ve met the man who drew it.',
       conversation: 'You’re not wearing a wire. Shame. You’d suit one.',
       police: 'Say nothing. Don’t even say “nothing”.',
@@ -143,7 +159,12 @@ export const DRIVERS: readonly Driver[] = [
       'I give up swearing for Lent. It’s a long drive to Easter.',
     ],
     says: {
-      default: 'Have faith. And hold the handle.',
+      default: [
+        'Have faith. And hold the handle.',
+        'Somebody up there’s having a slow day.',
+        'I’ve got a prayer for this. It’s mostly one word.',
+        'Two to one we’re fine. I’d put the choir’s money on it.',
+      ],
       conflict: 'Forgive me, Father, for what I’m about to say.',
       animal: 'They’re all His creatures. Even that one.',
       crime: 'Thou shalt not. Not in my cab.',
@@ -179,7 +200,12 @@ export const DRIVERS: readonly Driver[] = [
       'Money’s not everything. Trust me.',
     ],
     says: {
-      default: 'I can’t look at this on an empty stomach.',
+      default: [
+        'I can’t look at this on an empty stomach.',
+        'Can you hold my soup? No, level.',
+        'This always happens when the chips are hot.',
+        'We’ll think better after a biscuit.',
+      ],
       errand: 'Two minutes. Three if they do chips.',
       mechanical: 'It needs feeding, that’s all.',
       animal: 'I’m not saying anything. But I’ve got gravy.',
@@ -216,7 +242,12 @@ export const DRIVERS: readonly Driver[] = [
       'Don’t look now. Or now. Now.',
     ],
     says: {
-      default: 'Is anyone getting this?',
+      default: [
+        'Is anyone getting this?',
+        'Nobody fix anything until I’ve changed the lens.',
+        'That’s a page seven photo. Page one, if a duke turns up.',
+        'Chin up, darling. You’re in the background.',
+      ],
       opportunity: 'Nobody move. Except you. Lean left.',
       police: 'Smile. They hate that.',
       crowd: 'Somebody here has been on television. I can smell it.',
@@ -253,7 +284,12 @@ export const DRIVERS: readonly Driver[] = [
       'I’ve been banned from four weddings. One was mine.',
     ],
     says: {
-      default: 'Hang on. I’ve got a song for this.',
+      default: [
+        'Hang on. I’ve got a song for this.',
+        'Ladies and gentlemen, a short interval.',
+        'Nobody leave. This is only the intro.',
+        'Give it a second, mate. It might have a chorus.',
+      ],
       crowd: 'That’s a crowd. That’s MY crowd.',
       mechanical: 'Shh. Wait for the drop.',
       police: 'If they ask, it’s jazz.',
@@ -289,7 +325,12 @@ export const DRIVERS: readonly Driver[] = [
       'This is my own car. It has always been this car.',
     ],
     says: {
-      default: 'What a normal thing to happen.',
+      default: [
+        'What a normal thing to happen.',
+        'I’ll react the way anyone would. Gosh.',
+        'Let me just make a note. Of my shopping.',
+        'I’ve had no training for this. Or for anything.',
+      ],
       police: 'I’ve never seen that officer before. Hi, Linda.',
       crime: 'Nobody move. I say that as a friend.',
       opportunity: 'Finders keepers. That’s the law. I’d imagine.',
@@ -330,7 +371,12 @@ export const DRIVERS: readonly Driver[] = [
       'I knit. The needles are scaffolding.',
     ],
     says: {
-      default: 'Shall I pick it up and move it?',
+      default: [
+        'Shall I pick it up and move it?',
+        'Everybody breathe. I’ll go first.',
+        'I don’t want to frighten anyone. I’ll stay sitting down.',
+        'I was never nervous in the ring. I’m nervous now.',
+      ],
       conflict: 'Hold my glasses. They’re for the crossword.',
       animal: 'Nobody hurts the birds.',
       medical: 'I’ve done that to people. It’s fixable.',
@@ -367,7 +413,12 @@ export const DRIVERS: readonly Driver[] = [
       'What day is it? Don’t tell me. I’ll only worry.',
     ],
     says: {
-      default: 'I’ve seen worse. I’ve caused worse.',
+      default: [
+        'I’ve seen worse. I’ve caused worse.',
+        'I’ve got two minutes. I’ve done a hip in two minutes.',
+        'I’d give it a fifty per cent chance. Don’t tell the family.',
+        'It’ll either clear up by itself or it won’t.',
+      ],
       medical: 'Pass me that. No, the sharp one.',
       errand: 'It won’t take long. He’s already asleep.',
       mechanical: 'I can do hearts. How different can it be?',
@@ -419,7 +470,12 @@ export const DRIVERS: readonly Driver[] = [
       '“Nice road, this.” “I was about to say that.” “I said it for you.”',
     ],
     says: {
-      default: '“I told you.” “You didn’t tell me.” “I thought it.”',
+      default: [
+        '“I told you.” “You didn’t tell me.” “I thought it.”',
+        '“This is your fault.” “How is it?” “I’m just getting it in early.”',
+        '“What did we do last time?” “We argued, Keith.” “Right. Who starts?”',
+        '“Hold my hand.” “You’re driving, Keith.” “Hold the other one.”',
+      ],
       conflict: '“Let them shout.” “You never let me shout.”',
       police: '“Pull over.” “I am over.”',
       route: '“He’s lost.” “I’m not lost.” “He’s been lost since 1994.”',
@@ -492,7 +548,12 @@ export const DRIVERS: readonly Driver[] = [
       'You are mostly water. I brake for water.',
     ],
     says: {
-      default: 'This was not in the training data.',
+      default: [
+        'This was not in the training data.',
+        'I have asked the other cars. They are laughing.',
+        'I have three options. Please ignore the second.',
+        'I would hold your hand. I have looked into it.',
+      ],
       police: 'I welcome this. I have footage.',
       animal: 'Wildlife detected. Attitude: poor.',
       conversation: 'I am listening. I am always listening.',
@@ -501,6 +562,7 @@ export const DRIVERS: readonly Driver[] = [
       geese: 'Unknown objects: 19. Attitude: poor.',
       gull: 'Unknown user logged in. Attitude: poor.',
       tentacle: 'Unknown object: 1. Length: still counting.',
+      update: 'This will only hurt one of us.',
     },
     good: ['Success. I felt something. Deleting it.', 'Logged as “skill”.'],
     bad: ['Recalculating. Everything.', 'That was a feature.'],
@@ -533,7 +595,13 @@ export const DRIVERS: readonly Driver[] = [
       'You’ve a lovely neck. For a scarf.',
     ],
     says: {
-      default: 'This happened before. In 1740.',
+      default: [
+        'This happened before. In 1740.',
+        'I assure you, I didn’t invite this in.',
+        'Do take your time. I have rather a lot of it.',
+        'How modern. If we’re polite, it may go away.',
+        'In my day one sent a servant to look. One lost a few servants.',
+      ],
       police: 'They won’t see me. They never do.',
       animal: 'They know. Birds always know.',
       medical: 'I’d better stay in the car.',
@@ -574,7 +642,12 @@ export const DRIVERS: readonly Driver[] = [
       'I was early for my sister’s wedding. So was she. We had a lovely hour.',
     ],
     says: {
-      default: 'I’ve stopped the watch. It makes no difference. It never does.',
+      default: [
+        'I’ve stopped the watch. It makes no difference. It never does.',
+        'This gets forty seconds. It’s already used six.',
+        'Time does this. I’ve stopped taking it personally.',
+        'I’ll borrow a minute from Friday. Friday won’t notice.',
+      ],
       traffic: 'I’ve timed this queue. It’s done better.',
       route: 'Left, in seven seconds. I’ll do the rest in my head.',
       conversation: 'Please finish your sentence before the next junction.',
@@ -615,7 +688,12 @@ export const DRIVERS: readonly Driver[] = [
       'This one’s work, and this one’s my mum. I’ve never let that one ring out.',
     ],
     says: {
-      default: 'Hang on. Somebody I know will know about this.',
+      default: [
+        'Hang on. Somebody I know will know about this.',
+        'Lee would love this. He’d say he wasn’t here.',
+        'Can you hold this phone? Just say “mm” now and then.',
+        'I’ll ring you back. Not you. Well, you as well, in a minute.',
+      ],
       route: 'I know a shortcut. Dave sent it.',
       traffic: 'I’ve had a voice note about this. It’s fourteen minutes long.',
       opportunity: 'I know the bloke. He’ll say he doesn’t know me.',
@@ -660,7 +738,12 @@ export const DRIVERS: readonly Driver[] = [
       'You can’t overtake a horse on a Sunday. Nobody’s ever tried. I’m ready.',
     ],
     says: {
-      default: 'There’s a law for this. It says sheep, but I think it’ll stretch.',
+      default: [
+        'There’s a law for this. It says sheep, but I think it’ll stretch.',
+        'Remain calm. There’s a regulation. I’m finding out which.',
+        'This is only allowed on alternate Wednesdays. What’s today?',
+        'I’ll need everybody’s name. Mine’s 404. I’ve put that down.',
+      ],
       traffic: 'Nobody’s moved for a minute. Legally, this is a car park.',
       conflict: 'Please form an orderly argument.',
       animal: 'That animal isn’t indicating.',
@@ -703,7 +786,12 @@ export const DRIVERS: readonly Driver[] = [
       'This road’s got another road under it. That one’s got a café.',
     ],
     says: {
-      default: 'I don’t stop for things. I’ve slowed down. That’s a courtesy.',
+      default: [
+        'I don’t stop for things. I’ve slowed down. That’s a courtesy.',
+        'Stay sealed. I’ll deal with it.',
+        'There’s always a hatch. Look for the hatch.',
+        'The knee wants to kick it. I’ve said no.',
+      ],
       route: 'Shortcut found. Legality not included.',
       traffic: 'This lane’s full. I’ll need a different floor.',
       police: 'Police. You’re a parcel. Act sealed.',
@@ -747,7 +835,12 @@ export const DRIVERS: readonly Driver[] = [
       'Most curses only want somebody to ask how they are.',
     ],
     says: {
-      default: 'Hold still. This will either fix it or make it interesting.',
+      default: [
+        'Hold still. This will either fix it or make it interesting.',
+        'Somebody’s had a go at this already. With a wand, I expect.',
+        'Keep it down. Dennis has only just got to sleep.',
+        'It needs a cup of tea and a bit of string. Most things do.',
+      ],
       mechanical: 'Who put this in? Don’t tell me. He’ll have had a hat.',
       animal: 'Let me talk to them. I’ve brought a turnip.',
       route: 'It’s not lost, this road. Somebody’s put it back wrong.',
@@ -791,7 +884,12 @@ export const DRIVERS: readonly Driver[] = [
       'Gladys never writes. She’s a horse, so I try not to mind.',
     ],
     says: {
-      default: 'Stand behind me! Or sit. You’re behind me already.',
+      default: [
+        'Stand behind me! Or sit. You’re behind me already.',
+        'A trial! I knew that junction looked at me oddly.',
+        'One moment. I’ll put the good gloves on.',
+        'I’ll introduce myself first. It’s only fair.',
+      ],
       traffic: 'Then we shall queue, as our fathers queued.',
       conflict: 'I’ll fight for whoever’s right. Do say who.',
       crime: 'A villain! Excuse me. I’ve waited weeks.',
@@ -811,6 +909,7 @@ export const DRIVERS: readonly Driver[] = [
     farewell: 'A noble journey deserves a noble tip.',
     review: { good: 'Bowed on the way out. Mended a gate.', bad: 'Slammed the drawbridge. Didn’t bow.' },
   },
+  ...ELDRITCH_DRIVERS,
   ...TOWN,
   ...LEGENDS,
   ...WONDERS,

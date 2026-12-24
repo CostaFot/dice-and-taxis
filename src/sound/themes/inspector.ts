@@ -107,5 +107,28 @@ export const INSPECTOR_THEME: { motif: string; idea: string; cities: Record<City
         { by: 'swish', line: '. . . . . . x . . . . . . . . .', loud: 0.4, pan: -0.45 },
       ],
     },
+    eldritch: {
+      how: 'A piano that’s been under the sea, and a drip that’s been told to keep time. A harmonium joins in when he gets closer. When he stops you there’s a tuba, a ship’s bell and somebody writing it all down, and the tide comes in exactly when he says.',
+      behind: [
+        { by: 'sunk', line: `${MOTIF} |`, loud: 0.8, pan: -0.1 },
+        { by: 'sunk', line: `${shift(MOTIF, 12)} |`, loud: 0.8, pan: 0.1 },
+        { by: 'drip', line: clockwork('F4', 'C4', 2), loud: 0.5, pan: 0.3 },
+      ],
+      closing: [
+        { by: 'harmonium', line: `${shift(MOTIF, 12)} |`, loud: 0.6, pan: 0.15 },
+        { by: 'thump', line: 'X . . . x . . .', loud: 0.42 },
+      ],
+      stopped: [
+        { by: 'tuba', line: thereAndBack(CROOKED), loud: 0.9, pan: -0.1 },
+        { by: 'harmonium', line: thereAndBack(QUICKLY), loud: 0.7, pan: 0.2 },
+        { by: 'sunk', line: thereAndBack(again("D3' D3' Eb3' Eb3' Eb3' Eb3' D3' D3'", 3)), loud: 0.5, pan: -0.35 },
+        { by: 'buoy', line: thereAndBack('D4*24'), loud: 0.6, pan: 0.1 },
+        { by: 'drip', line: clockwork('F4', 'C4', 1), loud: 0.4, pan: 0.3 },
+        { by: 'pen', line: `${TYPING} |`, loud: 0.5, pan: 0.45 },
+        { by: 'timpani', line: 'X . . . . . . .', loud: 0.6 },
+        // In, over the stones, and out again by the time he's turned the page.
+        { by: 'tide', line: `x ${rest(23)} |`, loud: 0.4, pan: -0.45 },
+      ],
+    },
   },
 };

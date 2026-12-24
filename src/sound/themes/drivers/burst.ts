@@ -183,5 +183,49 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'By the seventh go the whole harbour’s on its feet, and so’s the water. Then it’s dinner time, and he plays it again on a wet piano, with a sandwich in the other hand.',
+      band: () => {
+        const by = -4;
+        const seats: Seat[] = [
+          { by: 'bassClarinet', on: 0, up: by - 12, loud: 1, pan: -0.25 },
+          { by: 'trombone', on: 1, up: by - 12, loud: 0.76, pan: 0.35 },
+          { by: 'horn', on: 2, up: by, loud: 0.68, pan: 0.1 },
+          { by: 'flugel', on: 4, up: by, loud: 0.62, pan: -0.1 },
+          { by: 'buoy', on: 5, up: by, loud: 0.42, pan: 0.45 },
+        ];
+        const oom = (chord: string) => comp(chord, 'x*4', { mid: 'G3', size: 3 });
+        const roll = (go: Go) => `${from(1, go, (rung) => (rung > 4 ? 'X X X X' : rung > 2 ? 'X . x x' : 'X . . .'), 'X . . . . . . .')} ${wait(go)}`;
+        const wave = (go: Go) => `${rest(steps(go) - (go.since ?? 0) * 4 - go.after * 8 - (go.rungs === 7 ? 12 : 4))} X ${rest(go.after * 8 + (go.rungs === 7 ? 11 : 3))}`;
+        const lunch = (go: Go, line: (go: Go) => string) => `${rest(steps(go) - go.after * 8)} ${line(go)}`;
+        return {
+          step: 0.17,
+          bar: 4,
+          beat: 2,
+          open: [
+            ...crew(seats, 1.05, once(FIRST)),
+            { by: 'organ', line: shift(swell(FIRST, oom, 'C3+G3+E4*7! .'), by), loud: 0.62 },
+            { by: 'timpani', line: roll(FIRST), loud: 0.5 },
+            { by: 'tide', line: wave(FIRST), loud: 0.7 },
+            { by: 'sunk', line: shift(`${rest(36)} . . . . ${PECKISH}`, by), loud: 1.05, pan: 0.1 },
+          ],
+          body: [
+            ...crew(seats, 0.8, all),
+            { by: 'organ', line: shift(all((go) => swell(go, oom, 'C3+G3+E4*7! .')), by), loud: 0.46 },
+            { by: 'timpani', line: all(roll), loud: 0.38 },
+            { by: 'tide', line: all(wave), loud: 0.52 },
+            { by: 'sunk', line: shift(all((go) => lunch(go, eats)), by), loud: 0.95, pan: 0.1 },
+            { by: 'tuba', line: shift(all((go) => lunch(go, belly)), by), loud: 0.45, pan: -0.2 },
+          ],
+          close: [
+            ...crew(seats, 1.05, once(LAST)),
+            { by: 'organ', line: shift(swell(LAST, oom, 'C3+G3+E4*7! .'), by), loud: 0.62 },
+            { by: 'timpani', line: roll(LAST), loud: 0.5 },
+            { by: 'tide', line: wave(LAST), loud: 0.7 },
+            { by: 'sunk', line: shift(`${rest(24)} . . . . . . G4' G4' C5*4'`, by), loud: 1.05, pan: 0.1 },
+          ],
+        };
+      },
+    },
   },
 };

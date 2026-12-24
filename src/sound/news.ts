@@ -1,5 +1,6 @@
 import type { ConditionId } from '../game/types.ts';
 import { brass, harp, pitch, playLine } from './band.ts';
+import { ELDRITCH_NEWS } from './eldritch.ts';
 import { FANTASY_NEWS } from './fantasy.ts';
 import { FUTURE_NEWS } from './future.ts';
 import { about, crunch, hiss, judder, mouth, type Sound, struck, through, tone, volume } from './kit.ts';
@@ -152,4 +153,5 @@ export const NEWS_SOUNDS: Record<ConditionId, Sound> = {
   },
   ...FUTURE_NEWS,
   ...FANTASY_NEWS,
+  ...ELDRITCH_NEWS,
 };

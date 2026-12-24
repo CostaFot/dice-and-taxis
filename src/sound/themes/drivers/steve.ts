@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { comp, rest, shift } from '../write.ts';
+import { again, comp, rest, shift } from '../write.ts';
 
 /** Four square lines. The only thing wrong is where he leans. */
 const one = 'E4*2, F4*2! G4*2, E4*2, | D4*2, E4*2! F4*4,';
@@ -141,6 +141,48 @@ export const theme: Theme = {
             { by: 'bassoon', line: `${low('C3')} | G2*2, C3*2! C3*4,`, loud: 0.55 },
             { by: 'tabor', line: 'x . X . x x x . | x . X . x . . .', loud: 0.6, pan: 0.1 },
             { by: 'war', line: '. . X . . . . . | . . X . . . . .', loud: 0.4 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'A bandstand orchestra that leans on the third beat, then the first, then one that isn’t there. His is the only part you could set a watch by, and by the end they have.',
+      band: () => {
+        // Everybody's got their own idea of where it goes, and it's a new one every bar.
+        const LEANS = ["b, . x, . X . x, .", "X . b, . x, . x, .", "b, . x, . x, X . x,", "b, . x, . x, . X ."];
+        const wander = (chords: string) => chords.split(' ').map((chord, i) => comp(chord, LEANS[i % 4] as string, { mid: 'E4', low: 'C3' })).join(' | ');
+        const agreed = (chords: string) => comp(chords, 'b, . X . x, . x, . |', { mid: 'E4', low: 'C3' }).replace(/ \|$/, '');
+        const low = (notes: string) => notes.split(' ').map((note) => `${note}*3, . ${shift(note, -5)}*3, .`).join(' | ');
+        const stamps = 'x . . . X . . . | X . . . x . . . | x . . . . X . . | x . . . . . X .';
+        const A = 'C G C G';
+        const B = 'F C Dm G';
+        const TUNE_LOW = 'C3 G2 C3 G2';
+        const MIDDLE_LOW = 'F2 C3 D3 G2';
+        return {
+          step: 0.222,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'clarinet', line: verse, loud: 1.05, pan: -0.1 },
+            { by: 'sunk', line: wander(A), loud: 0.6, pan: 0.3 },
+            { by: 'tuba', line: low(TUNE_LOW), loud: 0.6, pan: -0.3 },
+            { by: 'frame', line: stamps, loud: 0.55 },
+            { by: 'wood', line: '. . X . . . . .', loud: 0.35, pan: 0.1 },
+          ],
+          body: [
+            { by: 'clarinet', line: `${verse} | ${middle} | ${verse} | ${middle} | ${verse}`, loud: 0.76, pan: -0.1 },
+            { by: 'sunk', line: `${wander(A)} | ${wander(B)} | ${wander(A)} | ${agreed(B)} | ${agreed(A)}`, loud: 0.5, pan: 0.3 },
+            { by: 'harmonium', line: `${rest(32)} | F3+A3+C4*8, | E3+G3+C4*8, | F3+A3+D4*8, | F3+G3+B3*8, | ${rest(32)} | F3+A3+C4*8, | E3+G3+C4*8, | F3+A3+D4*8, | F3+G3+B3*8, | G3+C4*8, | F3+G3+B3*8, | G3+C4*8, | D3+G3+B3*4, E3+G3+C4*4,`, loud: 0.32 },
+            { by: 'tuba', line: low(`${TUNE_LOW} ${MIDDLE_LOW} ${TUNE_LOW} ${MIDDLE_LOW} ${TUNE_LOW}`), loud: 0.5, pan: -0.3 },
+            { by: 'frame', line: `${stamps} | ${stamps} | ${stamps} | ${again('x . X . x . x . |', 8)}`.replace(/ ?\|$/, ''), loud: 0.42 },
+            { by: 'wood', line: '. . X . . . . .', loud: 0.28, pan: 0.1 },
+          ],
+          close: [
+            { by: 'clarinet', line: 'E4*2, F4*2! G4*2, C5*2, | B4*2, D5*2! C5*4,', loud: 1, pan: -0.1 },
+            { by: 'sunk', line: 'C3, . E4+G4+C5! . E4+G4, . E4+G4, . | G2, . F4+G4+B4! . C3+E4+G4*4,', loud: 0.6, pan: 0.3 },
+            { by: 'tuba', line: 'C3*3, . G2*3, . | G2*2, . . C3*4,', loud: 0.6, pan: -0.3 },
+            { by: 'frame', line: 'x . X . x . x . | x . X . x . . .', loud: 0.55 },
+            { by: 'wood', line: '. . X . . . . .', loud: 0.35, pan: 0.1 },
           ],
         };
       },

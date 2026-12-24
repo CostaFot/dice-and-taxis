@@ -4,8 +4,8 @@ A comedy roguelite played inside a taxi app. You've got five appointments, a bit
 no car. A web game for phones, in portrait.
 
 It was called Dice & Taxis until 24 December 2026. The repo, the folder, the Linear project, the
-Railway project and the address still have that name, and so do the keys that saves are kept under.
-Leave the keys alone, because changing them loses everybody's progress.
+Railway project and the address still have that name, and so do the keys in `src/ui/slots.ts` that progress
+is kept under. Changing a key loses whatever's under it, unless you move it the way `moveIn` does.
 
 - [docs/brief.md](docs/brief.md) is the concept, including the city state edition.
 - [docs/decisions.md](docs/decisions.md) is what was settled since, and where the game departs
@@ -38,7 +38,8 @@ For looking at rare things while developing:
 
 - `/?stage=future` starts days in that city without asking, `/?city=aliens,rain` with those conditions,
   and `/?seed=7` repeats a day. `/?chase=1` has the inspector on the first journey, and `&again` is for
-  somebody he's met. `/?unusual` marks a city and puts him in it, as on the days he could come. They apply when a day starts, so finish or forget the current one first.
+  somebody he's met. `/?unusual` marks a city and puts him in it, as on the days he could come. They apply
+  when a day starts, so finish the current one first, or switch to an empty passenger.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
@@ -50,7 +51,7 @@ For looking at rare things while developing:
   picks the days, `&style=1` which bot, and `&size=375x553` the phone.
 - `/gallery.html?only=gossip` is everything the drivers say about each other, in the bubble. `&who=doris,kev`
   picks who's talking, and `&size=360` how wide the phone is. `?only=chat` is everything they say to the player.
-- `/gallery.html?only=editions&stage=normal,future,fantasy` is the two papers in each city, and takes the
+- `/gallery.html?only=editions&stage=normal,future,fantasy,eldritch` is the two papers in each city, and takes the
   same `seed`, `style` and `size`. `?only=journalists` is who writes them.
 
 ## Hosting
@@ -70,7 +71,8 @@ pull request (Costa, 23 December 2026), and by `npm run ship` and never by `git 
   year. The script in `index.html` is for the few seconds when half of the site's new: it gets what's missing
   again and starts over, five times at most.
 - Progress lives in the browser and belongs to the address, so a new address starts everybody from
-  scratch.
+  scratch. Costa wants people to be able to sign in one day and have it kept for them, so `slots.ts` is the
+  only file that knows where it goes.
 
 ## Shipping
 
@@ -104,7 +106,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   - `chase.ts` is when the inspector turns up and whether you lose him, and `markedIn` in `progress.ts`
     is which city he can be in. Once he's caught up he's an encounter like any other, so the rest of him
     is in `src/content/inspector.ts`.
-  - `city.ts` is the three cities and the way from one place to another in them. `streets.ts` turns
+  - `city.ts` is the four cities and the way from one place to another in them. `streets.ts` turns
     a list of named streets into junctions and roads. `trouble.ts` is what an event has done to them:
     what's shut, what's slow and what's near enough to notice. Junctions have numbers, and each city
     has a thousand of its own, so a route says which city it's in.
@@ -141,15 +143,16 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `papers/` has a file for each city, with everything its two papers have ever written, and
   another each in `papers/cast/` for the 35 drivers who came later. `papers/local/` is what they make of
-  whatever only ever happens in Future City or Fantasy City.
+  whatever only ever happens in Future City, Fantasy City or Eldritch City.
   `gossip.ts` is what the drivers say about each other, and what they make of each other. `chat.ts` is what they
   say to the player.
   - `cast/` is the 35 drivers who came later: `town.ts` is people from round here, `legends.ts` champions and
     anybody else who's very fast, and `wonders.ts` the ones who change, make deals or need feeding. Their traits
     are in there too, and so is the encounter each of them has to themselves, in `signatures.ts`. The pictures
     of them are in `src/art/cast/`, in files with the same names, and what they sound like is in `src/sound/cast/`.
-  - `normal/`, `future/` and `fantasy/` have what belongs to one city: its streets and landmarks in
-    `map.ts`, what goes on there in `conditions.ts` and what comes of it in `encounters.ts`. Its
+  - `normal/`, `future/`, `fantasy/` and `eldritch/` have what belongs to one city: its streets and landmarks in
+    `map.ts`, what goes on there in `conditions.ts` and what comes of it in `encounters.ts`. `eldritch/cast.ts` has
+    its own two drivers as well. What can't go in Eldritch City is in [docs/decisions.md](docs/decisions.md). Its
     pictures are in the folder with the same name in `src/art/`, and there's a file with that name in
     `src/sound/` for its sounds and in `src/fx/` for what moves on the map. What Normal City had before
     there were others is still in the files they share. `cities.ts` has their cards and which are open:
@@ -180,7 +183,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     they do, and `ground.ts` is what they draw with. Places are in map units and sizes in pixels.
   - `nearby.ts` is what a bit of the map does when it's tapped. A new city gets the ordinary answers, and its own go in `LOCAL`.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
-  rules change the copy, and saves it to the phone. `Where.tsx` is where you pick a city. `FrontPage.tsx` is the paper and `headline.ts`
+  rules change the copy, and saves it with `slots.ts`, which has a place for each of the three passengers. A
+  passenger is one piece with everything in it, and what's only about the phone (who's playing, the sound) isn't in
+  there. `Passengers.tsx` is the list to pick one from. `Where.tsx` is where you pick a city. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
   `Edition.tsx` is the two papers, and measures itself instead. It comes in a piece of its own with its
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
@@ -230,7 +235,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 
 - **A driver:** who they are, in [docs/cast.md](docs/cast.md), before any of their lines.
   Then an id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
-  `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
+  `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. `says.default` wants four lines
+  or more, because nobody says the same thing twice on a ride until they've run out. They also need a voice and
   a horn in `cast.ts`, a radio station in `tunes.ts` and a theme. They say their lines by themselves.
   (There are a lot of them, so each of those files gets most of its drivers from a `cast/` folder.)
   A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
@@ -321,8 +327,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   [docs/cast.md](docs/cast.md) first. The `motif` belongs to the driver and never changes: the same notes in the
   same order with the same gaps, in whatever key suits the band. What the city does with it is written from
   scratch each time, and never the same parts with the instruments swapped. Normal City is a small band in a
-  room, Future City is machines keeping a straight face, and Fantasy City is a theatre pit that takes itself
-  seriously. Somebody who only works in one city only needs one. The tune has to be in the opening, because
+  room, Future City is machines keeping a straight face, Fantasy City is a theatre pit that takes itself
+  seriously, and Eldritch City is a seaside hotel with the tide in, where nobody's stopped playing. Somebody who only works in one city only needs one. The tune has to be in the opening, because
   you might not be in the car long. It says what they're like, and never where they're from or what they've
   just said. `npm run themes -- <id>` checks it, sets how loud it is, and says whose it's too much like.
 - **Hair, clothes or anything else for the player:** its id in `types.ts`, an entry in `looks.ts` and
@@ -343,7 +349,8 @@ condition with no encounter, a trait nobody has, a headline that doesn't fit, mo
 
 Changing the shape of `Run` or `Save` in a way old ones can't survive needs a new `version`. A
 day that can't be played is dropped. A save that can't be read loses somebody their progress,
-so convert those.
+so convert those if it's cheap. Only Costa and his brother play so far, and Costa says a big change may start
+them from scratch (24 December 2026). Tell them before it goes live.
 
 ## Choices
 

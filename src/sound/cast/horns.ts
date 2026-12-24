@@ -1,5 +1,6 @@
 import type { DriverId } from '../../game/types.ts';
 import { brass, chip, harp, pitch, playLine, timpani } from '../band.ts';
+import { evelynHorn, gloopkinsHorn } from '../eldritch.ts';
 import { about, crunch, hiss, judder, type Kit, knocks, level, mouth, type Points, type Sound, struck, through, tone, up } from '../kit.ts';
 import { bubbles, clang, crowd, ding, engine, hoot, skid, thud, whoosh } from '../props.ts';
 
@@ -408,4 +409,5 @@ export const CAST_HORNS = {
   cardboard, vito, stavros, missBehave, alex, teddy, roxie, tanaka, priya, kenji, singh, jiyoon, influencer, cassandra, mortimer, altitude, snooze, examiner, pablo,
   zip, xandria, maximus, chronos, rex, blur, momentum, voltage, flashstep,
   grit, burst, madoria, hexa, gearshift, overdrive, pompom,
+  evelyn: evelynHorn, shoggoth: gloopkinsHorn,
 } satisfies Partial<Record<DriverId, Sound>>;

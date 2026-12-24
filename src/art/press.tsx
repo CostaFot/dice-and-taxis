@@ -1,5 +1,6 @@
 import { appointment } from '../content/appointments.ts';
 import type { Light } from './backdrops.tsx';
+import { ELDRITCH_PRESS } from './eldritch/press.tsx';
 import { FANTASY_PRESS } from './fantasy/press.tsx';
 import { FUTURE_PRESS } from './future/press.tsx';
 import { INK, Ink, Puff } from './kit.tsx';
@@ -502,6 +503,7 @@ export const PRESS: Record<string, PressArt> = {
   },
   ...FUTURE_PRESS,
   ...FANTASY_PRESS,
+  ...ELDRITCH_PRESS,
 };
 
 /** Everything behind you in the photo. 360 wide and 236 high, like the windscreen. */

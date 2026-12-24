@@ -103,5 +103,35 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A waltz in a hotel ballroom with the tide in, up to the ankle. Nobody’s stopped, and he’s turned up one trouser leg.',
+      band: () => {
+        const waltz = (chords: string) => comp(chords, "b*2' x*2, x*2, |", { mid: 'B3', low: 'E2' });
+        const GARDEN = 'A4*4 C5*2~ | G4*6~ | F4*4 A4*2~ | E4*6~ | D5*4~ C5*2 | B4*4 G#4*2~ | A4*6 | .*6';
+        return {
+          step: 0.246,
+          bar: 6,
+          beat: 2,
+          open: [
+            { by: 'clarinet', line: out, loud: 1.05, pan: -0.15 },
+            { by: 'sunk', line: waltz('E7 Am G7 F').replace(/ \|$/, ''), loud: 0.55, pan: 0.25 },
+            { by: 'tide', line: `x ${rest(11)}`, loud: 0.42, pan: -0.35 },
+          ],
+          body: [
+            { by: 'clarinet', line: `${back} | ${out} | ${rest(48)} | ${out} | ${back}`, loud: 0.8, pan: -0.15 },
+            { by: 'saw', line: `${rest(48)} | ${GARDEN} | ${rest(48)}`, loud: 0.5, pan: 0.15 },
+            { by: 'sunk', line: waltz('Dm Am E7 Am E7 Am G7 F F C Dm Am Bbmaj7 E7 Am E7 E7 Am G7 F Dm Am E7 Am').replace(/ \|$/, ''), loud: 0.45, pan: 0.25 },
+            { by: 'cello', line: `${rest(24)} | ${rest(24)} | F2*6, | C3*6, | D3*6, | A2*6, | Bb2*6, | E2*6, | A2*6, | E2*6, | E4*6, | C4*4, A3*2, | B3*6, | A3*6, | F3*6, | E3*6, | D3*6, | C3*6,`, loud: 0.5, pan: -0.35 },
+            { by: 'tide', line: `x ${rest(11)}`, loud: 0.32, pan: -0.35 },
+            { by: 'drip', line: `. . . . x . | . . . . . .`, loud: 0.3, pan: 0.4 },
+          ],
+          close: [
+            { by: 'clarinet', line: 'B4*2 A4*2 G4 D4 | F4*6 | E4*6', loud: 1, pan: -0.15 },
+            { by: 'sunk', line: `${waltz('G7 F')} A2+E3+A3+C4+E4*6`, loud: 0.55, pan: 0.25 },
+            { by: 'cello', line: 'G2*6, | F2*6, | A2*6,', loud: 0.5, pan: -0.35 },
+          ],
+        };
+      },
+    },
   },
 };

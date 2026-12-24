@@ -127,5 +127,40 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'She’s at the bottom of the page before the clock’s cleared its throat. The tide’s a bar behind, and it’s brought a note from its mother.',
+      band: () => {
+        const items = ITEMS.map((item) => `${item} | ${waiting}`).join(' | ');
+        const late = (notes: string) => notes.split(' ').map((note, i) => (i % 2 ? `${note}*3, . ${note}*3, .` : rest(8))).join(' | ');
+        const low = (notes: string) => notes.split(' ').map((note, i) => (i % 2 ? `${note}*3' . . ${shift(note, 7)}' ${note}' .` : `${note}*2' . . ${shift(note, 7)}*2' . .`)).join(' | ');
+        return {
+          step: 0.236,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'pizz', line: `${agenda} | ${waiting}`, loud: 1.1, pan: 0.1 },
+            { by: 'clarinet', line: `${agenda} | ${waiting}`, loud: 0.62, pan: -0.15 },
+            { by: 'harmonium', line: `${rest(8)} | D3+G3+B3*3, . D3+G3+B3*3, .`, loud: 0.62 },
+            { by: 'bassoon', line: low('G2 G2'), loud: 0.5, pan: -0.3 },
+            { by: 'tide', line: `${rest(8)} | x ${rest(7)}`, loud: 0.55, pan: 0.35 },
+          ],
+          body: [
+            { by: 'pizz', line: `${items} | ${rest(32)} | ${items}`, loud: 0.85, pan: 0.1 },
+            { by: 'clarinet', line: `${items} | E5*3, D5 C5*2, B4*2, | A4*7, . | D5*3, C5 B4*2, A4*2, | G4*7, . | ${items}`, loud: 0.5, pan: -0.15 },
+            { by: 'harmonium', line: `${late('G2 D3+G3+B3 A2 C3+F#3+A3 G2 D3+G3+B3 C3 D3+G3+B3')} | C3+E3+A3*7, . | C3+F#3+A3*7, . | D3+G3+B3*7, . | D3+G3+B3*7, . | ${late('G2 D3+G3+B3 A2 C3+F#3+A3 G2 D3+G3+B3 C3 D3+G3+B3')}`, loud: 0.48 },
+            { by: 'bassoon', line: low('G2 G2 A2 D3 G2 G2 C3 G2 A2 D3 G2 G2 G2 G2 A2 D3 G2 G2 C3 G2'), loud: 0.44, pan: -0.3 },
+            // It's got to the hour. It's not the right one.
+            { by: 'clock', line: '. . x . . . x .', loud: 0.36, pan: -0.45 },
+            { by: 'tide', line: `${rest(8)} | x ${rest(7)}`, loud: 0.36, pan: 0.35 },
+          ],
+          close: [
+            { by: 'pizz', line: `${agenda} | ${waiting}`, loud: 1.1, pan: 0.1 },
+            { by: 'clarinet', line: `${agenda} | ${waiting}`, loud: 0.62, pan: -0.15 },
+            { by: 'harmonium', line: `. . . . C3+F#3+A3*3, . | D3+G3+B3*8,`, loud: 0.65 },
+            { by: 'bassoon', line: "D3*2' . . D2*2' . . | G2*8,", loud: 0.5, pan: -0.3 },
+          ],
+        };
+      },
+    },
   },
 };

@@ -481,4 +481,154 @@ export const LANDMARKS: Record<LandmarkId, () => ReactNode> = {
       <path d="M-30-22v.01M-24-22v.01M26-26v.01M32-26v.01" strokeWidth={3.2} stroke={INK} />
     </Stand>
   ),
+
+  /* Eldritch City */
+
+  foldedHouse: () => (
+    <Stand>
+      <path d="M2 0v-50h28V0z" fill={STONE} />
+      <path d="M-3-49h38L18-72z" fill={R2} />
+      <path d="M-30 0v-26h32V0z" fill={WALL} />
+      {/* The spare room. It came like this. */}
+      <path d="M-34-46h36L-16-22z" fill={R4} />
+      <path d="M-30-46v-24h28v24z" fill={WALL} />
+      <path d="M-21-70v14h9v-14z" fill="var(--maroon)" strokeWidth={2.4} />
+      <path d="M-7-62v6" strokeWidth={3.4} stroke={PANE} />
+      <path d="M-24-8v8M-24-8h9v8" fill={INK} strokeWidth={2.4} />
+      <path d="M30-6h7v-7h-7v-7h7v-7h-7v-7h7v-7h-7" fill="none" strokeWidth={2.6} />
+      <path d="M11-34v7M22-34v7" strokeWidth={4} stroke={PANE} />
+      <path d="M12-12h9v12h-9z" fill="var(--maroon)" strokeWidth={2.4} transform="rotate(90 16.500 -8)" />
+    </Stand>
+  ),
+  department: () => (
+    <Stand>
+      <path d="M-44 0h62v-6h-62z" fill={STONE} />
+      <path d="M-40-6v-44h54v44z" fill={WALL} />
+      <path d="M-45-49h64L-13-74z" fill={R1} />
+      <circle cx={-13} cy={-58} r={5.5} fill={G1} strokeWidth={2.4} />
+      <path d="M-35-8v-39h7v39zM-19-8v-39h7v39zM-3-8v-39h7v39z" fill={STONE} strokeWidth={2.4} />
+      <path d="M-26-10v-14h5v14M-10-10v-14h5v14" fill={INK} strokeWidth={1.8} />
+      {/* The new wing. It opened in the spring. */}
+      <path d="M20-6v-44h24v44z" fill="none" strokeWidth={2.2} strokeDasharray="4 4" />
+      <path d="M28-6v-16h9v16" fill="none" strokeWidth={2.2} strokeDasharray="3 3" />
+      <path d="M22 0h24" strokeWidth={3} />
+      <Queue x={27} n={3} gap={5} />
+    </Stand>
+  ),
+  library: () => (
+    <Stand>
+      <path d="M-40 0v-42h80V0z" fill={WALL} />
+      <path d="M0-38C-14-50-32-50-46-42l6-28c14-6 30-4 40 6 10-10 26-12 40-6l6 28C32-50 14-50 0-38z" fill={R1} />
+      <path d="M0-40c-11-9-25-11-37-7l4-19c12-4 24-2 33 7 9-9 21-11 33-7l4 19c-12-4-26-2-37 7z" fill="#f4ecd2" strokeWidth={2.4} />
+      <path d="M0-40v-20M-28-58c8-2 15 0 21 4M-29-51c8-2 16 0 22 4M28-58c-8-2-15 0-21 4M29-51c-8-2-16 0-22 4" fill="none" strokeWidth={1.8} />
+      <path d="M-32-6v-22a5 5 0 0 1 10 0v22zM22-6v-22a5 5 0 0 1 10 0v22z" fill={PANE} strokeWidth={2.4} />
+      <path d="M-12 0v-20C-12-32 12-32 12-20V0z" fill="var(--maroon)" />
+      <path d="M-15-19L15-5M15-19L-15-5" stroke={G2} strokeWidth={2.8} strokeDasharray="4 2.500" />
+      <circle cy={-12} r={4.2} fill={G2} strokeWidth={2} />
+    </Stand>
+  ),
+  quietTower: () => (
+    <Stand>
+      <path d="M-24 0c6-8 42-8 48 0z" fill={TREE2} />
+      <path d="M-13-1c-1-20 5-38 1-58h24c4 20-1 38 1 58z" fill={WALL} />
+      <path d="M-16-58h32v-7h-32z" fill={STONE} />
+      <path d="M-13-64c-3-12 8-12 13-24 5 12 16 12 13 24z" fill={R3} />
+      <path d="M-4-44v-6c0-6 8-6 8 0v6z" fill={G2} strokeWidth={2.4} />
+      <path d="M-9-28h6M4-18h6M-8-10h5M5-34h4" strokeWidth={2} opacity={0.5} />
+    </Stand>
+  ),
+  lighthouse: () => (
+    <Stand>
+      <path d="M-14-6l4-52h20l4 52z" fill="#f4ecd2" />
+      <path d="M-13-20l1-12h24l1 12zM-11-44l1-10h20l1 10z" fill={R2} strokeWidth={2.4} />
+      <path d="M8-66l34-12v20zM-8-66l-34-9v16z" fill={G2} stroke="none" opacity={0.6} />
+      <path d="M-14-57h28v-4h-28z" fill={STONE} strokeWidth={2.4} />
+      <path d="M-8-60v-12H8v12z" fill={G2} />
+      <path d="M-11-71h22L0-84z" fill={R1} />
+      <path d="M-5-6v-9a5 5 0 0 1 10 0v9z" fill="var(--maroon)" strokeWidth={2.4} />
+      {/* The neighbours have asked it to keep the hedge down. */}
+      <path d="M-42 0v-11c0-5 24-5 24 0V0zM18 0v-11c0-5 24-5 24 0V0z" fill={TREE} />
+      <path d="M-17 0v-9M-11 0v-9M11 0v-9M17 0v-9M-18-6h8M10-6h8" strokeWidth={2.4} />
+    </Stand>
+  ),
+  exchange: () => (
+    <Stand>
+      <path d="M-44 0h88v-7h-88z" fill={STONE} />
+      <path d="M-38-7v-30h76v30z" fill={WALL} />
+      <path d="M-42-36C-42-78 42-78 42-36z" fill={R3} />
+      <path d="M-22-37c0-22 8-30 22-31M22-37c0-22-8-30-22-31M0-37v-31" fill="none" strokeWidth={2.2} />
+      <path d="M-6-67v-8H6v8M0-75v-7" fill={R4} strokeWidth={2.6} />
+      <path d="M-13-7v-16C-13-34 13-34 13-23v16z" fill={INK} />
+      <path d="M-6-14H6l-3-3M6-20H-6l3 3" fill="none" stroke={G1} strokeWidth={2.4} />
+      <path d="M-33-10v-17h13v17zM20-10v-17h13v17z" fill={PANE} strokeWidth={2.4} />
+      <path d="M-36-27h19l3 6h-25zM17-27h19l3 6H14z" fill={R4} strokeWidth={2.4} />
+    </Stand>
+  ),
+  duckPond: () => (
+    <Stand>
+      <ellipse cy={-22} rx={43} ry={22} fill="var(--water)" />
+      <path d="M-30-30h14M8-36h16M-8-10h18" stroke="#fff" strokeWidth={2} opacity={0.6} />
+      {[[-20, -18, 1], [16, -24, -1], [4, -8, 1]].map(([x, y, way]) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(${way} 1)`}>
+          <path d="M-9 0c-2-7 4-8 9-6 0-9 11-10 11-2 0 5-2 5-2 8 0 4-16 5-18 0z" fill="#7fe04a" strokeWidth={2.4} />
+          <path d="M10-9l6 2-6 2z" fill={G2} strokeWidth={1.8} />
+          <path d="M-4-1c1-3 5-3 5 0s-4 2-3 0" fill="none" strokeWidth={1.6} />
+        </g>
+      ))}
+      <path d="M-40 0h22M-37 0v-5M-21 0v-5M-41-6h24M-40-11h22" strokeWidth={2.8} />
+      <path d="M31 0v-17M24-17h15v-10H24z" fill="#f4ecd2" strokeWidth={2.4} />
+      <path d="M27-24h9M27-21h6" strokeWidth={1.6} />
+    </Stand>
+  ),
+  baths: () => (
+    <Stand>
+      <path d="M-42 0v-30h84V0z" fill={WALL} />
+      <path d="M-46-29h92v-6h-92z" fill={STONE} />
+      <path d="M-20-35c0-26 40-26 40 0z" fill={R3} />
+      <path d="M-10-36c1-12 5-18 10-19 5 1 9 7 10 19" fill="none" strokeWidth={2.2} />
+      <path d="M-38-35c0-14 18-14 18 0zM20-35c0-14 18-14 18 0z" fill={R1} />
+      <path d="M-35 0v-15c0-9 15-9 15 0V0z" fill={PANE} strokeWidth={2.4} />
+      <path d="M-7.500 0v-15c0-9 15-9 15 0V0z" fill={PANE} strokeWidth={2.4} />
+      <path d="M20 0v-15c0-9 15-9 15 0V0z" fill={INK} strokeWidth={2.4} />
+      <path d="M20 0v-6c4-3 11 3 15 0v6z" fill="var(--water)" stroke="none" />
+      <path d="M17-14h21" strokeWidth={2.4} />
+      <path d="M22-15h7v10h-7z" fill={G1} strokeWidth={2} />
+      <path d="M-8-64c4-4-3-7 1-12M6-62c4-4-3-7 1-12" stroke="#fff" strokeWidth={2.6} fill="none" opacity={0.8} />
+    </Stand>
+  ),
+  cathedral: () => (
+    <Stand>
+      <g transform="rotate(-4)">
+        <path d="M-30 0v-46h60V0z" fill={WALL} />
+        <path d="M-34-45L0-74l34 29z" fill={R1} />
+        <path d="M-40 0v-58h15V0z" fill={STONE} />
+        <path d="M-43-57h21l-10-25z" fill={R2} />
+        <path d="M25 0v-48h14V0z" fill={STONE} />
+        <path d="M22-47h20L32-68z" fill={R2} />
+        <circle cy={-46} r={10} fill={G3} />
+        <path d="M0-56v20M-10-46h20M-7-53L7-39M7-53L-7-39" strokeWidth={1.8} />
+        <path d="M-11 0v-14C-11-24 0-30 0-30s11 6 11 16V0z" fill={INK} />
+        <path d="M-32-40v9M32-34v8" strokeWidth={4} stroke={PANE} />
+        <path d="M-26-45c4 6-3 9 1 16M20-45c-3 5 3 8 0 13M-38-57c3 4-1 6 1 10" fill="none" stroke={TREE} strokeWidth={3} />
+      </g>
+      <path d="M-46 3c4-9 10-3 15-6s10-3 15 0 10 3 16 0 11-3 16 0 10 0 15 0 11-3 15 6z" fill="var(--water)" />
+      <path d="M-34 0h10M14 0h13" stroke="#fff" strokeWidth={1.8} opacity={0.7} />
+    </Stand>
+  ),
+  pier: () => (
+    <Stand>
+      <path d="M-34 0L-7-62H7L34 0z" fill={R4} />
+      <path d="M-29-10h58M-23-24h46M-17-38h34M-12-50h24" strokeWidth={1.8} />
+      <path d="M-40 0v-40h9V0zM31 0v-40h9V0z" fill={WALL} />
+      <path d="M-44-39h88v-13h-88z" fill={R1} />
+      <Say x={0} y={-42} size={10} fill="#f4ecd2">
+        PIER
+      </Say>
+      <path d="M-22-52v-10h4v10M18-52v-10h4v10M-24-61h48v-6h-48z" fill={STONE} strokeWidth={2.2} />
+      <path d="M-12-67v-6h2v6M10-67v-6h2v6M-13-72h26v-3.500h-26z" fill={WALL} strokeWidth={1.8} />
+      <path d="M-6-75.500v-4M6-75.500v-4M-7-80h14" strokeWidth={1.6} />
+      <circle cx={-35.500} cy={-45.500} r={3} fill={G2} strokeWidth={1.8} />
+      <circle cx={35.500} cy={-45.500} r={3} fill={G2} strokeWidth={1.8} />
+    </Stand>
+  ),
 };

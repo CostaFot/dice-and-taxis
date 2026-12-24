@@ -133,7 +133,8 @@ export interface Trace {
   ways: number[];
 }
 
-export function play(run: Run, style: Style): Trace {
+/** Plays a whole day. `watch` gets a look at it before everything they do. */
+export function play(run: Run, style: Style, watch?: (run: Run) => void): Trace {
   const trace: Trace = {
     seconds: 0,
     bookingSeconds: 0,
@@ -152,6 +153,7 @@ export function play(run: Run, style: Style): Trace {
 
   for (let guard = 0; run.phase !== 'over'; guard++) {
     if (guard > 200_000) throw new Error(`Stuck in ${run.phase}, seed ${run.seed}`);
+    watch?.(run);
     switch (run.phase) {
       case 'brief': {
         // Nobody likes owing anybody, but they'd like to be able to get home.

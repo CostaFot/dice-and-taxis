@@ -116,5 +116,41 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'He’s having his lunch on the sea wall. For the last chord the sea stands up. Then it sits down again, and he’s on the crusts.',
+      band: () => {
+        const strum = (chords: string) => comp(chords, 'b . 2 3 1 . 2 . |', { mid: 'B3', low: 'G2' });
+        // It's got his note on top. The rest of it's from further out.
+        const stands = 'Eb3+Bb3+D4+G4+Bb4';
+        return {
+          step: 0.246,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'oboe', line: `${first} | ${rest(16)} | ${second}`, loud: 1.05, pan: -0.15 },
+            { by: 'nylon', line: `${strum('G G G G D7')} ${rest(8)}`, loud: 0.62, pan: 0.25 },
+            { by: 'organ', line: `${rest(40)} | Eb2+Bb2+Eb3*7, .`, loud: 0.6 },
+            { by: 'women', line: `${rest(40)} | ${stands}*7, .`, loud: 0.72 },
+            { by: 'tide', line: `${rest(36)} X . . . | ${rest(8)}`, loud: 0.8 },
+          ],
+          body: [
+            { by: 'oboe', line: `${first} | ${rest(24)} | ${second} | ${rest(56)} | ${first} | ${rest(8)} | ${second} | ${rest(8)}`, loud: 0.8, pan: -0.15 },
+            { by: 'saw', line: `${rest(56)} | ${first} | ${rest(24)} | B4 C5 D5 B4*2 A4 F#4*2~ | G4*5~ . . . | ${rest(48)}`, loud: 0.45, pan: 0.3 },
+            { by: 'nylon', line: `${strum('G G C G G D7')} ${rest(8)} | ${strum('G Em Am D7 G D7')} ${rest(8)} | ${strum('G G G D7')} ${rest(16)}`, loud: 0.5, pan: 0.25 },
+            { by: 'viol', line: `G2*8, | G2*8, | C3*8, | G2*8, | G2*8, | D2*8, | ${rest(8)} | G2*8, | E2*8, | A2*8, | D2*8, | G2*8, | D2*8, | ${rest(8)} | G2*8, | G2*8, | G2*8, | D2*8, | ${rest(16)}`, loud: 0.5, pan: -0.25 },
+            { by: 'organ', line: `${rest(48)} | Eb2+Bb2+Eb3*7, . | ${rest(48)} | Eb2+Bb2+Eb3*7, . | ${rest(32)} | Eb2+Bb2+Eb3*7, . | G2+D3+B3*7, .`, loud: 0.5 },
+            { by: 'women', line: `${rest(48)} | ${stands}*7, . | ${rest(48)} | ${stands}*7, . | ${rest(32)} | ${stands}*7, . | ${rest(8)}`, loud: 0.62 },
+            { by: 'tide', line: `x ${rest(43)} X . . . | ${rest(8)} | x ${rest(43)} X . . . | ${rest(8)} | x ${rest(27)} X . . . | ${rest(16)}`, loud: 0.62 },
+          ],
+          close: [
+            { by: 'oboe', line: second.replace('G4*5 . . .', 'G4*8'), loud: 1, pan: -0.15 },
+            { by: 'nylon', line: `${strum('D7')} ${rest(8)}`, loud: 0.6, pan: 0.25 },
+            { by: 'organ', line: `${rest(8)} | Eb2+Bb2+Eb3*8,`, loud: 0.62 },
+            { by: 'women', line: `${rest(8)} | ${stands}*8,`, loud: 0.75 },
+            { by: 'tide', line: `. . . . X . . . | ${rest(8)}`, loud: 0.8 },
+          ],
+        };
+      },
+    },
   },
 };

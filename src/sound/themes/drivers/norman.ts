@@ -98,5 +98,34 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A piano in a cellar with its lid shut, going round one note. Something bright comes down the stairs with a lamp, and the piano keeps very still until it’s gone back up.',
+      band: () => {
+        const drops = 'x . . x . . x .';
+        return {
+          step: 0.228,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'sunk', line: `${round} | ${wider}`, loud: 1.1, pan: -0.1 },
+            { by: 'cello', line: `${rest(16)} | C#3*8, | C#3*6, . .`, loud: 0.5, pan: 0.2 },
+            { by: 'drip', line: drops, loud: 0.42, pan: 0.3 },
+          ],
+          body: [
+            { by: 'sunk', line: `${round} | ${wider} | ${rest(16)} | ${round} | ${wider} | ${rest(8)} | ${round} | ${shift(round, 1)} | ${shift(wider, 1)} | ${rest(16)} | ${round} | ${wider}`, loud: 0.9, pan: -0.1 },
+            { by: 'cello', line: `${rest(16)} | C#3*8, | C#3*6, . . | ${rest(16)} | C#3*8, | C#3*6, . . | C#3*8, | C#3*6, . . | ${rest(8)} | ${rest(16)} | D3*8, | D3*6, . . | D3*8, | D3*6, . . | ${rest(16)} | C#3*8, | C#3*6, . . | C#3*8, | C#3*6, . .`, loud: 0.42, pan: 0.2 },
+            { by: 'celesta', line: `${rest(32)} | F#5*2 A5*2 D6*2 C#6 B5 | A5*2 F#5*2 D5*3 . | ${rest(32)} | A5 B5 A5 F#5 D5*3 . | ${rest(48)} | A5*2 B5*2 F#5*2 G5 E5 | D5 E5 F#5 E5 D5*3 . | ${rest(32)}`, loud: 0.62, pan: -0.35 },
+            { by: 'harmonium', line: `${rest(32)} | D4+F#4+A4*8, | D4+F#4+A4*7, . | ${rest(32)} | D4+F#4+A4*7, . | ${rest(48)} | D4+F#4+B4*8, | D4+F#4+A4*7, . | ${rest(32)}`, loud: 0.34, pan: 0.35 },
+            { by: 'drip', line: drops, loud: 0.34, pan: 0.3 },
+            { by: 'buoy', line: `${rest(96)} | . . . . . Eb4*3, | ${rest(24)} | . . . . . C#4*3, | ${rest(48)}`, loud: 0.3, pan: 0.45 },
+          ],
+          close: [
+            { by: 'sunk', line: "C#3' Eb3' . C#3' E3*2 Eb3' C3' | C#3*2 . Eb3' C#3*4", loud: 1.05, pan: -0.1 },
+            { by: 'cello', line: 'C#3*8, | C#3*8,', loud: 0.5, pan: 0.2 },
+            { by: 'drip', line: `${drops} | x . . x . . . .`, loud: 0.42, pan: 0.3 },
+          ],
+        };
+      },
+    },
   },
 };

@@ -105,5 +105,42 @@ export const theme: Theme = {
         ],
       }),
     },
+    eldritch: {
+      how: 'A supper club below the waterline, with lovely manners. On the cold note they all look round at the porthole, and it’s already looked away.',
+      band: () => {
+        const on = 'Bb4 D5*2 C5 Bb4 G4*2 A4 | A4*3 G4 F4*2 . .';
+        const bridge = 'D5*3 F5 D5*2 C5 Bb4 | B4*3 D5 F5*2 D5 B4 | C5*3 A4 F#4*2 A4 C5 | Bb4*3 A4 G4*3 .';
+        const room = (chords: string) => comp(chords, "b' . x*2,", { mid: 'A3', low: 'F2', size: 3 });
+        const COLD = 'Db3+F3+Ab3*3, . E3+Bb3+C4*2, F3+A3+C4*2,';
+        const verse = `${room('F Dm7')} | ${COLD} | ${room('Gm7 C7')} | ${room('F C7')}`;
+        return {
+          step: 0.302,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'muted', line: manners, loud: 0.95, pan: -0.15 },
+            { by: 'sunk', line: `${room('F Dm7')} | ${COLD}`, loud: 0.6, pan: 0.3 },
+            { by: 'viol', line: 'F2*4 D3*4 | Db3*3 . C3*2 F2*2', loud: 0.65 },
+            { by: 'glassy', line: `${rest(8)} | Ab4+Db5*3, ${rest(5)}`, loud: 0.5 },
+            { by: 'swish', line: '. . x . . . x . | . . . . . . x .', loud: 0.4, pan: 0.15 },
+          ],
+          body: [
+            { by: 'muted', line: `${manners} | ${on} | ${rest(32)} | ${bridge} | Ab4*7, . | ${rest(8)} | ${manners}`, loud: 0.76, pan: -0.15 },
+            { by: 'bassClarinet', line: `${rest(32)} | ${shift(manners, -12)} | ${shift(on, -12)} | ${rest(32)} | ${rest(16)} | ${rest(16)}`, loud: 0.7, pan: 0.1 },
+            { by: 'sunk', line: `${verse} | ${verse} | ${room('Bb6 Bb6 G7 G7 D7 D7 Gm7 C7')} | Db3+F3+Ab3*7, . | ${rest(8)} | ${room('F Dm7')} | ${COLD}`, loud: 0.48, pan: 0.3 },
+            { by: 'viol', line: 'F2*4 D3*4 | Db3*3 . C3*2 F2*2 | G2*4 C3*4 | F2*4 C3*4 | F2*4 D3*4 | Db3*3 . C3*2 F2*2 | G2*4 C3*4 | F2*4 C3*4 | Bb2*4 F2*4 | G2*4 D3*4 | D3*4 A2*4 | G2*4 C3*4 | Db3*7 . | . . . . . . . . | F2*4 D3*4 | Db3*3 . C3*2 F2*2', loud: 0.55 },
+            { by: 'glassy', line: `${rest(8)} | Ab4+Db5*3, ${rest(5)} | ${rest(16)} | ${rest(8)} | Ab4+Db5*3, ${rest(5)} | ${rest(16)} | ${rest(32)} | Ab4+Db5+F5*7, . | ${rest(8)} | ${rest(8)} | Ab4+Db5*3, ${rest(5)}`, loud: 0.42 },
+            { by: 'drip', line: `${rest(96)} | . . . . x . . . | x . . . . . x . | ${rest(16)}`, loud: 0.5, pan: 0.45 },
+            { by: 'swish', line: `. . x . . . x . | . . . . . . x . | . . x . . . x . | . . x . . . x . | . . x . . . x . | . . . . . . x . | . . x . . . x . | . . x . . . x . | ${again('. . x . . . x . |', 4)} ${rest(16)} | . . x . . . x . | . . . . . . x .`, loud: 0.32, pan: 0.15 },
+          ],
+          close: [
+            { by: 'muted', line: 'Ab4*3, G4 A4 C5 F4*2 | F4*8', loud: 0.95, pan: -0.15 },
+            { by: 'sunk', line: `${COLD} | F2+C3+F3+A3+C4*8`, loud: 0.6, pan: 0.3 },
+            { by: 'viol', line: 'Db3*3 . C3*2 C3*2 | F2*8', loud: 0.65 },
+            { by: 'glassy', line: `Ab4+Db5*3, ${rest(5)} | ${rest(8)}`, loud: 0.5 },
+          ],
+        };
+      },
+    },
   },
 };

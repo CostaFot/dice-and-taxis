@@ -222,6 +222,16 @@ const LOCAL_SAYINGS: Partial<Record<DriverId, readonly string[]>> = {
     'A noble journey deserves a noble tip.',
     'I shall smite the parking meter. After the fare.',
   ],
+  evelyn: [
+    'I’ll be somebody else by the time we get there. I’ve filled in the form.',
+    'There are two of us on this licence, and neither will do it for that.',
+    'I share a desk with myself. One of us leaves it damp.',
+  ],
+  shoggoth: [
+    'Somebody told me to step on it. I never found out what it was. It’s flat now.',
+    'I’ve made a new friend today. It’s you. I was going to tell you later.',
+    'I helped! Did you see which bit was me?',
+  ],
 };
 
 /** Every number in one of these that somebody would want to be told, without its sign. */
@@ -271,12 +281,12 @@ describe('what they’re known for saying', () => {
     expect(d.quote).toBe(first);
     expect(d.farewell).toBe(third);
     const asked = (POWERS[d.id]?.moves ?? []).map((move) => MOVES[move].says);
-    expect([...Object.values(d.says), ...d.good, ...d.bad, ...asked]).toContain(second);
+    expect([...Object.values(d.says).flat(), ...d.good, ...d.bad, ...asked]).toContain(second);
   });
 
   it('is still what the locals say', () => {
     for (const d of DRIVERS.filter(({ city }) => city)) {
-      const said = [d.quote, ...d.accept, ...d.reject, ...d.idle, ...Object.values(d.says), ...d.good, ...d.bad, d.farewell];
+      const said = [d.quote, ...d.accept, ...d.reject, ...d.idle, ...Object.values(d.says).flat(), ...d.good, ...d.bad, d.farewell];
       expect(LOCAL_SAYINGS[d.id], d.name).toHaveLength(3);
       for (const line of LOCAL_SAYINGS[d.id] ?? []) expect(said, d.name).toContain(line);
     }

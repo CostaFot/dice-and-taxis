@@ -58,6 +58,14 @@ const bursts = {
   shopper: [{ bit: 'shopper', n: 1, colors: ['pink', 'teal', 'violet'], size: [26, 26], life: [0.6, 0.6], speed: [130, 130], arc: 0, pull: 460 }],
   suit: [{ bit: 'suit', n: 1, colors: ['steel', 'blue'], size: [26, 26], life: [0.6, 0.6], speed: [130, 130], arc: 0, pull: 460 }],
   townie: [{ bit: 'townie', n: 1, colors: ['orange', 'teal', 'violet'], size: [26, 26], life: [0.6, 0.6], speed: [130, 130], arc: 0, pull: 460 }],
+  /** Somebody who lives down there. They thought that you'd knocked. */
+  lowTider: [
+    { bit: 'swimmer', n: 1, colors: ['orange', 'violet', 'go'], size: [27, 27], life: [0.8, 0.8], speed: [130, 130], arc: 0, pull: 340 },
+    { bit: 'dot', n: 4, colors: ['sky', 'cream'], size: [5, 8], life: [0.3, 0.5], speed: [80, 150], arc: 110, pull: 620 },
+  ],
+  robed: [{ bit: 'robed', n: 1, colors: ['violet', 'teal'], size: [27, 27], life: [0.6, 0.6], speed: [130, 130], arc: 0, pull: 460 }],
+  /** Nobody's behind it. It only wanted to know who that was. */
+  door: [{ bit: 'door', n: 1, colors: ['teal', 'flame', 'blue', 'violet'], size: [27, 27], life: [0.6, 0.6], speed: [130, 130], arc: 0, pull: 460 }],
 
   /* Bursts */
 

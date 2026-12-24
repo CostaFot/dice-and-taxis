@@ -29,7 +29,12 @@ export const WONDERS: readonly Driver[] = [
       'I saw the end of the world once. There was parking.',
     ],
     says: {
-      default: 'The road has taken everything from me. Except the fare.',
+      default: [
+        'The road has taken everything from me. Except the fare.',
+        'It’s always something. It’s usually bigger.',
+        'Stay in the car. One of us should.',
+        'I’ve slept through worse. Standing up.',
+      ],
       traffic: 'I’ve sat out longer sieges.',
       conflict: 'Look at me. Now think about your evening.',
       animal: 'Hello, small one.',
@@ -68,7 +73,12 @@ export const WONDERS: readonly Driver[] = [
       'I trained on a mountain for a year. Wrong mountain.',
     ],
     says: {
-      default: 'I need five minutes. I’m changing flavour… and eating.',
+      default: [
+        'I need five minutes. I’m changing flavour… and eating.',
+        'Stand back! I’m going to frown at it!',
+        'I’ve trained for this! Well, I’ve trained.',
+        'Is it strong? It looks strong. I like it already!',
+      ],
       errand: 'Is there food? I can feel food.',
       conflict: 'I can sense an energy. It’s mostly crisps.',
       mechanical: 'I’ll lift it. Which end’s the heavy end?',
@@ -107,7 +117,12 @@ export const WONDERS: readonly Driver[] = [
       'I wished for a pony once. I don’t say that word now.',
     ],
     says: {
-      default: 'It’s all right. We can still do this the ordinary way.',
+      default: [
+        'It’s all right. We can still do this the ordinary way.',
+        'Don’t say you wish. Say you’d quite like.',
+        'I’m smiling, so everything’s fine. Can you see me smiling?',
+        'This isn’t one of mine. Mine always knock.',
+      ],
       medical: 'I could mend it. Please don’t ask me to mend it.',
       crowd: 'They’re all smiling. Are they supposed to be?',
       animal: 'Don’t let it see my reflection.',
@@ -145,7 +160,12 @@ export const WONDERS: readonly Driver[] = [
       'Admire the ears. Take your time. I’ve got for ever.',
     ],
     says: {
-      default: 'I am an ancient cosmic entity. Now please rub my ears.',
+      default: [
+        'I am an ancient cosmic entity. Now please rub my ears.',
+        'I foresaw this. I was washing at the time.',
+        'Shall I devour it? I’ve had a big lunch. You choose.',
+        'Mortals. You leave them alone for one ice age.',
+      ],
       animal: 'I outrank it.',
       conflict: 'I’ll do the eyes at him. Nobody’s ever survived the eyes.',
       police: 'Officer. Have you ever met anything this soft?',
@@ -184,7 +204,12 @@ export const WONDERS: readonly Driver[] = [
       'The seat belt’s a hug. A professional one.',
     ],
     says: {
-      default: 'Passenger safety is my primary directive. Complimentary snacks are secondary.',
+      default: [
+        'Passenger safety is my primary directive. Complimentary snacks are secondary.',
+        'Please don’t be alarmed. I’ve read the leaflet. I wrote it.',
+        'This is covered in section four. Section four is mostly hope.',
+        'Nobody’s to be brave until I’ve done a risk assessment.',
+      ],
       conflict: 'Sir, I’m two tonnes of patience.',
       mechanical: 'Excuse me. I need to have a word with my own knee.',
       police: 'Officer! What an honour. Please, inspect me.',
@@ -223,7 +248,12 @@ export const WONDERS: readonly Driver[] = [
       'I salute the traffic wardens. They never salute back.',
     ],
     says: {
-      default: 'Deploying the emergency parking protocol!',
+      default: [
+        'Deploying the emergency parking protocol!',
+        'Full stop. Raise the… we haven’t got one. Raise the window.',
+        'Enemy ahead. Or neighbours. Get me a closer look.',
+        'Report. I can see it perfectly well. I just like being told.',
+      ],
       conflict: 'He looks small from here. He’d have looked smaller from up there.',
       mechanical: 'Damage report. Thank you. I was happier not knowing.',
       crowd: 'Civilians. Smile, and keep them off the red button.',
@@ -262,7 +292,12 @@ export const WONDERS: readonly Driver[] = [
       'The moon’s a cake. Dollop has seen the crumbs.',
     ],
     says: {
-      default: 'Small car. Big destiny. Bigger tummy.',
+      default: [
+        'Small car. Big destiny. Bigger tummy.',
+        'Ooh! What’s that? Is it for Dollop?',
+        'Dollop will help! Dollop helped once! Nobody talks about it!',
+        'Dollop isn’t scared. Dollop’s just chewing quickly.',
+      ],
       errand: 'Shop! Shop! Shop!',
       animal: 'Friend! Or lunch! No. Friend.',
       police: 'Dollop will be cute now. Watch.',

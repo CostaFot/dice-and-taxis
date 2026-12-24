@@ -1,7 +1,8 @@
 import { brass, pitch, tuba } from './band.ts';
+import { foghorn } from './eldritch.ts';
 import { stamp } from './future.ts';
 import { about, hiss, type Kit, knocks, type Sound, struck, tone } from './kit.ts';
-import { clang, ding, door, engine, thud, whoosh } from './props.ts';
+import { bubbles, clang, ding, door, engine, thud, whoosh } from './props.ts';
 
 /**
  * Inspector Yesterday. You always hear the same thing first, which is his clockwork: tick, tock, tock, tick. The
@@ -71,4 +72,16 @@ const inspectorDragon: Sound = (k, t) => {
   return 2.35;
 };
 
-export const INSPECTOR_SOUNDS = { inspectorCabinet, inspectorOffice, inspectorDragon };
+/** It finds you, once, politely. Then a foghorn with a hand over it, and the hatch. */
+const inspectorSuit: Sound = (k, t) => {
+  clockwork(k, t);
+  for (const to of [k.out, k.hall]) tone(k, t + 0.62, { wave: [1, 0.12], hz: [[0, 1480], [0.5, 1440]], vol: [[0.006, 0.4], [0.6, 0]], to });
+  bubbles(k, t + 0.75, 9, 0.7, 0.5, 300);
+  foghorn(k, t + 0.95, 131, 0.5, 0.75);
+  clang(k, t + 1.56, 210, 0.45, 0.45);
+  door(k, t + 1.57, 0.7);
+  stamp(k, t + 1.98, 1);
+  return 2.3;
+};
+
+export const INSPECTOR_SOUNDS = { inspectorCabinet, inspectorOffice, inspectorDragon, inspectorSuit };

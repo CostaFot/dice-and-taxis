@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { andThen, again, comp, rest, shift, slow } from '../write.ts';
+import { again, andThen, comp, rest, shift, slow } from '../write.ts';
 
 /** Everything he's got, all at once. Then somebody walks in. */
 const swagger = "E4'! E4' G4 . B4'! E5'! D5 B4' | Bb4'! E4'! . . . . . .";
@@ -165,6 +165,42 @@ export const theme: Theme = {
             { by: 'tabor', line: drums(), loud: 0.55, pan: 0.15 },
             { by: 'hums', line: `${rest(12)} A4*2, C5*2,`, loud: 0.95 },
             { by: 'lute', line: `${rest(12)} F3+C4*2, F3+A3+C4*2,`, loud: 0.65, pan: -0.3 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'He’s found a foghorn and he’s leaning on it. The polite notes are a bell, a long way out, and everything on the water goes quiet to let it past.',
+      band: () => {
+        const deep = (line: string) => shift(line, -24);
+        const swell = 'X . . x X . . . | X X . . . . . .';
+        const LEANING = 'E3+B3*7 . | E3+B3*2 . . . . . .';
+        return {
+          step: 0.236,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'tuba', line: deep(swagger), loud: 1.05, pan: -0.2 },
+            { by: 'horn', line: shift(swagger, -12), loud: 0.85, pan: 0.2 },
+            { by: 'harmonium', line: LEANING, loud: 0.42 },
+            { by: 'frame', line: swell, loud: 0.6 },
+            { by: 'buoy', line: manners, loud: 0.95, pan: 0.3 },
+          ],
+          body: [
+            { by: 'tuba', line: `${deep(swagger)} | ${deep(shift(swagger, 5))} | ${deep(swagger)} | ${rest(16)} | ${deep(swagger)} | ${rest(64)}`, loud: 0.8, pan: -0.2 },
+            { by: 'horn', line: `${shift(swagger, -12)} | ${shift(swagger, -7)} | ${shift(swagger, -12)} | ${rest(16)} | ${shift(swagger, -12)} | ${rest(56)} | ${shift(burst, -12)}`, loud: 0.68, pan: 0.2 },
+            { by: 'buoy', line: `${manners} | ${manners} | ${manners} | ${hers} | ${manners} | ${pleased}`, loud: 0.72, pan: 0.3 },
+            { by: 'oboe', line: `${rest(80)} | ${behaving}`, loud: 0.62, pan: -0.1 },
+            { by: 'harmonium', line: `${LEANING} | ${shift(LEANING, 5)} | ${LEANING} | F3+A3+C4*8, | E3+Bb3+C4*7, . | ${LEANING} | ${comp(CAREFUL, 'x*7, . |', { mid: 'A3', size: 3 })} E3+B3*8`, loud: 0.38 },
+            { by: 'frame', line: `${again(`${swell} |`, 3)} ${rest(16)} | ${swell} | ${rest(56)} | X . X X . X X X`, loud: 0.46 },
+            { by: 'tide', line: `${rest(48)} | x ${rest(15)} | ${rest(16)} | ${again(`x ${rest(15)} |`, 4)}`.replace(/ ?\|$/, ''), loud: 0.34, pan: -0.4 },
+          ],
+          close: [
+            { by: 'tuba', line: deep(swagger), loud: 1, pan: -0.2 },
+            { by: 'horn', line: shift(swagger, -12), loud: 0.8, pan: 0.2 },
+            { by: 'harmonium', line: LEANING, loud: 0.42 },
+            { by: 'frame', line: swell, loud: 0.55 },
+            { by: 'buoy', line: `${rest(12)} A4*2, C5*2,`, loud: 1, pan: 0.3 },
           ],
         };
       },

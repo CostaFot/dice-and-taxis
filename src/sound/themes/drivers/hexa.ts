@@ -128,5 +128,35 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'The organ in the chapel at low water, and something tiny sitting on the top key. Then the tide comes in and the organ has to stop, and you find out which of them was playing it.',
+      band: () => {
+        const by = -1;
+        const feet = (line: string) => long2(line).replace('C2+C3', 'C3');
+        return {
+          step: 0.205,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'celesta', line: shift(O, by + 12), loud: 0.85, wet: 0.5 },
+            { by: 'organ', line: shift(O, by), loud: 0.6, wet: 0.9 },
+            { by: 'viol', line: shift(feet(FEET), by), loud: 0.5 },
+          ],
+          body: [
+            { by: 'celesta', line: shift(`${F} | ${rubbed(HOME)} | ${O} | ${F}`, by + 12), loud: 0.7, wet: 0.45 },
+            { by: 'organ', line: shift(`${F} | ${rest(40)} | ${O} | ${F}`, by), loud: 0.48, wet: 0.9 },
+            { by: 'harmonium', line: shift(`${rest(64)} | ${H} | ${rest(96)}`, by), loud: 0.36, wet: 0.6 },
+            { by: 'viol', line: shift(`${feet(FAR_FEET)} | ${feet(HOME_FEET)} | ${feet(FEET)} | ${feet(FAR_FEET)}`, by), loud: 0.44 },
+            { by: 'tide', line: `${rest(60)} x ${rest(39)} x ${rest(99)}`, loud: 0.5 },
+            { by: 'buoy', line: shift(`${rest(96)} | G4*8, | ${rest(32)} | ${rest(64)}`, by), loud: 0.4, pan: 0.4 },
+          ],
+          close: [
+            { by: 'celesta', line: shift('F4+Ab4+Db5*4 F4+Ab4+C5*2 F4+Bb4*2 | D4+G4+B4*6 . . | C4+E4+G4+C5*8', by + 12), loud: 0.85, wet: 0.5 },
+            { by: 'organ', line: shift('F4+Ab4+Db5*4 F4+Ab4+C5*2 F4+Bb4*2 | D4+G4+B4*6 . . | C4+E4+G4+C5*8', by), loud: 0.6, wet: 0.9 },
+            { by: 'viol', line: shift('Db3*4 F2*2 Bb2*2 | G2*6 . . | C3*8', by), loud: 0.5 },
+          ],
+        };
+      },
+    },
   },
 };

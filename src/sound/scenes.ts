@@ -1,6 +1,7 @@
 import type { SceneId } from '../game/types.ts';
 import { clap, harp, kazoo, kick, organ, pitch, pizzicato, playLine, snare, tuba } from './band.ts';
 import { about, crunch, hiss, judder, type Kit, knocks, mouth, type Points, type Sound, struck, through, tone, up, volume, type Wave } from './kit.ts';
+import { ELDRITCH_SOUNDS } from './eldritch.ts';
 import { FANTASY_SOUNDS } from './fantasy.ts';
 import { FUTURE_SOUNDS } from './future.ts';
 import { INSPECTOR_SOUNDS } from './inspector.ts';
@@ -432,5 +433,6 @@ export const SCENE_SOUNDS: Partial<Record<SceneId, Sound>> = {
   ...NORMAL_SOUNDS,
   ...FUTURE_SOUNDS,
   ...FANTASY_SOUNDS,
+  ...ELDRITCH_SOUNDS,
   ...INSPECTOR_SOUNDS,
 };

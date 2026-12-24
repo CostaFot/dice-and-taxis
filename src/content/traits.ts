@@ -1,5 +1,6 @@
 import type { Trait, TraitId } from '../game/types.ts';
 import { CAST_TRAITS } from './cast/traits.ts';
+import { ELDRITCH_TRAITS } from './eldritch/cast.ts';
 
 /**
  * Traits do the interesting work: some change the dice, some change which encounters turn up,
@@ -272,6 +273,8 @@ const list: Trait[] = [
     mods: { route: -2, opportunity: -2 },
     saves: { text: 'Sir Pouncealot takes it on the shield. He tells the shield that it was very brave.', news: 'Shield “very brave”, says knight' },
   },
+
+  ...ELDRITCH_TRAITS,
 
   // Talents, which take a lot of journeys to come out. No better than anybody else's traits, and no worse.
   {

@@ -22,7 +22,7 @@ export const FUTURE_APPOINTMENTS: readonly Appointment[] = [
     place: 'Test Track B',
     at: [410, 990],
     blurb: 'The car’s taking it. You’re the pedestrian.',
-    onTime: 'It missed you. It passed. It’s offered to do your birthday.',
+    onTime: 'The car missed you, so it passed. It’s offered to come to your birthday.',
     late: 'It had nobody to miss. It failed. It’s written to you about it.',
     press: { section: 'Motoring', onTime: 'Car passes test by missing passenger', late: 'Car fails test, had nobody to miss', shows: 'The car' },
   },
@@ -131,7 +131,7 @@ export const FUTURE_APPOINTMENTS: readonly Appointment[] = [
     at: [1150, 350],
     blurb: 'You’re the guide. You’ve been asked not to say how much is left.',
     onTime: 'You said it was “about a bath”. They thought you meant the shape.',
-    late: 'Somebody asked how much is left. Nobody was there not to tell them.',
+    late: 'Somebody asked how much water’s left. You weren’t there to change the subject.',
     press: { section: 'Travel', onTime: 'Reservoir is about a bath, says guide', late: 'Tourists find out how much is left', shows: 'What’s left' },
   },
   {

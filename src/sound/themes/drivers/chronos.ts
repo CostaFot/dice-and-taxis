@@ -120,5 +120,41 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'The end of a tune, coming up the steps out of the sea. It gets to the top, has a look round, and it’s at the bottom with its shoes wet.',
+      band: () => {
+        const sway = (rhythm: string, more = {}) => comp(ROUND, rhythm, { mid: 'E4', low: 'C2', ...more }).replace(/ \|$/, '');
+        const reeds = sway('x*6, |', { mid: 'G3' });
+        return {
+          step: 0.21,
+          bar: 6,
+          beat: 3,
+          open: [
+            { by: 'celesta', line: `${cell} | ${shift(cell, 3)}`, loud: 1.05, pan: -0.15 },
+            { by: 'harmonium', line: 'C3+G3+E4*6, | Bb2+F3+D4*6, | Eb3+Bb3+G4*6, | Db3+Ab3+F4*6,', loud: 0.5, pan: 0.15 },
+            { by: 'clock', line: 'x . . x . .', loud: 0.5, pan: 0.4 },
+            { by: 'tide', line: `x ${rest(23)}`, loud: 0.45, pan: -0.35 },
+          ],
+          body: [
+            { by: 'celesta', line: `${round((up) => shift(cell, up))} | ${round((up) => `${shift('E5*3 C5*3', up)} | ${rest(6)}`)} | ${round((up) => shift(cell, up))} | ${round((up) => `${shift('C5*6', up)} | ${rest(6)}`)} | ${round((up) => shift(cell, up))}`, loud: 0.7, pan: -0.15 },
+            { by: 'clarinet', line: `${rest(48)} | ${round((up) => shift('F5^E5 D5 C5*4 | D5 F5 Ab5 Bb5 Ab5 F5', up))} | ${rest(48)} | ${round((up, i) => (i % 2 ? rest(12) : shift(cell, up)))} | ${rest(48)}`, loud: 0.62, pan: 0.25 },
+            // It's already up there, waiting for itself.
+            { by: 'saw', line: `${rest(144)} | ${round((up, i) => (i % 2 ? shift(cell, up) : rest(12)))} | ${round((up) => shift('E5*6 | F5*6~', up > 0 ? up - 12 : up))}`, loud: 0.42, pan: 0.05 },
+            { by: 'harmonium', line: again(`${reeds} |`, 5).replace(/ \|$/, ''), loud: 0.36, pan: 0.15 },
+            { by: 'sunk', line: `${rest(96)} | ${sway('b 1 2 3 2 1 |', { low: 'C3' })} | ${sway('b 1 2 3 2 1 |', { low: 'C3' })} | ${rest(48)}`, loud: 0.45, pan: 0.4 },
+            { by: 'viol', line: again(`${sway('b*3 f*3 |')} |`, 5).replace(/ \|$/, ''), loud: 0.52 },
+            { by: 'clock', line: 'x . . x . .', loud: 0.36, pan: 0.4 },
+            { by: 'tide', line: `x ${rest(47)}`, loud: 0.36, pan: -0.35 },
+          ],
+          close: [
+            { by: 'celesta', line: `${ends} | B4 D5 F5 G5 F5 D5 | C5+E5*6`, loud: 1, pan: -0.15 },
+            { by: 'clarinet', line: 'G5 F5 E5*4 | D5 F5 G5 B5 G5 F5 | E5*6', loud: 0.55, pan: 0.25 },
+            { by: 'harmonium', line: 'C3+G3+E4*6, | B2+G3+D4+F4*6, | C3+G3+E4*6,', loud: 0.5, pan: 0.15 },
+            { by: 'viol', line: 'C3*3 G2*3 | G2*6 | C2*6', loud: 0.55 },
+            { by: 'clock', line: 'x . . x . . | x . . x . . | x . . . . .', loud: 0.5, pan: 0.4 },
+          ],
+        };
+      },
+    },
   },
 };

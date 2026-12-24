@@ -81,5 +81,31 @@ export const theme: Theme = {
         ],
       }),
     },
+    eldritch: {
+      how: 'He breathes in and the tide comes in. He breathes out and the tide goes out. The harbour office has asked if he could try sleeping on his side.',
+      band: () => ({
+        step: 0.27,
+        bar: 16,
+        beat: 4,
+        open: [
+          { by: 'bassoon', line: `${breath} .*4 | ${rest(16)}`, loud: 0.95 },
+          { by: 'sunk', line: `. . . C3+G3*13 | ${rest(16)}`, loud: 0.6, pan: 0.3 },
+          { by: 'tide', line: `x ${rest(15)}`, loud: 0.62, pan: -0.2 },
+        ],
+        body: [
+          { by: 'bassoon', line: `${breath} .*4 | ${rest(16)} | ${rest(32)} | D4*3 F3*9 .*4 | ${rest(16)} | E4*12, .*4 | . . . . . . . . G3*8 | ${rest(16)} | ${breath} .*4 | ${rest(16)}`, loud: 0.88 },
+          // It's had a go without him.
+          { by: 'saw', line: `${rest(32)} | E5*3 G4*8~ .*5 | ${rest(16)} | ${rest(112)}`, loud: 0.42, pan: -0.3 },
+          { by: 'sunk', line: `. . . C3+G3*13 | ${rest(16)} | . . . A2+E3*13 | ${rest(16)} | . . . Bb2+F3*13 | ${rest(16)} | ${rest(16)} | . . . . . . . . C3+G3*8 | ${rest(16)} | . . . F2+C3*13 | ${rest(16)}`, loud: 0.52, pan: 0.3 },
+          { by: 'tide', line: `x ${rest(31)} | x ${rest(31)} | x ${rest(31)} | x ${rest(23)} x ${rest(23)} | x ${rest(31)}`, loud: 0.5, pan: -0.2 },
+          { by: 'buoy', line: `${rest(20)} G4*12, | ${rest(144)}`, loud: 0.28, pan: 0.5 },
+        ],
+        close: [
+          { by: 'bassoon', line: 'E4*3 G3*13', loud: 0.95 },
+          { by: 'sunk', line: '. . . C3+G3*13', loud: 0.6, pan: 0.3 },
+          { by: 'tide', line: `x ${rest(15)}`, loud: 0.62, pan: -0.2 },
+        ],
+      }),
+    },
   },
 };

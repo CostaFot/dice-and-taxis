@@ -126,5 +126,42 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A cello on a barge, going up the estuary dead straight in its good coat. There’s a clarinet keeping level with it on the bank, and there’s nobody about, so it’s skipping.',
+      band: () => {
+        const by = (line: string) => shift(line, -3);
+        const still = (chords: string) => by(comp(chords, 'x*7, . |', { mid: 'B3', size: 3 }));
+        const foot = (chords: string) => by(comp(chords, "b*2, . . . . 1' 2' |", { mid: 'D4', low: 'D3' }));
+        const bank = (chords: string) => by(comp(chords, "b*2' . 3' f*2' . 3' |", { mid: 'F4', low: 'F2' }));
+        const toll = by('A4*16,');
+        return {
+          step: 0.232,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'cello', line: by(PROCESSION), loud: 1.05, pan: -0.1 },
+            { by: 'harmonium', line: still('Dm Asus4 F/A D').replace(/ \|$/, ''), loud: 0.52, pan: 0.15 },
+            { by: 'sunk', line: foot('Dm A7 F D').replace(/ \|$/, ''), loud: 0.62, pan: 0.35 },
+            { by: 'buoy', line: `${toll} | ${toll}`, loud: 0.4, pan: -0.45 },
+            { by: 'tide', line: `x ${rest(31)}`, loud: 0.36, pan: 0.2 },
+          ],
+          body: [
+            { by: 'cello', line: by(`${REGRETS} | ${RESPECTS} | ${rest(48)} | ${AHEM} | ${PROCESSION} | ${RESPECTS}`), loud: 0.82, pan: -0.1 },
+            { by: 'clarinet', line: by(`${rest(64)} | ${SKIP} | ${rest(80)}`), loud: 0.72, pan: 0.3 },
+            { by: 'harmonium', line: `${still('Bb A7 Gm A7 Dm Gm A7 Dm')} ${rest(48)} | ${still('D7 E7 Dm Asus4 F/A Bb Dm Gm A7 D')}`.replace(/ \|$/, ''), loud: 0.4, pan: 0.15 },
+            { by: 'viol', line: by('Bb2*7, . | A2*7, . | G2*7, . | A2*7, . | D3*7, . | G2*7, . | A2*7, . | D3*7, . | F3*8, | Bb2*8, | F3*8, | C3*8, | F3*8, | Bb2*8, | D3*7, . | E3*7, . | D3*7, . | A2*7, . | A2*7, . | Bb2*7, . | D3*7, . | G2*7, . | A2*7, . | D3*7, .'), loud: 0.45 },
+            { by: 'sunk', line: `${foot('Bb A7 Gm A7 Dm Gm A7 Dm')} ${bank('F Bb F C7 F Bb')} ${rest(16)} | ${foot('Dm A7 F Bb Dm Gm A7 D')}`.replace(/ \|$/, ''), loud: 0.52, pan: 0.35 },
+            { by: 'wood', line: `${rest(64)} | ${again('x . . x x . . x |', 6)} ${rest(80)}`, loud: 0.3, pan: 0.45 },
+            { by: 'buoy', line: `${rest(128)} | ${toll} | ${toll} | ${rest(32)}`, loud: 0.28, pan: -0.45 },
+          ],
+          close: [
+            { by: 'cello', line: by("A4*3 F4' E4*3 C#4' | D4*8"), loud: 1.05, pan: -0.1 },
+            { by: 'harmonium', line: by('G3+C#4*7, . | F#3+A3*8,'), loud: 0.52, pan: 0.15 },
+            { by: 'viol', line: by('A2*7, . | D3*8,'), loud: 0.52 },
+            { by: 'clarinet', line: by(". . . . . . E5' G5' | F#5*2, . . . D5' . D5'"), loud: 0.6, pan: 0.3 },
+          ],
+        };
+      },
+    },
   },
 };

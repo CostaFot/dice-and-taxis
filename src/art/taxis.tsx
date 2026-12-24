@@ -48,6 +48,19 @@ const TAXIS: Record<CityId, (color: string) => ReactNode> = {
       <circle cx={9.5} cy={6.3} r={1.7} fill="#ffe27a" strokeWidth={1.2} />
     </>
   ),
+  // The Municipal Bathysphere: watertight, which the brochure says is a comfort.
+  eldritch: (color) => (
+    <>
+      <path d="M-11-3.500l-4.500-3.500v14l4.500-3.500zM-13 0h-4" fill="#b98a35" strokeWidth={1.6} />
+      <path d="M-5-8.200v-1.800h5v1.800M-5 8.200v1.800h5v-1.800" fill="#b98a35" strokeWidth={1.6} />
+      <path d="M-12 0c0-5.500 4-8.600 9.500-8.600H2C8.500-8.600 13-5 13 0S8.500 8.600 2 8.600h-4.500C-8 8.600-12 5.500-12 0z" fill="#2f7f7c" />
+      <path d="M7-7.200c2 4.500 2 9.900 0 14.400" stroke="#d9b25a" strokeWidth={1.4} />
+      <path d="M8.300-4.200c4 1.200 4 7.200 0 8.400z" fill="#d6fbe6" strokeWidth={1.5} />
+      <rect x={-8.5} y={-5} width={12} height={10} rx={4.6} fill={color} strokeWidth={1.6} />
+      <rect x={-4.6} y={-2.7} width={4} height={5.4} rx={1} fill="#fff3d0" strokeWidth={1.3} />
+      <circle cx={14} r={1.9} fill="#b6f04a" strokeWidth={1.3} />
+    </>
+  ),
 };
 
 export const Taxi = ({ city, color }: { city: CityId; color: string }) => (

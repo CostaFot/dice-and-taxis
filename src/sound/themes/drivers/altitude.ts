@@ -116,5 +116,43 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A level line, a long way above the fog. Somebody’s ringing a bell for it at the end of the runway, and by the sound of it the runway’s gone out with the tide.',
+      band: () => {
+        const by = (line: string) => shift(line, -4);
+        const steps = (chords: string) => by(comp(chords, 'b . 1 . 2 . 3 . 2 . 1 . |', { mid: 'D4', low: 'D2', size: 4 })).replace(/ \|$/, '');
+        const fog = (chords: string) => by(comp(chords, 'x*12, |', { mid: 'F#4', size: 3 })).replace(/ \|$/, '');
+        const thin = (chords: string) => fog(chords.replace(/A7sus4/g, 'Asus2'));
+        const AWAY = 'D G Bm A7sus4 D G A7sus4 D5';
+        const HOMEWARD = 'Bm G Bm A';
+        const DOWN = 'D G A7sus4 D5';
+        return {
+          step: 0.206,
+          bar: 12,
+          beat: 3,
+          open: [
+            { by: 'saw', line: by(APPROACH), loud: 0.85 },
+            { by: 'glassy', line: thin('D G A7sus4'), loud: 0.42, pan: -0.25 },
+            { by: 'sunk', line: steps('D G A7sus4'), loud: 0.6, pan: 0.3 },
+            { by: 'viol', line: by('D3*36,'), loud: 0.42 },
+          ],
+          body: [
+            { by: 'saw', line: by(`${CRUISE} | ${APPROACH} | ${rest(60)} | ${APPROACH} | ${rest(12)}`), loud: 0.62 },
+            { by: 'horn', line: by(`${rest(96)} | ${shift(HOME, -12)} | ${rest(48)}`), loud: 0.7, pan: 0.15 },
+            { by: 'glassy', line: `${thin(AWAY)} | ${fog(HOMEWARD)} | ${thin(DOWN)}`, loud: 0.32, pan: -0.25 },
+            { by: 'sunk', line: `${steps(AWAY)} | ${steps(HOMEWARD)} | ${steps(DOWN)}`, loud: 0.48, pan: 0.3 },
+            { by: 'viol', line: by('D3*48, | D3*48, | B2*12, | G2*12, | B2*12, | A2*12, | D3*48,'), loud: 0.4 },
+            { by: 'buoy', line: by(`${rest(84)} | A4*3 F#4*9 | ${rest(84)} | A4*3 F#4*9`), loud: 0.6, pan: 0.45 },
+            { by: 'tide', line: `x ${rest(47)}`, loud: 0.3, pan: -0.4 },
+          ],
+          close: [
+            { by: 'saw', line: by('G5*3 F#5*3 D5*3 B4*3 | A4*3 F#4*3 E4*6 | E4*12~'), loud: 0.85 },
+            { by: 'glassy', line: thin('G A7sus4 A7sus4'), loud: 0.42, pan: -0.25 },
+            { by: 'sunk', line: `${steps('G A7sus4')} | ${by('D2+A2+D3+A3+D4*12')}`, loud: 0.6, pan: 0.3 },
+            { by: 'buoy', line: by(`${rest(24)} | . . . F#4*9`), loud: 0.6, pan: 0.45 },
+          ],
+        };
+      },
+    },
   },
 };

@@ -19,7 +19,7 @@ import { LATE, LOUNGE, RADIO } from '../src/sound/tunes.ts';
 import type { State } from '../src/ui/store.ts';
 import { booking, meet, riding, until } from './helpers.ts';
 
-const home: State = { save: newSave(), run: null, screen: 'home', finished: null, dossier: null, sound: { on: true, music: true } };
+const home: State = { who: 0, save: newSave(), run: null, screen: 'home', finished: null, dossier: null, sound: { on: true, music: true } };
 
 /** Plays the way the app does, a copy at a time, and keeps what it would have played. */
 function play(seed: number) {
@@ -333,7 +333,7 @@ describe('sounds', () => {
       const slips = [...facts, ...(talent ? [talent] : [])].map(({ says }) => says);
       const asked = (POWERS[d.id]?.moves ?? []).flatMap((id) => [MOVES[id].says, ...(MOVES[id].surprises ?? []).map(({ says }) => says)]);
       const farewell = d.farewell ? [d.farewell] : [];
-      for (const line of [d.quote, d.cancelReason, ...farewell, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says), ...Object.values(d.saysAt ?? {}), ...slips, ...asked]) {
+      for (const line of [d.quote, d.cancelReason, ...farewell, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says).flat(), ...Object.values(d.saysAt ?? {}), ...slips, ...asked]) {
         expect(phones(line).length, line).toBeGreaterThan(1);
       }
     }

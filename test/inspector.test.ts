@@ -23,6 +23,8 @@ const him = encounterById(INSPECTOR.id);
 const human = STYLES[0] as Style;
 
 /** In the car, with him behind it. */
+/** The three that he leaves something behind in. Eldritch City hasn't got one, and it isn't to be given one without asking. */
+const LEAVES = HERE.filter((city) => INSPECTOR.cities[city].perk);
 const chased = (city: CityId = 'normal', seed = 1, id: DriverId = PLAIN, options = {}): Run => riding(id, { seed, city, firstDay: false, chase: { again: false, on: 0 }, ...options });
 
 /** Some of them won't hear of some of it, and some of it costs money. */
@@ -84,7 +86,7 @@ const days = (save: Save, many: number, where: (marked: CityId | null, day: numb
 describe('who he is', () => {
   it('is one man, with something different to get about in in every city', () => {
     expect(Object.keys(INSPECTOR.cities).sort()).toEqual([...HERE].sort());
-    for (const key of ['vehicle', 'scene', 'perk', 'blurb', 'quote', 'behind'] as const) expect(new Set(HERE.map((city) => INSPECTOR.cities[city][key])).size, key).toBe(3);
+    for (const key of ['vehicle', 'scene', 'blurb', 'quote', 'behind'] as const) expect(new Set(HERE.map((city) => INSPECTOR.cities[city][key])).size, key).toBe(HERE.length);
     expect(ENCOUNTERS.filter(({ chases }) => chases)).toEqual([him]);
   });
 
@@ -314,12 +316,12 @@ describe('being caught', () => {
       const { outcomes } = tale({ city }, { id: him.id, conditions: [] });
       for (const news of [...Object.values(outcomes).map((outcome) => outcome.news), INSPECTOR.cities[city].away.news]) expect(covers[news], news).toHaveLength(2);
     }
-    expect(outcomesOf(him)).toHaveLength(12);
+    expect(outcomesOf(him)).toHaveLength(HERE.length * 4);
   });
 });
 
 describe('his three perks', () => {
-  const his = HERE.map((city) => INSPECTOR.cities[city].perk as PerkId);
+  const his = LEAVES.map((city) => INSPECTOR.cities[city].perk as PerkId);
   const having = (perks: PerkId[]) => ({ loadout: loadoutFor({ ...newSave(), perks: Object.fromEntries(perks.map((id) => [id, 1])) }) });
   const steps = (run: Run, id: string) => {
     meet(run, id);
@@ -327,8 +329,8 @@ describe('his three perks', () => {
     return run.encounter?.roll?.steps.filter(({ label }) => his.some((perk) => PERKS[perk].name === label)) ?? [];
   };
 
-  it('are the only ones, and one from each city', () => {
-    expect(PERK_LIST.filter(({ after }) => after).map(({ id, after }) => [after, id])).toEqual(HERE.map((city) => [city, INSPECTOR.cities[city].perk]));
+  it('are the only ones, and one from each of the first three cities', () => {
+    expect(PERK_LIST.filter(({ after }) => after).map(({ id, after }) => [after, id])).toEqual(LEAVES.map((city) => [city, INSPECTOR.cities[city].perk]));
     expect(PERK_LIST.filter(({ titles }) => titles?.some(({ when }) => when?.chased)).map(({ id }) => id)).toEqual(his);
   });
 

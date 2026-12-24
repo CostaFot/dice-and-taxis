@@ -173,6 +173,20 @@ const echo = (seconds: number, again: number, loud = 0.5, top = 2600) => (k: Kit
   return into;
 };
 
+/** A bit sharp, a bit flat, the way a boat's a bit sharp and a bit flat. */
+const swaying = (k: Kit): AudioNode => {
+  const into = level(k, 1);
+  const late = k.ctx.createDelay(0.1);
+  late.delayTime.value = 0.02;
+  const sway = k.ctx.createOscillator();
+  sway.frequency.value = 0.37;
+  sway.connect(level(k, 0.0026, late.delayTime));
+  sway.start();
+  into.connect(late);
+  late.connect(level(k, 1));
+  return into;
+};
+
 /** Two copies that keep drifting apart, one in each ear. */
 const chorus = (k: Kit): AudioNode => {
   const into = level(k, 1);
@@ -332,6 +346,15 @@ export const ORCHESTRA = {
   backwards: sampled((hz) => reversed(hammered(hz, { hammer: 1700, apart: 0.6, seconds: 1.4 }), 1.2), { rings: true, wet: 0.5 }),
   robots: sampled((hz) => crowd(hz, { shape: AH, each: 1, apart: 14, breath: 0.02 }), { every: 4, rise: 0.012, fall: 0.05, wet: 0.36, rig: (k) => judder(k, k.ctx.currentTime, 3600, 57, 0.35) }),
 
+  /* What the sea's had, and given back */
+  // A piano that's been under twice. It's dry now, and it's never been the same.
+  sunk: sampled((hz) => hammered(hz, { hammer: 1500, apart: 8, ring: 0.95, thunk: 0.6, body: [[380, 1, 5], [2600, 0.8, -8]] }), { fall: 0.3, soft: 1200, rig: swaying, wet: 0.42 }),
+  // Two feet and a pair of bellows with a slow leak.
+  harmonium: sampled((hz) => crowd(hz, { shape: (_, n) => [0, 1, 0.66, 0.5, 0.34, 0.28, 0.17, 0.12, 0.08, 0.05][n] ?? 0, each: 1, apart: 6, wobble: [0.8, 4], breath: 0.06, air: 5 }), { every: 4, rise: 0.07, fall: 0.13, soft: 1700, wet: 0.34 }),
+  // For wood, and it's bent over somebody's knee.
+  saw: sampled(alone(reed(1, 0.04, 0.014), { wobble: [6.1, 32, 0.12], strays: 8, scoop: [45, 0.09], air: [6, 0.7, 0.025] }), { rise: 0.08, fall: 0.3, glide: 0.34, wet: 0.55 }),
+  buoy: sampled((hz) => struck(hz, { rings: [[0.5, 0.35, 4.6], [1, 1, 3.6], [1.48, 0.3, 2.2], [2.07, 0.42, 1.5], [2.93, 0.14, 0.8]], lower: 0.3, apart: 2, stick: [1100, 0.16, 0.014], seconds: 3.6 }), { rings: true, soft: 1300, wet: 0.7 }),
+
   /* Drums */
   thump: drum({ drop: [118, 52, 0.07], skin: [0.34, 1], noise: [[60, 900, 0.03, 0.25]], body: [[90, 1, 3], [1400, 0.8, 2]], seconds: 0.45 }),
   stomp: drum({ drop: [150, 62, 0.05], skin: [0.24, 1], noise: [[80, 1600, 0.05, 0.5], [900, 4000, 0.02, 0.2]], body: [[120, 1.4, 4]], seconds: 0.4 }, { wet: 0.2 }),
@@ -370,6 +393,9 @@ export const ORCHESTRA = {
   pen: drum({ noise: [[1800, 7600, 0.05, 0.5, 0.02]], body: [[3200, 2, 6]], seconds: 0.1 }, { wet: 0.08 }),
   tape: drum({ noise: [[1100, 8800, 0.2, 0.7, 0.05]], body: [[2600, 1, 5], [900, 1.5, 4]], seconds: 0.3 }, { wet: 0.12 }),
   clock: drum({ rings: [[6.2, 0.5, 0.035], [11.4, 0.3, 0.02], [1.3, 0.35, 0.05]], noise: [[2500, 9000, 0.004, 0.4]], seconds: 0.09 }, { tuned: true, wet: 0.2 }),
+  // In, over some small stones, and out.
+  tide: drum({ noise: [[260, 2400, 1.3, 0.55, 0.55], [1500, 7000, 1, 0.34, 0.8]], seconds: 2.4 }, { wet: 0.3 }),
+  drip: drum({ drop: [560, 1450, 0.045], skin: [0.06, 0.9], rings: [[1.52, 0.2, 0.04]], noise: [[1800, 7000, 0.006, 0.25]], seconds: 0.16 }, { tuned: true, wet: 0.65 }),
 } satisfies Record<string, Instrument>;
 
 export type InstrumentId = keyof typeof ORCHESTRA;

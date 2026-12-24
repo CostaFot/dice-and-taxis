@@ -364,4 +364,111 @@ export const HAPPENING: Record<ConditionId, ReactNode> = {
       <path d="M16 14l4 5 9-12" stroke="var(--go)" strokeWidth={3.2} />
     </>
   ),
+  visitingFog: (
+    <>
+      <path d="M8 27c-6 0-7-8-1-9-2-6 4-9 8-7 2-5 10-4 11 1 6 0 6 7 3 9 3 3 0 6-3 6z" fill="#E6EEE6" />
+      <path d="M9 11c0-9 13-9 13 0z" fill="#2F5080" />
+      <path d="M5.5 11.5h20" strokeWidth={3} />
+      <path d="M12.5 19v.01M19 19v.01" strokeWidth={4} />
+    </>
+  ),
+  secondMoon: (
+    <>
+      <circle cx={23} cy={9} r={6.5} fill="#FFF6D4" />
+      <circle cx={12.5} cy={19} r={10.5} fill="#FFE98A" />
+      <path d="M9 17.5v.01M16 17.5v.01" strokeWidth={4} />
+      <path d="M9.5 22q3 2.5 6 0" strokeWidth={2.4} />
+    </>
+  ),
+  risingRain: (
+    <>
+      <path d="M9 9V4M16 7V2M23 9V4" stroke="var(--blue)" strokeWidth={3} />
+      <path d="M3 13c1 10 6 14 13 14s12-4 13-14c-3 3-6 3-8.5 0-3 3-6 3-9 0-2.5 3-5.5 3-8.5 0z" fill="var(--cab)" />
+      <path d="M11.5 13.5Q12 23 16 27q4-4 4.5-13.5" strokeWidth={2} />
+    </>
+  ),
+  starsRight: (
+    <>
+      <path d="M12 3l2.6 6.2 6.4 2.6-6.4 2.6L12 20.6l-2.6-6.2L3 11.8l6.4-2.6z" fill="var(--cab)" />
+      <path d="M16 24l4 4.5L29 18" strokeWidth={7} />
+      <path d="M16 24l4 4.5L29 18" stroke="var(--go)" strokeWidth={3.4} />
+    </>
+  ),
+  greenSun: (
+    <>
+      <path d="M16 3v2.5M16 26.5V29M3 16h2.5M26.5 16H29M7 7l1.5 1.5M23.5 23.5L25 25M25 7l-1.5 1.5M8.5 23.5L7 25" stroke="#6CC41E" strokeWidth={3} />
+      <circle cx={16} cy={16} r={8.5} fill="#A9F548" />
+      <path d="M10.5 13.5h4.5v3h-4zM17 13.5h4.5l-.5 3h-4z" fill={INK} strokeWidth={1.6} />
+      <path d="M13 20q3 2 6 0" strokeWidth={2} />
+    </>
+  ),
+  highTide: (
+    <>
+      <path d="M3 28V17C3 7 12 2 20 4c6 1.5 7 8 2 9-3 .5-4-2-6.5-1C12 14 14 20 22 20h7v8z" fill="#3FA9B4" />
+      <path d="M3 24.5q3.5-2.5 6.5 0t6.5 0 6.5 0 6.5 0" stroke="#FFF" strokeWidth={2.4} />
+      <path d="M21 8.5v.01" stroke="#FFF" strokeWidth={3} />
+    </>
+  ),
+  refolded: (
+    <>
+      <path d="M3 7l8.5 3L20 6l9 4v16l-9-4-8.5 4L3 23z" fill="#FFF3DC" />
+      <path d="M11.5 10v16M20 6v16" strokeWidth={2} />
+      <path d="M6 13l5.5 6M13 13.5l6.5 5M22 11.5l4 8" stroke="var(--flame)" strokeWidth={2.8} />
+    </>
+  ),
+  returnsDay: (
+    <>
+      <path d="M9 25v4M23 25v4" strokeWidth={4} />
+      <path d="M8 19C4 6 8 3 16 3s12 3 8 16z" fill="#A95BA4" />
+      <path d="M3 26V15c0-5 6-5 6 0v4h14v-4c0-5 6-5 6 0v11z" fill="#A95BA4" />
+      <path d="M19 13h-6l2.5-2.5M13 13l2.5 2.5" stroke="#FFF" strokeWidth={2.4} />
+    </>
+  ),
+  longThing: (
+    <>
+      <path d="M7 23C7 4.5 25 4.5 25 23" strokeWidth={12} />
+      <path d="M7 23C7 4.5 25 4.5 25 23" stroke="#4F86B8" strokeWidth={7.4} />
+      <path d="M8.6 12.6l3 2M16 7.4v3.4M23.4 12.6l-3 2" stroke="#CFE3EE" strokeWidth={2.4} />
+      <path d="M4 29a3.6 3.6 0 0 1-.6-7 4.6 4.6 0 0 1 8.6-.6A3.9 3.9 0 0 1 11.6 29zM28 29a3.6 3.6 0 0 0 .6-7 4.6 4.6 0 0 0-8.6-.6A3.9 3.9 0 0 0 20.4 29z" fill="#fff" strokeWidth={2.2} />
+    </>
+  ),
+  regatta: (
+    <>
+      <path d="M16 17V3" strokeWidth={3} />
+      <path d="M17 4l9 5-9 5z" fill="var(--flame)" strokeWidth={2.2} />
+      <path d="M4 15h24l-2 9H6z" fill="#B46A34" />
+      <path d="M16 15v8M13.5 19v.01M18.5 19v.01" strokeWidth={2.4} />
+      <path d="M3 27q3.25-3 6.5 0t6.5 0 6.5 0 6.5 0" stroke="var(--blue)" strokeWidth={3} />
+    </>
+  ),
+  bookCollection: (
+    <>
+      <path d="M16 9C11 5 6 5 2.5 6.5V24C6 22.5 11 22.5 16 26c5-3.5 10-3.5 13.5-2V6.5C26 5 21 5 16 9z" fill="#FFF" />
+      <path d="M16 9v16.5" />
+      <path d="M6 12q3.5-1 6 .5M6 16.5q3.5-1 6 .5" strokeWidth={1.8} />
+      <path d="M24 10.5v5" stroke="var(--flame)" strokeWidth={3.4} />
+      <path d="M24 20v.01" stroke="var(--flame)" strokeWidth={3.8} />
+    </>
+  ),
+  wrongDoors: (
+    <>
+      <g transform="rotate(-9 10 16)">
+        <path d="M4 28V9c0-7 12-7 12 0v19z" fill="var(--teal)" />
+        <path d="M12.5 18v.01" stroke="var(--cab)" strokeWidth={3.6} />
+      </g>
+      <g transform="rotate(172 22 17)">
+        <path d="M16 28V9c0-7 12-7 12 0v19z" fill="var(--flame)" />
+        <path d="M24.5 18v.01" stroke="var(--cab)" strokeWidth={3.6} />
+      </g>
+    </>
+  ),
+  roofCount: (
+    <>
+      <path d="M9.5 15C7 4 11 2.5 16 2.5S25 4 22.5 15z" fill="#7C5FC0" />
+      <path d="M13.5 8.5v.01M18.5 8.5v.01" stroke="#FFF" strokeWidth={4.6} />
+      <path d="M13.8 8.7v.01M18.8 8.7v.01" strokeWidth={2} />
+      <path d="M2.5 23L10 14h12l7.5 9z" fill="var(--teal)" />
+      <path d="M5 23h22v6H5z" fill="#FFF3DC" />
+    </>
+  ),
 };

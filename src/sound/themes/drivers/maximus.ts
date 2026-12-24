@@ -125,5 +125,43 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'It marched down the slipway and nobody said stop. The front half’s under water now, and it’s keeping perfect step.',
+      band: () => {
+        const by = (line: string) => shift(line, -5);
+        const boots = 'X . x . X . x .';
+        const tread = (notes: string) => by(notes.split(' ').map((note, i) => `${note}*3' .${i % 2 && i < 5 ? ' |' : ''}`).join(' '));
+        const FIRST = tread('D2 D2 D2 G2 A2 D2');
+        const NEXT = tread('D2 G2 A2 E2 A2 D2');
+        const LAST = tread('B2 E2 B2 E2 F#2 B2');
+        return {
+          step: 0.238,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'trombone', line: by(MARCH), loud: 0.95, pan: -0.15 },
+            { by: 'sunk', line: by(shift(MARCH, -12)), loud: 0.8, pan: 0.25 },
+            { by: 'tuba', line: FIRST, loud: 0.55 },
+            { by: 'frame', line: boots, loud: 0.6 },
+          ],
+          body: [
+            { by: 'trombone', line: by(`${MARCH} | ${HILL} | ${rest(24)} | ${MARCH} | ${HILL} | ${rest(24)} | ${MARCH}`), loud: 0.74, pan: -0.15 },
+            { by: 'sunk', line: by(shift(`${MARCH} | ${rest(24)} | ${NIGHT} | ${MARCH} | ${rest(24)} | ${NIGHT} | ${MARCH}`, -12)), loud: 0.66, pan: 0.25 },
+            { by: 'oboe', line: by(`${rest(48)} | ${NIGHT} | ${rest(48)} | ${NIGHT} | ${rest(24)}`), loud: 0.62, pan: 0.05 },
+            // Coming the other way, and they've got their trousers rolled up.
+            { by: 'cello', line: by(`${OPPOSITE} | ${rest(48)} | ${OPPOSITE} | ${rest(48)} | ${OPPOSITE}`), loud: 0.46, pan: 0.4 },
+            { by: 'tuba', line: `${FIRST} | ${NEXT} | ${LAST} | ${FIRST} | ${NEXT} | ${LAST} | ${FIRST}`, loud: 0.46 },
+            { by: 'frame', line: boots, loud: 0.45 },
+            { by: 'tide', line: `x ${rest(23)}`, loud: 0.34, pan: -0.35 },
+          ],
+          close: [
+            { by: 'trombone', line: by(`${UP} | ${TURN} ${DOWN.replace('D4*2', 'D4*5')}`), loud: 0.95, pan: -0.15 },
+            { by: 'sunk', line: by(shift(`${UP} | ${TURN} ${DOWN.replace('D4*2', 'D4*5')}`, -12)), loud: 0.8, pan: 0.25 },
+            { by: 'tuba', line: by("D2*3' . D2*3' . | D2*3' . G2*3' . | G2' . A2' D2*5"), loud: 0.6 },
+            { by: 'frame', line: `${boots} | ${boots} | X . x X . . . .`, loud: 0.6 },
+          ],
+        };
+      },
+    },
   },
 };

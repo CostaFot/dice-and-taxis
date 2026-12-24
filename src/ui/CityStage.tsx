@@ -31,6 +31,13 @@ const LOOPS: Record<CityId, readonly Loop[]> = {
     { driver: 'gloria', seconds: 40, via: [[310, 452], [452, 640], [512, 812], [680, 470]] },
     { driver: 'cabby', seconds: 34, via: [[790, 220], [692, 380], [470, 446], [552, 170]] },
   ],
+  // The road round the market's a spiral. Kev's still looking for the way out, and Doris is happy where she is.
+  eldritch: [
+    { driver: 'kev', seconds: 17, via: [[482, 351], [448, 587], [640, 702], [815, 508], [640, 352]] },
+    { driver: 'doris', seconds: 38, via: [[503, 508], [640, 427], [740, 508], [640, 627]] },
+    { driver: 'gloria', seconds: 38, via: [[470, 706], [650, 755], [809, 751], [717, 585], [549, 599]] },
+    { driver: 'cabby', seconds: 18, via: [[330, 506], [448, 587], [355, 654]] },
+  ],
 };
 
 function Traffic({ city }: { city: CityId }) {

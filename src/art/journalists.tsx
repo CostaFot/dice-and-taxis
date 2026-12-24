@@ -202,6 +202,80 @@ const Barnaby = (
   </Ink>
 );
 
+/** It’s about to begin, so she’s got the good hat out, and made a cake. There’s nobody there yet. */
+const Cordelia = (
+  <Ink width={2.8}>
+    <rect x={-4} y={-4} width={128} height={128} fill={SPOT} stroke="none" />
+    <circle cx={97} cy={39} r={17} fill={STOCK} stroke="none" />
+    <path d="M-4 72h128v56H-4z" fill={INK} stroke="none" opacity={0.42} />
+    <path d="M86 78h22M91 84h13M3 80h12M8 87h16M99 91h14" stroke={STOCK} strokeWidth={2} />
+    <path d="M-4 5Q24 22 60 9t66-3" strokeWidth={1.8} />
+    <path d="M3 9l11 3-7 10zM21 13l12-1-5 11zM84 7l12 2-7 9zM104 9l12-1-5 11z" fill={TINT} strokeWidth={2} />
+    <path d="M8 126c2-20 15-28 33-31h36c18 3 31 11 33 31z" fill={INK} />
+    <path d="M47 80h25v15c-7 6-18 6-25 0z" fill={STOCK} />
+    <path d="M27 82c-9-7-5-15-3-21 3-8-2-14 5-23 7-8 18-12 30-12s23 4 30 12c7 9 2 15 5 23 2 6 6 14-3 21-5 4-11 2-14-2H41c-3 4-9 6-14 2z" fill="#fff" />
+    <path d="M29 43c6 4 6 9 3 15s-2 12 3 17M90 43c-6 4-6 9-3 15s2 12-3 17" strokeWidth={1.8} />
+    <path d="M60 32c-16 0-21 11-21 26s8 29 21 29 21-14 21-29-5-26-21-26z" fill={STOCK} />
+    <path d="M38 57c-2-17 6-26 22-26s23 9 21 26c-4-7-9-12-14-14-8 4-17 5-23 2-2 4-4 7-6 12z" fill="#fff" strokeWidth={2.2} />
+    <path d="M43 31L62-6l13 35c-9 5-23 6-32 2z" fill={TINT} />
+    <path d="M55 8l12 1M49 19l22 1" stroke={SPOT} strokeWidth={4.6} />
+    <circle cx={62} cy={-3} r={6} fill={STOCK} strokeWidth={2.2} />
+    <path d="M43 32c-4 25 2 47 17 56M75 30c5 25 0 48-15 58" strokeWidth={1.3} />
+    <path d="M44 51q6-6 12-2M65 49q7-4 12 2" strokeWidth={2.4} />
+    <ellipse cx={51} cy={60} rx={5.4} ry={5.8} fill="#fff" strokeWidth={2.2} />
+    <ellipse cx={71} cy={60} rx={5.4} ry={5.8} fill="#fff" strokeWidth={2.2} />
+    <circle cx={53} cy={59.500} r={2.7} fill={INK} stroke="none" />
+    <circle cx={73} cy={59.500} r={2.7} fill={INK} stroke="none" />
+    <path d="M61 62c1 4 4 7 2 9-1 1-3 1-4 0" strokeWidth={2} />
+    <path d="M46 71c9 6 21 6 30-1-2 9-8 12-15 12s-13-3-15-11z" fill={SPOT} strokeWidth={2.4} />
+    <path d="M50 74.500c7 2.500 15 2.500 22-1l-2 4c-6 2.200-12 2.200-18 .5z" fill="#fff" stroke="none" />
+    <path d="M36 93c4-4 9-2 11 1 3-4 8-4 13 1 5-5 10-5 13-1 2-3 7-5 11-1-3 8-12 12-24 12s-21-4-24-12z" fill="#fff" strokeWidth={2.4} />
+    <path d="M72 100h40v18H72z" fill={STOCK} />
+    <path d="M71 99c0-5 42-5 42 0 0 5-2 9-5 9s-3-3-6-3-3 4-6 4-3-4-6-4-3 5-6 5-3-5-6-5c-4 0-7-1-7-6z" fill={TINT} strokeWidth={2.4} />
+    <path d="M92 96V86" stroke={INK} strokeWidth={6.5} />
+    <path d="M92 95.500V86.500" stroke="#fff" strokeWidth={3} />
+    <path d="M92 83c-5-3-2-8 0-11 2 3 5 8 0 11z" fill="#fff" strokeWidth={2} />
+    <ellipse cx={92} cy={120} rx={27} ry={4.500} fill="#fff" />
+  </Ink>
+);
+
+/** It’s the damp. It’s holding his umbrella for him. */
+const Leonard = (
+  <Ink width={2.8}>
+    <rect x={-4} y={-4} width={128} height={128} fill={TINT} stroke="none" />
+    <path d="M4 128C-6 84 4 34 40 22c34-11 66 4 78 36 8 22 8 46 6 70z" fill={INK} stroke="none" opacity={0.2} />
+    <path d="M7 50v9M15 88v9M112 46v9M107 74v8M4 74v6" stroke="#fff" strokeWidth={2.4} />
+    <path d="M9 128c1-20 12-28 28-32h28c16 4 27 12 28 32z" fill={SPOT} />
+    <path d="M39 88h24v11l-12 14-12-14z" fill="#fff" />
+    <path d="M48 98h7l-1 6 4 22H44l4-22z" fill={INK} strokeWidth={2} />
+    <path d="M37 96l11 32M65 96l-11 32" strokeWidth={2.2} />
+    <path d="M27 46h48v32c0 12-9 18-24 18s-24-6-24-18z" fill={STOCK} />
+    <path d="M27 58c-8-2-8 13 0 13M75 58c8-2 8 13 0 13" fill={STOCK} />
+    <path d="M26 56c-5-18 4-27 25-27s30 9 25 27c-4-4-6-7-6-11-14 3-28 1-36-5-2 6-4 11-8 16z" fill={INK} strokeWidth={1.6} />
+    <path d="M36 33c8 6 22 8 34 6M41 30c9 5 20 6 29 5" stroke={STOCK} strokeWidth={1.2} />
+    <path d="M31 53h15M56 50q8-5 15 1" strokeWidth={3.6} />
+    <rect x={30} y={57} width={17.500} height={14} rx={2.500} fill="#fff" />
+    <rect x={54.500} y={57} width={17.500} height={14} rx={2.500} fill="#fff" />
+    <path d="M47.500 62.500h7" />
+    <path d="M32 63h13.500M56.500 63h13.500" strokeWidth={2.2} />
+    <circle cx={39} cy={66} r={2.4} fill={INK} stroke="none" />
+    <circle cx={63} cy={66} r={2.4} fill={INK} stroke="none" />
+    <path d="M51 66l-3 9h6" strokeWidth={2.2} />
+    <path d="M39 78h24l4 7c-11 2-21 2-32 0z" fill={INK} strokeWidth={2} />
+    <path d="M46 91h11" strokeWidth={2.4} />
+    <g transform="rotate(-9 17 106)">
+      <rect x={5} y={92} width={24} height={34} rx={4} fill="#fff" />
+      <path d="M9 108a8 8 0 0 1 16 0z" fill={TINT} strokeWidth={2} />
+      <path d="M17 107l6-5" strokeWidth={2.4} />
+      <path d="M17 112c3 4 3.500 7 0 7s-3-3 0-7z" fill={INK} strokeWidth={1.4} />
+    </g>
+    <path d="M62 8l27 88" stroke={INK} strokeWidth={5} />
+    <path d="M5 40C6 17 27 3 58-1c33-3 57 9 62 31-6-4-12-4-17 1-6-4-13-4-18 1-6-4-13-3-18 2-6-4-13-3-18 2-6-3-12-2-17 3-6-3-16-4-27 1z" fill={SPOT} />
+    <path d="M58-1C44 9 34 21 32 39M59-1c-5 11-10 22-10 37M59-1c5 9 9 20 8 35M60-1c13 8 22 18 25 33M60-1c20 6 35 16 43 32" strokeWidth={1.8} />
+    <path d="M140.6 117.8C138.8 116.5 134.1 112.7 130 110C126 107.4 120.5 103.8 116.4 101.9C112.3 100.1 108.9 99.8 105.5 98.9C102.1 98 98.5 97.3 95.9 96.7C93.4 96 91.7 96 90.2 95.3C88.7 94.5 87.6 93 86.9 92.3C86.2 91.5 85.7 91.7 85.8 90.8C86 89.9 87 87.8 87.7 87C88.4 86.1 88.9 85.9 89.9 85.7C90.9 85.6 92.9 85.5 93.7 85.9C94.5 86.3 93.9 86.9 94.7 88.3C95.5 89.7 97.4 94.4 98.4 94.4C99.4 94.3 100.8 90.1 100.8 87.8C100.8 85.4 100.1 81.9 98.3 80.1C96.6 78.3 93.2 77.1 90.3 76.9C87.4 76.8 83.6 77.6 81 79.3C78.5 81 75.8 84 74.9 87.2C74 90.3 74.2 94.8 75.4 98C76.5 101.3 79.1 104.5 81.8 106.7C84.5 109 88.7 110.3 91.8 111.7C94.9 113.1 97.7 113.9 100.5 115.1C103.4 116.3 106 116.9 108.9 118.6C111.8 120.3 114.7 122.8 117.8 125.4C120.9 128 125.8 132.7 127.4 134.2z" fill={STOCK} />
+  </Ink>
+);
+
 const DRAWINGS: Record<TitleId, ReactNode> = {
   redLight: Rex,
   gildedGazette: Penelope,
@@ -209,6 +283,8 @@ const DRAWINGS: Record<TitleId, ReactNode> = {
   nullSignal: Patch,
   bentQuill: Marnie,
   royalChronicle: Barnaby,
+  drownedHerald: Cordelia,
+  rationalObserver: Leonard,
 };
 
 export const Journalist = ({ of }: { of: TitleId }) => (

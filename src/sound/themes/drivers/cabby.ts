@@ -159,5 +159,44 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'It’s been told to take no notice of the water. Everything’s nominal, everything’s nominal, one of the notes is wet, everything’s nominal.',
+      band: () => {
+        const opening = lines([[2, 0, 'G3+B3+F4'], [5, 0, 'F3+C4+E4']]);
+        const rounds: Round[] = [
+          [5, 0, 'F3+C4+E4'], [1, 0, 'A3+C4+G4'], [7, 0, 'E3+G3+D4'], [2, 0, 'G3+B3+F4'],
+          [4, 3, 'Ab3+C4+Eb4'], [0, 3, 'C4+G4+Bb4'], [6, 0, 'E3+B3+D4'], [3, 0, 'C3+E3+B3'],
+          [1, -4, 'F3+Ab3+Eb4'], [5, -4, 'Db3+Ab3+C4'], [7, 0, 'G3+D4+E4'], [4, 0, 'A3+C4+G4'],
+          [0, 0, 'F3+A3+E4'], [6, 0, 'C4+E4+B4'], [3, 0, 'B3+D4+F4'], [5, 0, 'D3+F3+C4'],
+        ];
+        const it = lines(rounds);
+        return {
+          step: 0.27,
+          bar: 8,
+          beat: 1,
+          open: [
+            { by: 'kalimba', line: opening.row(12), loud: 1.1, pan: 0.1 },
+            { by: 'saw', line: opening.warm(), loud: 0.85, pan: -0.1 },
+            { by: 'glassy', line: opening.chords(), loud: 0.5 },
+            { by: 'drip', line: '. . x .', loud: 0.4, pan: -0.3 },
+          ],
+          body: [
+            { by: 'kalimba', line: it.row(12), loud: 0.95, pan: 0.1 },
+            { by: 'saw', line: it.warm(), loud: 0.7, pan: -0.1 },
+            { by: 'glassy', line: it.chords(), loud: 0.44 },
+            { by: 'viol', line: 'F2 A2 E2 G2 Ab2 C3 E2 C3 F2 Db3 G2 A2 F2 C3 G2 D3'.split(' ').map((note) => `${note}*4, ${rest(4)}`).join(' | '), loud: 0.6 },
+            { by: 'drip', line: '. . x .', loud: 0.3, pan: -0.3 },
+            { by: 'tide', line: `${rest(64)} | x ${rest(31)} | x ${rest(31)}`, loud: 0.3, pan: 0.35 },
+          ],
+          close: [
+            { by: 'kalimba', line: `${straight(5, 12)} | ${rest(8)}`, loud: 1.1, pan: 0.1 },
+            { by: 'saw', line: `${lovely(5)} | C4*8~`, loud: 0.85, pan: -0.1 },
+            { by: 'glassy', line: `${company(5, 'F3+C4+D4')} | E3+G3+C4*8,`, loud: 0.5 },
+            { by: 'viol', line: `G2 ${rest(7)} | C2+C3*8`, loud: 0.65 },
+            { by: 'drip', line: `. . x . . . x . | . . . . x . . .`, loud: 0.4, pan: -0.3 },
+          ],
+        };
+      },
+    },
   },
 };

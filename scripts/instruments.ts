@@ -17,7 +17,7 @@ const TRIMS = 'src/sound/themes/trims.ts';
 const NOTE = -21;
 const DRUM = -25;
 const LOW = ['upright', 'fingers', 'sub', 'reese', 'rubber', 'fmBass', 'tuba', 'gamba', 'cello', 'bassoon', 'bassClarinet', 'trombone', 'viol', 'acid', 'men'];
-const HIGH = ['glock', 'celesta', 'handbell', 'crystal', 'chimes', 'toy', 'recorder', 'whistle', 'ocarina', 'flute', 'xylo', 'blip', 'oohs', 'women'];
+const HIGH = ['glock', 'celesta', 'handbell', 'crystal', 'chimes', 'toy', 'recorder', 'whistle', 'saw', 'ocarina', 'flute', 'xylo', 'blip', 'oohs', 'women'];
 
 const flags = process.argv.slice(2);
 const folder = flags.find((flag) => flag.startsWith('--save='))?.slice(7);
