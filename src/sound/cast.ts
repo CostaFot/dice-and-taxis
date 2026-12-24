@@ -1,18 +1,13 @@
 import type { DriverId } from '../game/types.ts';
 import { pitch } from './band.ts';
+import { CAST_HORNS } from './cast/horns.ts';
+import { CAST_VOICES, echo } from './cast/voices.ts';
 import { EFFECTS } from './effects.ts';
 import { crunch, hiss, judder, type Kit, level, mouth, type Points, type Sound, through, tone } from './kit.ts';
 import { bell, crowd, ding, hoot, raspberry, shutter, slurp } from './props.ts';
 import { speak, type Voice } from './speech.ts';
 
 /** What each driver sounds like: how they talk, and what they've got instead of a horn. */
-
-/** In a church, mostly. */
-const echo = (k: Kit) => {
-  const both = level(k, 0.75);
-  both.connect(level(k, 0.4, k.hall));
-  return both;
-};
 
 /** Two of them in one car. Keith goes first, and Marge has the last word. */
 const MARGE: Voice = { hz: 218, range: 6, speed: 1.25, size: 0.87, breath: 0.25 };
@@ -52,6 +47,7 @@ export const VOICES: Record<DriverId, Voice> = {
   dunmores: { hz: 112, range: 4.5, speed: 1.2, size: 1.05, breath: 0.2 },
   cabby: { hz: 165, range: 0, speed: 1.05, size: 0.95, wave: 'square', robot: true, loud: 0.8, via: (k, t, seconds) => judder(k, t, seconds, 62, 0.55) },
   vesper: { hz: 84, range: 7, speed: 0.74, size: 1.12, breath: 0.24, wobble: [4.6, 0.5], via: echo },
+  ...CAST_VOICES,
 };
 
 /** Reads out a line the way this driver would. Quotes take turns when there are two of them. */
@@ -201,4 +197,5 @@ export const HORNS: Record<DriverId, Sound> = {
   dunmores: bickering,
   cabby: chirps,
   vesper: howl,
+  ...CAST_HORNS,
 };

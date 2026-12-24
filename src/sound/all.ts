@@ -1,6 +1,7 @@
 import { DRIVERS } from '../content/drivers.ts';
 import { BOOT } from './boot.ts';
 import { HORNS, says } from './cast.ts';
+import { FORM_SOUNDS, MOVE_SOUNDS } from './changes.ts';
 import { EFFECTS } from './effects.ts';
 import type { Sound } from './kit.ts';
 import { taster } from './music.ts';
@@ -19,6 +20,8 @@ export const SOUNDS: Record<string, Sound> = {
   ...under('scene', { ...SCENE_SOUNDS, surprise }),
   ...under('news', NEWS_SOUNDS),
   ...under('horn', HORNS),
+  ...under('form', FORM_SOUNDS),
+  ...under('move', MOVE_SOUNDS),
   ...under('voice', Object.fromEntries(DRIVERS.map((driver) => [driver.id, (k, t) => says(k, t, driver.id, driver.quote)]))),
   ...under('music', { lounge: taster(LOUNGE, 20), late: taster(LATE, 12, 1.4), ...each(RADIO, (tune: Tune) => taster(tune, 16)) }),
 };

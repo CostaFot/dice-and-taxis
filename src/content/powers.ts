@@ -159,7 +159,7 @@ const moves: Move[] = [
     trait: 'wishGranted',
     label: 'Make a wish',
     does: 'It goes perfectly instead',
-    says: 'There. It’s done. Don’t look at the shadows for a minute.',
+    says: 'The wish was granted. I never promised it would be kind.',
     at: ['bad'],
     limit: 1,
     rescues: {},
@@ -310,7 +310,166 @@ export const FORMS = Object.fromEntries(forms.map((form) => [form.id, form])) as
 export const MOVES = Object.fromEntries(moves.map((move) => [move.id, move])) as Record<MoveId, Move>;
 
 /** Who's got one. */
-export const POWERS: Partial<Record<DriverId, Power>> = {};
+export const POWERS: Partial<Record<DriverId, Power>> = {
+  grit: {
+    meter: {
+      name: 'Rage',
+      most: 5,
+      start: 0,
+      better: 'up',
+      adds: { stop: 1, bad: 1, disaster: 1 },
+      forms: [
+        { from: 0, form: 'calm' },
+        { from: 1, form: 'irritated' },
+        { from: 2, form: 'berserker' },
+        { from: 4, form: 'roadRage' },
+      ],
+    },
+    moves: [],
+  },
+  burst: {
+    meter: {
+      name: 'Power',
+      most: 10,
+      start: 3,
+      better: 'up',
+      adds: { good: 2, brilliant: 1, bad: -1, disaster: -1 },
+      keeps: true,
+      forms: [
+        { from: 0, form: 'hungryBarry' },
+        { from: 2, form: 'barry' },
+        { from: 5, form: 'superBarry' },
+        { from: 8, form: 'megaBarry' },
+      ],
+    },
+    moves: ['pasty', 'roast', 'beyond'],
+  },
+  jiyoon: {
+    meter: {
+      name: 'Combo',
+      most: 3,
+      start: 0,
+      better: 'up',
+      adds: { good: 1, bad: -3 },
+      keeps: true,
+      forms: [
+        { from: 0, form: 'noCombo' },
+        { from: 1, form: 'combo' },
+        { from: 2, form: 'bigCombo' },
+        { from: 3, form: 'fullCombo' },
+      ],
+    },
+    moves: [],
+  },
+  voltage: {
+    meter: {
+      name: 'Charge',
+      most: 5,
+      start: 1,
+      better: 'up',
+      adds: { good: 1, brilliant: 1, bad: -1, disaster: -1 },
+      forms: [
+        { from: 0, form: 'idle' },
+        { from: 2, form: 'charged' },
+        { from: 4, form: 'overloaded' },
+      ],
+    },
+    moves: ['earth'],
+  },
+  vito: { moves: ['quietWord'] },
+  madoria: {
+    meter: {
+      name: 'Wishes owed',
+      most: 3,
+      start: 0,
+      better: 'down',
+      owed: true,
+      forms: [
+        { from: 0, form: 'smiling' },
+        { from: 1, form: 'strained' },
+        { from: 2, form: 'dread' },
+      ],
+    },
+    moves: ['wish'],
+  },
+  hexa: {
+    meter: {
+      name: 'Sulk',
+      most: 3,
+      start: 0,
+      better: 'down',
+      adds: { stop: 1 },
+      forms: [
+        { from: 0, form: 'purring' },
+        { from: 2, form: 'sulking' },
+      ],
+    },
+    moves: ['luckyPaw', 'nineLives', 'earRub', 'tinyRewind'],
+  },
+  gearshift: {
+    meter: {
+      name: 'Wear',
+      most: 6,
+      start: 0,
+      better: 'down',
+      keeps: true,
+      forms: [
+        { from: 0, form: 'sound' },
+        { from: 4, form: 'worn' },
+      ],
+    },
+    form: 'taxiMode',
+    moves: ['toTaxi', 'toRobot', 'toHeavy', 'service'],
+  },
+  overdrive: {
+    meter: {
+      name: 'Energy',
+      most: 3,
+      start: 3,
+      better: 'up',
+      forms: [
+        { from: 0, form: 'drained' },
+        { from: 1, form: 'standby' },
+      ],
+    },
+    moves: ['mobility', 'defence', 'analysis'],
+    asks: 'Which protocol? She won’t pull away without one.',
+  },
+  pompom: {
+    meter: {
+      name: 'Hunger',
+      most: 5,
+      start: 2,
+      better: 'down',
+      adds: { stop: 1 },
+      keeps: true,
+      forms: [
+        { from: 0, form: 'fed' },
+        { from: 2, form: 'peckish' },
+        { from: 4, form: 'starving' },
+      ],
+    },
+    moves: ['bun', 'cake'],
+  },
+};
 
 /** Who can be owed. Anything that's still owed at the end of the day comes out of whatever's left. */
-export const OWING: Partial<Record<DriverId, Owing>> = {};
+export const OWING: Partial<Record<DriverId, Owing>> = {
+  madoria: {
+    to: 'madoria',
+    name: 'Madoria’s wish',
+    first: 10,
+    more: 5,
+    most: 3,
+    does: 'Takes 1 off every roll, in anybody’s cab, until it’s paid.',
+    when: { always: -1 },
+  },
+  vito: {
+    to: 'vito',
+    name: 'Don Vito’s favour',
+    first: 10,
+    more: 0,
+    most: 1,
+    does: 'He’ll call it in on a later journey: ƒ10, or a favour that could take a while.',
+  },
+};

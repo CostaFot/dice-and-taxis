@@ -1,4 +1,5 @@
 import type { Encounter } from '../game/types.ts';
+import { SIGNATURES } from './cast/signatures.ts';
 
 /**
  * What can happen on a ride. {driver}, {they}, {them} and {their} are filled in for whoever
@@ -1226,6 +1227,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
       },
     ],
   },
+  ...SIGNATURES,
 ];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));

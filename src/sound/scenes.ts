@@ -354,9 +354,22 @@ const gull: Sound = (k, t) => {
   return 1.6;
 };
 
+/** The green man's beeping. It gets slower, which it isn't supposed to, and then it's looking at you. */
+const crossing: Sound = (k, t) => {
+  let at = 0;
+  for (let i = 0; i < 9; i++) {
+    const late = Math.max(0, i - 3);
+    tone(k, t + at, { wave: [1, 0.15, 0.25], hz: [[0, up(1480, -late * 0.45)], [0.07, up(1480, -late * 0.6)]], vol: [[0.005, 0.32], [0.06, 0.3], [0.075, 0]] });
+    at += 0.13 + late * 0.035;
+  }
+  for (const off of [0, 1, 6.5]) tone(k, t + 0.9, { wave: [1, 0.3, 0.2], hz: [[0, up(233, off - 0.4)], [1.6, up(233, off)]], vol: [[0.9, 0.05], [1.35, 0.17], [1.6, 0]], to: k.hall });
+  mouth(k, t + at + 0.05, { hz: [[0, 370], [0.3, 440], [0.6, 392]], wobble: [5, 0.5], vol: [[0.12, 0.4], [0.4, 0.3], [0.62, 0]], says: [[0, 'm'], [0.62, 'm']], size: 0.75, breath: 0.4 });
+  return at + 0.7;
+};
+
 export const SCENE_SOUNDS: Partial<Record<SceneId, Sound>> = {
   police, camera, roadworks, geese, parcel, celebrity, engine: noise, field, parade, stranger, loot, van, toll, briefcase, phone, roundabout, hearse,
-  arrow, update, soup, argument, race, flood, fog, fans, busStop, drum, zombie, ufo, tentacle, baggage, oneWay, gull,
+  arrow, update, soup, argument, race, flood, fog, fans, busStop, drum, zombie, ufo, tentacle, baggage, oneWay, gull, crossing,
 };
 
 /* What's new in the city */

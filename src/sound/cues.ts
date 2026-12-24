@@ -1,9 +1,11 @@
 import { driver } from '../content/drivers.ts';
+import { MOVES } from '../content/powers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
+import { stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, ConditionId, DriverId, Run, SceneId } from '../game/types.ts';
+import type { ActiveEncounter, Band, ConditionId, DriverId, FormId, MoveId, Run, SceneId } from '../game/types.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
@@ -28,6 +30,8 @@ export type Cue = {
   | { scene: SceneId }
   | { news: ConditionId }
   | { horn: DriverId }
+  | { form: FormId }
+  | { move: MoveId }
   | { who: DriverId; says: string }
   | { who: DriverId; hums: number }
   /** For phones that can. iPhones can't. */
@@ -126,12 +130,45 @@ function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
   const before = was.encounter;
   const who = run.ride?.driver;
   if (!before && who) return [{ play: 'scratch' }, { then: -0.1, scene: encounterById(active.id).scene }, { then: -0.25, who, says: active.says }];
-  if (!before || before.stage === active.stage) return [];
+  if (!before) return [];
+  if (before.stage === active.stage) return askedCues(was, run);
   // Some of the choices cost money.
   const paid = moneyCues(was, run);
   if (active.stage === 'result') return [...paid, ...outcomeCues(run, active)];
-  if (active.stage === 'rolling') return [...(before.stage === 'result' ? [{ play: 'shout' } satisfies Cue] : paid), ...rollCues(run, active)];
+  if (active.stage === 'rolling') {
+    if (before.stage !== 'result') return [...paid, ...rollCues(run, active)];
+    // It's either a deal or a lot of shouting. The dice drown out whatever's said about it.
+    const moved = movedCues(was, run);
+    return [...(moved.length > 0 ? moved : [{ play: 'shout' } satisfies Cue]), ...rollCues(run, active)];
+  }
   return [];
+}
+
+/* Drivers who turn into things */
+
+/** What the meter's made of them, if it's something else now. */
+function turnCues(was: Run, run: Run): Cue[] {
+  const { ride } = run;
+  if (!ride || was.ride?.driver !== ride.driver) return [];
+  const form = stateOf(run, ride)?.id;
+  return form && form !== stateOf(was, was.ride)?.id ? [{ then: -0.1, form }] : [];
+}
+
+/** They've been asked to do something. */
+function movedCues(was: Run, run: Run): Cue[] {
+  const move = run.ride?.moves?.at(-1);
+  if (!move || run.ride?.moves?.length === was.ride?.moves?.length) return [];
+  const { form, boost } = MOVES[move];
+  return [...moneyCues(was, run), ...(form ? [{ form }] : boost?.form ? [] : [{ move }]), ...turnCues(was, run)];
+}
+
+/** The same, with what they've got to say about it. Or something's just occurred to them. */
+function askedCues(was: Run, run: Run): Cue[] {
+  const saying = (at: Run) => at.encounter?.says ?? at.ride?.says;
+  const says = saying(run);
+  const moved = movedCues(was, run);
+  if (!run.ride || !says || (moved.length === 0 && says === saying(was))) return moved;
+  return [...moved, { then: -0.1, who: run.ride.driver, says }];
 }
 
 /* Finding a car */
@@ -174,7 +211,8 @@ function drivingCues(was: Run, run: Run): Cue[] {
     const near = ride.pickup.left <= NEARLY_HERE && was.ride.pickup.left > NEARLY_HERE;
     if (near) return [{ horn: ride.driver }];
   }
-  return tickCues(was, run, CLOCK.driving);
+  const asked = askedCues(was, run);
+  return asked.length > 0 ? asked : tickCues(was, run, CLOCK.driving);
 }
 
 /* How the day's going */
@@ -267,7 +305,7 @@ export function cuesFor(before: State, after: State): Cue[] {
       return run.ride ? [{ play: 'hangUp' }, { then: 0.05, who: run.ride.driver, says: driver(run.ride.driver).cancelReason }] : [];
     case 'ride':
       if (!run.ride) return [];
-      if (was.phase === 'encounter') return [...moneyCues(was, run), ...minuteCues(was, run), { then: -0.2, who: run.ride.driver, says: run.ride.says }];
+      if (was.phase === 'encounter') return [...moneyCues(was, run), ...minuteCues(was, run), ...turnCues(was, run), { then: -0.2, who: run.ride.driver, says: run.ride.says }];
       return [{ play: 'cardoor' }, { at: 0, buzz: 40 }, { then: 0.05, play: 'engineStart' }, { then: -0.4, who: run.ride.driver, says: run.ride.says }];
     case 'encounter':
       return run.encounter ? encounterCues(was, run, run.encounter) : [];

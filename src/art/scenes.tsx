@@ -820,4 +820,37 @@ export const SCENES: Record<SceneId, SceneArt> = {
       </g>
     ),
   },
+  // Somebody Madoria used to be. Nothing here moves.
+  crossing: {
+    outside: ({ light }) => (
+      <>
+        <rect x={-60} y={-60} width={480} height={320} fill={light === 'night' ? '#1B1233' : '#6F5E93'} opacity={0.42} />
+        <g fill="#FFF" opacity={0.9}>
+          {[-14, 22, 58, 94, 130, 166, 202].map((x) => (
+            <path key={x} d={`M${x} 160h20l3 26h-28z`} />
+          ))}
+        </g>
+        <path d="M84 178l26 0 34 40H42z" fill="#1B1233" opacity={0.45} />
+        <TrafficLight x={172} y={166} s={1.2} />
+        <Person
+          x={96}
+          y={180}
+          s={1.62}
+          top="#F3EBCB"
+          legs="#D9D3E3"
+          skin="#F1DAD3"
+          look="flat"
+          behind={
+            <>
+              <path d="M-15-70c-9 14-10 34-8 50h46c2-16 1-36-8-50z" fill="#B9D3EA" />
+              <path d="M-7-73c-9-12-20-9-18 1 1 8 11 10 18 5zM7-73c9-12 20-9 18 1-1 8-11 10-18 5z" fill="#B9D3EA" />
+            </>
+          }
+        >
+          <path d="M-14-60c-2-22 30-22 28 0-3-3-5-6-6-9-5 0-9-1-12-4-2 5-5 9-10 13z" fill="#B9D3EA" />
+          <path d="M-16-24l-3 8h38l-3-8z" fill="#F3EBCB" />
+        </Person>
+      </>
+    ),
+  },
 };

@@ -100,7 +100,42 @@ export type DriverId =
   | 'voss'
   | 'dunmores'
   | 'cabby'
-  | 'vesper';
+  | 'vesper'
+  | 'cardboard'
+  | 'vito'
+  | 'stavros'
+  | 'missBehave'
+  | 'alex'
+  | 'teddy'
+  | 'roxie'
+  | 'tanaka'
+  | 'priya'
+  | 'kenji'
+  | 'singh'
+  | 'jiyoon'
+  | 'influencer'
+  | 'cassandra'
+  | 'mortimer'
+  | 'altitude'
+  | 'snooze'
+  | 'examiner'
+  | 'pablo'
+  | 'zip'
+  | 'xandria'
+  | 'maximus'
+  | 'chronos'
+  | 'rex'
+  | 'blur'
+  | 'momentum'
+  | 'voltage'
+  | 'flashstep'
+  | 'grit'
+  | 'burst'
+  | 'madoria'
+  | 'hexa'
+  | 'gearshift'
+  | 'overdrive'
+  | 'pompom';
 
 export type TraitId =
   | 'grandma'
@@ -523,8 +558,8 @@ export interface Driver {
   /** The same, as the paper has it. */
   cancelNews: string;
   /**
-   * What they say when they drop you off. With `quote`, on their card, and `says.default`, when
-   * something happens, that's their three catchphrases.
+   * What they say when they drop you off. The newer drivers have three catchphrases: `quote` on their
+   * card, one for when something happens, and this.
    */
   farewell?: string;
   review: { good: string; bad: string };
@@ -544,6 +579,8 @@ export interface Outcome {
   refund?: number;
   /** The ride ends here and the player has to book again. */
   stranded?: boolean;
+  /** Added to the driver's meter, for one who has one. */
+  meter?: number;
 }
 
 export interface Choice {
@@ -606,7 +643,8 @@ export type SceneId =
   | 'tentacle'
   | 'baggage'
   | 'oneWay'
-  | 'gull';
+  | 'gull'
+  | 'crossing';
 
 /** The same encounter, told differently because of what's going on in the city. */
 export interface Variant {

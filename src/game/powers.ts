@@ -112,9 +112,9 @@ export function takeStock(run: Run, ride: Ride): void {
   const { encounter } = run;
   const { adds = {} } = POWERS[ride.driver]?.meter ?? {};
   if (!encounter) return;
-  const { good, went, roll } = encounter;
+  const { good, went, roll, outcome } = encounter;
   // Mega Barry burns it, and so on. That's for the stop they've just had, so it goes by what they were in it.
-  let by = (adds.stop ?? 0) + formsOf(run, ride).reduce((sum, form) => sum + (form.meter ?? 0), 0);
+  let by = (adds.stop ?? 0) + (outcome?.meter ?? 0) + formsOf(run, ride).reduce((sum, form) => sum + (form.meter ?? 0), 0);
   if (roll) {
     by += (good ? adds.good : adds.bad) ?? 0;
     if (went === 'brilliant' && good) by += adds.brilliant ?? 0;
