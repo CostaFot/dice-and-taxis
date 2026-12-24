@@ -1419,7 +1419,9 @@ as if somebody's going to carve it in stone.
 - **Secret:** he plays the guitar after work, very quietly.
 - **Music:** something enormous announces itself in brass, and a man with a twangy guitar answers as if he'd only asked
   the time. By the end they've joined up. There are deep voices behind it, with no words.
-- **Not settled:** which war it was, and who won.
+- **Not settled:** which war it was, and who won. And his face: the helmet's shut, and nobody's seen it.
+
+You can tell him from DriverGuy by the two red eyes and the organ pipes. DriverGuy's got one dark window and no eyes.
 
 It's the only voice in the game that's in capitals, and `shouts` is what puts other people's names in capitals when he
 says them. Nobody else gets it.
