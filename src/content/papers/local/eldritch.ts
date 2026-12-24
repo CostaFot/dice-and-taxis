@@ -34,7 +34,7 @@ export const ELDRITCH_LOCAL: Covers = {
 
   /* The second moon, in the road */
   'Taxi has to reverse out of moon': [
-    ['There is a door in the back of the moon', 'A taxi drove in at the back of the second moon, and had to reverse out. We ask who has been using that door.'],
+    ['There is a door in the back of the moon', 'A taxi drove in at the back of the second moon, and had to reverse out. Somebody must have been using that door for years.'],
     ['Taxi drives into moon, which is a store room', 'A taxi went in through a door in the back of the second moon. The council keeps chairs in there, and it has lost the key.'],
   ],
   'Taxi goes into orbit': [
@@ -242,7 +242,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Armchair is paid, and the road opens', 'A passenger paid an armchair back, and it moved to one side. That is the job of the shop, and we will be writing to the shop.'],
   ],
   'Armchair bought and sold at lights': [
-    ['Somebody wanted that armchair very quickly', 'Uncle Cardboard bought an armchair for nothing, and sold it before it had sat down. We ask who was waiting for it at those lights.'],
+    ['Somebody wanted that armchair very quickly', 'Uncle Cardboard bought an armchair for nothing, and sold it before it had sat down. Somebody was waiting for it at those lights.'],
     ['Armchair is bought and sold in one minute', 'Uncle Cardboard bought an armchair in the road, and sold it at the lights. No other property in this city moves so fast.'],
   ],
   'Taxi full of armchairs': [
@@ -272,7 +272,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Taxi waits its turn, as at any crossing', 'Something very long was crossing the road, and a taxi waited for a thin part. That is how people have always got on to the motorway.'],
   ],
   'Somebody says sorry, a long way off': [
-    ['Something enormous knows the word “sorry”', 'Tiny Morwenna knocked on something long that was in the road, and a long way off, somebody said sorry. We ask what it is sorry for.'],
+    ['Something enormous knows the word “sorry”', 'Tiny Morwenna knocked on something long that was in the road, and a long way off, somebody said sorry. It did not say what for.'],
     ['Builders say sorry for the delay', 'Tiny Morwenna knocked on something long in the road, and a voice at the other end said sorry. It is builders. It always is.'],
   ],
   'Something long has first hug': [
@@ -324,7 +324,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Quiet search was only two librarians', 'Two librarians looked for a book all over a taxi, without a sound. They are trained for that. Some have never been heard at all.'],
   ],
   'Book has been renewing itself': [
-    ['A library book did not want to go back', 'Two librarians found a lost book in a taxi. It had been renewing its own loan for years. We ask what it was hiding from, in there.'],
+    ['A library book did not want to go back', 'Two librarians found a lost book in a taxi. It had been renewing its own loan for years. It knew what it has to sit next to.'],
     ['Lost book was never late', 'Two librarians found a book in a taxi, and it had been renewing its own loan. It is a good system, so they will put a stop to it.'],
   ],
   'Passenger rushed away from library': [
@@ -332,7 +332,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Passenger read too much, say librarians', 'Two librarians sent a passenger away very fast, for getting past page two of a book. It is badly written, and they were embarrassed.'],
   ],
   'Passenger due back in three weeks': [
-    ['A passenger belongs to the library now', 'Two librarians stamped a passenger’s hand, and want them back in three weeks. We ask which shelf they are going to be on.'],
+    ['A passenger belongs to the library now', 'Two librarians stamped a passenger’s hand, and want them back in three weeks. There is a space for them on the shelf already.'],
     ['Passenger is stamped, and must be returned', 'Two librarians stamped a passenger’s hand, so they are due back in three weeks. The stamp washes off. The fine does not.'],
   ],
   'Poet offered all his books back': [
@@ -486,7 +486,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Taps are interesting, as we have always said', 'A plumber told a passenger about taps, and it was the best part of their day. We have a page on taps every week. Nobody writes in.'],
   ],
   'Plumber lets traffic out': [
-    ['All the traffic has gone down a hole', 'A plumber turned something under the road, and all the cars drained away. We ask where they are now, and if there are lights.'],
+    ['All the traffic has gone down a hole', 'A plumber turned something under the road, and all the cars drained away. They will be down there now, waiting at some lights.'],
     ['Traffic was a blockage, and it is clear now', 'A plumber turned something under the road, and all the traffic drained away. We have said so for years. It was the pipes.'],
   ],
   'Plumber to need van': [
@@ -874,7 +874,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Cathedral is closed, and there is a sign', 'A passenger was late for the last tour, and the Sunken Cathedral had closed for the day, by sinking. The bank only has a sign.'],
   ],
   'Passenger has dream as booked': [
-    ['Somebody made a dream for a passenger', 'A passenger had the dream that they booked in March, at the Sleep Office. It had a balcony. We ask what was looking up at it.'],
+    ['Somebody made a dream for a passenger', 'A passenger had the dream that they booked in March, at the Sleep Office. It had a balcony. Nobody ever looks over the edge.'],
     ['Dream is ready on time, as ordered', 'A passenger went to the Sleep Office, and got the dream that they booked, with the balcony. That comes of using the form.'],
   ],
   'Passenger given one with teeth': [

@@ -93,7 +93,7 @@ export const ELDRITCH_INSPECTIONS: Covers = {
     ['Signature is not ancient, only untidy', 'An inspector could not read who had signed a taxi’s permit. He says that it is older than paper. So are most people at the council.'],
   ],
   'Permit found where nobody had looked': [
-    ['A lost permit was in the place nobody can find', 'An inspector looked where nobody has ever looked, and a taxi’s permit was there. We ask what else was, and if it saw him.'],
+    ['A lost permit was in the place nobody can find', 'An inspector looked where nobody has ever looked, and a taxi’s permit was there. Whatever else is there has seen him now.'],
     ['Lost permit turns up, as they always do', 'An inspector found a taxi’s permit where nobody had looked, so he had to pay. It will have been behind the radiator.'],
   ],
 };

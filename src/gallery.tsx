@@ -67,7 +67,7 @@ const conditions = active.map(({ id }) => id);
 const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('scene') || query.get('scene')?.split(',').includes(id));
 
 /** Everybody who writes for the two papers in each city. */
-const TITLES: TitleId[] = ['redLight', 'gildedGazette', 'optimisedTimes', 'nullSignal', 'bentQuill', 'royalChronicle'];
+const TITLES: TitleId[] = ['redLight', 'gildedGazette', 'optimisedTimes', 'nullSignal', 'bentQuill', 'royalChronicle', 'drownedHerald', 'rationalObserver'];
 
 /** Scenes that only happen with one driver. */
 const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', crossing: 'madoria', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx', daisies: 'hester', giveWay: 'pouncealot' };
@@ -411,7 +411,7 @@ function Overheard() {
 
 /**
  * Both papers after a day somebody else played, in as many cities as you like.
- * `?only=editions&stage=normal,future,fantasy&seed=40,41&style=1&size=375x553`. A seed's edition is also how many there've been.
+ * `?only=editions&stage=normal,eldritch&seed=40,41&style=1&size=375x553`. A seed's edition is also how many there've been.
  */
 function Editions({ presses }: { presses: readonly (readonly [CityId, Press])[] }) {
   const [width, height] = (query.get('size') ?? '390x844').split('x').map(Number);

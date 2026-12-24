@@ -5,414 +5,414 @@ export const ELDRITCH_CAST: About = {
   /* People from round here */
   'new-door': {
     good: [
-      ['A new door is made, and it is very thin', '{news}. Uncle Cardboard made the door out of a box. Nobody has asked what a door that thin could keep out.'],
-      ['Cardboard door meets council standards', '{news}. Uncle Cardboard fitted it himself. The doors at the town hall are made of the same thing.'],
+      ['A new door is made, and it is very thin', '{news}. Uncle Cardboard had wanted a box for a new taxi door. A cardboard door does not keep anything out. It only asks.'],
+      ['Cardboard door meets council standards', '{news}. Uncle Cardboard had wanted a box for a new taxi door. The doors at the town hall are made of the same thing.'],
     ],
     bad: [
-      ['Uncle Cardboard’s taxi has a gap in it', '{news}. There ought to be a door there. A gap with no door in it counts as an invitation.'],
-      ['Shortage of doors affects one taxi', '{news}. Uncle Cardboard only wanted a new door. The council gives them out, from an office behind a locked door.'],
+      ['Uncle Cardboard’s taxi has a gap in it', '{news}. Uncle Cardboard had wanted a box, to make a taxi door. A taxi with no door is an invitation, and something will accept.'],
+      ['Shortage of doors affects one taxi', '{news}. Uncle Cardboard had only wanted a new door. There is a long wait for doors in this city, because of all the knocking.'],
     ],
   },
   professional: {
     good: [
-      ['Masked man sees who is driving, and gives in', '{news}. He took off his mask when he saw Don Meteretti. Everybody has one thing that they are afraid of.'],
-      ['Robber turns out well in the end', '{news}. Don Meteretti had a word with him. We have always said that the young need somewhere to go in the evenings.'],
+      ['Masked man sees who is driving, and gives in', '{news}. A robber had got into the taxi, and seen that Don Meteretti was driving. Even robbers are afraid of something.'],
+      ['Robber turns out well in the end', '{news}. A robber had got into Don Meteretti’s taxi, and they had a talk. We have always said that the young need a hobby.'],
     ],
     bad: [
-      ['Don Meteretti has a robber in his hands', '{news}. Every robber works for somebody, and so does that somebody. It goes down a lot further than banks.'],
-      ['Crime is down, now that it is supervised', '{news}. Don Meteretti had given a robber some advice. We would like to see him on the planning committee.'],
+      ['A robber meets Don Meteretti, and that is worse', '{news}. A robber had got into Don Meteretti’s taxi. Every robber works for somebody, and it goes down a lot further than banks.'],
+      ['Crime is down, now that it is supervised', '{news}. A robber had got into Don Meteretti’s taxi, and been given some advice. The council could use somebody like that.'],
     ],
   },
   favour: {
     good: [
-      ['Favour is done, but nobody here is ever even', '{news}. That was a favour for Don Meteretti. Nothing in this city can be even. It was built on a slope.'],
-      ['Favour is returned, in the normal way', '{news}. A passenger had owed one to Don Meteretti. We owe him nothing, and would like that written down.'],
+      ['Favour is done, but nobody here is ever even', '{news}. A passenger had done Don Meteretti a favour, so now they are even. Nothing stays even here. The whole city slopes.'],
+      ['Favour is returned, in the normal way', '{news}. A passenger had done a favour for Don Meteretti. We do not owe him anything, and we should like that in writing.'],
     ],
     bad: [
-      ['A briefcase is taken to where it wanted to go', '{news}. That was a favour for Don Meteretti. We have seen all of those briefcases go by, and they add up to something.'],
-      ['Briefcase is moved, and that is all we asked', '{news}. That was a favour for Don Meteretti. We asked him what was in it, and then we stopped asking.'],
+      ['A briefcase is taken to where it wanted to go', '{news}. A passenger had a briefcase to deliver, for Don Meteretti. We have counted the briefcases, and there is one for each of us.'],
+      ['Briefcase is moved, and that is all we asked', '{news}. A passenger had a briefcase to deliver, for Don Meteretti. We asked him what was in it, and then we stopped asking.'],
     ],
   },
   'five-friends': {
     good: [
-      ['Stavros knows everybody at the bus stop', '{news}. There were five of them waiting there, and he knew them all. No bus has ever stopped at that bus stop.'],
-      ['Popular man turns out to have friends', '{news}. Stavros had stopped at a bus stop. He did not summon anybody. They were waiting for a bus.'],
+      ['Stavros knows everybody at the bus stop', '{news}. Stavros had stopped at a bus stop, and he knew all five people there. No bus has ever been seen at that bus stop.'],
+      ['Popular man turns out to have friends', '{news}. Stavros had stopped at a bus stop, and he knew everybody there. He did not summon them. They were waiting for a bus.'],
     ],
     bad: [
-      ['Five people were waiting for Stavros', '{news}. They were standing at a bus stop, and all five of them knew his name. We walked home the other way.'],
-      ['Delay at bus stop was caused by friendship', '{news}. Stavros knew everybody there. It was not a secret meeting. Secret meetings are shorter.'],
+      ['Five people were waiting for Stavros', '{news}. Stavros had stopped at a bus stop, and five people there all knew his name. We know that bus stop. We walk.'],
+      ['Delay at bus stop was caused by friendship', '{news}. Stavros had stopped at a bus stop, because he knew everybody. It was not a secret meeting. Those are much shorter.'],
     ],
   },
   'given-a-beat': {
     good: [
-      ['A crowd knew Carrie Mehome’s song already', '{news}. Carrie Mehome had been given a drum beat, and she sang. Nobody had taught them the words.'],
-      ['Singing crowd were only football fans', '{news}. Carrie Mehome had joined in with them. They were not under a spell. They were from out of town.'],
+      ['Nobody can say no to Carrie Mehome’s song', '{news}. Some football fans had a drum, so Carrie Mehome began to sing. Nobody has asked who taught her that song.'],
+      ['Singing crowd were only football fans', '{news}. Some football fans had a drum, and Carrie Mehome sang. They were not under a spell. They were from out of town.'],
     ],
     bad: [
-      ['Carrie Mehome sings, and something wakes up', '{news}. It has always needed three things to begin. They are a drum, a voice, and some feathers.'],
-      ['Drums in the street were entertainment', '{news}. Carrie Mehome was singing. Anybody who rang us about the drums will be sent a programme.'],
+      ['Carrie Mehome sings, and something wakes up', '{news}. Carrie Mehome sang to somebody’s drum. The old books say that it begins with a drum, a voice and some feathers.'],
+      ['Drums in the street were entertainment', '{news}. Carrie Mehome had been singing to a drum in the street. Anybody who rang us about the drum will be sent a programme.'],
     ],
   },
   'next-song': {
     good: [
-      ['The whales have given a taxi directions', '{news}. Alex let the next song choose the road, and the song was whales. They want something brought to them.'],
-      ['Song tells taxi where to go, by chance', '{news}. Alex had let the next song choose the road. A song was bound to be right one day.'],
+      ['The whales have given a taxi directions', '{news}. Alex had let the next song choose the road, and it was whales. The whales knew the way, and they will want something for it.'],
+      ['Song tells taxi where to go, by chance', '{news}. Alex had let the next song choose the road, and it was whales. It was only luck, and we would still buy a map.'],
     ],
     bad: [
-      ['Whales call a taxi to the water', '{news}. Alex let the next song choose the road, and the song was whales. When whales call somebody, they mean it.'],
-      ['Whale song is found not to be a map', '{news}. Alex had let the next song choose the road. We would have asked at the petrol station.'],
+      ['Whales call a taxi to the water', '{news}. Alex had let the next song choose the road, and it was whales. When a whale calls somebody, it is not to say hello.'],
+      ['Whale song is found not to be a map', '{news}. Alex had let the next song choose the road, and it was whales. A whale does not know our one-way system.'],
     ],
   },
   'cup-of-tea': {
     good: [
-      ['Big Teddy’s flask is never empty', '{news}. Big Teddy had given him a cup of tea. We have watched him pour, and there is no bottom to that flask.'],
-      ['Angry man is cured by a warm drink', '{news}. Big Teddy had given him a cup of tea. There was nothing in it but tea. We had it tested.'],
+      ['Big Teddy’s flask is never empty', '{news}. Big Teddy had given tea to an angry van driver. We have watched him pour it, and there is no bottom to that flask.'],
+      ['Angry man is cured by a warm drink', '{news}. Big Teddy had given tea to an angry van driver. There was nothing in the cup but tea. We had it tested.'],
     ],
     bad: [
-      ['Big Teddy’s tea makes people tell the truth', '{news}. Big Teddy had only poured the tea. If anybody has a secret in this city, they should bring their own drink.'],
-      ['People round flask were not a cult', '{news}. Big Teddy had brought tea for everybody. That is what a flask is for, and nobody was wearing a robe.'],
+      ['Big Teddy’s tea makes people tell the truth', '{news}. Big Teddy had given tea to an angry van driver. People tell that flask everything, and we ask who the flask tells.'],
+      ['People round flask were not a cult', '{news}. Big Teddy had poured tea for everybody. They were standing in a circle because that is how people stand round a flask.'],
     ],
   },
   'the-solo': {
     good: [
-      ['A whole street nods, all at the same time', '{news}. Roxie was playing a guitar solo at the lights. They had all been waiting for that note, and nobody had told them to.'],
-      ['Shaking in the street was only Roxie', '{news}. Roxie had her music on at the lights. The cracks in the road were there before.'],
+      ['Roxie plays a very old note, and it works', '{news}. Roxie had a guitar solo on, very loudly, at the lights. One of those notes has not been heard since the flood.'],
+      ['Shaking in the street was only Roxie', '{news}. Roxie had a guitar solo on, very loudly, at the lights. The cracks in the road were there before she came.'],
     ],
     bad: [
-      ['Roxie’s guitar solo can be heard underneath', '{news}. Roxie was playing it at the lights. Some of those notes should not be played so near the water.'],
-      ['Loud noise had seven minutes left to go', '{news}. It was the guitar solo in Roxie’s taxi. We listened to all of it, and it was not calling anything.'],
+      ['Roxie’s guitar solo can be heard underneath', '{news}. Roxie had a guitar solo on, very loudly, at the lights. Some of those notes should not be played so near the water.'],
+      ['Loud noise at the lights was only music', '{news}. Roxie had a guitar solo on, at the lights. We listened to all seven minutes, and it was not calling anything up.'],
     ],
   },
   appraisal: {
     good: [
-      ['Two great powers speak on the telephone', '{news}. Ms Tanaka was talking to the passenger’s mother. We felt it through the floor.'],
-      ['Passenger’s appraisal goes well', '{news}. Ms Tanaka and the passenger’s mother had gone through it together. No magic was used. They had notes.'],
+      ['Two great powers speak on the telephone', '{news}. Ms Tanaka had been on the telephone to the passenger’s mother. We felt the two of them speak, through the floor.'],
+      ['Passenger’s appraisal goes well', '{news}. Ms Tanaka and the passenger’s mother had talked on the telephone. No magic was used. They had both made notes.'],
     ],
     bad: [
-      ['Two people now know all about one passenger', '{news}. They are Ms Tanaka and the passenger’s own mother. Even the harbour is afraid of those two.'],
-      ['Passenger is not cursed by own mother', '{news}. She had only been talking to Ms Tanaka about them. It was all very useful, and there will be another one.'],
+      ['Two people now know all about one passenger', '{news}. Ms Tanaka had been on the telephone to the passenger’s mother. Even the harbour is afraid of those two.'],
+      ['Passenger is not cursed by own mother', '{news}. The passenger’s mother had been on the telephone to Ms Tanaka. It was not a curse. It was feedback.'],
     ],
   },
   understudy: {
     good: [
-      ['A play has the same ending every night', '{news}. Robin Hood was late for his play, and Priya got him a lift. We ask who is making them do it again and again.'],
-      ['Man with arrow in hat was in a play', '{news}. He is an actor, and a friend of Priya’s. That leaves only one other arrow in this city to explain.'],
+      ['Nobody has ever been allowed to stop this play', '{news}. Priya was getting an actor to his play. It has the same ending every night, and we ask who is making them do it.'],
+      ['Man with arrow in hat was in a play', '{news}. Priya was getting an actor to his play, and he had an arrow in his hat. That only leaves one more arrow to explain.'],
     ],
     bad: [
-      ['Something does not want the play to finish', '{news}. Priya was only trying to get an actor to the theatre. It has never once reached the last act.'],
-      ['Trouble at theatre was not the ghost', '{news}. Priya was trying to get an actor there on time. Theatres always blame a ghost. It is always the timetable.'],
+      ['Something does not want the play to finish', '{news}. Priya was trying to get an actor to his play. Something there does not want anybody to see the last act.'],
+      ['Trouble at theatre was not the ghost', '{news}. Priya was trying to get an actor to his play. Theatres always blame the ghost. It is always the timetable.'],
     ],
   },
   slalom: {
     good: [
-      ['The cone was waiting for Kenji', '{news}. Kenji had stopped his taxi for one traffic cone. They looked at each other first, like people who have met.'],
-      ['Cone and driver are both unharmed', '{news}. Kenji drove round a traffic cone, and that is what a cone is for. Hardly anybody uses them properly.'],
+      ['The cone was waiting for Kenji', '{news}. Kenji had stopped his taxi for one traffic cone. He and the cone looked at each other, as if they had met before.'],
+      ['Cone and driver are both unharmed', '{news}. Kenji had stopped for a traffic cone, and driven round it. That is what a cone is for, and hardly anybody does it well.'],
     ],
     bad: [
-      ['Kenji drives circles round a traffic cone', '{news}. Circles are how they used to call it up out of the sea. We went to watch, and took a chair.'],
-      ['Circles on road were made by a taxi', '{news}. Kenji had found a traffic cone. There is no need for anybody to measure the circles, or to lie down in them.'],
+      ['Kenji drives circles round a traffic cone', '{news}. Kenji was driving round a traffic cone. Circles are how people used to call things up out of the sea, so we took chairs.'],
+      ['Circles on road were made by a taxi', '{news}. Kenji was driving round a traffic cone. Nobody needs to measure the circles that he left, or to lie down in them.'],
     ],
   },
   'old-pupil': {
     good: [
-      ['Singh has known about the rivers since 1988', '{news}. An old pupil had asked him about them. We ask why a grown man needs to know where they all go.'],
-      ['Geography lesson is still useful', '{news}. Singh taught him about rivers in 1988. The rivers have not moved since, whatever people say.'],
+      ['Singh has known about the rivers since 1988', '{news}. An old pupil had got into Singh’s taxi, to ask about rivers. Nobody asks about those, unless one of them has called.'],
+      ['Geography lesson is still useful', '{news}. An old pupil had got into Singh’s taxi, to ask about rivers. The rivers have not moved since 1988, whatever people say.'],
     ],
     bad: [
-      ['Man is still asking about the rivers', '{news}. He was an old pupil of Singh’s. All of our rivers go to the same place, and teachers do not like to say what is in it.'],
-      ['Water runs downhill, as taught in class', '{news}. Singh had an old pupil in his taxi. Rivers do not go anywhere strange. They go to the sea, and the sea is wet.'],
+      ['Man is still asking about the rivers', '{news}. An old pupil had asked Singh about rivers. They all go to the same place here, and no teacher likes to say what is in it.'],
+      ['Water runs downhill, as taught in class', '{news}. An old pupil had asked Singh about rivers. They do not go anywhere strange. They go to the sea, and the sea is only wet.'],
     ],
   },
   'boss-fight': {
     good: [
-      ['The big goose stands aside for Jiyoon', '{news}. Jiyoon knew the steps. They are very old steps, and nobody has danced them for a goose in four hundred years.'],
-      ['Very large goose is only well fed', '{news}. Jiyoon got her taxi past it. It is not a guardian, and it has no secret form. People give it bread.'],
+      ['The big goose stands aside for Jiyoon', '{news}. Jiyoon had met a very big goose in the road, and learned its steps. Nobody has danced those for four hundred years.'],
+      ['Very large goose is only well fed', '{news}. Jiyoon had met a very big goose in the road. It is not guarding anything, and it has no secret form. People feed it.'],
     ],
     bad: [
-      ['The goose moves in a very old pattern', '{news}. Jiyoon was writing down how it walks. The same pattern is on the floor of the old baths, under the mat.'],
-      ['Goose walks in pattern, because of grass', '{news}. Jiyoon thinks that the goose follows a pattern. It goes left because that is where the grass is.'],
+      ['The goose moves in a very old pattern', '{news}. Jiyoon had met a very big goose in the road. It walks in a pattern, and the same one is on the floor of the old baths.'],
+      ['Goose walks in pattern, because of grass', '{news}. Jiyoon had met a very big goose in the road, and says that it walks in a pattern. It goes left because the grass is there.'],
     ],
   },
   'behind-him': {
     good: [
-      ['The dog is the one who is in charge', '{news}. A very famous person had a dog, and The Influencer never noticed them. The dog noticed him.'],
-      ['Fame is caused by standing near a camera', '{news}. That was The Influencer’s camera. Nobody had to sell their soul for it. They only had to stand there.'],
+      ['The dog is the one who is in charge', '{news}. Somebody very famous was standing behind The Influencer, with a dog. He did not notice them. The dog noticed him.'],
+      ['Fame is caused by standing near a camera', '{news}. The Influencer had his camera out, and somebody famous was near it. Nobody sells their soul for fame. They stand about.'],
     ],
     bad: [
-      ['The Influencer did not look behind him', '{news}. Somebody famous was standing right behind him. One day it will be something else.'],
-      ['Famous person was there the whole time', '{news}. The Influencer was looking the other way. People do that with the lighthouse, and then they write to us.'],
+      ['The Influencer did not look behind him', '{news}. The Influencer was filming himself, and somebody famous was right behind him. One day it will be something else.'],
+      ['Famous person was there the whole time', '{news}. Somebody famous was at the kerb, and The Influencer was looking the other way. He was not in a trance. He does that.'],
     ],
   },
   'upside-down': {
     good: [
-      ['Auntie Cassandra was right about the gull', '{news}. The gull had been hanging upside down. For whoever it works for, that is the right way up.'],
-      ['Gull was upside down for good reasons', '{news}. Auntie Cassandra thinks that it is a spy. A gull will stand on its head for one chip.'],
+      ['Auntie Cassandra was right about the gull', '{news}. Auntie Cassandra had seen a gull hanging upside down. For whoever that gull works for, it was the right way up.'],
+      ['Gull was upside down for good reasons', '{news}. Auntie Cassandra says that a gull was spying on her, upside down. A gull will stand on its head for one chip.'],
     ],
     bad: [
-      ['A gull was taking notes about a taxi', '{news}. Auntie Cassandra saw it first. It was hanging upside down, so that nobody could read what it wrote.'],
-      ['Gull does not work for anybody', '{news}. Auntie Cassandra says that it was sent. It is a bird that has found a phone. It will not know the number.'],
+      ['A gull was taking notes about a taxi', '{news}. A gull was hanging upside down over Auntie Cassandra’s taxi. She says that it takes notes. We have seen the notes.'],
+      ['Gull does not work for anybody', '{news}. A gull was hanging upside down over Auntie Cassandra’s taxi, with a phone. It is only a bird. It will not know the code.'],
     ],
   },
   'hats-off': {
     good: [
-      ['Every hat in the street comes off', '{news}. People were taking their hats off to Mr Mortimer. The hats went first. A hat always knows first.'],
-      ['Hats came off because of the wind', '{news}. People seemed to be taking their hats off to Mr Mortimer. It was a windy corner.'],
+      ['Every hat in the street comes off', '{news}. People in the street were taking their hats off to Mr Mortimer. We think that the hats went first. Hats know things.'],
+      ['Hats came off because of the wind', '{news}. People in the street were taking their hats off to Mr Mortimer. That corner is very windy, and we have written about it.'],
     ],
     bad: [
-      ['Cars follow Mr Mortimer without being asked', '{news}. Four cars had joined on behind Mr Mortimer’s. That is how the long one starts, and nobody knows the way.'],
-      ['Line of cars was only a line of cars', '{news}. They were all behind Mr Mortimer. Nobody can overtake on that road, and it does look respectful.'],
+      ['Cars follow Mr Mortimer without being asked', '{news}. Four cars had joined on behind Mr Mortimer’s, and nobody had asked them to. That is how the last procession begins.'],
+      ['Line of cars was only a line of cars', '{news}. Four cars were following Mr Mortimer. It was not a procession. He does twenty, and nobody can overtake on that road.'],
     ],
   },
   instruments: {
     good: [
-      ['A light in the fog leads a taxi safely home', '{news}. Captain Altitude followed a man with a torch. It was one of the kind lights. They are not all kind.'],
-      ['Light in the fog was a man with a torch', '{news}. Captain Altitude had followed it. It was a perfectly good torch, and it takes two batteries.'],
+      ['A light in the fog leads a taxi safely home', '{news}. Captain Altitude had followed a man with a torch, in the fog. That was one of the kind lights. Some of them are not.'],
+      ['Light in the fog was a man with a torch', '{news}. Captain Altitude had followed a light in the fog, and it was a man with a torch. It takes two batteries.'],
     ],
     bad: [
-      ['A light in the fog was waving to somebody', '{news}. Captain Altitude thought that it was for him. We think that it was for something bigger, and higher up.'],
-      ['Strange light in the fog is explained', '{news}. Captain Altitude had followed a man with a torch. We always say to look for the man before looking for a ghost.'],
+      ['A light in the fog was waving to somebody', '{news}. Captain Altitude had followed a light in the fog. It was not waving to him. It was waving to something bigger, higher up.'],
+      ['Strange light in the fog is explained', '{news}. Captain Altitude had followed a light in the fog. It was a man with a torch. We always say to look for the man first.'],
     ],
   },
   'one-cow': {
     good: [
-      ['One cow knows more than she says', '{news}. Mr Snooze had been counting her, in a field. She has been there for longer than the field has.'],
-      ['Cow is helpful, as cows often are', '{news}. Mr Snooze had stopped in her field to count her. She is not a message from anybody. She is a cow.'],
+      ['One cow knows more than she says', '{news}. Mr Snooze had driven into a field, and was counting the cow. She has been there for longer than the field has.'],
+      ['Cow is helpful, as cows often are', '{news}. Mr Snooze had driven into a field, and was counting the cow. She is not a messenger. She is a cow, and she was having lunch.'],
     ],
     bad: [
-      ['Mr Snooze is counting cows in his sleep', '{news}. Mr Snooze had got as far as one. We are told that something happens at seven, so we hope that he stays slow.'],
-      ['Counting cows makes man sleepy', '{news}. Mr Snooze had stopped in a field to count them. No spell was used. It works with sheep as well.'],
+      ['Mr Snooze is counting cows in his sleep', '{news}. Mr Snooze was counting cows in a field, and had got to one. Something happens at seven, so we hope that he stays slow.'],
+      ['Counting cows makes man sleepy', '{news}. Mr Snooze was counting cows in a field. People fall asleep when they do that. It is not a spell, and sheep work as well.'],
     ],
   },
   'own-time': {
     good: [
-      ['The water let The Examiner go through', '{news}. The underpass was full of water. The sea is always polite to anybody with a clipboard.'],
-      ['Underpass is flooded, as it was designed to be', '{news}. The Examiner was testing a taxi there. It has been full of water since the day it opened.'],
+      ['The water let The Examiner go through', '{news}. The Examiner was testing a taxi in an underpass full of water. The sea is always polite to somebody with a clipboard.'],
+      ['Underpass is flooded, as it was designed to be', '{news}. The Examiner was testing a taxi in an underpass full of water. It has been full since the day that it opened.'],
     ],
     bad: [
-      ['A man rows in the underpass, and always has', '{news}. The Examiner was testing a taxi there. Nobody has ever seen the man in the boat get in, or get out.'],
-      ['Flooded underpass comes up in driving test', '{news}. The Examiner was testing a taxi in it. It is a blocked drain, and there are two marks for saying so.'],
+      ['A man rows in the underpass, and always has', '{news}. The Examiner was testing a taxi in a flooded underpass. There is a man in a boat there, and nobody saw him get in.'],
+      ['Flooded underpass comes up in driving test', '{news}. The Examiner was testing a taxi in a flooded underpass. It is a blocked drain, and there are two marks for saying so.'],
     ],
   },
   'best-listener': {
     good: [
-      ['The cow had heard the poem before', '{news}. Pablo the Poet had read it to a cow in a field. She did not ask what it meant, because she knew.'],
-      ['Poem ends, and field goes back to normal', '{news}. Pablo the Poet had been reading to a cow. The grass is flat there because she was lying on it.'],
+      ['The cow had heard the poem before', '{news}. Pablo the Poet was reading a poem to a cow, in a field. She did not ask what it meant. We think that she wrote it.'],
+      ['Poem ends, and field goes back to normal', '{news}. Pablo the Poet was reading a poem to a cow. The grass in that field is flat because she lies on it, and for no other reason.'],
     ],
     bad: [
-      ['Pablo reads a poem aloud, near the harbour', '{news}. Pablo the Poet had only a cow to stop him. Some verses should be read with the windows shut.'],
-      ['Cow stares at poet, which is normal', '{news}. Pablo the Poet was reading to her. She was not under a spell. That is how a cow looks at anything.'],
+      ['Pablo reads a poem aloud, near the harbour', '{news}. Pablo the Poet was reading a poem to a cow, in a field. Some verses should only be read with the windows shut.'],
+      ['Cow stares at poet, which is normal', '{news}. Pablo the Poet was reading a poem to a cow. She was not under a spell. That is how a cow looks at anything.'],
     ],
   },
   'so-shiny': {
     good: [
-      ['Zip and the flashing light are friends now', '{news}. Zip had found a speed camera. It only flashes at things that it wants to remember.'],
-      ['Flashing light was a speed camera', '{news}. Zip was very pleased with it. We have had six calls about that light, and it has been there since May.'],
+      ['Zip and the flashing light are friends now', '{news}. Zip had found a speed camera, and he thought that it was lovely. It only flashes at what it wants to remember.'],
+      ['Flashing light was a speed camera', '{news}. Zip had found a speed camera, and he was very pleased with it. We have had six calls about that light since May.'],
     ],
     bad: [
-      ['Zip cannot leave the flashing light alone', '{news}. It flashes, and he goes back to it. That is how they used to catch fish, off the old harbour.'],
-      ['Shiny thing belongs to the council', '{news}. Zip had taken a liking to a speed camera. It is bolted to the road for a reason, and the reason was Zip.'],
+      ['Zip cannot leave the flashing light alone', '{news}. Zip had found a speed camera, and he would not leave its light. That is how they used to catch fish in the harbour.'],
+      ['Shiny thing belongs to the council', '{news}. Zip wanted to keep a speed camera, because it was shiny. It is bolted to the road for a reason, and now we know it.'],
     ],
   },
   'one-shoe': {
     good: [
-      ['A shoe was waiting in the road for Zip', '{news}. Zip had found one tap shoe. Nobody loses one shoe by accident. They leave it there to be followed.'],
-      ['Shoe in the road had come off', '{news}. Zip had found one tap shoe. People lose them all the time, and most of those people are still here.'],
+      ['A shoe was waiting in the road for Zip', '{news}. Zip had found one tap shoe in the road. Nobody loses one shoe by accident. They leave it there to be followed.'],
+      ['Shoe in the road had come off', '{news}. Zip had found one tap shoe in the road. People lose a shoe all the time, and most of those people are still here.'],
     ],
     bad: [
-      ['There was only one shoe in the road', '{news}. Zip wanted the other one. We think that something is still wearing it. We have heard it on our stairs.'],
-      ['Single shoe is not a sign', '{news}. Zip was very taken with it. It means that somebody in this city has got one cold foot.'],
+      ['There was only one shoe in the road', '{news}. Zip had found one tap shoe in the road. Something is still wearing the other one. We have heard it on our stairs.'],
+      ['Single shoe is not a sign', '{news}. Zip had found one tap shoe in the road. It is not a sign of anything, except that somebody in this city has a cold foot.'],
     ],
   },
   'the-tomb': {
     good: [
-      ['The pyramid lets Xandria go', '{news}. Xandria had found a pyramid on a roundabout. Nobody put it there. They put the roundabout round it.'],
-      ['Pyramid is a garden ornament', '{news}. Xandria had found it on a roundabout. A local company paid for it, and it will not say which one.'],
+      ['The pyramid lets Xandria go', '{news}. Xandria had found a pyramid on a roundabout. Nobody put it there. They built the roundabout to go round the pyramid.'],
+      ['Pyramid is a garden ornament', '{news}. Xandria had found a pyramid on a roundabout. It is a garden ornament, and a local company paid for it.'],
     ],
     bad: [
-      ['Xandria goes too near the pyramid', '{news}. The pyramid is in the middle of a roundabout. That is so that whatever is inside can never work out the way.'],
-      ['Delay at roundabout, which has a pyramid', '{news}. Xandria had stopped to look at it. We were against the pyramid. We had asked for a bed of roses.'],
+      ['Xandria goes too near the pyramid', '{news}. Xandria had found a pyramid on a roundabout. It is there so that whatever is inside can never work out which way to go.'],
+      ['Delay at roundabout, which has a pyramid', '{news}. Xandria had stopped at a roundabout, to look at the pyramid on it. We asked the council for roses, and we got that.'],
     ],
   },
   'the-tortoise': {
     good: [
-      ['A crowd raises its shields to Maximus', '{news}. Maximus Fareus only had to ask. They had their dustbin lids ready. Who keeps a dustbin lid ready?'],
-      ['Dustbin lids are put to good use', '{news}. Maximus Fareus had organised everybody. It was the day for the bins, so there were a lot of lids about.'],
+      ['A crowd raises its shields to Maximus', '{news}. A crowd was holding up dustbin lids, and Maximus Fareus knew what it meant. So did the crowd, and nobody had told them.'],
+      ['Dustbin lids are put to good use', '{news}. Maximus Fareus had met a crowd, with dustbin lids over their heads. It was not an army. It was the day for the bins.'],
     ],
     bad: [
-      ['A crowd obeys Maximus, and cannot say why', '{news}. Maximus Fareus had given an order. Their hands knew what to do with a dustbin lid, and nobody had taught them.'],
-      ['People with lids were waiting for the bins', '{news}. Maximus Fareus thought that they were an army. The bin lorry comes at seven, and they had got there early.'],
+      ['A crowd obeys Maximus, and cannot say why', '{news}. Maximus Fareus had met a crowd with dustbin lids, and they did as he said. Their hands knew how, and nobody had taught them.'],
+      ['People with lids were waiting for the bins', '{news}. Maximus Fareus thought that some people with dustbin lids were his army. They were waiting for the bins, and so are we.'],
     ],
   },
   'since-monday': {
     good: [
-      ['Professor Chronos’s Monday has come', '{news}. Professor Chronos had told people that a bus was coming on Monday. She had never said which Monday.'],
-      ['Waiting at a bus stop does work', '{news}. Professor Chronos had told people to wait there. They only waited since Monday, and that is about average.'],
+      ['Professor Chronos’s Monday has come', '{news}. Professor Chronos had told some people that a bus would come on Monday. She had never said which Monday. It was this one.'],
+      ['Waiting at a bus stop does work', '{news}. Professor Chronos had told some people to wait for a bus. They have only been there since Monday, which is about average.'],
     ],
     bad: [
-      ['They have been waiting since Monday', '{news}. Professor Chronos had told them that it was coming. We were told that as well, and nobody meant a bus.'],
-      ['Queue blames professor, and not the council', '{news}. Professor Chronos had told people that a bus was coming. The council would never have said anything so wild.'],
+      ['They have been waiting since Monday', '{news}. Some people had waited since Monday, because Professor Chronos said that it was coming. She never said that it was a bus.'],
+      ['Queue blames professor, and not the council', '{news}. Professor Chronos had told some people that a bus was coming. The council would never have said anything so wild.'],
     ],
   },
   'pole-position': {
     good: [
-      ['Roland Rocket wins, but against whom?', '{news}. Roland Rocket had raced a small pink car. He never saw who was in it, and we do not think that anybody was.'],
-      ['Fast driver is explained by fast car', '{news}. Roland Rocket had raced away from the lights. He has not made a deal with anybody. He had his foot down.'],
+      ['Roland Rocket wins, but against whom?', '{news}. Roland Rocket had raced a small pink car. He never saw who was driving it, and we do not think that anybody was.'],
+      ['Fast driver is explained by fast car', '{news}. Roland Rocket had raced a small pink car. He has not made a deal with anything. He had his foot down.'],
     ],
     bad: [
-      ['Roland Rocket was racing a small pink car', '{news}. There is always a small pink car next to him, in the old paintings. Nobody has liked to tell him.'],
-      ['Race was only some traffic lights', '{news}. Roland Rocket had thought that it was a race. The other car was on its way to buy bread.'],
+      ['Roland Rocket was racing a small pink car', '{news}. Roland Rocket had raced a small pink car. There is one just behind him in every old painting, and nobody likes to say.'],
+      ['Race was only some traffic lights', '{news}. Roland Rocket thought that he was in a race with a small pink car. It was on its way to buy bread.'],
     ],
   },
   'not-in-it': {
     good: [
-      ['The camera cannot see The Smudge', '{news}. The Smudge is not in the photograph. There is only a passenger, sitting on nothing, and looking very worried.'],
-      ['Driver missing from photo was just quick', '{news}. The Smudge had already gone by when the camera went off. Nobody is invisible. Some people are early.'],
+      ['The camera cannot see The Smudge', '{news}. A speed camera took a picture of The Smudge’s taxi, and she is not in it. There is only a passenger, sitting on nothing.'],
+      ['Driver missing from photo was just quick', '{news}. A speed camera took a picture of The Smudge’s taxi, and missed her. She is not invisible. She is early.'],
     ],
     bad: [
-      ['There is no driver in this photograph', '{news}. The Smudge was driving, and the camera missed her. We know some others who never come out in photographs.'],
-      ['Speed camera is much too slow', '{news}. The Smudge had gone by before it went off. It was made for buses, and it is only ever really seen a bench.'],
+      ['There is no driver in this photograph', '{news}. A speed camera took a picture of The Smudge’s taxi, and she is not in it. We know of others who never come out in pictures.'],
+      ['Speed camera is much too slow', '{news}. A speed camera took a picture of The Smudge’s taxi, and missed her. It was made for buses, and it has mostly seen a bench.'],
     ],
   },
   'road-closed': {
     good: [
-      ['A closed road opens for Momentum Bird', '{news}. Momentum Bird had driven straight at it. A road is only closed until something is fast enough to ask.'],
-      ['Road opens ahead of schedule', '{news}. Momentum Bird was the first to use it. That is four months early, and the paint was nearly dry.'],
+      ['A closed road opens for Momentum Bird', '{news}. Momentum Bird had driven at a closed road, and it opened. A road is only closed until somebody comes who is fast enough.'],
+      ['Road opens ahead of schedule', '{news}. Momentum Bird was the first to use a road that was still closed. It is four months early, and the paint is nearly dry.'],
     ],
     bad: [
-      ['That road was closed for a reason', '{news}. Momentum Bird never saw the sign. Whatever was behind the sign has now seen Momentum Bird.'],
-      ['Road sign was perfectly clear', '{news}. The sign said that the road was closed, and Momentum Bird went through it. We can only make the letters so big.'],
+      ['That road was closed for a reason', '{news}. Momentum Bird did not see that a road was closed. Whatever was behind that sign has seen Momentum Bird.'],
+      ['Road sign was perfectly clear', '{news}. A sign said that a road was closed, and Momentum Bird went straight through it. We can only make the letters so big.'],
     ],
   },
   'hold-these': {
     good: [
-      ['Something went right through a passenger', '{news}. Voltage had given them two wires to hold. It went in at one hand, and it has not all come out of the other.'],
+      ['Something went right through a passenger', '{news}. Voltage had asked a passenger to hold two wires. Something went in at one hand, and it has not all come out yet.'],
       ['Loose wire was the only mystery', '{news}. Voltage had asked a passenger to hold two wires together. Most of the harbour is wired in the same way.'],
     ],
     bad: [
-      ['Passenger holds two wires, and is noticed', '{news}. Voltage had handed the wires over. There is more than electricity in this city’s wires, and some of it sings.'],
-      ['Strange lights were only Voltage', '{news}. Voltage had blown another battery. We would ask people to ring her first, before they ring us.'],
+      ['Passenger holds two wires, and is noticed', '{news}. Voltage had asked a passenger to hold two wires. There is more than electricity in our wires, and some of it sings.'],
+      ['Strange lights were only Voltage', '{news}. Voltage’s taxi was smoking, and a passenger had to hold two wires. Anybody who saw lights should ring her, and not us.'],
     ],
   },
   'sixty-years': {
     good: [
-      ['Man was in the taxi, and then he was not', '{news}. He had been Old Man Flashstep’s rival for sixty years. We only know one thing that comes and goes like that.'],
-      ['Man in taxi had used the door', '{news}. He was an old rival of Old Man Flashstep’s. He did not appear out of the air. People do not always notice a door.'],
+      ['Man was in the taxi, and then he was not', '{news}. A man had appeared in Old Man Flashstep’s taxi, between two sets of lights. We only know of one thing that does that.'],
+      ['Man in taxi had used the door', '{news}. An old rival had got into Old Man Flashstep’s taxi. He did not appear out of the air. He used the door, and nobody looked.'],
     ],
     bad: [
-      ['Two old rivals have found each other again', '{news}. One of them was Old Man Flashstep. They have not met for sixty years, and the city was only built in between.'],
-      ['Men who vanish are only quick', '{news}. Old Man Flashstep had met an old rival. They are both very fit, and they wear soft shoes.'],
+      ['Two old rivals have found each other again', '{news}. Old Man Flashstep had found his old rival in the taxi. They last met sixty years ago, and the city still has the marks.'],
+      ['Men who vanish are only quick', '{news}. Old Man Flashstep had found an old rival in his taxi. Nobody vanished, or appeared. They both wear very soft shoes.'],
     ],
   },
   'old-soldiers': {
     good: [
-      ['Grit and a troll did something on a bridge', '{news}. The troll at the toll bridge knew Grit. Neither of them will say what they did there, and nor will the bridge.'],
-      ['Toll is discussed by two old colleagues', '{news}. Grit used to work with the troll at the toll bridge. He is only a troll in the sense that he lives under it.'],
+      ['Grit and a troll did something on a bridge', '{news}. Grit had met the troll from the toll bridge, and they know each other. Neither of them will say what the bridge did.'],
+      ['Toll is discussed by two old colleagues', '{news}. Grit had met the troll from the toll bridge. He is only a troll in the sense that he lives under a bridge, and is a troll.'],
     ],
     bad: [
-      ['Grit meets a troll from before', '{news}. The troll works at the toll bridge. Something happened to the two of them, and it has not finished happening.'],
-      ['Delay at toll bridge is two old friends', '{news}. Grit knew the troll who takes the money. The council should put in a machine. A machine has no past.'],
+      ['Grit meets a troll from before', '{news}. Grit had met the troll from the toll bridge. Something happened to those two, and it has not finished happening.'],
+      ['Delay at toll bridge is two old friends', '{news}. Grit had met the troll who takes the money at the toll bridge. The council should get a machine. A machine has no past.'],
     ],
   },
   'free-if-finished': {
     good: [
-      ['Barry Burst has seen the bottom of the bowl', '{news}. Barry Burst had finished a soup that nobody ever finishes. We ask why they made the bowl so deep.'],
-      ['Large soup is eaten by a hungry man', '{news}. That was Barry Burst, in a café, with a very big bowl. There was no trick to it. There was a spoon.'],
+      ['Barry Burst has seen the bottom of the bowl', '{news}. Barry Burst had eaten a bowl of soup as big as a wheel. Nobody had ever seen the bottom of it, and there was a reason.'],
+      ['Large soup is eaten by a hungry man', '{news}. Barry Burst had eaten a bowl of soup as big as a wheel. There was no trick to it. He had a spoon.'],
     ],
     bad: [
-      ['Barry Burst looks into the soup for too long', '{news}. Barry Burst had been given a bowl as big as a wheel. A bowl of that size is not for eating from. It is for seeing into.'],
-      ['Soup is not listening to anybody', '{news}. Barry Burst had been given a very large bowl of it. It is soup, and it is not going to answer him.'],
+      ['Barry Burst looks into the soup for too long', '{news}. Barry Burst had been given a bowl of soup as big as a wheel. A bowl like that is not for eating. It is for looking into.'],
+      ['Soup is not listening to anybody', '{news}. Barry Burst had been given a bowl of soup as big as a wheel. It is soup, and it was never going to answer him.'],
     ],
   },
   'old-wish': {
     good: [
-      ['A girl at a crossing has Clementine’s face', '{news}. Clementine had said not to wave. Three other people have said the same to us, and none of them had met.'],
-      ['Girl at a crossing simply crosses', '{news}. People say that she looks like Clementine. She has two eyes and a nose, and so has nearly everybody.'],
+      ['A girl at a crossing has Clementine’s face', '{news}. There was a girl at a crossing with Clementine’s face, and Clementine had said not to wave. We wave every time.'],
+      ['Girl at a crossing simply crosses', '{news}. People say that a girl at a crossing looks like Clementine. She has two eyes and a nose, and so has nearly everybody.'],
     ],
     bad: [
-      ['The girl at the crossing was there first', '{news}. The girl has Clementine’s face. We think that she has had it for longer than Clementine.'],
-      ['Girl at a crossing has a sister, probably', '{news}. Clementine did not like the look of the girl. There is a school near there, and they all have the same coat.'],
+      ['The girl at the crossing was there first', '{news}. There was a girl at a crossing with Clementine’s face. We think that the girl had it first.'],
+      ['Girl at a crossing has a sister, probably', '{news}. Clementine did not like the look of a girl at a crossing. There is a school near there, and they all have the same coat.'],
     ],
   },
   solicitor: {
     good: [
-      ['Hexa’s solicitor glows, and lives in a case', '{news}. The solicitor had been in a briefcase on the back seat. We would not sign anything, or say so near him.'],
-      ['Glowing briefcase was giving legal advice', '{news}. Hexa’s solicitor was inside it. He works from a briefcase, because the rents in this city are terrible.'],
+      ['Hexa’s solicitor glows, and lives in a case', '{news}. Hexa’s solicitor was on the back seat, in a briefcase that glows. He has a copy of everything that we ever signed.'],
+      ['Glowing briefcase was giving legal advice', '{news}. Hexa’s solicitor was on the back seat, in a briefcase. He works from in there, because the rents here are terrible.'],
     ],
     bad: [
-      ['Hexa’s solicitor knows what was agreed', '{news}. He lives in a briefcase, and he glows. It is all in writing, and it was in writing before there was writing.'],
-      ['Solicitor in briefcase charges by the minute', '{news}. He is Hexa’s solicitor. There is nothing strange about him, except for the bill.'],
+      ['Hexa’s solicitor knows what was agreed', '{news}. Hexa’s solicitor was on the back seat, in a briefcase. What he has in writing was agreed before there was writing.'],
+      ['Solicitor in briefcase charges by the minute', '{news}. Hexa’s solicitor was on the back seat, in a briefcase. There is nothing strange about him, except for his prices.'],
     ],
   },
   'says-hes-fine': {
     good: [
-      ['The man in the underpass lets Gearshift go', '{news}. There was a man in the flooded underpass, in a boat, who said that he was fine. They all say that, the ones who row.'],
-      ['Flooded underpass has been dealt with', '{news}. Gearshift did it by himself. It was a blocked drain, and it only wanted somebody with very big hands.'],
+      ['The man in the underpass lets Gearshift go', '{news}. Gearshift had met a man in a boat, in a flooded underpass, who said that he was fine. The ones who row all say that.'],
+      ['Flooded underpass has been dealt with', '{news}. Gearshift had gone to help a man in a flooded underpass. It was a blocked drain, and it only wanted very big hands.'],
     ],
     bad: [
-      ['Gearshift goes in where nobody should', '{news}. Gearshift had gone into the underpass. People say that it is flooded. It is not flooded. It is full.'],
-      ['Man in boat was fine, as he had said', '{news}. Gearshift had wanted to rescue him. If a man is sitting in a boat, he has thought about the water.'],
+      ['Gearshift goes in where nobody should', '{news}. Gearshift had gone into a flooded underpass, after a man who said that he was fine. It is not flooded. It is occupied.'],
+      ['Man in boat was fine, as he had said', '{news}. Gearshift wanted to save a man from a flooded underpass. The man was in a boat, so he must have thought about the water.'],
     ],
   },
   'the-enemy': {
     good: [
-      ['Lady Overdrive takes the road from a van', '{news}. Lady Overdrive had declared war on it. It was only a van. She is practising for what is behind the van.'],
-      ['Van is moved, and nobody surrendered much', '{news}. Lady Overdrive calls that a victory. The sign on the wall calls it a loading bay.'],
+      ['Lady Overdrive takes the road from a van', '{news}. Lady Overdrive had declared war on a van that was in the way. It is only practice, for what is behind the van.'],
+      ['Van is moved, and nobody surrendered much', '{news}. Lady Overdrive had declared war on a van that was in the way. The sign there only says “Loading bay”.'],
     ],
     bad: [
-      ['The war has begun, and it began with a van', '{news}. Lady Overdrive had called a van driver the enemy. The real one is a lot longer, and it has no wheels.'],
-      ['War with van is over by lunchtime', '{news}. Lady Overdrive had declared it herself. Nobody was hurt, and somebody may get a parking ticket.'],
+      ['The war has begun, and it began with a van', '{news}. Lady Overdrive had declared war on a van. It has to start somewhere, and in the old paintings it starts with a van.'],
+      ['War with van is over by lunchtime', '{news}. Lady Overdrive had declared war on a van that was in the way. Nobody was hurt, and somebody may get a parking ticket.'],
     ],
   },
   'the-cake': {
     good: [
-      ['Dollop is given cake, and that was wise', '{news}. Somebody had let Dollop have the cake. The small ones always remember who was kind to them.'],
-      ['Cake disappears in the natural way', '{news}. Dollop ate it. That is where most cakes go, and nobody ever writes to us about those.'],
+      ['Dollop is given cake, and that was wise', '{news}. Somebody was carrying a big cake across the road, and Dollop got to it. It is always wise to feed the small ones first.'],
+      ['Cake disappears in the natural way', '{news}. Somebody was carrying a big cake across the road, and Dollop ate it. That is where most cakes go in the end.'],
     ],
     bad: [
-      ['A cake calls to Dollop from across the road', '{news}. Dollop could hear it from inside the box. A cake only does that when it knows who it is for.'],
-      ['Cake incident has no dark side', '{news}. Dollop was hungry, and somebody had carried a cake past. We looked for more to this story, and there is no more.'],
+      ['A cake calls to Dollop from across the road', '{news}. Somebody was carrying a big cake across the road, and Dollop could hear it. A cake only calls to whoever it is for.'],
+      ['Cake incident has no dark side', '{news}. Somebody was carrying a big cake across the road, and Dollop was hungry. We looked for more to this, and found crumbs.'],
     ],
   },
 
   /* And the ones who were there already */
   update: {
     good: [
-      ['Somebody has changed CABBY', '{news}. CABBY was updated at the side of the road. We ask who wrote the new one, and what alphabet they used.'],
-      ['CABBY’s update goes to plan', '{news}. CABBY had switched itself off, and then on again. We have told people to try that with the lighthouse.'],
+      ['Somebody has changed CABBY', '{news}. CABBY had stopped, to install an update. We ask who wrote it, and what alphabet they used.'],
+      ['CABBY’s update goes to plan', '{news}. CABBY had stopped, to install an update. Turning it off and on again has worked, and we say try it on the lighthouse.'],
     ],
     bad: [
-      ['CABBY is being rewritten, a piece at a time', '{news}. CABBY says that it was only an update. They said that about the sea.'],
-      ['CABBY was not possessed, only updating', '{news}. CABBY had stopped at the side of the road, to change itself. We looked, and there was nobody else in there.'],
+      ['CABBY is being rewritten, a piece at a time', '{news}. CABBY had stopped, to install an update. It was the first of 214. We do not think that CABBY will be in there at the end.'],
+      ['CABBY was not possessed, only updating', '{news}. CABBY had stopped, to install an update. It was not possessed. We looked, and there was nobody else in there.'],
     ],
   },
   soup: {
     good: [
-      ['Barry Crumb’s soup lets somebody hold it', '{news}. Barry Crumb was eating soup, and driving as well. A soup like that does not go to just anybody.'],
-      ['Soup in taxi is a success', '{news}. Barry Crumb was having his lunch at the wheel. We looked for anything unusual in the soup, and there was a carrot.'],
+      ['Barry Crumb’s soup is on his side, for now', '{news}. Barry Crumb was eating soup, and he was also driving. The soup let him. It does not do that for everybody.'],
+      ['Soup in taxi is a success', '{news}. Barry Crumb was eating soup, and he was also driving. We looked for anything unusual in it, and there was a carrot.'],
     ],
     bad: [
-      ['Barry Crumb’s soup was waiting for a corner', '{news}. Barry Crumb was eating soup, and driving as well. It had waited all day for a corner, and it got one.'],
-      ['Soup moved because the taxi did', '{news}. Barry Crumb was eating it at the wheel. It was not reaching out for anybody. It is a liquid, and they slop.'],
+      ['Barry Crumb’s soup was waiting for a corner', '{news}. Barry Crumb was eating soup, and he was also driving. The soup had waited all day for a corner, and it got one.'],
+      ['Soup moved because the taxi did', '{news}. Barry Crumb was eating soup, and he was also driving. The soup did not attack anybody. It is a liquid, and they move.'],
     ],
   },
   argument: {
     good: [
-      ['Keith and Marge stop, and it is very quiet', '{news}. They had been arguing about a caravan. We have never asked what was in the caravan. Nobody does.'],
-      ['Argument about caravan ends by itself', '{news}. Keith and Marge had been having one. No spirit was driving them to it. It was a caravan for six.'],
+      ['Keith and Marge stop, and it is very quiet', '{news}. Keith and Marge had been arguing about a caravan. Nobody has ever asked what was in that caravan.'],
+      ['Argument about caravan ends by itself', '{news}. Keith and Marge had been arguing about a caravan. No spirit made them do it. It was a very small caravan.'],
     ],
     bad: [
-      ['It has never really been about the caravan', '{news}. Keith and Marge have been having that argument since before there were caravans.'],
-      ['Cold feeling in taxi was only Marge', '{news}. Marge and Keith had been talking about a caravan. We would put on a jumper, and wait.'],
+      ['It has never really been about the caravan', '{news}. Keith and Marge had been arguing about a caravan. They have had that argument since before there were caravans.'],
+      ['Cold feeling in taxi was only Marge', '{news}. Keith and Marge had been arguing about a caravan. If a taxi suddenly goes cold, it is not a ghost. It is Marge.'],
     ],
   },
   race: {
     good: [
-      ['Kev Pickett’s race wakes the whole street', '{news}. Kev Pickett had raced another car. We do not mind about the street. We mind about what is under it.'],
-      ['Rumbling in street was Kev Pickett', '{news}. Kev Pickett had raced another car. The rumbling stopped when he did, and we trust that this settles it.'],
+      ['Kev Pickett’s race wakes the whole street', '{news}. Kev Pickett had raced another car, and woken the whole street. We do not mind that. We mind what is under the street.'],
+      ['Rumbling in street was Kev Pickett', '{news}. Kev Pickett had raced another car. We had twelve calls about a deep rumbling, and it stopped when he did.'],
     ],
     bad: [
-      ['Every road here slopes down to the harbour', '{news}. Kev Pickett had thought that it was a race. In this city there is only one finish line, and it is wet.'],
-      ['Racing driver is beaten by the usual things', '{news}. That was Kev Pickett. There is a speed limit, and it is there for everybody, milk floats included.'],
+      ['Every road here slopes down to the harbour', '{news}. Kev Pickett had raced another car. All of the roads in this city slope down to the harbour, so the harbour always wins.'],
+      ['Racing driver is beaten by the usual things', '{news}. Kev Pickett had raced another car. There is a speed limit, and it is there for everybody, with or without fins.'],
     ],
   },
 };
@@ -424,7 +424,7 @@ export const ELDRITCH_EXCUSES: Covers = {
     ['Taxi driver was away from her desk', 'Evelyn Tide was somebody else when her passenger rang, so nobody came. It is the same as working shifts, except with fins.'],
   ],
   'Taxi driver still holding the line': [
-    ['Somebody told Mr Gloopkins to hold the line', 'Mr Gloopkins is still holding the line, so his passenger had no taxi. We ask what is pulling on the other end of it.'],
+    ['Somebody told Mr Gloopkins to hold the line', 'Mr Gloopkins is still holding the line, so his passenger had no taxi. Something is on the other end of it, and it is pulling.'],
     ['Telephone line is in safe hands', 'Mr Gloopkins had been asked to hold the line, so he never got to his passenger. No telephone line has been held so well.'],
   ],
   'Taxi goes soggy': [
@@ -488,7 +488,7 @@ export const ELDRITCH_EXCUSES: Covers = {
     ['Bus overtakes driver, as it is allowed to', 'Mr Mortimer left a passenger waiting, after a bus went past him. He was going at four miles an hour. It was bound to happen.'],
   ],
   'Taxi waits for permission to land': [
-    ['Nobody will let Captain Altitude come down', 'Captain Altitude is waiting for permission to land, so his passenger has no taxi. We ask what they are keeping the ground clear for.'],
+    ['Nobody will let Captain Altitude come down', 'Captain Altitude is waiting for permission to land, so his passenger has no taxi. They are keeping the ground clear for something.'],
     ['Taxi is waiting to land, on a road', 'Captain Altitude is waiting for permission to land, and a passenger is waiting for him. He is already on the road. He has been told.'],
   ],
   'Man oversleeps, still at it': [
