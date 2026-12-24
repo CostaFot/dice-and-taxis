@@ -111,7 +111,20 @@ export type ConditionId =
   | 'market'
   | 'motorcade'
   | 'flood'
-  | 'marathon';
+  | 'marathon'
+  | 'aurora'
+  | 'acidRain'
+  | 'surgeStorm'
+  | 'sandstorm'
+  | 'paidRain'
+  | 'parkingRevolt'
+  | 'merger'
+  | 'calibration'
+  | 'liftFailure'
+  | 'rationing'
+  | 'drones'
+  | 'buildingMoved'
+  | 'climateWorks';
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'legendary';
 
@@ -221,7 +234,9 @@ export type DriverId =
   | 'cabby'
   | 'vesper'
   | 'brenda'
-  | 'gary';
+  | 'gary'
+  | 'unit404'
+  | 'nyx';
 
 export type TraitId =
   | 'grandma'
@@ -256,6 +271,10 @@ export type TraitId =
   | 'contingency'
   | 'connected'
   | 'otherPhone'
+  | 'rightOfWay'
+  | 'oldRules'
+  | 'backDoors'
+  | 'overclocked'
   | 'readsLips'
   | 'perfectPitch'
   | 'everyTurning'
@@ -758,11 +777,36 @@ export type SceneId =
   | 'duck'
   | 'runners'
   | 'stopwatch'
-  | 'phones';
+  | 'phones'
+  | 'skyAd'
+  | 'survey'
+  | 'purple'
+  | 'dune'
+  | 'freeTrial'
+  | 'machine'
+  | 'acquired'
+  | 'gate'
+  | 'lift'
+  | 'fountain'
+  | 'drones'
+  | 'lobby'
+  | 'smallCloud'
+  | 'bollard'
+  | 'reboot'
+  | 'thursday'
+  | 'blink'
+  | 'billboard'
+  | 'washer'
+  | 'crossing'
+  | 'permit'
+  | 'personality'
+  | 'loading'
+  | 'wall';
 
-/** The same encounter, told differently because of what's going on in the city. */
+/** The same encounter, told differently because of what's going on in the city, or which city it is. */
 export interface Variant {
-  when: ConditionId;
+  when: ConditionId | CityId;
+  scene?: SceneId;
   setup?: string;
   outcomes?: Partial<Record<Band, Outcome>>;
 }
@@ -781,6 +825,8 @@ export interface Encounter {
   specials?: readonly Special[];
   /** Only happens while all of these are going on where the car is. */
   needs?: readonly ConditionId[];
+  /** Only happens in these cities. One that `needs` a condition is already where that is. */
+  cities?: readonly CityId[];
   /** Only happens in these districts. */
   districts?: readonly DistrictId[];
   variants?: readonly Variant[];

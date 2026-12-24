@@ -8,7 +8,8 @@ import { TRAITS } from '../content/traits.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
 import { cooldownOf, ready } from '../game/booking.ts';
 import { refundOf, taken } from '../game/money.ts';
-import { allOrNothing, canChoose, costOf, fill, oddsFor, refusalOf, rollSeconds, told } from '../game/ride.ts';
+import { allOrNothing, canChoose, costOf, fill, oddsFor, refusalOf, rollSeconds, tale } from '../game/ride.ts';
+import { cityFor } from '../game/run.ts';
 import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Band, Choice as Option, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
@@ -221,7 +222,7 @@ function Effects({ run, ride, active, outcome }: { run: Run; ride: Ride; active:
 
 export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; active: ActiveEncounter; first: boolean }) {
   const d = driver(ride.driver);
-  const item = told(encounterById(active.id), active.conditions);
+  const item = tale(run, active);
   const shown = landed(active);
   const result = active.stage === 'result' && active.outcome !== null;
   const mood: Mood = result ? (active.good ? 'good' : 'bad') : 'calm';
@@ -239,6 +240,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
       <div className={`view ${busy ? 'view-busy' : ''} ${first ? 'view-first' : ''}`}>
         <Windscreen
           scene={item.scene}
+          city={cityFor(run).id}
           id={d.id}
           mood={mood}
           light={lightFor(run)}

@@ -1,7 +1,7 @@
 import type { Appointment } from '../game/types.ts';
+import { FUTURE_APPOINTMENTS } from './future/appointments.ts';
 
-/** You said yes to five things today. One is drawn from each tier, in order. */
-export const APPOINTMENTS: readonly Appointment[] = [
+const list: readonly Appointment[] = [
   {
     id: 'dentist',
     tier: 0,
@@ -190,6 +190,9 @@ export const APPOINTMENTS: readonly Appointment[] = [
     press: { section: 'Theatre', onTime: 'Audience stands, some to leave', late: 'Coat gets four stars', shows: 'The coat' },
   },
 ];
+
+/** You said yes to five things today. One is drawn from each tier, in order, for whichever city it is. */
+export const APPOINTMENTS: readonly Appointment[] = [...list, ...FUTURE_APPOINTMENTS];
 
 export const appointment = (id: string): Appointment => {
   const found = APPOINTMENTS.find((item) => item.id === id);

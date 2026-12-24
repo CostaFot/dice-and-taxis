@@ -7,7 +7,8 @@ import { YourFace } from '../art/You.tsx';
 import { FINAL_SCORE, MOTTO, PAPER } from '../content/paper.ts';
 import { frontPage, type Photo } from '../game/paper.ts';
 import { scoreRun } from '../game/progress.ts';
-import type { Run, You } from '../game/types.ts';
+import { cityFor } from '../game/run.ts';
+import type { CityId, Run, You } from '../game/types.ts';
 import { lightAt } from './format.ts';
 import { GAP, setHeadline } from './headline.ts';
 import { useShape } from './hooks.ts';
@@ -23,13 +24,13 @@ const SHOUT = { height: 0.2, width: 0.42 };
 /** The headline goes right to the edges, less this much on each side. `--gutter` in paper.css. */
 const GUTTER = 10;
 
-function Picture({ photo: { of, conditions, journey, feeling }, you }: { photo: Photo; you: You }) {
+function Picture({ photo: { of, conditions, journey, feeling }, city, you }: { photo: Photo; city: CityId; you: You }) {
   const light = lightAt(journey);
   const missed = of !== null && 'missed' in of;
   return (
     <div className="press">
       <svg viewBox="0 0 360 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        {missed ? <Missed id={of.missed} light={light} /> : <Outside scene={of?.scene ?? null} light={light} conditions={conditions} />}
+        {missed ? <Missed id={of.missed} light={light} /> : <Outside scene={of?.scene ?? null} city={city} light={light} conditions={conditions} you={you} />}
         {!missed && of && SCENES[of.scene].inside?.({ light })}
       </svg>
       <span className={missed ? 'press-you press-inset' : 'press-you'}>
@@ -71,7 +72,7 @@ export function FrontPage({ run, you, number }: FrontPageProps) {
           </span>
         ))}
       </h1>
-      <Picture photo={lead.photo} you={you} />
+      <Picture photo={lead.photo} city={cityFor(run).id} you={you} />
       <p className="paper-caption">{lead.photo.caption}</p>
       <p className="paper-says">
         {says} {lead.by && <em>{lead.by}</em>}

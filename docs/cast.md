@@ -44,7 +44,7 @@ them enough. `gossip.ts`, which is on its way, is what the drivers think of each
 | --- | --- |
 | Norman and Auntie Cassandra | He mutters about lamp posts. She tells the whole bus about birds, and she's got a folder |
 | Barry Crumb and Barry Burst | Crumb eats because it's nice. Burst eats because he's run out |
-| CABBY and Gearshift | CABBY wants to be liked. Gearshift wants you to arrive |
+| CABBY, Gearshift and Unit 404 | CABBY wants to be liked. Gearshift wants you to arrive. Unit 404 wants it done properly |
 | Zip, The Blur and Momentum Bird | Zip can't wait. The Blur's been, and she's back. Momentum Bird doesn't know that you can stop |
 | Kev and Rex Rocket | Kev would like his nan to hear about it. Rex would like everybody to |
 | DJ Handbrake, Miss Behave and Rex Rocket | Handbrake hopes there's a crowd. Miss Behave knows there is. Rex can hear one |
@@ -52,6 +52,8 @@ them enough. `gossip.ts`, which is on its way, is what the drivers think of each
 | Ms Tanaka and Brenda Stopwatch | Ms Tanaka expects you to keep to time. Brenda expects time to keep to her |
 | Stavros and Gary Two Phones | Everybody Stavros knows is pleased to see him. Everybody Gary knows says they've never met |
 | Ms Tanaka and The Examiner | Ms Tanaka minds what time it is. The Examiner minds how you're sitting |
+| Steve and Unit 404 | Steve's a policeman and hopes that nobody can tell. Unit 404 hopes that somebody will ask |
+| Alex and Nyx-9 | Alex isn't bothered. Nyx-9's busy |
 | Tiny and Big Teddy | Tiny cries. Teddy's got a blanket |
 | Dr Voss and Mr Mortimer | She's in a hurry, and he's never been in one |
 | Don Vito and Mr Vesper | Lovely manners, both of them. Don Vito would like you to notice something, and Mr Vesper would rather you didn't |
@@ -706,6 +708,48 @@ three lines each, and those stay as they are.
 - **Music:** two cheerful tunes, one in each hand. Neither of them gets to the end, because the other one rings.
 - **Not settled:** what's on the group, and what the horse means.
 
+### Unit 404
+
+*Discworld.* Future City. The last officer of a department that isn't there any more. It's still on shift.
+
+- **In the data:** `unit404` · Right of way · hiding Enforces old laws.
+- **Sounds:** an announcement, read out by somebody who believes every word of it.
+- **Notices:** whatever's standing still. Benches, bollards, you.
+- **Gets wrong:** which laws there still are. A lot of the ones it knows are about sheep.
+- **Takes seriously:** being fair. It's given more tickets to itself than to anybody.
+- **Laughs at:** nothing yet. It's keeping an open mind. The joke's on the rules, and never on it for
+  keeping them.
+- **Pleased:** “I've let everybody off with a warning. It felt nice.”
+- **When it goes wrong:** “I followed every rule. One of them was for boats.”
+- **Caught out:** it says so straight away, and writes itself a ticket. “It was mine.”
+- **Means it:** “That was legal. I'm as surprised as anybody.”
+- **People:** a supervisor, who it's never met.
+- **Secret:** who reads its reports.
+- **Music:** a march for one, very smart and exactly in time. Halfway through it stops to let something past,
+  and then it goes back to the beginning, because those are the rules.
+- **Not settled:** what happened to the other four hundred and three.
+
+### Nyx-9
+
+*The IT Crowd.* Future City. She'd be the coolest person in the city, if her knee would only stay out of it.
+
+- **In the data:** `nyx` · Knows the tunnels · hiding Runs hot.
+- **Sounds:** short. She's busy, and she's already said it once.
+- **Notices:** hatches, ducts and loading bays. She's never used a front door.
+- **Gets wrong:** you. She used to carry parcels, and she hasn't changed how she does it.
+- **Takes seriously:** getting it there in one piece. That's you as well.
+- **Laughs at:** lifts, software, and anybody who goes in at the front. Never at the arms and legs. She picked
+  them, and they're better than anybody's. The knee's a joke about updates and that's all it is.
+- **Pleased:** “Still sealed. Good.”
+- **When it goes wrong:** “That was the knee. I'll have a word with it.”
+- **Caught out:** “Please ignore the smoke.”
+- **Means it:** “I'll allow it. The knee's very pleased.”
+- **People:** her left knee, which she talks about the way you'd talk about a flatmate.
+- **Secret:** who the parcel's for.
+- **Music:** a cool line that stays underneath, where nobody's looking, and gets there before the tune does. It
+  creeps a little higher each time round, until it stops dead and starts again where it should have been.
+- **Not settled:** whether there's a Nyx-8.
+
 ## Legends
 
 ### Zip
@@ -1007,10 +1051,10 @@ They're meant to be as different as the drivers are, and not all of them are tun
 | One small thing, again and again | Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst |
 | Too big for a taxi | Miss Behave, Pablo, Xandria, Rex Rocket, Hexa, Lady Overdrive |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit |
-| Goes one way and won't be told | Ms Tanaka, Kenji, Maximus, Momentum Bird |
+| Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie |
-| Something isn't right | Norman, Auntie Cassandra, The Blur, Voltage, Madoria, Pompom |
+| Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Blur, Voltage, Madoria, Pompom |
 
 The ones to check against each other by ear are Keith & Marge, Madoria, Zip and The Blur, who've all got an
 echo in them, Priya and Gearshift, who both share a line out, and Miss Behave and The Examiner, who both keep

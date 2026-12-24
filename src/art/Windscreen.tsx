@@ -1,12 +1,13 @@
 import { memo, type ReactNode } from 'react';
 import { driver } from '../content/drivers.ts';
-import type { ConditionId, DriverId, Roll, SceneId } from '../game/types.ts';
-import { BACKDROPS, type Light } from './backdrops.tsx';
+import type { CityId, ConditionId, DriverId, Roll, SceneId, You } from '../game/types.ts';
+import type { Light } from './backdrops.tsx';
 import { HangingDice } from './Dice.tsx';
 import { INK, Ink, type Mood } from './kit.tsx';
 import { Face } from './portraits.tsx';
 import { At, Words } from './props.tsx';
 import { type SceneArt, SCENES } from './scenes.tsx';
+import { backdropOf } from './views.ts';
 
 /** Things coming down, twice over, so they can slip by one windscreen and start again. The two numbers scatter them without any clumps. */
 const falling = (many: number, thing: (x: number, y: number, i: number) => ReactNode) =>
@@ -158,9 +159,9 @@ function Mirror({ id, mood }: { id: DriverId; mood: Mood }) {
 }
 
 /** Everything on the far side of the glass. With no scene it's an ordinary street. */
-export const Outside = memo(function Outside({ scene, light, conditions }: { scene: SceneId | null; light: Light; conditions: readonly ConditionId[] }) {
+export const Outside = memo(function Outside({ scene, city, light, conditions, you }: { scene: SceneId | null; city: CityId; light: Light; conditions: readonly ConditionId[]; you?: You }) {
   const art: SceneArt = scene ? SCENES[scene] : {};
-  const Backdrop = BACKDROPS[art.back ?? 'street'];
+  const Backdrop = backdropOf(city, art.back ?? 'street');
   return (
     <g transform={art.lean ? `rotate(${art.lean} 180 120)` : undefined}>
       <Backdrop light={light} />
@@ -168,7 +169,7 @@ export const Outside = memo(function Outside({ scene, light, conditions }: { sce
         const { far } = SKY[id] ?? {};
         return far && <g key={id}>{veil(far)}</g>;
       })}
-      {art.outside?.({ light })}
+      {art.outside?.({ light, you })}
       <Weather conditions={conditions} />
     </g>
   );
@@ -178,6 +179,7 @@ const LOOSE = [3, 5, 2];
 
 export function Windscreen({
   scene,
+  city,
   id,
   mood,
   light,
@@ -185,8 +187,10 @@ export function Windscreen({
   meter,
   roll,
   rolling,
+  you,
 }: {
   scene: SceneId;
+  city: CityId;
   id: DriverId;
   mood: Mood;
   light: Light;
@@ -194,12 +198,13 @@ export function Windscreen({
   meter: string;
   roll: Roll | null;
   rolling: boolean;
+  you?: You;
 }) {
   const d = driver(id);
   const faces = roll?.dice ?? (d.traits.includes('lucky') ? LOOSE : LOOSE.slice(0, 2));
   return (
     <svg className="windscreen" viewBox="0 0 360 236" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <Outside scene={scene} light={light} conditions={conditions} />
+      <Outside scene={scene} city={city} light={light} conditions={conditions} you={you} />
       <path d="M22 206L70-10h34L44 206z" fill="#fff" opacity={0.1} />
       {conditions.includes('rain') && <Wipers />}
       {/* The car around the glass. */}

@@ -1,4 +1,5 @@
 import type { Encounter } from '../game/types.ts';
+import { FUTURE_ENCOUNTERS } from './future/encounters.ts';
 import { NORMAL_ENCOUNTERS } from './normal/encounters.ts';
 
 /**
@@ -9,8 +10,9 @@ import { NORMAL_ENCOUNTERS } from './normal/encounters.ts';
  * much you trust the person you hired. A gamble that goes wrong costs more than the known cost.
  * `specials` are where a trait takes over from the dice.
  *
- * `needs` ties an encounter to city conditions (all of them at once), `districts` to a place,
- * and `variants` retell an ordinary encounter because of what's going on outside.
+ * `needs` ties an encounter to city conditions (all of them at once), `districts` to a place and
+ * `cities` to a city or two. `variants` retell an ordinary encounter because of what's going on
+ * outside, or because of which city it is.
  */
 const list: readonly Encounter[] = [
   {
@@ -76,6 +78,7 @@ const list: readonly Encounter[] = [
     tags: ['police'],
     scene: 'camera',
     press: { section: 'Motoring', shows: 'The camera' },
+    cities: ['normal', 'future'],
     setup: 'There’s a yellow box at the side of the road. It flashes.',
     outcomes: {
       disaster: {
@@ -234,6 +237,7 @@ const list: readonly Encounter[] = [
     tags: ['opportunity', 'crowd'],
     scene: 'celebrity',
     press: { section: 'Showbiz', shows: 'Chip Vanderloin' },
+    cities: ['normal', 'future'],
     setup: 'Chip Vanderloin, star of “Dogs Can’t Testify”, is waving at your cab. It’s got you in it.',
     choices: [
       { label: 'Let him in' },
@@ -265,6 +269,7 @@ const list: readonly Encounter[] = [
     tags: ['mechanical'],
     scene: 'engine',
     press: { section: 'Motoring', shows: 'The engine' },
+    cities: ['normal', 'future'],
     setup: 'The car’s making a noise like a duck being lied to.',
     choices: [
       { label: 'Turn the radio up' },
@@ -319,6 +324,15 @@ const list: readonly Encounter[] = [
         when: 'rain',
         setup: '{driver} knows a quicker way. The map shows a field. After this much rain it’s more of a lake.',
         outcomes: { disaster: { text: 'It’s a lake. There are people fishing in it. You’ve ruined their afternoon.', news: 'Taxi ruins fishing', minutes: 10 } },
+      },
+      {
+        when: 'future',
+        scene: 'wall',
+        setup: '{driver} knows a quicker way. The map doesn’t show it. The map shows a wall.',
+        outcomes: {
+          disaster: { text: 'It was a wall. It’s still a wall. There’s a bit less of it.', news: 'Wall slightly smaller', minutes: 10 },
+          fine: { text: 'It’s exactly as long as the normal way, but with pipes.', news: 'Shortcut same length, has pipes' },
+        },
       },
     ],
     specials: [
@@ -381,6 +395,7 @@ const list: readonly Encounter[] = [
     tags: ['conversation', 'opportunity'],
     scene: 'stranger',
     press: { section: 'People', shows: 'A stranger' },
+    cities: ['normal', 'future'],
     setup: 'At the lights a man opens your door, sits down next to you and says “Station, please.”',
     choices: [
       { label: 'Offer to split the fare' },
@@ -473,6 +488,7 @@ const list: readonly Encounter[] = [
     tags: ['crime'],
     scene: 'suits',
     press: { section: 'Crime', shows: 'Two businessmen' },
+    cities: ['normal', 'future'],
     setup: 'Two men in suits ask if {driver} has protection. It’d be a shame if something happened to the taxi. They look at each wheel in turn.',
     choices: [
       { label: '“Protection from what?”' },
@@ -527,6 +543,7 @@ const list: readonly Encounter[] = [
     tags: ['crime', 'traffic'],
     scene: 'getaway',
     press: { section: 'Crime', shows: 'The getaway car' },
+    cities: ['normal', 'future'],
     setup: 'There’s a bank robbery on, and the getaway car’s double-parked across both lanes. It’s got its hazard lights on, so it’s allowed.',
     choices: [
       { label: 'Beep at them' },
@@ -573,6 +590,7 @@ const list: readonly Encounter[] = [
     tags: ['crime'],
     scene: 'horse',
     press: { section: 'Crime', shows: 'The warning' },
+    cities: ['normal'],
     setup: 'There’s a horse’s head on the back seat, with a note: “THIS IS A WARNING.” It’s made of papier-mâché. It’s smiling.',
     choices: [
       { label: 'Find out who sent it' },
@@ -618,6 +636,7 @@ const list: readonly Encounter[] = [
     tags: ['crime', 'conflict'],
     scene: 'border',
     press: { section: 'Crime', shows: 'Both sides' },
+    cities: ['normal', 'future'],
     setup: 'Two gangs are sharing out the city, on a map laid over both lanes. They can’t agree about the middle. They both hand {driver} a pen.',
     choices: [
       { label: 'Draw the line' },
@@ -665,6 +684,7 @@ const list: readonly Encounter[] = [
     tags: ['crime', 'opportunity'],
     scene: 'notes',
     press: { section: 'Business', shows: 'A money stall' },
+    cities: ['normal'],
     setup: 'A man at the lights is selling ƒ50 notes for ƒ20. He’s got a stall, a queue and a sign that says “GENUINE-ISH”.',
     choices: [
       { label: 'Buy one', cost: 20, costLabel: 'A ƒ50 note' },
@@ -703,6 +723,7 @@ const list: readonly Encounter[] = [
     tags: ['conflict', 'traffic'],
     scene: 'van',
     press: { section: 'Letters', shows: 'A complaint' },
+    cities: ['normal', 'future'],
     setup: 'A man’s got out of his van to shout at {driver}. He’s brought a list. It’s laminated.',
     choices: [
       { label: 'Leave it to {driver}' },
@@ -748,6 +769,7 @@ const list: readonly Encounter[] = [
     tags: ['opportunity', 'traffic'],
     scene: 'toll',
     press: { section: 'Travel', shows: 'The troll' },
+    cities: ['normal', 'fantasy'],
     setup: 'There’s a troll on the bridge. He’s got a hi-vis vest and a card reader.',
     choices: [
       { label: 'Answer his riddle' },
@@ -787,6 +809,7 @@ const list: readonly Encounter[] = [
     tags: ['opportunity'],
     scene: 'briefcase',
     press: { section: 'Lost property', shows: 'The briefcase' },
+    cities: ['normal', 'future'],
     setup: 'Somebody’s left a briefcase in the back. It’s warm.',
     choices: [
       { label: 'Open it' },
@@ -837,6 +860,7 @@ const list: readonly Encounter[] = [
     tags: ['conversation'],
     scene: 'phone',
     press: { section: 'Family', shows: 'The driver’s mother' },
+    cities: ['normal', 'future'],
     not: ['cabby', 'vesper'],
     setup: '{driver}’s mum is on speakerphone. She knows you’re there.',
     choices: [
@@ -909,6 +933,7 @@ const list: readonly Encounter[] = [
     tags: ['traffic', 'crowd'],
     scene: 'hearse',
     press: { section: 'Deaths', shows: 'The deceased' },
+    cities: ['normal', 'fantasy'],
     setup: 'You’re stuck behind a funeral. People on the pavement are taking their hats off to you.',
     choices: [
       { label: 'Overtake' },
@@ -1471,7 +1496,7 @@ const list: readonly Encounter[] = [
   },
 ];
 
-export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS];
+export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));
 

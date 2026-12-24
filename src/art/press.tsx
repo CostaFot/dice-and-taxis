@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
-import { type BackdropId, BACKDROPS, type Light } from './backdrops.tsx';
+import { appointment } from '../content/appointments.ts';
+import type { BackdropId, Light } from './backdrops.tsx';
 import { INK, Ink, Puff } from './kit.tsx';
 import { At, Board, Limb, Person, Words } from './props.tsx';
+import { backdropOf } from './views.ts';
 
 /**
  * Whatever they used instead of you. One picture for each appointment, for the front page on a day
@@ -544,7 +546,7 @@ export function Missed({ id, light }: { id: string; light: Light }) {
       </>
     );
   }
-  const Backdrop = BACKDROPS[back];
+  const Backdrop = backdropOf(appointment(id).city ?? 'normal', back);
   return (
     <>
       <Backdrop light={light} />

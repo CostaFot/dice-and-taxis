@@ -3,7 +3,8 @@ import { type BitId, BITS, draw, STAMP_ROOM } from './art/bits.ts';
 import { Portrait } from './art/portraits.tsx';
 import { Missed, PRESS } from './art/press.tsx';
 import { SCENES } from './art/scenes.tsx';
-import type { Light } from './art/backdrops.tsx';
+import { backdropOf } from './art/views.ts';
+import type { BackdropId, Light } from './art/backdrops.tsx';
 import { Windscreen } from './art/Windscreen.tsx';
 import { CarMarker, CityMap, Route, viewOf, YouMarker } from './art/CityMap.tsx';
 import { Picture, type PictureId } from './art/icons.tsx';
@@ -13,6 +14,7 @@ import { ABILITIES } from './content/abilities.ts';
 import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
+import { ENCOUNTERS } from './content/encounters.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
@@ -54,6 +56,33 @@ const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('sce
 
 /** Scenes that only happen with one driver. */
 const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', stopwatch: 'brenda', phones: 'gary' };
+
+/** Where it happens. The ones that can happen anywhere go by `stage`. */
+const cityOfScene = (id: SceneId): CityId => {
+  const stage = (query.get('stage') ?? 'normal') as CityId;
+  const { needs: [first] = [], cities } = ENCOUNTERS.find(({ scene }) => scene === id) ?? {};
+  const own = first ? [CONDITIONS[first].city] : cities;
+  return !own || own.includes(stage) ? stage : (own[0] as CityId);
+};
+
+/** Every view of every city with nothing in the way. `?only=views&stage=future`. */
+function Views() {
+  const views: BackdropId[] = ['street', 'old', 'field', 'harbour', 'bridge', 'underpass', 'roundabout'];
+  return ((query.get('stage')?.split(',') ?? ['normal', 'future', 'fantasy']) as CityId[]).map((city) => (
+    <div key={city} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 360px)', gap: 8, marginBottom: 24 }}>
+      {views.flatMap((id) =>
+        (['day', 'dusk', 'night'] as const).map((time) => {
+          const Backdrop = backdropOf(city, id);
+          return (
+            <svg key={`${id} ${time}`} viewBox="0 0 360 236" width={360}>
+              <Backdrop light={time} />
+            </svg>
+          );
+        }),
+      )}
+    </div>
+  ));
+}
 
 /** Somewhere to go in each city, for a picture with a route in it. */
 const TRIPS: Record<CityId, readonly [from: readonly [number, number], to: readonly [number, number], taxi: readonly [number, number]]> = {
@@ -330,6 +359,7 @@ function Gallery() {
       {(!only || only === 'icons') && <Icons />}
       {(!only || only === 'map') && <Maps />}
       {only === 'events' && <Events />}
+      {only === 'views' && <Views />}
       {(!only || only === 'bursts') && <Bursts />}
       {only === 'paper' && <Papers />}
       {(!only || only === 'press') && (
@@ -350,7 +380,7 @@ function Gallery() {
             const who = STARS[id] ?? (DRIVERS[i % DRIVERS.length]?.id as DriverId);
             return (
               <div key={id} style={{ width: 360 }}>
-                <Windscreen scene={id} id={who} mood="calm" light={light} conditions={conditions} meter="ƒ35" roll={null} rolling={false} />
+                <Windscreen scene={id} city={cityOfScene(id)} id={who} mood="calm" light={light} conditions={conditions} meter="ƒ35" roll={null} rolling={false} you={SOMEBODY} />
                 {id}
               </div>
             );

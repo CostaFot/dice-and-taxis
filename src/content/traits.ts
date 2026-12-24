@@ -208,6 +208,36 @@ const list: Trait[] = [
     weights: { errand: 2, conversation: 1.6 },
     mods: { errand: -3, conversation: -3 },
   },
+  {
+    id: 'rightOfWay',
+    name: 'Right of way',
+    blurb: 'Nothing going on in the city slows it down. Adds 3 to rolls about traffic or the police.',
+    unbothered: true,
+    mods: { traffic: 3, police: 3 },
+  },
+  {
+    id: 'oldRules',
+    name: 'Enforces old laws',
+    blurb: 'Adds 2 minutes whenever something happens, for the ticket. Takes 2 off errands and chats.',
+    minutes: { stop: 2 },
+    mods: { errand: -2, conversation: -2 },
+    aside: '{driver} has stopped to write somebody a ticket.',
+  },
+  {
+    id: 'backDoors',
+    name: 'Knows the tunnels',
+    blurb: 'Rides take a fifth less time. Adds 3 to rolls about finding the way.',
+    drive: 0.8,
+    mods: { route: 3 },
+  },
+  {
+    id: 'overclocked',
+    name: 'Runs hot',
+    blurb: 'Takes 1 off every roll after the first one of the ride, and 2 more off engine trouble.',
+    weights: { mechanical: 3 },
+    mods: { mechanical: -2 },
+    laterRolls: -1,
+  },
 
   // Talents, which take a lot of journeys to come out. No better than anybody else's traits, and no worse.
   {

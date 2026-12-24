@@ -8,7 +8,7 @@ import { refundOf, toFive } from './money.ts';
 import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, takeStock, useMove } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
-import { facing, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
+import { cityFor, facing, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
 import { timeLeft } from './time.ts';
 import { conditionsAt } from './trouble.ts';
 import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD } from './tuning.ts';
@@ -17,6 +17,7 @@ import type {
   ActiveEncounter,
   Band,
   Choice,
+  CityId,
   Condition,
   Driver,
   Due,
@@ -161,6 +162,7 @@ export function encounterWeight(run: Run, ride: Ride, item: Encounter): number {
   if (run.seen.includes(item.id)) return 0;
   if (item.not?.includes(ride.driver)) return 0;
   if (item.onlyTrait && !work.some(({ is }) => is === item.onlyTrait)) return 0;
+  if (item.cities && !item.cities.includes(cityFor(run).id)) return 0;
   if (item.districts && !item.districts.includes(district)) return 0;
   if (item.needs && !item.needs.every((id) => here.some((condition) => condition.id === id))) return 0;
 
@@ -175,16 +177,21 @@ export function encounterWeight(run: Run, ride: Ride, item: Encounter): number {
   return weight;
 }
 
-/** The encounter as it should be told right now, with any city variant applied. */
-export function told(item: Encounter, conditions: readonly string[]): Encounter {
-  const variant = item.variants?.find((option) => conditions.includes(option.when));
+/** The encounter as it should be told. What's going on out there has the first say, and then which city it is. */
+export function told(item: Encounter, conditions: readonly string[], city?: CityId): Encounter {
+  const variant = item.variants?.find((option) => conditions.includes(option.when)) ?? item.variants?.find((option) => option.when === city);
   if (!variant) return item;
   return {
     ...item,
+    scene: variant.scene ?? item.scene,
     setup: variant.setup ?? item.setup,
     outcomes: { ...item.outcomes, ...variant.outcomes },
   };
 }
+
+/** One that's happening to them, or that did. */
+export const tale = (run: Pick<Run, 'city'>, { id, conditions }: Pick<ActiveEncounter, 'id' | 'conditions'>): Encounter =>
+  told(encounterById(id), conditions, cityFor(run).id);
 
 function startEncounter(run: Run, ride: Ride): void {
   const d = driver(ride.driver);
@@ -341,7 +348,7 @@ function turnsOut(ride: Ride, item: Encounter, choice: number | null, thrown: Ba
 export function oddsFor(run: Run, choice: number | null): Odds {
   const { ride, encounter } = run;
   if (!ride || !encounter) return { good: 0, trait: null, helps: false, bands: [], seen: null };
-  const item = told(encounterById(encounter.id), encounter.conditions);
+  const item = tale(run, encounter);
   const conditions = encounter.conditions.map((id) => CONDITIONS[id]);
   const work = atWork(run, ride, false);
   const special = takesOver(item, choice, work);
@@ -447,7 +454,7 @@ export function whatComes(
 ): Came {
   const { id, conditions } = run.encounter as ActiveEncounter;
   const d = driver(ride.driver);
-  const item = told(encounterById(id), conditions);
+  const item = tale(run, { id, conditions });
   const option: Choice | undefined = choice === null ? undefined : item.choices?.[choice];
   const traits = work.flatMap(({ is }) => (is ? [TRAITS[is]] : []));
   const softener = softened(item, thrown, work);
@@ -571,7 +578,7 @@ export function choose(run: Run, choice: number): void {
 }
 
 function roll(run: Run, ride: Ride, active: ActiveEncounter): void {
-  const item = told(encounterById(active.id), active.conditions);
+  const item = tale(run, active);
   active.roll = throwDice(run, ride, item, active);
   active.stage = 'rolling';
   active.timer = rollSeconds(active.roll);
@@ -613,7 +620,7 @@ export function makeMove(run: Run, id: MoveId): void {
   if (move.again) again(run, ride, active);
   if (move.rescues) {
     const d = driver(ride.driver);
-    const item = told(encounterById(active.id), active.conditions);
+    const item = tale(run, active);
     const option = active.choice === null ? undefined : item.choices?.[active.choice];
     const instead = move.rescues.outcome ?? (option?.outcomes ?? item.outcomes).brilliant;
     active.outcome = { ...instead, text: fill(instead.text, d), news: fill(instead.news, d), minutes: instead.minutes ?? 0 };
