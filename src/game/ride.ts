@@ -14,6 +14,7 @@ import type {
   Choice,
   Condition,
   Driver,
+  DriverId,
   Encounter,
   Outcome,
   Ride,
@@ -248,34 +249,65 @@ const matches = (special: Special, choice: number | null, band: Band | null): bo
   (special.choice === undefined || special.choice === choice) &&
   (special.bands === undefined || (band !== null && special.bands.includes(band)));
 
-/**
- * What the player can work out before choosing: the chance it goes well, and whether a trait
- * they know about takes over. Hidden traits they haven't learned are left out on purpose.
- */
-export function oddsFor(run: Run, choice: number | null): { good: number; trait: TraitId | null; helps: boolean } {
+/** What comes of the dice landing like this, or of an option without any, once these traits have had their say. */
+export function turnsOut(
+  ride: Ride,
+  item: Encounter,
+  choice: number | null,
+  band: Band | null,
+  traits: readonly TraitId[],
+): { outcome: Outcome; good: boolean; because: TraitId | null } {
+  const special = item.specials?.find((s) => traits.includes(s.trait) && matches(s, choice, band));
+  if (special) return { outcome: special.outcome, good: special.good, because: special.trait };
+  for (const id of band === 'disaster' && !ride.saved ? traits : []) {
+    const { saves } = TRAITS[id];
+    if (saves) return { outcome: { ...saves, minutes: 1 }, good: true, because: id };
+  }
+  const option = choice === null ? undefined : item.choices?.[choice];
+  if (option?.certain) return { outcome: option.certain, good: (option.certain.minutes ?? 0) <= 2, because: null };
+  return { outcome: (option?.outcomes ?? item.outcomes)[band ?? 'fine'], good: band === 'fine' || band === 'brilliant', because: null };
+}
+
+/** What the player knows about a driver. What they haven't found out yet is left out of everything they're told, on purpose. */
+export const knownTraits = (run: Run, id: DriverId): TraitId[] => [...driver(id).traits, ...(run.known.includes(id) ? [driver(id).hidden] : [])];
+
+export interface Odds {
+  /** The chance it goes well. */
+  good: number;
+  /** A trait that takes over from the dice, whatever they say. */
+  trait: TraitId | null;
+  helps: boolean;
+  /** How the dice could land. */
+  bands: Band[];
+}
+
+/** What the player can work out before choosing. */
+export function oddsFor(run: Run, choice: number | null): Odds {
   const { ride, encounter } = run;
-  if (!ride || !encounter) return { good: 0, trait: null, helps: false };
-  const d = driver(ride.driver);
+  if (!ride || !encounter) return { good: 0, trait: null, helps: false, bands: [] };
   const item = told(encounterById(encounter.id), encounter.conditions);
-  const traits = run.known.includes(d.id) ? [...d.traits, d.hidden] : [...d.traits];
+  const traits = knownTraits(run, ride.driver);
   const special = item.specials?.find((s) => traits.includes(s.trait) && !s.bands && matches(s, choice, null));
-  if (special) return { good: special.good ? 1 : 0, trait: special.trait, helps: special.good };
+  if (special) return { good: special.good ? 1 : 0, trait: special.trait, helps: special.good, bands: [] };
 
   const conditions = encounter.conditions.map((id) => CONDITIONS[id]);
   const extra = rollSteps(ride, item, choice, traits, conditions).reduce((sum, step) => sum + step.value, 0);
+  const extreme = isExtreme(item, traits);
   const three = traits.some((id) => TRAITS[id].bestOfThree);
-  let good = 0;
+  const lands: Record<Band, number> = { disaster: 0, rough: 0, fine: 0, brilliant: 0 };
   let all = 0;
   for (let a = 1; a <= 6; a++) {
     for (let b = 1; b <= 6; b++) {
       for (let c = 1; c <= (three ? 6 : 1); c++) {
         const total = three ? a + b + c - Math.min(a, b, c) : a + b;
         all += 1;
-        if (total + extra >= DICE.fine) good += 1;
+        lands[bandOf(total + extra, extreme)] += 1;
       }
     }
   }
-  return { good: good / all, trait: null, helps: false };
+  const bands = (Object.keys(lands) as Band[]).filter((band) => lands[band] > 0);
+  const good = bands.reduce((sum, band) => sum + (turnsOut(ride, item, choice, band, traits).good ? lands[band] : 0), 0);
+  return { good: good / all, trait: null, helps: false, bands };
 }
 
 function throwDice(run: Run, ride: Ride, item: Encounter, active: ActiveEncounter): Roll {
@@ -300,27 +332,14 @@ function settle(run: Run, ride: Ride, active: ActiveEncounter): void {
   const item = told(encounterById(active.id), active.conditions);
   const option: Choice | undefined = active.choice === null ? undefined : item.choices?.[active.choice];
   const traits = traitsOf(d);
-  const band = active.roll?.band ?? null;
-  const bad = band === 'disaster' || band === 'rough';
-
-  let outcome: Outcome = option?.certain ?? (option?.outcomes ?? item.outcomes)[band ?? 'fine'];
-  active.because = null;
+  const came = turnsOut(ride, item, active.choice, active.roll?.band ?? null, traits.map(({ id }) => id));
+  active.because = came.because;
   active.aside = null;
-  active.good = option?.certain ? (outcome.minutes ?? 0) <= 2 : !bad;
+  active.good = came.good;
 
-  const special = item.specials?.find((s) => traits.some((t) => t.id === s.trait) && matches(s, active.choice, band));
-  const saver = traits.find((trait) => trait.saves);
-  if (special) {
-    outcome = special.outcome;
-    active.because = special.trait;
-    active.good = special.good;
-  } else if (saver?.saves && band === 'disaster' && !ride.saved) {
-    outcome = { ...saver.saves, minutes: 1 };
-    active.because = saver.id;
-    active.good = true;
-  }
-
-  outcome = { ...outcome, text: fill(outcome.text, d), news: fill(outcome.news, d), minutes: (outcome.minutes ?? 0) + (option?.minutes ?? 0) };
+  const outcome = { ...came.outcome, minutes: (came.outcome.minutes ?? 0) + (option?.minutes ?? 0) };
+  outcome.text = fill(outcome.text, d);
+  outcome.news = fill(outcome.news, d);
   if (!active.good) {
     const guilty = traits.find((trait) => trait.guilt);
     if (guilty?.guilt && (outcome.refund ?? 0) < 1) {

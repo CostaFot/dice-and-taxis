@@ -81,6 +81,43 @@ export function Chance({ of }: { of: number }) {
   return <span className={`chance chance-${how}`}>{CHANCES[how]}</span>;
 }
 
+/** One amount, or the least and the most it could be. */
+type Amount = number | readonly [number, number];
+
+interface ChangeProps {
+  /** Above zero is money in. */
+  money?: Amount;
+  /** The way the rules count them: above zero is time lost, and below it's time saved. */
+  minutes?: Amount;
+  /** What it's for, in a word or two. */
+  children?: ReactNode;
+}
+
+/**
+ * What something does to your money or your time: a coin or a clock, an arrow for whether it leaves
+ * you with more of it or less, and how much. It looks like this wherever it turns up.
+ */
+export function Change({ money: florins, minutes = 0, children }: ChangeProps) {
+  const ends = [florins ?? minutes].flat();
+  const least = Math.min(...ends.map(Math.abs));
+  const most = Math.max(...ends.map(Math.abs));
+  const amount = least === most || least === 0 ? `${most}` : `${least}–${most}`;
+  const upTo = least < most && least === 0 ? 'up to ' : '';
+  const added = ends.some((end) => end > 0);
+  const up = florins === undefined ? !added : added;
+  return (
+    <span className={`change ${most === 0 ? '' : up ? 'change-up' : 'change-down'}`}>
+      <Picture name={florins === undefined ? 'watch' : 'coin'} size={17} />
+      {most > 0 && <Icon name={up ? 'up' : 'down'} size={12} />}
+      <span>
+        {upTo}
+        {florins === undefined ? `${amount} min ${up ? 'saved' : 'lost'}` : `${most === 0 ? '±' : up ? '+' : '−'}ƒ${amount}`}
+        {children && <> {children}</>}
+      </span>
+    </span>
+  );
+}
+
 interface ChoiceProps {
   label: string;
   /** What to compare it by, at the end of the line. */

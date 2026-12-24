@@ -757,6 +757,27 @@ strong {
   text-wrap: pretty;
 }
 
+/* What something does to your money or your time */
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.change svg {
+  flex: none;
+}
+
+.change-up {
+  color: var(--good);
+}
+
+.change-down {
+  color: var(--bad);
+}
+
 /* How comfortable an arrival time is */
 
 .there-calm {
@@ -1395,11 +1416,17 @@ strong {
 
 .choice-odds {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 0 8px;
   font-size: 15px;
   line-height: 1.1;
   color: var(--ink-2);
+}
+
+/* As wide as the longer one, so what they'd do lines up. */
+.choice-if {
+  width: 66px;
 }
 
 /* The words say how likely it is. The colour's only there to help. */
@@ -1421,6 +1448,9 @@ strong {
 
 .odds-good,
 .odds-bad {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-weight: 700;
 }
 

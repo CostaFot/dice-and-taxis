@@ -8,11 +8,12 @@ import { TRAITS } from '../content/traits.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
 import { ready } from '../game/booking.ts';
 import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../game/ride.ts';
+import { type Range, type Stake, stakesFor } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Band, Choice as Option, Outcome, Ride, Roll, Run } from '../game/types.ts';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Chance, Choice, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
+import { Chance, Change, Choice, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
 import { game } from './store.ts';
 
 const BANDS: Record<Band, string> = { disaster: 'Disaster', rough: 'Rough', fine: 'Fine', brilliant: 'Brilliant' };
@@ -71,42 +72,85 @@ function Track({ roll, shown, extreme, live }: TrackProps) {
   );
 }
 
-/** What an option is sure to cost, so choosing it is a decision and not a guess. */
-function price(option: Option): string {
-  const { minutes = 0, money: change = 0 } = option.certain ?? {};
-  const lost = minutes + (option.minutes ?? 0);
-  return [option.cost ? money(-option.cost) : '', lost > 0 ? `${lost} min lost` : '', change ? money(change) : ''].filter(Boolean).join(', ');
+/** What comes of something, in the same order every time: the clock, the purse, then whether you're still in the car. */
+function What({ is: { minutes, money: change, onFoot } }: { is: Stake }) {
+  const changes = [
+    ...split(minutes).map((range) => <Change key={`min ${range}`} minutes={range} />),
+    ...split(change).map((range) => <Change key={`ƒ ${range}`} money={range} />),
+  ];
+  if (onFoot === 'never') return changes.length > 0 ? changes : 'No harm done';
+  return (
+    <>
+      {onFoot === 'maybe' && changes}
+      <span className="change change-down">{onFoot === 'maybe' ? 'or you’re on foot' : 'You’re on foot'}</span>
+    </>
+  );
 }
+
+/** A range that goes from losing to gaining is two things to say, and one that's always nothing is none. */
+const split = ([least, most]: Range): Range[] =>
+  least < 0 && most > 0 ? [[least, 0], [0, most]] : least === 0 && most === 0 ? [] : [[least, most]];
 
 const HOPE: readonly Option[] = [{ label: 'Hope for the best' }];
 
+/** What the player needs to choose: how likely it is, what it costs whatever happens, then what each way it can go would do. */
+function Prospects({ run, option, choice }: { run: Run; option: Option; choice: number | null }) {
+  const odds = oddsFor(run, choice);
+  const stakes = stakesFor(run, choice);
+  if (!stakes || !canChoose(run, option)) return <span className="choice-odds">You haven’t got ƒ{option.cost}</span>;
+  const { first, well, badly } = stakes;
+  const upFront = (first.minutes !== 0 || first.money !== 0) && (
+    <>
+      {first.money !== 0 && <Change money={first.money} />}
+      {first.minutes !== 0 && <Change minutes={first.minutes} />}
+    </>
+  );
+  const only = well ?? badly;
+  if (only && (odds.trait || option.certain)) {
+    return (
+      <span className="choice-odds">
+        {odds.trait && (
+          <span className={odds.helps ? 'odds-good' : 'odds-bad'}>
+            <Icon name={odds.helps ? 'check' : 'cross'} size={16} />
+            {TRAITS[odds.trait].name}
+          </span>
+        )}
+        {upFront}
+        <What is={only} />
+      </span>
+    );
+  }
+  // Nothing's certain with somebody who's still hiding something.
+  const knows = run.known.includes((run.ride as Ride).driver);
+  return (
+    <>
+      <span className="choice-odds">
+        {knows && !badly ? 'Sure to go well' : knows && !well ? 'Sure to go badly' : <Chance of={odds.good} />}
+        {upFront && <>{upFront} first</>}
+      </span>
+      {choice !== null &&
+        [well, badly].map(
+          (stake, i) =>
+            stake && (
+              <span key={i} className="choice-odds">
+                <span className="choice-if">{i === 0 ? 'Goes well' : 'Goes badly'}</span>
+                <What is={stake} />
+              </span>
+            ),
+        )}
+    </>
+  );
+}
+
 function Choices({ run, options }: { run: Run; options: readonly Option[] | undefined }) {
   const d = driver((run.ride as Ride).driver);
-  // Nothing's certain with somebody who's still hiding something.
-  const knows = run.known.includes(d.id);
   return (
     <div className="choices">
-      {(options ?? HOPE).map((option, i) => {
-        const odds = oddsFor(run, options ? i : null);
-        const first = price(option);
-        return (
-          <Choice key={option.label} label={fill(option.label, d)} disabled={!canChoose(run, option)} onPick={() => game.act({ type: 'choose', choice: i })}>
-            {odds.trait ? (
-              <span className={`choice-odds ${odds.helps ? 'odds-good' : 'odds-bad'}`}>
-                <Icon name={odds.helps ? 'check' : 'cross'} size={16} />
-                {TRAITS[odds.trait].name}
-              </span>
-            ) : option.certain ? (
-              <span className="choice-odds">{canChoose(run, option) ? first || 'No harm done' : `You haven’t got ƒ${option.cost}`}</span>
-            ) : (
-              <span className="choice-odds">
-                {knows && odds.good >= 1 ? 'Sure to go well' : knows && odds.good <= 0 ? 'Sure to go badly' : <Chance of={odds.good} />}
-                {first && ` · ${first} first`}
-              </span>
-            )}
-          </Choice>
-        );
-      })}
+      {(options ?? HOPE).map((option, i) => (
+        <Choice key={option.label} label={fill(option.label, d)} disabled={!canChoose(run, option)} onPick={() => game.act({ type: 'choose', choice: i })}>
+          <Prospects run={run} option={option} choice={options ? i : null} />
+        </Choice>
+      ))}
     </div>
   );
 }
