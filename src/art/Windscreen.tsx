@@ -3,7 +3,7 @@ import { driver } from '../content/drivers.ts';
 import type { CityId, ConditionId, DriverId, Roll, SceneId, You } from '../game/types.ts';
 import type { Light } from './backdrops.tsx';
 import { HangingDice } from './Dice.tsx';
-import { INK, Ink, type Mood } from './kit.tsx';
+import { INK, Ink, type Mood, Puff } from './kit.tsx';
 import { Face } from './portraits.tsx';
 import { At, Words } from './props.tsx';
 import { type SceneArt, SCENES } from './scenes.tsx';
@@ -25,9 +25,29 @@ const LEAVES = ['#FFB21A', '#E07A1F', '#E5281E', '#FFD60A'];
 
 type Veil = readonly [color: string, opacity: number];
 
-/** What the weather does to the light behind whatever's happening, and in front of it, and what it drops on the car. */
-const SKY: Partial<Record<ConditionId, { far?: Veil; near?: Veil; falls?: ReactNode }>> = {
-  rain: { far: ['#54407E', 0.42] },
+/** A fork of lightning, coming down from here. */
+const Bolt = ({ x, y, s = 1, late = false }: { x: number; y: number; s?: number; late?: boolean }) => (
+  <At x={x} y={y} s={s}>
+    <Ink width={2.6}>
+      <path className={late ? 'bolt bolt-late' : 'bolt'} d="M4 0l-16 38 11-3-9 30 13-5-6 34 25-46-12 3 12-27-12 3 9-27z" fill="#FFF06B" />
+    </Ink>
+  </At>
+);
+
+interface Sky {
+  /** Up in the sky, behind everything that's happening. */
+  up?: ReactNode;
+  /** The light behind whatever's happening, and in front of it. */
+  far?: Veil;
+  near?: Veil;
+  /** What comes down on the car, and the colour of it if it's rain. */
+  falls?: ReactNode;
+  drops?: string;
+}
+
+/** What the weather does to the view. */
+const SKY: Partial<Record<ConditionId, Sky>> = {
+  rain: { far: ['#54407E', 0.42], drops: '#fff' },
   fog: { far: ['#F6E6E0', 0.62], near: ['#FFF0E6', 0.2] },
   zombies: { near: ['var(--lime)', 0.17] },
   deepOne: { near: ['var(--violet)', 0.2] },
@@ -51,20 +71,79 @@ const SKY: Partial<Record<ConditionId, { far?: Veil; near?: Veil; falls?: ReactN
       </g>
     ),
   },
+  aurora: {
+    up: (
+      <g fill="none" strokeLinecap="round">
+        <path className="glow" d="M-20 34q50-34 100-6t100-8 100 2 110-16" stroke="#FF2F92" strokeWidth={24} opacity={0.6} />
+        <path className="glow" d="M-20 58q60-26 110-2t96-10 90 4 110-18" stroke="#00E5D0" strokeWidth={20} opacity={0.7} style={{ animationDelay: '-0.5s' }} />
+        <path className="glow" d="M-20 78q54-20 104 0t100-6 90 2 110-14" stroke="#B6F23C" strokeWidth={12} opacity={0.75} style={{ animationDelay: '-0.2s' }} />
+      </g>
+    ),
+    near: ['#00E5D0', 0.07],
+  },
+  acidRain: { far: ['#6E8F1E', 0.4], near: ['#B6F23C', 0.08], drops: '#C8FF3D' },
+  surgeStorm: {
+    far: ['#2A2466', 0.42],
+    up: (
+      <>
+        <Bolt x={54} y={-8} />
+        <Bolt x={164} y={-18} s={0.75} late />
+      </>
+    ),
+  },
+  sandstorm: {
+    far: ['#D98F45', 0.52],
+    near: ['#EDB068', 0.24],
+    falls: (
+      <g transform="rotate(74 180 118)" stroke="#FFE3B0" strokeWidth={3} strokeLinecap="round" opacity={0.7}>
+        <g className="rain">
+          {Array.from({ length: 44 }, (_, i) => {
+            const [x, y] = [((i * 0.7549) % 1) * 520 - 40, ((i * 0.5698) % 1) * 400 - 80];
+            return <path key={i} d={`M${x} ${y}l-7 ${18 + (i % 4) * 9}M${x + 58} ${y - 200}l-7 ${18 + (i % 4) * 9}`} />;
+          })}
+        </g>
+      </g>
+    ),
+  },
+  paidRain: {
+    up: (
+      <>
+        <rect x={-60} y={-60} width={480} height={150} fill="#5B7FA8" opacity={0.4} />
+        {[[74, 24, 1], [236, 14, 0.8]].map(([x = 0, y = 0, s = 1]) => (
+          <At key={x} x={x} y={y} s={s}>
+            <Puff width={2.8} fill="#fff" dots={[[-34, 4, 15], [-14, -5, 18], [10, -7, 19], [32, 3, 15], [0, 8, 16]]} />
+            <Words x={0} y={2} size={12} lines={['OMNICORP']} />
+          </At>
+        ))}
+      </>
+    ),
+    drops: '#9FE8FF',
+  },
 };
 
 const veil = ([color, opacity]: Veil) => <rect x={-60} y={-60} width={480} height={320} fill={color} opacity={opacity} />;
+
+const Rain = ({ color }: { color: string }) => (
+  <g className="rain" stroke={color} strokeWidth={2} strokeLinecap="round" opacity={0.75}>
+    {Array.from({ length: 34 }, (_, i) => {
+      const x = (i * 67) % 380;
+      const y = (i * 41) % 200;
+      return <path key={i} d={`M${x} ${y - 30}l-5 17M${x} ${y - 230}l-5 17`} />;
+    })}
+  </g>
+);
 
 /** What a city condition does to the view, on top of whatever's happening. */
 function Weather({ conditions }: { conditions: readonly ConditionId[] }) {
   return (
     <>
       {conditions.map((id) => {
-        const { near, falls } = SKY[id] ?? {};
+        const { near, falls, drops } = SKY[id] ?? {};
         return (
           <g key={id}>
             {near && veil(near)}
             {falls}
+            {drops && <Rain color={drops} />}
           </g>
         );
       })}
@@ -78,15 +157,6 @@ function Weather({ conditions }: { conditions: readonly ConditionId[] }) {
               </Ink>
             </At>
           ))}
-        </g>
-      )}
-      {conditions.includes('rain') && (
-        <g className="rain" stroke="#fff" strokeWidth={2} strokeLinecap="round" opacity={0.75}>
-          {Array.from({ length: 34 }, (_, i) => {
-            const x = (i * 67) % 380;
-            const y = (i * 41) % 200;
-            return <path key={i} d={`M${x} ${y - 30}l-5 17M${x} ${y - 230}l-5 17`} />;
-          })}
         </g>
       )}
     </>
@@ -166,8 +236,13 @@ export const Outside = memo(function Outside({ scene, city, light, conditions, y
     <g transform={art.lean ? `rotate(${art.lean} 180 120)` : undefined}>
       <Backdrop light={light} />
       {conditions.map((id) => {
-        const { far } = SKY[id] ?? {};
-        return far && <g key={id}>{veil(far)}</g>;
+        const { up, far } = SKY[id] ?? {};
+        return (
+          <g key={id}>
+            {far && veil(far)}
+            {up}
+          </g>
+        );
       })}
       {art.outside?.({ light, you })}
       <Weather conditions={conditions} />
@@ -206,7 +281,7 @@ export function Windscreen({
     <svg className="windscreen" viewBox="0 0 360 236" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <Outside scene={scene} city={city} light={light} conditions={conditions} you={you} />
       <path d="M22 206L70-10h34L44 206z" fill="#fff" opacity={0.1} />
-      {conditions.includes('rain') && <Wipers />}
+      {conditions.some((id) => SKY[id]?.drops) && <Wipers />}
       {/* The car around the glass. */}
       <path d="M-10-10h380v256h-380zM22 10Q8 90 4 190Q180 160 356 190Q352 90 338 10Q180-2 22 10z" fill="var(--leather)" fillRule="evenodd" stroke={INK} strokeWidth={3.2} />
       <Dashboard color={d.car} meter={meter} />

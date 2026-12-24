@@ -1,5 +1,6 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
+import { OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
@@ -14,6 +15,7 @@ import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save 
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
+import { SOMEBODY } from '../src/game/you.ts';
 import type { CityId, ConditionId, Driver, DriverId, Gossip, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
@@ -22,7 +24,7 @@ import { fork, meet, riding } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, everything that can be going on, the biggest sums, every choice, every driver, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the biggest sums, every choice, every driver, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -43,7 +45,7 @@ const PHONES = [
 const THREE = [PHONES[0], PHONES[2], PHONES[3]];
 
 /** Something in each city that you can go through or round. */
-const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons' };
+const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons', future: 'drones' };
 
 /** Runs in the page. */
 function look(): string[] {
@@ -356,6 +358,18 @@ async function photo(page: Page): Promise<void> {
   }
 }
 
+/** Every city there is to go to, all on the one screen. */
+async function where(page: Page): Promise<void> {
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    await start(page, { ...newSave(), days: 1, you: SOMEBODY });
+    await page.ask(`document.querySelector('.where-to').click()`);
+    await sleep(200);
+    if ((await page.ask<number>(`document.querySelectorAll('.where-city').length`)) !== OPEN.length) throw new Error('No cities');
+    await check(page, `${width}×${height}, which city`);
+  }
+}
+
 /** Somebody who's seen it all, so that most days are ordinary. */
 const VETERAN: Partial<Save> = { best: 1e9, editions: { normal: 1, future: 1, fantasy: 1 } };
 
@@ -487,6 +501,7 @@ async function play(page: Page, days: number): Promise<void> {
     if (await press(page, '.dossier-shut')) await sleep(40);
     else if (Math.random() < 0.04) await press(page, '.opens');
     else if (screen === 'home') await press(page, '.where-to');
+    else if (screen === 'where') await press(page, '.where-city');
     else if (screen === 'photo') await press(page, Math.random() < 0.8 ? '.photo-tabs button, .photo-options button, .photo-top button:last-child' : '.actions .button');
     else if (screen === 'encounter-setup') await press(page, '.choice');
     else if (screen.startsWith('perks')) await press(page, '.perk');
@@ -508,7 +523,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, dossiers, papers, editions, gossip, photo })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, dossiers, papers, editions, gossip, photo, where })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

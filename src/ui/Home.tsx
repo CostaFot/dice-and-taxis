@@ -157,7 +157,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
   };
   return (
     <>
-      <CityStage>
+      <CityStage city={run?.city}>
         <Logo className="logo" />
         <Corner />
       </CityStage>

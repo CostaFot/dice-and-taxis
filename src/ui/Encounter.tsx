@@ -13,11 +13,12 @@ import { cityFor } from '../game/run.ts';
 import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Band, Choice as Option, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
+import { SOMEBODY } from '../game/you.ts';
 import { Opens } from './Dossier.tsx';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Chance, Change, Choice, SecretCard, Sheet, Speech, Tip, Toast, TopBar } from './parts.tsx';
-import { game } from './store.ts';
+import { game, useStore } from './store.ts';
 
 const BANDS: Record<Band, string> = { disaster: 'Disaster', rough: 'Rough', fine: 'Fine', brilliant: 'Brilliant' };
 
@@ -221,6 +222,7 @@ function Effects({ run, ride, active, outcome }: { run: Run; ride: Ride; active:
 }
 
 export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; active: ActiveEncounter; first: boolean }) {
+  const { you } = useStore().save;
   const d = driver(ride.driver);
   const item = tale(run, active);
   const shown = landed(active);
@@ -248,6 +250,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           meter={money(ride.fare)}
           roll={active.roll}
           rolling={active.stage === 'rolling' && shown === null}
+          you={you ?? SOMEBODY}
         />
         {live.current && active.roll?.band === 'disaster' && shown === active.roll.steps.length && <Jolt />}
         {/* Their face is in the mirror. Not while the dice are going, when everybody's tapping. */}

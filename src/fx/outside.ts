@@ -67,7 +67,8 @@ function take(where: CityId, ids: string): Going {
       if (!item) return [];
       const trouble = troubleOf(item) as Trouble;
       const happening = OUTSIDE[id](cityOf(where), trouble);
-      return trouble?.barriers.length > 0 ? [happening, barriers(trouble)] : [happening];
+      if (!trouble || trouble.barriers.length === 0) return [happening];
+      return happening.tall ? [barriers(trouble), happening] : [happening, barriers(trouble)];
     });
   const going = left && same ? left : { where, ids, list: [...list(), exhaust()], now: 0 };
   left = null;

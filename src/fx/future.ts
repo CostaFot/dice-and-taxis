@@ -511,15 +511,17 @@ export function drones(city: City, { site, slow }: Trouble): Happening {
 }
 
 /** It was over there yesterday. */
-export function buildingMoved(city: City, { site }: Trouble): Happening {
+export function buildingMoved(city: City, { site, spots }: Trouble): Happening {
   const middle = point(site.at);
-  // To one side of its sign, whichever has less there already.
+  const across = Math.max(...spots.map(({ x }) => Math.abs(x - middle.x))) > Math.max(...spots.map(({ y }) => Math.abs(y - middle.y)));
+  // On the road and clear of the sign, on whichever side has less there already. If the road goes up and down, that's below it.
   const taken = [...city.plan.landmarks.map(({ at }) => point(at)), ...city.nodes.filter(({ level }) => level > 0)];
   const room = (side: number) => Math.min(...taken.map(({ x, y }) => Math.hypot(x - middle.x - side * 74, y - middle.y)));
-  const aside = room(1) > room(-1) ? 74 : -74;
+  const [aside, below] = across ? [room(1) > room(-1) ? 74 : -74, 26] : [0, 102];
   const dust: Bit[] = [];
   let due = 0;
   return {
+    tall: true,
     under(scene) {
       const { now, since, camera } = scene;
       const size = Math.max(44, 118 * camera.scale);
@@ -527,7 +529,7 @@ export function buildingMoved(city: City, { site }: Trouble): Happening {
       const beat = now % 5.2;
       const going = beat < 2.2;
       const far = going ? Math.sin((beat / 2.2) * Math.PI * 0.5) : beat < 4 ? 1 : 1 - (beat - 4) / 1.2;
-      const spot = { x: middle.x + aside - 11 + far * 22, y: middle.y + 26 };
+      const spot = { x: middle.x + aside - 11 + far * 22, y: middle.y + below };
       const moving = going || beat > 4;
       const at = onScreen(scene, spot);
       if (inView(scene, at, size)) {

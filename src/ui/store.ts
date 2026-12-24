@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { appointment } from '../content/appointments.ts';
+import { OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import { driver } from '../content/drivers.ts';
 import { encounter } from '../content/encounters.ts';
@@ -9,7 +10,7 @@ import { outAfter, tripsSoFar } from '../game/familiar.ts';
 import { bank, loadoutFor, newSave, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
 import { STEP } from '../game/tuning.ts';
-import type { Action, ConditionId, DriverId, PerkId, Run, You } from '../game/types.ts';
+import type { Action, CityId, ConditionId, DriverId, PerkId, Run, You } from '../game/types.ts';
 import { recognise } from '../game/you.ts';
 
 /**
@@ -20,7 +21,7 @@ export interface State {
   save: Save;
   /** The day in progress, if there is one. Kept when the player goes back to the home screen. */
   run: Run | null;
-  screen: 'home' | 'day' | 'over' | 'broken';
+  screen: 'home' | 'where' | 'day' | 'over' | 'broken';
   /** The day that just ended, and what the player had before it was counted. */
   finished: { run: Run; before: Save } | null;
   /** Whose dossier is open, if anybody's, and how much of it they'd read before now. It goes over any screen, and time stops for it. */
@@ -133,16 +134,23 @@ function update(change: (run: Run) => void): void {
   if (run.phase !== phase) keep();
 }
 
-/** `?city=aliens,rain` forces conditions and `?seed=7` repeats a day. For looking at rare things. */
-function asked(): { seed?: number; conditions?: ConditionId[] } {
+/** `?stage=future` picks the city, `?city=aliens,rain` forces conditions and `?seed=7` repeats a day. For looking at rare things. */
+function asked(): { seed?: number; city?: CityId; conditions?: ConditionId[] } {
   const query = new URLSearchParams(location.search);
   const seed = Number(query.get('seed'));
   const conditions = (query.get('city') ?? '').split(',').filter((id): id is ConditionId => id in CONDITIONS);
-  return { ...(seed ? { seed } : {}), ...(conditions.length > 0 ? { conditions } : {}) };
+  const city = OPEN.find((id) => id === query.get('stage')) ?? conditions.map((id) => CONDITIONS[id].city)[0];
+  return { ...(seed ? { seed } : {}), ...(city ? { city } : {}), ...(conditions.length > 0 ? { conditions } : {}) };
 }
 
 export const game = {
+  /** Another day. It has to be somewhere, so that's the first question. */
   start(): void {
+    const { city = OPEN.length === 1 ? OPEN[0] : undefined } = asked();
+    if (city) game.go(city);
+    else set({ screen: 'where', finished: null });
+  },
+  go(city: CityId): void {
     const { save } = state;
     const run = startRun({
       seed: Math.floor(Math.random() * 2 ** 31),
@@ -152,6 +160,7 @@ export const game = {
       heard: save.heard,
       trips: tripsIn(save),
       firstDay: save.days === 0,
+      city,
       ...asked(),
     });
     set({ run, screen: 'day', finished: null });

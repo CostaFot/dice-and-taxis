@@ -83,6 +83,25 @@
   animation: flutter 5s linear infinite;
 }
 
+/* There for a moment, and not often. */
+.bolt {
+  opacity: 0;
+  animation: bolt 3.7s steps(1) infinite;
+}
+
+.bolt-late {
+  animation-delay: -1.6s;
+}
+
+@keyframes bolt {
+  4% {
+    opacity: 1;
+  }
+  14% {
+    opacity: 0;
+  }
+}
+
 @keyframes flutter {
   25% {
     transform: translate(12px, 59px);
