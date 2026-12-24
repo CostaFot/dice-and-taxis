@@ -7,6 +7,7 @@ import { encounter as encounterById } from '../content/encounters.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
 import { ready } from '../game/booking.ts';
+import { refundOf } from '../game/money.ts';
 import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../game/ride.ts';
 import { DICE } from '../game/tuning.ts';
 import type { Action, ActiveEncounter, Band, Choice, Outcome, Ride, Roll, Run } from '../game/types.ts';
@@ -114,7 +115,7 @@ function Choices({ run, options }: { run: Run; options: readonly Choice[] | unde
 
 function Effects({ outcome, ride }: { outcome: Outcome; ride: Ride }) {
   const { minutes = 0, money: change = 0, refund = 0 } = outcome;
-  const back = Math.min(Math.round(ride.fare * refund), ride.fare - ride.refunded);
+  const back = refundOf(ride, refund);
   const list: { text: string; good: boolean }[] = [];
   if (minutes > 0) list.push({ text: `${mins(minutes)} lost`, good: false });
   if (minutes < 0) list.push({ text: `${mins(-minutes)} saved`, good: true });

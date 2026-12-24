@@ -152,7 +152,7 @@ function bookingCues(was: Run, run: Run, music: boolean): Cue[] {
   if (run.sobStory && !was.sobStory) return [{ play: 'violin' }];
   if (run.paused > 0 && was.paused <= 0) return [{ play: 'bingbong' }];
   if (run.known.length > was.known.length) return [{ play: 'drama' }];
-  if (offer?.voucher && offerBy(was, offer.key)?.voucher === false) return [{ play: 'rip' }, { then: 0, play: 'kaching', n: 6 }];
+  if (offer?.voucher && offerBy(was, offer.key)?.voucher === false) return [{ play: 'rip' }, { then: 0, play: 'kaching', n: 12 }];
 
   if (market.refreshes > old.refreshes) return [{ play: 'shuffle' }];
   if (market.wave > old.wave) return [{ play: 'shift' }];

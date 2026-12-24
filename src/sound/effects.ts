@@ -65,7 +65,7 @@ const shift: Sound = (k, t) => {
 };
 
 /** `n` is how much money, near enough. */
-const kaching: Sound = (k, t, n = 5) => {
+const kaching: Sound = (k, t, n = 10) => {
   // Key, ratchet, bell, drawer, and the drawer finding out how long it is.
   thud(k, t, 0.4, 170);
   hiss(k, t, { vol: knocks([[0, 0.8], [0.03, 0.4], [0.048, 0.45], [0.066, 0.5], [0.084, 0.8]], 0.022), pass: [['highpass', 700], ['peaking', 2300, 1, 9]] });
@@ -75,7 +75,7 @@ const kaching: Sound = (k, t, n = 5) => {
   hiss(k, t + 0.13, { vol: [[0.04, 0.2], [0.2, 0.26], [0.23, 0]], pass: [['bandpass', [[0, 700], [0.22, 1600]], 1.1]] });
   coins(k, t + 0.16, 4, 0.2, 0.35);
   thud(k, t + 0.35, 0.45, 140);
-  coins(k, t + 0.355, Math.max(4, Math.min(12, n)), 0.2, 0.6);
+  coins(k, t + 0.355, Math.max(4, Math.min(12, Math.round(n / 2))), 0.2, 0.6);
   return 1.1;
 };
 

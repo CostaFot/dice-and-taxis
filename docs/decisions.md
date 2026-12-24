@@ -59,6 +59,22 @@ From Costa's notes on the choices, 23 December 2026.
 - **It's the real chance, as far as you know.** What a driver's hiding is left out until you've found
   out, because a label that knew would give it away.
 
+## Money goes in fives
+
+Costa's rule, from his UX brief, 23 December 2026.
+
+- **Every amount is a multiple of ƒ5,** and what it says is what you pay: prices, offers, pay, fines,
+  refunds, new faces.
+- **Everything was doubled first.** The cheaper rides were about ƒ12, and rounding that to fives would
+  have moved it by up to a fifth. Doubled, it's half of that. Over 20,000 days played by the bots it's as
+  hard as it was, give or take two days in a hundred. You go home with twice as much money and it's worth
+  half, and the score knows, so levels come as fast as before.
+- **Halfway goes to the bigger amount,** in or out: 12.50 is 15 and −12.50 is −15. The whole sum gets
+  worked out first and is rounded once, by `toFive` in `money.ts`.
+- **A day that was half finished when this changed is dropped,** because it would carry on with half the
+  money. Levels, perks and drivers you know are kept.
+- **The receipt adds up the appointment** on a line of its own, apart from what you've got.
+
 ## How it looks
 
 Asked for by Costa's brother on 23 December 2026: colours with more brand in them, like Crazy

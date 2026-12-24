@@ -4,6 +4,7 @@ import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { acceptChance, arrivalWith, highestBid, offerBy, priceOf, refreshCost } from '../game/booking.ts';
+import { COIN } from '../game/money.ts';
 import { hurryFor } from '../game/time.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
@@ -131,8 +132,8 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
   const d = driver(offer.driver);
   const { bid, amount } = run.market;
   const most = highestBid(run, offer);
-  const less = useHold(() => game.act({ type: 'bid', amount: amount - 1 }));
-  const more = useHold(() => game.act({ type: 'bid', amount: amount + 1 }));
+  const less = useHold(() => game.act({ type: 'bid', amount: amount - COIN }));
+  const more = useHold(() => game.act({ type: 'bid', amount: amount + COIN }));
   const chance = acceptChance(run, offer, amount);
   const waiting = bid?.key === offer.key;
   const gone = offer.patience <= 0;
@@ -152,7 +153,7 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
       </div>
       <div className="offer">
         <div className="stepper">
-          <button type="button" aria-label="Offer less" disabled={waiting || gone || amount <= 1} {...less}>
+          <button type="button" aria-label="Offer less" disabled={waiting || gone || amount <= COIN} {...less}>
             <Icon name="minus" size={22} />
           </button>
           <output aria-label="Your offer">{money(amount)}</output>

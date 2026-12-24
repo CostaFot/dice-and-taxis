@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { driver } from '../src/content/drivers.ts';
 import { acceptChance, priceOf, refreshCost } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { toFive } from '../src/game/money.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
-import type { Offer, Run } from '../src/game/types.ts';
+import type { AbilityId, Offer, Run } from '../src/game/types.ts';
 import { booking, until } from './helpers.ts';
 
 const firstOffer = (run: Run): Offer => run.market.slots.find((offer) => offer !== null) as Offer;
@@ -14,7 +15,7 @@ describe('the clock', () => {
     const start = run.clock;
     advance(run, 1);
     perform(run, { type: 'select', key: firstOffer(run).key });
-    perform(run, { type: 'bid', amount: 9 });
+    perform(run, { type: 'bid', amount: 20 });
     advance(run, 1);
     expect(run.clock - start).toBeCloseTo(0.4);
   });
@@ -65,10 +66,10 @@ describe('offers', () => {
 
   it('cannot be for more money than you have', () => {
     const run = booking();
-    run.money = 7;
+    run.money = 15;
     perform(run, { type: 'select', key: firstOffer(run).key });
     perform(run, { type: 'bid', amount: 500 });
-    expect(run.market.amount).toBe(7);
+    expect(run.market.amount).toBe(15);
   });
 
   it('take the fare when they are accepted', () => {
@@ -128,6 +129,18 @@ describe('the marketplace', () => {
     }
   });
 
+  it('says so when you can’t afford new faces, and keeps the old ones', () => {
+    const run = booking();
+    run.market.refreshes = 9;
+    run.money = 20;
+    const { slots } = structuredClone(run.market);
+    const { money } = run;
+    perform(run, { type: 'refresh' });
+    expect(run.notice?.text).toBe(`That’s ƒ${refreshCost(run)}. You’ve got ƒ${money}.`);
+    expect(run.money).toBe(money);
+    expect(run.market.slots).toEqual(slots);
+  });
+
   it('charges more for each refresh, and replaces everyone', () => {
     const run = booking();
     const before = run.market.slots.flatMap((offer) => (offer ? [offer.key] : []));
@@ -168,7 +181,27 @@ describe('abilities', () => {
     const offer = firstOffer(run);
     perform(run, { type: 'select', key: offer.key });
     perform(run, { type: 'ability', ability: 'voucher' });
-    expect(priceOf(offer)).toBe(Math.round(offer.ask * 0.67));
+    expect(priceOf(offer)).toBe(toFive(offer.ask * 0.67));
     expect(run.market.amount).toBe(priceOf(offer));
+  });
+
+  it('say why not, when they can’t be used', () => {
+    const run = booking({ loadout: { ...loadoutFor(newSave()), abilities: ['sobStory', 'check', 'airplane'] } });
+    const says = (ability: AbilityId): string => {
+      const before = run.notice?.id;
+      perform(run, { type: 'ability', ability });
+      expect(run.notice?.id, ability).not.toBe(before);
+      return run.notice?.text ?? '';
+    };
+    expect(says('check')).toBe('Choose a driver first.');
+    says('sobStory');
+    expect(says('sobStory')).toMatch(/for your next offer/);
+    perform(run, { type: 'ability', ability: 'airplane' });
+    expect(says('airplane')).toBe('The clock’s already stopped.');
+    run.paused = 0;
+    expect(says('airplane')).toBe('Airplane mode’s back in 60 min.');
+    perform(run, { type: 'select', key: firstOffer(run).key });
+    perform(run, { type: 'offer' });
+    expect(says('check')).toMatch(/still thinking/);
   });
 });
