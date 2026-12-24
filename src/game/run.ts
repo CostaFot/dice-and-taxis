@@ -6,6 +6,7 @@ import { driver } from '../content/drivers.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { findRoute, nodeAt, nodeNear, routeLength, stretches } from './city.ts';
+import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
 import {
@@ -175,6 +176,7 @@ export interface StartOptions {
   loadout: Loadout;
   known?: Run['known'];
   met?: Run['met'];
+  /** Encounters and gossip together, the way they're saved. */
   heard?: Run['heard'];
   /** The very first day starts quietly. */
   firstDay?: boolean;
@@ -214,7 +216,8 @@ export function startRun({ seed, loadout, known = [], met = [], heard = [], firs
     met: [...met],
     conditions: conditions ? conditions.map((id) => ({ id, left: JOURNEYS + 1, since: 0 })) : [],
     seen: [],
-    heard: [...heard],
+    heard: heard.filter((id) => !gossipBy(id)),
+    overheard: heard.filter((id) => gossipBy(id)),
     ledger: [],
     highlights: [],
     rode: [],

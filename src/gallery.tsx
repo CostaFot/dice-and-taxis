@@ -13,6 +13,7 @@ import { ABILITIES } from './content/abilities.ts';
 import { CONDITIONS } from './content/conditions.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
+import { GOSSIP } from './content/gossip.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
@@ -24,9 +25,11 @@ import { SOUNDS } from './sound/all.ts';
 import { test } from './sound/desk.ts';
 import { lightFor } from './ui/format.ts';
 import { FrontPage } from './ui/FrontPage.tsx';
-import { SoundButton } from './ui/parts.tsx';
+import { Says } from './ui/Ride.tsx';
+import { SoundButton, Speech } from './ui/parts.tsx';
 import { game } from './ui/store.ts';
 import { play, STYLES } from '../scripts/bot.ts';
+import { plain } from './game/gossip.ts';
 import { loadoutFor, newSave } from './game/progress.ts';
 import { startRun } from './game/run.ts';
 import '@fontsource/barlow-condensed/700.css';
@@ -34,6 +37,7 @@ import '@fontsource/barlow-condensed/800-italic.css';
 import '@fontsource/barlow-condensed/900.css';
 import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/700.css';
+import '@fontsource-variable/shantell-sans';
 import './styles/palette.css';
 import './styles/art.css';
 import './styles/map.css';
@@ -251,6 +255,33 @@ function Papers() {
   );
 }
 
+/** Everything the drivers say about each other, as it looks on the way. `?only=gossip&who=doris,kev&size=360x640&light=night`. */
+function Overheard() {
+  const width = parseInt(query.get('size') ?? '390', 10);
+  const who = query.get('who')?.split(',');
+  return (
+    <div className="row">
+      {DRIVERS.filter(({ id }) => !who || who.includes(id)).map((d) => (
+        <div key={d.id} className={`app app-${light}`} style={{ width, height: 'auto' }}>
+          <section className="sheet" style={{ gap: 10, maxHeight: 'none' }}>
+            {GOSSIP.filter(({ speaker }) => speaker === d.id).map((line) => (
+              <div key={line.id} className="driving" title={`${line.id}, ${line.category}`}>
+                <Portrait id={d.id} className="portrait-big" />
+                <div className="driving-who">
+                  <h1>{d.name}</h1>
+                </div>
+                <Speech>
+                  <Says says={plain(line)} gossip={line.id} />
+                </Speech>
+              </div>
+            ))}
+          </section>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Gallery() {
   return (
     <main style={{ font: '14px system-ui', padding: 16, background: '#fff', color: '#240A12' }}>
@@ -283,6 +314,7 @@ function Gallery() {
       {(!only || only === 'map') && <Maps />}
       {(!only || only === 'bursts') && <Bursts />}
       {only === 'paper' && <Papers />}
+      {only === 'gossip' && <Overheard />}
       {(!only || only === 'press') && (
         <div className="row">
           {Object.keys(PRESS).map((id) => (
@@ -313,5 +345,5 @@ function Gallery() {
 }
 
 // The rest of the app's styles would only get in the way of the drawings.
-if (only === 'paper') await import('./styles/app.css');
+if (only === 'paper' || only === 'gossip') await import('./styles/app.css');
 createRoot(document.getElementById('root') as HTMLElement).render(<Gallery />);

@@ -14,7 +14,7 @@ import { browser, type Page, sleep } from './browser.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, every driver, the biggest sums, the photo and the front page on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, every driver, everything they say about each other, the biggest sums, the photo and the front page on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199.
@@ -228,6 +228,18 @@ async function papers(page: Page): Promise<void> {
   }
 }
 
+/** Everything they say about each other. If one of them needs a bigger bubble, the map jumps when it's said. */
+async function overheard(page: Page): Promise<void> {
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    await page.go(`${HOME}gallery.html?only=gossip&size=${width}`);
+    const tooLong = await page.ask<string[]>(`document.fonts.ready.then(() => [...document.querySelectorAll('.driving .speech')]
+      .filter((each) => each.offsetHeight > parseFloat(getComputedStyle(each).minHeight) || each.scrollWidth > each.clientWidth)
+      .map((each) => each.textContent))`);
+    for (const line of tooLong) report(`too long for the bubble: ${line}`, `${width}×${height}`);
+  }
+}
+
 /** Presses one of these at random, if there are any. */
 const press = (page: Page, selector: string) =>
   page.ask<boolean>(`(() => {
@@ -274,6 +286,7 @@ try {
   await sums(page);
   await cast(page);
   await papers(page);
+  await overheard(page);
   await photo(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of [PHONES[0], PHONES[2], PHONES[3]]) {

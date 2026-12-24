@@ -1,14 +1,37 @@
+import type { CSSProperties } from 'react';
+import { isDark } from '../art/Dice.tsx';
 import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { Burst } from '../fx/Burst.tsx';
+import { gossipBy, nameIn, plain } from '../game/gossip.ts';
 import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
 import { mins, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Conditions, Sheet, Speech, Stars, Toast, TopBar, Traits } from './parts.tsx';
 import { game } from './store.ts';
+
+/** What they're saying. When it's about another driver, the name's in the colour of that driver's car. */
+export function Says({ says, gossip }: Pick<RideState, 'says' | 'gossip'>) {
+  const line = gossipBy(gossip);
+  // They might have said something else since.
+  if (!line || plain(line) !== says) return says;
+  return (
+    <span>
+      {line.segments.map((segment, i) => {
+        if (segment.type === 'text') return segment.text;
+        const { car } = driver(segment.driver);
+        return (
+          <b key={i} className={`mention ${isDark(car) ? 'mention-dark' : ''}`} style={{ '--car': car } as CSSProperties}>
+            {nameIn(segment)}
+          </b>
+        );
+      })}
+    </span>
+  );
+}
 
 /** Waiting for the car, then sitting in it. */
 export function Ride({ run, ride }: { run: Run; ride: RideState }) {
@@ -36,7 +59,9 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
             <Stars n={d.stars} size={15} />
             <Traits driver={d} known={run.known.includes(d.id)} />
           </div>
-          <Speech key={ride.says}>{ride.says}</Speech>
+          <Speech key={ride.says}>
+            <Says says={ride.says} gossip={ride.gossip} />
+          </Speech>
         </div>
         <Countdown run={run} spare="to spare" late="late">
           <strong>{mins(waiting ? ride.pickup.left : ride.left)}</strong>
