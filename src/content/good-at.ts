@@ -3,7 +3,7 @@ import type { TraitId } from '../game/types.ts';
 /** Who comes into their own when the city's being difficult. No driver is on the same line twice. */
 const GOOD_AT = {
   theCity: ['localExpert', 'getaway', 'nightsOnly', 'connected', 'knowsEveryone', 'localNetwork'],
-  beingCareful: ['grandma', 'selfDriving', 'timetable', 'strict', 'calmPresence', 'precision', 'headCount'],
+  beingCareful: ['grandma', 'selfDriving', 'timetable', 'strict', 'calmPresence', 'precision'],
   engines: ['nansBoy', 'onCall', 'questionableVehicle', 'oldSchool', 'literal', 'goodEar'],
   animals: ['intimidating', 'cuteDistraction', 'charisma', 'hedgeMagic', 'tidal', 'bigHug', 'goodShepherd'],
   technology: ['selfDriving', 'rightOfWay', 'backDoors', 'comboStreak', 'alternateMode', 'combatProtocols', 'feelGood', 'sympathyVote', 'sunglasses'],
