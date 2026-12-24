@@ -589,7 +589,10 @@ async function play(page: Page, days: number): Promise<void> {
     else if (screen.startsWith('boot')) await press(page, '.boot-skip, .actions .button');
     else if (screen === 'brief') await press(page, '.actions .button, .choice');
     else if (screen === 'booking') await press(page, Math.random() < 0.5 ? '.row:not(.row-empty)' : Math.random() < 0.85 ? '.button-offer' : '.ability');
-    else await press(page, '.actions .button');
+    // Somebody who wants to know something before they'll set off.
+    else if (screen === 'pickup') await press(page, '.choice');
+    else if (screen === 'ride') await press(page, Math.random() < 0.02 ? '.move' : '.nothing');
+    else await press(page, Math.random() < 0.8 ? '.actions .button' : '.actions .choice');
     await sleep(40);
   }
 }

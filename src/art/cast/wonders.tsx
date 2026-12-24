@@ -117,9 +117,9 @@ const BarryBurst: Drawing = ({ mood, forms }) => {
   return (
     <Ink>
       {great && (
-        <Behind fill="#1746C9">
-          <path d={burst(60, 60, 84, 66, 16)} fill="#2E8BFF" stroke="none" className="shine" />
-          <path d={burst(60, 62, 64, 52, 16, 11)} fill="#7FE9FF" stroke="none" />
+        <Behind fill="#E08700">
+          <path d={burst(60, 60, 84, 66, 16)} fill="#FFC21A" stroke="none" className="shine" />
+          <path d={burst(60, 62, 64, 52, 16, 11)} fill="#FFF0A0" stroke="none" />
         </Behind>
       )}
       {mega && (
