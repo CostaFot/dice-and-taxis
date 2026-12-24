@@ -74,7 +74,8 @@ export function hunt(motif: string, music: Arrangement, least = 0.99): Found[] {
           let hits = 0;
           for (const { at, note } of want) {
             const due = start.at + (at - first.at) * times;
-            if (has.slice(i, i + 60).some((it) => Math.abs(it.at - due) < 0.01 && (drums || it.note - start.note === note - first.note))) hits += 1;
+            // Threes don't go into fours, so a waltz gets to put a note on whichever step's nearest.
+            if (has.slice(i, i + 60).some((it) => Math.abs(it.at - due) < (times % 1 ? 0.51 : 0.01) && (drums || it.note - start.note === note - first.note))) hits += 1;
           }
           const share = hits / want.length;
           if (share >= least) found.push({ place, by, at: start.at, up: start.note - first.note, times, share });
