@@ -30,7 +30,7 @@ export const secondsToRead = (line: Gossip): number => READING.notice + plain(li
 
 /**
  * Now and then, what a driver says as they set off is about one of the others. Only if there's time to read
- * it before anything happens. It has dice of its own, so the rest of the day goes the way it would have.
+ * it before anything happens, and it's never about somebody who only drives in another city. It has dice of its own, so the rest of the day goes the way it would have.
  */
 export function gossip(run: Run, ride: Ride): void {
   const dice = { rng: run.seed + 7919 * run.index + 104729 * run.rode.length };
@@ -39,10 +39,12 @@ export function gossip(run: Run, ride: Ride): void {
   const road = ((ride.stops[0] ?? 1) - ride.done) / (1 - ride.done);
   const seconds = (road * ride.left) / CLOCK.driving;
   const told = run.overheard ?? [];
+  const { city = 'normal' } = run;
   const names = told.slice(-REST.name).flatMap((id) => byId.get(id) ?? []).flatMap(mentions);
   const could = GOSSIP.filter(
     (line) =>
       line.speaker === ride.driver &&
+      mentions(line).every((id) => (driver(id).city ?? city) === city) &&
       secondsToRead(line) <= seconds &&
       (line.needs ?? []).every((id) => run.conditions.some((condition) => condition.id === id)) &&
       !told.slice(-REST.line).includes(line.id) &&

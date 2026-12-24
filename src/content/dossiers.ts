@@ -379,7 +379,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     ],
   },
   nyx: {
-    role: 'Courier, nights and lower floors',
+    role: 'Courier, nights and basements',
     about: 'She used to deliver parcels. Now she delivers people, and she hasn’t changed how she does it. You’ll be asked which way up you go.',
     facts: [
       {

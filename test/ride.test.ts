@@ -188,8 +188,8 @@ describe('where you are', () => {
     for (const { id, city } of DRIVERS) for (let seed = 1; seed < 12; seed++) look(riding(id, { seed, city, conditions }));
     // One at a time, because these get in each other's way.
     for (const { id, city } of CONDITION_LIST) for (let seed = 1; seed < 9; seed++) look(riding('gloria', { seed, city, conditions: [id] }));
-    // These need a district the first journey never goes near.
-    const elsewhere = ['baggage', 'gull', 'tentacle', 'fans', 'away-end'];
+    // These need somewhere the first journey never goes near.
+    const elsewhere = ['baggage', 'gull', 'tentacle', 'fans', 'away-end', 'acquired', 'the-fountain'];
     expect(ENCOUNTERS.map((item) => item.id).filter((id) => !possible.has(id) && !elsewhere.includes(id))).toEqual([]);
   });
 });

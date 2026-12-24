@@ -197,7 +197,7 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     sites: [
       { place: 'Skyway 4', at: [688, 556], shut: [{ street: 'Ramp 4 West' }, { street: 'Ramp 4 Centre' }, { street: 'Ramp 4 East' }] },
       { place: 'Skyway 9', at: [317, 690], shut: [{ street: 'Ramp 9 North' }, { street: 'Ramp 9 South' }, { street: 'Ramp 9 Far South' }] },
-      { place: 'the Lower Loop', at: [446, 800], shut: [{ street: 'the West Spiral' }, { street: 'the East Spiral' }, { street: 'the South Spiral' }, { street: 'the North Spiral' }, { street: 'the B Lift' }, { street: 'the B Stairs' }] },
+      { place: 'the Lower Loop', at: [446, 800], shut: [{ street: 'the West Spiral' }, { street: 'the East Spiral' }, { street: 'the South Spiral' }, { street: 'the North Spiral' }] },
     ],
   },
   {

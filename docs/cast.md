@@ -96,6 +96,15 @@ than starting a new one.
 | The way | Keith and Marge ask Gary, who asks his cousin, who asks Keith and Marge | Both of them |
 | The group | Gary's. Kev can't lose it, Steve reads every word, and the phones have got one without Gary | Kev, Steve, Gary |
 | The voice notes | Tiny saves Gary's for bedtime. It's like having somebody in | Both of them |
+| The ticket | Unit 404 stopped Kev for speeding, and then itself. They both paid | Both of them |
+| The warning | Unit 404 let CABBY off with one. CABBY's framed it | Both of them |
+| Not parked | Unit 404 told Tiny that she couldn't park there, so she picked the car up. It looked up whether that counts | Both of them |
+| The department | Norman says that Unit 404's was shut years ago. Unit 404's written to it, to check | Both of them |
+| The cheese | Nyx-9 left Barry a parcel to look after | Both of them |
+| The knee | It gets on with CABBY. Dr Voss rang a helpline about it, and it rang Dr Voss | CABBY, Nyx-9, Dr Voss |
+| The tunnels | Keith and Marge were in them. So was Nyx-9. Somebody was lost | Keith & Marge, Nyx-9 |
+| The map of the tunnels | It's Norman's. Nyx-9 told him it's wrong, so now he's sure | Both of them |
+| The door | Mr Vesper holds it for Nyx-9, who's already in | Both of them |
 
 ## The regulars
 
