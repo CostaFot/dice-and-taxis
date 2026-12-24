@@ -731,7 +731,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Robot rescues man, boat and water': [
     ['Robot saves man! And boat! And the flood!', 'He said he was FINE! Gearshift saved him ANYWAY! And ALL the WATER! It’s in the TAXI now! So who’s going to save the TAXI?'],
-    ['Everything is rescued', 'Gearshift saved the gentleman, the boat and all of the water, which is now in the taxi. One must be careful how one says “everything”.'],
+    ['Everything is rescued', 'Gearshift saved the gentleman, the boat and all of the water, which is now in the taxi. One must be careful how one says “all”.'],
   ],
   'Robot finds he is not a boat': [
     ['He’s a robot! He’s a taxi! He’s not a boat!', 'Gearshift went IN and it went BADLY! He turns into THREE THINGS! And nobody said BOAT? In a city with a HARBOUR?'],
