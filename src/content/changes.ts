@@ -24,7 +24,7 @@ export interface Release {
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
     version: '0.23.1',
-    date: '2026-12-24',
+    date: '2026-12-25',
     changes: [
       { says: 'Tattie and Misty start the day one donation short of the goal. Tattie’s mum sent the first two.', ticket: 'COS-625', issue: 17 },
       { says: 'Misty gets a donation whenever a stop goes badly. It used to be only when there were dice in it.', ticket: 'COS-625', issue: 17 },
