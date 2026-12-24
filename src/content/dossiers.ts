@@ -37,8 +37,8 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'Her clean record',
-        text: 'In nineteen years of getaways she never once broke the speed limit. The police always overtook her.',
-        says: 'I used to give them a little wave.',
+        text: 'In nineteen years of getaways she never got a parking fine. She always paid for the full hour, and they were only ever four minutes.',
+        says: 'I’d give the ticket to somebody nice. It had fifty-six minutes left on it.',
       },
       {
         title: 'The last job',
@@ -95,7 +95,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     facts: [
       {
         title: 'The swear box',
-        text: 'There’s a swear box under her dashboard. It’s paid for a new roof for the church, and then for a new church.',
+        text: 'There’s a swear box under her dashboard, and nobody else uses it. So far it’s paid for a roof, a bell and a car park.',
         says: 'The car park was all one gentleman in a van.',
       },
       {

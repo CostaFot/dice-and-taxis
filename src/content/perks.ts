@@ -5,7 +5,7 @@ const list: Perk[] = [
   {
     id: 'savings',
     name: 'Rainy day fund',
-    blurb: 'Start every day with ƒ6 more.',
+    blurb: 'Start every day with ƒ10 more.',
     ranks: 5,
     fromLevel: 1,
   },

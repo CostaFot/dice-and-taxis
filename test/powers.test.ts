@@ -392,12 +392,12 @@ describe('owing somebody', () => {
     expect(run.debts).toHaveLength(1);
     perform(run, { type: 'continue' });
     expect(run.phase).toBe('brief');
-    run.money = 9;
+    run.money = 5;
     perform(run, { type: 'repay', to: 'steve' });
     expect(run.debts).toHaveLength(1);
     run.money = 30;
     perform(run, { type: 'repay', to: 'steve' });
-    expect(run).toMatchObject({ money: 20, debts: [], ledger: [{ label: 'Steve’s favour', amount: -10 }] });
+    expect(run).toMatchObject({ money: 20, debts: [], ledger: [{ kind: 'cost', label: 'Steve’s favour', amount: -10 }] });
   });
 
   it('is settled at the end of the day whether they like it or not', () => {
@@ -409,14 +409,14 @@ describe('owing somebody', () => {
     ride.stops = [];
     until(run, () => run.phase === 'results');
     expect(run.debts).toEqual([]);
-    expect(run.results.at(-1)?.ledger).toContainEqual({ label: 'Steve’s favour', amount: -10 });
+    expect(run.results.at(-1)?.ledger).toContainEqual({ kind: 'cost', label: 'Steve’s favour', amount: -10 });
   });
 });
 
 describe('all of it', () => {
   it('survives being written down and read back halfway through', () => {
     form('irritated', { drive: 0.8 });
-    move('bun', { price: 1, meter: 1, boost: { rolls: 1, effects: { when: { always: 1 } } }, surprises: [{ says: 'Ooh.', money: 1 }, { says: 'Ah.', minutes: -1 }] });
+    move('bun', { price: 5, meter: 1, boost: { rolls: 1, effects: { when: { always: 1 } } }, surprises: [{ says: 'Ooh.', money: 5 }, { says: 'Ah.', minutes: -1 }] });
     give({ meter: { ...METER, adds: { good: 1, bad: -1 }, keeps: true }, moves: ['bun'] });
     for (let seed = 1; seed < 12; seed++) {
       let run = riding('steve', { seed });

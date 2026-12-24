@@ -3,7 +3,7 @@ import { appointment } from '../content/appointments.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
-import { levelCost, LIVES, MARKET, SCORE, START_MONEY } from './tuning.ts';
+import { levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
 import type { AbilityId, DriverId, Highlight, Loadout, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
@@ -111,7 +111,7 @@ export function loadoutFor(save: Save): Loadout {
     if (perk.unlocks && rank(save, perk.id) > 0) abilities.push(perk.unlocks);
   }
   return {
-    money: START_MONEY + 6 * rank(save, 'savings'),
+    money: START_MONEY + SAVINGS * rank(save, 'savings'),
     slots: MARKET.slots + rank(save, 'priority'),
     abilities: abilities.filter((id) => ABILITIES[id]),
     cooldownScale: 0.85 ** rank(save, 'shameless'),
@@ -137,7 +137,7 @@ export function scoreRun(run: Run): Score {
     { label: 'Appointments kept', count: `${onTime.length}`, points: onTime.length * SCORE.onTime },
     { label: 'Stars', count: `${stars}`, points: stars * SCORE.star },
     { label: 'Minutes to spare', count: `${spare}`, points: spare * SCORE.spareMinute },
-    { label: 'Money left', count: `ƒ${run.money}`, points: run.money * SCORE.florin },
+    { label: 'Money left', count: `ƒ${run.money}`, points: Math.round(run.money * SCORE.florin) },
     ...(run.ending === 'complete' && run.misses === 0
       ? [{ label: 'A perfect day', count: '', points: SCORE.complete }]
       : run.ending === 'complete'

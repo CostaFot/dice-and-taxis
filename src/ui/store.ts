@@ -61,7 +61,7 @@ function write(key: string, value: unknown): void {
 
 /** A day saved by an older version can mention things that have gone. Looking them up throws, and the day is dropped. */
 function playable(run: Run): boolean {
-  if (run.version !== 1 || run.phase === 'over') return false;
+  if (run.version !== 2 || run.phase === 'over') return false;
   appointment(run.journey.appointment);
   for (const id of [run.journey.from, run.journey.to, ...run.journey.ways.flatMap((way) => way.route)]) nodeAt(id);
   for (const offer of run.market.slots) if (offer) driver(offer.driver);

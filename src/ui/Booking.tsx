@@ -3,23 +3,25 @@ import { Icon, Picture, Star } from '../art/icons.tsx';
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
-import { acceptChance, arrivalWith, highestBid, offerBy, priceOf, refreshCost } from '../game/booking.ts';
+import { acceptChance, cooldownOf, highestBid, inUse, offerBy, priceOf, refreshCost } from '../game/booking.ts';
+import { COIN } from '../game/money.ts';
+import { outlookFor } from '../game/outlook.ts';
 import { hurryFor } from '../game/time.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
 import { Opens } from './Dossier.tsx';
-import { mins, money, time } from './format.ts';
+import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { MapStage } from './MapStage.tsx';
-import { Chance, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Traits } from './parts.tsx';
+import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Traits } from './parts.tsx';
 import { game } from './store.ts';
 
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
   const d = driver(offer.driver);
   const known = run.known.includes(d.id);
-  const arrival = arrivalWith(run, offer);
   const pending = run.market.bid?.key === offer.key;
   const price = priceOf(offer);
+  const { arrival, spare } = outlookFor(run, offer, price);
   return (
     <button
       type="button"
@@ -28,7 +30,13 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
       disabled={run.market.bid !== null && !pending}
       onClick={() => game.act({ type: 'select', key: offer.key })}
     >
-      <Ring id={d.id} share={pending ? 1 : offer.left / offer.stay} mood={offer.says ? 'bad' : 'calm'} />
+      <Ring id={d.id} share={pending ? 1 : offer.left / offer.stay} mood={offer.says ? 'bad' : 'calm'}>
+        {selected && (
+          <span className="face-picked">
+            <Icon name="check" size={15} />
+          </span>
+        )}
+      </Ring>
       <span className="row-who">
         <span className="row-name">
           {d.name}
@@ -49,8 +57,12 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
         )}
       </span>
       <span className="row-price">
-        <strong className={offer.voucher ? 'price price-cut' : price > run.money ? 'price price-over' : 'price'}>{money(price)}</strong>
-        <span className={`row-there there-${hurryFor(run.journey.deadline - arrival)}`}>there {time(arrival)}</span>
+        <span className="row-ask">
+          {offer.voucher && <s aria-label="Was">{money(offer.ask)}</s>}
+          <strong className={price > run.money ? 'price price-over' : offer.voucher ? 'price price-cut' : 'price'}>{money(price)}</strong>
+        </span>
+        <span className={`margin margin-${hurryFor(spare)}`}>{margin(spare)}</span>
+        <span className="row-there">arriving {arriving(arrival)}</span>
       </span>
     </button>
   );
@@ -71,17 +83,17 @@ interface AbilityProps {
   label: string;
   /** What it costs. */
   badge?: string;
-  /** How long until it's back. */
+  /** How long until it's back, or until it stops. */
   wait?: string;
   on?: boolean;
-  disabled: boolean;
-  title: string;
+  /** It can't be used at the moment. It can still be pressed, and says why. */
+  off: boolean;
   onClick: () => void;
 }
 
-function Ability({ icon, label, badge, wait, on, ...button }: AbilityProps) {
+function Ability({ icon, label, badge, wait, on, off, onClick }: AbilityProps) {
   return (
-    <button type="button" className={on ? 'ability picked' : 'ability'} {...button}>
+    <button type="button" className={on ? 'ability picked' : 'ability'} aria-disabled={off || on} onClick={onClick}>
       <span className="ability-icon">
         {icon}
         {badge && <small>{badge}</small>}
@@ -92,6 +104,11 @@ function Ability({ icon, label, badge, wait, on, ...button }: AbilityProps) {
   );
 }
 
+/** The ones you have that are any use out here. */
+const abilitiesOf = (run: Run) => run.loadout.abilities.map((id) => ABILITIES[id]).filter((ability) => ability.usedIn === 'booking');
+
+const NEW_FACES = 'New faces';
+
 function AbilityBar({ run }: { run: Run }) {
   const cost = refreshCost(run);
   const busy = run.market.bid !== null;
@@ -99,32 +116,51 @@ function AbilityBar({ run }: { run: Run }) {
     <div className="abilities">
       <Ability
         icon={<Icon name="refresh" size={22} />}
-        label="New faces"
+        label={NEW_FACES}
         badge={cost === 0 ? 'free' : money(cost)}
-        title="Everyone goes, and somebody else turns up."
-        disabled={busy || run.money < cost}
+        off={busy || run.money < cost}
         onClick={() => game.act({ type: 'refresh' })}
       />
-      {run.loadout.abilities
-        .map((id) => ABILITIES[id])
-        .filter((ability) => ability.usedIn === 'booking')
-        .map(({ id, name, short, blurb }) => {
-          const wait = run.cooldowns[id] ?? 0;
-          const on = (id === 'sobStory' && run.sobStory) || (id === 'airplane' && run.paused > 0);
-          return (
-            <Ability
-              key={id}
-              icon={<Picture name={id} size={25} />}
-              label={short ?? name}
-              wait={!on && wait > 0 ? mins(wait) : undefined}
-              on={on}
-              title={blurb}
-              disabled={busy || wait > 0}
-              onClick={() => game.act({ type: 'ability', ability: id })}
-            />
-          );
-        })}
+      {abilitiesOf(run).map(({ id, name, short }) => {
+        const left = run.cooldowns[id] ?? 0;
+        const on = inUse(run, id);
+        return (
+          <Ability
+            key={id}
+            icon={<Picture name={id} size={25} />}
+            label={short ?? name}
+            wait={on ? (id === 'airplane' ? `${Math.ceil(run.paused)} sec` : undefined) : left > 0 ? mins(left) : undefined}
+            on={on}
+            off={busy || left > 0}
+            onClick={() => game.act({ type: 'ability', ability: id })}
+          />
+        );
+      })}
     </div>
+  );
+}
+
+/** What the buttons do, what they cost and how often they can be used, for as long as there's room to say so. */
+function Uses({ run }: { run: Run }) {
+  const cost = refreshCost(run);
+  return (
+    <ul className="uses">
+      <li>
+        <strong>{NEW_FACES}</strong>
+        <span>Everyone goes, others turn up</span>
+        <span>{cost === 0 ? 'free this time' : `${money(cost)}, then more`}</span>
+      </li>
+      {abilitiesOf(run).map(({ id, name, short, does }) => {
+        const left = run.cooldowns[id] ?? 0;
+        return (
+          <li key={id}>
+            <strong>{short ?? name}</strong>
+            <span>{does}</span>
+            <span>{left > 0 ? `back in ${mins(left)}` : `once in ${mins(cooldownOf(run, id))}`}</span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -132,8 +168,9 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
   const d = driver(offer.driver);
   const { bid, amount } = run.market;
   const most = highestBid(run, offer);
-  const less = useHold(() => game.act({ type: 'bid', amount: amount - 1 }));
-  const more = useHold(() => game.act({ type: 'bid', amount: amount + 1 }));
+  const price = priceOf(offer);
+  const less = useHold(() => game.act({ type: 'bid', amount: amount - COIN }));
+  const more = useHold(() => game.act({ type: 'bid', amount: amount + COIN }));
   const chance = acceptChance(run, offer, amount);
   const waiting = bid?.key === offer.key;
   const gone = offer.patience <= 0;
@@ -151,12 +188,16 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
           </p>
         )}
       </div>
+      <Sums run={run} offer={offer} />
       <div className="offer">
         <div className="stepper">
-          <button type="button" aria-label="Offer less" disabled={waiting || gone || amount <= 1} {...less}>
+          <button type="button" aria-label="Offer less" disabled={waiting || gone || amount <= COIN} {...less}>
             <Icon name="minus" size={22} />
           </button>
-          <output aria-label="Your offer">{money(amount)}</output>
+          <p>
+            <output aria-label="Your offer">{money(amount)}</output>
+            {amount === run.money ? <small>all of it</small> : amount !== price && <small>wants {money(price)}</small>}
+          </p>
           <button type="button" aria-label="Offer more" disabled={waiting || gone || amount >= most} {...more}>
             <Icon name="plus" size={22} />
           </button>
@@ -200,7 +241,31 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
   );
 }
 
-function Nobody({ first }: { first: boolean }) {
+/** What this offer does to your money, starting from what it says you've got at the top of the screen. */
+function Sums({ run, offer }: { run: Run; offer: Offer }) {
+  const { amount } = run.market;
+  const { spare, back, change, money: after } = outlookFor(run, offer, amount);
+  return (
+    <dl className="facts wallet meter">
+      <div>
+        <dt>Fare</dt>
+        <dd>{money(-amount)}</dd>
+      </div>
+      <div>
+        <dt>{spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : 'No pay if late'}</dt>
+        <dd>{back > 0 ? `+${money(back)}` : money(back)}</dd>
+      </div>
+      <div>
+        <dt>You’d have, if nothing happens</dt>
+        <dd>
+          {money(after)} <Change money={change} />
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
+function Nobody({ run, first }: { run: Run; first: boolean }) {
   const [sure, setSure] = useState(false);
   useEffect(() => {
     if (!sure) return;
@@ -209,13 +274,22 @@ function Nobody({ first }: { first: boolean }) {
   }, [sure]);
   return (
     <div className="panel panel-nobody">
-      <p>Tap a driver to make an offer.</p>
+      <p>Tap a driver to make an offer. A no only costs time.</p>
+      <Uses run={run} />
       {first && <Tip>Stars cost more, and get into less trouble.</Tip>}
       <button type="button" className="link" onClick={() => (sure ? game.act({ type: 'skip' }) : setSure(true))}>
         {sure ? 'Tap again to miss it on purpose' : 'Don’t go to this one'}
       </button>
     </div>
   );
+}
+
+/** The same guess as on their card, said again where the bar is. */
+function notesFor(run: Run, offer: Offer) {
+  const { arrival, spare } = outlookFor(run, offer, run.market.amount);
+  const there = `arriving ${arriving(arrival)}`;
+  const note = hurryFor(spare) === 'last' ? `on the limit, ${there}` : `${there}, if nothing happens`;
+  return { spare: note, late: note, sure: true };
 }
 
 export function Booking({ run, first }: { run: Run; first: boolean }) {
@@ -229,11 +303,7 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
         <Toast notice={run.notice} />
       </MapStage>
       <Sheet name="booking">
-        <Countdown
-          run={run}
-          spare={selected ? 'to spare, if nothing happens' : 'to book someone'}
-          late={selected ? 'late, if nothing happens' : 'late with most of them'}
-        >
+        <Countdown run={run} {...(selected ? notesFor(run, selected) : { spare: 'to book someone', late: 'late with most of them' })}>
           <h1>{appointment(journey.appointment).title}</h1>
           <p>by {time(journey.deadline)}</p>
         </Countdown>
@@ -250,7 +320,7 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
           )}
         </div>
         <AbilityBar run={run} />
-        {selected ? <OfferPanel key={selected.key} run={run} offer={selected} /> : <Nobody first={first} />}
+        {selected ? <OfferPanel key={selected.key} run={run} offer={selected} /> : <Nobody run={run} first={first} />}
       </Sheet>
     </>
   );

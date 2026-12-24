@@ -301,7 +301,7 @@ function Gallery() {
             const who = STARS[id] ?? (DRIVERS[i % DRIVERS.length]?.id as DriverId);
             return (
               <div key={id} style={{ width: 360 }}>
-                <Windscreen scene={id} id={who} mood="calm" light={light} conditions={conditions} meter="ƒ18" roll={null} rolling={false} />
+                <Windscreen scene={id} id={who} mood="calm" light={light} conditions={conditions} meter="ƒ35" roll={null} rolling={false} />
                 {id}
               </div>
             );
