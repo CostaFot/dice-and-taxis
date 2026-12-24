@@ -629,10 +629,11 @@ look perfectly calm about it on the results.
 - **Grit gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
   and there's an eclipse over the streets. Then the amber comes on underneath it, and it was a traffic light.
   Costa's brother asked for an eclipse, and a red one over a man in a rage is somebody else's picture, so this
-  is ours. It's over in three seconds, because half the time that's all the road there is. The first go took
-  six and a half, and only one in twenty got to the end of it. The way there, the signs, the names and the
-  taxi can be read all through it, nothing flashes, and there's none of it for anybody who's asked for less
-  movement or has hardly any map.
+  is ours. It's over in three seconds. The way there, the signs, the names and the taxi can be read all through it,
+  nothing flashes, and there's none of it for anybody who's asked for less movement or has hardly any map.
+- **Everybody waits at a red light.** The taxi stops and so does the clock, as they do for an open card, so it costs
+  nothing and you always get to see it change. Costa's brother sent a clip of it being cut off by the next stop, and
+  that was happening six times in ten. Nobody waits if there's no light on their map.
 - **And drums.** They go over his own tune, in its time, with more of them once the amber's on, and they fade with the
   light. Costa's brother sent a track he likes. Nothing's taken from it: the rhythm is ours, and so is everything that
   plays it. No drums for anybody who's asked for less movement, because there's no light either.
