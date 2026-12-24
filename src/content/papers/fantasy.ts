@@ -107,7 +107,7 @@ const ROYAL_CHRONICLE: Title = {
     ['An appointment is kept, and written down', '{news}. It was at {place}, and on time. We had to go and find the book.'],
     ['The passenger is received at {place}', '{news}. They came at the proper hour, and we have nothing to add. It is a terrible feeling.'],
     ['A small victory for the clock', '{news}. The clock tower was put up so that this would happen. It has taken three hundred years.'],
-    ['Manners are observed at {place}', '{news}. The passenger was on time, and did not make a speech about it. We have written one.'],
+    ['Manners are observed at {place}', '{news}. They were on time, and made no speech about it. We have written one.'],
   ],
   missed: [
     ['An absence is recorded at {place}', '{news}. The passenger was expected at the hour appointed. The hour, at least, came.'],
