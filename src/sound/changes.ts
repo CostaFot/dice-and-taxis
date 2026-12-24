@@ -44,7 +44,7 @@ const chime = (k: Kit, t: number, notes: string, loud: number, off = 0): void =>
 };
 
 export const FORM_SOUNDS: Record<FormId, Sound> = {
-  /* Grit */
+  /* Ruts */
   calm: (k, t) => {
     breath(k, t, 1, 0.5, 620);
     return 1;

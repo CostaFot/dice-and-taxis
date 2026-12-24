@@ -506,7 +506,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   },
   { id: 'reflexes', name: 'Reflexes', blurb: 'Adds 3 to traffic and animals.', mods: { traffic: 3, animal: 3 } },
 
-  /* Grit */
+  /* Ruts */
   { id: 'berserker', name: 'Livid', blurb: 'Every stop makes him angrier, and bad ones twice as much. Angrier is better.' },
   { id: 'collateralDamage', name: 'Collateral damage', short: 'Collateral', blurb: 'When livid, he breaks things. You pay.', rules: 'It’s ƒ10 for every good roll from 2 Rage, and ƒ20 from 4.' },
   {
