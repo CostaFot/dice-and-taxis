@@ -2,7 +2,7 @@ import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { useOutside } from '../fx/outside.ts';
-import { CITY_BOUNDS, type City as CityPlan, cityOf, nodeAt, type Point, type Road, roadId, type RoadKind, stretches } from '../game/city.ts';
+import { alongRoute, CITY_BOUNDS, type City as CityPlan, cityOf, nodeAt, type Point, type Road, roadId, type RoadKind, stretches } from '../game/city.ts';
 import { keyOf, type Trouble, troubleOf, unkey } from '../game/trouble.ts';
 import type { ActiveCondition, CityId, ConditionId, DistrictId, NodeId } from '../game/types.ts';
 import type { Light } from './backdrops.tsx';
@@ -462,6 +462,21 @@ function piecesOf(route: readonly NodeId[]) {
   return pieces.map(({ points, start, long }) => ({ d: line(points), start: start / far, share: long / far }));
 }
 
+/** Where a route goes up onto another level, or down to one. It's the middle of the ramp, however many corners that's got. */
+function climbsOf(route: readonly NodeId[]) {
+  const ramps: NodeId[][] = [];
+  let climbing = false;
+  for (const { from, to, road } of stretches(route)) {
+    if (road.ramp && !climbing) ramps.push([from.id]);
+    if (road.ramp) ramps[ramps.length - 1]?.push(to.id);
+    climbing = road.ramp;
+  }
+  return ramps.flatMap((ramp) => {
+    const [first, last] = [ramp[0], ramp[ramp.length - 1]].map((id) => nodeAt(id as NodeId).level) as [number, number];
+    return first === last ? [] : [{ ...alongRoute(ramp, 0.5), up: last > first }];
+  });
+}
+
 export function Route({ route, k, kind, done }: { route: readonly NodeId[]; k: number; kind: 'main' | 'pickup'; /** Share already driven. */ done?: number }) {
   const pieces = piecesOf(route);
   const d = pieces.map((piece) => piece.d).join('');
@@ -471,6 +486,13 @@ export function Route({ route, k, kind, done }: { route: readonly NodeId[]; k: n
       <path d={d} className="route-line" strokeWidth={5 * k} />
       {done !== undefined &&
         pieces.map(({ d, start, share }) => done >= start && <path key={start} d={d} className="route-done" strokeWidth={5 * k} pathLength={1} strokeDasharray={`${(done - start) / share} 2`} />)}
+      {kind === 'main' &&
+        climbsOf(route).map(({ x, y, up }) => (
+          <g key={`${x} ${y}`} style={{ transform: `translate(${x}px, ${y}px) scale(${up ? k : `${k}, ${-k}`})` }} className="climb">
+            <circle r={8.5} strokeWidth={2.2} />
+            <path d="M-3.8 1.9 0-2.2l3.8 4.1" strokeWidth={2.8} />
+          </g>
+        ))}
     </g>
   );
 }

@@ -360,6 +360,15 @@
   stroke: var(--route-done);
 }
 
+/* Which way the ramp goes. The arrow's drawn going up. */
+.climb circle {
+  fill: var(--sign);
+  stroke: var(--route);
+}
+.climb path {
+  stroke: #fff;
+}
+
 .you-pulse {
   transform-box: fill-box;
   transform-origin: center;

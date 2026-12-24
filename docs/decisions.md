@@ -225,7 +225,6 @@ note calls the City of Unreason. You pick one before the day starts.
   don't open their dossiers from here, because the whole card's one button.
 - **Your level, your perks and who you know go with you.** There's nothing to unlock in one city by playing
   in another, and nothing one of them is better for.
-
 - **A city is somewhere else, and not another game.** The booking, the dice, the money and the length
   of the day are the same everywhere. What's different is the roads, the landmarks, what's on, the
   weather, two of the drivers and what the taxi looks like.
@@ -248,7 +247,9 @@ note calls the City of Unreason. You pick one before the day starts.
 - **The app points landmarks out as you pass them,** once each. Tap one to hear it again.
 - **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and
   a tunnel half. At full length nobody was ever sent up or down one, and two of Future City's events are
-  about being unable to. Now three in ten of the ways across the city use a skyway.
+  about being unable to. Now three in ten of the ways across the city use a skyway. The route has an arrow
+  on it wherever it goes up or down a level, because a road that goes over another looks a lot like one
+  that joins it.
 - **They're about as hard as each other.** Over 400 days somebody new finishes 37% of them in Normal City,
   46% in Future City and 42% in Fantasy City. Future City was 54% before the storms there were as slow as
   the ones here. Fantasy City's where you're likeliest to run out of money, so it's kindest to anybody
