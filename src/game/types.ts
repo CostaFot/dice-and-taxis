@@ -945,7 +945,7 @@ export interface Ride {
 }
 
 /** What a line on the receipt is for, which is also the order they're printed in. */
-export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay';
+export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay' | 'early';
 
 /** Money on its way in or out, before it's happened. */
 export interface Due {

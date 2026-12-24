@@ -281,7 +281,7 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
 
   if (onTime) {
     pay(run, appointment(journey.appointment).title, journey.pay, 'pay');
-    for (const { label, amount } of forBeingEarly(run.loadout, spare)) pay(run, label, amount);
+    for (const { label, amount } of forBeingEarly(run.loadout, spare)) pay(run, label, amount, 'early');
   } else {
     run.misses += 1;
     if (arrived && ride && run.loadout.lateRefund > 0) {
