@@ -1,4 +1,5 @@
 import type { Light } from '../art/backdrops.tsx';
+import { hurryFor } from '../game/time.ts';
 import type { Run } from '../game/types.ts';
 
 export const time = (minutes: number): string => {
@@ -18,6 +19,18 @@ export const seconds = (minutes: number): string => {
   const whole = Math.max(0, Math.floor(minutes * 60));
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
 };
+
+/** Whole minutes early, or late if it's below zero. The nudge is because these don't change on the road, give or take a rounding error. */
+export const minutesOff = (spare: number): number => Math.abs(Math.floor(spare + 1e-6));
+
+/** How an arrival compares with when you have to be there, in the same words on every screen. */
+export const margin = (spare: number): string => {
+  const hurry = hurryFor(spare);
+  return hurry === 'last' ? 'On the limit' : `${minutesOff(spare)} min ${hurry === 'late' ? 'late' : 'early'}`;
+};
+
+/** When you'd get there. Rounded up, so taking it from the deadline gives the number of minutes it says. */
+export const arriving = (minutes: number): string => time(Math.ceil(minutes - 1e-6));
 
 export const count = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;
 

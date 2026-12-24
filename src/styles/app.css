@@ -616,6 +616,12 @@ strong {
   font-size: 22px;
 }
 
+/* An icon and three words, next to each other on half of a narrow phone. */
+.actions-row .button-quiet {
+  gap: 1px 5px;
+  font-size: 20px;
+}
+
 /* A block of the taximeter, wherever there are numbers */
 
 .meter {
@@ -792,18 +798,67 @@ strong {
   text-wrap: pretty;
 }
 
-/* How comfortable an arrival time is */
+/* How an arrival compares with the deadline. The words say it, and the colour's for finding it. */
 
-.there-calm {
+.margin {
+  /* Sticks out as far as its padding, so that the words line up with the price. */
+  margin-right: -4px;
+  padding: 1px 4px 2px;
+  border-radius: 5px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.margin-calm {
+  background: var(--good-soft);
   color: var(--good);
 }
 
-.there-soon,
-.there-last {
+.margin-soon,
+.margin-last {
+  background: var(--warn-soft);
   color: var(--warn);
 }
 
-.there-late {
+.margin-late {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+/* What something does to your money or your time */
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+/* The words sit on the line with whatever's around them, and the icons don't make it any taller. */
+.change > span {
+  align-self: baseline;
+}
+
+.change .picture {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  margin-block: -0.1em;
+}
+
+.change .picture + svg {
+  flex: none;
+  width: 0.78em;
+  height: 0.78em;
+}
+
+.change-up {
+  color: var(--good);
+}
+
+.change-down {
   color: var(--bad);
 }
 
@@ -817,7 +872,12 @@ strong {
 
 .rows {
   display: grid;
-  grid-auto-rows: clamp(58px, calc((100cqh - 402px) / var(--slots) - 4px), calc(58px + 72px / var(--slots)));
+  /* Tall enough for a joke first, then some map, then a bit more air. */
+  grid-auto-rows: clamp(
+    58px,
+    max(min(73px, (100cqh - 409px) / var(--slots) - 4px), (100cqh - 424px) / var(--slots) - 4px),
+    58px + 72px / var(--slots)
+  );
   gap: 4px;
   /* Only the very shortest phones ever need to scroll this. */
   min-height: 0;
@@ -888,6 +948,21 @@ strong {
   position: absolute;
   inset: 5px;
   border-radius: 50%;
+}
+
+/* A tick on whoever you've picked, for anyone who can't tell from the row turning inside out. */
+.face-picked {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border: 2px solid var(--field);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--field);
 }
 
 .countdown {
@@ -1001,6 +1076,13 @@ strong {
   }
 }
 
+/* Just enough for a joke is a bit short for the longest no, with the name above it. */
+@container row (min-height: 70px) and (max-height: 75px) {
+  .row-line-says {
+    font-size: 14px;
+  }
+}
+
 @container row (max-height: 64px) {
   .face {
     width: 52px;
@@ -1017,7 +1099,20 @@ strong {
 
 .price {
   font-size: 29px;
-  line-height: 0.95;
+  line-height: 1;
+}
+
+/* What they wanted before the voucher, next to what they want now. */
+.row-ask {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1;
+}
+
+.row-ask s {
+  font-size: 15px;
+  color: var(--ink-2);
 }
 
 .price-over {
@@ -1029,10 +1124,23 @@ strong {
 }
 
 .row-there {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
   line-height: 1.1;
+  color: var(--ink-2);
   white-space: nowrap;
+}
+
+@container row (max-height: 69px) {
+  .price {
+    font-size: 24px;
+  }
+  .margin {
+    font-size: 13px;
+  }
+  .row-there {
+    font-size: 12.5px;
+    line-height: 1.05;
+  }
 }
 
 .row-empty {
@@ -1076,7 +1184,7 @@ strong {
   white-space: nowrap;
 }
 
-.ability:active:not(:disabled) {
+.ability:active:not([aria-disabled='true']) {
   background: var(--card);
 }
 
@@ -1105,24 +1213,18 @@ strong {
   translate: -50% -50%;
 }
 
-.ability:disabled {
+.ability[aria-disabled='true']:not(.picked) {
   color: var(--ink-2);
 }
 
-.ability:disabled .picture {
+.ability[aria-disabled='true']:not(.picked) .picture {
   filter: grayscale(1);
   opacity: 0.45;
 }
 
-.ability.picked,
-.ability.picked:disabled {
+.ability.picked {
   background: var(--field);
   color: var(--ink);
-}
-
-.ability.picked:disabled .picture {
-  filter: none;
-  opacity: 1;
 }
 
 .panel {
@@ -1131,16 +1233,37 @@ strong {
   justify-content: space-between;
   gap: 6px;
   flex: none;
-  /* Four lines, the most anybody needs on the narrowest phone, and the buttons. */
-  min-height: 122px;
+  /* Four lines, the most anybody needs on the narrowest phone, then the sums and the buttons. */
+  min-height: 173px;
 }
 
 .panel-nobody {
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 700;
+}
+
+.panel-nobody .link {
+  margin-top: auto;
+}
+
+/* What the buttons above it are for: a name, what it does, and what it takes. */
+.uses {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 9px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.24;
+}
+
+.uses li {
+  display: contents;
+}
+
+.uses span:last-child {
+  text-align: right;
 }
 
 .trait-line {
@@ -1157,6 +1280,26 @@ strong {
   color: var(--secret);
 }
 
+/* What the offer does to your money. */
+.wallet {
+  gap: 10px;
+  padding: 4px 10px 5px;
+  grid-template-columns: repeat(3, auto);
+}
+
+.wallet dt {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.facts.wallet dd {
+  font-size: 20px;
+}
+
+.facts.wallet div:first-child dd {
+  color: inherit;
+}
+
 .offer {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1165,7 +1308,8 @@ strong {
 
 .stepper {
   display: grid;
-  grid-template-columns: 46px minmax(46px, auto) 46px;
+  /* Wide enough for what they want, so the buttons stay put while you're pressing one. */
+  grid-template-columns: 44px 60px 44px;
   align-items: center;
   height: 48px;
   border-radius: var(--round);
@@ -1187,11 +1331,22 @@ strong {
   opacity: 0.3;
 }
 
+.stepper p {
+  display: grid;
+  justify-items: center;
+}
+
 .stepper output {
   font-size: 27px;
   line-height: 1;
-  text-align: center;
   font-variant-numeric: tabular-nums;
+}
+
+.stepper small {
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ink-2);
+  white-space: nowrap;
 }
 
 .button-offer {
@@ -1200,6 +1355,40 @@ strong {
   gap: 0;
   min-height: 48px;
   padding: 3px 8px;
+}
+
+/* While they think, and once they've said no. The longest name takes two lines, in the room there was for one. */
+.button-offer:disabled {
+  font-size: 20px;
+}
+
+/* On a phone with its bars showing, everything gives up a little so that there's still a map. */
+@container phone (max-height: 680px) {
+  .sheet-booking {
+    gap: 5px;
+    padding-top: 14px;
+  }
+  .sheet-booking .trip {
+    grid-template-rows: auto auto 10px;
+    padding-block: 5px 7px;
+  }
+  .ability {
+    height: 44px;
+  }
+  .panel {
+    gap: 5px;
+    min-height: 168px;
+  }
+  .stepper,
+  .stepper button {
+    height: 46px;
+  }
+  .button-offer {
+    min-height: 46px;
+  }
+  .facts.wallet {
+    padding-block: 3px 4px;
+  }
 }
 
 .dots i {
@@ -1723,19 +1912,29 @@ strong {
   font-variant-numeric: tabular-nums;
 }
 
+.receipt dt small {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
 .receipt .in {
   color: var(--good);
 }
 
-.receipt-total {
+.receipt dl > .receipt-net {
   margin-top: 5px;
+  padding-top: 5px;
   border-top: 2px dashed var(--line);
+  font-weight: 700;
+}
+
+.receipt-total {
   font-size: 22px;
   line-height: 1.1;
 }
 
 .receipt dl > .receipt-total {
-  padding-top: 6px;
+  padding-top: 3px;
 }
 
 .receipt .receipt-total dd {
@@ -1766,18 +1965,9 @@ strong {
   border-radius: 6px;
 }
 
-.highlight small {
-  font-size: 15px;
+.highlight .change {
+  margin-right: 4px;
   font-weight: 700;
-  white-space: nowrap;
-}
-
-.highlight-good small {
-  color: var(--good);
-}
-
-.highlight-bad small {
-  color: var(--bad);
 }
 
 .review {
