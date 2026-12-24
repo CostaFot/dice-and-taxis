@@ -106,6 +106,11 @@
   bottom: 62px;
 }
 
+/* It sits where the fare is, and the edges of that would stick out from behind it. */
+.view:has(.gauge) .dashboard-fare {
+  display: none;
+}
+
 /* The card it opens. */
 
 .gauge-card {
