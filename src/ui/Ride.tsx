@@ -2,12 +2,15 @@ import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
+import { POWERS } from '../content/powers.ts';
 import { Burst } from '../fx/Burst.tsx';
+import { formsOf } from '../game/powers.ts';
 import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
 import { mins, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Conditions, Sheet, Speech, Stars, Toast, TopBar, Traits } from './parts.tsx';
+import { DebtBadges, Gauge, MoveChoices, MoveRow } from './Power.tsx';
 import { game } from './store.ts';
 
 /** Waiting for the car, then sitting in it. */
@@ -18,15 +21,17 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
     <>
       <MapStage run={run}>
         <TopBar run={run} onHome={game.home} />
-        <Conditions run={run} />
+        <Conditions run={run}>
+          <DebtBadges run={run} />
+        </Conditions>
         <p className="going">
-          <Icon name="pin" size={15} /> {waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
+          <Icon name="pin" size={15} /> {ride.asking ? 'Not on the way to you yet' : waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
         </p>
         <Toast notice={run.notice} />
       </MapStage>
       <Sheet name={waiting ? 'pickup' : 'ride'}>
         <div className="driving">
-          <Portrait id={d.id} mood={waiting ? 'calm' : ride.mood} className="portrait-big" />
+          <Portrait id={d.id} mood={waiting ? 'calm' : ride.mood} forms={formsOf(run, ride).map(({ id }) => id)} className="portrait-big" />
           {waiting && <Burst of="yes" beside wait={0.1} once={`${run.seed} ${run.index} ${run.rode.length} ${d.id}`} />}
           <div className="driving-who">
             <h1>{d.name}</h1>
@@ -38,10 +43,25 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
           </div>
           <Speech key={ride.says}>{ride.says}</Speech>
         </div>
-        <Countdown run={run} spare="to spare" late="late">
-          <strong>{mins(waiting ? ride.pickup.left : ride.left)}</strong>
-          <p>{waiting ? 'until pickup' : 'of road left'}</p>
-        </Countdown>
+        <Gauge run={run} ride={ride} />
+        {ride.asking ? (
+          <>
+            <p className="which-way">
+              <strong>{POWERS[d.id]?.asks?.question}</strong> {POWERS[d.id]?.asks?.small}
+            </p>
+            <div className="choices">
+              <MoveChoices run={run} ride={ride} />
+            </div>
+          </>
+        ) : (
+          <>
+            <MoveRow run={run} ride={ride} />
+            <Countdown run={run} spare="to spare" late="late">
+              <strong>{mins(waiting ? ride.pickup.left : ride.left)}</strong>
+              <p>{waiting ? 'until pickup' : 'of road left'}</p>
+            </Countdown>
+          </>
+        )}
       </Sheet>
     </>
   );

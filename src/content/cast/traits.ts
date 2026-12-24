@@ -440,7 +440,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   },
   {
     id: 'overshoots',
-    name: 'Impatient',
+    name: 'Ahead of herself',
     blurb: 'Goes past every stop and has to come back. That’s 2 minutes each.',
     minutes: { stop: 2 },
   },

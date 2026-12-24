@@ -29,6 +29,7 @@ const forms: Form[] = [
     does: 'Adds 6 to every roll. A good one breaks ƒ20 of something.',
     when: { always: 6 },
     tips: { good: -20, label: 'Collateral damage' },
+    shakes: true,
   },
 
   // Barry Burst. Runs on success and pasties.
@@ -51,7 +52,7 @@ const forms: Form[] = [
     drive: 0.8,
     meter: -1,
   },
-  { id: 'beyondReason', trait: 'overcharge', name: 'Barry Beyond Reason', does: 'Adds 6 to this roll. Then he’s empty.', drive: 0.7 },
+  { id: 'beyondReason', trait: 'overcharge', name: 'Barry Beyond Reason', does: 'Adds 6 to this roll. Then he’s empty.', drive: 0.7, shakes: true },
 
   // Jiyoon. One bad result and it's gone.
   { id: 'noCombo', trait: 'comboStreak', name: 'No combo', does: 'Every good result adds one.' },
@@ -112,7 +113,7 @@ const forms: Form[] = [
   },
 
   // Lady Overdrive. The budget is the enemy.
-  { id: 'standby', trait: 'powerBudget', name: 'Power available', does: 'A second protocol takes 2 of it.' },
+  { id: 'standby', trait: 'powerBudget', name: 'Power available', does: 'Another protocol takes 2 of it.' },
   { id: 'drained', trait: 'powerBudget', name: 'Power gone', does: 'Takes 1 off every roll.', when: { always: -1 } },
   { id: 'mobility', trait: 'combatProtocols', name: 'Mobility', does: 'A quarter faster, and delays are halved.', drive: 0.75, minutes: { lost: 0.5 } },
   { id: 'defence', trait: 'combatProtocols', name: 'Defence', does: 'Adds 1. No disasters, and half the charges.', softens: true, charges: 0.5, when: { always: 1 } },
@@ -141,7 +142,7 @@ const moves: Move[] = [
     id: 'beyond',
     trait: 'overcharge',
     label: 'Beyond Reason',
-    does: '6 on the next roll',
+    does: 'Adds 6 to this roll',
     says: 'Hold on to something. Not me. Something else.',
     at: ['setup'],
     from: 9,
@@ -190,7 +191,7 @@ const moves: Move[] = [
     id: 'luckyPaw',
     trait: 'temptingOffer',
     label: 'Lucky paw',
-    does: '3 on the next roll',
+    does: 'Adds 3 to this roll',
     says: 'Paw print here, please. And here.',
     at: ['setup'],
     limit: 1,
@@ -202,7 +203,7 @@ const moves: Move[] = [
     id: 'nineLives',
     trait: 'temptingOffer',
     label: 'Nine lives',
-    does: 'The next one can’t be a disaster',
+    does: 'This one can’t be a disaster',
     says: 'You may have one of mine. I’ve been careless with the others.',
     at: ['setup'],
     limit: 1,
@@ -276,7 +277,7 @@ const moves: Move[] = [
     id: 'bun',
     trait: 'snackPower',
     label: 'A bun',
-    does: '1 on the next roll, and a small surprise',
+    does: 'Adds 1 to the next roll, and a small surprise',
     says: 'Bun! Round! Like Pompom!',
     at: ANY_TIME,
     price: 10,
@@ -292,7 +293,7 @@ const moves: Move[] = [
     id: 'cake',
     trait: 'snackPower',
     label: 'A whole cake',
-    does: '2 on the next roll, and a big surprise',
+    does: 'Adds 2 to the next roll, and a big surprise',
     says: 'A WHOLE one?',
     at: ANY_TIME,
     price: 20,
@@ -343,6 +344,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
       ],
     },
     moves: ['pasty', 'roast', 'beyond'],
+    verb: 'Feed him',
   },
   jiyoon: {
     meter: {
@@ -375,6 +377,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
       ],
     },
     moves: ['earth'],
+    verb: 'Calm her down',
   },
   vito: { moves: ['quietWord'] },
   madoria: {
@@ -405,6 +408,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
       ],
     },
     moves: ['luckyPaw', 'nineLives', 'earRub', 'tinyRewind'],
+    verb: 'Make a deal',
   },
   gearshift: {
     meter: {
@@ -420,6 +424,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
     },
     form: 'taxiMode',
     moves: ['toTaxi', 'toRobot', 'toHeavy', 'service'],
+    verb: 'Change shape',
   },
   overdrive: {
     meter: {
@@ -433,7 +438,8 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
       ],
     },
     moves: ['mobility', 'defence', 'analysis'],
-    asks: 'Which protocol? She won’t pull away without one.',
+    verb: 'Protocols',
+    asks: { question: 'Which protocol?', small: 'It’s 1 Energy now, or 2 on the way.' },
   },
   pompom: {
     meter: {
@@ -450,6 +456,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
       ],
     },
     moves: ['bun', 'cake'],
+    verb: 'Feed it',
   },
 };
 
@@ -461,7 +468,7 @@ export const OWING: Partial<Record<DriverId, Owing>> = {
     first: 20,
     more: 10,
     most: 3,
-    does: 'Takes 1 off every roll, in anybody’s cab, until it’s paid.',
+    does: 'Takes {n} off every roll, in anybody’s cab, until it’s paid.',
     when: { always: -1 },
   },
   vito: {
@@ -470,6 +477,6 @@ export const OWING: Partial<Record<DriverId, Owing>> = {
     first: 20,
     more: 0,
     most: 1,
-    does: 'He’ll call it in on a later journey: ƒ20, or a favour that could take a while.',
+    does: 'He’ll want it back on a later journey: ƒ20, or a favour.',
   },
 };

@@ -2,13 +2,14 @@ import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
+import { droppedBy } from '../game/run.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { JourneyResult, LedgerKind, Run } from '../game/types.ts';
 import { count, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Change, Pips, Purse, SecretCard, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
+import { Change, Pips, Purse, SecretCard, Sheet, SoundButton, Speech, Stars, YourPhoto } from './parts.tsx';
 import { game } from './store.ts';
 
 function verdict(result: JourneyResult): string {
@@ -74,6 +75,7 @@ export function Results({ run }: { run: Run }) {
   const over = run.misses >= run.loadout.lives || run.index >= JOURNEYS - 1;
   const strikes = run.loadout.lives - run.misses;
   const once = `${run.seed} ${run.index}`;
+  const dropped = droppedBy(result);
   return (
     <>
       <MapStage run={run}>
@@ -100,6 +102,12 @@ export function Results({ run }: { run: Run }) {
             </p>
           </div>
           <p className="lead">{result.onTime ? went.onTime : went.late}</p>
+          {dropped?.farewell && (
+            <div className="farewell">
+              <Portrait id={dropped.id} mood={result.onTime ? 'good' : 'calm'} />
+              <Speech>{dropped.farewell}</Speech>
+            </div>
+          )}
 
           <Receipt result={result} />
 

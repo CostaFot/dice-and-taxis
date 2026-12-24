@@ -835,7 +835,7 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'Food', shows: 'The cake, before' },
     onlyTrait: 'snackPower',
     weight: 3,
-    setup: 'Somebody’s carrying a very big box across the road. It’s a cake. Pompom knows it’s a cake. Pompom can hear it.',
+    setup: 'Somebody’s carrying a very big box across the road. It’s a cake. Pompom can hear it.',
     choices: [
       { label: 'Let Pompom ask' },
       {

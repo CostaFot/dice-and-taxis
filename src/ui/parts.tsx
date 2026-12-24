@@ -12,7 +12,7 @@ import { feelingOf } from '../game/feeling.ts';
 import { likely } from '../game/likely.ts';
 import { timeLeft } from '../game/time.ts';
 import { JOURNEYS } from '../game/tuning.ts';
-import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId } from '../game/types.ts';
+import type { ActiveCondition, Driver, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { money, time } from './format.ts';
 import { game, useStore } from './store.ts';
@@ -66,11 +66,18 @@ export function Traits({ driver, known }: { driver: Driver; known: boolean }) {
   );
 }
 
-export function TraitLine({ id, hidden }: { id: TraitId; hidden?: boolean }) {
-  const trait = TRAITS[id];
+interface TraitLineProps {
+  id: TraitId;
+  hidden?: boolean;
+  /** What it's come to since the last time you saw them, which is more use to know. */
+  now?: { name: string; does: string };
+}
+
+export function TraitLine({ id, hidden, now }: TraitLineProps) {
+  const { name, blurb } = TRAITS[id];
   return (
     <p className="trait-line">
-      <strong className={hidden ? 'secret' : undefined}>{trait.name}.</strong> {trait.blurb}
+      <strong className={hidden ? 'secret' : undefined}>{now?.name ?? name}.</strong> {now?.does ?? blurb}
     </p>
   );
 }
@@ -146,8 +153,8 @@ export function Speech({ children, className = '' }: { children: ReactNode; clas
 }
 
 /** Reminders on the map of what's going on. Tapping one says what it does, for anyone who's forgotten. */
-export function Conditions({ run }: { run: Run }) {
-  if (run.conditions.length === 0) return null;
+export function Conditions({ run, children }: { run: Run; children?: ReactNode }) {
+  if (run.conditions.length === 0 && !run.debts?.length) return null;
   const way = run.journey.ways[run.journey.way];
   return (
     <ul className="badges" aria-label="Going on in the city">
@@ -163,6 +170,7 @@ export function Conditions({ run }: { run: Run }) {
           </div>
         </li>
       ))}
+      {children}
     </ul>
   );
 }
@@ -256,7 +264,7 @@ function Money({ from, to, wait = 0, className = '' }: Omit<PurseProps, 'run'> &
 }
 
 export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
-  const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled';
+  const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled' || run.ride?.asking === true;
   const paused = run.paused > 0;
   return (
     <header className="top">
@@ -292,11 +300,11 @@ export function Toast({ notice }: { notice: Notice | null }) {
 }
 
 /** A driver's face with the time they'll wait shown round it. */
-export function Ring({ id, share, mood, children }: { id: DriverId; share: number; mood?: Mood; children?: ReactNode }) {
+export function Ring({ id, share, mood, forms, children }: { id: DriverId; share: number; mood?: Mood; forms?: readonly FormId[]; children?: ReactNode }) {
   const tone = share < 0.25 ? 'ring-red' : share < 0.5 ? 'ring-amber' : '';
   return (
     <span className="face">
-      <Portrait id={id} mood={mood} />
+      <Portrait id={id} mood={mood} forms={forms} />
       <svg viewBox="0 0 64 64" className={`countdown ${tone}`} aria-hidden="true">
         <circle cx={32} cy={32} r={29.5} className="countdown-track" />
         <circle cx={32} cy={32} r={29.5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - share} />

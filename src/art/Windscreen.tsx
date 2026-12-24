@@ -132,6 +132,7 @@ export function Windscreen({
   conditions,
   meter,
   roll,
+  seen,
   rolling,
 }: {
   scene: SceneId;
@@ -143,10 +144,12 @@ export function Windscreen({
   conditions: readonly ConditionId[];
   meter: string;
   roll: Roll | null;
+  /** The dice somebody already knows they're going to throw. */
+  seen?: readonly number[];
   rolling: boolean;
 }) {
   const d = driver(id);
-  const faces = roll?.dice ?? (d.traits.some((trait) => TRAITS[trait].bestOfThree) ? LOOSE : LOOSE.slice(0, 2));
+  const faces = roll?.dice ?? seen ?? (d.traits.some((trait) => TRAITS[trait].bestOfThree) ? LOOSE : LOOSE.slice(0, 2));
   return (
     <svg className="windscreen" viewBox="0 0 360 236" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <Outside scene={scene} light={light} conditions={conditions} />

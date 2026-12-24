@@ -59,8 +59,8 @@ export function Star({ on = true, size = 14 }: { on?: boolean; size?: number }) 
 const cloud = (fill: string) => <path d="M9 19c-7 0-7-9-1-9 1-7 11-8 13-2 7-1 8 11 1 11z" fill={fill} />;
 
 /** 32 × 32, same ink as the drawings. */
-const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch', ReactNode> = {
-  // These two sit next to an amount, at about half the size of everything else.
+const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch' | 'gauge', ReactNode> = {
+  // These three sit next to an amount, at about half the size of everything else.
   coin: (
     <>
       <circle cx={16} cy={16} r={13.5} fill="var(--cab)" />
@@ -71,6 +71,12 @@ const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch', Reac
     <>
       <circle cx={16} cy={16} r={13.5} fill="#FFF" />
       <path d="M16 9v7.5l5 3" strokeWidth={3.4} />
+    </>
+  ),
+  gauge: (
+    <>
+      <path d="M2.5 24a13.5 13.5 0 0 1 27 0z" fill="var(--sky)" />
+      <path d="M16 23l6-9" strokeWidth={3.6} />
     </>
   ),
   rain: (

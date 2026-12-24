@@ -1,0 +1,326 @@
+/* What a driver's got too much of or too little of. The same dark panel as anything else that counts. */
+
+.gauge {
+  display: grid;
+  grid-template: 'name pegs state' auto 'does does does' auto / auto auto 1fr;
+  align-items: center;
+  column-gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.15;
+}
+
+.gauge-name {
+  grid-area: name;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.pegs {
+  grid-area: pegs;
+  display: flex;
+  gap: 2px;
+}
+
+.pegs i {
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--card);
+}
+
+/* A gap before every one that turns them into something else. */
+.pegs .peg-next {
+  margin-left: 5px;
+}
+
+.pegs-up .peg-on {
+  background: var(--good);
+}
+
+.pegs-down .peg-on {
+  background: var(--warn);
+}
+
+.gauge-state {
+  grid-area: state;
+  justify-self: end;
+  font: italic 800 20px/1 var(--display);
+  text-align: right;
+  animation: speak 0.25s;
+}
+
+.gauge-does {
+  grid-area: does;
+  display: grid;
+  gap: 1px;
+  margin-top: 3px;
+}
+
+.gauge-waiting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-weight: 700;
+}
+
+/* On the dashboard, where the dashboard is. The dice hang on the right, so it keeps to the left of them. */
+.gauge-small {
+  position: absolute;
+  z-index: 1;
+  left: 8px;
+  bottom: 8px;
+  grid-template: 'name pegs' auto 'state state' auto / auto 1fr;
+  gap: 2px 8px;
+  width: auto;
+  max-width: 62%;
+  padding-block: 4px 5px;
+}
+
+.gauge-small .gauge-state {
+  justify-self: start;
+  font-size: 18px;
+  text-align: left;
+}
+
+/* Before the dice are thrown they don't matter, and there might be something to ask for. */
+.gauge-setup {
+  grid-template: 'name pegs ask' auto 'state state ask' auto / auto 1fr auto;
+  max-width: calc(100% - 16px);
+}
+
+.gauge-ask {
+  grid-area: ask;
+  padding: 7px 10px 8px;
+  margin: 0 -5px 0 6px;
+  border-radius: 6px;
+  background: var(--card);
+  font: italic 800 19px/1 var(--display);
+  color: var(--cab);
+  white-space: nowrap;
+}
+
+.view:has(.gauge) .toasts {
+  bottom: 62px;
+}
+
+/* The card it opens. */
+
+.gauge-card {
+  display: grid;
+  gap: 9px;
+  max-height: calc(100dvh - 24px);
+  padding: 13px 14px 14px;
+  overflow-y: auto;
+}
+
+.gauge-card h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.gauge-card h3 small {
+  font: 500 15px var(--text);
+  color: var(--ink-2);
+}
+
+.gauge-card .pegs i {
+  flex: 1;
+  height: 16px;
+}
+
+/* On a card already, so these are the colour of what's behind it. */
+.gauge-card .choice {
+  background: var(--shade);
+}
+
+.rungs {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rung {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 8px 5px 4px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.18;
+  color: var(--ink-2);
+}
+
+.rung b {
+  font: italic 800 19px/1 var(--display);
+  text-align: right;
+}
+
+.rung-on {
+  background: var(--shade);
+  color: var(--ink);
+}
+
+/* With all that on the sheet, everything on it gives up a little on a short phone, or there wouldn't be a map. */
+@container phone (max-height: 680px) {
+  .sheet-ride:has(.gauge),
+  .sheet-pickup:has(.gauge) {
+    gap: 5px;
+    padding-top: 15px;
+  }
+  .gauge + .moves + .trip,
+  .gauge + .trip {
+    grid-template-rows: auto auto 10px;
+    padding-block: 5px 7px;
+  }
+}
+
+/* What there is to ask of them. */
+
+.moves {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+
+.move {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1px;
+  min-width: 0;
+  min-height: 50px;
+  padding: 5px 9px 6px;
+  border-radius: var(--round);
+  background: var(--card);
+  font-size: 14.5px;
+  line-height: 1.12;
+  color: var(--ink-2);
+  text-align: left;
+}
+
+.move strong {
+  font: italic 800 19px/1 var(--display);
+  color: var(--ink);
+}
+
+.move-costs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.move:active:not([aria-disabled='true']) {
+  background: var(--press);
+}
+
+.move:active:not([aria-disabled='true']) :is(strong, span) {
+  color: var(--on-press);
+}
+
+.move[aria-disabled='true'] {
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+}
+
+.move[aria-disabled='true'] strong {
+  opacity: 0.5;
+}
+
+/* The name of it says which meter. Side by side there isn't the room to say it twice. */
+.move .change-meter .picture {
+  display: none;
+}
+
+/* What it costs goes at the end of the line, when there's room for it there. */
+.choice-move {
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 12px;
+}
+
+.choice-move .choice-odds {
+  justify-content: end;
+}
+
+.choice-move .choice-says {
+  grid-column: 1 / -1;
+}
+
+/* Owing somebody. */
+
+.debt {
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+}
+
+.debt .portrait {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--round);
+}
+
+/* There's only one thing to press on a screen, and it isn't this. */
+.button-pay {
+  min-height: 44px;
+  padding: 4px 13px 6px;
+  background: var(--shade);
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.button-pay[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.debt-when {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+}
+
+.badge-debt span {
+  position: relative;
+}
+
+.badge-debt .portrait {
+  width: 38px;
+  height: 34px;
+  border-radius: var(--round);
+}
+
+.badge-debt b {
+  position: absolute;
+  right: -3px;
+  bottom: -5px;
+  padding: 0 4px 1px;
+  border-radius: 5px;
+  background: var(--flame-deep);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+/* Some of them can be felt through the seat. */
+.view-bursting > svg {
+  animation: bursting 0.18s linear infinite;
+}
+
+@keyframes bursting {
+  25% {
+    transform: translate(1.6px, -1.2px) scale(1.012);
+  }
+  50% {
+    transform: translate(-1.4px, 1.4px) scale(1.012);
+  }
+  75% {
+    transform: translate(1.2px, 1px) scale(1.012);
+  }
+}

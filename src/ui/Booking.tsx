@@ -6,6 +6,7 @@ import { driver } from '../content/drivers.ts';
 import { acceptChance, cooldownOf, highestBid, inUse, offerBy, priceOf, refreshCost } from '../game/booking.ts';
 import { COIN } from '../game/money.ts';
 import { outlookFor } from '../game/outlook.ts';
+import { formsAtFirst, leftAs } from '../game/powers.ts';
 import { hurryFor } from '../game/time.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
@@ -13,6 +14,7 @@ import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { MapStage } from './MapStage.tsx';
 import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Traits } from './parts.tsx';
+import { DebtBadges } from './Power.tsx';
 import { game } from './store.ts';
 
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
@@ -29,7 +31,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
       disabled={run.market.bid !== null && !pending}
       onClick={() => game.act({ type: 'select', key: offer.key })}
     >
-      <Ring id={d.id} share={pending ? 1 : offer.left / offer.stay} mood={offer.says ? 'bad' : 'calm'}>
+      <Ring id={d.id} share={pending ? 1 : offer.left / offer.stay} mood={offer.says ? 'bad' : 'calm'} forms={formsAtFirst(run, d.id).map(({ id }) => id)}>
         {selected && (
           <span className="face-picked">
             <Icon name="check" size={15} />
@@ -175,11 +177,12 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
   const chance = acceptChance(run, offer, amount);
   const waiting = bid?.key === offer.key;
   const gone = offer.patience <= 0;
+  const state = leftAs(run, d.id);
   return (
     <div className="panel">
       <div className="panel-traits">
         {d.traits.map((id) => (
-          <TraitLine key={id} id={id} />
+          <TraitLine key={id} id={id} now={state?.trait === id ? state : undefined} />
         ))}
         {run.known.includes(d.id) ? (
           <TraitLine id={d.hidden} hidden />
@@ -304,7 +307,9 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
     <>
       <MapStage run={run} selected={selected}>
         <TopBar run={run} onHome={game.home} />
-        <Conditions run={run} />
+        <Conditions run={run}>
+          <DebtBadges run={run} />
+        </Conditions>
         <Toast notice={run.notice} />
       </MapStage>
       <Sheet name="booking">

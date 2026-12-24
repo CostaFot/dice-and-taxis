@@ -3,9 +3,10 @@ import { MOVES } from '../content/powers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
 import { stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
+import { droppedBy } from '../game/run.ts';
 import { LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, ConditionId, DriverId, FormId, MoveId, Run, SceneId } from '../game/types.ts';
+import type { ActiveEncounter, Band, ConditionId, DriverId, FormId, JourneyResult, MoveId, Run, SceneId } from '../game/types.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
@@ -219,6 +220,12 @@ function drivingCues(was: Run, run: Run): Cue[] {
 
 const newsFor = (run: Run): Cue[] => run.conditions.filter(({ since }) => since === run.index).map(({ id }) => ({ then: 0.1, news: id }));
 
+/** What they say on the way out, for the ones who say anything. */
+function farewellCues(result: JourneyResult): Cue[] {
+  const { id, farewell } = droppedBy(result) ?? {};
+  return id && farewell ? [{ then: 0.2, who: id, says: farewell }] : [];
+}
+
 function resultCues(was: Run, run: Run): Cue[] {
   const result = run.results.at(-1);
   if (!result) return [];
@@ -226,8 +233,9 @@ function resultCues(was: Run, run: Run): Cue[] {
   for (let n = 0; n < result.stars; n++) cues.push({ at: STARS.first + STARS.gap * n, play: 'star', n });
   cues.push(...moneyCues(was, run, PAID));
   // What they'd been hiding all day.
-  if (result.onTime) return result.learned ? [...cues, { at: LEARNED, play: 'drama' }] : cues;
-  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' });
+  if (result.learned) cues.push({ at: LEARNED, play: 'drama' });
+  if (result.onTime) return [...cues, ...farewellCues(result)];
+  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' }, ...farewellCues(result));
   else if (result.missed === 'broke') cues.push({ then: 0.2, play: 'coin' }, { then: -0.4, play: 'violin' });
   else cues.push({ then: 0.25, play: 'crickets' }, { then: -0.9, play: 'cough' });
   return cues;

@@ -1533,6 +1533,12 @@ strong {
   --words: calc(392px + var(--tip));
 }
 
+/* Somebody who can put it right has something to say when it's gone wrong. */
+.view-more,
+.view-more + .sheet-encounter {
+  --tip: 32px;
+}
+
 /* So has the first one anybody ever gets. */
 .view-first,
 .view-first + .sheet-encounter {
@@ -2000,6 +2006,24 @@ strong {
 .highlight .change {
   margin-right: 4px;
   font-weight: 700;
+}
+
+/* The last thing they say, on their way back to the car. */
+.farewell {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 8px;
+}
+
+.farewell .portrait {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--round);
+}
+
+.farewell .speech {
+  border-bottom-left-radius: 0;
 }
 
 .review {

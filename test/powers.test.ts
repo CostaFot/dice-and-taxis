@@ -277,7 +277,7 @@ describe('changing shape', () => {
     move('mobility', { at: ['start', 'road'], form: 'mobility', also: true, meter: -1, late: { meter: -2, from: 3 } });
     move('defence', { at: ['start', 'road'], form: 'berserker', also: true, meter: -1, late: { meter: -2, from: 2 } });
     form('berserker');
-    give({ meter: { ...METER, start: 3 }, moves: ['mobility', 'defence'], asks: 'Which?' });
+    give({ meter: { ...METER, start: 3 }, moves: ['mobility', 'defence'], asks: { question: 'Which?', small: '' } });
     const run = called('steve');
     const ride = rideOf(run);
     expect(run.phase).toBe('pickup');

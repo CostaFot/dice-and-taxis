@@ -597,7 +597,12 @@ function again(run: Run, ride: Ride, active: ActiveEncounter): void {
 export function makeMove(run: Run, id: MoveId): void {
   const { ride, encounter: active } = run;
   const { move, why } = movesNow(run).find((offer) => offer.move.id === id) ?? {};
-  if (!ride || !move || why) return;
+  if (!ride || !move) return;
+  if (why) {
+    notify(run, `That’s ƒ${move.price}. You’ve got ƒ${run.money}.`, 'bad');
+    return;
+  }
+  run.notice = null;
   const says = useMove(run, ride, move);
   if (!active) {
     ride.says = says;

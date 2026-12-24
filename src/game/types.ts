@@ -415,6 +415,8 @@ export interface Form extends Effects {
   trait: TraitId;
   /** Added to the meter at every stop while they're in it. */
   meter?: number;
+  /** The whole car can feel it. */
+  shakes?: boolean;
 }
 
 /** Something about a driver that goes up and down, in plain sight. */
@@ -503,8 +505,10 @@ export interface Power {
   /** What they set off as, for anyone who can be told. */
   form?: FormId;
   moves: readonly MoveId[];
-  /** Won't set off until the player's picked one. The clock waits. */
-  asks?: string;
+  /** The question to answer before they'll set off. The clock waits. */
+  asks?: { question: string; small: string };
+  /** What asking them for something is called, in two words or so. */
+  verb?: string;
 }
 
 /** What it's like to owe somebody. It follows the player into other people's cars. */
@@ -515,7 +519,7 @@ export interface Owing extends Effects {
   first: number;
   more: number;
   most: number;
-  /** What it does until it's settled. */
+  /** What it does until it's settled. `{n}` is how many times over. */
   does: string;
 }
 

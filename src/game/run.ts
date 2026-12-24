@@ -26,6 +26,7 @@ import type {
   Condition,
   ConditionId,
   DistrictId,
+  Driver,
   Ending,
   Highlight,
   Journey,
@@ -355,6 +356,12 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
   run.phase = 'results';
 }
 
+/** Whoever got you there in the end, if anybody did. */
+export function droppedBy({ arrivedAt, drivers }: JourneyResult): Driver | null {
+  const last = drivers.at(-1);
+  return arrivedAt !== null && last ? driver(last) : null;
+}
+
 /** The end of the day. Whoever's owed gets what there is. */
 function collectDebts(run: Run): void {
   for (const { to, amount } of run.debts ?? []) pay(run, OWING[to]?.name ?? 'A debt', -amount);
@@ -375,6 +382,7 @@ export function moveOn(run: Run): void {
   }
   const last = appointment(run.journey.appointment);
   run.index += 1;
+  run.notice = null;
   run.conditions = nextConditions(run, false);
   beginJourney(run, run.journey.to, last.place);
 }

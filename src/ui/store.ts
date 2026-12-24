@@ -198,6 +198,7 @@ let carry = 0;
 const live = ({ screen, run }: State): boolean =>
   screen === 'day' &&
   run !== null &&
+  !run.ride?.asking &&
   (run.phase === 'booking' || run.phase === 'pickup' || run.phase === 'ride' || (run.phase === 'encounter' && (run.encounter?.timer ?? 0) > 0));
 
 function frame(now: number): void {
