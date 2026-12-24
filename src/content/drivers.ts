@@ -477,7 +477,7 @@ export const DRIVERS: readonly Driver[] = [
     review: { good: 'Delicious company.', bad: 'Thin-blooded.' },
   },
   // From here on they only work in the one city.
-  // Times everything, herself included. Being late is the one thing she's never found funny. Kind, by appointment.
+  // Time's an old colleague of hers who keeps letting her down. She's never cross with you. It's never your fault.
   {
     id: 'brenda',
     city: 'normal',
@@ -495,8 +495,8 @@ export const DRIVERS: readonly Driver[] = [
     car: '#2F62B5',
     dice: '#F4F7FF',
     quote: 'We are now eleven seconds behind schedule.',
-    accept: ['Agreed, at fourteen minutes past. In you get.', 'Accepted. Doors close in four seconds. Three.'],
-    reject: ['No. And you’ve used nine seconds asking.', 'That isn’t a fare. That’s a delay.'],
+    accept: ['Done. We started four seconds ago. In you get.', 'Doors close in four seconds. Three.'],
+    reject: ['No. And you’ve used nine seconds asking.', 'For that I can take you as far as twenty past.'],
     leave: 'Brenda left on time. You weren’t in it.',
     idle: [
       'I have accounted for traffic. I have not accounted for you.',
@@ -505,19 +505,19 @@ export const DRIVERS: readonly Driver[] = [
       'I was early for my sister’s wedding. So was she. We had a lovely hour.',
     ],
     says: {
-      default: 'This isn’t in the plan. It’s in the appendix.',
-      traffic: 'I know this queue. It’s usually shorter on a Thursday.',
+      default: 'I’ve stopped the watch. It makes no difference. It never does.',
+      traffic: 'I’ve timed this queue. It does better on a Thursday.',
       route: 'Left, in nine seconds. I’ll do the rest in my head.',
       conversation: 'Please finish your sentence before the next junction.',
       errand: 'An unscheduled stop. I’ll need a moment. I haven’t got a moment.',
     },
-    good: ['On time. I’ll allow myself a nod.', 'Four seconds up. Don’t spend them.'],
+    good: ['Look at that. Time and I are speaking again.', 'Four seconds up. Don’t spend them.'],
     bad: ['I’m not cross. I’m disappointed in time.', 'That was down for next week.'],
     cancelReason: 'You were eleven seconds late',
     cancelNews: 'Passenger eleven seconds late',
-    review: { good: 'Punctual. No further notes.', bad: 'Dawdled getting out.' },
+    review: { good: 'Out of the car in two seconds. Beautiful.', bad: 'Dawdled getting out.' },
   },
-  // Everybody's friend, whatever they say. He's never quite in the car, and he'd never not ring his mum back.
+  // Knows everybody, and they all say they've never met him. He's only ever half in the car.
   {
     id: 'gary',
     city: 'normal',
@@ -536,7 +536,7 @@ export const DRIVERS: readonly Driver[] = [
     dice: '#FF6B4A',
     quote: 'One second, I’m on the other phone.',
     accept: ['Yeah, go on. No, not you, Dave. Well, you as well.', 'Done. I’ve told the group. They’re pleased for you.'],
-    reject: ['Not for that. My cousin says not for that.', 'I’ll put you on hold. No, actually, that’s a no.'],
+    reject: ['I put it to the group. Four thumbs down, and a horse.', 'I’ll put you on hold. No, actually, that’s a no.'],
     leave: 'Gary’s gone to see somebody who says they’ve never met him.',
     idle: [
       'You’re on speaker. Say hello to the group.',
@@ -552,7 +552,7 @@ export const DRIVERS: readonly Driver[] = [
       errand: 'Two minutes. I’m just dropping off a charger.',
       conversation: 'Two seconds. Three. He goes on a bit.',
     },
-    good: ['What did I tell you? I know a bloke.', 'I’m sending that to the group.'],
+    good: ['That’ll be Lee’s doing. He’ll say it wasn’t.', 'I’m sending that to the group.'],
     bad: ['That’s not what the voice note said.', 'I’ve got to take this. You carry on.'],
     cancelReason: 'Took another call, and drove to that',
     cancelNews: 'Driver takes other call, goes there',

@@ -196,8 +196,8 @@ const list: Trait[] = [
   },
   {
     id: 'connected',
-    name: 'Knows everyone',
-    blurb: 'Adds 2 to rolls about traffic or making money. Everybody’s got something for him.',
+    name: 'Knows a bloke',
+    blurb: 'Adds 2 to rolls about traffic or making money. The bloke always says they’ve never met.',
     weights: { opportunity: 2 },
     mods: { traffic: 2, opportunity: 2 },
   },

@@ -47,6 +47,8 @@ drivers think of each other.
 | Kev and Rex Rocket | Kev would like his nan to hear about it. Rex would like everybody to |
 | DJ Handbrake, Miss Behave and Rex Rocket | Handbrake hopes there's a crowd. Miss Behave knows there is. Rex can hear one |
 | Gloria and The Influencer | She's pointing it at somebody else |
+| Ms Tanaka and Brenda Stopwatch | Ms Tanaka expects you to keep to time. Brenda expects time to keep to her |
+| Stavros and Gary Two Phones | Everybody Stavros knows is pleased to see him. Everybody Gary knows says they've never met |
 | Ms Tanaka and The Examiner | Ms Tanaka minds what time it is. The Examiner minds how you're sitting |
 | Tiny and Big Teddy | Tiny cries. Teddy's got a blanket |
 | Dr Voss and Mr Mortimer | She's in a hurry, and he's never been in one |
@@ -631,6 +633,47 @@ audience is never going to know.
   is. It doesn't see anything odd in that.
 - **Not settled:** whether he's any good.
 
+## Locals
+
+Two for each city, and they never drive in another one. They're from Costa's note on city stages, which came with
+three lines each, and those stay as they are.
+
+### Brenda Stopwatch
+
+*Discworld.* Normal City. She's worked with time for years, and it still lets her down.
+
+- **In the data:** `brenda` · Runs to a timetable · hiding Has allowed for this.
+- **Sounds:** calm and exact, in seconds. It's how you'd talk about a colleague you've stopped covering for.
+- **Notices:** how long things take. It's never about how long you take. She'd counted on that.
+- **Takes seriously:** being early. She thinks that it's a nice thing to do for somebody.
+- **Laughs at:** time, and only behind its back. Never at you for being late.
+- **Pleased:** “Look at that. Time and I are speaking again.”
+- **When it goes wrong:** “I'm not cross. I'm disappointed in time.”
+- **Caught out:** she can't be. There's a laminated card for it.
+- **Means it:** she's given you a few of her own seconds. “Four seconds up. Don't spend them.”
+- **People:** her mother, and a sister. They were both early for the wedding, and had a lovely hour.
+- **Music:** a tune running against a stopwatch. It drops behind, hurries, and lands on the last tick exactly,
+  every time, a little out of breath.
+- **Not settled:** what time did.
+
+### Gary Two Phones
+
+*The Office (UK).* Normal City. He knows everybody, and they've all told him that he doesn't.
+
+- **In the data:** `gary` · Knows a bloke · hiding On the other phone.
+- **Sounds:** friendly, quick, and halfway through a sentence to somebody else.
+- **Notices:** his phones. The road's more of a third thing.
+- **Gets wrong:** how the group feels about him. It's never crossed his mind.
+- **Laughs at:** voice notes, and he sends more of them than anybody. Never at Lee.
+- **Pleased:** “I'm sending that to the group.”
+- **When it goes wrong:** “That's not what the voice note said.”
+- **Caught out:** “I've got to take this. You carry on.”
+- **Means it:** he puts one of them down. It's only happened for his mum.
+- **People:** Lee, who says that they've never met. Dave, who's on the line. A cousin with a shortcut. The
+  group, and somebody in it who only ever sends a horse.
+- **Music:** two cheerful tunes, one in each hand. Neither of them gets to the end, because the other one rings.
+- **Not settled:** what's on the group, and what the horse means.
+
 ## Legends
 
 ### Zip
@@ -927,11 +970,11 @@ They're meant to be as different as the drivers are, and not all of them are tun
 | --- | --- |
 | A proper tune | Doris, Steve, Mr Vesper, Don Vito, Mr Mortimer, Singh |
 | Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep |
-| One small thing, again and again | Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst |
+| One small thing, again and again | Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst |
 | Too big for a taxi | Miss Behave, Pablo, Xandria, Rex Rocket, Hexa, Lady Overdrive |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit |
 | Goes one way and won't be told | Ms Tanaka, Kenji, Maximus, Momentum Bird |
-| More than one voice | DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
+| More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie |
 | Something isn't right | Norman, Auntie Cassandra, The Blur, Voltage, Madoria, Pompom |
 
