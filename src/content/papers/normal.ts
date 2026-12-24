@@ -550,8 +550,8 @@ const COVERS: Covers = {
     ['Mr Normal offers an opinion', 'The briefcase is evidence, he said, speaking as a taxi driver. One so rarely hears from experts.'],
   ],
   'Missing lunch found safe': [
-    ['Found! The lunch lost since Thursday!', 'Barry Crumb looked EVERYWHERE. It was on his own BACK SEAT. It was still WARM. We have QUESTIONS.'],
-    ['Mr Crumb reunited with lunch', 'It had been missing since Thursday, and he was so happy that he halved the fare. One is not made of stone.'],
+    ['Found! The lunch lost since Sunday!', 'Barry Crumb looked EVERYWHERE. It was on his own BACK SEAT. It was still WARM. We have QUESTIONS.'],
+    ['Mr Crumb reunited with lunch', 'It had been missing since Sunday, and he was so happy that he halved the fare. One is not made of stone.'],
   ],
   'Lost kidney was on back seat': [
     ['Who leaves a kidney in a cab?', 'Dr Lena Voss had looked EVERYWHERE for it. It’s got an OWNER, that! Check under the SEATS, people!'],
@@ -1211,9 +1211,9 @@ const COVERS: Covers = {
   ],
 
   /* A map in the road */
-  'Gangs agree to agree on Thursday': [
-    ['City’s fate to be decided Thursday!', 'Two gangs are sharing it OUT. On a MAP. In the ROAD. They’ll decide on THURSDAY. Who’s asking US? NOBODY!'],
-    ['No decision about the city till Thursday', 'Two gangs looked at a map for a long time, and then put it off. They would do very well on a committee.'],
+  'Gangs agree to agree on Monday': [
+    ['City’s fate to be decided Monday!', 'Two gangs are sharing it OUT. On a MAP. In the ROAD. They’ll decide on MONDAY. Who’s asking US? NOBODY!'],
+    ['No decision about the city till Monday', 'Two gangs looked at a map for a long time, and then put it off. They would do very well on a committee.'],
   ],
   'Gang border goes through mum’s kitchen': [
     ['Passenger cuts mum’s kitchen in half!', 'One LINE on a MAP and it went through BOTH gangs’ mums’ KITCHENS! They had to ring HOME! Who gets the KETTLE?'],

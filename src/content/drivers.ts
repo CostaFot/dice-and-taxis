@@ -223,7 +223,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['I’ll crop that out.', 'Nobody saw. I checked.'],
     cancelReason: 'Someone from television bought a melon',
     cancelNews: 'TV person buys melon',
-    review: { good: 'Good bones. Not famous, though.', bad: 'Blinked in every single one.' },
+    review: { good: 'Gets out of a car like a star. Isn’t one.', bad: 'Blinked in every single one.' },
   },
   {
     id: 'handbrake',
@@ -332,7 +332,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['I’m not crying. It’s sweat, from my eyes.', 'I feel awful. Take some money.'],
     cancelReason: 'Saw a small dog, needed a minute',
     cancelNews: 'Small dog stops taxi',
-    review: { good: 'Kind eyes. Fragile hands.', bad: 'Flinches.' },
+    review: { good: 'Didn’t flinch. There’ll be a poem.', bad: 'Flinches.' },
   },
   {
     id: 'voss',

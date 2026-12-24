@@ -139,7 +139,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'steve-norman', category: 'opinion', segments: say`${'norman'} thinks he’s followed. I’d know. I’m right behind him.` },
     { id: 'steve-doris', category: 'reputation', segments: say`${'doris'} makes lovely tea. Never leaves a fingerprint on the cup.` },
     { id: 'steve-vesper', category: 'rumour', segments: say`I looked ${'vesper'} up, socially. His file’s on parchment.` },
-    { id: 'steve-handbrake', category: 'personal_revelation', segments: say`${'handbrake'} told me a joke last week. I laughed on Thursday.` },
+    { id: 'steve-handbrake', category: 'personal_revelation', segments: say`${'handbrake'} told me a joke last week. I laughed on Wednesday.` },
     { id: 'steve-cabby', category: 'shared_history', segments: say`${'cabby'} asked me what people do at weekends. I said I’d ask one.` },
     { id: 'steve-bernadette', category: 'personal_revelation', segments: say`${'bernadette'} said hello. I told her I was innocent.` },
     { id: 'steve-gloria', category: 'shared_history', segments: say`I keep meeting ${'gloria'} in the same hedge. It’s a popular hedge.` },
