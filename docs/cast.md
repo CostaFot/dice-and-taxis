@@ -1480,13 +1480,14 @@ out. The joke's that she's excellent and there's one of you, and never that she 
 anybody expected.
 
 - **In the data:** `una` · Good listener · Scenic route · hiding The sunglasses.
-- **Sounds:** one plain thought at a time, with nothing shortened. She says “I do not”, and never “I don't”. It's
-  quiet, a bit sad and very dry, and she doesn't explain it.
+- **Sounds:** one plain thought, and then something small and exact that spoils it. She says both just as calmly.
+  Nothing's shortened, so it's “I do not”, and never “I don't”. It's quiet, a bit sad and very dry, and she doesn't
+  explain it.
 - **Notices:** people who are waiting.
 - **Gets wrong:** nothing, really. She's asking a better question than the one that you asked.
 - **Takes seriously:** listening, windows, and the last stop on a bus.
 - **Laughs at:** herself, so drily that you could miss it. Never at anybody who's lonely.
-- **Pleased:** “We made it. That is something.”
+- **Pleased:** “We made it. That is something. I am not sure what.”
 - **When it goes wrong:** “That was unnecessarily complicated.”
 - **Caught out:** “Somebody has noticed us. It is a strange feeling.”
 - **Means it:** “I hope someone is waiting for you.”
