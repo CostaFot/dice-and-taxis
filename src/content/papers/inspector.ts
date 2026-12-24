@@ -14,15 +14,15 @@ export const NORMAL_INSPECTIONS: Covers = {
   ],
   'Man reads form to passenger': [
     ['Passenger read to! In the STREET!', 'There’s a form for not having the FORM. He read ALL of it. He did the NOTES. Who wrote it? Is there a SEQUEL?'],
-    ['A reading is given at the roadside', 'It was a form, performed in full, with the notes. One has paid for worse, and there was no interval there either.'],
+    ['A form is read aloud at the roadside', 'It was performed in full, with the notes. One has paid for worse, and there was no interval there either.'],
   ],
   'Inspector fines himself, pays witness': [
     ['Inspector nicks himself! About TIME!', 'His OWN permit ran out in 1908! Nobody NOTICED! He’s paid the fine. He’s paid the witness. Who’s paying US?'],
-    ['An official behaves rather well', 'He found that his own permit had run out, and fined himself in front of a witness. Then he tipped. One would have him to lunch.'],
+    ['An inspector fines himself, and tips', 'He found that his own permit had run out, and fined himself in front of a witness. Then he tipped. One would have him to lunch.'],
   ],
   'Inspector approves taxi by mistake': [
     ['Wrong stamp! Taxi APPROVED!', 'He meant NO. He stamped YES. It’s OFFICIAL now! One slip, and there’s a TAXI on the road! Where does it END?'],
-    ['The wrong stamp, and such good manners about it', 'A taxi was approved in error, and the inspector cleared the road for it. One never saw a mistake so well dressed.'],
+    ['A taxi is approved by mistake, and beautifully', 'A taxi was approved in error, and the inspector cleared the road for it. One never saw a mistake so well dressed.'],
   ],
 };
 
@@ -30,11 +30,11 @@ export const NORMAL_INSPECTIONS: Covers = {
 export const FUTURE_INSPECTIONS: Covers = {
   'Vending machine asked for its papers': [
     ['Vending machine selected for random inspection', 'It had been serving without papers. A taxi that was also selected has chosen to be inspected another time.'],
-    ['they let the taxi go. why?', 'The office stopped to question a vending machine, and the taxi got away. Ask what the machine [saw]. It only sees hands.'],
+    ['the inspector let that taxi go. why?', 'The office stopped to question a vending machine, and the taxi got away. Ask what the machine [saw]. It only sees hands.'],
   ],
   'Passenger given very long number': [
     ['Passenger receives extended queueing number', 'It is the longest we have issued. The queue is served from the other end, so everybody has something to look forward to.'],
-    ['a number that long isn’t for counting', 'They gave it to a passenger, and started from the other end. Read it backwards. It’s a phone number. [Nobody] picks up.'],
+    ['that queue number’s too long for a queue', 'They gave it to a passenger, and started from the other end. Read it backwards. It’s a phone number. [Nobody] picks up.'],
   ],
   'Passenger doesn’t match taxi': [
     ['Passenger and taxi confirmed as separate items', 'Both were scanned, and the results have now been agreed. We apologise to the taxi for any comparison.'],
@@ -46,7 +46,7 @@ export const FUTURE_INSPECTIONS: Covers = {
   ],
   'Office gives passenger time back': [
     ['Passenger receives refund, in minutes', 'The time was returned in good condition, and traffic was held while it was put back. It is not usually returnable.'],
-    ['so they do keep the time', 'An office gave a passenger their minutes back. They were in a drawer. Everybody’s missing some. Now we know whose [desk].'],
+    ['an office gave somebody’s time back. so it had it', 'The minutes were in a drawer, with a name on. Everybody’s missing some. Now we know whose [desk] they’re in.'],
   ],
 };
 
