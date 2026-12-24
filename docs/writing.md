@@ -100,6 +100,8 @@ means and never about what happened. If two of them could have written it, it ne
 | Null Signal | Patch Null | Small letters in the headline, short sentences, and it's no accident. They're suspicious of the thing next to the thing |
 | The Bent Quill | Marnie Thistle | Explains what everybody knows, carefully and wrong. Never sarcastic, never mean, and often left with a question |
 | The Royal Chronicle | Barnaby Scribble | “We”. It was done properly once, with a trumpet. He gives the year |
+| The Drowned Herald | Cordelia Dredge | “We”. Whoever's under the harbour is about to get up, and has been for thirty years. She's never frightened. She's looking forward to having them round, and she's thought about where they'd sit |
+| The Rational Observer | Leonard Plinth | “We”. There's an ordinary reason for everything, and it's usually the pipes. It's always harder to believe than what happened. He's patient about it |
 
 These go for all of them, and for any paper that comes later. Costa's brother found the first lot clunky (issue 13),
 and each of these is a reason why.
