@@ -5,7 +5,8 @@ import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { PERK_GROUPS, PERK_LIST } from '../src/content/perks.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { traitIdsOf } from '../src/game/familiar.ts';
-import { fill, remark } from '../src/game/ride.ts';
+import { remarks } from '../src/game/remark.ts';
+import { fill } from '../src/game/ride.ts';
 import type { Encounter, TraitId } from '../src/game/types.ts';
 import { outcomesOf } from './helpers.ts';
 
@@ -25,8 +26,8 @@ describe('the cast', () => {
       for (const [id, line] of Object.entries(driver.saysAt ?? {})) {
         const item = ENCOUNTERS.find((each) => each.id === id);
         expect(item && !item.not?.includes(driver.id) && (!item.onlyTrait || traitIdsOf(driver).includes(item.onlyTrait)), `${driver.name}, ${id}`).toBe(true);
-        expect(Object.values(driver.says), line).not.toContain(line);
-        expect(remark(driver, item as Encounter)).toBe(line);
+        expect(Object.values(driver.says).flat(), line).not.toContain(line);
+        expect(remarks(driver, item as Encounter)[0]).toEqual([line]);
       }
     }
   });

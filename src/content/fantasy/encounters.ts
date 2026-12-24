@@ -185,7 +185,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'You’ve said it a third way. They’ve stopped fighting. They’re coming over together.', news: 'Third way to say “hex” found', minutes: 10 },
-      rough: { text: 'You got it right. That’s the trouble with getting it right. You’re in a wheelbarrow.', news: 'Taxi now wheelbarrow', minutes: 7 },
+      rough: { text: 'You say it right, so the wizard who says it wrong turns the taxi into a wheelbarrow. You’re still in it.', news: 'Taxi now wheelbarrow', minutes: 7 },
       fine: { text: 'You cough at the important bit. They both nod.', news: 'Cough settles nothing, pleases both', minutes: 1 },
       brilliant: { text: 'They both say that’s what they said. The war’s over. Somebody goes to tell the street.', news: 'War over, street to be told', minutes: -6 },
     },
@@ -262,7 +262,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'amateurDj',
         good: true,
-        outcome: { text: 'DJ Handbrake’s louder than both of them. They agree about something, for the first time since the wall went up.', news: 'Guilds agree about noise', minutes: -5 },
+        outcome: { text: 'DJ Handbrake’s louder than both guilds. They agree about something, for the first time since the city wall went up.', news: 'Guilds agree about noise', minutes: -5 },
       },
       {
         trait: 'formation',
@@ -755,7 +755,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'knightErrant',
         good: true,
-        outcome: { text: 'Sir Pouncealot says something in its ear, and undoes the straps. It’s gone to see Gladys. He pushes the cart himself.', news: 'Knight pushes cart himself', minutes: -3 },
+        outcome: { text: 'Sir Pouncealot whispers to the horse, and undoes its straps. It’s gone to see his own horse, Gladys. He pushes the cart himself.', news: 'Knight pushes cart himself', minutes: -3 },
       },
     ],
   },

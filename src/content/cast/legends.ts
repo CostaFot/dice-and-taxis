@@ -29,7 +29,12 @@ export const LEGENDS: readonly Driver[] = [
       'Ooh, shiny. No. Focus. Ooh.',
     ],
     says: {
-      default: 'Is this going to take long? Is it? Is it?',
+      default: [
+        'Is this going to take long? Is it? Is it?',
+        'Quick version! Just the quick version!',
+        'I’m waiting. Look, this is me waiting. I hate it.',
+        'Can we do this while we’re moving?',
+      ],
       traffic: 'Traffic? I thought you said tragic.',
       opportunity: 'Shiny shiny shiny shiny.',
       police: 'They want me to stop? What, all the way?',
@@ -68,7 +73,12 @@ export const LEGENDS: readonly Driver[] = [
       'Nobody warned me the armour would get this hot. Nobody dared.',
     ],
     says: {
-      default: 'At last. A worthy foe.',
+      default: [
+        'At last. A worthy foe.',
+        'Bring me my axe. No, the everyday axe.',
+        'Nobody lay a finger on it until I’ve made a speech.',
+        'Sound the horn! Not that one. The one from the goat.',
+      ],
       mechanical: 'By the gods, that was a pothole!',
       conflict: 'Stand behind me. Further. I need room for the shouting.',
       animal: 'I could ride that.',
@@ -106,7 +116,12 @@ export const LEGENDS: readonly Driver[] = [
       'We’ll camp at the next petrol station. I’ll dig the ditch.',
     ],
     says: {
-      default: 'Shields up! Use the sun visor.',
+      default: [
+        'Shields up! Use the sun visor.',
+        'Halt! Left foot first. We’re in a car. Halt anyway.',
+        'I’ll send a scout. You’re the scout. Wind the window down.',
+        'Rome had these. We built a road over them.',
+      ],
       traffic: 'Hold formation! There is a scooter approaching!',
       conflict: 'Hold the line. The line is you.',
       route: 'The way is straight. There’s a house on it. For now.',
@@ -149,7 +164,12 @@ export const LEGENDS: readonly Driver[] = [
       'Have we met? Good. Act surprised.',
     ],
     says: {
-      default: 'Ah, yes. This bit.',
+      default: [
+        'Ah, yes. This bit.',
+        'I remember this. I was standing over there, waving.',
+        'In my time, this is a museum.',
+        'This one’s in the history books. Sit up straight.',
+      ],
       traffic: 'This traffic jam was much worse yesterday.',
       route: 'It’s left. It was left. It’s going to be a lake.',
       conversation: 'I know what you’re about to say. Say it anyway.',
@@ -187,7 +207,12 @@ export const LEGENDS: readonly Driver[] = [
       'See that lamp post? I’ve lapped it.',
     ],
     says: {
-      default: 'I don’t drive recklessly. I drive competitively.',
+      default: [
+        'I don’t drive recklessly. I drive competitively.',
+        'And there’s drama on the track! What can Rocket do?',
+        'Is this on television? Act as if it is.',
+        'And the crowd’s on its feet! Sit down, please. Belt on.',
+      ],
       crowd: 'My public! Both of them!',
       mechanical: 'Pit stop! Where’s my pit crew? Oh. It’s you.',
       route: 'Narrow. I don’t like narrow. There’s no room to wave.',
@@ -225,7 +250,13 @@ export const LEGENDS: readonly Driver[] = [
       'Everything’s so slow. That pigeon’s been landing since breakfast.',
     ],
     says: {
-      default: 'I’ll sort it out. I’ve sorted it out. No, wait.',
+      default: [
+        'I’ll sort it out. I’ve sorted it out. No, wait.',
+        'I saw this coming an hour ago. I should’ve said.',
+        'Is this still going on? I’ve been to the shops.',
+        'I’ve had three ideas. I’ve tried two of them. Sorry.',
+        'You’re about to notice something. There. That.',
+      ],
       conflict: 'He’s still on the first word. Shall we just go?',
       medical: 'I’ve run to the hospital and back. It’s open.',
       crowd: 'I’ve shaken all their hands. Did you see? No.',
@@ -262,7 +293,12 @@ export const LEGENDS: readonly Driver[] = [
       'I set off in March.',
     ],
     says: {
-      default: 'Can’t stop. They’ll have to shout it as we go by.',
+      default: [
+        'Can’t stop. They’ll have to shout it as we go by.',
+        'It’s in front of us. That’s the only place things are.',
+        'I’ll think about it once we’re past it.',
+        'Everything’s a door if you don’t stop.',
+      ],
       route: 'You wanted a scenic route? Too late.',
       traffic: 'They’ll move. Everything moves.',
       police: 'Are they chasing us? Good. It’s good for them.',
@@ -300,7 +336,13 @@ export const LEGENDS: readonly Driver[] = [
       'I sleep until the little light goes green.',
     ],
     says: {
-      default: 'Nobody move. Is anybody tingling?',
+      default: [
+        'Nobody move. Is anybody tingling?',
+        'Ooh. I wonder what happens if I plug it in.',
+        'Stand back. Or stand closer, and hold this wire.',
+        'I’ve had an idea. The lights went dim, so it’s a big one.',
+        'I’m insulated. Are you insulated? We’ll find out.',
+      ],
       mechanical: 'It’s meant to hum. It’s not meant to know the words.',
       police: 'Don’t lean on the car, officer. Officer. Never mind.',
       animal: 'Nobody touch the bumper. Oh. Somebody’s touched the bumper.',
@@ -338,7 +380,12 @@ export const LEGENDS: readonly Driver[] = [
       'There’s gel in these trainers. It’s the best secret I was ever told.',
     ],
     says: {
-      default: 'My knees are slow. Everything else is not.',
+      default: [
+        'My knees are slow. Everything else is not.',
+        'Say nothing. I’ve already been round the back of it.',
+        'I heard this coming. I hear everything. It’s tiring.',
+        'A shadow never worries. A shadow does need a cushion.',
+      ],
       crowd: 'We’ll go through them like a draught.',
       police: 'There’s nobody in this car. Breathe out.',
       mechanical: 'I can get down there and look. It’s getting up that takes the training.',

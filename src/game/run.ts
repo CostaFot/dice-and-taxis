@@ -12,6 +12,7 @@ import { type City, cityOf, cityWith, findRoute, nodeAt, routeLength, spotOn, st
 import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
 import { forBeingEarly } from './perks.ts';
+import { isRemark } from './remark.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
 import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, streetsRound, troubleOf, wayInto } from './trouble.ts';
 import {
@@ -298,7 +299,7 @@ function planJourney(run: Run, { id }: Appointment, { from, to }: Trip, fromName
 }
 
 /** Something a driver told them, and not an encounter. */
-const wasSaid = (id: string): boolean => Boolean(gossipBy(id) ?? chatBy(id));
+const wasSaid = (id: string): boolean => isRemark(id) || Boolean(gossipBy(id) ?? chatBy(id));
 
 /** Journeys left for something that's been told to last all day. */
 const ALL_DAY = 99;

@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.19.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Drivers don’t say the same thing twice on one ride any more. Most of them hadn’t noticed they did.', ticket: 'COS-617' },
+      { says: 'A few more lines that took two readings now take one: suitcases, wheelbarrows, a hamster and a door.', ticket: 'COS-603', issue: 29 },
+    ],
+  },
+  {
     version: '0.19.0',
     date: '2026-12-24',
     changes: [

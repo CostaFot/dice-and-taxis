@@ -1335,7 +1335,7 @@ const list: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'There’s a man in it. He asks if this is Lisbon. You have to tell him.', news: 'Man in suitcase isn’t in Lisbon', minutes: 10 },
       rough: { text: 'The owner chases you round it. You both go round for some time.', news: 'Owner chases own suitcase', minutes: 6 },
-      fine: { text: 'Eleven hotel towels, and the money he saved on towels.', news: 'Eleven hotel towels found', money: 20, label: 'Lost luggage' },
+      fine: { text: 'The case has eleven hotel towels in it, and the money its owner saved by not buying any.', news: 'Eleven hotel towels found', money: 20, label: 'Lost luggage' },
       brilliant: { text: 'It’s somebody’s holiday money. It’s having a nicer time with you.', news: 'Holiday money having nice time', money: 35, label: 'Lost luggage' },
     },
   },

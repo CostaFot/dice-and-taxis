@@ -752,6 +752,9 @@ export interface Pronouns {
   their: string;
 }
 
+/** One line, or a few to choose from. */
+export type Lines = string | readonly string[];
+
 export interface Driver {
   id: DriverId;
   /** The only one they work in. */
@@ -786,8 +789,11 @@ export interface Driver {
   reject: readonly string[];
   leave: string;
   idle: readonly string[];
-  /** What they say when an encounter with this tag starts. */
-  says: Partial<Record<Tag, string>> & { default: string };
+  /**
+   * What they say when an encounter with this tag starts. Nobody says the same thing twice on a ride unless they've run
+   * out, and `default` is what they fall back on, so it wants four at least.
+   */
+  says: Partial<Record<Tag, Lines>> & { default: Lines };
   /** The same at one encounter in particular, by its id, when the line for its tag wouldn't make sense there. */
   saysAt?: Readonly<Record<string, string>>;
   good: readonly string[];
@@ -1368,6 +1374,8 @@ export interface Ride {
   saved: boolean;
   mood: 'calm' | 'good' | 'bad';
   says: string;
+  /** What they've said at the stops on this ride, latest last. */
+  said?: string[];
   /** Which line of gossip that is, if it's one. */
   gossip?: string;
   /** What they've said to the player on this ride, if it's one of those. Nobody does both. */

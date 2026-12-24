@@ -18,7 +18,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'questionableVehicle',
     name: 'Questionable vehicle',
-    blurb: 'Bits fall off. He tapes them. Adds 3.',
+    blurb: 'Bits fall off. Adds 3 to taping them.',
     weights: { mechanical: 3 },
     mods: { mechanical: 3 },
   },
@@ -46,7 +46,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'unofficialShortcut',
     name: 'Unofficial shortcut',
-    blurb: 'Knows ways through kitchens. Adds 4.',
+    blurb: 'Adds 4 to finding the way, by kitchen.',
     mods: { route: 4 },
   },
 
@@ -55,7 +55,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'impatient',
     name: 'Impatient',
-    blurb: 'Takes 2 off when you’re short of time.',
+    blurb: 'Takes 2 off rolls when you’re short of time.',
     when: { hurried: -2 },
   },
   {
@@ -404,7 +404,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'safetyFirst',
     name: 'Safety first',
-    blurb: 'Adds 2 on the road. No disasters.',
+    blurb: 'Adds 2 to rolls on the road. No disasters.',
     softens: ['traffic', 'route', 'mechanical', 'animal'],
     mods: { traffic: 2, route: 2, mechanical: 2, animal: 2 },
   },
