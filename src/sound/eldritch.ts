@@ -1,6 +1,6 @@
 import { brass, harp, musicBox, pitch, pizzicato, playLine } from './band.ts';
 import { stamp } from './future.ts';
-import { about, hiss, judder, type Kit, knocks, mouth, type Points, type Sound, struck, through, tone, up, type Vowel, volume } from './kit.ts';
+import { hiss, judder, type Kit, knocks, mouth, type Points, type Sound, struck, through, tone, up, type Vowel, volume } from './kit.ts';
 import { applause, bell, bubbles, clang, coins, crowd, ding, door, hoot, quack, splash, thud, whoosh } from './props.ts';
 
 /**
