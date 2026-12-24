@@ -5,13 +5,14 @@ import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
 import { appointment } from '../content/appointments.ts';
 import { RELEASES, VERSION } from '../content/changes.ts';
+import { CITIES } from '../content/cities.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import { PERK_GROUPS, perkAt } from '../content/perks.ts';
-import { isOpenBook, tripsSoFar } from '../game/familiar.ts';
+import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { levelFor, perksOwed, type Save } from '../game/progress.ts';
-import { JOURNEYS } from '../game/tuning.ts';
-import type { Run } from '../game/types.ts';
+import { FAMILIAR, JOURNEYS } from '../game/tuning.ts';
+import type { CityId, DriverId, Run } from '../game/types.ts';
 import { Boot } from './Boot.tsx';
 import { CityStage } from './CityStage.tsx';
 import { LevelCard } from './DayOver.tsx';
@@ -35,36 +36,67 @@ function Profile({ save, run, onPhoto }: { save: Save; run: Run | null; onPhoto:
   );
 }
 
+/** How much somebody's let slip. Each step's filled in or it isn't, so nobody has to tell two colours apart. */
+const Steps = ({ out }: { out: number }) => (
+  <span className="steps" aria-hidden="true">
+    {FAMILIAR.facts.map((needed, i) => (
+      <i key={needed} className={i < out ? 'step-out' : undefined} />
+    ))}
+  </span>
+);
+
+/** Where the ones you haven't met could be. */
+const UNMET = [undefined, ...(Object.keys(CITIES) as CityId[])].map((city) => ({
+  city,
+  says: city ? `They only work in ${CITIES[city].name}.` : 'They could turn up in any city.',
+}));
+const unmetIn = (city?: CityId): string => `unmet-${city ?? 'anywhere'}`;
+
 function People({ save, run }: { save: Save; run: Run | null }) {
+  const trips = (id: DriverId): number => tripsSoFar(save, run, id);
   const met = DRIVERS.filter((d) => save.met.includes(d.id));
-  const known = new Set(met.filter(({ id }) => isOpenBook(id, tripsSoFar(save, run, id))).map(({ id }) => id));
+  const known = new Set(met.filter(({ id }) => isOpenBook(id, trips(id))).map(({ id }) => id));
   return (
     <section className="people">
-      <h2>
-        Drivers you’ve met <span>{met.length} of {DRIVERS.length}</span>
-      </h2>
-      {known.size > 0 && (
-        <p className="small known">
+      <h2>Drivers</h2>
+      <p className="tally">
+        <span>
+          Met <b>{met.length}</b> of {DRIVERS.length}
+        </span>
+        <span>
           <span className="opens-tab opens-done">
             <Icon name="check" size={14} />
           </span>
-          You know everything about {known.size} of them.
-        </p>
-      )}
+          Know everything about <b>{known.size}</b> of {DRIVERS.length}
+        </span>
+      </p>
       <div className="people-grid">
-        {DRIVERS.map((d) =>
-          save.met.includes(d.id) ? (
+        {DRIVERS.map((d) => {
+          if (!save.met.includes(d.id)) {
+            return (
+              <button key={d.id} type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={unmetIn(d.city)}>
+                ?
+              </button>
+            );
+          }
+          const { facts } = outAfter(d.id, trips(d.id));
+          return (
             <span key={d.id} className={known.has(d.id) ? 'met met-known' : 'met'}>
               <Portrait id={d.id} />
-              <Opens id={d.id} done={known.has(d.id)} />
+              <Steps out={facts} />
+              <Opens id={d.id} out={facts} done={known.has(d.id)} />
             </span>
-          ) : (
-            <span key={d.id} className="stranger" aria-hidden="true">
-              ?
-            </span>
-          ),
-        )}
+          );
+        })}
       </div>
+      {UNMET.map(({ city, says }) => (
+        <div key={unmetIn(city)} id={unmetIn(city)} className="about" popover="auto">
+          <article className="rules-card">
+            <h3>Somebody you haven’t met</h3>
+            <p>{says}</p>
+          </article>
+        </div>
+      ))}
     </section>
   );
 }

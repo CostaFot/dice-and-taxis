@@ -9,7 +9,7 @@ import { TRAITS } from '../content/traits.ts';
 import { hasNews, isOpenBook, outAfter } from '../game/familiar.ts';
 import { formsOf } from '../game/powers.ts';
 import { type History, historyWith, type Trip } from '../game/progress.ts';
-import { REVIEW } from '../game/tuning.ts';
+import { FAMILIAR, REVIEW } from '../game/tuning.ts';
 import type { Driver, DriverId } from '../game/types.ts';
 import { say } from '../sound/desk.ts';
 import { Speech, Stars, TraitLine } from './parts.tsx';
@@ -24,16 +24,19 @@ interface OpensProps {
   id: DriverId;
   /** Something else that tapping their face does. */
   first?: () => void;
+  /** How many of their facts have come out, for a picture that shows it. */
+  out?: number;
   /** There's nothing left to find out, so it's a tick and not a folder. Anything they haven't read yet still comes first. */
   done?: boolean;
 }
 
 /** Goes over a driver's picture and makes it something to tap. Purple when there's something new to read. */
-export function Opens({ id, first, done = false }: OpensProps) {
+export function Opens({ id, first, out, done = false }: OpensProps) {
   const { save, run } = useStore();
   const news = hasNews(save, run, id);
   const { name } = driver(id);
-  const about = news ? ', with something new in it' : done ? ', which has everything in it' : '';
+  const so = done ? ', which has everything in it' : out === undefined ? '' : `, with ${out} of ${FAMILIAR.facts.length} things in it`;
+  const about = `${so}${news ? '. There’s something new' : ''}`;
   const open = () => {
     first?.();
     game.open(id);
