@@ -432,6 +432,7 @@ export function CityMap({
   focus,
   smooth = true,
   close,
+  shade,
   routes,
   along = [],
   nudged,
@@ -451,6 +452,8 @@ export function CityMap({
   smooth?: boolean;
   /** Where the map's about to be following a car, and how close up. From there on it's done with `Squares`. */
   close?: View;
+  /** Between the streets and everything that's on them. */
+  shade?: ReactNode;
   /** They go under the signs, and everything else goes on top. */
   routes?: ReactNode;
   /** The junctions those go through, so that they don't cover up anybody's name. */
@@ -491,6 +494,7 @@ export function CityMap({
         </svg>
       )}
       <Layer ref={under} />
+      {shade}
       <svg {...paper}>
         <g {...moves} ref={moving}>
           {nudged && <Nudged key={nudged.n} city={city} id={nudged.id} named={names.split(',').includes(nudged.id)} />}

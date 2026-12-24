@@ -615,6 +615,13 @@ look perfectly calm about it on the results.
   after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
   that's enough. Having a `report` in `content/powers.ts` is what makes it one.
 - **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
+- **Grit gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
+  and there's an eclipse over the streets. Then the amber comes on underneath it, and it was a traffic light.
+  Costa's brother asked for an eclipse, and a red one over a man in a rage is somebody else's picture, so this
+  is ours. It's over in three seconds, because half the time that's all the road there is. The first go took
+  six and a half, and only one in twenty got to the end of it. The way there, the signs, the names and the
+  taxi can be read all through it, nothing flashes, and there's none of it for anybody who's asked for less
+  movement or has hardly any map.
 
 ## Perks that change what's worth doing
 

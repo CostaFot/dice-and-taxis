@@ -31,6 +31,10 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+      { says: 'The first time Grit’s livid on a ride, the city goes dark and something red comes up over it. Look twice.', ticket: 'COS-594', issue: 20 },
+    ],
+  },
+  {
     version: '0.13.1',
     date: '2026-12-24',
     changes: [
