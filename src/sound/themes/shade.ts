@@ -1,7 +1,7 @@
 import type { CityId } from '../../game/types.ts';
 import { INSPECTOR_THEME } from './inspector.ts';
 import { type Instrument, ORCHESTRA } from './orchestra.ts';
-import { type Arrangement, type Event, type Part, players, type Playing, readSection } from './theme.ts';
+import { type Arrangement, type Event, type Part, players, type Playing, readSection, timeOf } from './theme.ts';
 import { VOLUMES } from './volumes.ts';
 import { shift } from './write.ts';
 
@@ -179,12 +179,7 @@ export function shade(ctx: BaseAudioContext, to: AudioNode, city: CityId, music:
   const volume = { behind: VOLUMES[`inspector-behind/${city}`] ?? 1, stopped: VOLUMES[`inspector/${city}`] ?? 1 };
   const { swing = 0 } = music;
 
-  /** When their step's played, for one that can be partway between two of them. The odd ones are late. */
-  const timeOf = (at: number): number => {
-    const { began, step } = theirs.clock();
-    const into = ((at % 2) + 2) % 2;
-    return began + (at - into + (into < 1 ? into * (1 + swing) : 1 + swing + (into - 1) * (1 - swing))) * step;
-  };
+  const dueAt = (at: number): number => timeOf(theirs.clock(), swing, at);
 
   // Their first bar might be a short one, on the way in to the next.
   const pickup = readSection(music.open).steps % music.bar;
@@ -211,7 +206,7 @@ export function shade(ctx: BaseAudioContext, to: AudioNode, city: CityId, music:
       if (near && !going) {
         going = true;
         // Behind already, because they've only just started or because somebody's come back to the game.
-        while (timeOf(at) < t) at += bar * per;
+        while (dueAt(at) < t) at += bar * per;
         step = 0;
         has = near.stopped ? 'stopped' : 'behind';
       }
@@ -234,13 +229,13 @@ export function shade(ctx: BaseAudioContext, to: AudioNode, city: CityId, music:
         set = { loud: 0, top: 0 };
         return;
       }
-      while (timeOf(at) < t + AHEAD) {
+      while (dueAt(at) < t + AHEAD) {
         // He waits for the bar, even to arrest somebody.
         if (near?.stopped && has === 'behind' && step % bar === 0) {
           has = 'stopped';
           step = 0;
         }
-        const due = timeOf(at);
+        const due = dueAt(at);
         const now = has === 'stopped' ? [layers.stopped] : [layers.behind, layers.closing];
         now.forEach(({ steps }, i) => {
           const much = i === 0 ? 1 : Math.max(0, (close - CLOSING) / (1 - CLOSING));
