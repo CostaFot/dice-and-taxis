@@ -1,9 +1,13 @@
 import type { ReactNode } from 'react';
+import type { FormId } from '../game/types.ts';
 
 /** Shared by everything drawn: one ink, thick round lines, flat colour. */
 export const INK = 'var(--outline)';
 
 export type Mood = 'calm' | 'good' | 'bad';
+
+/** A driver, on a 120 × 120 board, in three moods and in whatever state they're in. */
+export type Drawing = (props: { mood: Mood; forms: readonly FormId[] }) => ReactNode;
 
 export function Ink({ width = 3.5, children }: { width?: number; children: ReactNode }) {
   return (
@@ -77,6 +81,42 @@ export function Eyes({
         <circle key={at} cx={at} cy={y} r={3.7 * size} />
       ))}
     </g>
+  );
+}
+
+/** Whites with a pupil in each, looking wherever `look` says. `lid` is how far down the lids are, 0 to 1. */
+export function Gaze({
+  x = 60,
+  y = 60,
+  gap = 11,
+  r = 6,
+  pupil = 2.8,
+  look = [0, 0],
+  lid = 0,
+  skin = '#FFF',
+}: {
+  x?: number;
+  y?: number;
+  gap?: number;
+  r?: number;
+  pupil?: number;
+  look?: readonly [number, number];
+  lid?: number;
+  skin?: string;
+}) {
+  const drop = r * (2 * lid - 1);
+  const half = Math.sqrt(r * r - drop * drop);
+  return (
+    <>
+      {[x - gap, x + gap].map((at) => (
+        <g key={at} strokeWidth={2.8}>
+          <circle cx={at} cy={y} r={r} fill="#FFF" stroke="none" />
+          <circle cx={at + look[0]} cy={y + look[1]} r={pupil} fill={INK} stroke="none" />
+          {lid > 0 && <path d={`M${at - half} ${y + drop}A${r} ${r} 0 ${drop > 0 ? 1 : 0} 1 ${at + half} ${y + drop}z`} fill={skin} />}
+          <circle cx={at} cy={y} r={r} />
+        </g>
+      ))}
+    </>
   );
 }
 

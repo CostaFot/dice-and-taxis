@@ -1,6 +1,6 @@
 import { encounter as encounterById } from '../content/encounters.ts';
 import { refundOf, taken } from './money.ts';
-import { atWork } from './powers.ts';
+import { atWork, meterMove } from './powers.ts';
 import { oddsFor, sureOf, takesOver, whatComes } from './ride.ts';
 import type { Band, Choice, Run } from './types.ts';
 
@@ -13,6 +13,8 @@ export interface Stake {
   minutes: Range;
   /** Above zero is money in, with whatever comes off the fare. */
   money: Range;
+  /** How far it moves the driver's meter, when that's part of what the option's for. */
+  meter?: Range;
   /** Whether it can leave you at the side of the road. */
   onFoot: 'never' | 'maybe' | 'surely';
 }
@@ -29,6 +31,7 @@ interface Way {
   good: boolean;
   minutes: number;
   money: number;
+  meter: number | null;
   stranded: boolean;
 }
 
@@ -38,9 +41,11 @@ function stakeOf(ways: readonly Way[]): Stake | null {
   if (ways.length === 0) return null;
   // Being put out of the car isn't an amount of anything, so it's said apart.
   const riding = ways.filter(({ stranded }) => !stranded);
+  const meter = riding.flatMap((way) => (way.meter === null ? [] : [way.meter]));
   return {
     minutes: rangeOf(riding.map(({ minutes }) => minutes)),
     money: rangeOf(riding.map(({ money }) => money)),
+    ...(meter.length > 0 ? { meter: rangeOf(meter) } : {}),
     onFoot: riding.length === ways.length ? 'never' : riding.length > 0 ? 'maybe' : 'surely',
   };
 }
@@ -69,12 +74,16 @@ export function stakesFor(run: Run, choice: number | null): Stakes | null {
   const work = atWork(run, ride, seen !== null);
   // Any dice will do when a trait doesn't care what they say.
   const thrown: readonly (Band | null)[] = option?.certain ? [null] : trait ? ['fine'] : bands;
+  // Every stop does something to a meter, and that's on the meter. This is for the ones where it's the point.
+  const item = encounterById(encounter.id);
+  const fills = [...Object.values(option?.outcomes ?? item.outcomes), option?.certain].some((outcome) => outcome?.meter);
   const ways = thrown.flatMap((band) =>
     [false, true].map((luck): Way => {
-      const { outcome, good, extras } = whatComes(run, ride, choice, band, work, () => luck);
+      const { outcome, good, extras, went } = whatComes(run, ride, choice, band, work, () => luck);
       const { minutes = 0, money = 0, refund = 0, stranded = false } = outcome;
       const changes = taken(run.money + first.money, [money, refundOf(ride, refund), ...extras.map(({ amount }) => amount)]);
-      return { good, minutes: minutes - first.minutes, money: changes.reduce((sum, amount) => sum + amount, 0), stranded };
+      const meter = fills ? meterMove(run, ride, { good, went, outcome, rolled: !option?.certain }) : null;
+      return { good, minutes: minutes - first.minutes, money: changes.reduce((sum, amount) => sum + amount, 0), meter, stranded };
     }),
   );
   return { first, well: stakeOf(ways.filter(({ good }) => good)), badly: stakeOf(ways.filter(({ good }) => !good)) };

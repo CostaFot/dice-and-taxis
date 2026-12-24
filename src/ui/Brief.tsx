@@ -10,7 +10,8 @@ import { JOURNEYS } from '../game/tuning.ts';
 import type { Journey, Run } from '../game/types.ts';
 import { money, time } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Choice, ConditionCard, Sheet, Tip, TopBar } from './parts.tsx';
+import { Choice, ConditionCard, Sheet, Tip, Toast, TopBar } from './parts.tsx';
+import { Debts } from './Power.tsx';
 import { game } from './store.ts';
 
 /** How to get going: one button, or one for each way when it's a real choice. Whatever you press, you're off. */
@@ -55,6 +56,7 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
     <>
       <MapStage run={run}>
         <TopBar run={run} onHome={game.home} />
+        <Toast notice={run.notice} />
       </MapStage>
       <Sheet name="brief">
         <div className="scroll">
@@ -92,6 +94,7 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
               {item.since === run.index && CONDITIONS[item.id].rarity !== 'common' && <Burst of="strange" wait={0.3} once={`${run.seed} ${item.id}`} />}
             </ConditionCard>
           ))}
+          <Debts run={run} />
           {first && <Tip>You only get paid for being on time. Miss two appointments and the day’s over.</Tip>}
           {journey.surgeReason && (
             <p className="small">

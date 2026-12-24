@@ -41,7 +41,7 @@ if (folder) mkdirSync(folder, { recursive: true });
 
 const PLACES: Record<CityId, string> = { normal: 'Normal City', future: 'Future City', fantasy: 'Fantasy City' };
 const nth = (id: string) => DRIVERS.findIndex((it) => it.id === id) + 1 || 999;
-const nameOf = (id: string) => DRIVERS.find((it) => it.id === id)?.name ?? id;
+const nameOf = (id: string) => DRIVERS.find((it) => it.id === id)?.name ?? `${id} (not in the game yet)`;
 
 /** What every tune's about, for people. It comes out of the same files as the music, so it can't be out of date. */
 function written(): string {

@@ -153,47 +153,7 @@ Two cheerful tunes, one in each hand. Neither of them gets to the end, because t
 
 - **Normal City:** A marimba in one ear and a xylophone in the other, in different keys. The bass and drums go along with whoever spoke last. Once, he puts one down, and it’s for his mum.
 
-## alex
-
-A few notes that wander off before the end, as if they’d lost interest. Once in a while it does finish, and it’s lovely, and nothing’s said about it.
-
-`A4 C5 B4*2 G4*2`
-
-- **Normal City:** An electric guitar in a bedroom with the door shut. The bass carries on for a bit in case there’s more. When there is, a cello’s been in there the whole time.
-- **Future City:** An old electric piano with half a battery left. The end of every phrase gets sucked backwards into the wall, and then once it’s let out again.
-- **Fantasy City:** A lute, on a wall, by somebody who’s meant to be guarding it. When the tune gets to the end there are three viols and a harp, and then he looks at his boots.
-
-## altitude
-
-A long, level line, high up, that comes down as gently as it can and stops one step above the ground.
-
-`A5*12 | G5*3 F#5*3 D5*3 B4*3 | A4*3 F#4*3 E4*6`
-
-- **Normal City:** Cabin music. Strings a long way up, an electric piano being pleasant underneath, and a vibraphone with something to tell you, calmly.
-- **Future City:** One clean tone at thirty thousand feet, and a machine flying it with nobody in the seat. Everything below’s been switched to standby.
-- **Fantasy City:** A tin whistle on top of a very tall tower. There’s a harp some way below it, and pipes on the ground who’ve been waiting for it to come down.
-
-## blur
-
-You only ever hear the end of it. The echo’s there and the tune’s already gone, and you work out what it was from what it left behind.
-
-`G4' A4' E4*3`
-
-- **Normal City:** An electric guitar that’s left the room, and its amplifier, which hasn’t. A cello’s still on yesterday. Once, it’s slow enough to hear the whole tune, and it’s lonely.
-- **Future City:** A message from somebody who’s already arrived. The network plays it back in the wrong order, and each copy has a little more of it and a little less signal.
-- **Fantasy City:** A psaltery in a cloister, and nobody at the psaltery. The walls pass it round. A viol remembers it properly, later on, when there’s nobody to correct it.
-
-## burst
-
-The same three notes, a step higher and a size bigger each time, until it’s ridiculous. Then the same three notes, small, because he’s hungry.
-
-`G4' G4' C5*2 A4' A4' D5*2 B4' B4' E5*2 C5' C5' F5*2`
-
-- **Normal City:** One trombone, then two, then everybody in the building and a cymbal. Afterwards there’s a ukulele looking for a sandwich.
-- **Future City:** The readout goes up a colour each time, past red and into ones that haven’t got names. Then the fridge light comes on, and that’s the three notes as well.
-- **Fantasy City:** A bassoon starts it. By the seventh go there’s a choir, a bell and the roof. When the dust’s settled somebody’s playing it on a lute, and asking whose the pie is.
-
-## cardboard
+## Uncle Cardboard
 
 Three notes, used for everything, because they still work. The last one’s been put back slightly wrong and there are seven beats to a bar, so the whole thing leans.
 
@@ -203,299 +163,7 @@ Three notes, used for everything, because they still work. The last one’s been
 - **Future City:** The same three notes running at three speeds at once, like gears. A machine’s been told the wrong note is correct, so it’s wrong very precisely.
 - **Fantasy City:** A travelling merchant selling them to somebody. The crumhorn names a price, the recorder names a lower one, and they come down and up until they’re both on the same three notes. Then he moves on to the next village.
 
-## cassandra
-
-It goes up like a question, wanders off, and comes back very sure of itself with the answer to a different one.
-
-`E4 G4 B4 D#5*3 | F#5 E5 C5 A4 F#4 D4 | F4 A4 C5 Bb4*3`
-
-- **Normal City:** A vibraphone in a tearoom, over somebody’s cello. The bass clarinet goes and looks for the answer, and two muted brass deliver it as though that settles it.
-- **Future City:** Somebody types a question, the machine thinks about it with lights on, and a very pleasant announcement gives the result. The result is for somebody else.
-- **Fantasy City:** An ocarina asks down a well. Something drips down after it, one step at a time. The answer comes up from the bottom in four-part harmony, and it’s wrong.
-
-## chronos
-
-It begins with its ending. Every ending turns out to be the start of the same thing a bit higher, and four of those bring you back to where you were, so it’s always just about to finish.
-
-`E5 D5 C5*4 | D5 F5 Ab5 Bb5 Ab5 F5 | G5 F5 D#5*4`
-
-- **Normal City:** A palm court quintet playing a small waltz. In the middle the cello has it at half the speed, and nobody else slows down.
-- **Future City:** A sequencer with no off switch. The endings are played properly, the climbs are sucked in backwards, and a five-note pattern underneath never lines up with any of it.
-- **Fantasy City:** Handbells and a round dance in a square where it’s been noon for a while. The ringers swap two of the bells every time round, which is how bells go on for three hours.
-
-## examiner
-
-One note, ticking along evenly, until it stops. The pause is slightly too long. Then there’s one more note, and you can’t tell from it if you’ve passed.
-
-`D4' . D4' . D4' . D4' . D4' . D4' . D4' . .*9 G4*8`
-
-- **Normal City:** One key of a school piano, a pen, and a cello that’s been asked not to react. The last note’s a clarinet, being neutral.
-- **Future City:** A cursor, blinking. It stops blinking. Somewhere a very expensive machine has come to a view about you, and it’s one tone long.
-- **Fantasy City:** One key of a spinet and a quill. Three monks breathe in when it stops, hold it for longer than they’d like, and give you a single vowel.
-
-## flashstep
-
-It’s been playing for a while before you notice, quietly, behind something else. You only find out that it was there when it stops.
-
-`D4' A4' E4' A4' F4' A4' E4' C4'`
-
-- **Normal City:** A piano being thoughtful over a cello, with nothing at all the matter. There’s a nylon guitar behind the curtain. There was.
-- **Future City:** A long, clean tone, like a lobby. The building’s had something running underneath since before it was built, and nobody’s found the off switch, because it’s got one.
-- **Fantasy City:** Viols, at a banquet, playing something about a swan. The lute isn’t on the list of musicians. It isn’t on any list.
-
-## gearshift
-
-Separate parts that don’t seem to go together. One after another they click into place, until there’s one upright, honest chord. Then he checks them all again.
-
-`D3' A3' D4' F#4' A4' . D3+A3+D4+F#4+A4*6 . . . .`
-
-- **Normal City:** Five things off a workbench: a bassoon, a plucked cello, a marimba, an electric piano and a vibraphone. Somebody’s tapping each one with a spanner and nodding.
-- **Future City:** A thing the height of a building, folding itself up small enough for the airport. Everything on it locks, and says so. It’s very proud of the seat belts.
-- **Fantasy City:** A suit of armour getting dressed by itself. Greaves, breastplate, gauntlets, visor, and a small bell on top that it’s been asked about.
-
-## grit
-
-One low note that never lets go, whatever comes and goes on top of it. He was told to hold it.
-
-`A4*4 C5*2 | G4*6 | F4*4 G4*2 | D4*6`
-
-- **Normal City:** A cello and a bassoon on the same note, taking turns to breathe so that it never stops. A harmonica has a few words. Something small walks across the top, and everything’s very careful until it’s gone.
-- **Future City:** A generator that’s been on since before the lights were. Everything else in the city flickers. It’s load-bearing by now, and nobody’s allowed to ask how it is.
-- **Fantasy City:** The drone of a hurdy-gurdy and one very low monk, with the gate behind them. A crumhorn says what there is to say. A whistle turns out to be a wren.
-
-## hester
-
-Three blunt chops and a look, in five, over and over. It’s a practical tune and it works. Every so often something grows out of the end of it, and it isn’t sorry.
-
-`D4'! D4'! F4'! G4 D4 | A4'! G4'! F4*2`
-
-- **Fantasy City:** Fiddle, hurdy-gurdy and a pot being hit with a spoon. No choir, no bells, no fuss. Then a harp and a whistle come up through the floorboards, in the wrong key, smelling faintly of turnips.
-
-## hexa
-
-Harmony the size of a cathedral, played by something the size of a teapot. It’s always both at once, so it’s never only grand and never only sweet.
-
-`C5*2 C5*2 | Db5*2 C5 Bb4 | B4*3 . | C5*4`
-
-- **Normal City:** A toy piano with one leg missing, playing something that predates the sun. Behind it, exactly as serious, there’s the organ it thinks it is.
-- **Future City:** A musical birthday card with the whole of space in it. The battery’s nearly flat, and it’s talking about eternity.
-- **Fantasy City:** A choir that only sings at the end of the world, and a musical box that’s got the same part. They’ve agreed to share it. The box is louder.
-
-## influencer
-
-The first two seconds of something very catchy, and then the first two seconds of it again, a bit brighter. It never gets as far as the second line. When it stops it’s very quiet.
-
-`E5' E5' . B4' D5*2 . C#5' | B4' . A4' B4 . E5 F#5 G#5'!`
-
-- **Normal City:** Whistling, a nylon guitar and a lot of clapping, like an advert for a bank. Then the room afterwards, and one piano.
-- **Future City:** Everything at once, and very pleased to be here, for exactly two seconds. The building goes back to humming one note, and it’s heard him before.
-- **Fantasy City:** A fiddle and a tambourine on the back of a cart, drawing a crowd for whatever’s behind the curtain. A lute sits behind it with nothing to show anybody.
-
-## jiyoon
-
-A pattern she’s learning. Each time round it gets one note further. One slip, and it’s back to the first note with no warning, and she’s already started again.
-
-`E4 .*7 | E4 A4 .*6 | E4 A4 G4 .*5 | E4 A4 G4 C5 .*4`
-
-- **Normal City:** Vibraphone, after hours, over a guitar, a bass and brushes who’ve seen this before. When she slips they all leave a hole, politely, and she’s straight back in.
-- **Future City:** The whole city’s in on it. Every note she gets right turns something on, and one wrong one turns it all off again, right down to the bass.
-- **Fantasy City:** Handbells, in a belfry, on a Tuesday. She’s learning the long one, and a bassoon and a drum keep the others from going home.
-
-## kenji
-
-A slow, calm line over something very quick. It swings out wide of the note it wants, and comes into it from the side, exactly on time.
-
-`E4*8 | C5*5 B4*3 | A4*8`
-
-- **Normal City:** A slide guitar in no hurry at all, on top of a guitar, a bass and a pair of brushes going like a train.
-- **Future City:** Drums at a hundred and seventy, a long way below. Above them there’s one line of light going sideways round a corner.
-- **Fantasy City:** A fiddle leaning back on a cart that’s going downhill sideways. The cittern and the drums can see the edge, and the fiddle’s looking at the view.
-
-## madoria
-
-A bright phrase that a child could sing, and its shadow: the same phrase, very quiet, a moment behind and not quite in tune with it. When she stops, the shadow’s got a little left to go.
-
-`G4*2 E4 G4 C5*3 A4 | G4*2 F4 E4 D4*3 .`
-
-- **Normal City:** A celesta and a guitar being as nice as they can. There’s a cello on the landing, doing what she does, a moment after she’s done it.
-- **Future City:** A greeting, in every language, from something with a very nice voice. If you stand near the wall you can hear the recording it was made from, and it’s running slow.
-- **Fantasy City:** A recorder and a harp, at the bright end of a corridor. At the other end there’s somebody humming the same tune, and nobody’s ever met them.
-
-## maximus
-
-Straight up, one step at a time, looking neither left nor right. At the top it turns round on the spot and comes back the way it went.
-
-`D4' E4' F#4' G4' A4' B4' C#5' D5' | . D5' D5' . D5' C#5' B4' A4' G4' F#4' E4' D4*2`
-
-- **Normal City:** Somebody’s scales, through a wall, with the metronome on. They’ve brought a snare drum and a tuba, and it’s no longer practice.
-- **Future City:** An escalator with standards. Every step on it lights up in order, says its number, and lights up in order again on the way down.
-- **Fantasy City:** Forty men in sandals, humming a scale because nobody’s given them a tune. There’s a shawm at the front, and it isn’t open to suggestions.
-
-## missBehave
-
-It’s all in the wait before the last note. The wait’s longer than anybody else would dare, it’s never the same twice, and the note’s worth it.
-
-`G4*2 F#4 G4 Bb4*2 A4 Bb4 B4*4 .*9 C5*6!`
-
-- **Normal City:** The band at a club with one spotlight. A trumpet goes up on its toes, everybody holds their breath, and then the whole lot of them come down the stairs at once.
-- **Future City:** The whole building holds its breath, and it’s got a very large ventilation system. When the note comes, so do the lights.
-- **Fantasy City:** A royal command performance. She stops just before the end and looks at the king. He’s been leaning forward for a while now.
-
-## momentum
-
-One level line that doesn’t stop for breath. Bar lines and other people’s tunes go past it. It never gets louder or quicker, because it isn’t angry and it isn’t racing. It just isn’t stopping.
-
-`A4 A4 B4 A4 A4 G4 A4`
-
-- **Normal City:** One guitar, one bass and a drummer who’s been told there’s only one thing to do. Doris’s tune goes by the window, and Mr Normal’s, and Barry’s.
-- **Future City:** A line on a monitor that ought to have gone up or down by now. It’s been checked. The city slides by behind it in both directions.
-- **Fantasy City:** A hurdy-gurdy, which has a wheel, so it never needed to breathe. Village after village goes past with its own band out, and it doesn’t learn any of the names.
-
-## mortimer
-
-Slow, correct and beautifully turned out, with a spring in its step that it’s trying to hide.
-
-`D4*6 E4' F4' | E4*4 D4*4 | A4*6 B4' C#5' | D5*7 .`
-
-- **Normal City:** A chapel organ and some viols in black gloves. It’s the double bass that keeps nearly skipping, and it looks straight ahead every time.
-- **Future City:** Glass, soft lighting and a carpet that swallows your shoes. There’s a dance on in the room underneath, and that’s his as well.
-- **Fantasy City:** Four viols in a row with their hats off, and a tenor recorder reading the names. The lute’s at the back, and one of its feet is going.
-
-## nyx
-
-A cool line that stays underneath, where nobody’s looking, and gets there before the tune does. It creeps a little higher each time round, until it stops dead and starts again where it should have been.
-
-`E2' . G2' E2' . A2' Bb2' A2' | . G2' . E2' D2' . B1' D2'`
-
-- **Future City:** Service tunnels: a bass with the lights off, a dry little drum, and glass a long way overhead that hasn’t noticed her. That noise was the knee.
-
-## overdrive
-
-It starts where something nine storeys tall would start, so low that a taxi can only hint at it. Something small has to finish it, a long way up, and does it with great dignity.
-
-`D2*3! D2 F2*2! G2*2 | A2*7! . | A5*3 A5' D6*2 C#6*2 | D6*7 .`
-
-- **Normal City:** Two tubas, a trombone and a kettledrum, squeezed into the back. The triumphant bit’s been given to one flute, and it’s standing up straight.
-- **Future City:** The lights dim for the main engine. There isn’t one, so the dashboard does the rest of it, in one small, correct tone.
-- **Fantasy City:** Something enormous turns over under the hill: bass voices, a bassoon and the big drum. A recorder on the battlements takes it from there, and salutes.
-
-## pablo
-
-A great swoop, as if it’s about to change your life, that comes down on the plainest note there is. It doesn’t see anything odd in that.
-
-`G3 B3 D4 F4 A4 C5 E5 G5 | B5*7~ A5 | C4*4 . . . .`
-
-- **Normal City:** A string section and a harp giving it everything, and then one finger on a piano. The piano’s got the good part.
-- **Future City:** The whole skyline lights up from the bottom, floor by floor, to announce something. It’s a beep.
-- **Fantasy City:** A recorder leaps off a balcony with a choir behind it. A bassoon’s waiting at the bottom, and says what it always says.
-
-## pompom
-
-Three happy notes that don’t belong to the key that everything else is in. They’re always exactly the same three, and nothing ever explains them.
-
-`F#5' A#5' C#6'`
-
-- **Normal City:** A bandstand, on a Sunday, playing something nobody could mind. And a whistle, from inside the picnic.
-- **Future City:** The calm music from a very calm lift. It’s been serviced. The three notes aren’t on the diagram, and they aren’t on the invoice.
-- **Fantasy City:** Three good musicians and a pleasant tune in a rose garden. There’s something in the roses with a tin whistle, and it’s having the best day of its life.
-
-## pouncealot
-
-A gallant fanfare that trips over the kerb, gets up, dusts itself off and does it again properly. He always finishes. It’s sometimes on the second go.
-
-`C5'! C5'! E5'! G5*3! E5'! C5'! | F5'! E5' Eb5' D5' Db5' C5' . .`
-
-- **Fantasy City:** Shawms, a side drum and one very proud trumpet, all in armour that doesn’t match. When it goes down you can hear the pans. The quiet part’s for the horse.
-
-## priya
-
-One short tune passed from hand to hand. Nobody gets to play more than three notes of it, and somebody else always catches it just in time.
-
-`E4 G4 C5 B4 A4 E5 D5 B4 G4 A4 B4 G4 E4 D4*2 .`
-
-- **Normal City:** Six people backstage in socks. It goes clarinet, marimba, trumpet, bassoon, celesta, trombone, and nobody’s ever where you left them.
-- **Future City:** One tune and six speakers, and only one of them’s working at any moment. She’s holding the fuse box open with her knee.
-- **Fantasy City:** A bucket chain, in the castle kitchen, and it’s going rather well. A lute, a recorder, some bells, a bassoon, a psaltery and whoever’s nearest.
-
-## rex
-
-It’s all finale: the last four bars of something triumphant, and then the last four bars of it again. Nobody’s told it that it’s over, and something small and ordinary always gets the last word.
-
-`C5' C5' C5' E5*2 D5' C5*2 | D5' D5' D5' F5*2 E5' D5*2 | E5*2 G5*2 F5*2 D5*2 | C5*3! G4' C5*4!`
-
-- **Normal City:** A stadium band on its ninth lap of honour. It gets further away each time, and then there’s a second-hand bell, and it’s back.
-- **Future City:** A victory animation that’s got stuck. It’s had to be escorted off the big screen, and it’s come back up on the lifts.
-- **Fantasy City:** The end of a coronation: choir, organ and every bell in the building. It finishes, and a sheep outside the window has something to add. It’s played on a crumhorn.
-
-## roxie
-
-A riff like somebody slamming a door, and then a much smaller one with the same knock in it, like the same person opening it again to see if you’re all right.
-
-`C3*2'! . C3' . C3'! . . Gb3'! F3*2! . | G4*2, . G4, . G4, . . E4, A4*2, .`
-
-- **Normal City:** Three people and one amplifier in a room with egg boxes on the walls, and an organ that’s been in a flood. The second one’s a nylon guitar, and she’d rather you didn’t mention it.
-- **Future City:** An alarm with an opinion. After every one there’s a soft little tone, from a much newer part of the building, wondering if that was a bit much.
-- **Fantasy City:** Two crumhorns and a war drum kick the inn door off, and the jig inside doesn’t stop for it. A tin whistle puts it back on, and asks if anybody was behind it.
-
-## singh
-
-A walking tune with a ballroom step under it, slow, slow, quick quick, and the bass leads. It gets to the end, thinks, and adds one more note, which is the one you remember.
-
-`Bb2*2 D3*2 F3*2 G3*2 | A3*2 F3*2 Bb3*3 . | . . . C4*5`
-
-- **Normal City:** A double bass out in front and everybody else a step behind with their hand on its shoulder. A flugelhorn has the last word, and it’s only the one.
-- **Future City:** A bass that’s been polishing its shoes since the lights went green. The city dances six against its four, and then waits, because it knows there’s one more.
-- **Fantasy City:** A viol da gamba, walking a lute home across a palace garden. One bell, on a very small tower, has had the same idea every evening for years.
-
-## snooze
-
-Two notes, one in and one out, and then a great deal of nothing. Nobody fills the nothing in. Once in a while the second note’s late, and you find out how much you were listening for it.
-
-`E4*3 G3*9`
-
-- **Normal City:** A piano with the felt down, in a room with nobody else in it. A cello turns over once.
-- **Future City:** Everything’s on standby. The two notes are a light coming up and going down, and there’s a hum you only notice because it’s so quiet.
-- **Fantasy City:** A little organ somebody has to pump, and they’ve nodded off as well. The nothing’s a big stone room with the sound still going round it.
-
-## stavros
-
-A big, open phrase that keeps stopping to say hello. Each time, whoever he’s said it to falls in with him, and by the end it’s a street.
-
-`D4*2 A4*3 B4 A4*2 | . . F#4' D4' . . . .`
-
-- **Normal City:** One trombone with the window down. An accordion says hello back, then a fiddle, then a banjo, and by the corner somebody’s brought a tuba.
-- **Future City:** He waves at a lamp post and the lamp post waves back. Doors, bins, crossings: by the end of the road everything that’s got a speaker knows his name.
-- **Fantasy City:** He sings it from the front of the cart. A recorder answers from a window, a bagpipe from a roof, and by the bridge there’s a choir and nobody arranged it.
-
-## tanaka
-
-A neat, closed little phrase that’s always finished a beat before it needs to be. Then it waits, with its hands folded, for everybody else to get to the end.
-
-`G4' D5' B4' E5' D5' A4' G4' .`
-
-- **Normal City:** A flute and a glockenspiel at the head of a long table. The brass have got the wrong page, and they get there.
-- **Future City:** A lift that arrives before you’ve pressed anything. The rest of the building’s still finding its shoes.
-- **Fantasy City:** The queen’s household accounts, on a cittern. Six monks on the benches, a page behind, all of them hurrying in a dignified way.
-
-## teddy
-
-Two warm chords, rocking, slower than everything round them. Nothing can make them hurry. The rest of the band arrives in a state, and after a while it slows down to match.
-
-`F3+A3+C4+E4*8 | G3+Bb3+D4+F4*8`
-
-- **Normal City:** An accordion breathing in and out. A piano comes in late with its coat on, and by the end of the road it’s sitting down.
-- **Future City:** The kind of heating that asks how you slept. Everything else on the dashboard’s blinking, and it goes round them one at a time and tucks them in.
-- **Fantasy City:** Four very large men humming on a mountain. A recorder runs up in a panic about something, tells them, and by the time it’s finished it can’t remember.
-
-## unit404
-
-A march for one, very smart and exactly in time. Halfway through it stops to let something past, and then it goes back to the beginning, because those are the rules.
-
-`C5' . G4' C5' E5*2 C5' G4' | A4' . F4' A4' D5*2' . .`
-
-- **Future City:** One small, polished square wave with a snare drum the size of a coin. When it stops, you can hear how big the road is.
-
-## vito
+## Don Vito Meteretti
 
 A handsome, old-fashioned tune with lovely manners. The harmony goes cold under one note of it, everybody else stops, and it’s charming again before you can say where.
 
@@ -505,17 +173,187 @@ A handsome, old-fashioned tune with lovely manners. The harmony goes cold under 
 - **Future City:** The same manners in the lobby of a very tall building, polished until there’s nothing to hold on to. On the cold note the polish goes, and it’s one voice in an empty room.
 - **Fantasy City:** A consort of viols at a very polite court, in the time it takes to bow. The cold note’s a chord from somebody else’s kingdom, with one tap on a drum, and the lute covers for it.
 
-## voltage
+## Stavros the Magnificent
 
-A bright, sensible little figure with one loose note in it, that jumps to the wrong octave whenever you’ve stopped expecting it to. Everything else carries on as if that was the plan.
+A big, open phrase that keeps stopping to say hello. Each time, whoever he’s said it to falls in with him, and by the end it’s a street.
 
-`C5' E5' D6! G4' C5' B4' A4' B4'`
+`D4*2 A4*3 B4 A4*2 | . . F#4' D4' . . . .`
 
-- **Normal City:** An electric piano off a skip, a double bass and finger clicks. It’s been wired by somebody with a lot of confidence, and the third note’s where the tape came off.
-- **Future City:** Everything in the building runs off her now. It’s spotless, it’s on time, and once in a while a lift opens on a floor there isn’t.
-- **Fantasy City:** A cabinet of small brass tongues, wound by hand. It plays for the queen on Thursdays. There’s a peg missing from the drum, and she’s got the peg.
+- **Normal City:** One trombone with the window down. An accordion says hello back, then a fiddle, then a banjo, and by the corner somebody’s brought a tuba.
+- **Future City:** He waves at a lamp post and the lamp post waves back. Doors, bins, crossings: by the end of the road everything that’s got a speaker knows his name.
+- **Fantasy City:** He sings it from the front of the cart. A recorder answers from a window, a bagpipe from a roof, and by the bridge there’s a choir and nobody arranged it.
 
-## xandria
+## Miss Behave
+
+It’s all in the wait before the last note. The wait’s longer than anybody else would dare, it’s never the same twice, and the note’s worth it.
+
+`G4*2 F#4 G4 Bb4*2 A4 Bb4 B4*4 .*9 C5*6!`
+
+- **Normal City:** The band at a club with one spotlight. A trumpet goes up on its toes, everybody holds their breath, and then the whole lot of them come down the stairs at once.
+- **Future City:** The whole building holds its breath, and it’s got a very large ventilation system. When the note comes, so do the lights.
+- **Fantasy City:** A royal command performance. She stops just before the end and looks at the king. He’s been leaning forward for a while now.
+
+## Alex
+
+A few notes that wander off before the end, as if they’d lost interest. Once in a while it does finish, and it’s lovely, and nothing’s said about it.
+
+`A4 C5 B4*2 G4*2`
+
+- **Normal City:** An electric guitar in a bedroom with the door shut. The bass carries on for a bit in case there’s more. When there is, a cello’s been in there the whole time.
+- **Future City:** An old electric piano with half a battery left. The end of every phrase gets sucked backwards into the wall, and then once it’s let out again.
+- **Fantasy City:** A lute, on a wall, by somebody who’s meant to be guarding it. When the tune gets to the end there are three viols and a harp, and then he looks at his boots.
+
+## Big Teddy
+
+Two warm chords, rocking, slower than everything round them. Nothing can make them hurry. The rest of the band arrives in a state, and after a while it slows down to match.
+
+`F3+A3+C4+E4*8 | G3+Bb3+D4+F4*8`
+
+- **Normal City:** An accordion breathing in and out. A piano comes in late with its coat on, and by the end of the road it’s sitting down.
+- **Future City:** The kind of heating that asks how you slept. Everything else on the dashboard’s blinking, and it goes round them one at a time and tucks them in.
+- **Fantasy City:** Four very large men humming on a mountain. A recorder runs up in a panic about something, tells them, and by the time it’s finished it can’t remember.
+
+## Roxie
+
+A riff like somebody slamming a door, and then a much smaller one with the same knock in it, like the same person opening it again to see if you’re all right.
+
+`C3*2'! . C3' . C3'! . . Gb3'! F3*2! . | G4*2, . G4, . G4, . . E4, A4*2, .`
+
+- **Normal City:** Three people and one amplifier in a room with egg boxes on the walls, and an organ that’s been in a flood. The second one’s a nylon guitar, and she’d rather you didn’t mention it.
+- **Future City:** An alarm with an opinion. After every one there’s a soft little tone, from a much newer part of the building, wondering if that was a bit much.
+- **Fantasy City:** Two crumhorns and a war drum kick the inn door off, and the jig inside doesn’t stop for it. A tin whistle puts it back on, and asks if anybody was behind it.
+
+## Ms Tanaka
+
+A neat, closed little phrase that’s always finished a beat before it needs to be. Then it waits, with its hands folded, for everybody else to get to the end.
+
+`G4' D5' B4' E5' D5' A4' G4' .`
+
+- **Normal City:** A flute and a glockenspiel at the head of a long table. The brass have got the wrong page, and they get there.
+- **Future City:** A lift that arrives before you’ve pressed anything. The rest of the building’s still finding its shoes.
+- **Fantasy City:** The queen’s household accounts, on a cittern. Six monks on the benches, a page behind, all of them hurrying in a dignified way.
+
+## Priya
+
+One short tune passed from hand to hand. Nobody gets to play more than three notes of it, and somebody else always catches it just in time.
+
+`E4 G4 C5 B4 A4 E5 D5 B4 G4 A4 B4 G4 E4 D4*2 .`
+
+- **Normal City:** Six people backstage in socks. It goes clarinet, marimba, trumpet, bassoon, celesta, trombone, and nobody’s ever where you left them.
+- **Future City:** One tune and six speakers, and only one of them’s working at any moment. She’s holding the fuse box open with her knee.
+- **Fantasy City:** A bucket chain, in the castle kitchen, and it’s going rather well. A lute, a recorder, some bells, a bassoon, a psaltery and whoever’s nearest.
+
+## Kenji
+
+A slow, calm line over something very quick. It swings out wide of the note it wants, and comes into it from the side, exactly on time.
+
+`E4*8 | C5*5 B4*3 | A4*8`
+
+- **Normal City:** A slide guitar in no hurry at all, on top of a guitar, a bass and a pair of brushes going like a train.
+- **Future City:** Drums at a hundred and seventy, a long way below. Above them there’s one line of light going sideways round a corner.
+- **Fantasy City:** A fiddle leaning back on a cart that’s going downhill sideways. The cittern and the drums can see the edge, and the fiddle’s looking at the view.
+
+## Singh
+
+A walking tune with a ballroom step under it, slow, slow, quick quick, and the bass leads. It gets to the end, thinks, and adds one more note, which is the one you remember.
+
+`Bb2*2 D3*2 F3*2 G3*2 | A3*2 F3*2 Bb3*3 . | . . . C4*5`
+
+- **Normal City:** A double bass out in front and everybody else a step behind with their hand on its shoulder. A flugelhorn has the last word, and it’s only the one.
+- **Future City:** A bass that’s been polishing its shoes since the lights went green. The city dances six against its four, and then waits, because it knows there’s one more.
+- **Fantasy City:** A viol da gamba, walking a lute home across a palace garden. One bell, on a very small tower, has had the same idea every evening for years.
+
+## Jiyoon
+
+A pattern she’s learning. Each time round it gets one note further. One slip, and it’s back to the first note with no warning, and she’s already started again.
+
+`E4 .*7 | E4 A4 .*6 | E4 A4 G4 .*5 | E4 A4 G4 C5 .*4`
+
+- **Normal City:** Vibraphone, after hours, over a guitar, a bass and brushes who’ve seen this before. When she slips they all leave a hole, politely, and she’s straight back in.
+- **Future City:** The whole city’s in on it. Every note she gets right turns something on, and one wrong one turns it all off again, right down to the bass.
+- **Fantasy City:** Handbells, in a belfry, on a Tuesday. She’s learning the long one, and a bassoon and a drum keep the others from going home.
+
+## The Influencer
+
+The first two seconds of something very catchy, and then the first two seconds of it again, a bit brighter. It never gets as far as the second line. When it stops it’s very quiet.
+
+`E5' E5' . B4' D5*2 . C#5' | B4' . A4' B4 . E5 F#5 G#5'!`
+
+- **Normal City:** Whistling, a nylon guitar and a lot of clapping, like an advert for a bank. Then the room afterwards, and one piano.
+- **Future City:** Everything at once, and very pleased to be here, for exactly two seconds. The building goes back to humming one note, and it’s heard him before.
+- **Fantasy City:** A fiddle and a tambourine on the back of a cart, drawing a crowd for whatever’s behind the curtain. A lute sits behind it with nothing to show anybody.
+
+## Auntie Cassandra
+
+It goes up like a question, wanders off, and comes back very sure of itself with the answer to a different one.
+
+`E4 G4 B4 D#5*3 | F#5 E5 C5 A4 F#4 D4 | F4 A4 C5 Bb4*3`
+
+- **Normal City:** A vibraphone in a tearoom, over somebody’s cello. The bass clarinet goes and looks for the answer, and two muted brass deliver it as though that settles it.
+- **Future City:** Somebody types a question, the machine thinks about it with lights on, and a very pleasant announcement gives the result. The result is for somebody else.
+- **Fantasy City:** An ocarina asks down a well. Something drips down after it, one step at a time. The answer comes up from the bottom in four-part harmony, and it’s wrong.
+
+## Mr Mortimer
+
+Slow, correct and beautifully turned out, with a spring in its step that it’s trying to hide.
+
+`D4*6 E4' F4' | E4*4 D4*4 | A4*6 B4' C#5' | D5*7 .`
+
+- **Normal City:** A chapel organ and some viols in black gloves. It’s the double bass that keeps nearly skipping, and it looks straight ahead every time.
+- **Future City:** Glass, soft lighting and a carpet that swallows your shoes. There’s a dance on in the room underneath, and that’s his as well.
+- **Fantasy City:** Four viols in a row with their hats off, and a tenor recorder reading the names. The lute’s at the back, and one of its feet is going.
+
+## Captain Altitude
+
+A long, level line, high up, that comes down as gently as it can and stops one step above the ground.
+
+`A5*12 | G5*3 F#5*3 D5*3 B4*3 | A4*3 F#4*3 E4*6`
+
+- **Normal City:** Cabin music. Strings a long way up, an electric piano being pleasant underneath, and a vibraphone with something to tell you, calmly.
+- **Future City:** One clean tone at thirty thousand feet, and a machine flying it with nobody in the seat. Everything below’s been switched to standby.
+- **Fantasy City:** A tin whistle on top of a very tall tower. There’s a harp some way below it, and pipes on the ground who’ve been waiting for it to come down.
+
+## Mr Snooze
+
+Two notes, one in and one out, and then a great deal of nothing. Nobody fills the nothing in. Once in a while the second note’s late, and you find out how much you were listening for it.
+
+`E4*3 G3*9`
+
+- **Normal City:** A piano with the felt down, in a room with nobody else in it. A cello turns over once.
+- **Future City:** Everything’s on standby. The two notes are a light coming up and going down, and there’s a hum you only notice because it’s so quiet.
+- **Fantasy City:** A little organ somebody has to pump, and they’ve nodded off as well. The nothing’s a big stone room with the sound still going round it.
+
+## The Examiner
+
+One note, ticking along evenly, until it stops. The pause is slightly too long. Then there’s one more note, and you can’t tell from it if you’ve passed.
+
+`D4' . D4' . D4' . D4' . D4' . D4' . D4' . .*9 G4*8`
+
+- **Normal City:** One key of a school piano, a pen, and a cello that’s been asked not to react. The last note’s a clarinet, being neutral.
+- **Future City:** A cursor, blinking. It stops blinking. Somewhere a very expensive machine has come to a view about you, and it’s one tone long.
+- **Fantasy City:** One key of a spinet and a quill. Three monks breathe in when it stops, hold it for longer than they’d like, and give you a single vowel.
+
+## Pablo the Poet
+
+A great swoop, as if it’s about to change your life, that comes down on the plainest note there is. It doesn’t see anything odd in that.
+
+`G3 B3 D4 F4 A4 C5 E5 G5 | B5*7~ A5 | C4*4 . . . .`
+
+- **Normal City:** A string section and a harp giving it everything, and then one finger on a piano. The piano’s got the good part.
+- **Future City:** The whole skyline lights up from the bottom, floor by floor, to announce something. It’s a beep.
+- **Fantasy City:** A recorder leaps off a balcony with a choir behind it. A bassoon’s waiting at the bottom, and says what it always says.
+
+## Zip
+
+It can’t wait for itself. Every phrase starts before the last one’s finished, until it’s in three places at once, and then it has to stop for something.
+
+`E5' E5' G5 D5' . B4' D5 A4'`
+
+- **Normal City:** A banjo, a xylophone and a toy piano, all of them told to wait for the others. A double bass is trying to be the traffic lights.
+- **Future City:** Three machines given the same instruction a moment apart. Nobody can find the setting. It’s very quick, and then it’s a red light.
+- **Fantasy City:** A lute, a psaltery and a recorder reading off the same page, and none of them will turn it. There’s a cart in the way about twice a minute.
+
+## Xandria
 
 Wide, open and enormous, all leaps and drums, and completely sincere. It’s far too big for the road and it never lets on that it’s noticed.
 
@@ -525,12 +363,174 @@ Wide, open and enormous, all leaps and drums, and completely sincere. It’s far
 - **Future City:** The size of a planet, in a lane for buses. The drums are three streets wide, and somewhere a parking sensor’s trying to join in.
 - **Fantasy City:** Everybody the theatre’s got: a choir, two shawms, a hurdy-gurdy and a drum that needed its own cart. It was booked for a siege, and it’s been brought to a bend.
 
-## zip
+## Maximus Fareus
 
-It can’t wait for itself. Every phrase starts before the last one’s finished, until it’s in three places at once, and then it has to stop for something.
+Straight up, one step at a time, looking neither left nor right. At the top it turns round on the spot and comes back the way it went.
 
-`E5' E5' G5 D5' . B4' D5 A4'`
+`D4' E4' F#4' G4' A4' B4' C#5' D5' | . D5' D5' . D5' C#5' B4' A4' G4' F#4' E4' D4*2`
 
-- **Normal City:** A banjo, a xylophone and a toy piano, all of them told to wait for the others. A double bass is trying to be the traffic lights.
-- **Future City:** Three machines given the same instruction a moment apart. Nobody can find the setting. It’s very quick, and then it’s a red light.
-- **Fantasy City:** A lute, a psaltery and a recorder reading off the same page, and none of them will turn it. There’s a cart in the way about twice a minute.
+- **Normal City:** Somebody’s scales, through a wall, with the metronome on. They’ve brought a snare drum and a tuba, and it’s no longer practice.
+- **Future City:** An escalator with standards. Every step on it lights up in order, says its number, and lights up in order again on the way down.
+- **Fantasy City:** Forty men in sandals, humming a scale because nobody’s given them a tune. There’s a shawm at the front, and it isn’t open to suggestions.
+
+## Professor Chronos
+
+It begins with its ending. Every ending turns out to be the start of the same thing a bit higher, and four of those bring you back to where you were, so it’s always just about to finish.
+
+`E5 D5 C5*4 | D5 F5 Ab5 Bb5 Ab5 F5 | G5 F5 D#5*4`
+
+- **Normal City:** A palm court quintet playing a small waltz. In the middle the cello has it at half the speed, and nobody else slows down.
+- **Future City:** A sequencer with no off switch. The endings are played properly, the climbs are sucked in backwards, and a five-note pattern underneath never lines up with any of it.
+- **Fantasy City:** Handbells and a round dance in a square where it’s been noon for a while. The ringers swap two of the bells every time round, which is how bells go on for three hours.
+
+## Rex Rocket
+
+It’s all finale: the last four bars of something triumphant, and then the last four bars of it again. Nobody’s told it that it’s over, and something small and ordinary always gets the last word.
+
+`C5' C5' C5' E5*2 D5' C5*2 | D5' D5' D5' F5*2 E5' D5*2 | E5*2 G5*2 F5*2 D5*2 | C5*3! G4' C5*4!`
+
+- **Normal City:** A stadium band on its ninth lap of honour. It gets further away each time, and then there’s a second-hand bell, and it’s back.
+- **Future City:** A victory animation that’s got stuck. It’s had to be escorted off the big screen, and it’s come back up on the lifts.
+- **Fantasy City:** The end of a coronation: choir, organ and every bell in the building. It finishes, and a sheep outside the window has something to add. It’s played on a crumhorn.
+
+## The Blur
+
+You only ever hear the end of it. The echo’s there and the tune’s already gone, and you work out what it was from what it left behind.
+
+`G4' A4' E4*3`
+
+- **Normal City:** An electric guitar that’s left the room, and its amplifier, which hasn’t. A cello’s still on yesterday. Once, it’s slow enough to hear the whole tune, and it’s lonely.
+- **Future City:** A message from somebody who’s already arrived. The network plays it back in the wrong order, and each copy has a little more of it and a little less signal.
+- **Fantasy City:** A psaltery in a cloister, and nobody at the psaltery. The walls pass it round. A viol remembers it properly, later on, when there’s nobody to correct it.
+
+## Momentum Bird
+
+One level line that doesn’t stop for breath. Bar lines and other people’s tunes go past it. It never gets louder or quicker, because it isn’t angry and it isn’t racing. It just isn’t stopping.
+
+`A4 A4 B4 A4 A4 G4 A4`
+
+- **Normal City:** One guitar, one bass and a drummer who’s been told there’s only one thing to do. Doris’s tune goes by the window, and Mr Normal’s, and Barry’s.
+- **Future City:** A line on a monitor that ought to have gone up or down by now. It’s been checked. The city slides by behind it in both directions.
+- **Fantasy City:** A hurdy-gurdy, which has a wheel, so it never needed to breathe. Village after village goes past with its own band out, and it doesn’t learn any of the names.
+
+## Voltage
+
+A bright, sensible little figure with one loose note in it, that jumps to the wrong octave whenever you’ve stopped expecting it to. Everything else carries on as if that was the plan.
+
+`C5' E5' D6! G4' C5' B4' A4' B4'`
+
+- **Normal City:** An electric piano off a skip, a double bass and finger clicks. It’s been wired by somebody with a lot of confidence, and the third note’s where the tape came off.
+- **Future City:** Everything in the building runs off her now. It’s spotless, it’s on time, and once in a while a lift opens on a floor there isn’t.
+- **Fantasy City:** A cabinet of small brass tongues, wound by hand. It plays for the queen on Thursdays. There’s a peg missing from the drum, and she’s got the peg.
+
+## Old Man Flashstep
+
+It’s been playing for a while before you notice, quietly, behind something else. You only find out that it was there when it stops.
+
+`D4' A4' E4' A4' F4' A4' E4' C4'`
+
+- **Normal City:** A piano being thoughtful over a cello, with nothing at all the matter. There’s a nylon guitar behind the curtain. There was.
+- **Future City:** A long, clean tone, like a lobby. The building’s had something running underneath since before it was built, and nobody’s found the off switch, because it’s got one.
+- **Fantasy City:** Viols, at a banquet, playing something about a swan. The lute isn’t on the list of musicians. It isn’t on any list.
+
+## Grit
+
+One low note that never lets go, whatever comes and goes on top of it. He was told to hold it.
+
+`A4*4 C5*2 | G4*6 | F4*4 G4*2 | D4*6`
+
+- **Normal City:** A cello and a bassoon on the same note, taking turns to breathe so that it never stops. A harmonica has a few words. Something small walks across the top, and everything’s very careful until it’s gone.
+- **Future City:** A generator that’s been on since before the lights were. Everything else in the city flickers. It’s load-bearing by now, and nobody’s allowed to ask how it is.
+- **Fantasy City:** The drone of a hurdy-gurdy and one very low monk, with the gate behind them. A crumhorn says what there is to say. A whistle turns out to be a wren.
+
+## Barry Burst
+
+The same three notes, a step higher and a size bigger each time, until it’s ridiculous. Then the same three notes, small, because he’s hungry.
+
+`G4' G4' C5*2 A4' A4' D5*2 B4' B4' E5*2 C5' C5' F5*2`
+
+- **Normal City:** One trombone, then two, then everybody in the building and a cymbal. Afterwards there’s a ukulele looking for a sandwich.
+- **Future City:** The readout goes up a colour each time, past red and into ones that haven’t got names. Then the fridge light comes on, and that’s the three notes as well.
+- **Fantasy City:** A bassoon starts it. By the seventh go there’s a choir, a bell and the roof. When the dust’s settled somebody’s playing it on a lute, and asking whose the pie is.
+
+## Madoria
+
+A bright phrase that a child could sing, and its shadow: the same phrase, very quiet, a moment behind and not quite in tune with it. When she stops, the shadow’s got a little left to go.
+
+`G4*2 E4 G4 C5*3 A4 | G4*2 F4 E4 D4*3 .`
+
+- **Normal City:** A celesta and a guitar being as nice as they can. There’s a cello on the landing, doing what she does, a moment after she’s done it.
+- **Future City:** A greeting, in every language, from something with a very nice voice. If you stand near the wall you can hear the recording it was made from, and it’s running slow.
+- **Fantasy City:** A recorder and a harp, at the bright end of a corridor. At the other end there’s somebody humming the same tune, and nobody’s ever met them.
+
+## Hexa
+
+Harmony the size of a cathedral, played by something the size of a teapot. It’s always both at once, so it’s never only grand and never only sweet.
+
+`C5*2 C5*2 | Db5*2 C5 Bb4 | B4*3 . | C5*4`
+
+- **Normal City:** A toy piano with one leg missing, playing something that predates the sun. Behind it, exactly as serious, there’s the organ it thinks it is.
+- **Future City:** A musical birthday card with the whole of space in it. The battery’s nearly flat, and it’s talking about eternity.
+- **Fantasy City:** A choir that only sings at the end of the world, and a musical box that’s got the same part. They’ve agreed to share it. The box is louder.
+
+## Gearshift
+
+Separate parts that don’t seem to go together. One after another they click into place, until there’s one upright, honest chord. Then he checks them all again.
+
+`D3' A3' D4' F#4' A4' . D3+A3+D4+F#4+A4*6 . . . .`
+
+- **Normal City:** Five things off a workbench: a bassoon, a plucked cello, a marimba, an electric piano and a vibraphone. Somebody’s tapping each one with a spanner and nodding.
+- **Future City:** A thing the height of a building, folding itself up small enough for the airport. Everything on it locks, and says so. It’s very proud of the seat belts.
+- **Fantasy City:** A suit of armour getting dressed by itself. Greaves, breastplate, gauntlets, visor, and a small bell on top that it’s been asked about.
+
+## Lady Overdrive
+
+It starts where something nine storeys tall would start, so low that a taxi can only hint at it. Something small has to finish it, a long way up, and does it with great dignity.
+
+`D2*3! D2 F2*2! G2*2 | A2*7! . | A5*3 A5' D6*2 C#6*2 | D6*7 .`
+
+- **Normal City:** Two tubas, a trombone and a kettledrum, squeezed into the back. The triumphant bit’s been given to one flute, and it’s standing up straight.
+- **Future City:** The lights dim for the main engine. There isn’t one, so the dashboard does the rest of it, in one small, correct tone.
+- **Fantasy City:** Something enormous turns over under the hill: bass voices, a bassoon and the big drum. A recorder on the battlements takes it from there, and salutes.
+
+## Pompom
+
+Three happy notes that don’t belong to the key that everything else is in. They’re always exactly the same three, and nothing ever explains them.
+
+`F#5' A#5' C#6'`
+
+- **Normal City:** A bandstand, on a Sunday, playing something nobody could mind. And a whistle, from inside the picnic.
+- **Future City:** The calm music from a very calm lift. It’s been serviced. The three notes aren’t on the diagram, and they aren’t on the invoice.
+- **Fantasy City:** Three good musicians and a pleasant tune in a rose garden. There’s something in the roses with a tin whistle, and it’s having the best day of its life.
+
+## hester (not in the game yet)
+
+Three blunt chops and a look, in five, over and over. It’s a practical tune and it works. Every so often something grows out of the end of it, and it isn’t sorry.
+
+`D4'! D4'! F4'! G4 D4 | A4'! G4'! F4*2`
+
+- **Fantasy City:** Fiddle, hurdy-gurdy and a pot being hit with a spoon. No choir, no bells, no fuss. Then a harp and a whistle come up through the floorboards, in the wrong key, smelling faintly of turnips.
+
+## nyx (not in the game yet)
+
+A cool line that stays underneath, where nobody’s looking, and gets there before the tune does. It creeps a little higher each time round, until it stops dead and starts again where it should have been.
+
+`E2' . G2' E2' . A2' Bb2' A2' | . G2' . E2' D2' . B1' D2'`
+
+- **Future City:** Service tunnels: a bass with the lights off, a dry little drum, and glass a long way overhead that hasn’t noticed her. That noise was the knee.
+
+## pouncealot (not in the game yet)
+
+A gallant fanfare that trips over the kerb, gets up, dusts itself off and does it again properly. He always finishes. It’s sometimes on the second go.
+
+`C5'! C5'! E5'! G5*3! E5'! C5'! | F5'! E5' Eb5' D5' Db5' C5' . .`
+
+- **Fantasy City:** Shawms, a side drum and one very proud trumpet, all in armour that doesn’t match. When it goes down you can hear the pans. The quiet part’s for the horse.
+
+## unit404 (not in the game yet)
+
+A march for one, very smart and exactly in time. Halfway through it stops to let something past, and then it goes back to the beginning, because those are the rules.
+
+`C5' . G4' C5' E5*2 C5' G4' | A4' . F4' A4' D5*2' . .`
+
+- **Future City:** One small, polished square wave with a snare drum the size of a coin. When it stops, you can hear how big the road is.

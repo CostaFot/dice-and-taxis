@@ -1,0 +1,280 @@
+import type { ReactNode } from 'react';
+import { Icon, Picture } from '../art/icons.tsx';
+import { Portrait } from '../art/portraits.tsx';
+import { FORMS, OWING, POWERS } from '../content/powers.ts';
+import { formsOf, gaugeOf, movesNow, type Offered, stateOf } from '../game/powers.ts';
+import type { Range } from '../game/stakes.ts';
+import type { Debt, Form, Meter, Ride, Run } from '../game/types.ts';
+import { Opens } from './Dossier.tsx';
+import { money, signed } from './format.ts';
+import { Change } from './parts.tsx';
+import { game } from './store.ts';
+
+/**
+ * Drivers with more to them: a gauge for whatever they've got too much or too little of, buttons for what you
+ * can ask of them, and what you owe anybody afterwards. What it all does is in `src/content/powers.ts`.
+ */
+
+/** What something does to a driver's meter. Less of some things is good news. */
+export function Moves({ meter: { name, better }, by }: { meter: Pick<Meter, 'name' | 'better'>; by: number | Range }) {
+  const [least, most] = typeof by === 'number' ? [by, by] : by;
+  const up = most > 0;
+  return (
+    <span className={`change change-meter ${up === (better === 'up') ? 'change-up' : 'change-down'}`}>
+      <Picture name="gauge" />
+      <Icon name={up ? 'up' : 'down'} />
+      <span>
+        {least === most ? signed(most) : `${signed(least)} to ${signed(most)}`} {name}
+      </span>
+    </span>
+  );
+}
+
+/** One for each step, in groups. A gap is where they turn into something else. */
+function Pegs({ meter: { most, forms, better }, gauge }: { meter: Meter; gauge: number }) {
+  return (
+    <span className={`pegs pegs-${better}`} aria-hidden="true">
+      {Array.from({ length: most }, (_, i) => (
+        <i key={i} className={`${i < gauge ? 'peg-on' : ''} ${i > 0 && forms.some(({ from }) => from === i + 1) ? 'peg-next' : ''}`} />
+      ))}
+    </span>
+  );
+}
+
+const DUE = { arrival: 'on arrival', later: 'later' } as const;
+
+/** Everything a move does to your money, your time and the meter, for better and for worse. */
+function Costs({ offered: { gains, costs, why }, meter }: { offered: Offered; meter: Meter | undefined }) {
+  if (why) return why;
+  return [...costs, ...gains].map(({ of, amount, due }) => {
+    if (of === 'money') {
+      return (
+        <Change key={due ?? of} money={amount}>
+          {due && DUE[due]}
+        </Change>
+      );
+    }
+    return of === 'minutes' ? <Change key={of} minutes={-amount} /> : meter && <Moves key={of} meter={meter} by={amount} />;
+  });
+}
+
+/** Asks for it, and puts away the card it was on. */
+const ask = ({ move }: Offered) => (event: { currentTarget: Element }) => {
+  event.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover();
+  game.act({ type: 'move', move: move.id });
+};
+
+/** Something to ask of them, with room to say what it is. */
+function MoveChoice({ offered, meter }: { offered: Offered; meter: Meter | undefined }) {
+  const { move, smallPrint, why } = offered;
+  const does = move.form ? FORMS[move.form].does : move.does;
+  return (
+    <button type="button" className="choice choice-move" aria-disabled={why !== null} onClick={ask(offered)}>
+      <span className="choice-label">{move.label}</span>
+      <span className="choice-odds">
+        <Costs offered={offered} meter={meter} />
+      </span>
+      {does && <span className="choice-says">{does}</span>}
+      {smallPrint && <span className="choice-says">{smallPrint}</span>}
+    </button>
+  );
+}
+
+/** Everything they'd do for you right now, one under another. */
+export function MoveChoices({ run, ride }: { run: Run; ride: Ride }) {
+  const meter = POWERS[ride.driver]?.meter;
+  return movesNow(run).map((offered) => <MoveChoice key={offered.move.id} offered={offered} meter={meter} />);
+}
+
+/** The same, next to each other, for while the car's moving. */
+export function MoveRow({ run, ride }: { run: Run; ride: Ride }) {
+  const moves = movesNow(run);
+  const meter = POWERS[ride.driver]?.meter;
+  if (moves.length === 0) return null;
+  return (
+    <div className="moves">
+      {moves.map((offered) => (
+        <button key={offered.move.id} type="button" className="move" aria-disabled={offered.why !== null} onClick={ask(offered)}>
+          <strong>{offered.move.label}</strong>
+          {offered.move.does && <span>{offered.move.does}</span>}
+          <span className="move-costs">
+            <Costs offered={offered} meter={meter} />
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const CARD = 'about-gauge';
+
+/** What moves the meter, going by the rules. */
+function rulesOf({ adds = {} }: Meter): string {
+  const { good = 0, brilliant = 0, bad = 0, disaster = 0, stop = 0 } = adds;
+  const says = [
+    stop && `${signed(stop)} at every stop`,
+    good && `${signed(good)} when a roll goes well`,
+    brilliant && `${signed(good + brilliant)} when it goes brilliantly`,
+    bad && `${signed(bad)}${stop ? ' more' : ''} when it goes badly`,
+    disaster && `${signed(bad + disaster)}${stop ? ' more' : ''} for a disaster`,
+  ].filter(Boolean);
+  return says.length > 0 ? `${says.join(', ')}.` : '';
+}
+
+/** All there is to know about a meter: what they turn into and when, and what moves it. */
+function Card({ run, ride, meter, children }: { run: Run; ride: Ride; meter: Meter; children?: ReactNode }) {
+  const gauge = gaugeOf(run, ride) ?? 0;
+  const state = stateOf(run, ride);
+  const rules = rulesOf(meter);
+  return (
+    <div id={CARD} className="about" popover="auto">
+      <article className="gauge-card">
+        <h3>
+          {meter.name}
+          <small>
+            {gauge} of {meter.most}
+          </small>
+        </h3>
+        <div className="meter">
+          <Pegs meter={meter} gauge={gauge} />
+        </div>
+        {children && <div className="choices">{children}</div>}
+        <ol className="rungs">
+          {meter.forms.map(({ from, form }) => (
+            <li key={form} className={state?.id === form ? 'rung rung-on' : 'rung'}>
+              <b>{from}</b>
+              <span>
+                <strong>{FORMS[form].name}.</strong> {FORMS[form].does}
+              </span>
+            </li>
+          ))}
+        </ol>
+        {rules && <p className="small">{rules}</p>}
+      </article>
+    </div>
+  );
+}
+
+/** What's waiting: anything paid for that works on the next roll, and anything there is to pay when you get there. */
+function Waiting({ ride: { boosts = [], bills = [] } }: { ride: Ride }) {
+  const adds = boosts.reduce((sum, { effects }) => sum + (effects.when?.always ?? 0), 0);
+  const safe = boosts.some(({ effects }) => effects.softens);
+  const due = bills.reduce((sum, { amount }) => sum + amount, 0);
+  const next = [adds > 0 && signed(adds), safe && 'no disaster'].filter(Boolean).join(', ');
+  if (!next && !due) return null;
+  return (
+    <span className="gauge-waiting">
+      {next && <span className="change change-up">Next roll: {next}</span>}
+      {due < 0 && <Change money={due}>on arrival</Change>}
+    </span>
+  );
+}
+
+/** Whether there's more to a form than its name. */
+const matters = ({ when, drive, mods, stops, tips, softens, foresight, minutes }: Form): boolean =>
+  Boolean(when || drive || mods || stops || tips || softens || foresight || minutes);
+
+interface GaugeProps {
+  run: Run;
+  ride: Ride;
+  /** One line of it, for the dashboard. What there is to ask for goes on the card. */
+  small?: boolean;
+}
+
+/** Where a driver's meter is and what it's made of them. Tapping it says how it works. */
+export function Gauge({ run, ride, small }: GaugeProps) {
+  const power = POWERS[ride.driver];
+  const meter = power?.meter;
+  if (!power || !meter) return null;
+  const gauge = gaugeOf(run, ride) ?? 0;
+  const state = stateOf(run, ride);
+  const others = formsOf(run, ride).filter((form) => form !== state);
+  const moves = small ? movesNow(run) : [];
+  const setup = run.encounter?.stage === 'setup';
+  // What they've been told to be comes first, and how they are after it, unless that's nothing to speak of.
+  const names = [...others, ...(state && (others.length === 0 || matters(state)) ? [state] : [])].map(({ name }) => name);
+  return (
+    <>
+      <button
+        type="button"
+        className={`gauge meter ${small ? 'gauge-small' : ''} ${setup ? 'gauge-setup' : ''}`}
+        popoverTarget={CARD}
+        aria-label={`${meter.name}, ${gauge} of ${meter.most}. ${names.join(', ')}.`}
+      >
+        <span className="gauge-name">{meter.name}</span>
+        <Pegs meter={meter} gauge={gauge} />
+        <strong key={names.join()} className="gauge-state">
+          {names.join(', ')}
+        </strong>
+        {setup && moves.length > 0 && <span className="gauge-ask">{power.verb}</span>}
+        {!small && !ride.asking && (
+          <span className="gauge-does">
+            {[...others, ...(state ? [state] : [])].map(
+              (form) =>
+                (form !== state || others.length === 0 || matters(form)) && (
+                  <span key={form.id}>
+                    {names.length > 1 && <strong>{form.name}. </strong>}
+                    {form.does}
+                  </span>
+                ),
+            )}
+            <Waiting ride={ride} />
+          </span>
+        )}
+      </button>
+      <Card run={run} ride={ride} meter={meter}>
+        {setup && moves.length > 0 && <MoveChoices run={run} ride={ride} />}
+      </Card>
+    </>
+  );
+}
+
+/* Owing */
+
+/** `pays` is for when there's a button, which says how much it is already. */
+function DebtCard({ run, debt: { to, amount, count }, pays }: { run: Run; debt: Debt; pays?: boolean }) {
+  const owing = OWING[to];
+  if (!owing) return null;
+  return (
+    <article className="condition debt">
+      <Portrait id={to} forms={debtForms(run, to)} />
+      <Opens id={to} />
+      <div>
+        <h3>
+          {owing.name}
+          {count > 1 && ` ×${count}`}
+          {!pays && <small>{money(amount)} owed</small>}
+        </h3>
+        <p>{owing.does.replace('{n}', `${count}`)}</p>
+      </div>
+      {pays ? (
+        <button type="button" className="button button-pay" aria-disabled={amount > run.money} onClick={() => game.act({ type: 'repay', to })}>
+          Pay {money(amount)}
+        </button>
+      ) : (
+        <p className="debt-when">You can pay it before the next journey. Whatever’s still owed at the end of the day comes out of what you’ve got left.</p>
+      )}
+    </article>
+  );
+}
+
+const debtForms = (run: Run, to: Debt['to']) => formsOf(run, { driver: to }).map(({ id }) => id);
+
+/** Everybody you owe, with a way of doing something about it. */
+export const Debts = ({ run }: { run: Run }) => run.debts?.map((debt) => <DebtCard key={debt.to} run={run} debt={debt} pays />);
+
+/** The same as reminders on the map, next to what's going on in the city. */
+export const DebtBadges = ({ run }: { run: Run }) =>
+  run.debts?.map((debt) => (
+    <li key={debt.to}>
+      <button type="button" className="badge badge-debt" aria-label={`${OWING[debt.to]?.name}, ${money(debt.amount)} owed`} popoverTarget={`owed-${debt.to}`}>
+        <span>
+          <Portrait id={debt.to} forms={debtForms(run, debt.to)} />
+          <b>{money(debt.amount)}</b>
+        </span>
+      </button>
+      <div id={`owed-${debt.to}`} className="about" popover="auto">
+        <DebtCard run={run} debt={debt} />
+      </div>
+    </li>
+  ));

@@ -1,8 +1,8 @@
 import type { Driver, DriverId } from '../game/types.ts';
-
-const she = { they: 'she', them: 'her', their: 'her' };
-const he = { they: 'he', them: 'him', their: 'his' };
-const it = { they: 'it', them: 'it', their: 'its' };
+import { LEGENDS } from './cast/legends.ts';
+import { he, it, she } from './cast/pronouns.ts';
+import { TOWN } from './cast/town.ts';
+import { WONDERS } from './cast/wonders.ts';
 
 /** The cast. Fixed, so players get to know them: who's worth it, who's cheap, and who's lying. */
 export const DRIVERS: readonly Driver[] = [
@@ -570,6 +570,9 @@ export const DRIVERS: readonly Driver[] = [
     cancelNews: 'Driver takes other call, goes there',
     review: { good: 'Said hello to the group.', bad: 'Didn’t say hello to the group.' },
   },
+  ...TOWN,
+  ...LEGENDS,
+  ...WONDERS,
 ];
 
 const byId = new Map<DriverId, Driver>(DRIVERS.map((driver) => [driver.id, driver]));

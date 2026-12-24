@@ -126,7 +126,7 @@ const list: readonly Condition[] = [
     prices: 1.2,
     pay: 1.25,
     weights: { police: 0.3, medical: 3 },
-    traitMods: { onCall: 2 },
+    traitMods: { onCall: 2, knowsTheTruth: 4 },
   },
   {
     id: 'aliens',
@@ -145,7 +145,7 @@ const list: readonly Condition[] = [
     traffic: 1.25,
     pay: 2,
     weights: { conversation: 1.5 },
-    traitMods: { conspiracy: 4 },
+    traitMods: { conspiracy: 4, knowsTheTruth: 4 },
   },
   {
     id: 'deepOne',
@@ -165,7 +165,7 @@ const list: readonly Condition[] = [
     traffic: 2,
     pay: 2,
     weights: { animal: 2 },
-    traitMods: { temper: 3, nightsOnly: 3 },
+    traitMods: { temper: 3, nightsOnly: 3, knowsTheTruth: 4 },
   },
 ];
 
