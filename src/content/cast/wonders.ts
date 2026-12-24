@@ -6,8 +6,8 @@ export const WONDERS: readonly Driver[] = [
   {
     // What's on the roof is the gate of a castle. He was asked to hold it.
     id: 'grit',
-    name: 'Grit',
-    short: 'Grit',
+    name: 'Ruts',
+    short: 'Ruts',
     pronouns: he,
     stars: 3,
     traits: ['berserker', 'collateralDamage'],
@@ -22,7 +22,7 @@ export const WONDERS: readonly Driver[] = [
     quote: 'I’ve crossed the battlefield. I can cross this intersection.',
     accept: ['Get in. It’s going to rain.', '…Fine.'],
     reject: ['Put that away. People have suffered enough.', 'No.'],
-    leave: 'Grit has walked off into some weather. He’d brought his own.',
+    leave: 'Ruts has walked off into some weather. He’d brought his own.',
     idle: [
       'That’s a castle gate on the roof. I was told to hold it. Nobody said for how long.',
       'I had a horse. He’s fine. We don’t talk.',

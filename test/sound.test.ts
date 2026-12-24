@@ -142,7 +142,7 @@ describe('cues', () => {
     expect(cueFor(0)).toEqual({ then: -0.1, form: 'irritated' });
   });
 
-  it('puts the red light on once a ride, when Grit’s first livid', () => {
+  it('puts the red light on once a ride, when Ruts’s first livid', () => {
     const run = riding('grit');
     Object.assign(run.ride ?? {}, { gauge: 0 });
     const lit: number[] = [];

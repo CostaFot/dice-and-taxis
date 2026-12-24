@@ -13,7 +13,7 @@ import { ONAIR_FORMS, ONAIR_POWERS } from './cast/onair.ts';
  */
 
 const forms: Form[] = [
-  // Grit. Every stop makes it worse.
+  // Ruts. Every stop makes it worse.
   { id: 'calm', trait: 'berserker', name: 'Calm', does: 'For now.' },
   { id: 'irritated', trait: 'berserker', name: 'Irritated', does: 'Adds 1 to every roll.', when: { always: 1 } },
   {
@@ -24,7 +24,7 @@ const forms: Form[] = [
     when: { always: 3 },
     tips: { good: -10, label: 'Collateral damage' },
     redLight: true,
-    report: { still: 'Grit lost his temper on the way, and he hasn’t got it back.', was: 'Grit was still livid the last time you saw him.' },
+    report: { still: 'Ruts lost his temper on the way, and he hasn’t got it back.', was: 'Ruts was still livid the last time you saw him.' },
   },
   {
     id: 'roadRage',
@@ -34,7 +34,7 @@ const forms: Form[] = [
     when: { always: 6 },
     tips: { good: -20, label: 'Collateral damage' },
     shakes: true,
-    report: { still: 'You’ve arrived, and Grit is still furious.', was: 'Grit was furious when you parted. You could hear him from the next street.' },
+    report: { still: 'You’ve arrived, and Ruts is still furious.', was: 'Ruts was furious when you parted. You could hear him from the next street.' },
   },
 
   // Barry Burst. Runs on success and pasties.

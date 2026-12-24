@@ -618,7 +618,7 @@ What the ten of them do. The numbers are in `src/content/powers.ts`.
 
 | Who | Gauge | What moves it | What that does | When it starts again |
 | --- | --- | --- | --- | --- |
-| Grit | Rage | Every stop, and more when it goes badly | Better and better rolls. From Livid up, a good one breaks something and you pay for it | Every ride |
+| Ruts | Rage | Every stop, and more when it goes badly | Better and better rolls. From Livid up, a good one breaks something and you pay for it | Every ride |
 | Barry Burst | Power | Up when it goes well, down when it goes badly. Food | Mint and strawberry are faster and roll better, and strawberry burns some at every stop. Nearly full, you can ask for Extremely Vanilla: one enormous roll, a bill for the bumper and an empty Barry. Near the bottom he's hungry, and worse at everything until he's fed | Every day |
 | Jiyoon | Combo | Up when it goes well. One bad result and it's gone | Better rolls | Every day |
 | Voltage | Charge | Up when it goes well, down when it goes badly. Earthing it | Faster, with better rolls. Overloaded, she blows a fuse at every stop and you pay for it | Every ride |
@@ -631,7 +631,7 @@ What the ten of them do. The numbers are in `src/content/powers.ts`.
 
 ### When one of them changes
 
-From Costa's brother's notes of 24 December 2026. Grit could be in an absolute road rage when you got there and
+From Costa's brother's notes of 24 December 2026. Ruts could be in an absolute road rage when you got there and
 look perfectly calm about it on the results.
 
 - **You see it happen.** Reading how it went comes first, and the gauge says what's coming. Once you've carried on,
@@ -640,11 +640,11 @@ look perfectly calm about it on the results.
 - **It stays as long as it's true,** on the results, in “On the way” and in their dossier while they're driving.
 - **If they've changed back they look like themselves,** and there's one line about it in the driver report.
   Somebody who left you on the way gets theirs after the last thing that happened with them.
-- **Only the ones you couldn't miss:** Grit from Livid up, Barry's three flavours, Voltage overloaded, Clementine
+- **Only the ones you couldn't miss:** Ruts from Livid up, Barry's three flavours, Voltage overloaded, Clementine
   after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
   that's enough. Having a `report` in `content/powers.ts` is what makes it one.
 - **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
-- **Grit gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
+- **Ruts gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
   and there's an eclipse over the streets. Then the amber comes on underneath it, and it was a traffic light.
   Costa's brother asked for an eclipse, and a red one over a man in a rage is somebody else's picture, so this
   is ours. It's over in three seconds. The way there, the signs, the names and the taxi can be read all through it,
