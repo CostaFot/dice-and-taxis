@@ -267,6 +267,8 @@ react. Tap the map and the city does.
   Nothing that looks like one of the city's conditions, and nothing that looks like money, or it'd mean something.
 - **Landmarks bounce and the taxi hops and toots.** A sign still opens its card and a landmark still says its line.
 - **A drag isn't a tap,** and a new tap takes over from the last one, so nothing queues up.
+- **The dice under the sign bounce as well** (issue 32). The one you tap hops up its string and knocks the other one
+  away. Only on the home screen: the sign in the front page's advert is a picture of a sign.
 
 ## What flies about
 

@@ -23,6 +23,11 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.14.0',
+    date: '2026-12-24',
+    changes: [{ says: 'Tap the dice under the sign and they bounce. It isn’t a roll, so don’t read anything into it.', ticket: 'COS-607', issue: 32 }],
+  },
+  {
     version: '0.13.0',
     date: '2026-12-24',
     changes: [
