@@ -90,8 +90,8 @@ function kindOf({ encounter }: Highlight): Kind {
   // Unless you kept out of it.
   if ((band || because) && encounterById(encounter.id).needs?.some(isStrange)) return 'strange';
   const trait = because && TRAITS[because];
-  // Feeling awful about it, or parking somewhere stupid, only changed the bill.
-  if (trait && !trait.guilt && !trait.fines) return 'trait';
+  // Feeling awful about it, or parking somewhere stupid, only changed the bill. Keeping it from getting worse isn't news either.
+  if (trait && !trait.guilt && !trait.fines && !trait.softens) return 'trait';
   return band === 'disaster' || band === 'brilliant' ? band : 'ordinary';
 }
 

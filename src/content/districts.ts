@@ -42,3 +42,6 @@ export const DISTRICTS = Object.fromEntries(
     .flat()
     .map((district) => [district.id, district]),
 ) as Record<DistrictId, District>;
+
+/** What a list that goes by district has for this one. Away from Normal City that's often what it has for the nearest thing to it. */
+export const forDistrict = <T>(list: Partial<Record<DistrictId, T>> | undefined, id: DistrictId): T | undefined => list?.[id] ?? list?.[DISTRICTS[id].like ?? id];

@@ -50,6 +50,8 @@ export const FARE = {
   stars: { 1: 0.75, 2: 1, 3: 1.4 } satisfies Record<Stars, number>,
   /** Each asking price is nudged by up to this much either way. */
   spread: 0.12,
+  /** Nobody asks for less than this, whatever they're driving. */
+  least: 5,
 };
 
 export const MARKET = {
@@ -60,10 +62,12 @@ export const MARKET = {
   gap: [2.5, 7],
   /** Seconds a driver waits around. Better ones don't. */
   stay: { 1: [17, 28], 2: [14, 24], 3: [10, 18] } satisfies Record<Stars, readonly [number, number]>,
-  /** How common each rating is. */
-  mix: { 1: 1.1, 2: 1, 3: 0.75 } satisfies Record<Stars, number>,
-  /** How much more you see of the two who only work in the city you're in. */
-  locals: 1.6,
+  /** How common each rating is, however many drivers there are to share it. */
+  mix: { 1: 4.4, 2: 4, 3: 3 } satisfies Record<Stars, number>,
+  /** The same for anybody who only comes out at night, each. */
+  nights: 2,
+  /** And for each of the two who only work in the city you're in. */
+  locals: 1.5,
   /** Seconds between shift changes. */
   wave: [30, 42],
   /** Map distance a driver starts from you. */

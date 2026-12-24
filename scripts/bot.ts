@@ -4,8 +4,10 @@ import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, offerBy, priceOf, ready } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { type Likely, likely } from '../src/game/likely.ts';
-import { oddsFor } from '../src/game/ride.ts';
+import { movesNow, type Offered } from '../src/game/powers.ts';
+import { canChoose, oddsFor, refusalOf } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
+import { timeLeft } from '../src/game/time.ts';
 import type { Offer, Run, Stars } from '../src/game/types.ts';
 
 /**
@@ -66,6 +68,37 @@ function chooseOffer(run: Run, style: Style, waited: number): Offer | null {
   return good || waited >= style.holdOut ? best : null;
 }
 
+/** Roughly what a good result is worth over a bad one, and a minute, in florins. */
+const WORTH = { result: 18, minute: 2 };
+
+/** What a move looks like it's worth, going by what's on the button. */
+function gainFrom(run: Run, { move, costs }: Offered): number {
+  const price = costs.reduce((sum, { of, amount }) => sum - amount * { money: 1, minutes: WORTH.minute, meter: 0.5 }[of], 0);
+  if (move.rescues || move.again) {
+    const { minutes = 0, money = 0, stranded = false, refund = 0 } = run.encounter?.outcome ?? {};
+    const lost = Math.max(0, minutes) * WORTH.minute - money + (stranded ? 30 : 0) - refund * 10;
+    return lost * (move.again ? 0.6 : 1) - price;
+  }
+  // Tries it on a copy, and sees what that does to the odds.
+  const after = structuredClone(run);
+  perform(after, { type: 'move', move: move.id });
+  const better = run.phase === 'encounter' ? oddsFor(after, 0).good - oddsFor(run, 0).good : 0;
+  const quicker = (run.ride?.left ?? 0) - (after.ride?.left ?? 0);
+  return better * WORTH.result + quicker * WORTH.minute - price;
+}
+
+/** Makes whichever move looks best, if any of them looks worth it. */
+function tend(run: Run, style: Style): boolean {
+  if (!style.usesAbilities) return false;
+  const [best] = movesNow(run)
+    .filter(({ why }) => !why)
+    .map((offer) => ({ offer, gain: gainFrom(run, offer) }))
+    .sort((a, b) => b.gain - a.gain);
+  if (!best || best.gain <= 1) return false;
+  perform(run, { type: 'move', move: best.offer.move.id });
+  return true;
+}
+
 export interface Trace {
   seconds: number;
   bookingSeconds: number;
@@ -97,6 +130,8 @@ export function play(run: Run, style: Style): Trace {
     if (guard > 200_000) throw new Error(`Stuck in ${run.phase}, seed ${run.seed}`);
     switch (run.phase) {
       case 'brief': {
+        // Nobody likes owing anybody, but they'd like to be able to get home.
+        for (const { to, amount } of [...(run.debts ?? [])]) if (run.money - amount >= 30) perform(run, { type: 'repay', to });
         const [direct, detour] = run.journey.ways;
         if (detour && direct && detour.minutes < direct.minutes + 1) perform(run, { type: 'way', way: 1 });
         perform(run, { type: 'start' });
@@ -137,6 +172,16 @@ export function play(run: Run, style: Style): Trace {
         break;
       }
       case 'pickup':
+        if (run.ride?.asking) {
+          // In a hurry, the first one. Otherwise the next.
+          const moves = movesNow(run);
+          const { move } = (timeLeft(run).hurry === 'calm' ? moves[1] : moves[0]) as Offered;
+          perform(run, { type: 'move', move: move.id });
+          trace.seconds += style.reaction;
+        }
+        advance(run, step);
+        trace.seconds += step;
+        break;
       case 'ride':
         advance(run, step);
         trace.seconds += step;
@@ -152,13 +197,17 @@ export function play(run: Run, style: Style): Trace {
         const active = run.encounter;
         if (!active) throw new Error('No encounter');
         if (active.stage === 'setup') {
+          if (tend(run, style)) {
+            trace.seconds += 2;
+            break;
+          }
           trace.encounters[active.id] = (trace.encounters[active.id] ?? 0) + 1;
           trace.seconds += 6;
           const first = looks(oddsFor(run, 0).good);
           const second = encounter(active.id).choices?.[1];
-          const safe = second?.certain !== undefined && (second.cost ?? 0) <= run.money;
           const other = looks(oddsFor(run, 1).good);
-          const choice = safe ? (first >= style.nerve ? 0 : 1) : other > first && (second?.cost ?? 0) <= run.money ? 1 : 0;
+          const can = second !== undefined && canChoose(run, second) && !refusalOf(run, 1);
+          const choice = !can ? 0 : second.certain ? (first >= style.nerve ? 0 : 1) : other > first ? 1 : 0;
           perform(run, { type: 'choose', choice });
           break;
         }
@@ -167,6 +216,7 @@ export function play(run: Run, style: Style): Trace {
             perform(run, { type: 'ability', ability: 'backseat' });
             break;
           }
+          if (tend(run, style)) break;
           if (active.roll) trace.bands[active.roll.band] = (trace.bands[active.roll.band] ?? 0) + 1;
           if (active.outcome?.stranded) trace.strandings += 1;
           trace.seconds += 5;

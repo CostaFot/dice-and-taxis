@@ -1,5 +1,6 @@
 import { advanceBooking, makeOffer, openMarket, refresh, select, setBid, useBookingAbility } from './booking.ts';
-import { advanceEncounter, advancePickup, advanceRide, choose, closeEncounter, reroll } from './ride.ts';
+import { repay } from './powers.ts';
+import { advanceEncounter, advancePickup, advanceRide, choose, closeEncounter, makeMove, reroll } from './ride.ts';
 import { finishJourney, moveOn } from './run.ts';
 import type { Action, Run } from './types.ts';
 
@@ -30,6 +31,7 @@ export function perform(run: Run, action: Action): void {
     case 'brief':
       if (action.type === 'way' && run.journey.ways[action.way]) run.journey.way = action.way;
       if (action.type === 'start') openMarket(run);
+      if (action.type === 'repay') repay(run, action.to);
       return;
     case 'booking':
       if (action.type === 'select') select(run, action.key);
@@ -38,6 +40,10 @@ export function perform(run: Run, action: Action): void {
       if (action.type === 'refresh') refresh(run);
       if (action.type === 'ability') useBookingAbility(run, action.ability);
       if (action.type === 'skip' && !run.market.bid) finishJourney(run, 'skipped');
+      return;
+    case 'pickup':
+    case 'ride':
+      if (action.type === 'move') makeMove(run, action.move);
       return;
     case 'cancelled':
       if (action.type === 'continue') {
@@ -48,6 +54,7 @@ export function perform(run: Run, action: Action): void {
     case 'encounter':
       if (action.type === 'choose') choose(run, action.choice);
       if (action.type === 'ability' && action.ability === 'backseat') reroll(run);
+      if (action.type === 'move') makeMove(run, action.move);
       if (action.type === 'continue') closeEncounter(run);
       return;
     case 'results':

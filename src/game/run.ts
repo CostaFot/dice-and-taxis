@@ -3,6 +3,7 @@ import { APPOINTMENTS, appointment, HOME } from '../content/appointments.ts';
 import { CONDITION_LIST, CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
+import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { type City, cityOf, cityWith, findRoute, nodeAt, roadId, routeLength, stretches } from './city.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
@@ -26,6 +27,7 @@ import type {
   Appointment,
   CityId,
   ConditionId,
+  DistrictId,
   Ending,
   Highlight,
   Journey,
@@ -126,9 +128,17 @@ export function nextConditions(run: Run, quiet: boolean, trip: Trip): ActiveCond
   return active;
 }
 
-/** Minutes for an ordinary driver, with each stretch slowed by whatever is going on there. */
-export const minutesFor = (route: readonly NodeId[], active: readonly ActiveCondition[]): number =>
-  stretches(route).reduce((sum, stretch) => sum + (stretch.road.length / 100) * PACE * delayOn(active, stretch), 0);
+/**
+ * Minutes for an ordinary driver, with each stretch slowed by whatever is going on there. The other
+ * kind have a `pace` of their own, or nothing slows them by more than `most`.
+ */
+export const minutesFor = (
+  route: readonly NodeId[],
+  active: readonly ActiveCondition[],
+  pace: (district: DistrictId) => number = () => 1,
+  most = Infinity,
+): number =>
+  stretches(route).reduce((sum, stretch) => sum + (stretch.road.length / 100) * PACE * Math.min(most, delayOn(active, stretch)) * pace(stretch.district), 0);
 
 function wayAlong(route: NodeId[], usual: readonly NodeId[], active: readonly ActiveCondition[]): Way {
   const meets = new Set<ConditionId>();
@@ -297,7 +307,6 @@ export function passMinutes(run: Run, minutes: number): void {
   }
 }
 
-/** Closes the journey, one way or the other, and writes it up. */
 /** Not the same as costing time: taking the long way round on purpose isn't anything going wrong. */
 export const wentWrong = ({ good, encounter }: Highlight): boolean => !good && (!encounter || encounter.band !== null || encounter.because !== null);
 
@@ -314,6 +323,7 @@ function reviewOf(run: Run, ride: Ride): Review {
   return { driver: ride.driver, stars, text: driver(ride.driver).review[stars >= REVIEW.happy ? 'good' : 'bad'], why };
 }
 
+/** Closes the journey, one way or the other, and writes it up. */
 export function finishJourney(run: Run, missed: MissReason | null): void {
   const { journey, ride } = run;
   const arrived = ride !== null && ride.left <= 0;
@@ -339,6 +349,8 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
   if (onTime) stars = spare >= RATING.early ? 3 : 2;
   else if (arrived && spare > -RATING.nearly) stars = 1;
 
+  if (run.index >= JOURNEYS - 1 || run.misses >= run.loadout.lives) collectDebts(run);
+
   run.results.push({
     appointment: journey.appointment,
     onTime,
@@ -357,6 +369,12 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
   });
   run.encounter = null;
   run.phase = 'results';
+}
+
+/** The end of the day. Whoever's owed gets what there is. */
+function collectDebts(run: Run): void {
+  for (const { to, amount } of run.debts ?? []) pay(run, OWING[to]?.name ?? 'A debt', -amount);
+  if (run.debts) run.debts = [];
 }
 
 /** What comes after the results screen: the next appointment, or the end of the day. */

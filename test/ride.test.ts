@@ -88,6 +88,7 @@ describe('encounters', () => {
     until(run, () => run.encounter?.stage === 'result', 60);
     perform(run, { type: 'ability', ability: 'backseat' });
     expect(run.encounter?.stage).toBe('rolling');
+    expect(run.ride?.shouted).toBe(true);
     until(run, () => run.encounter?.stage === 'result', 60);
     run.cooldowns.backseat = 0;
     perform(run, { type: 'ability', ability: 'backseat' });
