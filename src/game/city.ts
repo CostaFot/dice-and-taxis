@@ -57,6 +57,8 @@ export interface Plan {
   signs: readonly { says: string; at: readonly [x: number, y: number] }[];
   /** Streets that somebody's put a spell on. It's only for show. */
   enchanted?: readonly string[];
+  /** Where a portal can open, and where you'd come out. They're no use to anybody until one does. */
+  portals?: readonly (readonly [end: readonly [x: number, y: number], other: readonly [x: number, y: number]])[];
 }
 
 /** Past the edge of the streets, for anything that has to fill the screen. */
@@ -68,8 +70,8 @@ const COST: Record<Road['kind'], number> = { main: 0.8, side: 1, lane: 1.15, fer
 const AVOID_COST = 3.5;
 /** Nobody drives down a road that's shut unless they're already standing in it. */
 const SHUT_COST = 60;
-/** And everybody would rather go down one that takes no time. */
-const QUICK_COST = 0.05;
+/** How far it is through a portal. It's a step, so mind it. */
+const THROUGH = 8;
 
 /** Junctions are numbered from here, a thousand to each city. */
 const FIRST: Record<CityId, NodeId> = { normal: 1000, future: 2000, fantasy: 3000 };
@@ -99,6 +101,7 @@ export class City {
   readonly sea: readonly Point[];
   private readonly byId: ReadonlyMap<NodeId, CityNode>;
   private readonly links: ReadonlyMap<NodeId, readonly Link[]>;
+  private readonly portals = new Map<NodeId, Link[]>();
   /** Everywhere from everywhere, once somebody's asked. */
   private readonly known = new WeakMap<How, Map<NodeId, Tree>>();
 
@@ -127,6 +130,12 @@ export class City {
     this.nodes = all.filter(({ id }) => reachable.has(id));
     this.corners = this.nodes.filter(({ id, level }) => level === 0 && links.get(id)?.length !== 2);
     this.roads = roads.filter(({ a }) => reachable.has(a));
+
+    for (const [end, other] of plan.portals ?? []) {
+      const [a, b] = [this.near(...end), this.near(...other)];
+      const road: Road = { a, b, kind: 'lane', street: '', length: THROUGH, level: 0, ramp: false, tunnel: false, portal: true };
+      for (const [from, to] of [[a, b], [b, a]] as const) this.portals.set(from, [...(this.portals.get(from) ?? []), { to, road, id: roadId(a, b), district: this.node(to).district }]);
+    }
   }
 
   districtAt(p: Point): DistrictId {
@@ -186,14 +195,18 @@ export class City {
   }
 
   road(a: NodeId, b: NodeId): Pick<Link, 'road' | 'district'> {
-    const link = this.links.get(a)?.find(({ to }) => to === b);
+    const link = this.link(a, b);
     if (!link) throw new Error(`No road from ${a} to ${b}`);
     return link;
   }
 
+  private link(a: NodeId, b: NodeId): Link | undefined {
+    return [this.links, this.portals].flatMap((links) => links.get(a) ?? []).find(({ to }) => to === b);
+  }
+
   /** Whether every step of a route is a road that's really there. */
   joins(route: readonly NodeId[]): boolean {
-    return route.every((id, i) => this.byId.has(id) && (i === 0 || this.links.get(route[i - 1] as NodeId)?.some(({ to }) => to === id) === true));
+    return route.every((id, i) => this.byId.has(id) && (i === 0 || this.link(route[i - 1] as NodeId, id) !== undefined));
   }
 
   /** Every road that meets at a junction. */
@@ -210,7 +223,7 @@ export class City {
     return tree;
   }
 
-  private explore(from: NodeId, { avoid, slow, shut, quick }: How = CLEAR): Tree {
+  private explore(from: NodeId, { avoid, slow, shut, portals }: How = CLEAR): Tree {
     const cost = new Map<NodeId, number>([[from, 0]]);
     const previous = new Map<NodeId, NodeId>();
     const settled = new Set<NodeId>();
@@ -220,11 +233,11 @@ export class City {
       const [spent, current] = next;
       if (settled.has(current)) continue;
       settled.add(current);
-      for (const { to, road, id } of this.links.get(current) ?? []) {
+      const through = (this.portals.get(current) ?? []).filter(({ id }) => portals?.has(id));
+      for (const { to, road, id } of [...(this.links.get(current) ?? []), ...through]) {
         let price = road.length * COST[road.kind];
         if (avoid?.has(this.byId.get(to)?.district as DistrictId) || slow?.has(id)) price *= AVOID_COST;
         if (shut?.has(id)) price *= SHUT_COST;
-        if (quick?.has(id)) price *= QUICK_COST;
         if (spent + price >= (cost.get(to) ?? Infinity)) continue;
         cost.set(to, spent + price);
         previous.set(to, current);
@@ -241,7 +254,8 @@ export interface How {
   avoid?: ReadonlySet<DistrictId>;
   slow?: ReadonlySet<RoadId>;
   shut?: ReadonlySet<RoadId>;
-  quick?: ReadonlySet<RoadId>;
+  /** The ones that are open. */
+  portals?: ReadonlySet<RoadId>;
 }
 
 /** An ordinary day, with nothing in the way. */

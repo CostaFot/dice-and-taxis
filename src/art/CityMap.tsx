@@ -2,7 +2,7 @@ import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { useOutside } from '../fx/outside.ts';
-import { CITY_BOUNDS, type City as CityPlan, cityOf, nodeAt, type Point, type Road, roadId, type RoadKind } from '../game/city.ts';
+import { CITY_BOUNDS, type City as CityPlan, cityOf, nodeAt, type Point, type Road, roadId, type RoadKind, stretches } from '../game/city.ts';
 import { keyOf, type Trouble, troubleOf, unkey } from '../game/trouble.ts';
 import type { ActiveCondition, CityId, ConditionId, DistrictId, NodeId } from '../game/types.ts';
 import type { Light } from './backdrops.tsx';
@@ -99,10 +99,10 @@ function drawn(id: CityId) {
 }
 
 /** The roads something's been done to. What's over the top of everything stays that way. */
-function marked(city: CityPlan, { shut, slow, quick }: Trouble) {
+function marked(city: CityPlan, { shut, slow }: Trouble) {
   const roads = [];
   for (const over of [false, true]) {
-    for (const [how, ids] of [['slow', slow], ['quick', quick], ['shut', shut]] as const) {
+    for (const [how, ids] of [['slow', slow], ['shut', shut]] as const) {
       for (const kind of ['lane', 'side', 'main', 'ferry'] as const) {
         const d = city.roads
           .filter((road) => road.kind === kind && ids.has(roadId(road.a, road.b)) && (deckOf(road) === 'over') === over)
@@ -394,8 +394,8 @@ export function CityMap({
 function signsOf(item: ActiveCondition) {
   const trouble = troubleOf(item);
   if (!trouble) return [];
-  const { site, shut, quick } = trouble;
-  const how = quick.size > 0 ? 'quick' : shut.size > 0 ? 'shut' : 'slow';
+  const { site, shut, portals } = trouble;
+  const how = portals.size > 0 ? 'portal' : shut.size > 0 ? 'shut' : 'slow';
   return [site.at, ...(site.out ? [site.out] : [])].map(([x, y]) => ({ x, y, id: item.id, how }));
 }
 
@@ -444,13 +444,33 @@ export function YouMarker({ x, y, k }: Point & { k: number }) {
   );
 }
 
+/** A route is all one piece, unless there's a portal in it. Then it stops at one end and carries on from the other. */
+function piecesOf(route: readonly NodeId[]) {
+  const pieces: { points: Point[]; start: number; long: number }[] = [];
+  let far = 0;
+  let through = true;
+  for (const { from, to, road } of stretches(route)) {
+    if (!road.portal) {
+      if (through) pieces.push({ points: [from], start: far, long: 0 });
+      const piece = pieces[pieces.length - 1] as (typeof pieces)[number];
+      piece.points.push(to);
+      piece.long += road.length;
+    }
+    through = road.portal === true;
+    far += road.length;
+  }
+  return pieces.map(({ points, start, long }) => ({ d: line(points), start: start / far, share: long / far }));
+}
+
 export function Route({ route, k, kind, done }: { route: readonly NodeId[]; k: number; kind: 'main' | 'pickup'; /** Share already driven. */ done?: number }) {
-  const d = routeLine(route);
+  const pieces = piecesOf(route);
+  const d = pieces.map((piece) => piece.d).join('');
   return (
     <g className={`route route-${kind}`} fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d={d} className="route-edge" strokeWidth={9 * k} />
       <path d={d} className="route-line" strokeWidth={5 * k} />
-      {done !== undefined && <path d={d} className="route-done" strokeWidth={5 * k} pathLength={1} strokeDasharray={`${done} 2`} />}
+      {done !== undefined &&
+        pieces.map(({ d, start, share }) => done >= start && <path key={start} d={d} className="route-done" strokeWidth={5 * k} pathLength={1} strokeDasharray={`${(done - start) / share} 2`} />)}
     </g>
   );
 }

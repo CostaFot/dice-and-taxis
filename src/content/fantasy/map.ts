@@ -124,6 +124,13 @@ export const FANTASY: Plan = {
     { name: 'Late Gate', kind: 'side', via: [[790, 1050], [800, 1130], [806, 1220], [806, 1500], [806, 2100]] },
   ],
   enchanted: ['the Floating Bridge', 'Same Again Lane', 'Formerly Street'],
+  portals: [
+    [[428, 316], [452, 640]],
+    [[512, 812], [720, 950]],
+    [[690, 381], [846, 740]],
+    [[300, 306], [330, 669]],
+    [[501, 948], [700, 1120]],
+  ],
   signs: [
     { says: 'Floating Bridge', at: [930, 508] },
     { says: 'Ferry', at: [612, 662] },

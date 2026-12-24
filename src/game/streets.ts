@@ -54,6 +54,8 @@ export interface Road {
   /** It goes from one level to another. `level` is then the higher of the two. */
   ramp: boolean;
   tunnel: boolean;
+  /** Not a road at all. You're at one end of it, and then you're at the other. */
+  portal?: boolean;
 }
 
 /** A road that runs off the edge of the map. Only for show. */

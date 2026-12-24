@@ -385,30 +385,35 @@ async function choices(page: Page): Promise<void> {
     for (const item of ENCOUNTERS) {
       const { id, needs, not, onlyTrait, choices } = item;
       if (!choices) continue;
-      const cast = DRIVERS.filter((d) => !not?.includes(d.id) && (!onlyTrait || [...d.traits, d.hidden].includes(onlyTrait)));
-      // Whoever's got the most to say about it, and whoever's name takes up the most room in it.
-      const chatty = cast.reduce((a, b) => (remark(b, item).length > remark(a, item).length ? b : a));
-      const longest = cast.reduce((a, b) => (b.short.length > a.short.length ? b : a));
-      for (const d of new Set(item.setup.includes('{driver}') ? [chatty, longest] : [chatty])) {
-        const run = riding(d.id);
-        run.money = 995;
-        meet(run, id, needs?.slice());
-        if (run.encounter) run.encounter.says = remark(d, item);
-        // Anything that can happen on an ordinary day could be the first ever, and that comes with a tip.
-        run.seen = [id];
-        await open(page, run, needs ? 1 : 0);
-        const where = `${width}×${height}, ${id} with ${d.id}`;
-        await check(page, where);
-        if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
-        if (d !== chatty || !choices.some(({ cost }) => cost)) continue;
-        // Not being able to afford one of them, and pressing it anyway.
-        run.money = 0;
-        await open(page, run);
-        await sleep(400);
-        await page.ask(`document.querySelector('.choice[aria-disabled="true"]').click()`);
-        await sleep(60);
-        if (!(await page.ask<boolean>(`document.querySelector('.view .toast') !== null`))) report(`doesn’t say why not: ${id}`, where);
-        await check(page, `${where}, broke`);
+      // The way it usually goes, and every other way it's told.
+      for (const { when, setup = item.setup } of [{ when: undefined }, ...(item.variants ?? [])]) {
+        const because = CONDITION_LIST.find((condition) => condition.id === when);
+        const city = because ? because.city : (when as CityId | undefined);
+        const cast = DRIVERS.filter((d) => !not?.includes(d.id) && (!onlyTrait || [...d.traits, d.hidden].includes(onlyTrait)) && (!city || (d.city ?? city) === city));
+        // Whoever's got the most to say about it, and whoever's name takes up the most room in it.
+        const chatty = cast.reduce((a, b) => (remark(b, item).length > remark(a, item).length ? b : a));
+        const longest = cast.reduce((a, b) => (b.short.length > a.short.length ? b : a));
+        for (const d of new Set(setup.includes('{driver}') ? [chatty, longest] : [chatty])) {
+          const run = riding(d.id, city ? { city } : {});
+          run.money = 995;
+          meet(run, id, because ? [because.id] : needs?.slice());
+          if (run.encounter) run.encounter.says = remark(d, item);
+          // Anything that can happen on an ordinary day could be the first ever, and that comes with a tip.
+          run.seen = [id];
+          await open(page, run, needs || because ? 1 : 0);
+          const where = `${width}×${height}, ${id} with ${d.id}${when ? ` in ${when}` : ''}`;
+          await check(page, where);
+          if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
+          if (when || d !== chatty || !choices.some(({ cost }) => cost)) continue;
+          // Not being able to afford one of them, and pressing it anyway.
+          run.money = 0;
+          await open(page, run);
+          await sleep(400);
+          await page.ask(`document.querySelector('.choice[aria-disabled="true"]').click()`);
+          await sleep(60);
+          if (!(await page.ask<boolean>(`document.querySelector('.view .toast') !== null`))) report(`doesn’t say why not: ${id}`, where);
+          await check(page, `${where}, broke`);
+        }
       }
     }
   }

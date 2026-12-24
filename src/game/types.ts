@@ -161,8 +161,7 @@ export interface Site {
   shut?: readonly Patch[];
   /** As many times slower as the condition's `traffic` says. */
   slow?: readonly Patch[];
-  /** In at one end and out at the other, which is `out`, and no time at all in between. */
-  quick?: readonly Patch[];
+  /** For a portal, which has two ends. In at either of them and out at the other, and it's one of the city's `portals`. */
   out?: readonly [x: number, y: number];
 }
 

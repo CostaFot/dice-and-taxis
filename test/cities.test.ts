@@ -7,7 +7,7 @@ import { FORMS } from '../src/content/powers.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { cityOf, findRoute, routeLength, roadId, type RoadId } from '../src/game/city.ts';
 import { minutesFor, waysBetween } from '../src/game/run.ts';
-import { keyOf, steps, streetsNow, told, type Trouble, troubleOf } from '../src/game/trouble.ts';
+import { keyOf, steps, streetsNow, told, type Trouble, troubleOf, wayInto } from '../src/game/trouble.ts';
 import { LONGEST_DIVERSION, TIERS } from '../src/game/tuning.ts';
 import type { CityId, NodeId } from '../src/game/types.ts';
 
@@ -113,13 +113,13 @@ function reachable(id: CityId, shut: ReadonlySet<RoadId>): Set<NodeId> {
 describe.each(sites)('%s', (_, { condition, site, item, trouble }) => {
   const id = condition.city;
   const city = cityOf(id);
-  const { shut, slow, quick } = trouble;
+  const { shut, slow, portals } = trouble;
   const places = placesIn(id);
 
   it('is on roads that are there, and says where', () => {
-    for (const [patches, roads] of [[site.shut, shut], [site.quick, quick]] as const) for (const _ of patches ?? []) expect(roads.size).toBeGreaterThan(0);
+    if (site.shut) expect(shut.size).toBeGreaterThan(0);
     if (site.slow) expect(slow.size).toBeGreaterThan(0);
-    expect(shut.size + slow.size + quick.size).toBeGreaterThan(0);
+    expect(shut.size + slow.size + portals.size).toBeGreaterThan(0);
     const near = trouble.spots.slice(0, -1).map(({ x, y }) => Math.hypot(x - site.at[0], y - site.at[1]));
     expect(Math.min(...near), 'the sign is by the road').toBeLessThan(110);
     const text = condition.effects.map((effect) => told(item, effect.text));
@@ -144,15 +144,51 @@ describe.each(sites)('%s', (_, { condition, site, item, trouble }) => {
       for (const to of places) {
         const usual = findRoute(from, to);
         const long = routeLength(usual);
-        if (long < 300 || long > 1300 || !steps(usual).some((road) => shut.has(road) || slow.has(road) || quick.has(road))) continue;
+        const today = findRoute(from, to, streetsNow([item]));
+        if (long < 300 || long > 1300 || ![...steps(usual), ...steps(today)].some((road) => shut.has(road) || slow.has(road) || portals.has(road))) continue;
         met += 1;
         const { ways } = waysBetween(from, to, [item]);
         for (const way of ways) for (const road of steps(way.route)) expect(shut).not.toContain(road);
         const best = Math.min(...ways.map((way) => way.minutes));
         // Anything longer than this and the day puts it somewhere else instead.
-        if (minutesFor(findRoute(from, to, streetsNow([item])), []) - minutesFor(usual, []) <= LONGEST_DIVERSION) expect(best - minutesFor(usual, [])).toBeLessThan(LONGEST_DIVERSION + 5);
+        if (minutesFor(today, []) - minutesFor(usual, []) <= LONGEST_DIVERSION) expect(best - minutesFor(usual, [])).toBeLessThan(LONGEST_DIVERSION + 5);
       }
     }
     expect(met, 'somebody runs into it').toBeGreaterThan(1);
+  });
+});
+
+const portals = sites.filter(([, { trouble }]) => trouble.portals.size > 0);
+
+describe.each(portals)('the portal at %s', (_, { condition, item, trouble }) => {
+  const id = condition.city;
+  const city = cityOf(id);
+  const [open] = [...trouble.portals] as [RoadId];
+  const trips = placesIn(id).flatMap((from) => placesIn(id).map((to) => [from, to] as const));
+
+  it('is one of the city’s, with an end where each of its signs is', () => {
+    const [a, b] = open.split(' ').map(Number) as [NodeId, NodeId];
+    expect(city.road(a, b).road.portal).toBe(true);
+    const signs = [condition.sites?.[item.site]?.at, condition.sites?.[item.site]?.out] as [readonly [number, number], readonly [number, number]];
+    for (const [x, y] of signs) expect(Math.min(...[a, b].map((end) => Math.hypot(city.node(end).x - x, city.node(end).y - y)))).toBeLessThan(5);
+  });
+
+  it('gets you there sooner, and is only there when it’s there', () => {
+    let taken = 0;
+    for (const [from, to] of trips) {
+      const [usual, today] = [findRoute(from, to), findRoute(from, to, streetsNow([item]))];
+      for (const road of steps(usual)) expect(road).not.toBe(open);
+      if (!steps(today).includes(open)) expect(today).toEqual(usual);
+      else if (minutesFor(usual, []) - minutesFor(today, [item]) > 1) taken += 1;
+    }
+    expect(taken / trips.length).toBeGreaterThan(0.04);
+  });
+
+  it('is never somewhere that you get out of halfway', () => {
+    const [from, to] = trips.find((trip) => steps(findRoute(...trip, streetsNow([item]))).includes(open)) as [NodeId, NodeId];
+    const route = findRoute(from, to, streetsNow([item]));
+    expect(wayInto(item, route)).toBeDefined();
+    expect(city.joins(route)).toBe(true);
+    expect(new Set(route).size).toBe(route.length);
   });
 });

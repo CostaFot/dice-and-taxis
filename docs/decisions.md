@@ -253,10 +253,11 @@ note calls the City of Unreason. You pick one before the day starts.
   46% in Future City and 42% in Fantasy City. Future City was 54% before the storms there were as slow as
   the ones here. Fantasy City's where you're likeliest to run out of money, so it's kindest to anybody
   who's careful with it.
-- **A portal is a road that takes no time.** You go in at one ring and out of the other, and rides that can
-  use it do. It never shuts anything, so it's the one thing in any city that's good news to be sent
-  through. What it costs you is 1 off rolls about finding the way, because it takes a moment to work out
-  where you are.
+- **A portal joins two streets that aren't next to each other.** You go in at one ring and you're at the
+  other, so nobody ever gets out halfway. Rides that can use it do, which is two journeys in three while
+  there's one about, and it saves them about four minutes. It never shuts anything, so it's the one thing in
+  any city that's good news to be sent through. What it costs you is 1 off rolls about finding the way,
+  because it takes a moment to work out where you are.
 - **Magic goes on a road like roadworks do.** A spell that lands on a street shuts it or slows it, has a
   sign over it, and says so in words. Nothing about the map is ever a surprise that you couldn't have read.
 - **Where the note says a fare's slightly higher, it's a minus,** because it's the player who pays it.

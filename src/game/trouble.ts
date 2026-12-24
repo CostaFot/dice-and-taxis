@@ -1,18 +1,19 @@
 import { CONDITIONS } from '../content/conditions.ts';
 import { type City, cityOf, findRoute, type How, type Point, type Road, roadId, type RoadId, type Spot, type Stretch, stretches } from './city.ts';
-import { NEARBY, QUICK, SHUT } from './tuning.ts';
+import { NEARBY, SHUT } from './tuning.ts';
 import type { ActiveCondition, Condition, NodeId, Patch, Site } from './types.ts';
 
 /**
  * What a condition with `sites` has done to the streets. The day keeps which site it's at, and
- * everything else follows from that: which roads are shut, slow or quick, and what's close enough
+ * everything else follows from that: which roads are shut or slow, which portal's open, and what's close enough
  * to notice.
  */
 export interface Trouble {
   site: Site;
   shut: ReadonlySet<RoadId>;
   slow: ReadonlySet<RoadId>;
-  quick: ReadonlySet<RoadId>;
+  /** The one that's open, if there is one. */
+  portals: ReadonlySet<RoadId>;
   /** For finding the way with only this going on. */
   streets: How;
   /** The middle of every road in it, and of the thing itself. For a portal that's the way in and the way out. */
@@ -81,11 +82,11 @@ export function troubleOf(item: Pick<ActiveCondition, 'id' | 'site'>): Trouble |
   const city = cityOf(condition.city);
   const all = (patches: readonly Patch[] = []) => new Set(patches.flatMap((patch) => roadsIn(city, patch)));
   const shut = all(site.shut);
-  const quick = all(site.quick);
-  const slow = new Set([...all(site.slow)].filter((id) => !shut.has(id) && !quick.has(id)));
+  const slow = new Set([...all(site.slow)].filter((id) => !shut.has(id)));
+  const portals = new Set(site.out ? [roadId(city.near(...site.at), city.near(...site.out))] : []);
   const ends = [site.at, ...(site.out ? [site.out] : [])].map(([x, y]) => ({ x, y }));
   const spots = city.roads.filter(({ a, b }) => [shut, slow].some((roads) => roads.has(roadId(a, b)))).map((road) => middle(city, road));
-  const trouble = { site, shut, slow, quick, streets: { shut, quick }, spots: [...spots, ...ends], barriers: barriersOn(city, shut) };
+  const trouble = { site, shut, slow, portals, streets: { shut, portals }, spots: [...spots, ...ends], barriers: barriersOn(city, shut) };
   known.set(key, trouble);
   return trouble;
 }
@@ -101,7 +102,7 @@ export function streetsNow(active: readonly ActiveCondition[]): How {
   const found = maps.get(key);
   if (found) return found;
   const troubles = local.flatMap((item) => troubleOf(item) ?? []);
-  const how = { shut: new Set(troubles.flatMap(({ shut }) => [...shut])), quick: new Set(troubles.flatMap(({ quick }) => [...quick])) };
+  const how = { shut: new Set(troubles.flatMap(({ shut }) => [...shut])), portals: new Set(troubles.flatMap(({ portals }) => [...portals])) };
   maps.set(key, how);
   return how;
 }
@@ -148,8 +149,8 @@ export function isIn(item: ActiveCondition, { from, to, district }: Stretch): bo
 
 /** Where a route goes into a portal, if it does. */
 export function wayInto(item: ActiveCondition, route: readonly NodeId[]): Point | undefined {
-  const quick = troubleOf(item)?.quick;
-  return quick?.size ? stretches(route).find(({ from, to }) => quick.has(roadId(from.id, to.id)))?.from : undefined;
+  const portals = troubleOf(item)?.portals;
+  return portals?.size ? stretches(route).find(({ from, to }) => portals.has(roadId(from.id, to.id)))?.from : undefined;
 }
 
 /** The middle of a stretch of road. */
@@ -168,7 +169,6 @@ export function delayOn(active: readonly ActiveCondition[], stretch: Stretch): n
     if (!trouble) return reaches(item, spotIn(stretch)) ? all * traffic : all;
     const id = roadId(stretch.from.id, stretch.to.id);
     if (trouble.shut.has(id)) return all * SHUT;
-    if (trouble.quick.has(id)) return all * QUICK;
     return trouble.slow.has(id) ? all * traffic : all;
   }, 1);
 }

@@ -2,7 +2,7 @@ import type { BitId } from '../art/bits.ts';
 import { type City, type Point, roadId } from '../game/city.ts';
 import type { Trouble } from '../game/trouble.ts';
 import { type Bit, toss } from './air.ts';
-import { among, type Happening, hides, inView, lot, onMap, onScreen, oval, point, put, type Scene, shadow, sized, solid, stand, thin, walk, wash } from './ground.ts';
+import { among, type Happening, hides, inView, lot, onMap, onScreen, oval, point, put, type Scene, shadow, sized, solid, stand, thin, wash } from './ground.ts';
 import type { Paint } from './paint.ts';
 import { crowd, flying, jam, kerbs, procession, runs, spread, type Standing } from './streetlife.ts';
 import { falling, heaps, raining } from './weather.ts';
@@ -416,9 +416,10 @@ export function guildsProcession(city: City, { site, shut }: Trouble): Happening
 }
 
 /** In at one end, out at the other. Don't stop in the middle, there isn't one. */
-export function portal(city: City, { site }: Trouble): Happening {
-  const ends = [point(site.at), ...(site.out ? [point(site.out)] : [])];
-  const ways = runs(city, site.quick);
+export function portal(_: City, { site }: Trouble): Happening {
+  const [way, out] = [point(site.at), point(site.out ?? site.at)];
+  const ends = [way, out];
+  const long = Math.hypot(out.x - way.x, out.y - way.y);
   const THINGS: readonly BitId[] = ['duck', 'welly', 'goat', 'sandwich', 'pointyHat', 'frog', 'cheeseFloat', 'cone'];
   const sparks: Bit[] = [];
   let due = 0;
@@ -443,13 +444,25 @@ export function portal(city: City, { site }: Trouble): Happening {
     under(scene) {
       const { context, color, now, since } = scene;
       const size = sized(scene, 58);
-      context.lineCap = 'butt';
       // Which one goes to which.
-      for (const way of ways) {
-        for (let far = (now * 70) % 26; far < way.long; far += 26) {
-          const at = onScreen(scene, walk(way, far));
-          if (inView(scene, at, 10)) put(scene, 'glint', Math.round((far - now * 70) / 26) % 2 ? 'teal' : 'violet', at.x, at.y, sized(scene, 12), { turn: now * 3 + far, alpha: 0.85 * Math.min(1, far / 30, (way.long - far) / 30) });
-        }
+      const [from, to] = [onScreen(scene, way), onScreen(scene, out)];
+      context.lineCap = 'round';
+      for (const [paint, wide, alpha, gap] of [['teal', 9, 0.32, 0], ['cream', 3, 0.9, 13]] as const) {
+        context.strokeStyle = color(paint);
+        context.lineWidth = sized(scene, wide);
+        context.globalAlpha = alpha;
+        context.setLineDash(gap ? [0.1, sized(scene, gap)] : []);
+        context.lineDashOffset = -now * sized(scene, 40);
+        context.beginPath();
+        context.moveTo(from.x, from.y);
+        context.lineTo(to.x, to.y);
+        context.stroke();
+      }
+      context.setLineDash([]);
+      context.lineCap = 'butt';
+      for (let far = (now * 70) % 52; far < long; far += 52) {
+        const at = onScreen(scene, { x: way.x + ((out.x - way.x) * far) / long, y: way.y + ((out.y - way.y) * far) / long });
+        if (inView(scene, at, 10)) put(scene, 'glint', Math.round((far - now * 70) / 52) % 2 ? 'teal' : 'violet', at.x, at.y, sized(scene, 13), { turn: now * 3 + far, alpha: 0.9 * Math.min(1, far / 30, (long - far) / 30) });
       }
       for (const [i, end] of ends.entries()) {
         const at = onScreen(scene, end);
