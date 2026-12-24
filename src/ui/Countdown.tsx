@@ -1,7 +1,7 @@
 import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
 import { LAST, timeLeft } from '../game/time.ts';
 import type { Run } from '../game/types.ts';
-import { seconds } from './format.ts';
+import { minutesOff, seconds } from './format.ts';
 
 /** What the bar showed last. It's out here because the bar goes away while something's happening in the car. */
 let before: { day: string; spare: number } | null = null;
@@ -23,20 +23,22 @@ interface CountdownProps {
   /** What the minutes are, while there are any and once there aren't. */
   spare: string;
   late: string;
+  /** There's somebody to go by, so the minutes are how early you'd be, or how late. */
+  sure?: boolean;
   /** What it's for, in two lines: a big one and a small one. */
   children: [ReactNode, ReactNode];
 }
 
 /** The minutes you can still waste: a bar with a block for each one, and a number that gets nervous. */
-export function Countdown({ run, children, ...notes }: CountdownProps) {
+export function Countdown({ run, children, sure, ...notes }: CountdownProps) {
   const { spare, full, hurry } = timeLeft(run);
   const news = useNews(run, spare);
   const onBar = (minutes: number) => Math.max(0, Math.min(full, minutes));
   const share = (minutes: number) => `${(onBar(minutes) / full) * 100}%`;
 
   const last = hurry === 'last';
-  // The nudge is because these don't change on the road, give or take a rounding error.
-  const minutes = Math.abs(Math.floor(spare + 1e-6));
+  const minutes = minutesOff(spare);
+  const unit = [!last && 'min', sure && (hurry === 'late' ? 'late' : 'early')].filter(Boolean).join(' ');
 
   return (
     <div className={`trip meter trip-${run.paused > 0 ? 'paused' : hurry}`}>
@@ -45,7 +47,7 @@ export function Countdown({ run, children, ...notes }: CountdownProps) {
         {/* A new key plays the tick again, so there's one for every minute. Shaking only starts once. */}
         <strong key={last || hurry === 'late' ? hurry : minutes}>
           {last ? seconds(spare) : minutes}
-          {!last && <small> min</small>}
+          {unit && <small> {unit}</small>}
         </strong>
         <span>{hurry === 'late' ? notes.late : notes.spare}</span>
       </p>

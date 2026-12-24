@@ -81,6 +81,43 @@ export function Chance({ of }: { of: number }) {
   return <span className={`chance chance-${how}`}>{CHANCES[how]}</span>;
 }
 
+/** One amount, or the least and the most it could be. */
+type Amount = number | readonly [number, number];
+
+interface ChangeProps {
+  /** Above zero is money in. */
+  money?: Amount;
+  /** The way the rules count them: above zero is time lost, and below it's time saved. */
+  minutes?: Amount;
+  /** What it's for, in a word or two. */
+  children?: ReactNode;
+}
+
+/**
+ * What something does to your money or your time: a coin or a clock, an arrow for whether it leaves
+ * you with more of it or less, and how much. It looks like this wherever it turns up.
+ */
+export function Change({ money: florins, minutes = 0, children }: ChangeProps) {
+  const ends = [florins ?? minutes].flat();
+  const sizes = ends.map((end) => Math.ceil(Math.abs(end)));
+  const [least, most] = [Math.min(...sizes), Math.max(...sizes)];
+  const amount = least === most || least === 0 ? `${most}` : `${least}–${most}`;
+  const upTo = least < most && least === 0 ? 'up to ' : '';
+  const added = ends.some((end) => end > 0);
+  const up = florins === undefined ? !added : added;
+  return (
+    <span className={`change ${most === 0 ? '' : up ? 'change-up' : 'change-down'}`}>
+      <Picture name={florins === undefined ? 'watch' : 'coin'} />
+      {most > 0 && <Icon name={up ? 'up' : 'down'} />}
+      <span>
+        {upTo}
+        {florins === undefined ? `${amount} min ${up ? 'saved' : 'lost'}` : `${most === 0 ? '±' : up ? '+' : '−'}ƒ${amount}`}
+        {children && <> {children}</>}
+      </span>
+    </span>
+  );
+}
+
 /** One thing worth knowing, said once, at the moment it matters. */
 export const Tip = ({ children }: { children: ReactNode }) => <p className="tip">{children}</p>;
 
@@ -236,7 +273,7 @@ export function Toast({ notice }: { notice: Notice | null }) {
 }
 
 /** A driver's face with the time they'll wait shown round it. */
-export function Ring({ id, share, mood }: { id: DriverId; share: number; mood?: Mood }) {
+export function Ring({ id, share, mood, children }: { id: DriverId; share: number; mood?: Mood; children?: ReactNode }) {
   const tone = share < 0.25 ? 'ring-red' : share < 0.5 ? 'ring-amber' : '';
   return (
     <span className="face">
@@ -245,6 +282,7 @@ export function Ring({ id, share, mood }: { id: DriverId; share: number; mood?: 
         <circle cx={32} cy={32} r={29.5} className="countdown-track" />
         <circle cx={32} cy={32} r={29.5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - share} />
       </svg>
+      {children}
     </span>
   );
 }

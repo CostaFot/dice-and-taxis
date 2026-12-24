@@ -18,17 +18,17 @@ const forms: Form[] = [
     id: 'berserker',
     trait: 'berserker',
     name: 'Berserker',
-    does: 'Adds 3 to every roll. A good one breaks ƒ5 of something.',
+    does: 'Adds 3 to every roll. A good one breaks ƒ10 of something.',
     when: { always: 3 },
-    tips: { good: -5, label: 'Collateral damage' },
+    tips: { good: -10, label: 'Collateral damage' },
   },
   {
     id: 'roadRage',
     trait: 'berserker',
     name: 'Absolute Road Rage',
-    does: 'Adds 6 to every roll. A good one breaks ƒ10 of something.',
+    does: 'Adds 6 to every roll. A good one breaks ƒ20 of something.',
     when: { always: 6 },
-    tips: { good: -10, label: 'Collateral damage' },
+    tips: { good: -20, label: 'Collateral damage' },
   },
 
   // Barry Burst. Runs on success and pasties.
@@ -66,10 +66,10 @@ const forms: Form[] = [
     id: 'overloaded',
     trait: 'overload',
     name: 'Overloaded',
-    does: 'Adds 3 to every roll, and faster still. ƒ5 of fuses a stop.',
+    does: 'Adds 3 to every roll, and faster still. ƒ10 of fuses a stop.',
     when: { always: 3 },
     drive: 0.7,
-    stops: { money: -5, label: 'Fuses' },
+    stops: { money: -10, label: 'Fuses' },
     meter: -1,
   },
 
@@ -106,9 +106,9 @@ const forms: Form[] = [
     id: 'worn',
     trait: 'mechanicalWear',
     name: 'Worn out',
-    does: 'Takes 2 off every roll, and drops ƒ5 of parts a stop.',
+    does: 'Takes 2 off every roll, and drops ƒ10 of parts a stop.',
     when: { always: -2 },
-    stops: { money: -5, label: 'Parts of Gearshift' },
+    stops: { money: -10, label: 'Parts of Gearshift' },
   },
 
   // Lady Overdrive. The budget is the enemy.
@@ -125,9 +125,9 @@ const forms: Form[] = [
     id: 'starving',
     trait: 'bottomlessAppetite',
     name: 'Starving',
-    does: 'Takes 2 off every roll, and ƒ5 a stop for lunch.',
+    does: 'Takes 2 off every roll, and ƒ10 a stop for lunch.',
     when: { always: -2 },
-    stops: { money: -5, label: 'Pompom’s lunch' },
+    stops: { money: -10, label: 'Pompom’s lunch' },
   },
 ];
 
@@ -135,8 +135,8 @@ const ANY_TIME = ['road', 'setup'] as const;
 
 const moves: Move[] = [
   /* Barry Burst */
-  { id: 'pasty', trait: 'hungry', label: 'A pasty', does: '', says: 'Oh, brilliant. Is that for me?', at: ANY_TIME, price: 5, meter: 3 },
-  { id: 'roast', trait: 'hungry', label: 'A roast dinner', does: '', says: 'With gravy? You’re a legend, you are.', at: ANY_TIME, price: 10, meter: 6 },
+  { id: 'pasty', trait: 'hungry', label: 'A pasty', does: '', says: 'Oh, brilliant. Is that for me?', at: ANY_TIME, price: 10, meter: 3 },
+  { id: 'roast', trait: 'hungry', label: 'A roast dinner', does: '', says: 'With gravy? You’re a legend, you are.', at: ANY_TIME, price: 20, meter: 6 },
   {
     id: 'beyond',
     trait: 'overcharge',
@@ -146,7 +146,7 @@ const moves: Move[] = [
     at: ['setup'],
     from: 9,
     meter: -10,
-    bill: { money: 10, label: 'What’s left of the bumper' },
+    bill: { money: 20, label: 'What’s left of the bumper' },
     boost: { rolls: 1, effects: { when: { always: 6 } }, form: 'beyondReason' },
   },
 
@@ -194,7 +194,7 @@ const moves: Move[] = [
     says: 'Paw print here, please. And here.',
     at: ['setup'],
     limit: 1,
-    bill: { money: 5, label: 'Hexa’s small print' },
+    bill: { money: 10, label: 'Hexa’s small print' },
     boost: { rolls: 1, effects: { when: { always: 3 } } },
     meter: -3,
   },
@@ -219,7 +219,7 @@ const moves: Move[] = [
     says: 'We shall simply have it again. Sign there.',
     at: ['bad'],
     limit: 1,
-    bill: { money: 10, label: 'Hexa’s small print' },
+    bill: { money: 20, label: 'Hexa’s small print' },
     again: true,
     meter: -3,
   },
@@ -228,7 +228,7 @@ const moves: Move[] = [
   { id: 'toTaxi', trait: 'alternateMode', label: 'Taxi Mode', does: 'Faster', says: 'Resuming fare-paying configuration. Mind your fingers.', at: ANY_TIME, form: 'taxiMode', meter: 1 },
   { id: 'toRobot', trait: 'alternateMode', label: 'Robot Mode', does: 'People, animals', says: 'Please keep your seat belt on while I stand up.', at: ANY_TIME, form: 'robotMode', meter: 1 },
   { id: 'toHeavy', trait: 'alternateMode', label: 'Heavy Mode', does: 'Roads, engines', says: 'Reinforced configuration. I’m told it’s slimming.', at: ANY_TIME, form: 'heavyMode', meter: 2 },
-  { id: 'service', trait: 'mechanicalWear', label: 'A service', does: '', says: 'Ah. That’s the spot. That’s actually the exact spot.', at: ANY_TIME, from: 2, price: 5, meter: -3 },
+  { id: 'service', trait: 'mechanicalWear', label: 'A service', does: '', says: 'Ah. That’s the spot. That’s actually the exact spot.', at: ANY_TIME, from: 2, price: 10, meter: -3 },
 
   /* Lady Overdrive */
   {
@@ -279,12 +279,12 @@ const moves: Move[] = [
     does: '1 on the next roll, and a small surprise',
     says: 'Bun! Round! Like Pompom!',
     at: ANY_TIME,
-    price: 5,
+    price: 10,
     meter: -2,
     boost: { rolls: 1, effects: { when: { always: 1 } } },
     surprises: [
       { says: 'Pompom does a small lap of the traffic. You’re 2 minutes further on.', minutes: -2 },
-      { says: 'Pompom finds ƒ5 under the seat. It isn’t yours. It is now.', money: 5 },
+      { says: 'Pompom finds ƒ10 under the seat. It isn’t yours. It is now.', money: 10 },
       { says: 'Pompom glows, slightly. Another 2 on the next roll.', boost: { when: { always: 2 } } },
     ],
   },
@@ -295,12 +295,12 @@ const moves: Move[] = [
     does: '2 on the next roll, and a big surprise',
     says: 'A WHOLE one?',
     at: ANY_TIME,
-    price: 10,
+    price: 20,
     meter: -5,
     boost: { rolls: 1, effects: { when: { always: 2 } } },
     surprises: [
       { says: 'Pompom leaves the ground. So does the taxi. You’re 5 minutes further on.', minutes: -5 },
-      { says: 'Pompom sneezes, and it’s money. ƒ15 of it.', money: 15 },
+      { says: 'Pompom sneezes, and it’s money. ƒ30 of it.', money: 30 },
       { says: 'Pompom lights up like a lamp. Another 4 on the next roll.', boost: { when: { always: 4 } } },
     ],
   },

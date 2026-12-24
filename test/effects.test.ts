@@ -5,6 +5,7 @@ import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, offerBy, rideMinutes } from '../src/game/booking.ts';
 import { DISTRICT_CENTRES, districtAt, nodeAt, stretches } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { toFive } from '../src/game/money.ts';
 import { costOf, oddsFor, refusalOf, sureOf } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
@@ -190,10 +191,30 @@ describe('options', () => {
     if (!bribe?.cost) throw new Error('Gone');
     const run = meeting('pulled-over');
     give({ charges: 0.5 });
-    expect(costOf(run, bribe)).toBe(bribe.cost / 2);
+    expect(costOf(run, bribe)).toBe(toFive(bribe.cost / 2));
     const { money } = run;
     perform(run, { type: 'choose', choice: 1 });
-    expect(run.money).toBe(money - bribe.cost / 2);
+    expect(run.money).toBe(money - toFive(bribe.cost / 2));
+  });
+
+  it('charge what it says on the button, in fives, however good at haggling they are', () => {
+    for (const charges of [0.3, 0.5, 0.7, 1.5]) {
+      give({ charges });
+      for (const { id, choices = [] } of ENCOUNTERS) {
+        for (const [i, option] of choices.entries()) {
+          const run = meeting(id);
+          run.money = 500;
+          const { cost, money } = sureOf(run, option);
+          expect(cost).toBe(toFive((option.cost ?? 0) * charges));
+          perform(run, { type: 'choose', choice: i });
+          expect(run.money).toBe(500 - cost);
+          if (!option.certain || active(run).because) continue;
+          expect(active(run).outcome?.money ?? 0).toBe(money);
+          perform(run, { type: 'continue' });
+          expect(run.money).toBe(500 - cost + money);
+        }
+      }
+    }
   });
 });
 
@@ -230,13 +251,13 @@ describe('money', () => {
   };
 
   it('turns up when things go well, or doesn’t', () => {
-    expect(receipt({ tips: { good: 3, bad: -2, label: 'Tips' } }, GOOD as number[], 'Tips')).toBe(3);
-    expect(receipt({ tips: { good: 3, bad: -2, label: 'Tips' } }, BAD as number[], 'Tips')).toBe(-2);
-    expect(receipt({ tips: { good: 3, tags: ['police'], label: 'Tips' } }, GOOD as number[], 'Tips')).toBe(0);
+    expect(receipt({ tips: { good: 10, bad: -5, label: 'Tips' } }, GOOD as number[], 'Tips')).toBe(10);
+    expect(receipt({ tips: { good: 10, bad: -5, label: 'Tips' } }, BAD as number[], 'Tips')).toBe(-5);
+    expect(receipt({ tips: { good: 10, tags: ['police'], label: 'Tips' } }, GOOD as number[], 'Tips')).toBe(0);
   });
 
   it('comes or goes at every stop', () => {
-    for (const dice of [BAD, ROUGH, GOOD, BEST]) expect(receipt({ stops: { money: 2, label: 'Views' } }, dice as number[], 'Views')).toBe(2);
+    for (const dice of [BAD, ROUGH, GOOD, BEST]) expect(receipt({ stops: { money: 5, label: 'Views' } }, dice as number[], 'Views')).toBe(5);
   });
 
   it('goes by every five minutes, on overtime', () => {
@@ -247,11 +268,11 @@ describe('money', () => {
   });
 
   it('is waiting at the other end', () => {
-    give({ bonus: { money: 6, label: 'Sponsor', text: 'A word from our sponsor.', news: '' } });
+    give({ bonus: { money: 15, label: 'Sponsor', text: 'A word from our sponsor.', news: '' } });
     const run = riding('steve');
     if (run.ride) run.ride.stops = [];
     until(run, () => run.phase === 'results');
-    expect(run.ledger.find((line) => line.label === 'Sponsor')?.amount).toBe(6);
+    expect(run.ledger.find((line) => line.label === 'Sponsor')?.amount).toBe(15);
     expect(run.highlights.at(-1)?.text).toBe('A word from our sponsor.');
   });
 

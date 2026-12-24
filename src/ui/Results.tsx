@@ -5,10 +5,10 @@ import { driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { JOURNEYS } from '../game/tuning.ts';
-import type { JourneyResult, Run } from '../game/types.ts';
+import type { JourneyResult, LedgerKind, Run } from '../game/types.ts';
 import { count, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Pips, Purse, SecretCard, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
+import { Change, Pips, Purse, SecretCard, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
 import { game } from './store.ts';
 
 function verdict(result: JourneyResult): string {
@@ -28,7 +28,45 @@ function verdict(result: JourneyResult): string {
   }
 }
 
-/** The receipt. */
+const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay'];
+
+/** Where it came from, for the lines you couldn't tell from their name. */
+const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'for being on time' };
+
+/** What you paid first and what you were paid last. Then what that comes to, and what's in your pocket, which isn't the same thing. */
+function Receipt({ result }: { result: JourneyResult }) {
+  const lines = [...result.ledger].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
+  return (
+    <section className="receipt">
+      <h2>Receipt</h2>
+      {lines.length === 0 && <p className="small">Nothing. You didn’t go anywhere.</p>}
+      <dl>
+        {lines.map(({ kind, label, amount }) => (
+          <div key={`${kind} ${label}`}>
+            <dt>
+              {label} {WHY[kind] && <small>{WHY[kind]}</small>}
+            </dt>
+            <dd className={amount > 0 ? 'in' : 'out'}>{amount > 0 ? `+${money(amount)}` : money(amount)}</dd>
+          </div>
+        ))}
+        {lines.length > 0 && (
+          <div className="receipt-net">
+            <dt>This appointment</dt>
+            <dd>
+              <Change money={lines.reduce((sum, { amount }) => sum + amount, 0)} />
+            </dd>
+          </div>
+        )}
+        <div className="receipt-total">
+          <dt>You’ve got</dt>
+          <dd>{money(result.moneyAfter)}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+/** How it went, and what it cost. */
 export function Results({ run }: { run: Run }) {
   const result = run.results[run.results.length - 1];
   if (!result) return null;
@@ -63,22 +101,7 @@ export function Results({ run }: { run: Run }) {
           </div>
           <p className="lead">{result.onTime ? went.onTime : went.late}</p>
 
-          <section className="receipt">
-            <h2>Receipt</h2>
-            {result.ledger.length === 0 && <p className="small">Nothing. You didn’t go anywhere.</p>}
-            <dl>
-              {result.ledger.map((line) => (
-                <div key={line.label}>
-                  <dt>{line.label}</dt>
-                  <dd className={line.amount > 0 ? 'in' : 'out'}>{line.amount > 0 ? `+${money(line.amount)}` : money(line.amount)}</dd>
-                </div>
-              ))}
-              <div className="receipt-total">
-                <dt>You’ve got</dt>
-                <dd>{money(result.moneyAfter)}</dd>
-              </div>
-            </dl>
-          </section>
+          <Receipt result={result} />
 
           {result.highlights.length > 0 && (
             <section>
@@ -90,16 +113,7 @@ export function Results({ run }: { run: Run }) {
                     {result.drivers.length > 1 && <Portrait id={item.driver} mood={item.good ? 'good' : 'bad'} />}
                     <p>
                       <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}{' '}
-                      {(item.minutes !== 0 || item.money !== 0) && (
-                        <small>
-                          {[
-                            item.minutes > 0 ? `${item.minutes} min lost` : item.minutes < 0 ? `${-item.minutes} min saved` : '',
-                            item.money > 0 ? `+${money(item.money)}` : item.money < 0 ? money(item.money) : '',
-                          ]
-                            .filter(Boolean)
-                            .join(', ')}
-                        </small>
-                      )}
+                      {item.minutes !== 0 && <Change minutes={item.minutes} />} {item.money !== 0 && <Change money={item.money} />}
                     </p>
                   </li>
                 ))}
