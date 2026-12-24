@@ -628,6 +628,10 @@ brass man in every city, in a filing cabinet, an office with legs or a dragon wi
   the same whoever you're looking at. How likely they are to lose him goes underneath, in the same three words as
   everything else. It was a small white label on the map before, and Costa's brother didn't notice it
   ([issue 25](https://github.com/CostaFot/dice-and-taxis/issues/25)). The map gives up the room for it, and then the jokes.
+- **He has a tune, and it's the same backwards as forwards.** It's on his clockwork, it's in every city, and it goes under
+  the driver's own music and not instead of it. It starts when you set off and builds as he closes in. When he stops you
+  it's nearly all his, and faster, and once it's settled it fades and the driver's comes back up. Nothing in it jumps out
+  at anybody. It's no louder than the driver's was, because there's a choice to read.
 - **He takes the place of an encounter you'd have had anyway,** so a day with him in it isn't a longer one. He's never on
   the first journey or the last.
 - **It costs about a quarter of an hour when it goes badly,** which is nearly a miss by itself. It never ends the day by

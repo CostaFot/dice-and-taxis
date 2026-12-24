@@ -11,6 +11,7 @@ import { play as startTune } from './music.ts';
 import { NEWS_SOUNDS } from './news.ts';
 import { SCENE_SOUNDS, surprise } from './scenes.ts';
 import type { Band as Theirs } from './themes/pit.ts';
+import type { Shading } from './themes/shade.ts';
 import { LATE, LOUNGE, type Tune } from './tunes.ts';
 
 /** The mixing desk. Watches the game, plays what `cues.ts` asks for, and knows when to shut up. */
@@ -59,6 +60,8 @@ interface Band {
 interface Seat {
   who: Theming['who'];
   city: Theming['city'];
+  /** With the inspector's band behind them. */
+  followed: boolean;
   band?: Theirs | null;
 }
 
@@ -239,13 +242,14 @@ const THEIRS = 0.8;
 const pit = () => import('./themes/pit.ts');
 
 /** A driver's own band, if it's ready. It's undefined while it's still tuning up, and null if there isn't one. */
-function bandFor({ ctx }: Desk, { who, city }: Theming): Theirs | null | undefined {
-  if (seat?.who === who && seat.city === city) return seat.band;
-  const mine: Seat = { who, city };
+function bandFor({ ctx }: Desk, { who, city, followed = false }: Theming): Theirs | null | undefined {
+  // Somebody who's just been lost is still on their way out, so it's the same band.
+  if (seat?.who === who && seat.city === city && (seat.followed || !followed)) return seat.band;
+  const mine: Seat = { who, city, followed };
   seat = mine;
   // It has to be fetched, and there's always the radio if it can't be.
   void pit()
-    .then((it) => it.seat(who, city, ctx.sampleRate))
+    .then((it) => it.seat(who, city, ctx.sampleRate, followed))
     .catch(() => null)
     .then((it) => {
       mine.band = it;
@@ -267,17 +271,26 @@ function strike(next?: Tune | Theirs, beat?: number): void {
 }
 
 /** Puts somebody on the stage, and says how to work them. */
-function start(ctx: AudioContext, what: Tune | Theirs, to: AudioNode, beat?: number): Pick<Band, 'tick' | 'bar' | 'leave'> {
+function start(ctx: AudioContext, what: Tune | Theirs, to: AudioNode, beside: AudioNode, beat?: number): Pick<Band, 'tick' | 'bar' | 'leave'> {
   if ('play' in what) {
     // Once the door's shut.
     const playing = what.play(ctx, to, ctx.currentTime + 0.3);
+    // It doesn't go through their knobs, because one of them's usually on its way up while the other's on its way down.
+    const own = ctx.createGain();
+    own.connect(beside);
+    const his: Shading | undefined = what.shade?.(ctx, own, playing);
     return {
-      tick: ({ theme }) => playing.tick(theme?.left),
+      tick({ theme }) {
+        playing.tick(theme?.left);
+        his?.tick(theme?.near);
+      },
       bar: () => null,
       // The last note's allowed to ring. If they never got to it, they still don't stop dead.
       leave() {
         const [rings, fades] = playing.over() ? [0.8, 0.4] : [0, 0.3];
         clear = performance.now() + (rings + fades) * 1000;
+        own.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+        setTimeout(() => own.disconnect(), 2000);
         return { rings, fades };
       },
     };
@@ -335,17 +348,19 @@ function conduct(score: Score | null): void {
     const top = ctx.createBiquadFilter();
     const bottom = ctx.createBiquadFilter();
     top.type = 'lowpass';
+    // Otherwise it's worked out again for every sample while it's moving, and it's nearly always moving.
+    top.frequency.automationRate = 'k-rate';
     bottom.type = 'highpass';
     top.frequency.value = want.top;
     bottom.frequency.value = want.bottom;
     top.connect(bottom);
     bottom.connect(loud);
     loud.gain.setTargetAtTime(want.loud, t, 0.4);
-    band = { what, ...start(ctx, what, top, beat), score: ask, set: want, loud, top, bottom };
+    band = { what, ...start(ctx, what, top, on.under, beat), score: ask, set: want, loud, top, bottom };
     return;
   }
   const { set } = band;
-  const slow = theirs ? 3 : 1;
+  const slow = theirs ? (theme?.gently ? 6 : 3) : 1;
   // This runs every frame while a car's moving, so only bother the knobs when there's something to hear.
   if (Math.abs(set.top / want.top - 1) > 0.04) band.top.frequency.setTargetAtTime((set.top = want.top), t, 0.08 * slow);
   if (Math.abs(set.bottom - want.bottom) > 6) band.bottom.frequency.setTargetAtTime((set.bottom = want.bottom), t, 0.08);

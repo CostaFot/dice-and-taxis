@@ -210,6 +210,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     works out what their notes sound like, and `write.ts` is shorthand for writing parts. `pit.ts` gets a
     band ready while you wait for the car, and `worker.ts` does the sums out of the way of the screen.
     None of it's fetched until somebody's on their way.
+  - The inspector's music goes under theirs. `themes/inspector.ts` is what he plays, and `shade.ts` fits it to whoever's
+    driving: their speed, their bars, and the key it clashes with least. `scoreFor` says how close he is.
   - What lands on the screen lands in `cues.ts` as well. Move one and move the other.
 - `scripts/`: the bots and the simulator, and the checks that look at the screens and listen to the
   sounds.
@@ -284,7 +286,9 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   each of them looks like in `edition.css`.
 - **A city** needs its own inspector: an entry in `INSPECTOR` and one in `AGAIN` (`inspector.ts`), a variant of his
   encounter, a scene, him from above in `src/art/inspector.tsx`, a perk with `after`, and a few lines in
-  `papers/inspector.ts`. `ONLY=inspector npm run screens` looks at every screen he's on.
+  `papers/inspector.ts`. `ONLY=inspector npm run screens` looks at every screen he's on. It needs a band for him as
+  well, in `INSPECTOR_THEME` (`sound/themes/inspector.ts`): the same tune on whatever they play there, written in D minor.
+  `npm run themes -- inspector` turns it up or down.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
   encounter that `needs` it, a headline in `news`, a sound in `NEWS_SOUNDS`, and something to see on
   the map, in `OUTSIDE` (`outside.ts`). Give it an upside. Look at the map with the whole city in view

@@ -1,7 +1,8 @@
 import { driver } from '../content/drivers.ts';
+import { INSPECTOR } from '../content/inspector.ts';
 import { MOVES } from '../content/powers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
-import { isChased } from '../game/chase.ts';
+import { behindBy, CLOSE, FAR, isChased } from '../game/chase.ts';
 import { slipIn } from '../game/familiar.ts';
 import { stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
@@ -9,7 +10,7 @@ import { tale } from '../game/ride.ts';
 import { cityFor, droppedBy } from '../game/run.ts';
 import { clockLeft, LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, FormId, JourneyResult, MoveId, Run, SceneId } from '../game/types.ts';
+import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, FormId, JourneyResult, MoveId, Ride, Run, SceneId } from '../game/types.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
@@ -355,6 +356,12 @@ export interface Theming {
   top: number;
   /** Seconds until you're there, once there's nothing left to stop for. */
   left?: number;
+  /** The inspector's after them, so his band had better come as well. */
+  followed?: boolean;
+  /** Where he's got to. Once there isn't one, he fades out. */
+  near?: { close: number; stopped: boolean; loud: number };
+  /** Takes its time getting there, because somebody else is arriving or leaving. */
+  gently?: boolean;
 }
 
 export interface Score {
@@ -388,6 +395,9 @@ function holding(run: Run): Score {
   return { ...on, rate: 1.4 - 0.4 * clamp(spare / full, 0, 1) };
 }
 
+/** How far he's got: 0 a couple of streets back, and 1 on their bumper. */
+const closeTo = (run: Run, ride: Ride): number => clamp((FAR - (behindBy(run, ride) ?? FAR)) / (FAR - CLOSE), 0, 1);
+
 /** What should be playing right now, if anything. */
 export function scoreFor({ screen, run }: State): Score | null {
   if (screen === 'broken') return null;
@@ -399,9 +409,22 @@ export function scoreFor({ screen, run }: State): Score | null {
     const waits = run.phase === 'pickup';
     const near = waits ? clamp(1 - pickup.left / Math.max(1, pickup.total), 0, 1) : 1;
     const radio = { tune: RADIO[id], id: `music/${id}`, rate: 1, loud: 0.25 + 0.75 * near, top: 260 * 21 ** near, bottom: 60 + 130 * near };
-    const theme = { who: id, city: cityFor(run).id, waits, loud: 1, top: 18000 };
-    // Nobody has the radio on for this bit. Their own band doesn't stop for things in the road, it just keeps its head down.
-    if (run.phase === 'encounter') return { ...radio, loud: 0, theme: { ...theme, loud: 0.7, top: 3200 } };
+    const his = run.encounter?.id === INSPECTOR.id;
+    const followed = isChased(run) || his;
+    const theme: Theming = { who: id, city: cityFor(run).id, waits, loud: 1, top: 18000, ...(followed && { followed }) };
+    if (run.phase === 'encounter') {
+      // Nobody has the radio on for this bit. Their own band doesn't stop for things in the road, it just keeps its head down.
+      const aside: Score = { ...radio, loud: 0, theme: { ...theme, loud: 0.7, top: 3200 } };
+      if (!followed) return aside;
+      // It's his until it's settled, one way or the other. You can only just hear theirs, through the wall.
+      if (his) return { ...aside, theme: { ...theme, gently: true, ...(run.encounter?.stage === 'result' ? { loud: 0.7, top: 3200 } : { loud: 0.14, top: 480, near: { close: 1, stopped: true, loud: 1 } }) } };
+      return { ...aside, theme: { ...theme, loud: 0.7, top: 3200, near: { close: closeTo(run, run.ride), stopped: false, loud: 0.7 } } };
+    }
+    if (followed && !waits) {
+      const close = closeTo(run, run.ride);
+      // Theirs carries on over the top of it, and gives up a little.
+      return { ...radio, theme: { ...theme, loud: 1 - 0.15 * close, near: { close, stopped: false, loud: 1 } } };
+    }
     return { ...radio, theme: waits || stops.length > 0 ? theme : { ...theme, left: left / CLOCK.driving } };
   }
   return LOBBY;
