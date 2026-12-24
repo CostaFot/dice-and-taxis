@@ -26,7 +26,7 @@ describe('how likely something is', () => {
 
   it('is never given as a number', () => {
     const told = [
-      ...PERK_LIST.map((perk) => perk.blurb),
+      ...PERK_LIST.flatMap(({ blurb = '', titles = [] }) => [blurb, ...titles.map((title) => title.blurb)]),
       ...Object.values(ABILITIES).map((ability) => ability.blurb),
       ...Object.values(TRAITS).map((trait) => trait.blurb),
       ...CONDITION_LIST.flatMap((condition) => condition.effects.map((effect) => effect.text)),

@@ -8,6 +8,7 @@ import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { alongRoute, districtAt, findRoute, nodeAt, nodeNear, routeLength, stretches } from './city.ts';
 import { toFive } from './money.ts';
+import { forBeingEarly } from './perks.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
 import {
   CHEAPEST_RIDE,
@@ -219,13 +220,14 @@ export interface StartOptions {
   known?: Run['known'];
   met?: Run['met'];
   heard?: Run['heard'];
+  trips?: Run['trips'];
   /** The very first day starts quietly. */
   firstDay?: boolean;
   /** Forces conditions for the whole day, for testing. */
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, loadout, known = [], met = [], heard = [], firstDay = false, conditions }: StartOptions): Run {
+export function startRun({ seed, loadout, known = [], met = [], heard = [], trips = {}, firstDay = false, conditions }: StartOptions): Run {
   const run: Run = {
     version: 2,
     seed,
@@ -255,6 +257,7 @@ export function startRun({ seed, loadout, known = [], met = [], heard = [], firs
     paused: 0,
     known: [...known],
     met: [...met],
+    trips: { ...trips },
     conditions: conditions ? conditions.map((id) => ({ id, left: JOURNEYS + 1, since: 0 })) : [],
     seen: [],
     heard: [...heard],
@@ -323,6 +326,7 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
 
   if (onTime) {
     pay(run, appointment(journey.appointment).title, journey.pay, 'pay');
+    for (const { label, amount } of forBeingEarly(run.loadout, spare)) pay(run, label, amount, 'early');
   } else {
     run.misses += 1;
     if (arrived && ride && run.loadout.lateRefund > 0) {

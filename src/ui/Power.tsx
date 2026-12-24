@@ -5,6 +5,7 @@ import { FORMS, OWING, POWERS } from '../content/powers.ts';
 import { formsOf, gaugeOf, movesNow, type Offered, stateOf } from '../game/powers.ts';
 import type { Range } from '../game/stakes.ts';
 import type { Debt, Form, Meter, Ride, Run } from '../game/types.ts';
+import { Opens } from './Dossier.tsx';
 import { money, signed } from './format.ts';
 import { Change } from './parts.tsx';
 import { game } from './store.ts';
@@ -237,6 +238,7 @@ function DebtCard({ run, debt: { to, amount, count }, pays }: { run: Run; debt: 
   return (
     <article className="condition debt">
       <Portrait id={to} forms={debtForms(run, to)} />
+      <Opens id={to} />
       <div>
         <h3>
           {owing.name}

@@ -10,6 +10,7 @@ import { formsAtFirst, leftAs } from '../game/powers.ts';
 import { hurryFor } from '../game/time.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
+import { Opens } from './Dossier.tsx';
 import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { MapStage } from './MapStage.tsx';
@@ -248,7 +249,7 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
 /** What this offer does to your money, starting from what it says you've got at the top of the screen. */
 function Sums({ run, offer }: { run: Run; offer: Offer }) {
   const { amount } = run.market;
-  const { spare, back, bonus, change, money: after } = outlookFor(run, offer, amount);
+  const { spare, back, early, bonus, change, money: after } = outlookFor(run, offer, amount);
   const comes = back + (bonus?.money ?? 0);
   return (
     <dl className="facts wallet meter">
@@ -258,7 +259,7 @@ function Sums({ run, offer }: { run: Run; offer: Offer }) {
       </div>
       <div>
         <dt>
-          {spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : bonus ? 'If late' : 'No pay if late'}
+          {early > 0 ? 'If this early' : spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : bonus ? 'If late' : 'No pay if late'}
           {bonus && ' + bonus'}
         </dt>
         <dd>{comes > 0 ? `+${money(comes)}` : money(comes)}</dd>
@@ -320,7 +321,10 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
         <div className="rows" style={{ '--slots': market.slots.length } as CSSProperties}>
           {market.slots.map((offer, i) =>
             offer ? (
-              <DriverRow key={offer.key} run={run} offer={offer} selected={offer.key === market.selected} />
+              <div key={offer.key} className="row-slot">
+                <DriverRow run={run} offer={offer} selected={offer.key === market.selected} />
+                <Opens id={offer.driver} first={() => offer.key !== market.selected && game.act({ type: 'select', key: offer.key })} />
+              </div>
             ) : (
               <EmptyRow key={`empty-${i}`} i={i} />
             ),

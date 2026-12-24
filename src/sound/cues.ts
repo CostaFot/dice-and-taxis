@@ -1,6 +1,7 @@
 import { driver } from '../content/drivers.ts';
 import { MOVES } from '../content/powers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
+import { slipIn } from '../game/familiar.ts';
 import { stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { droppedBy } from '../game/run.ts';
@@ -232,10 +233,16 @@ function resultCues(was: Run, run: Run): Cue[] {
   const cues: Cue[] = [{ at: STAMP, play: 'stamp' }, { at: STAMP, buzz: 40 }];
   for (let n = 0; n < result.stars; n++) cues.push({ at: STARS.first + STARS.gap * n, play: 'star', n });
   cues.push(...moneyCues(was, run, PAID));
-  // What they'd been hiding all day.
-  if (result.learned) cues.push({ at: LEARNED, play: 'drama' });
-  if (result.onTime) return [...cues, ...farewellCues(result)];
-  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' }, ...farewellCues(result));
+  // Something they've never told you before, in their own words. Otherwise it's whatever they say at the kerb.
+  const slip = slipIn(run);
+  const said: Cue[] = slip ? [{ then: 0.1, who: slip.id, says: slip.says }] : farewellCues(result);
+  if (result.onTime) {
+    if (slip) cues.push({ at: LEARNED, play: slip.talent ? 'heavens' : 'rip' });
+    // What they'd been hiding all day.
+    else if (result.learned) cues.push({ at: LEARNED, play: 'drama' });
+    return [...cues, ...said];
+  }
+  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' }, ...said);
   else if (result.missed === 'broke') cues.push({ then: 0.2, play: 'coin' }, { then: -0.4, play: 'violin' });
   else cues.push({ then: 0.25, play: 'crickets' }, { then: -0.9, play: 'cough' });
   return cues;
@@ -288,6 +295,10 @@ export function cuesFor(before: State, after: State): Cue[] {
   if (after.screen === 'broken') return before.screen === 'broken' ? [] : [{ play: 'broken' }];
   if (after.screen === 'over' && before.screen !== 'over') return overCues(after);
   if (after.save.you && after.save.you !== before.save.you) return [{ play: 'photo' }];
+  if (after.dossier && after.dossier !== before.dossier) {
+    const { id } = after.dossier;
+    return [{ horn: id }, { then: 0.05, who: id, says: driver(id).quote }];
+  }
 
   const { run } = after;
   if (after.screen !== 'day' || !run) return [];

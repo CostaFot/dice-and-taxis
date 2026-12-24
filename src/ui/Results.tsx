@@ -5,8 +5,10 @@ import { driver } from '../content/drivers.ts';
 import { droppedBy } from '../game/run.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
+import { slipIn } from '../game/familiar.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { JourneyResult, LedgerKind, Run } from '../game/types.ts';
+import { Discovery, Opens } from './Dossier.tsx';
 import { count, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Change, Pips, Purse, SecretCard, Sheet, SoundButton, Speech, Stars, YourPhoto } from './parts.tsx';
@@ -29,7 +31,7 @@ function verdict(result: JourneyResult): string {
   }
 }
 
-const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay'];
+const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay', 'early'];
 
 /** Where it came from, for the lines you couldn't tell from their name. */
 const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'for being on time' };
@@ -37,6 +39,7 @@ const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'f
 /** What you paid first and what you were paid last. Then what that comes to, and what's in your pocket, which isn't the same thing. */
 function Receipt({ result }: { result: JourneyResult }) {
   const lines = [...result.ledger].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
+  const why = { ...WHY, early: verdict(result) };
   return (
     <section className="receipt">
       <h2>Receipt</h2>
@@ -45,7 +48,7 @@ function Receipt({ result }: { result: JourneyResult }) {
         {lines.map(({ kind, label, amount }) => (
           <div key={`${kind} ${label}`}>
             <dt>
-              {label} {WHY[kind] && <small>{WHY[kind]}</small>}
+              {label} {why[kind] && <small>{why[kind]}</small>}
             </dt>
             <dd className={amount > 0 ? 'in' : 'out'}>{amount > 0 ? `+${money(amount)}` : money(amount)}</dd>
           </div>
@@ -76,6 +79,8 @@ export function Results({ run }: { run: Run }) {
   const strikes = run.loadout.lives - run.misses;
   const once = `${run.seed} ${run.index}`;
   const dropped = droppedBy(result);
+  const slip = slipIn(run);
+  const cameOut = slip && <Discovery slip={slip} wait={1.6} />;
   return (
     <>
       <MapStage run={run}>
@@ -105,9 +110,12 @@ export function Results({ run }: { run: Run }) {
           {dropped?.farewell && (
             <div className="farewell">
               <Portrait id={dropped.id} mood={result.onTime ? 'good' : 'calm'} />
+              <Opens id={dropped.id} />
               <Speech>{dropped.farewell}</Speech>
             </div>
           )}
+          {/* Takes seven journeys and happens once, so it isn't waiting underneath the receipt. */}
+          {slip?.talent && cameOut}
 
           <Receipt result={result} />
 
@@ -118,7 +126,12 @@ export function Results({ run }: { run: Run }) {
                 {result.highlights.map((item, i) => (
                   <li key={i} className={item.good ? 'highlight highlight-good' : 'highlight highlight-bad'}>
                     {/* Faces only help when there was more than one. */}
-                    {result.drivers.length > 1 && <Portrait id={item.driver} mood={item.good ? 'good' : 'bad'} />}
+                    {result.drivers.length > 1 && (
+                      <span className="highlight-face">
+                        <Portrait id={item.driver} mood={item.good ? 'good' : 'bad'} />
+                        <Opens id={item.driver} />
+                      </span>
+                    )}
                     <p>
                       <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}{' '}
                       {item.minutes !== 0 && <Change minutes={item.minutes} />} {item.money !== 0 && <Change money={item.money} />}
@@ -132,6 +145,7 @@ export function Results({ run }: { run: Run }) {
           {result.review && (
             <section className="review">
               <Portrait id={result.review.driver} mood={result.review.stars >= 4 ? 'good' : 'bad'} />
+              <Opens id={result.review.driver} />
               <div>
                 <h2>{driver(result.review.driver).short} rated you</h2>
                 <Stars n={result.review.stars} of={5} size={18} />
@@ -154,6 +168,7 @@ export function Results({ run }: { run: Run }) {
               {TRAITS[result.learned.trait].blurb}
             </SecretCard>
           )}
+          {!slip?.talent && cameOut}
 
           {!result.onTime && !over && (
             <p className="warning">

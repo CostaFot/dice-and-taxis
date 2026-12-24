@@ -5,10 +5,11 @@ import { driver } from '../content/drivers.ts';
 import { encounter } from '../content/encounters.ts';
 import { nodeAt } from '../game/city.ts';
 import { advance, perform } from '../game/engine.ts';
-import { bank, loadoutFor, newSave, type Save, takePerk } from '../game/progress.ts';
+import { outAfter, tripsSoFar } from '../game/familiar.ts';
+import { bank, loadoutFor, newSave, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
 import { STEP } from '../game/tuning.ts';
-import type { Action, ConditionId, PerkId, Run, You } from '../game/types.ts';
+import type { Action, ConditionId, DriverId, PerkId, Run, You } from '../game/types.ts';
 import { recognise } from '../game/you.ts';
 
 /**
@@ -22,6 +23,8 @@ export interface State {
   screen: 'home' | 'day' | 'over' | 'broken';
   /** The day that just ended, and what the player had before it was counted. */
   finished: { run: Run; before: Save } | null;
+  /** Whose dossier is open, if anybody's, and how much of it they'd read before now. It goes over any screen, and time stops for it. */
+  dossier: { id: DriverId; read: number } | null;
   sound: SoundChoice;
 }
 
@@ -76,6 +79,7 @@ let state: State = {
   run: read(RUN_KEY, playable),
   screen: 'home',
   finished: null,
+  dossier: null,
   sound: read<SoundChoice>(SOUND_KEY, (value) => typeof value.on === 'boolean') ?? { on: null, music: true },
 };
 
@@ -144,6 +148,7 @@ export const game = {
       known: save.known,
       met: save.met,
       heard: save.heard,
+      trips: tripsIn(save),
       firstDay: save.days === 0,
       ...asked(),
     });
@@ -157,7 +162,7 @@ export const game = {
   },
   /** Something threw. The day can't be trusted any more, but everything else can. */
   breakDown(): void {
-    set({ run: null, screen: 'broken', finished: null });
+    set({ run: null, screen: 'broken', finished: null, dossier: null });
     keep();
   },
   act: (action: Action): void => {
@@ -181,6 +186,19 @@ export const game = {
     set({ save });
     write(SAVE_KEY, save);
   },
+  /** Opens somebody's dossier. Whatever's new in it is only new once. */
+  open(id: DriverId): void {
+    const seen = state.save.read[id] ?? 0;
+    const { all } = outAfter(id, tripsSoFar(state.save, state.run, id));
+    if (all <= seen) {
+      set({ dossier: { id, read: seen } });
+      return;
+    }
+    const save = { ...state.save, read: { ...state.save.read, [id]: all } };
+    set({ dossier: { id, read: seen }, save });
+    write(SAVE_KEY, save);
+  },
+  shut: (): void => set({ dossier: null }),
   /** Everything: levels, perks, who you've met and what you look like. */
   forget(): void {
     set({ save: newSave(), run: null, screen: 'home', finished: null });
@@ -195,8 +213,9 @@ let last = 0;
 let carry = 0;
 
 /** Whether time is passing for the player at all right now. */
-const live = ({ screen, run }: State): boolean =>
+const live = ({ screen, run, dossier }: State): boolean =>
   screen === 'day' &&
+  dossier === null &&
   run !== null &&
   !run.ride?.asking &&
   (run.phase === 'booking' || run.phase === 'pickup' || run.phase === 'ride' || (run.phase === 'encounter' && (run.encounter?.timer ?? 0) > 0));

@@ -1,8 +1,31 @@
 import { ABILITIES } from '../content/abilities.ts';
+import { appointment } from '../content/appointments.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
+import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import { levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
-import type { AbilityId, DriverId, Loadout, Perk, PerkId, Run, You } from './types.ts';
+import type { AbilityId, DriverId, Highlight, Loadout, Perk, PerkId, Review, Run, You } from './types.ts';
+
+export interface Trip {
+  /** Which of the player's days it was, counting from 1. */
+  day: number;
+  /** What the appointment was called. The words and not the id, so it can still be read once there's no such thing. */
+  to: string;
+  /** Whole minutes to spare. Less than nothing is late. */
+  spare: number;
+}
+
+/** What's really happened between the player and one driver. Nothing goes in here that didn't. */
+export interface History {
+  /** Journeys finished together. */
+  trips: number;
+  first: Trip | null;
+  last: Trip | null;
+  /** What they said the last time. */
+  review: Pick<Review, 'stars' | 'text'> | null;
+  /** The biggest story they've been in together, as the paper had it. It doesn't take a finished journey to make the paper. */
+  news: { day: number; text: string; size: number } | null;
+}
 
 /** What the player keeps between runs. */
 export interface Save {
@@ -18,9 +41,25 @@ export interface Save {
   best: number;
   /** What they look like, once they've said. */
   you: You | null;
+  /** Every driver they've got a history with. Missing from saves older than the dossiers, which start counting from there. */
+  history: Partial<Record<DriverId, History>>;
+  /** How much of each driver's dossier they've looked at, out of what's come out. */
+  read: Partial<Record<DriverId, number>>;
 }
 
-export const newSave = (): Save => ({ version: 1, points: 0, perks: {}, known: [], met: [], heard: [], days: 0, best: 0, you: null });
+export const newSave = (): Save => ({
+  version: 1,
+  points: 0,
+  perks: {},
+  known: [],
+  met: [],
+  heard: [],
+  days: 0,
+  best: 0,
+  you: null,
+  history: {},
+  read: {},
+});
 
 export interface Level {
   number: number;
@@ -81,6 +120,7 @@ export function loadoutFor(save: Save): Loadout {
     extraMinutes: rank(save, 'early'),
     acceptBonus: 0.05 * rank(save, 'handshake'),
     lateRefund: 0.3 * rank(save, 'insurance'),
+    perks: Object.fromEntries(PERK_LIST.filter(({ id, titles }) => titles && rank(save, id) > 0).map(({ id }) => [id, rank(save, id)])),
   };
 }
 
@@ -108,6 +148,36 @@ export function scoreRun(run: Run): Score {
   return { lines, total: lines.reduce((sum, line) => sum + line.points, 0) };
 }
 
+const NOTHING_YET: History = { trips: 0, first: null, last: null, review: null, news: null };
+
+/** The bigger story, or the newer one if there's nothing in it. */
+function clipped(kept: History['news'], item: Highlight, day: number): History['news'] {
+  if (!item.news) return kept;
+  const size = sizeOf(item);
+  return kept && kept.size > size ? kept : { day, text: item.news, size };
+}
+
+/** Everything that's happened with each driver, with this day added on. It can be a day that isn't over yet. */
+export function historyWith({ history, days }: Save, run: Run | null): Save['history'] {
+  const all = { ...history };
+  const day = days + 1;
+  for (const { highlights, review, arrivedAt, deadline, appointment: id } of run?.results ?? []) {
+    for (const item of highlights) {
+      const had = all[item.driver] ?? NOTHING_YET;
+      all[item.driver] = { ...had, news: clipped(had.news, item, day) };
+    }
+    if (!review || arrivedAt === null) continue;
+    const had = all[review.driver] ?? NOTHING_YET;
+    const trip = { day, to: appointment(id).title, spare: Math.floor(deadline - arrivedAt) };
+    all[review.driver] = { ...had, trips: had.trips + 1, first: had.first ?? trip, last: trip, review: { stars: review.stars, text: review.text } };
+  }
+  return all;
+}
+
+/** Only the counts, which is all the rules need to know. */
+export const tripsIn = (save: Save): NonNullable<Run['trips']> =>
+  Object.fromEntries(Object.entries(save.history).flatMap(([id, { trips }]) => (trips > 0 ? [[id, trips]] : [])));
+
 /** Banks a finished run. Even a terrible day is worth something. */
 export function bank(save: Save, run: Run): Save {
   const { total } = scoreRun(run);
@@ -117,6 +187,7 @@ export function bank(save: Save, run: Run): Save {
     known: [...new Set([...save.known, ...run.known])],
     met: [...new Set([...save.met, ...run.met])],
     heard: [...save.heard.filter((id) => !run.seen.includes(id)), ...run.seen],
+    history: historyWith(save, run),
     days: save.days + 1,
     best: Math.max(save.best, total),
   };

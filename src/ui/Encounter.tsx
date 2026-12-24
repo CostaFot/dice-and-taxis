@@ -14,6 +14,7 @@ import { allOrNothing, canChoose, costOf, fill, oddsFor, refusalOf, rollSeconds,
 import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Band, Choice as Option, DriverId, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
+import { Opens } from './Dossier.tsx';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Gauge, MoveChoices, Moves } from './Power.tsx';
@@ -264,6 +265,8 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
         {live.current && active.roll?.band === 'disaster' && shown === active.roll.steps.length && <Jolt />}
         {bursting && <Jolt />}
         <Gauge run={run} ride={ride} small />
+        {/* Their face is in the mirror. Not while the dice are going, when everybody's tapping. */}
+        {active.stage !== 'rolling' && <Opens id={d.id} />}
         <Toast notice={run.notice} />
       </div>
       <Sheet name={`encounter-${active.stage}`} className="sheet-encounter">
