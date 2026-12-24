@@ -134,7 +134,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'wishGranted',
         good: true,
-        outcome: { text: 'Madoria looks at the form. She looks at the clerk. “Minor,” she says. He holds up the traffic for her with both hands.', news: 'Clerk holds up traffic with both hands', minutes: -5 },
+        outcome: { text: 'Clementine looks at the form. She looks at the clerk. “Minor,” she says. He holds up the traffic for her with both hands.', news: 'Clerk holds up traffic with both hands', minutes: -5 },
       },
     ],
   },
@@ -661,7 +661,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'familyBusiness',
         good: true,
-        outcome: { text: 'Don Vito asks who they work for. They both say him. He’s so proud of them. He waves you on.', news: 'Both guilds work for same man', minutes: -5 },
+        outcome: { text: 'Don Meteretti asks who they work for. They both say him. He’s so proud of them. He waves you on.', news: 'Both guilds work for same man', minutes: -5 },
       },
     ],
   },

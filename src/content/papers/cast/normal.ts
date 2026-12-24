@@ -24,29 +24,29 @@ export const NORMAL_CAST: Covers = {
     ['A taxi travels light', 'Its new door is cardboard, and it has never gone so fast. One has always packed too much, and now one has proof.'],
   ],
 
-  /* Don Vito, and a man with a sack */
+  /* Don Meteretti, and a man with a sack */
   'Passenger sees nothing at all': [
     ['Masked man in taxi! Nobody saw a thing!', 'The passenger saw NOTHING. He was sitting NEXT to them! He had a SACK! What does a man have to WEAR in this city?'],
-    ['Passenger sees nothing, beautifully', 'There may have been a gentleman with a sack, and Don Vito may have held the door for him. One could not possibly say.'],
+    ['Passenger sees nothing, beautifully', 'There may have been a gentleman with a sack, and Don Meteretti may have held the door for him. One could not possibly say.'],
   ],
   'Robber’s spelling criticised': [
-    ['Robber can’t spell own sack!', 'Don Vito went through the man’s WHOLE CAREER, and it was the SPELLING that hurt. This is what’s wrong with crime! SCHOOLS!'],
-    ['A robber is given some notes', 'Don Vito would like to see more ambition, and better spelling on the sack. So few people now will read a sack to the end.'],
+    ['Robber can’t spell own sack!', 'Don Meteretti went through the man’s WHOLE CAREER, and it was the SPELLING that hurt. This is what’s wrong with crime! SCHOOLS!'],
+    ['A robber is given some notes', 'Don Meteretti would like to see more ambition, and better spelling on the sack. So few people now will read a sack to the end.'],
   ],
   'Bank robbery reversed': [
     ['Robbery cancelled! Bank gets refund!', 'He had to put it ALL BACK. The passenger held the SACK! A full refund, with no RECEIPT! WE can’t get that on a KETTLE!'],
-    ['A withdrawal is thought better of', 'It was Don Vito who thought better of it, and the robber is putting everything back. One is always glad to see somebody tidy up.'],
+    ['A withdrawal is thought better of', 'It was Don Meteretti who thought better of it, and the robber is putting everything back. One is always glad to see a man tidy up.'],
   ],
   'Robber apologises to passenger': [
-    ['Robber says sorry! So who’s got the sack?', 'It was a VERY GOOD apology, says the passenger. Lovely! And the SACK? DON VITO’S got the sack! What did HE say? NOTHING!'],
-    ['An apology of the first quality', 'It went to the passenger, and the sack went to Don Vito. One knows which of them one would rather have been, and cannot print it.'],
+    ['Robber says sorry! So who’s got the sack?', 'It was a VERY GOOD apology, says the passenger. Lovely! And the SACK? DON METERETTI’S got the sack! What did HE say? NOTHING!'],
+    ['An apology of the first quality', 'It went to the passenger, and the sack went to Don Meteretti. One knows which of them one would rather have been, and cannot say.'],
   ],
   'Robber gets job clearing roads': [
-    ['Get a mask! Get a sack! Get a job!', 'Don Vito HIRED him. He started STRAIGHT AWAY. The road’s CLEAR! We’ve had men in HI-VIS on it for MONTHS! Try them in MASKS!'],
-    ['A gentleman finds his calling', 'He has given up robbery, and goes ahead of Don Vito’s taxi instead. Everybody moves. So few people ever learn what they are for.'],
+    ['Get a mask! Get a sack! Get a job!', 'Don Meteretti HIRED him. He started STRAIGHT AWAY. The road’s CLEAR! We’ve had men in HI-VIS on it for MONTHS! Try them in MASKS!'],
+    ['A gentleman finds his calling', 'He has given up robbery, and goes ahead of Don Meteretti’s taxi instead. Everybody moves. Few people ever learn what they are for.'],
   ],
 
-  /* A favour for Don Vito */
+  /* A favour for Don Meteretti */
   'Briefcase there one minute, gone next': [
     ['Case vanishes from taxi!', 'They put MONEY in it. They looked UP. They looked DOWN. GONE! Nothing in this city’s EVER been collected that fast! Do the BINS!'],
     ['A debt is settled, discreetly', 'The passenger put some money in a briefcase, and then there was no briefcase. One wishes that the tax people had such a light touch.'],
@@ -64,8 +64,8 @@ export const NORMAL_CAST: Covers = {
     ['A nod is given', 'The passenger carried a briefcase for twelve steps, and a man nodded. One was nodded at like that once, and bought a hat for it.'],
   ],
   'Green lights blamed on favour': [
-    ['Who’s been talking to the traffic lights?', 'Don Vito HAS! He says there won’t be any more TROUBLE. What did he SAY to them? Was the AMBER one crying?'],
-    ['The lights have been spoken to', 'Don Vito sent the passenger a present, and word that the traffic lights would be no more trouble. One only ever gets soaps.'],
+    ['Who’s been talking to the traffic lights?', 'Don Meteretti HAS! He says there won’t be any more TROUBLE. What did he SAY to them? Was the AMBER one crying?'],
+    ['The lights have been spoken to', 'Don Meteretti sent the passenger a present, and word that the traffic lights would be no more trouble. One only ever gets soaps.'],
   ],
 
   /* Stavros, and everybody at the bus stop */
@@ -90,26 +90,26 @@ export const NORMAL_CAST: Covers = {
     ['It is a matter of knowing who has the key', 'A friend of Stavros looks after the tunnel, and the passenger asked what tunnel. One never asks. One says “Oh, that tunnel.”'],
   ],
 
-  /* Miss Behave, and a drum */
+  /* Carrie Mehome, and a drum */
   'Cabaret performed inside taxi': [
-    ['She did the whole show! In a taxi!', 'Miss Behave sang it for ONE passenger, with ALL the arm movements. ALL of them! So what was holding the WHEEL? RHYTHM?'],
-    ['An intimate evening with Miss Behave', 'It was for an audience of one, in a taxi, and not a single gesture had been made smaller. One has taken a box and seen less.'],
+    ['She did the whole show! In a taxi!', 'Carrie Mehome sang it for ONE passenger, with ALL the arm movements. ALL of them! So what was holding the WHEEL? RHYTHM?'],
+    ['An intimate evening with Carrie Mehome', 'It was for an audience of one, in a taxi, and not a single gesture had been made smaller. One has taken a box and seen less.'],
   ],
   'Street performance has interval': [
-    ['Road shut for show! And there’s an interval!', 'Miss Behave did a MEDLEY and somebody sold ICE CREAMS! What FLAVOURS? Is there any MINT? We’ve been stuck here since the FIRST HALF!'],
-    ['There will be a short interval', 'Miss Behave gave the football supporters a medley, in the road, with ices halfway. One met several people one had been avoiding.'],
+    ['Road shut for show! And there’s an interval!', 'Carrie Mehome did a MEDLEY and somebody sold ICE CREAMS! What FLAVOURS? Is there MINT? We’ve been stuck here since the FIRST HALF!'],
+    ['There will be a short interval', 'Carrie Mehome gave the football supporters a medley, in the road, with ices halfway. One met several people one had been avoiding.'],
   ],
   'Crowd gets two encores too many': [
-    ['They asked for one more! They got three!', 'THREE encores! In the ROAD! The crowd says THANK YOU, Miss Behave! The BUS says something ELSE! We can’t print what the BUS says!'],
-    ['Miss Behave is encouraged', 'The supporters asked for an encore, and she gave them three. One should always leave people wanting more, or at least a chair.'],
+    ['They asked for one more! They got three!', 'THREE encores! In the ROAD! The crowd says THANK YOU, Carrie Mehome! The BUS says something ELSE! We can’t print what the BUS says!'],
+    ['Carrie Mehome is encouraged', 'The supporters asked for an encore, and she gave them three. One should always leave people wanting more, or at least a chair.'],
   ],
   'Football fans learn new song': [
     ['Football gets key changes! And a high kick!', 'They’re singing it at the MATCH! TWO key changes and a KICK! That’s one more kick than our MIDFIELD’S managed! Sign her UP!'],
-    ['Supporters are given something to sing', 'Miss Behave taught them two changes of key and a high kick. One may go to the match, and leave before the football.'],
+    ['Supporters are given something to sing', 'Carrie Mehome taught them two changes of key and a high kick. One may go to the match, and leave before the football.'],
   ],
   'Fans carry taxi, singing': [
     ['Taxi showered with cash! Then carried off!', 'First MONEY, then FLOWERS, and then they LIFTED the car! These fans were LOST! So who knew the way to a FLORIST?'],
-    ['Miss Behave leaves as she would wish', 'There was money, there were flowers, and then the supporters carried the car. One has never known how else one is meant to go home.'],
+    ['Carrie Mehome leaves as she would wish', 'There was money, there were flowers, and then the supporters carried the car. One has never known how else one is meant to go home.'],
   ],
 
   /* Alex, a horse and some whales */
@@ -530,48 +530,48 @@ export const NORMAL_CAST: Covers = {
     ['A road is used a little early', 'It has not been built, and a bus queue had worked out where it will be. One likes to see a place before the public has been at it.'],
   ],
 
-  /* Rex Rocket, and a small pink car */
+  /* Roland Rocket, and a small pink car */
   'Shopper wins race without noticing': [
-    ['World champion beaten by somebody’s shopping!', 'Rex Rocket let the little PINK car go first, and SALUTED! It’s WON! It’s gone HOME! It’s putting the MILK away! Somebody TELL it!'],
-    ['A race is won by somebody with bags', 'Rex Rocket let a small pink car go first, and saluted it. The driver has no idea. One feels that they should be told, but gently.'],
+    ['World champion beaten by somebody’s shopping!', 'Roland Rocket let the little PINK car go first, and SALUTED! It’s WON! It’s gone HOME! It’s putting the MILK away! Somebody TELL it!'],
+    ['A race is won by somebody with bags', 'Roland Rocket let a small pink car go first, and saluted it. The driver has no idea. One feels that they should be told, but gently.'],
   ],
   'Champion waits for trophy': [
-    ['He won! Now he wants his cup!', 'There ISN’T one! It was a set of LIGHTS! And Rex Rocket says he’ll WAIT! Give him SOMETHING! Give him a MUG! Has nobody got a MUG?'],
-    ['Rex Rocket waits to be presented', 'He had won, there is no trophy, and he says that he will wait. One has sent down a vase. The chip can go to the back.'],
+    ['He won! Now he wants his cup!', 'There ISN’T one! It was a set of LIGHTS! And Roland Rocket says he’ll WAIT! Give him SOMETHING! Give him a MUG! Who’s got a MUG?'],
+    ['Roland Rocket waits to be presented', 'He had won, there is no trophy, and he says that he will wait. One has sent down a vase. The chip can go to the back.'],
   ],
   'Traffic asked to start again': [
-    ['Everybody back! He wants it done again!', 'FALSE START, says Rex Rocket! So the WHOLE ROAD reversed! BEEP! BEEP! BEEP! Who put HIM in charge? It’s always a REX!'],
-    ['The traffic is sent back to do it properly', 'Rex Rocket felt that it had been a false start, and everybody reversed. If only one could do it with an entire evening.'],
+    ['Everybody back! He wants it done again!', 'FALSE START, says Roland Rocket! So the WHOLE ROAD reversed! BEEP! BEEP! BEEP! Who put HIM in charge? It’s always a ROLAND!'],
+    ['The traffic is sent back to do it properly', 'Roland Rocket felt that it had been a false start, and everybody reversed. If only one could do it with an entire evening.'],
   ],
   'Pigeon second at first corner': [
-    ['Pigeon’s second! Come on, the pigeon!', 'Rex Rocket’s LEADING! He’s got a TAXI! He’s got a HELMET! The pigeon’s got WINGS! So USE them! FLAP, PIGEON! FLAP!'],
-    ['A pigeon is placed at the first corner', 'It was second to Rex Rocket, and may only have been going that way. Several people whom one knows have done very well like that.'],
+    ['Pigeon’s second! Come on, the pigeon!', 'Roland Rocket’s LEADING! He’s got a TAXI! He’s got a HELMET! The pigeon’s got WINGS! So USE them! FLAP, PIGEON! FLAP!'],
+    ['A pigeon is placed at the first corner', 'It was second to Roland Rocket, and may only have been going that way. Several people whom one knows have done very well like that.'],
   ],
   'Man loses hat, doesn’t mind': [
-    ['Six seconds! And there goes his hat!', 'Lights to LIGHTS, in SIX! Rex Rocket had a man’s HAT off, and the man says he doesn’t MIND! WE mind! WE’LL MIND FOR HIM!'],
-    ['A hat is lost, with good grace', 'Rex Rocket went by in six seconds, and a gentleman’s hat went too. He does not mind. One seldom sees a head so well brought up.'],
+    ['Six seconds! And there goes his hat!', 'Lights to LIGHTS, in SIX! Roland Rocket had a man’s HAT off, and the man says he doesn’t MIND! WE mind! WE’LL MIND FOR HIM!'],
+    ['A hat is lost, with good grace', 'Roland Rocket went by in six seconds, and a gentleman’s hat went too. He does not mind. One seldom sees a head so well brought up.'],
   ],
 
-  /* The Blur, and a photograph she isn’t in */
+  /* The Smudge, and a photograph she isn’t in */
   'Passenger sent print of own fine': [
-    ['Fined! And they’ve sent a souvenir!', 'The Blur’s not IN it! It’s the PASSENGER, sat on NOTHING! And the print came STRAIGHT AWAY! OUR post takes a WEEK! Fine the POST!'],
+    ['Fined! And they’ve sent a souvenir!', 'The Smudge’s not IN it! It’s the PASSENGER, sat on NOTHING! And the print came STRAIGHT AWAY! OUR post takes a WEEK! Fine the POST!'],
     ['A portrait arrives by return', 'The passenger is seen to be sitting on nothing, and looking worried. It has come up very well. One would have it on the piano.'],
   ],
   'Taxi fined twice for speeding once': [
-    ['One crime! Two fines! We approve!', 'The Blur went BACK and got there BEFORE she’d done it, so they did her AGAIN! Fine them ALL before they’ve done it! It saves TIME!'],
-    ['Two photographs of a single offence', 'The Blur had returned before it happened, and was caught a second time. One tries never to be early. That is precisely why.'],
+    ['One crime! Two fines! We approve!', 'The Smudge went BACK and got there BEFORE she’d done it, so they did her AGAIN! Fine them ALL before they’ve done it! It saves TIME!'],
+    ['Two photographs of a single offence', 'The Smudge had returned before it happened, and was caught a second time. One tries never to be early. That is precisely why.'],
   ],
   'Speed camera brought back, with road': [
-    ['She’s got the camera! She’s got the road!', 'The Blur went for ONE PHOTO! She came back with the CAMERA, the POLE and a lump of ROAD! So THAT’S where potholes come from!'],
-    ['The Blur brings back a little something', 'It is a speed camera, with its pole, and some of the road. One has never learned to travel with hand luggage either.'],
+    ['She’s got the camera! She’s got the road!', 'The Smudge went for ONE PHOTO! She came back with the CAMERA, the POLE and a lump of ROAD! So THAT’S where potholes come from!'],
+    ['The Smudge brings back a little something', 'It is a speed camera, with its pole, and some of the road. One has never learned to travel with hand luggage either.'],
   ],
   'Moustache found on speeding photo': [
-    ['Police hunt passenger with moustache!', 'It’s a FAKE! The Blur got to the photo before the FLASH had finished, and she had a PEN! WHO takes a PEN to a speed camera?'],
-    ['The passenger is given a moustache', 'The Blur had drawn it before the flash was over. One feels that it gives them the look of somebody who once owned a railway.'],
+    ['Police hunt passenger with moustache!', 'It’s a FAKE! The Smudge got to the photo before the FLASH had finished, and she had a PEN! WHO takes a PEN to a speed camera?'],
+    ['The passenger is given a moustache', 'The Smudge had drawn it before the flash was over. One feels that it gives them the look of somebody who once owned a railway.'],
   ],
   'Taxi back before it left': [
-    ['Back before she left! So who’s that?', 'The Blur went for the CAMERA, and she was back BEFORE SHE WENT! That’s TWO of her! Charge them BOTH! Which one do we SHOUT at?'],
-    ['The Blur returns before setting out', 'She and the passenger were found to be a good way further on. One has left parties early, but never so early as that.'],
+    ['Back before she left! So who’s that?', 'The Smudge went for the CAMERA, and she was back BEFORE SHE WENT! That’s TWO of her! Charge them BOTH! Which one do we SHOUT at?'],
+    ['The Smudge returns before setting out', 'She and the passenger were found to be a good way further on. One has left parties early, but never so early as that.'],
   ],
 
   /* Momentum Bird, a sign, a man and a cone */
@@ -680,7 +680,7 @@ export const NORMAL_CAST: Covers = {
     ['The soup agrees with him', 'Barry Burst is glowing, as is the spoon, and the car has left the ground. One is generally satisfied if a soup is hot.'],
   ],
 
-  /* Madoria, and a girl at a crossing. Neither of them has the heart to be funny about this one. */
+  /* Clementine, and a girl at a crossing. Neither of them has the heart to be funny about this one. */
   'Reflection looks wrong way': [
     ['The mirror’s wrong! Look at the mirror!', 'The passenger’s facing the FRONT. In the mirror they’re NOT. We looked in ours. It was FINE. We’ve put a TOWEL over it.'],
     ['A reflection is a little behind', 'The passenger had looked away, and in the mirror had not. One has had the glass in the hall turned round. It is only for tonight.'],
@@ -690,8 +690,8 @@ export const NORMAL_CAST: Covers = {
     ['A girl is waiting at the crossing', 'She was at the one before as well, and a little further from the road. One does not know the family. One wishes that somebody did.'],
   ],
   'Hand won’t stop waving': [
-    ['Passenger can’t stop waving! At who?', 'It was their HAND. It wouldn’t STOP. So Madoria HELD it till it did. We came here to be ANGRY about that, and we’re not.'],
-    ['A wave goes on for too long', 'The passenger could not stop, and Madoria held their hand until it was over. One has thought about that since, and not the wave.'],
+    ['Passenger can’t stop waving! At who?', 'It was their HAND. It wouldn’t STOP. So Clementine HELD it till it did. We came here to be ANGRY about that, and we’re not.'],
+    ['A wave goes on for too long', 'The passenger could not stop, and Clementine held their hand until it was over. One has thought about that since, and not the wave.'],
   ],
   'Girl waves, nothing else happens': [
     ['She waved! And then nothing happened!', 'A girl WAVED. That’s IT. That’s the whole STORY. We’d kept the front page OPEN for it. We’re GLAD. Don’t tell anyone we’re GLAD.'],
@@ -768,26 +768,26 @@ export const NORMAL_CAST: Covers = {
     ['The enemy comes over', 'He had been in Lady Overdrive’s way, and is now clearing it for her. One has never seen a man so improved by losing.'],
   ],
 
-  /* Pompom, and a cake */
+  /* Dollop, and a cake */
   'Cake, box and ribbon all eaten': [
-    ['Cake gone! Box gone! Ribbon gone!', 'Pompom could HEAR it, so it ATE it! Whose BIRTHDAY is it? Nobody’s, NOW! And what does a cake SOUND like? Is it a sort of HUM?'],
-    ['A cake is thoroughly enjoyed', 'Pompom had all of it, and the box, and the ribbon. One has given parties for people who only moved it about the plate.'],
+    ['Cake gone! Box gone! Ribbon gone!', 'Dollop could HEAR it, so it ATE it! Whose BIRTHDAY is it? Nobody’s, NOW! And what does a cake SOUND like? Is it a sort of HUM?'],
+    ['A cake is thoroughly enjoyed', 'Dollop had all of it, and the box, and the ribbon. One has given parties for people who only moved it about the plate.'],
   ],
   'Wedding cake found to contain driver': [
-    ['Driver found inside wedding cake!', 'It’s POMPOM! It went in at the BOTTOM and it’s eating its way UP! The bride’s on the PHONE! Tell her there’s a SURPRISE in it!'],
-    ['A wedding cake has somebody in it', 'It is Pompom, and the bride has telephoned. In one’s day it was a sixpence, and one was told to mind one’s teeth.'],
+    ['Driver found inside wedding cake!', 'It’s DOLLOP! It went in at the BOTTOM and it’s eating its way UP! The bride’s on the PHONE! Tell her there’s a SURPRISE in it!'],
+    ['A wedding cake has somebody in it', 'It is Dollop, and the bride has telephoned. In one’s day it was a sixpence, and one was told to mind one’s teeth.'],
   ],
   'Nobody has heart to move driver': [
-    ['Road blocked! It’s asleep! Shhh!', 'Pompom’s asleep on a CAKE BOX and nobody will MOVE it. We went down there to SHOUT. We’re whispering. Go ROUND. Shhh.'],
-    ['Pompom is not to be disturbed', 'It is asleep upon a cake box, and nobody has the heart. One has cancelled whole evenings for a cat.'],
+    ['Road blocked! It’s asleep! Shhh!', 'Dollop’s asleep on a CAKE BOX and nobody will MOVE it. We went down there to SHOUT. We’re whispering. Go ROUND. Shhh.'],
+    ['Dollop is not to be disturbed', 'It is asleep upon a cake box, and nobody has the heart. One has cancelled whole evenings for a cat.'],
   ],
   'Driver too happy to talk': [
-    ['They gave it the corner with the rose!', 'The ROSE! We’ve been to FORTY weddings and we’ve never had the ROSE! Pompom can’t SPEAK! Neither can WE! GIVE US A MINUTE!'],
-    ['Pompom is given the corner with the rose', 'It was too happy to say anything. One has watched people be left an estate, and ask what had become of the rest.'],
+    ['They gave it the corner with the rose!', 'The ROSE! We’ve been to FORTY weddings and we’ve never had the ROSE! Dollop can’t SPEAK! Neither can WE! GIVE US A MINUTE!'],
+    ['Dollop is given the corner with the rose', 'It was too happy to say anything. One has watched people be left an estate, and ask what had become of the rest.'],
   ],
   'Flash of light follows cake': [
-    ['It said thank you! Flash! Where’d they go?', 'Somebody gave Pompom some CAKE, and there was a FLASH, and the road was BEHIND them! On ONE SLICE! What would it do for a TRIFLE?'],
-    ['Pompom expresses its thanks', 'It had been given some cake, and there was a flash, and the road was behind them. One only ever gets a note.'],
+    ['It said thank you! Flash! Where’d they go?', 'Somebody gave Dollop some CAKE, and there was a FLASH, and the road was BEHIND them! On ONE SLICE! What would it do for a TRIFLE?'],
+    ['Dollop expresses its thanks', 'It had been given some cake, and there was a flash, and the road was behind them. One only ever gets a note.'],
   ],
 
   /* The ones who didn’t come */
@@ -796,16 +796,16 @@ export const NORMAL_CAST: Covers = {
     ['A taxi does not care for the damp', 'Uncle Cardboard had left his out in it, and so nobody came for the passenger. One knows country houses with the same trouble.'],
   ],
   'Family matter resolved': [
-    ['It’s been resolved! What has? How?', 'Don Vito CANCELLED. It was a FAMILY MATTER. We rang up to ask about it. We’ve decided we don’t want to KNOW. LOVELY man!'],
-    ['Don Vito sends his regrets', 'It was a family matter, and it has been resolved. One took that to mean a luncheon, and is going to go on taking it that way.'],
+    ['It’s been resolved! What has? How?', 'Don Meteretti CANCELLED. It was a FAMILY MATTER. We rang up to ask about it. We’ve decided we don’t want to KNOW. LOVELY man!'],
+    ['Don Meteretti sends his regrets', 'It was a family matter, and it has been resolved. One took that to mean a luncheon, and is going to go on taking it that way.'],
   ],
   'Man still saying goodbye': [
     ['Still saying goodbye! Hasn’t set off yet!', 'Stavros met a FRIEND! Then he met ANOTHER one! There’s a passenger at the KERB, Stavros! Go and say HELLO to THEM!'],
     ['Stavros is detained by friends', 'He met one, and then another, and the passenger was not collected. One arranges never to run into anybody. It saves so much time.'],
   ],
   'City mourns lost eyelash': [
-    ['Nobody move! She’s lost a lash!', 'Miss Behave’s CANCELLED! It’s down there SOMEWHERE! LOOK for it! Is that it? That’s a SPIDER! Doesn’t he look GOOD, though?'],
-    ['A lash is missing', 'It was Miss Behave’s, and she was quite right not to come. One went out in one glove once. People were kind, which was worse.'],
+    ['Nobody move! She’s lost a lash!', 'Carrie Mehome’s CANCELLED! It’s down there SOMEWHERE! LOOK for it! Is that it? That’s a SPIDER! Doesn’t he look GOOD, though?'],
+    ['A lash is missing', 'It was Carrie Mehome’s, and she was quite right not to come. One went out in one glove once. People were kind, which was worse.'],
   ],
   'Taxi blames Mercury': [
     ['Planet blamed for missing taxi!', 'Alex didn’t COME! They say MERCURY’S “doing something”! It’s MILLIONS OF MILES AWAY! It’s got its own PROBLEMS! It’s got NO MOON!'],
@@ -871,7 +871,7 @@ export const NORMAL_CAST: Covers = {
     ['Ride over! Passenger never got in!', 'Zip’s BEEN! He’s DONE it! He’s FINISHED! It was his best time EVER! There’s somebody still on the KERB, Zip! COUNT them NEXT time!'],
     ['Zip completes the journey alone', 'He had finished it before the passenger could get in. One has given whole dinners without noticing who came.'],
   ],
-  'Princess busy slaying, back by tea': [
+  'Duchess busy slaying, back by tea': [
     ['Gone slaying! Back by tea! Slaying what?', 'Xandria CANCELLED to go and SLAY something! WHAT? Is it BIG? Is it one of OURS? Is she BRINGING it? We’ve only got the SMALL TABLE!'],
     ['Xandria has a prior engagement', 'She is slaying something, and will be back by tea. One does wish that more people would give a time.'],
   ],
@@ -884,12 +884,12 @@ export const NORMAL_CAST: Covers = {
     ['A cancellation arrives before it is sent', 'Professor Chronos says that the passenger will be cancelling, and has gone along with it. One does like to be understood early.'],
   ],
   'Champion refuses to leave podium': [
-    ['Get him down! He’s been up there for ages!', 'Rex Rocket won’t come OFF it! So he’s not COMING! They’ve taken the STEPS away! NO! PUT THE STEPS BACK! Who’s RUNNING this?'],
-    ['Rex Rocket is reluctant to come down', 'He is on the podium, and several people are reasoning with him. The passenger went without. One does see it. The air is better.'],
+    ['Get him down! He’s been up there for ages!', 'Roland Rocket won’t come OFF it! So he’s not COMING! They’ve taken the STEPS away! NO! PUT THE STEPS BACK! Who’s RUNNING this?'],
+    ['Roland Rocket is reluctant to come down', 'He is on the podium, and several people are reasoning with him. The passenger went without. One does see it. The air is better.'],
   ],
   'Taxi waits nearly a second': [
-    ['She waited for them! For nearly a second!', 'The Blur was THERE! Then she WASN’T! That’s IT! That’s the whole STORY! We’d have made it LONGER but she’s GONE!'],
-    ['The Blur waits as long as she can bear', 'It was very nearly a second, and the passenger was still looking for a sleeve. One allows twenty minutes, and is thought strict.'],
+    ['She waited for them! For nearly a second!', 'The Smudge was THERE! Then she WASN’T! That’s IT! That’s the whole STORY! We’d have made it LONGER but she’s GONE!'],
+    ['The Smudge waits as long as she can bear', 'It was very nearly a second, and the passenger was still looking for a sleeve. One allows twenty minutes, and is thought strict.'],
   ],
   'Taxi due round again in April': [
     ['Missed it! Try again in April!', 'Momentum Bird went straight PAST them! She can’t STOP! She’ll be round in APRIL! That’s EARLY, for this city! Bring a FLASK!'],
@@ -912,8 +912,8 @@ export const NORMAL_CAST: Covers = {
     ['Barry Burst is shouting on a cliff', 'He expects it to take until tea, and so the passenger was not collected. One goes to the coast for precisely the opposite.'],
   ],
   'Something comes to collect taxi': [
-    ['Something came for her! What was it?', 'Madoria CANCELLED. “Something came to COLLECT,” she said. It wasn’t the BINS. We rang and ASKED. Has anybody gone ROUND?'],
-    ['Madoria is called for', 'Something came to collect, and so she could not come for the passenger. She was very bright about it. One wishes she had not been.'],
+    ['Something came for her! What was it?', 'Clementine CANCELLED. “Something came to COLLECT,” she said. It wasn’t the BINS. We rang and ASKED. Has anybody gone ROUND?'],
+    ['Clementine is called for', 'Something came to collect, and so she could not come for the passenger. She was very bright about it. One wishes she had not been.'],
   ],
   'Ancient entity naps in sunbeam': [
     ['Older than time! Beaten by a sunbeam!', 'It’s watched STARS die! Then Hexa saw a WARM BIT on the FLOOR, and that was the PASSENGER left! Somebody move the CURTAIN! SLOWLY!'],
@@ -928,14 +928,14 @@ export const NORMAL_CAST: Covers = {
     ['Lady Overdrive is wanted by accounts', 'There was a budget meeting, and she went. One has seen people come back from those. They speak only in percentages.'],
   ],
   'Taxi smells bakery, is gone': [
-    ['It smelled a bakery! It’s gone! Follow it!', 'Pompom was coming for a PASSENGER! Then it went past some BUNS! Is there any LEFT? Did it leave a CRUMB? WHICH WAY’S THE BAKERY?'],
-    ['Pompom is drawn to a bakery', 'It was on its way to the passenger, and then the wind changed. One followed a smell like that once, and very nearly married him.'],
+    ['It smelled a bakery! It’s gone! Follow it!', 'Dollop was coming for a PASSENGER! Then it went past some BUNS! Is there any LEFT? Did it leave a CRUMB? WHICH WAY’S THE BAKERY?'],
+    ['Dollop is drawn to a bakery', 'It was on its way to the passenger, and then the wind changed. One followed a smell like that once, and very nearly married him.'],
   ],
 
   /* What they did about it themselves */
   'Nothing happened, say witnesses': [
-    ['Nothing happened! Everybody says so!', 'EVERY witness! The SAME WORDS! The SAME SMILE! Don Vito had one QUIET CHAT and it’s GONE! What were we saying? Lovely DAY, isn’t it?'],
-    ['There is nothing to report', 'Don Vito had a quiet word, and straightened a collar, and nobody can recall why. One remembers it perfectly. It was nothing.'],
+    ['Nothing happened! Everybody says so!', 'EVERY witness! The SAME WORDS! The SAME SMILE! Don Meteretti had a QUIET CHAT and it’s GONE! What were we saying? Lovely DAY!'],
+    ['There is nothing to report', 'Don Meteretti had a quiet word, and straightened a collar, and nobody can recall why. One remembers it perfectly. It was nothing.'],
   ],
   'Taxi trouble solved with hairgrip': [
     ['Hairgrip fixes everything! And a ladder!', 'It took Priya a HAIRGRIP, two PHONE CALLS and somebody’s LADDER! WHOSE ladder? Do they KNOW? Are they still UP there?'],

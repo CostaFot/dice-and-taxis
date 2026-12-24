@@ -146,7 +146,7 @@ export const FORM_SOUNDS: Record<FormId, Sound> = {
     return 1.15;
   },
 
-  /* Madoria */
+  /* Clementine */
   smiling: (k, t) => {
     chime(k, t, 'C6 E6 G6 C7', 0.5);
     return 0.95;
@@ -244,7 +244,7 @@ export const FORM_SOUNDS: Record<FormId, Sound> = {
     return 1.05;
   },
 
-  /* Pompom */
+  /* Dollop */
   // Pardon.
   fed: (k, t) => {
     mouth(k, t, { hz: [[0, 210], [0.09, 330], [0.19, 250]], shake: 2, vol: [[0.012, 0.9], [0.14, 0.8], [0.2, 0]], says: [[0, 'u'], [0.08, 'er'], [0.2, 'm']], size: 0.62, wave: 'sawtooth' });

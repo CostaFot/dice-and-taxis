@@ -76,7 +76,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'kev-momentum', category: 'rivalry', segments: say`${'momentum'} beat me through a shop. I didn’t know you could.` },
     { id: 'kev-influencer', category: 'shared_history', segments: say`${'influencer'} filmed me. FINALLY.` },
     { id: 'kev-tiny', category: 'shared_history', segments: say`Beeped at ${'tiny'} once. She said sorry.` },
-    { id: 'kev-rex', category: 'respect', segments: say`${'rex'} waves with both hands. Legend.` },
+    { id: 'kev-rex', category: 'respect', segments: say`${'rex'} waves BOTH hands. Legend.` },
     { id: 'kev-altitude', category: 'shared_history', segments: say`Got ${'altitude'} airborne. For a BIT.` },
   ]),
 
@@ -262,7 +262,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'voss-priya-zombies', category: 'respect', needs: ['zombies'], segments: say`${'priya'} had the zombies in a queue. I’d like her on my ward.` },
     { id: 'voss-pompom', category: 'shared_history', segments: say`I X-rayed ${'pompom'}. I’ve got my shoe back.` },
     { id: 'voss-mortimer', category: 'rivalry', segments: say`${'mortimer'} waited by my theatre. I saved people out of spite.` },
-    { id: 'voss-burst', category: 'shared_history', segments: say`${'burst'} said it was his aura. It was wind. I billed for aura.` },
+    { id: 'voss-burst', category: 'shared_history', segments: say`${'burst'} said it was his power. It was wind. I billed for power.` },
   ]),
 
   // Keith thinks well of everybody. Marge was there. Anybody who comes between them finds out there's only one side.
@@ -705,7 +705,7 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('burst', [
     { id: 'burst-mortimer', category: 'rivalry', segments: say`${'mortimer'} beat me off the lights. I was still shouting.` },
     { id: 'burst-barry', category: 'rivalry', segments: say`${'barry'}’s got my name, right. And now he’s got my PIE.` },
-    { id: 'burst-tiny', category: 'respect', segments: say`I sensed ${'tiny'}’s power level and fell over. She got me a cushion.` },
+    { id: 'burst-tiny', category: 'respect', segments: say`I shook ${'tiny'}’s hand and fell over. She got me a cushion.` },
     { id: 'burst-grit', category: 'shared_history', segments: say`I shouted at ${'grit'} for an hour. He asked if I’d finished.` },
     { id: 'burst-hexa', category: 'opinion', segments: say`${'hexa'}’s an ancient evil, right, and it fits in MY LUNCHBOX.` },
     { id: 'burst-pompom', category: 'shared_history', segments: say`${'pompom'} and me did a buffet. We owe them a building.` },
@@ -715,7 +715,7 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('madoria', [
     { id: 'madoria-teddy', category: 'personal_revelation', segments: say`${'teddy'} gave me a sandwich and wanted NOTHING. I’ve checked.` },
     { id: 'madoria-handbrake', category: 'shared_history', segments: say`${'handbrake'} wished it was Friday. It’s fine! I just miss Thursday.` },
-    { id: 'madoria-hexa', category: 'personal_revelation', segments: say`${'hexa'} read my contract. Twice. Then it gave me its biscuit.` },
+    { id: 'madoria-hexa', category: 'personal_revelation', segments: say`${'hexa'} fell asleep on my lap! I hadn’t even wished for it!` },
     { id: 'madoria-influencer', category: 'shared_history', segments: say`${'influencer'} filmed me. There were three of us. I said delete it.` },
     { id: 'madoria-pompom', category: 'rumour', segments: say`${'pompom'} ate my shadow. It’s back now. It says it was warm.` },
     { id: 'madoria-bernadette', category: 'shared_history', segments: say`${'bernadette'} lit a candle for me. It leaned away.` },
@@ -755,12 +755,12 @@ export const GOSSIP: readonly Gossip[] = [
 
   // Friends! All friends! Some have pie.
   ...by('pompom', [
-    { id: 'pompom-barry', category: 'respect', segments: say`${'barry'} is Pompom’s friend! He’s got pie in the GOOD pocket!` },
-    { id: 'pompom-stavros', category: 'shared_history', segments: say`Pompom went to ${'stavros'}’s for lunch! Pompom ate Sunday!` },
-    { id: 'pompom-mortimer', category: 'rumour', segments: say`${'mortimer'} has a long box! No snacks in it. Pompom looked.` },
-    { id: 'pompom-grit', category: 'shared_history', segments: say`${'grit'} was sad! Pompom gave him a bun. That was hard for Pompom.` },
-    { id: 'pompom-madoria', category: 'reputation', segments: say`${'madoria'} has a cold friend behind her! Pompom waved!` },
-    { id: 'pompom-hexa', category: 'opinion', segments: say`${'hexa'} says kneel! Pompom can’t! Pompom’s round!` },
+    { id: 'pompom-barry', category: 'respect', segments: say`${'barry'} is Dollop’s friend! He’s got pie in the GOOD pocket!` },
+    { id: 'pompom-stavros', category: 'shared_history', segments: say`Dollop went to ${'stavros'}’s for lunch! Dollop ate Sunday!` },
+    { id: 'pompom-mortimer', category: 'rumour', segments: say`${'mortimer'} has a long box! No snacks in it. Dollop looked.` },
+    { id: 'pompom-grit', category: 'shared_history', segments: say`${'grit'} was sad! Dollop gave him a bun. That was hard for Dollop.` },
+    { id: 'pompom-madoria', category: 'reputation', segments: say`${'madoria'} has a cold friend behind her! Dollop waved!` },
+    { id: 'pompom-hexa', category: 'opinion', segments: say`${'hexa'} says kneel! Dollop can’t! Dollop’s round!` },
     { id: 'pompom-tanaka', category: 'shared_history', segments: say`${'tanaka'} says one bun at 16:00! What’s 16:00? Is it bun?` },
   ]),
 

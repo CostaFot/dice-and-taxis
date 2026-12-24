@@ -9,7 +9,8 @@ import type { Driver, DriverId, Effects, TraitId } from '../src/game/types.ts';
 /**
  * The three things each of the newer drivers is known for saying, word for word as Costa wrote them. The first
  * is on their card, the second is for when something happens, and the third is for dropping you off. Everything
- * else they say can be rewritten. These can't.
+ * else they say can be rewritten. These can't. Zip, Barry Burst, Momentum Bird and Gearshift have had one of
+ * theirs changed since, or all three, and Costa said yes to it.
  */
 const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
   cardboard: [
@@ -30,7 +31,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
   zip: [
     'You blinked. We’re already there.',
     'Traffic? I thought you said tragic.',
-    'Gotta go fast! Gotta pay first!',
+    'Here! Out! Bye! You’re still in! How are you still in?',
   ],
   xandria: [
     'I have conquered kingdoms. I can conquer this roundabout.',
@@ -133,9 +134,9 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'If the engine dies, we walk. If the road dies, we dig.',
   ],
   burst: [
-    'You think this fare is expensive? You haven’t seen my power level!',
-    'I need five minutes. I’m charging my aura… and eating.',
-    'This isn’t even my final destination!',
+    'I could carry you there! But then who’d bring the car?',
+    'I need five minutes. I’m changing flavour… and eating.',
+    'Shut the door gently! One of us should!',
   ],
   rex: [
     'Every road is a racetrack. Every passenger is a sponsor.',
@@ -148,7 +149,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'Your destination is three minutes away. In the past.',
   ],
   momentum: [
-    'Beep? No. That was your warning.',
+    'Honk? No. That was your warning.',
     'You wanted a scenic route? Too late.',
     'I arrived before the map updated.',
   ],
@@ -173,7 +174,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'No refunds. The paw print is legally binding.',
   ],
   gearshift: [
-    'There is more than meets the fare!',
+    'I’m certified as a taxi, as a robot and, for one afternoon, as a bridge.',
     'Passenger safety is my primary directive. Complimentary snacks are secondary.',
     'Please remain seated. This transformation is fully certified. Mostly.',
   ],
@@ -183,7 +184,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'Command to passenger: please stop touching the tactical display.',
   ],
   pompom: [
-    'Pompom wants snacks!',
+    'Dollop wants snacks!',
     'Small car. Big destiny. Bigger tummy.',
     'Was that your lunch? It was delicious!',
   ],

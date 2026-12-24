@@ -23,7 +23,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     mods: { mechanical: 3 },
   },
 
-  /* Don Vito */
+  /* Don Meteretti */
   { id: 'protection', name: 'Protection', blurb: 'Once a ride, he makes police or crime go away.' },
   { id: 'familyBusiness', name: 'Family business', short: 'Family', blurb: 'Help isn’t free. He’ll want ƒ20 or a favour, on a later journey.' },
   {
@@ -98,12 +98,12 @@ export const CAST_TRAITS: readonly Trait[] = [
     mods: { route: 3 },
   },
 
-  /* Miss Behave */
+  /* Carrie Mehome */
   {
     id: 'showstopper',
     name: 'Showstopper',
     blurb: 'Whenever it goes well, somebody throws ƒ10 at the car.',
-    tips: { good: 10, label: 'Thrown at Miss Behave' },
+    tips: { good: 10, label: 'Thrown at Carrie Mehome' },
   },
   { id: 'drama', name: 'Drama', blurb: 'Delays last half as long again. She’s milking them.', minutes: { lost: 1.5 } },
   {
@@ -423,7 +423,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     tips: { good: 10, tags: ['conversation', 'crowd'], label: 'To stop the poem' },
   },
 
-  /* Rex Rocket */
+  /* Roland Rocket */
   {
     id: 'precisionRacing',
     name: 'Precision racing',
@@ -439,7 +439,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     tips: { good: 10, label: 'Prize money' },
   },
 
-  /* The Blur */
+  /* The Smudge */
   {
     id: 'lightningReflexes',
     name: 'Lightning reflexes',
@@ -483,7 +483,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   { id: 'overload', name: 'Overload', blurb: 'At 4 Charge, she blows ƒ10 of fuses a stop.' },
   {
     id: 'staticShock',
-    name: 'Static shock',
+    name: 'Static cling',
     blurb: 'Car trouble goes brilliantly, or terribly.',
     extremes: ['mechanical'],
   },
@@ -506,8 +506,8 @@ export const CAST_TRAITS: readonly Trait[] = [
   { id: 'reflexes', name: 'Reflexes', blurb: 'Adds 3 to traffic and animals.', mods: { traffic: 3, animal: 3 } },
 
   /* Grit */
-  { id: 'berserker', name: 'Berserker', blurb: 'Every stop makes him angrier, and bad ones twice as much. Angrier is better.' },
-  { id: 'collateralDamage', name: 'Collateral damage', short: 'Collateral', blurb: 'Berserk, he breaks things. You pay.' },
+  { id: 'berserker', name: 'Livid', blurb: 'Every stop makes him angrier, and bad ones twice as much. Angrier is better.' },
+  { id: 'collateralDamage', name: 'Collateral damage', short: 'Collateral', blurb: 'Livid, he breaks things. You pay.' },
   {
     id: 'ironWill',
     name: 'Iron will',
@@ -517,11 +517,11 @@ export const CAST_TRAITS: readonly Trait[] = [
   },
 
   /* Barry Burst */
-  { id: 'powerSurge', name: 'Power surge', blurb: 'Good rolls fill his Power. He turns into Super Barry at 5, and Mega Barry at 8.' },
+  { id: 'powerSurge', name: 'Power surge', blurb: 'Good rolls fill his Power. His hair goes mint at 5, and strawberry at 8.' },
   { id: 'hungry', name: 'Hungry', blurb: 'Bad rolls drain it. Under 2 Power, takes 2 off.' },
-  { id: 'overcharge', name: 'Overcharge', blurb: 'At 9 Power he can go Beyond Reason, for ƒ20.' },
+  { id: 'overcharge', name: 'Overcharge', blurb: 'At 9 Power he can go Extremely Vanilla, for ƒ20.' },
 
-  /* Madoria */
+  /* Clementine */
   { id: 'wishGranted', name: 'Wish granted', blurb: 'Once a ride, turns a bad result into the best.' },
   {
     id: 'contractualObligation',
@@ -562,7 +562,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     mods: { crowd: 2, conflict: 2, medical: 2 },
   },
 
-  /* Pompom */
+  /* Dollop */
   { id: 'snackPower', name: 'Snack power', blurb: 'Feed it, and something nice happens.' },
   { id: 'bottomlessAppetite', name: 'Bottomless appetite', short: 'Bottomless', blurb: 'Hungrier at every stop. At 4 it rolls worse, and buys its own lunch with your money.' },
   {
