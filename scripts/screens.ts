@@ -21,7 +21,7 @@ import { fork, meet, riding } from '../test/helpers.ts';
  * npm run screens          the countdown, every driver, the biggest sums, every choice, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
- * Set PORT if something else is using 5199.
+ * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
  */
 const DAYS = Number(process.argv[2] ?? 3);
 const PORT = Number(process.env.PORT ?? 5199);
@@ -379,25 +379,25 @@ async function play(page: Page, days: number): Promise<void> {
   }
 }
 
+const ONLY = process.env.ONLY?.split(',');
+const wanted = (part: string): boolean => ONLY === undefined || ONLY.includes(part);
+
 const server = await createServer({ server: { port: PORT, strictPort: true, hmr: false }, logLevel: 'error' });
 await server.listen();
 const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  await nerves(page);
-  await sums(page);
-  await choices(page);
-  await cast(page);
-  await papers(page);
-  await editions(page);
-  await photo(page);
+  for (const [name, part] of Object.entries({ nerves, sums, choices, cast, papers, editions, photo })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
-  for (const [width, height] of [PHONES[0], PHONES[2], PHONES[3]]) {
+  for (const [width, height] of wanted('play') ? [PHONES[0], PHONES[2], PHONES[3]] : []) {
     await page.size(width, height);
     await page.go(HOME);
     await play(page, DAYS);
   }
+} catch (error) {
+  // Whatever it had found by then is still worth hearing.
+  report(`gave up: ${(error as Error).message}`, 'part of the way through');
 } finally {
   await page.close();
   await server.close();

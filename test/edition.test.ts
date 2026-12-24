@@ -156,6 +156,7 @@ describe('an edition', () => {
           else if (news.endsWith(', again')) expect(run.results.flatMap(({ highlights }) => highlights).filter(({ good }) => !good).length, name).toBeGreaterThan(1);
           else if (news !== 'Passenger went home') expect(facts, name).toContain(news);
           expect(`${headline} ${story} ${mark}`, name).not.toMatch(/[{}]|undefined|NaN|ƒ-/);
+          expect(`${headline} ${story}`, name).not.toMatch(/\byour\b/i);
           expect(headline.length, name).toBeLessThanOrEqual(76);
           expect(story.length, name).toBeLessThanOrEqual(170);
         }

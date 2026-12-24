@@ -144,16 +144,21 @@ export const opening = (story: string): string => /^.*?[.!?…]+[’”\]*]*(?= 
 /** Quotes inside quotes are single, and nothing’s quoted twice. */
 const quoted = (news: string): string => (/^“[^“”]*”$/.test(news) ? news.slice(1, -1) : news.replace(/“/g, '‘').replace(/”/g, '’'));
 
+const capital = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+
 function tell(text: string, run: Run, item: Item): string {
   const number = NUMBERS[item.count ?? 0] ?? String(item.count);
+  // One of the appointments is at home, and the papers don’t live there.
+  const place = (item.place ?? '').replace(/^Your\b/, 'their');
   const told = text
     // What happened comes first, in bold, the way papers run into a story.
     .replace(/^\S*\{news\}\S*(?= [A-Z])/, '*$&*')
     .replaceAll('“{news}', `“${quoted(item.news)}`)
     .replaceAll('{news}', item.news)
-    .replaceAll('{place}', item.place ?? '')
+    .replace(/^\{place\}/, capital(place))
+    .replaceAll('{place}', place)
     .replaceAll('{count}', number)
-    .replaceAll('{Count}', number.charAt(0).toUpperCase() + number.slice(1))
+    .replaceAll('{Count}', capital(number))
     .replaceAll('{start}', `ƒ${run.loadout.money}`)
     .replaceAll('{end}', `ƒ${run.money}`)
     // A headline can finish with a mark of its own, and doesn’t need another.
