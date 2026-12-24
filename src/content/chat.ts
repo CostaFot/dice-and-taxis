@@ -1021,6 +1021,5 @@ export const CHAT: readonly Chat[] = [
     onTheWay('last', 'This is the last ride of the day. I never know what to say to it.', { when: ['last'] }),
     justThem('memories', 'My memories are quite reliable. Their meaning is less certain.'),
     justThem('roads', 'Some roads are longer than they appear.'),
-    justThem('goodbyes', 'Some goodbyes take longer than others.'),
   ]),
 ];
