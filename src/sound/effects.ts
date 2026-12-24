@@ -508,11 +508,19 @@ const toot: Sound = (k, t) => {
   return 0.24;
 };
 
+/** A fuzzy die on a bit of string, and the other one getting it a moment later. You hear the string more than the die. */
+const bounce: Sound = (k, t) => {
+  const hz = about(208);
+  tone(k, t, { wave: [1, 0.45, 0.2, 0.08], hz: [[0, hz], [0.05, hz * 1.75], [0.13, hz * 1.2], [0.22, hz * 1.5], [0.32, hz * 1.35]], vol: [[0.006, 0.55], [0.1, 0.3], [0.34, 0]] });
+  for (const [at, loud] of [[0, 0.6], [0.085, 0.35]] as const) hiss(k, t + at, { vol: [[0.004, loud], [0.05, 0]], pass: [['bandpass', 620, 0.9]] });
+  return 0.34;
+};
+
 export const EFFECTS = {
   tap, pip, photo, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, engineStart, cardoor, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, gulp,
   rattle, drumroll, clack, good, bad,
   airhorn, tada, heavens, rimshot, polite, deskBell, slide, boing, whoopee, trombone, pipe, boom, crash,
-  poke, toot,
+  poke, toot, bounce,
   stamp, star, level: level_, levelUp, power, fanfare, flatFanfare, funeral, crickets, cough, broken, pursued,
 } satisfies Record<string, Sound>;
 
