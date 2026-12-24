@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.21.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Some days, one city on “Which city?” is marked “Unusual activity detected”. It may be nothing.', ticket: 'COS-606', issue: 31 },
+      { says: 'Inspector Yesterday only works in one city at a time now. You can go to a different one.', ticket: 'COS-606', issue: 31 },
+    ],
+  },
+  {
     version: '0.20.0',
     date: '2026-12-24',
     changes: [
