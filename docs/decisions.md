@@ -571,6 +571,11 @@ thirteen who were there first. Booking, the road and the money work the way they
   warning on every step from there. He suggested 2/4, but there are five steps, and it can be hungrier than
   starving. It's the same for anybody whose gauge is better empty. The gauge also used to wait for “Carry on”
   before it moved, so for a moment it disagreed with the “+1 Hunger” underneath it. Now it moves with it.
+- **An empty square has an outline.** It used to be filled in with nearly the same colour as the panel, so Hexa's
+  gauge looked as if it had two squares, and then a third one turned up (Costa's brother, issue 33).
+- **Hexa sulks after the first stop, unless you do something about it.** The gauge had three squares and started
+  empty, so on the first two journeys the sulk only came when there was nothing left to roll for, and the third
+  square was no worse than the second. Now there are two, and it starts with one of them full (issue 33).
 - **A gauge explains itself once.** The first time you're waiting for somebody with one, or in the car with them,
   its card opens by itself. After that it's there when you tap the gauge, and it's the same card. It isn't
   counted as read until it's been closed, so a phone that rings in the middle doesn't use it up. Everybody
@@ -606,7 +611,7 @@ What the ten of them do. The numbers are in `src/content/powers.ts`.
 | Voltage | Charge | Up when it goes well, down when it goes badly. Earthing it | Faster, with better rolls. Overloaded, she blows a fuse at every stop and you pay for it | Every ride |
 | Clementine | Wishes owed | Up with every wish, down when you pay | A wish turns a bad result into a perfect one. Each one owed makes her rolls worse, and there's something wrong with her smile | When you've paid |
 | Don Meteretti | | | He'll have a word, and a bad result with the police or a criminal never happened. You owe him a favour | When you've paid |
-| Hexa | Sulk | Up at every stop. Down with a deal or an ear rub | Sulking takes something off every roll. Its deals are a better roll, no disasters, or having it all again, each with small print to pay on arrival or in minutes | Every ride |
+| Hexa | Sulk | Starts at 1 of 2, and up at every stop. A deal or an ear rub empties it | Sulking, which is when it's full, takes 1 off every roll. Its deals are a better roll, no disasters, or having it all again, each with small print to pay on arrival or in minutes | Every ride |
 | Gearshift | Wear | Up whenever it changes shape. Down with a service | Taxi's faster, Robot's good with people and animals, Heavy's good with roads and engines and bad in narrow streets. Worn out, it rolls worse and drops parts you pay for | Every day |
 | Lady Overdrive | Energy | Down with every protocol, and by more once you've set off | A protocol lasts the ride: faster, safer, or knowing how the dice will land. With no energy left her rolls are a bit worse | Every ride |
 | Dollop | Hunger | Up at every stop. Down with a bun or a cake | Full, it rolls better. Starving, it rolls worse and you buy it lunch at every stop. Anything you feed it comes with a surprise | Every day |

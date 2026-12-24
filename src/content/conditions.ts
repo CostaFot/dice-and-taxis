@@ -98,7 +98,7 @@ const list: readonly Condition[] = [
     name: 'Transport strike',
     rarity: 'uncommon',
     group: 'economy',
-    headline: 'No buses or trains. The drivers want what the drivers have.',
+    headline: 'No buses or trains. The bus drivers want what the taxi drivers have.',
     news: 'Drivers want what drivers have',
     effects: [
       { good: false, text: 'Fares are a fifth higher and cabs are harder to find.' },
