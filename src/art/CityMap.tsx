@@ -348,10 +348,10 @@ export interface Spot extends Point {
   beside?: number;
 }
 
-/** The view that fits all of these, leaving room for what's drawn over the map. */
-export function viewOf(spots: readonly Spot[], shape: { width: number; height: number }, inset = { top: 0, bottom: 0, sides: 40 }): View {
+/** The view that fits all of these, leaving room for what's drawn over the map, and no closer up than `closest`. */
+export function viewOf(spots: readonly Spot[], shape: { width: number; height: number }, inset = { top: 0, bottom: 0, sides: 40 }, closest = CLOSEST): View {
   const open = { width: Math.max(60, shape.width - inset.sides * 2), height: Math.max(60, shape.height - inset.top - inset.bottom) };
-  let scale = CLOSEST;
+  let scale = closest;
   let middle = { x: 0, y: 0 };
   // Markers don't shrink with the map, so how much of it they cover depends on the answer.
   for (let i = 0; i < 12; i++) {
@@ -360,7 +360,7 @@ export function viewOf(spots: readonly Spot[], shape: { width: number; height: n
     const top = Math.min(...spots.map((p) => p.y - (p.above ?? 0) / scale));
     const bottom = Math.max(...spots.map((p) => p.y));
     middle = { x: (left + right) / 2, y: (top + bottom) / 2 };
-    scale = Math.max(FARTHEST, Math.min(open.width / (right - left || 1), open.height / (bottom - top || 1), CLOSEST));
+    scale = Math.max(FARTHEST, Math.min(open.width / (right - left || 1), open.height / (bottom - top || 1), closest));
   }
   return { x: middle.x, y: middle.y + (inset.bottom - inset.top) / 2 / scale, width: shape.width / scale };
 }

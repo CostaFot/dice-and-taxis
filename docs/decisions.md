@@ -303,7 +303,8 @@ that can be going on in the city is there to look at, and not only the weather.
 - **The taxi's in it too.** It splashes through puddles, pickets wave harder as it goes past, and one
   of the ships follows it about.
 - **The map still has to work.** Your route, the cars and the pin are drawn over everything on the
-  ground. Ships are above them, so they keep off the pin and get out of the way of your taxi.
+  ground. Ships are above them, so they keep off the pin and get out of the way of your taxi. The route goes
+  under the names of places, because a landmark's name is right where the road is.
 - **Whoever's asked for less movement** gets the same picture, standing still.
 
 ## How it sounds

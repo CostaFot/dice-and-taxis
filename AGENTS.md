@@ -156,8 +156,11 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   - While it's following a car the city is squares that get drawn once and slid along (`Squares`), because
     Firefox draws all of an SVG again whenever anything in it moves. Nothing in `City` may change from one
     frame to the next. Whatever does goes in the second SVG, with the route and the car.
-    They come in one size, so while the map zooms in at the start it's the whole city, and they're got ready
-    behind it from the moment the car's on its way to you.
+    They come in one size, so while the map zooms it's the whole city, and they're got ready behind it from
+    the moment the car's on its way to you. That's why the map's already at the ride's size by then, unless the
+    car's a long way off: with nothing to zoom, the ride starts on squares.
+  - Names are part of the city, and a route goes over it. `NamesOver` puts the ones it covers back on top, so
+    whatever draws a `Route` also says which way it goes, with `along`.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
   it moves, and `Burst.tsx` sets it off. It's all drawn on one canvas in front of the phone, which
   does nothing while there's nothing in the air.
