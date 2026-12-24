@@ -2547,6 +2547,12 @@ strong {
     gap: 5px;
     padding-top: 14px;
   }
+  .sheet-encounter {
+    padding-top: 14px;
+  }
+  .outcome {
+    gap: 5px;
+  }
   .choice {
     gap: 1px;
     padding-block: 4px 5px;

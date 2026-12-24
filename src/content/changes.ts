@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.5.2',
+    date: '2026-12-24',
+    changes: [
+      { says: 'On a small phone, nobody has to scroll to see how it went with the inspector.', ticket: 'COS-580' },
+      { says: 'In Firefox, the map’s old pictures no longer pile up while you play.', ticket: 'COS-577', issue: 1 },
+      { says: 'The sound shouldn’t have tiny gaps in it on a phone any more.', ticket: 'COS-585' },
+    ],
+  },
+  {
     version: '0.5.1',
     date: '2026-12-24',
     changes: [
