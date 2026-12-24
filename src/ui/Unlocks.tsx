@@ -1,4 +1,5 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import type { Light } from '../art/backdrops.tsx';
 import { Emblem } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { CITIES } from '../content/cities.ts';
@@ -11,6 +12,7 @@ import { TURNS, unlockCues } from '../sound/cues.ts';
 import { play } from '../sound/desk.ts';
 import { ARRIVE } from '../sound/effects.ts';
 import { Opens } from './Dossier.tsx';
+import { FIELD, useStatusBar } from './hooks.ts';
 import { Corner, Sheet } from './parts.tsx';
 import { game, useStore } from './store.ts';
 import { FromAfar, localsOf } from './Where.tsx';
@@ -99,7 +101,8 @@ function Front({ unlock, open }: { unlock: Unlock; open: boolean }) {
 const acrossFor = (people: number): number => (people <= 2 || people === 4 ? 2 : 3);
 
 /** Something new, or a few things. Their cards share whatever height there is. */
-export function Unlocks({ unlocks }: { unlocks: readonly Unlock[] }) {
+export function Unlocks({ unlocks, light }: { unlocks: readonly Unlock[]; light: Light }) {
+  useStatusBar(FIELD[light]);
   const [opened, setOpened] = useState<readonly number[]>(() => (still() ? unlocks.map((_, i) => i) : []));
   const reading = useStore().dossier !== null;
   const cards = useRef<(HTMLLIElement | null)[]>([]);

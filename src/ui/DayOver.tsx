@@ -11,7 +11,7 @@ import { SOMEBODY } from '../game/you.ts';
 import { BAR, levelCues } from '../sound/cues.ts';
 import { play } from '../sound/desk.ts';
 import { Boot } from './Boot.tsx';
-import { count } from './format.ts';
+import { count, lightFor } from './format.ts';
 import { FrontPage } from './FrontPage.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Pips, Sheet, SoundButton, YourPhoto } from './parts.tsx';
@@ -111,7 +111,7 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   const unlocks = unlockedBy(before, save);
   const [page, setPage] = useState<Page>('paper');
   if (page === 'perks' && owed > 0) return <Boot save={save} who={run.results.flatMap((result) => result.drivers).at(-1)} />;
-  if (page === 'perks' || page === 'unlocks') return <Unlocks unlocks={unlocks} />;
+  if (page === 'perks' || page === 'unlocks') return <Unlocks unlocks={unlocks} light={lightFor(run)} />;
   const strip = (
     <header className="top results-top">
       <Pips run={run} />
