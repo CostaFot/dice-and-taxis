@@ -190,6 +190,11 @@ q {
   font-weight: 650;
 }
 
+/* Two lines of room for a short no, or his stars would come down level with how early he is, which is wider than the price. */
+.row-name-long + .row-line-says {
+  min-height: 2.28em;
+}
+
 /* Another driver, in the colour of their car. The ring is for the cars that are the same colour as the bubble. */
 .mention {
   position: relative;
@@ -1403,7 +1408,7 @@ q > .mention:first-child {
 .trait-line .secret {
   display: inline-block;
   padding-bottom: 2px;
-  margin: 0 0 -1px -6px;
+  margin: 0 -2px -1px -6px;
   line-height: 1;
 }
 
