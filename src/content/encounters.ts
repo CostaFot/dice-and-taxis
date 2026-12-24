@@ -861,7 +861,7 @@ const list: readonly Encounter[] = [
     scene: 'phone',
     press: { section: 'Family', shows: 'The driver’s mother' },
     cities: ['normal', 'future'],
-    not: ['cabby', 'vesper'],
+    not: ['cabby', 'vesper', 'unit404'],
     setup: '{driver}’s mum is on speakerphone. She knows you’re there.',
     choices: [
       { label: 'Say hello' },

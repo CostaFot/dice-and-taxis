@@ -47,8 +47,8 @@ export function fill(text: string, d: Driver): string {
 }
 
 /** What a driver says when something starts: about this in particular, or this kind of thing, or anything. */
-export function remark({ says, saysAt }: Driver, { id, tags }: Encounter): string {
-  const tag = tags.find((each) => says[each]);
+export function remark({ says, saysAt }: Driver, { id, tags, about = tags }: Encounter): string {
+  const tag = about.find((each) => says[each]);
   return saysAt?.[id] ?? (tag && says[tag]) ?? says.default;
 }
 

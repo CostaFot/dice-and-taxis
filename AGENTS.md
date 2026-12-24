@@ -154,7 +154,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
   a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
   A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
-  one for that encounter's id.
+  one for that encounter's id. Where hardly anybody's would, the encounter's `about` leaves the tag out.
   `cancelNews` is what the paper says when they don't turn up. With a `city` they only work there. Who
   they are goes in `dossiers.ts`, with three facts in the order they come out. The titles are on show from
   the start, so they can't give anything away. Then give them something to say about at least five of the

@@ -43,7 +43,7 @@ cars. Swearing's fine from a driver who would.
 | `leave` | They've gone before you booked them | It's a notice, so it's the app talking |
 | `idle` | On the way, before anything's happened | It's the best place to get to know somebody. Each one's about something different |
 | `says` | Something's just started | Nobody knows how it ends yet. It's said at everything with that tag, so it can't name a thing that's only there sometimes: a speed camera is `police`, and there's no officer. `default` has to fit anything at all |
-| `saysAt` | The same, at one encounter in particular | For when the usual line is good and doesn't fit there, or when there's a better one |
+| `saysAt` | The same, at one encounter in particular | For when the usual line is good and doesn't fit there, or when there's a better one. If it's most people's line that doesn't fit, `about` in the encounter says which of its tags they can talk about, and `[]` is none of them |
 | `good`, `bad` | After everything that happens, and quoted in the paper | People see these the most. They have to work after a goose, an arrest and a flat tyre, with nothing round them |
 | `cancelReason` | “Reason given: …”, and in the paper | It loses its capital letter in the first one |
 | `cancelNews` | The headline for it | It's the app again |
