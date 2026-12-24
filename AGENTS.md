@@ -57,8 +57,12 @@ pull request (Costa, 23 December 2026).
   serve `dist/` and there's no server running.
 - There's no Railway config in the repo. It spots Vite and runs `npm run build`, which includes the
   typecheck but not the tests, so run `npm test` before pushing.
-- Phones check for a new `index.html` on every visit and keep everything in `assets/` for good.
-  `public/_headers` is what does the second part.
+- Phones check for a new `index.html` on every visit and keep everything in `assets/` for good. Railway
+  does both by itself. Don't put a `_headers` back to do it: that covers files that aren't there as well.
+- Anything that isn't there gets `public/404.html`. Without one Railway answers with the game's own page,
+  and a phone that asked for the code in the middle of a push would keep that page in place of it for a
+  year. The script in `index.html` is for the few seconds when half of the site's new: it gets what's missing
+  again and starts over, five times at most.
 - Progress lives in the browser and belongs to the address, so a new address starts everybody from
   scratch.
 

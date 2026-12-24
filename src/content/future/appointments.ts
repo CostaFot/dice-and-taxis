@@ -66,7 +66,7 @@ export const FUTURE_APPOINTMENTS: readonly Appointment[] = [
     id: 'password',
     city: 'future',
     tier: 1,
-    title: 'Handing in your password',
+    title: 'Returning a password',
     place: 'Department of Passwords',
     at: [600, 130],
     blurb: 'The city’s run out. They’re asking anybody who’s got two.',

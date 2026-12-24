@@ -634,7 +634,7 @@ export const DRIVERS: readonly Driver[] = [
     cancels: 0.04,
     car: '#231B54',
     dice: '#35E6FF',
-    quote: 'I can get you there in record time. Please ignore the smoke.',
+    quote: 'I’ll do it in record time. Please ignore the smoke.',
     accept: ['Fine. Which way up do you go?', 'Yes. Are you fragile? I have to ask.'],
     reject: ['That’s what a letter costs.', 'No. I’d need twice that, and a signature.'],
     leave: 'Nyx-9 has gone through a wall. She says there’s a door in it.',
