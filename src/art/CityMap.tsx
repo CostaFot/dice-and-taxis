@@ -6,7 +6,7 @@ import { alongRoute, CITY_BOUNDS, type City as CityPlan, cityOf, nodeAt, type Po
 import { keyOf, type Trouble, troubleOf, unkey } from '../game/trouble.ts';
 import type { ActiveCondition, CityId, ConditionId, DistrictId, NodeId } from '../game/types.ts';
 import type { Light } from './backdrops.tsx';
-import { buildingsOf, touches, WIDTHS, type Box } from './buildings.ts';
+import { buildingsOf, crosses, touches, WIDTHS, type Box } from './buildings.ts';
 import { Drawing as Picture } from './icons.tsx';
 import { INK, Ink } from './kit.tsx';
 import { LANDMARKS } from './landmarks.tsx';
@@ -160,6 +160,21 @@ export interface Place extends Point {
 /** Half the width of a place's name, in CSS pixels, and how far above the spot the top of it is. */
 export const tagSize = ({ name }: Place) => (name ? { half: name.length * 3.8, above: 60 } : { half: 16, above: 40 });
 
+/** Every name that could be on the map this far out, and the room it takes up in CSS pixels. Whatever's first gets in first. */
+function namesOf(id: CityId, scale: number) {
+  const { districts, landmarks } = drawn(id);
+  const name = (id: string, className: string, { x, y }: Point, rows: readonly string[], size: number, top: number) => {
+    const half = Math.max(...rows.map((row) => row.length)) * size * 0.36;
+    return { id, className, x, y, rows, room: { left: x * scale - half, right: x * scale + half, top, bottom: top + size * 1.12 * rows.length } };
+  };
+  const size = nameSize(scale);
+  return [
+    ...(scale < FAR ? [] : districts.map(({ id, x, y, rows }) => name(id, 'map-label', { x, y }, rows, size, y * scale - size))),
+    ...(scale < NAMED ? [] : landmarks.map(({ id, x, y, rows }) => name(id, 'map-name', { x, y: y + 3 }, rows, LANDMARK_NAME, (y + 2) * scale))),
+    ...(scale < NAMED ? [] : cityOf(id).plan.signs.map(({ says, at: [x, y] }) => name(says, 'map-sign', { x, y }, [says], LANDMARK_NAME * 1.3, y * scale - LANDMARK_NAME * 0.8))),
+  ];
+}
+
 /** Which names there's room for. The pin's is always there, then districts, then landmarks. */
 function named(city: CityId, scale: number, place: Place | undefined): string {
   const full: Box[] = [];
@@ -167,24 +182,23 @@ function named(city: CityId, scale: number, place: Place | undefined): string {
     const [x, y, tag] = [place.x * scale, place.y * scale, tagSize(place)];
     full.push({ left: x - tag.half, right: x + tag.half, top: y - tag.above, bottom: y - 42 }, { left: x - 16, right: x + 16, top: y - 42, bottom: y + 4 });
   }
-  const { districts, landmarks } = drawn(city);
   // Nothing goes over a drawing except its own name.
-  const drawings: Box[] = landmarks.map(({ x, y }) => ({ left: (x - 38) * scale, right: (x + 38) * scale, top: (y - 74) * scale, bottom: y * scale }));
+  const drawings: Box[] = drawn(city).landmarks.map(({ x, y }) => ({ left: (x - 38) * scale, right: (x + 38) * scale, top: (y - 74) * scale, bottom: y * scale }));
   const out: string[] = [];
-  const fit = (id: string, x: number, top: number, rows: readonly string[], size: number) => {
-    const half = Math.max(...rows.map((row) => row.length)) * size * 0.36;
-    const room = { left: x - half, right: x + half, top, bottom: top + size * 1.12 * rows.length };
-    if ([...full, ...drawings].some((other) => touches(room, other))) return;
+  for (const { id, room } of namesOf(city, scale)) {
+    if ([...full, ...drawings].some((other) => touches(room, other))) continue;
     full.push(room);
     out.push(id);
-  };
-  const size = nameSize(scale);
-  if (scale >= FAR) for (const { id, x, y, rows } of districts) fit(id, x * scale, y * scale - size, rows, size);
-  if (scale >= NAMED) {
-    for (const { id, x, y, rows } of landmarks) fit(id, x * scale, (y + 2) * scale, rows, LANDMARK_NAME);
-    for (const { says, at: [x, y] } of cityOf(city).plan.signs) fit(says, x * scale, y * scale - LANDMARK_NAME * 0.8, [says], LANDMARK_NAME * 1.3);
   }
   return out.join();
+}
+
+/** The names a route goes through, again, on top of it. A landmark's is at its front step, and that's where the road is. */
+function NamesOver({ city, scale, names, routes }: { city: CityId; scale: number; names: string; routes: readonly (readonly NodeId[])[] }) {
+  const shown = new Set(names.split(','));
+  const corners = routes.map((route) => route.map((id) => ({ x: nodeAt(id).x * scale, y: nodeAt(id).y * scale })));
+  const covered = namesOf(city, scale).filter(({ id, room }) => shown.has(id) && corners.some((points) => points.some((point, i) => i > 0 && crosses(points[i - 1] as Point, point, room))));
+  return covered.map(({ id, className, ...name }) => <Name key={id} {...name} className={className} />);
 }
 
 const Streets = ({ roads, widths, className }: { roads: readonly { kind: RoadKind; d: string }[]; widths: Record<RoadKind, number>; className: string }) => (
@@ -425,6 +439,7 @@ export function CityMap({
   smooth = true,
   close,
   routes,
+  along = [],
   children,
 }: {
   city: CityId;
@@ -443,6 +458,8 @@ export function CityMap({
   close?: View;
   /** They go under the signs, and everything else goes on top. */
   routes?: ReactNode;
+  /** The junctions those go through, so that they don't cover up anybody's name. */
+  along?: readonly (readonly NodeId[])[];
   children?: ReactNode;
 }) {
   const key = conditions.map(keyOf).join();
@@ -460,6 +477,7 @@ export function CityMap({
   const { under, over } = useOutside(city, key, light, focus ?? place ?? view, place, moving);
   const paper = { width: '100%', height: '100%', viewBox: `0 0 ${shape.width} ${shape.height}`, preserveAspectRatio: 'xMidYMid slice' };
   const streets = { city, conditions: key };
+  const names = named(city, scale, place);
   const near = close && { scale: shape.width / close.width, corner: cornerOf(close, shape.width / close.width) };
   return (
     <div className={`map map-${city} map-${light}`} aria-hidden="true">
@@ -471,7 +489,7 @@ export function CityMap({
       {!sliding && (
         <svg {...paper}>
           <g {...moves}>
-            <City {...streets} names={named(city, scale, place)} />
+            <City {...streets} names={names} />
           </g>
         </svg>
       )}
@@ -479,6 +497,7 @@ export function CityMap({
       <svg {...paper}>
         <g {...moves} ref={moving}>
           {routes}
+          {along.length > 0 && <NamesOver city={city} scale={scale} names={names} routes={along} />}
           {conditions.flatMap((item) => signsOf(item).map((sign, i) => <Sign key={`${item.id}${i}`} {...sign} k={1 / scale} />))}
           {children}
           {place && <PinMarker place={place} k={1 / scale} />}

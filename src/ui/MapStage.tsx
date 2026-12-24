@@ -110,13 +110,14 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
     if (!sign && near && near.far < Math.max(24, 44 / k)) show(near.landmark);
   };
 
+  // Before you've picked a way they both look the same, so neither looks picked.
+  const others = phase === 'brief' && journey.event ? journey.ways.slice(1).map((way) => way.route) : [];
+  const theirs = phase === 'booking' && selected ? routeToYou(run, selected.node) : phase === 'pickup' && ride ? ride.pickup.route : null;
   const routes = (
     <>
-      {/* Before you've picked a way they both look the same, so neither looks picked. */}
-      {phase === 'brief' && journey.event && journey.ways.slice(1).map((way, i) => <Route key={i} route={way.route} k={k} kind="main" />)}
+      {others.map((other, i) => <Route key={i} route={other} k={k} kind="main" />)}
       <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />
-      {phase === 'booking' && selected && <Route route={routeToYou(run, selected.node)} k={k} kind="pickup" />}
-      {phase === 'pickup' && ride && <Route route={ride.pickup.route} k={k} kind="pickup" />}
+      {theirs && <Route route={theirs} k={k} kind="pickup" />}
     </>
   );
 
@@ -133,6 +134,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
         smooth={!riding}
         close={riding ? { ...view, width: CLOSE_UP } : phase === 'pickup' ? closeUp(here) : undefined}
         routes={routes}
+        along={[...others, route, ...(theirs ? [theirs] : [])]}
       >
         {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
         {phase === 'booking' &&

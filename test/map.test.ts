@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildingsOf } from '../src/art/buildings.ts';
+import { buildingsOf, crosses } from '../src/art/buildings.ts';
 import { OPEN } from '../src/content/cities.ts';
 import { cityOf } from '../src/game/city.ts';
 
@@ -34,5 +34,18 @@ describe('the map', () => {
         expect(real.bottom).toBeLessThanOrEqual(box.bottom);
       }
     }
+  });
+
+  it('knows which names a route goes through', () => {
+    const box = { left: 0, right: 10, top: 0, bottom: 4 };
+    const goes = (ax: number, ay: number, bx: number, by: number) => crosses({ x: ax, y: ay }, { x: bx, y: by }, box);
+    expect(goes(-5, 2, 15, 2)).toBe(true);
+    expect(goes(5, -9, 5, 9)).toBe(true);
+    expect(goes(-2, -2, 6, 6)).toBe(true);
+    expect(goes(4, 1, 6, 3)).toBe(true);
+    // Past it, short of it, and round the corner of it.
+    expect(goes(-5, 6, 15, 6)).toBe(false);
+    expect(goes(-9, 2, -1, 2)).toBe(false);
+    expect(goes(-4, 2, 2, 8)).toBe(false);
   });
 });
