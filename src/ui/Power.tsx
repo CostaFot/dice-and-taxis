@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { FORMS, OWING, POWERS } from '../content/powers.ts';
-import { formsOf, gaugeOf, movesNow, type Offered, stateOf } from '../game/powers.ts';
+import { afterwards, formsOf, gaugeOf, movesNow, type Offered, stateOf } from '../game/powers.ts';
 import type { Range } from '../game/stakes.ts';
 import type { Debt, Form, Meter, Ride, Run } from '../game/types.ts';
 import { Opens } from './Dossier.tsx';
@@ -30,12 +30,24 @@ export function Moves({ meter: { name, better }, by }: { meter: Pick<Meter, 'nam
   );
 }
 
-/** One for each step, in groups. A gap is where they turn into something else. */
-function Pegs({ meter: { most, forms, better }, gauge }: { meter: Meter; gauge: number }) {
+/** What they turn into when there's too much of something that nobody wants any of. */
+const worstOf = ({ better, forms }: Meter) => (better === 'down' ? forms.at(-1) : undefined);
+
+/**
+ * One for each step, in groups. A gap is where they turn into something else. When it's better empty there's only the
+ * one gap, and everything after it has a warning on it, so nobody needs the colour to know which end is the bad one.
+ */
+function Pegs({ meter, gauge, was = gauge }: { meter: Meter; gauge: number; was?: number }) {
+  const { most, forms, better } = meter;
+  const worst = worstOf(meter)?.from;
+  const gap = (step: number) => step > 1 && (worst ? step === worst : forms.some(({ from }) => from === step));
   return (
     <span className={`pegs pegs-${better}`} aria-hidden="true">
-      {Array.from({ length: most }, (_, i) => (
-        <i key={i} className={`${i < gauge ? 'peg-on' : ''} ${i > 0 && forms.some(({ from }) => from === i + 1) ? 'peg-next' : ''}`} />
+      {Array.from({ length: most }, (_, i) => i + 1).map((step) => (
+        <i
+          key={step}
+          className={`${step <= gauge ? 'peg-on' : ''} ${step > Math.min(was, gauge) && step <= Math.max(was, gauge) ? 'peg-moved' : ''} ${gap(step) ? 'peg-next' : ''} ${worst && step >= worst ? 'peg-worst' : ''}`}
+        />
       ))}
     </span>
   );
@@ -123,8 +135,9 @@ function rulesOf({ adds = {} }: Meter): string {
 
 /** All there is to know about a meter: what they turn into and when, and what moves it. */
 function Card({ run, ride, meter, children }: { run: Run; ride: Ride; meter: Meter; children?: ReactNode }) {
-  const gauge = gaugeOf(run, ride) ?? 0;
-  const state = stateOf(run, ride);
+  const after = afterwards(run, ride);
+  const gauge = gaugeOf(run, after) ?? 0;
+  const state = stateOf(run, after);
   const rules = rulesOf(meter);
   return (
     <div id={CARD} className="about" popover="auto">
@@ -186,11 +199,16 @@ export function Gauge({ run, ride, small }: GaugeProps) {
   const power = POWERS[ride.driver];
   const meter = power?.meter;
   if (!power || !meter) return null;
-  const gauge = gaugeOf(run, ride) ?? 0;
+  // Once it says “+1 Hunger” underneath, there had better be one more of it up here.
+  const was = gaugeOf(run, ride) ?? 0;
+  const after = afterwards(run, ride);
+  const gauge = gaugeOf(run, after) ?? 0;
   const state = stateOf(run, ride);
+  const next = stateOf(run, after);
   const others = formsOf(run, ride).filter((form) => form !== state);
   const moves = small ? movesNow(run) : [];
   const setup = run.encounter?.stage === 'setup';
+  const worst = worstOf(meter);
   // What they've been told to be comes first, and how they are after it, unless that's nothing to speak of.
   const names = [...others, ...(state && (others.length === 0 || matters(state)) ? [state] : [])].map(({ name }) => name);
   return (
@@ -199,12 +217,23 @@ export function Gauge({ run, ride, small }: GaugeProps) {
         type="button"
         className={`gauge meter ${small ? 'gauge-small' : ''} ${setup ? 'gauge-setup' : ''}`}
         popoverTarget={CARD}
-        aria-label={`${meter.name}, ${gauge} of ${meter.most}. ${names.join(', ')}.`}
+        aria-label={`${meter.name}, ${gauge} of ${meter.most}. ${names.join(', ')}.${worst && gauge < worst.from ? ` ${FORMS[worst.form].name} at ${worst.from}.` : ''}`}
       >
-        <span className="gauge-name">{meter.name}</span>
-        <Pegs meter={meter} gauge={gauge} />
+        <span className="gauge-name">
+          {meter.name}{' '}
+          <b>
+            {gauge}/{meter.most}
+          </b>
+        </span>
+        <Pegs meter={meter} gauge={gauge} was={was} />
         <strong key={names.join()} className="gauge-state">
           {names.join(', ')}
+          {next && next !== state && ` → ${next.name}`}
+          {small && worst && !meter.owed && gauge < worst.from && (
+            <small>
+              {FORMS[worst.form].name} at {worst.from}
+            </small>
+          )}
         </strong>
         {setup && moves.length > 0 && <span className="gauge-ask">{power.verb}</span>}
         {!small && !ride.asking && (

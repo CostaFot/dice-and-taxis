@@ -317,7 +317,7 @@ function rollSteps(
     if (value !== 0) steps.push({ label, value });
   };
 
-  add(d.stars === 1 ? '1 star' : `${d.stars} stars`, DICE.stars[d.stars]);
+  add('Driver skill', DICE.stars[d.stars]);
   if (option?.mod) add(option.costLabel ?? option.label, option.mod);
   for (const { name, mods, when, places, laterRolls = 0, optionMods } of work) {
     const later = ride.rolls > 0 ? laterRolls : 0;
