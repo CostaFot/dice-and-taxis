@@ -60,12 +60,15 @@ describe('what the drivers say about each other', () => {
     for (const kind of kinds) expect(new Set(GOSSIP.filter(({ category }) => category === kind).map(({ speaker }) => speaker)).size, kind).toBeGreaterThan(3);
   });
 
-  it('comes from everybody who has any, about plenty of the others, whatever the weather', () => {
+  it('comes from everybody who has any, about plenty of the others, whatever the weather and whichever city it is', () => {
     expect(talkers.length).toBeGreaterThanOrEqual(13);
-    for (const id of talkers) {
-      const always = saidBy(id).filter(({ needs }) => !needs);
-      expect(always.length, id).toBeGreaterThanOrEqual(5);
-      expect(new Set(always.flatMap(mentions)).size, id).toBeGreaterThanOrEqual(5);
+    for (const city of ['normal', 'future', 'fantasy'] as const) {
+      const here = (id: DriverId) => (driver(id).city ?? city) === city;
+      for (const id of talkers.filter(here)) {
+        const always = saidBy(id).filter((line) => !line.needs && mentions(line).every(here));
+        expect(always.length, `${id}, ${city}`).toBeGreaterThanOrEqual(5);
+        expect(new Set(always.flatMap(mentions)).size, `${id}, ${city}`).toBeGreaterThanOrEqual(5);
+      }
     }
   });
 
