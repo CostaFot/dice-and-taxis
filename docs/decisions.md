@@ -630,6 +630,9 @@ look perfectly calm about it on the results.
   six and a half, and only one in twenty got to the end of it. The way there, the signs, the names and the
   taxi can be read all through it, nothing flashes, and there's none of it for anybody who's asked for less
   movement or has hardly any map.
+- **And drums.** They go over his own tune, in its time, with more of them once the amber's on, and they fade with the
+  light. Costa's brother sent a track he likes. Nothing's taken from it: the rhythm is ours, and so is everything that
+  plays it. No drums for anybody who's asked for less movement, because there's no light either.
 
 ## Perks that change what's worth doing
 

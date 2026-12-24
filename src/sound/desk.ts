@@ -3,7 +3,7 @@ import { now, subscribe, type State } from '../ui/store.ts';
 import { BOOT, opening } from './boot.ts';
 import { HORNS, hums, says } from './cast.ts';
 import { FORM_SOUNDS, MOVE_SOUNDS } from './changes.ts';
-import { type Cue, cuesFor, isSmall, type Score, scoreFor, type Theming } from './cues.ts';
+import { type Cue, cuesFor, isSmall, RED_LIGHT, type Score, scoreFor, startsRedLight, type Theming } from './cues.ts';
 import { type EffectId, EFFECTS } from './effects.ts';
 import { type Kit, level, place, type Sound } from './kit.ts';
 import { LEVELS } from './levels.ts';
@@ -12,6 +12,7 @@ import { play as startTune } from './music.ts';
 import { NEWS_SOUNDS } from './news.ts';
 import { SCENE_SOUNDS, surprise } from './scenes.ts';
 import type { Band as Theirs } from './themes/pit.ts';
+import type { Drumming } from './themes/rage.ts';
 import type { Shading } from './themes/shade.ts';
 import { LATE, LOUNGE, type Tune } from './tunes.ts';
 
@@ -50,6 +51,8 @@ interface Band {
   bar(): number | null;
   /** Says how it'd like to go: how long it's left alone for, and then how quickly it fades. That's quicker if somebody else is coming on. */
   leave(next?: Tune | Theirs, beat?: number): Exit;
+  /** The lights have gone red, or it's over. */
+  rage?(on: boolean): void;
   score: Score;
   set: Knobs;
   loud: GainNode;
@@ -201,9 +204,12 @@ function perform(on: Desk, cues: readonly Cue[]): void {
   makeWay(on, start, last);
 }
 
+/** Somebody who's asked for less going on. */
+const still = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /** Phones that can, and people who haven't asked for things to keep still. */
 function shake(cues: readonly Cue[]): void {
-  if (!('vibrate' in navigator) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('vibrate' in navigator) || still()) return;
   for (const cue of cues) {
     if ('buzz' in cue) buzzes.push(setTimeout(() => navigator.vibrate(cue.buzz), (cue.at ?? 0) * 1000));
   }
@@ -272,22 +278,30 @@ function strike(next?: Tune | Theirs, beat?: number): void {
 }
 
 /** Puts somebody on the stage, and says how to work them. */
-function start(ctx: AudioContext, what: Tune | Theirs, to: AudioNode, beside: AudioNode, beat?: number): Pick<Band, 'tick' | 'bar' | 'leave'> {
+function start({ ctx, under, master }: Desk, what: Tune | Theirs, to: AudioNode, beat?: number): Pick<Band, 'tick' | 'bar' | 'leave' | 'rage'> {
   if ('play' in what) {
     // Once the door's shut.
     const playing = what.play(ctx, to, ctx.currentTime + 0.3);
     // It doesn't go through their knobs, because one of them's usually on its way up while the other's on its way down.
     const own = ctx.createGain();
-    own.connect(beside);
+    own.connect(under);
     const his: Shading | undefined = what.shade?.(ctx, own, playing);
+    let drums: Drumming | undefined;
     return {
       tick({ theme }) {
         playing.tick(theme?.left);
+        drums?.tick();
         his?.tick(theme?.near);
       },
       bar: () => null,
+      // They don't make way for him, because it's him that they're about.
+      rage(on) {
+        drums?.stop();
+        drums = on ? what.rage?.(ctx, master, playing, RED_LIGHT) : undefined;
+      },
       // The last note's allowed to ring. If they never got to it, they still don't stop dead.
       leave() {
+        drums?.stop();
         const [rings, fades] = playing.over() ? [0.8, 0.4] : [0, 0.3];
         clear = performance.now() + (rings + fades) * 1000;
         own.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
@@ -367,7 +381,7 @@ function conduct(score: Score | null): void {
     top.connect(bottom);
     bottom.connect(loud);
     loud.gain.setTargetAtTime(want.loud, t, 0.4);
-    band = { what, ...start(ctx, what, top, on.under, beat), score: ask, set: want, loud, top, bottom };
+    band = { what, ...start(on, what, top, beat), score: ask, set: want, loud, top, bottom };
     return;
   }
   const { set } = band;
@@ -404,6 +418,9 @@ function changed(before: State, after: State): void {
   if ((before.screen === 'day' && after.screen === 'home') || (before.screen === 'over' && after.screen !== 'over')) hush();
   play(cuesFor(before, after));
   conduct(scoreFor(after));
+  if (before.run && after.run && startsRedLight(before.run, after.run)) {
+    if (!still()) band?.rage?.(true);
+  } else if (before.run?.phase === 'ride' && after.run?.phase !== 'ride') band?.rage?.(false);
 }
 
 /** Starts listening. There's no sound at all until the player has asked for some. */
