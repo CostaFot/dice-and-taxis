@@ -23,10 +23,19 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.13.0',
+    version: '0.14.0',
     date: '2026-12-24',
     changes: [
       { says: 'The first time Grit’s livid on a ride, the city goes dark and something red comes up over it. Look twice.', ticket: 'COS-594', issue: 20 },
+    ],
+  },
+  {
+    version: '0.13.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The drivers on the home screen show how well you know them, in three steps along the bottom of their picture.', ticket: 'COS-604', issue: 30 },
+      { says: 'Once there’s nothing left to find out about somebody, they get a gold frame. They haven’t asked for one.', ticket: 'COS-604', issue: 30 },
+      { says: 'Tap a question mark to see where that driver could be. If it’s only one city, that city’s mark is on it.', ticket: 'COS-604', issue: 30 },
     ],
   },
   {

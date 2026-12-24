@@ -2472,6 +2472,27 @@ strong {
   color: var(--ink-2);
 }
 
+/* Both ways of getting on with it. */
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.tally > span {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+}
+
+.tally .opens-tab {
+  position: static;
+  margin-right: 2px;
+}
+
 .people-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -2492,6 +2513,14 @@ strong {
   background: var(--shade);
   color: var(--ink-2);
   font-size: 26px;
+  position: relative;
+}
+
+/* Which city, for the ones who only work in one. */
+.stranger svg {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
 }
 
 .owned {
