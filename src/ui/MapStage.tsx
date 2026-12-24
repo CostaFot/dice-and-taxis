@@ -97,7 +97,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   const pickup = phase === 'pickup' && ride ? alongRoute(ride.pickup.route, 1 - ride.pickup.left / ride.pickup.total) : null;
 
   const light = lightFor(run);
-  const [sight, show] = useSight(city, phase === 'ride' ? car : null);
+  const [sight, show] = useSight(city, phase === 'ride' ? car : null, run.notice);
   /** Whatever's under a finger: a sign says what's going on there, and a landmark says what it is. */
   const ask = ({ clientX, clientY, target: hit, currentTarget }: MouseEvent) => {
     if (tight || !(hit as Element).closest('.map')) return;
@@ -159,7 +159,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
         {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} />}
       </CityMap>
       {children}
-      {sight && !tight && <Sight of={sight} city={city} light={light} />}
+      {sight && !tight && <Sight of={sight} />}
     </div>
   );
 }

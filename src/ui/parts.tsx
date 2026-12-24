@@ -55,7 +55,7 @@ function Today({ run, id }: { run: Run; id: TraitId }) {
   return by === 0 ? null : <b className={by > 0 ? 'today-up' : 'today-down'}>{by > 0 ? `+${by}` : `−${-by}`}</b>;
 }
 
-/** A driver's traits, with a question mark for the one they haven't mentioned. */
+/** A driver's traits, and a word about there being one they haven't mentioned. */
 export function Traits({ run, driver, known }: { run: Run; driver: Driver; known: boolean }) {
   return (
     <span className={known ? 'traits traits-known' : 'traits'}>
@@ -71,9 +71,7 @@ export function Traits({ run, driver, known }: { run: Run; driver: Driver; known
           <Today run={run} id={driver.hidden} />
         </span>
       ) : (
-        <span className="trait trait-secret trait-unknown" role="img" aria-label="Hiding something">
-          ?
-        </span>
+        <span className="trait trait-unknown">Hidden</span>
       )}
     </span>
   );

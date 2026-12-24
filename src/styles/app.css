@@ -1067,13 +1067,18 @@ strong {
   white-space: nowrap;
 }
 
-.trait-unknown {
-  flex: none;
-}
-
 .trait-secret {
   background: var(--secret-soft);
   color: var(--secret);
+}
+
+/* Only a word. In a box of its own, everybody tried to press it. */
+.trait-unknown {
+  flex: none;
+  padding-inline: 2px;
+  background: none;
+  color: var(--secret);
+  font-style: italic;
 }
 
 /* What today does for them. */
@@ -1094,21 +1099,29 @@ strong {
   }
   .traits {
     flex-wrap: nowrap;
+    gap: 2px;
   }
   .trait {
-    padding-inline: 5px;
-    font-size: 12.5px;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .trait-unknown {
+    padding-inline: 1px;
+    font-size: 11.5px;
   }
   .traits-known .trait:not(.trait-secret) {
     display: none;
   }
 }
 
-@container row (max-width: 340px) {
+@container row (max-width: 340px) and (min-height: 70px) {
   .trait {
     padding-inline: 5px;
     font-size: 12.5px;
   }
+}
+
+@container row (max-width: 340px) {
   .row-name:not(.row-name-long) {
     font-size: 20px;
   }
@@ -1476,42 +1489,33 @@ strong {
   bottom: 42px;
 }
 
-/* The app, pointing things out. */
+/* The app, pointing things out. It's a remark and not an announcement. */
 .sight {
   position: absolute;
   z-index: 2;
   left: 8px;
   bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  max-width: min(330px, calc(100% - 16px));
-  padding: 5px 11px 6px 7px;
-  border-radius: var(--round);
-  background: var(--card);
+  max-width: min(290px, calc(100% - 16px));
+  padding: 3px 8px 4px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
   color: var(--ink);
-  font-size: 14.5px;
-  line-height: 1.16;
+  font-size: 13px;
+  line-height: 1.18;
+  text-wrap: pretty;
   animation: sight 6s both;
 }
 
 .going ~ .sight {
-  bottom: 40px;
-}
-
-.sight > span:first-child {
-  flex: none;
-  height: 46px;
+  bottom: 37px;
 }
 
 @keyframes sight {
   0% {
-    transform: translateY(14px);
     opacity: 0;
   }
-  4%,
-  95% {
-    transform: none;
+  8%,
+  92% {
     opacity: 1;
   }
   100% {
