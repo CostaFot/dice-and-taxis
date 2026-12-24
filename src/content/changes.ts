@@ -34,6 +34,13 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.6.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The map’s in the right place as soon as a screen opens. It used to slide there, which was hard work for some phones.', ticket: 'COS-578', issue: 1 },
+    ],
+  },
+  {
     version: '0.6.0',
     date: '2026-12-24',
     changes: [
