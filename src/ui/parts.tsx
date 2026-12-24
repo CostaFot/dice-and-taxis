@@ -290,7 +290,7 @@ function Money({ from, to, wait = 0, className = '' }: Omit<PurseProps, 'run'> &
   );
 }
 
-export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
+export function TopBar({ run, note, onHome }: { run: Run; /** Something about the clock, under the clock. */ note?: string; onHome: () => void }) {
   const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled' || run.ride?.asking === true;
   const paused = run.paused > 0;
   return (
@@ -306,6 +306,7 @@ export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
           {time(run.clock)}
         </span>
       </span>
+      {note && <p className="clock-note">{note}</p>}
       <Me run={run} />
       <Purse run={run} className="pill pill-money" />
       <SoundButton />

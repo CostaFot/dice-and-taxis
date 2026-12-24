@@ -23,6 +23,33 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.26.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The day starts with a button that says “Start day 1”. It starts day 1.', ticket: 'COS-624', issue: 37 },
+      { says: 'Your five appointments are five stamps, and they’re the same five on every screen.', ticket: 'COS-624', issue: 37 },
+      { says: 'An appointment says when to be there and what it pays. Tap the time to see how long the rest takes.', ticket: 'COS-624', issue: 37 },
+      { says: 'Whatever’s going on in the city is one line, with a + or a −. Tap it for the whole story.', ticket: 'COS-624', issue: 37 },
+      { says: 'How long the ride takes is on the map, on the road it’s about.', ticket: 'COS-624', issue: 37 },
+      { says: 'In the car it says where you’re going, by when, and how early that’s going to be.', ticket: 'COS-624', issue: 37 },
+      { says: 'The end of a journey starts with what happened, in the order it happened.', ticket: 'COS-624', issue: 37 },
+      { says: 'Drivers you haven’t met wait behind a button on the home screen. They don’t mind.', ticket: 'COS-624', issue: 37 },
+    ],
+  },
+  {
+    version: '0.25.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Drivers introduce themselves one at a time. There was a lot of talking at that kerb.', ticket: 'COS-624', issue: 37 },
+      { says: 'New faces, Sob story and the others say what they do, in three words.', ticket: 'COS-624', issue: 37 },
+      { says: 'An empty place in the list says that somebody else is coming, and how long they’ll be.', ticket: 'COS-624', issue: 37 },
+      { says: 'What a driver says in an encounter comes out of the mirror, where they are.', ticket: 'COS-624', issue: 37 },
+      { says: 'It says “What do you do?” above the choices, next to a picture of who’s being asked. It’s you.', ticket: 'COS-624', issue: 37 },
+      { says: 'The dice track shows where the 8 is. An 8 or more goes well, and always has.', ticket: 'COS-624', issue: 37 },
+      { says: 'The dice on the mirror swing when you swipe them. This doesn’t affect anything.', ticket: 'COS-624', issue: 37 },
+    ],
+  },
+  {
     version: '0.24.0',
     date: '2026-12-25',
     changes: [

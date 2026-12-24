@@ -192,8 +192,7 @@ From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the
   anybody can come back, and forty before they're as likely as they were. Nobody's ever kept away. Only which
   drivers changes and not how good they are, so the game's as hard as it was. There are eight with one star and
   they're the commonest, so they'll always be the faces you know best.
-- **A button you can't use says why when you press it.** While nobody's chosen, what each button does,
-  what it costs and how often you can have it are listed where the offer goes.
+- **A button you can't use says why when you press it.** What each one does is on it for good, in three words.
 - **Anything that changes your money or your time looks the same everywhere:** a coin or a clock, an
   arrow, how much, and a word. Up is always good for you, so losing three minutes points down.
 
@@ -305,6 +304,36 @@ driver said, a hint and a choice were all the same white card.
 - **Whatever isn't a button got flatter in return.** The booking screen has more lines on it than it did, and he asked
   what we'd do about that. So a place with nobody in it is two marks on the field and no box, and a hint is only words.
   The drivers are a bit further apart, so that the edges don't touch, and that came out of the map.
+
+## Something's happened, and what to do about it
+
+Issue 37 again. The driver's line, our hint and the choices were three white cards in a row, and nothing said which of
+them was you.
+
+- **What the driver says comes out of the mirror,** in a bubble with a tail that goes all the way up to their face. It's
+  the only thing on the screen that isn't us or you.
+- **The choices are yours,** so your face is next to “What do you do?” right above them. They stay one above the other:
+  side by side, the second one ran off a phone unless both said a lot less.
+- **8 is a place on the dice track,** with a line and the number, every time. Only the first encounter anybody gets
+  says it in words, while the dice are in the air.
+- **The clock's stopped, and that's said under the clock,** also only the first time. The two bars in front of the time
+  say it after that.
+- **A swipe makes the dice swing,** both of them, the way the finger went. It's for show, like a tap, and neither does
+  anything while they're rolling.
+
+## Choosing a driver, with the clock running
+
+Issue 37 again. There were about 95 words to read, and by the time you'd read about somebody they'd often gone. Now
+there are about 67.
+
+- **A card is who they are, what they want and how early you'd be.** The time they'd get you there is at the top once
+  you've tapped them, because it's the same thing said twice.
+- **One of them talks at a time.** Whoever's just turned up says hello under the buttons, next to their picture. So
+  everybody still gets their line, and there's only ever one to read. A no stays on their card, where you're looking.
+- **The buttons say what they do on themselves:** “Everyone goes”, “A likelier yes”, “What they hide”. He asked for
+  nothing to be lost, so it isn't an explanation that goes away or a question mark that brings it back.
+- **An empty place says that somebody else is coming, with a bar.** It's the real time, two and a half to seven
+  seconds. People thought that what they could see was all there'd ever be.
 
 ## The day, for somebody who's never seen it
 

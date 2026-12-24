@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
+import { type CSSProperties, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
 import { INK } from './kit.tsx';
 
 const PIPS: Record<number, readonly (readonly [number, number])[]> = {
@@ -66,34 +66,74 @@ export function useTumble(faces: readonly number[], rolling: boolean): number[] 
   return shown;
 }
 
-/** Which of some dice was tapped last, and how many times any of them have been. */
+/** Which of some dice was tapped last, or which way they were all swiped, and how many times either has happened. */
 export interface Knock {
   die: number;
+  way: -1 | 0 | 1;
   nth: number;
 }
 
-const NONE: Knock = { die: 0, nth: 0 };
+const NONE: Knock = { die: 0, way: 0, nth: 0 };
 
-export function useKnock(onKnock?: () => void): [knock: Knock, tap: (die: number) => void] {
-  const [knock, setKnock] = useState(NONE);
-  // It's forgotten once they can't be tapped, or it'd all happen again when they can.
-  if (!onKnock && knock !== NONE) setKnock(NONE);
-  return [
-    knock,
-    (die) => {
-      setKnock(({ nth }) => ({ die, nth: nth + 1 }));
-      onKnock?.();
-    },
-  ];
+/** How far a finger has to go before it's a swipe, in pixels. */
+const SWIPE = 14;
+
+/** Calls back when a finger goes across `area`, wherever in the drawing it started. Once each way, however far it goes. */
+function useSwipe(area: RefObject<SVGGElement | null>, onSwipe?: (way: -1 | 1) => void) {
+  const latest = useRef(onSwipe);
+  latest.current = onSwipe;
+  const on = onSwipe !== undefined;
+  useEffect(() => {
+    const drawing = area.current?.ownerSVGElement;
+    if (!on || !drawing) return;
+    let from: { x: number; was: number; way: number } | null = null;
+    const down = ({ clientX: x }: PointerEvent) => (from = { x, was: x, way: 0 });
+    const up = () => (from = null);
+    const move = ({ clientX: x, clientY: y }: PointerEvent) => {
+      const box = area.current?.getBoundingClientRect();
+      if (!from || !box) return;
+      const { was } = from;
+      from.was = x;
+      const way = Math.sign(x - from.x) as -1 | 0 | 1;
+      // Going back the way it came starts a new one.
+      if (way === from.way) from.x = x;
+      else if (way !== 0 && Math.abs(x - from.x) >= SWIPE && y > box.top && y < box.bottom && Math.max(x, was) > box.left && Math.min(x, was) < box.right) {
+        from = { x, was: x, way };
+        latest.current?.(way);
+      }
+    };
+    drawing.addEventListener('pointerdown', down);
+    drawing.addEventListener('pointermove', move);
+    for (const over of ['pointerup', 'pointercancel', 'pointerleave'] as const) drawing.addEventListener(over, up);
+    return () => {
+      drawing.removeEventListener('pointerdown', down);
+      drawing.removeEventListener('pointermove', move);
+      for (const over of ['pointerup', 'pointercancel', 'pointerleave'] as const) drawing.removeEventListener(over, up);
+    };
+  }, [area, on]);
 }
 
-/** One of them and its string, both hanging from 0, 0. The one that's tapped hops, and the rest get knocked away from it. */
-export function Hanging({ i, knock: { die, nth }, side, delay, string, children }: { i: number; knock: Knock; side: number; delay?: string; string: ReactNode; children: ReactNode }) {
+/** What happens to dice that are only hanging there, and `area`, which goes round the places to tap. */
+export function useKnock(onKnock?: () => void): [knock: Knock, tap: (die: number) => void, area: RefObject<SVGGElement | null>] {
+  const [knock, setKnock] = useState(NONE);
+  const area = useRef<SVGGElement>(null);
+  // It's forgotten once they can't be tapped, or it'd all happen again when they can.
+  if (!onKnock && knock !== NONE) setKnock(NONE);
+  const hit = (die: number, way: Knock['way']) => {
+    setKnock(({ nth }) => ({ die, way, nth: nth + 1 }));
+    onKnock?.();
+  };
+  useSwipe(area, onKnock && ((way) => hit(0, way)));
+  return [knock, (die) => hit(die, 0), area];
+}
+
+/** One of them and its string, both hanging from 0, 0. The one that's tapped hops, and the rest get knocked away from it. A swipe takes them all with it. */
+export function Hanging({ i, knock: { die, way, nth }, side, delay, string, children }: { i: number; knock: Knock; side: number; delay?: string; string: ReactNode; children: ReactNode }) {
   const away = Math.abs(i - die);
-  const style = { '--side': away === 0 ? side : Math.sign(i - die), '--away': away } as CSSProperties;
+  const style = { '--side': way || (away === 0 ? side : Math.sign(i - die)), '--away': away } as CSSProperties;
   return (
     <g className="dice-string" style={{ animationDelay: delay }}>
-      <g key={nth} className={nth === 0 ? undefined : away === 0 ? 'die-tapped' : 'die-nudged'} style={style}>
+      <g key={nth} className={nth === 0 ? undefined : way !== 0 ? 'die-swiped' : away === 0 ? 'die-tapped' : 'die-nudged'} style={style}>
         {string}
         <g className="die-hop">{children}</g>
       </g>
@@ -121,7 +161,7 @@ export function HangingDice({
   onKnock?: () => void;
 }) {
   const shown = useTumble(faces, rolling);
-  const [knock, tap] = useKnock(onKnock);
+  const [knock, tap, area] = useKnock(onKnock);
   const spread = faces.length === 3 ? [-43, 0, 43] : [-22, 22];
   /** The outside ones have room for a finger that misses. */
   const edge = 8;
@@ -148,7 +188,9 @@ export function HangingDice({
         );
       })}
       {/* These start a little way down, because the mirror's right above them and it opens the driver's file. */}
-      {onKnock && spread.map((at, die) => <rect key={at} className="die-hit" x={at - 22 - (at < 0 ? edge : 0)} y={10} width={44 + (at === 0 ? 0 : edge)} height={58} onPointerDown={() => tap(die)} />)}
+      <g ref={area}>
+        {onKnock && spread.map((at, die) => <rect key={at} className="die-hit" x={at - 22 - (at < 0 ? edge : 0)} y={10} width={44 + (at === 0 ? 0 : edge)} height={58} onPointerDown={() => tap(die)} />)}
+      </g>
     </g>
   );
 }

@@ -15,7 +15,7 @@ interface LogoProps {
 
 /** A taxi's roof sign with fuzzy dice hanging off it. It reads as a taxi whatever is written on it. */
 export function Logo({ className, onKnock }: LogoProps) {
-  const [knock, tap] = useKnock(onKnock);
+  const [knock, tap, area] = useKnock(onKnock);
   return (
     <svg className={className} viewBox="0 0 340 200" role="img" aria-label="Get in the Fkin Taxi">
       <defs>
@@ -32,7 +32,9 @@ export function Logo({ className, onKnock }: LogoProps) {
           </Hanging>
         ))}
         {/* Bigger than they are, and they swing. The change log's right up against the pink one, so that's as far as it goes. */}
-        {onKnock && DICE.map(({ side }, die) => <rect key={side} className="die-hit" x={side < 0 ? -50 : 0} y={0} width={side < 0 ? 50 : 60} height={70} onPointerDown={() => tap(die)} />)}
+        <g ref={area}>
+          {onKnock && DICE.map(({ side }, die) => <rect key={side} className="die-hit" x={side < 0 ? -50 : 0} y={0} width={side < 0 ? 50 : 60} height={70} onPointerDown={() => tap(die)} />)}
+        </g>
       </g>
       <path d="M31 5h278q9 0 12 9l14 116q2 10-8 10H13q-10 0-8-10L19 14q3-9 12-9z" fill="var(--cab)" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       {/* Starts a hair inside the first row, or the edge of the pattern shows as a line. */}
