@@ -99,7 +99,7 @@ const list: Trait[] = [
   {
     id: 'amateurDj',
     name: 'Amateur DJ',
-    blurb: 'Crowds love him. Nobody else has said so.',
+    blurb: 'Crowds love him. Their neighbours don’t.',
     weights: { crowd: 2.5 },
     mods: { crowd: 2 },
   },
@@ -268,7 +268,7 @@ const list: Trait[] = [
   {
     id: 'codeOfHonour',
     name: 'Code of honour',
-    blurb: 'The first disaster hits his shield. Takes 2 off finding the way, and making money. It’s beneath him.',
+    blurb: 'The first disaster hits his shield. Takes 2 off finding the way, and making money. Both are beneath him.',
     mods: { route: -2, opportunity: -2 },
     saves: { text: 'Sir Pouncealot takes it on the shield. He tells the shield that it was very brave.', news: 'Shield “very brave”, says knight' },
   },
