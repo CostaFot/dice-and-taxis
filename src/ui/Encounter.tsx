@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useRef } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
 import type { Mood } from '../art/kit.tsx';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Windscreen } from '../art/Windscreen.tsx';
@@ -6,14 +6,14 @@ import { driver } from '../content/drivers.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
-import { ready } from '../game/booking.ts';
+import { cooldownOf, ready } from '../game/booking.ts';
 import { refundOf } from '../game/money.ts';
 import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../game/ride.ts';
 import { DICE } from '../game/tuning.ts';
 import type { Action, ActiveEncounter, Band, Choice, Outcome, Ride, Roll, Run } from '../game/types.ts';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Chance, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
+import { Chance, Change, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
 import { game } from './store.ts';
 
 const BANDS: Record<Band, string> = { disaster: 'Disaster', rough: 'Rough', fine: 'Fine', brilliant: 'Brilliant' };
@@ -113,21 +113,21 @@ function Choices({ run, options }: { run: Run; options: readonly Choice[] | unde
   );
 }
 
-function Effects({ outcome, ride }: { outcome: Outcome; ride: Ride }) {
-  const { minutes = 0, money: change = 0, refund = 0 } = outcome;
+function Effects({ outcome, run, ride }: { outcome: Outcome; run: Run; ride: Ride }) {
+  const { minutes = 0, money: change = 0, refund = 0, label } = outcome;
   const back = refundOf(ride, refund);
-  const list: { text: string; good: boolean }[] = [];
-  if (minutes > 0) list.push({ text: `${mins(minutes)} lost`, good: false });
-  if (minutes < 0) list.push({ text: `${mins(-minutes)} saved`, good: true });
-  if (change !== 0) list.push({ text: `${signed(change).replace(/(\d)/, 'ƒ$1')} ${outcome.label ?? ''}`.trim(), good: change > 0 });
-  if (back > 0) list.push({ text: `ƒ${back} back`, good: true });
-  if (outcome.stranded) list.push({ text: 'You’re on foot', good: false });
-  if (list.length === 0) list.push({ text: 'No harm done', good: true });
+  const list: { what: ReactNode; good: boolean }[] = [];
+  if (minutes !== 0) list.push({ what: <Change minutes={minutes} />, good: minutes < 0 });
+  // Nobody can take what you haven't got.
+  if (change !== 0) list.push({ what: <Change money={Math.max(-run.money, change)}>{label}</Change>, good: change > 0 });
+  if (back > 0) list.push({ what: <Change money={back}>back</Change>, good: true });
+  if (outcome.stranded) list.push({ what: 'You’re on foot', good: false });
+  if (list.length === 0) list.push({ what: 'No harm done', good: true });
   return (
     <ul className="effects">
-      {list.map((effect) => (
-        <li key={effect.text} className={effect.good ? 'effect effect-up' : 'effect effect-down'}>
-          {effect.text}
+      {list.map(({ what, good }, i) => (
+        <li key={i} className={good ? 'effect effect-up' : 'effect effect-down'}>
+          {what}
         </li>
       ))}
     </ul>
@@ -200,7 +200,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
               )}
               <p className="lead">{active.outcome.text}</p>
               {active.aside && <p>{active.aside}</p>}
-              <Effects outcome={active.outcome} ride={ride} />
+              <Effects outcome={active.outcome} run={run} ride={ride} />
             </div>
           )}
         </div>
@@ -213,7 +213,8 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           <footer className="actions actions-row">
             {active.roll && !active.rerolled && !active.good && ready(run, 'backseat') && (
               <button type="button" className="button button-quiet" onClick={() => act({ type: 'ability', ability: 'backseat' })}>
-                <Picture name="backseat" size={24} /> Shout, roll again
+                <Picture name="backseat" size={21} /> Shout, roll again
+                <small>once in {mins(cooldownOf(run, 'backseat'))}</small>
               </button>
             )}
             <button type="button" className="button" onClick={() => act({ type: 'continue' })}>

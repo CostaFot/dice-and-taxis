@@ -4,6 +4,7 @@ import { advance, perform } from '../src/game/engine.ts';
 import { wayOf } from '../src/game/run.ts';
 import { hurryFor, timeLeft } from '../src/game/time.ts';
 import type { Run } from '../src/game/types.ts';
+import { arriving, margin, minutesOff } from '../src/ui/format.ts';
 import { booking, meet, newRun, riding, until } from './helpers.ts';
 
 /** Gets out of the way of anything that might happen, and rides it out. */
@@ -74,6 +75,21 @@ describe('the time you can waste', () => {
     perform(run, { type: 'continue' });
     expect(run.phase).toBe('brief');
     expect(timeLeft(run).spare).toBeCloseTo(ordinary(run));
+  });
+});
+
+describe('how it’s put', () => {
+  it('says early, on the limit or late, by the same steps as the countdown', () => {
+    expect([11.9, 3, 2.9, 0, -0.1, -4.2].map(margin)).toEqual(['11 min early', '3 min early', 'On the limit', 'On the limit', '1 min late', '5 min late']);
+  });
+
+  it('gives a time you can take from the deadline and get the same number', () => {
+    const shown = (minutes: number) => {
+      const [hours = 0, rest = 0] = arriving(minutes).split(':').map(Number);
+      return hours * 60 + rest;
+    };
+    const deadline = 9 * 60 + 40;
+    for (let spare = -30; spare <= 30; spare += 0.07) expect(Math.abs(deadline - shown(deadline - spare)), `${spare}`).toBe(minutesOff(spare));
   });
 });
 
