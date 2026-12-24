@@ -17,13 +17,13 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     news: 'Sky isn’t advert, says advertiser',
     effects: [
       { good: true, text: 'Rides are faster, and finding the way is easier.' },
-      { good: true, text: 'Anyone who’s good with technology adds 1 to every roll.' },
+      { good: true, text: 'Anyone who knows the city, or technology, adds 1 to every roll.' },
     ],
     lasts: [1, 2],
     traffic: 0.92,
     mods: { route: 1 },
     weights: { opportunity: 1.4 },
-    traitMods: goodAt('technology', 1),
+    traitMods: { ...goodAt('theCity', 1), ...goodAt('technology', 1) },
   },
   {
     id: 'acidRain',
@@ -115,6 +115,10 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     lasts: [1, 2],
     traffic: 1.5,
     weights: { conflict: 1.6, police: 0.1 },
+    ways: {
+      through: { label: 'Go past the machines', text: 'They may want a word. They may want a coin.' },
+      round: { label: 'Go round them', text: 'No demands, and less to go wrong.' },
+    },
     sites: [
       { place: 'Discount Street', at: [505, 610], slow: [{ around: [505, 610, 170] }] },
       { place: 'the Tribunal', at: [125, 420], slow: [{ around: [140, 410, 170] }] },
@@ -139,9 +143,10 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     weights: { opportunity: 1.6, crowd: 1.4 },
     mods: { opportunity: 2 },
     sites: [
-      { place: 'Synergy Avenue', at: [600, 230], shut: [{ along: [[600, 40], [600, 420]] }] },
-      { place: 'Compliance Boulevard', at: [505, 420], shut: [{ along: [[220, 420], [600, 420]] }] },
-      { place: 'the east end of Compliance Boulevard', at: [790, 420], shut: [{ along: [[600, 420], [980, 420]] }] },
+      { place: 'Synergy Avenue', at: [600, 420], shut: [{ along: [[600, 610], [600, 230]] }] },
+      { place: 'the far end of Synergy Avenue', at: [600, 705], shut: [{ along: [[600, 610], [600, 800]] }] },
+      { place: 'Perimeter Street', at: [980, 530], shut: [{ along: [[980, 640], [980, 420]] }] },
+      { place: 'Mandatory Way', at: [220, 895], shut: [{ along: [[220, 800], [220, 990]] }] },
       { place: 'Merger Street', at: [505, 230], shut: [{ along: [[220, 230], [790, 230]] }] },
     ],
   },
@@ -163,6 +168,10 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     weights: { police: 1.8 },
     mods: { police: -1 },
     traitMods: goodAt('technology', 2),
+    ways: {
+      through: { label: 'Go through the gates', text: 'They know you already. That may not help.' },
+      round: { label: 'Go where it can’t see', text: 'No gates, and less to go wrong.' },
+    },
     sites: [
       { place: 'the All-Seeing Eye', at: [505, 440], slow: [{ around: [510, 420, 170] }] },
       { place: 'the Municipal Stack', at: [315, 230], slow: [{ around: [315, 230, 170] }] },
@@ -187,8 +196,8 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     weights: { mechanical: 1.8 },
     sites: [
       { place: 'Skyway 4', at: [688, 556], shut: [{ street: 'Ramp 4 West' }, { street: 'Ramp 4 Centre' }, { street: 'Ramp 4 East' }] },
-      { place: 'Skyway 9', at: [317, 690], shut: [{ street: 'Ramp 9 North' }, { street: 'Ramp 9 South' }] },
-      { place: 'the Lower Loop', at: [446, 800], shut: [{ street: 'the West Spiral' }, { street: 'the East Spiral' }, { street: 'the South Spiral' }] },
+      { place: 'Skyway 9', at: [317, 690], shut: [{ street: 'Ramp 9 North' }, { street: 'Ramp 9 South' }, { street: 'Ramp 9 Far South' }] },
+      { place: 'the Lower Loop', at: [446, 800], shut: [{ street: 'the West Spiral' }, { street: 'the East Spiral' }, { street: 'the South Spiral' }, { street: 'the North Spiral' }, { street: 'the B Lift' }, { street: 'the B Stairs' }] },
     ],
   },
   {
@@ -207,6 +216,10 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     traffic: 1.5,
     weights: { crowd: 1.6, opportunity: 1.6 },
     mods: { opportunity: 2 },
+    ways: {
+      through: { label: 'Go along the queue', text: 'You may sell a drink, or lose your place.' },
+      round: { label: 'Go round the queue', text: 'No buckets, and less to go wrong.' },
+    },
     sites: [
       { place: 'the Last Reservoir', at: [1160, 420], slow: [{ around: [1120, 330, 230] }] },
       { place: 'the fountain', at: [695, 500], slow: [{ around: [695, 500, 170] }] },
@@ -229,6 +242,10 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     traffic: 1.5,
     weights: { opportunity: 1.8 },
     mods: { opportunity: 1 },
+    ways: {
+      through: { label: 'Go through the drones', text: 'You may get a parcel. It may get you.' },
+      round: { label: 'Go round them', text: 'No parcels, and less to go wrong.' },
+    },
     sites: [
       { place: 'Refund Alley', at: [505, 740], slow: [{ around: [505, 720, 165] }] },
       { place: 'OmniCorp Spire', at: [700, 240], slow: [{ around: [695, 230, 170] }] },
@@ -253,9 +270,10 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     traitMods: goodAt('lowerLevels', 2),
     sites: [
       { place: 'Service Level B', at: [250, 702], shut: [{ street: 'Service Level B' }] },
-      { place: 'the top of the Lower Loop', at: [760, 646], shut: [{ along: [[446, 700], [944, 690]] }] },
-      { place: 'the bottom of the Lower Loop', at: [820, 954], shut: [{ along: [[700, 954], [946, 826]] }] },
-      { place: 'Residual Road', at: [695, 800], shut: [{ along: [[505, 800], [980, 800]] }] },
+      { place: 'the top of the Lower Loop', at: [760, 646], shut: [{ street: 'the Lower Loop', around: [695, 640, 265] }] },
+      { place: 'the bottom of the Lower Loop', at: [820, 954], shut: [{ street: 'the Lower Loop', around: [830, 940, 150] }] },
+      { place: 'Appeal Street', at: [410, 705], shut: [{ along: [[410, 800], [410, 610]] }] },
+      { place: 'Quarterly Road', at: [790, 705], shut: [{ along: [[790, 610], [790, 800]] }] },
     ],
   },
   {
@@ -274,6 +292,10 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     traffic: 1.5,
     weights: { route: 1.6 },
     traitMods: goodAt('beingCareful', 2),
+    ways: {
+      through: { label: 'Go through the weather', text: 'It may rain. It may rain in the car.' },
+      round: { label: 'Stay outside', text: 'It’s dry out there, and less can go wrong.' },
+    },
     sites: [
       { place: 'Block 9000', at: [125, 990], slow: [{ around: [125, 960, 190] }] },
       { place: 'Synergy Heights', at: [600, 120], slow: [{ around: [620, 130, 175] }] },

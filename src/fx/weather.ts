@@ -16,13 +16,24 @@ const MOST_DROPS = 170;
 const SPLASH = 0.42;
 
 /** Outlines of puddles, about 2 across. */
-const PUDDLES = [
+export const PUDDLES = [
   'M-.95.05C-1-.4-.45-.5-.1-.42.2-.7.95-.5.98-.05 1 .4.5.42.2.4-.2.62-.9.5-.95.05z',
   'M-1-.1C-.9-.55-.2-.62.15-.5.6-.55 1.05-.2.95.15.85.55.2.6-.1.45-.5.6-1.05.4-1-.1z',
   'M-.9.2C-1.1-.2-.6-.5-.2-.45.1-.65.7-.6.8-.25 1.15 0 .8.5.4.45 0 .65-.7.6-.9.2z',
 ];
 
-export function rain(city: City): Happening {
+/** What it's raining. */
+interface Wet {
+  over: Paint;
+  drop: Paint;
+  puddle: Paint;
+  /** Puddles that are up to something. */
+  fizz?: Paint;
+}
+
+export const rain = (city: City): Happening => raining(city, { over: 'wet', drop: 'rain', puddle: 'puddle' });
+
+export function raining(city: City, { over, drop: falls, puddle, fizz }: Wet): Happening {
   const drops = Array.from({ length: MOST_DROPS }, (_, i) => ({ x: Math.random(), y: Math.random(), near: i % 5 < 2 }));
   const splashes: (Point & { age: number })[] = [];
   const spray: Bit[] = [];
@@ -43,10 +54,10 @@ export function rain(city: City): Happening {
       context.save();
       context.translate(at.x, at.y);
       context.scale(size, size * 0.8);
-      context.fillStyle = color('puddle');
+      context.fillStyle = color(puddle);
       context.fill(shapes[id % shapes.length] as Path2D);
       context.lineWidth = 1.5 / size;
-      context.strokeStyle = color('rain');
+      context.strokeStyle = color(falls);
       // A ring, somewhere else every time.
       const beat = now * 1.4 + own * 9;
       const wide = beat % 1;
@@ -55,11 +66,17 @@ export function rain(city: City): Happening {
       oval(context, where * 0.9 - 0.45, lot(id + Math.floor(beat)) * 0.4 - 0.2, wide * 0.4, wide * 0.3);
       context.stroke();
       context.restore();
+      if (fizz) {
+        for (const i of [0, 1, 2]) {
+          const rise = (now * 0.7 + lot(id * 5 + i)) % 1;
+          put(scene, 'dot', fizz, at.x + (lot(id + i * 9) - 0.5) * size * 1.3, at.y - rise * size * 1.1, size * 0.34 * Math.sin(rise * Math.PI), { alpha: 0.9 });
+        }
+      }
       // You went through it.
       if (heading !== null && wet !== id && Math.hypot(focus.x - x, focus.y - y) < 15) {
         wet = id;
         for (const side of [-90, 90]) {
-          toss(spray, { bit: 'dot', n: 20, colors: ['puddle', 'puddle', 'rain', 'foam'], size: [6, 12], life: [0.45, 0.8], speed: [80, 230], arc: 95, aim: heading + side, drag: 3.2, pull: 40, over: 0.12 }, { ...focus, width: 0, height: 0 });
+          toss(spray, { bit: 'dot', n: 20, colors: [puddle, puddle, falls, 'foam'], size: [6, 12], life: [0.45, 0.8], speed: [80, 230], arc: 95, aim: heading + side, drag: 3.2, pull: 40, over: 0.12 }, { ...focus, width: 0, height: 0 });
         }
       }
     }
@@ -68,7 +85,7 @@ export function rain(city: City): Happening {
   function splash(scene: Scene): void {
     const { context, width, height, since, color } = scene;
     for (due += (since * width * height) / ROOM.splash; due > 1; due--) splashes.push({ ...onMap(scene, { x: Math.random() * width, y: Math.random() * height }), age: 0 });
-    context.strokeStyle = context.fillStyle = color('rain');
+    context.strokeStyle = context.fillStyle = color(falls);
     context.lineWidth = 1.4;
     for (const drop of splashes) {
       const share = (drop.age += since) / SPLASH;
@@ -87,7 +104,7 @@ export function rain(city: City): Happening {
   function drizzle({ context, width, height, since, color }: Scene): void {
     const count = Math.min(MOST_DROPS, (width * height) / ROOM.drop);
     const wide = width - SLANT * height;
-    context.strokeStyle = color('rain');
+    context.strokeStyle = color(falls);
     for (const near of [false, true]) {
       const [long, quick] = near ? [25, 1050] : [14, 760];
       context.lineWidth = near ? 2 : 1.3;
@@ -112,7 +129,7 @@ export function rain(city: City): Happening {
     under(scene) {
       const { context, sharp, color, camera, since } = scene;
       context.lineCap = 'round';
-      wash(scene, 'wet');
+      wash(scene, over);
       puddles(scene);
       splash(scene);
       drift(spray, since);
@@ -158,7 +175,7 @@ export function falling({ look, tints, many, size: [small, large], speed, slant 
 }
 
 /** What's settled at the corners. It goes everywhere when you drive through it. */
-function heaps(city: City, share: number, draw: (scene: Scene, at: Point, size: number, id: number) => void, spill: Omit<Throw, 'aim'>) {
+export function heaps(city: City, share: number, draw: (scene: Scene, at: Point, size: number, id: number) => void, spill: Omit<Throw, 'aim'>) {
   const air: Bit[] = [];
   let through = -1;
   return (scene: Scene): void => {

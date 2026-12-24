@@ -32,6 +32,8 @@ export interface Street {
   ramp?: readonly [from: Level, to: Level];
   /** It goes under everything between its ends. */
   tunnel?: boolean;
+  /** No lights, no crossings and nobody parking, so it's over as quickly as a street this many times as long. Usually 1. */
+  brisk?: number;
 }
 
 /** A roundabout. Streets go through the middle of one on paper, and round it on the map. */
@@ -279,7 +281,7 @@ export function survey(streets: readonly Street[], islands: readonly Island[], f
       const b = nodeAt(to, i === points.length - 2 ? ends[1] : level);
       const key = `${Math.min(a.id, b.id)} ${Math.max(a.id, b.id)}`;
       if (a === b || roads.has(key)) return;
-      roads.set(key, { a: a.id, b: b.id, kind: street.kind, street: street.name, length: gap(a, b), level, ramp, tunnel: street.tunnel === true });
+      roads.set(key, { a: a.id, b: b.id, kind: street.kind, street: street.name, length: gap(a, b) * (street.brisk ?? 1), level, ramp, tunnel: street.tunnel === true });
     });
   }
   return { nodes, roads: [...roads.values()], stubs };

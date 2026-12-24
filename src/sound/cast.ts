@@ -65,6 +65,31 @@ export const VOICES: Record<DriverId, Voice> = {
       return both;
     },
   },
+  unit404: {
+    hz: 98, range: 3, speed: 0.9, size: 1.12, breath: 0.05, wave: 'sawtooth', robot: true, loud: 0.9,
+    // Out of a loudhailer, and then off the building opposite. One of the wires is loose.
+    via: (k, t, seconds) => {
+      const horn = crunch(k, 3, judder(k, t, seconds, 7.5, 0.3, through(k, t, [['highpass', 420], ['peaking', 1150, 1.3, 9], ['lowpass', 3000]])));
+      const opposite = k.ctx.createDelay(1);
+      opposite.delayTime.value = 0.13;
+      const both = level(k, 1, horn);
+      both.connect(opposite);
+      opposite.connect(through(k, t, [['highpass', 600], ['lowpass', 2200]], level(k, 0.3)));
+      return both;
+    },
+  },
+  nyx: {
+    hz: 170, range: 2.6, speed: 1.42, size: 0.88, breath: 0.16,
+    // Half of it comes out of the collar.
+    via: (k, t) => {
+      const both = level(k, 0.8);
+      const collar = k.ctx.createDelay(0.1);
+      collar.delayTime.value = 0.006;
+      both.connect(collar);
+      collar.connect(through(k, t, [['highpass', 500], ['peaking', 2600, 1.6, 7]], level(k, 0.55)));
+      return both;
+    },
+  },
 };
 
 /** Reads out a line the way this driver would. Quotes take turns when there are two of them. */
@@ -218,6 +243,31 @@ const phones: Sound = (k, t) => {
   return 1.35;
 };
 
+/** This is an announcement. The announcement is a horn. */
+const announcement: Sound = (k, t) => {
+  const pole = through(k, t, [['highpass', 380], ['peaking', 1300, 1, 6], ['lowpass', 4200]]);
+  // The last one's been a bit flat since the budget went.
+  for (const [at, hz] of [[0, 659], [0.24, 831], [0.48, 554 * 0.965]] as const) {
+    for (const to of [pole, k.hall]) struck(k, t + at, hz, [[1, 0.55, 0.75], [2, 0.2, 0.4], [3.01, 0.12, 0.25]], to === pole ? 1 : 0.35, to);
+  }
+  for (const at of [0.98, 1.14]) tone(k, t + at, { wave: 'square', hz: 247, vol: [[0.006, 0.4], [0.1, 0.4], [0.115, 0]], to: pole });
+  return 1.3;
+};
+
+/** It starts, it stops, it starts again from where it should have been. */
+const reboot: Sound = (k, t) => {
+  const chord = (at: number, seconds: number, loud: number) => {
+    const open = through(k, t + at, [['lowpass', [[0, 4200], [seconds, 700]], 3]]);
+    for (const [hz, off] of [[110, 0.996], [110, 1.005], [165, 1], [262, 1.003]] as const) tone(k, t + at, { wave: 'sawtooth', hz: hz * off, vol: [[0.004, loud * 0.24], [seconds * 0.8, loud * 0.2], [seconds, 0]], to: open });
+  };
+  // The arm, then the knee.
+  tone(k, t, { wave: [1, 0.5, 0.3], hz: [[0, 420], [0.13, 1650]], vol: [[0.02, 0.24], [0.12, 0.2], [0.14, 0]] });
+  struck(k, t + 0.15, 1500, [[1, 0.5, 0.03], [2.3, 0.3, 0.02]]);
+  for (const at of [0.2, 0.28, 0.36]) chord(at, 0.06, 1);
+  chord(0.62, 0.55, 1.2);
+  return 1.2;
+};
+
 export const HORNS: Record<DriverId, Sound> = {
   doris: klaxon,
   kev: cucaracha,
@@ -234,4 +284,6 @@ export const HORNS: Record<DriverId, Sound> = {
   vesper: howl,
   brenda: guard,
   gary: phones,
+  unit404: announcement,
+  nyx: reboot,
 };

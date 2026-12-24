@@ -1,5 +1,6 @@
 import type { ConditionId } from '../game/types.ts';
 import { brass, harp, pitch, playLine } from './band.ts';
+import { FUTURE_NEWS } from './future.ts';
 import { about, crunch, hiss, judder, mouth, type Sound, struck, through, tone, volume } from './kit.ts';
 import { applause, bell, coins, coo, crowd, hoot, hubcap, quack, siren, thud } from './props.ts';
 import { flood, fog, groan, lid, roadworks, tentacle, ufo } from './scenes.ts';
@@ -148,4 +149,5 @@ export const NEWS_SOUNDS: Record<ConditionId, Sound> = {
     }
     return 2.4;
   },
+  ...FUTURE_NEWS,
 };
