@@ -535,7 +535,7 @@ Yesterday is after you for driving without a permit. It was sent in next year an
 brass man in every city, in a filing cabinet, an office with legs or a dragon with number plates.
 
 - **He comes every 9 to 11 days.** A new gap's picked after each visit, so you can't set a watch by him. The first
-  gap starts after the first day you finish. If a day ends before he gets there, he's still due.
+  gap starts after your first day. If a day ends before he gets there, he's still due.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
   to lose him. It's never certain and never hopeless, and losing him pays nothing. The booking screen says how likely
   it is with whoever you're looking at, in the same three words as everything else.
