@@ -1,4 +1,5 @@
 import type { About, Press, Title } from '../../game/edition.ts';
+import { FUTURE_CAST, FUTURE_EXCUSES } from './cast/future.ts';
 
 /** Vera has never seen a failure. She’s seen a great many exciting transitions. */
 const OPTIMISED_TIMES: Title = {
@@ -422,7 +423,7 @@ const ABOUT: About = {
   },
   'new-border': {
     good: [
-      ['City to enjoy a choice of managements', '{news}. Residents will not have to do anything, as is our custom.'],
+      ['City placed under new management', '{news}. Residents will not have to do anything, as is our custom.'],
       ['they had a map. who printed the map?', '“{news}.” Whoever prints it decides where the fold goes. Now look what’s [under the fold].'],
     ],
     bad: [
@@ -442,4 +443,4 @@ const ABOUT: About = {
   },
 };
 
-export const FUTURE: Press = { city: 'Future City', titles: [OPTIMISED_TIMES, NULL_SIGNAL], covers: {}, about: ABOUT };
+export const FUTURE: Press = { city: 'Future City', titles: [OPTIMISED_TIMES, NULL_SIGNAL], covers: FUTURE_EXCUSES, about: { ...ABOUT, ...FUTURE_CAST } };

@@ -198,7 +198,7 @@ const LOCAL_SAYINGS: Partial<Record<DriverId, readonly string[]>> = {
   ],
   gary: [
     'One second, I’m on the other phone.',
-    'I know a shortcut. My cousin sent it.',
+    'I know a shortcut. Dave sent it.',
     'You’re on speaker. Say hello to the group.',
   ],
   unit404: [

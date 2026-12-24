@@ -360,10 +360,12 @@ in Fantasy City.
   and never about what happened. They don't say what anything cost, and never give away a trait nobody's
   found out about.
 - **In Normal City every headline in the game has a version from each of them.** Whatever's new, or
-  hasn't got one yet, goes in a sentence they keep for the purpose, with the real headline inside it. The
-  other two cities mostly work that way.
+  hasn't got one yet, goes in a sentence they keep for the purpose, with the real headline inside it. In
+  the other two cities they've written about each thing that can happen on the way, once for when it goes
+  well and once for when it doesn't, and about why any of the 35 later drivers didn't turn up.
 - **What each of them does to a page** (the stamp, the footnote, the black bars, the question at the
-  bottom) turns up a bit less than half the time, and is the first thing to go on a short phone.
+  bottom) turns up a bit less than half the time, and is the first thing to go on a short phone. The
+  slogans are the last.
 - **The headline takes whatever room there is.** Each paper is set on the phone, with the biggest
   headline that leaves everything else on the page. Nothing scrolls, down to 375 × 553.
 - **They only arrive when they're needed,** with their typefaces, during the last receipt. If they don't
@@ -477,6 +479,7 @@ way. Four more do.
 
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
+Anybody who'd have a word to say to them has one. Don Vito's got one in all five, because he knows them.
 
 ## How hard it is
 

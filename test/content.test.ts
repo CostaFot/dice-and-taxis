@@ -19,10 +19,6 @@ describe('the cast', () => {
     expect(Object.keys(TRAITS).filter((id) => !held.has(id as TraitId))).toEqual([]);
   });
 
-  it('only talks about something that’s really there', () => {
-    for (const { id, tags, about } of ENCOUNTERS) for (const tag of about ?? []) expect(tags, id).toContain(tag);
-  });
-
   it('only has a line for one encounter if it could come up, and isn’t what they’d say anyway', () => {
     for (const driver of DRIVERS) {
       for (const [id, line] of Object.entries(driver.saysAt ?? {})) {
@@ -32,6 +28,10 @@ describe('the cast', () => {
         expect(remark(driver, item as Encounter)).toBe(line);
       }
     }
+  });
+
+  it('only talks about some of what an encounter’s for if it’s for it', () => {
+    for (const { id, tags, saysAs = [] } of ENCOUNTERS) for (const tag of saysAs) expect(tags, id).toContain(tag);
   });
 
   it('covers every rating in daylight', () => {

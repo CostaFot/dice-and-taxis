@@ -91,9 +91,10 @@ than starting a new one.
 | The gig at ten | It said ten, so Brenda was there at ten. DJ Handbrake counted her as the crowd | Both of them |
 | Nine decimal places | CABBY told Brenda the time. She had to look away | Both of them |
 | Tuesday | Steve asks people where they were. Keith and Marge were lost, and Brenda brought a chart | Keith & Marge, Brenda |
+| Linda | She's a police officer. Steve's never seen her before, and Stavros asks after her knee | Both of them |
 | The wrong number | Doris gave Gary hers with a digit missing. He's met nine lovely people | Both of them |
 | “Speak” | It's how Mr Vesper answers the phone. It was Gary | Both of them |
-| The way | Keith and Marge ask Gary, who asks his cousin, who asks Keith and Marge | Both of them |
+| The way | Keith and Marge ask Gary, who asks Dave, who asks Keith and Marge | Both of them |
 | The group | Gary's. Kev can't lose it, Steve reads every word, nobody's typed since Don Vito joined, and the phones have got one without Gary | Kev, Steve, Don Vito, Gary |
 | The voice notes | Tiny saves Gary's for bedtime. It's like having somebody in | Both of them |
 | The ticket | Unit 404 stopped Kev for speeding, and then itself. They both paid | Both of them |
@@ -412,6 +413,7 @@ without it.
 - **Caught out:** he's got paperwork. “It's got a certificate. I drew it myself.”
 - **Means it:** “I never throw anything away.”
 - **People:** the council, who've offered to take the car away for nothing.
+- **Secret:** what's in his garage, under a sheet.
 - **Music:** three notes he found somewhere, used for everything, because they still work. One's been put back
   slightly wrong, so the whole thing leans. (Costa's idea.)
 - **Not settled:** whose uncle he is.
@@ -430,10 +432,12 @@ without it.
 - **Caught out:** not seen yet. Nobody's been rude enough to try.
 - **Means it:** “My mother raised me to be polite, and to sit facing the door.”
 - **People:** his mother, and a sister who'll want to know why he's sad. An officer, and her whole family.
-  “Lovely family.”
+  “Lovely family.” A nephew, who does a very good ear.
+- **Secret:** where the people who crossed him ended up.
 - **Music:** a handsome, old-fashioned tune that goes cold for one bar, and is charming again before you can
   say where. (Costa's idea.)
-- **Not settled:** what the business is. “I'm in deliveries. People get delivered.”
+- **Not settled:** what's in the deliveries. “I'm in deliveries. People get delivered.” The laundry's only a
+  laundry.
 
 ### Stavros the Magnificent
 
@@ -448,7 +452,8 @@ without it.
 - **When it goes wrong:** “One day we'll laugh about this. I'm laughing now.”
 - **Caught out:** there's somebody he doesn't know. “I've never seen that man before. That's very strange.”
 - **Means it:** he'll feed you. “You're family now. Sunday, two o'clock.”
-- **People:** all of them. Maureen from the police, and her knee. A cousin who caused the traffic. “Good man.”
+- **People:** all of them. Linda from the police, and her knee. A cousin who caused the traffic. “Good man.”
+- **Secret:** why it's always “my friend”.
 - **Music:** a big, open phrase that keeps stopping to say hello. Each time, somebody else joins in, and by
   the end it's a street.
 - **Not settled:** who he goes home to. It's only ever been cousins, and other people's weddings.
@@ -466,7 +471,9 @@ without it.
 - **When it goes wrong:** “That wasn't a breakdown. That was a dramatic pause.”
 - **Caught out:** “I did quiet once. In rehearsal. By mistake.”
 - **Means it:** “Get in, gorgeous.” She means the gorgeous.
-- **People:** an audience. “Oh, they came.”
+- **People:** an audience. “Oh, they came.” Fourteen wigs, and they've each got a name. Barbara's had a hard
+  year.
+- **Secret:** what she did when her heckler didn't turn up.
 - **Music:** it's all in the wait before the last note. The wait's longer than anybody else would dare, and
   it's never the same twice. The note's worth it.
 - **Not settled:** her name when she isn't on. If it comes up, it isn't a secret and it isn't a joke.
@@ -504,6 +511,7 @@ without it.
 - **Caught out:** he says sorry, and offers you a biscuit. “I feel awful. But I can't.”
 - **Means it:** every word. “I've got you.”
 - **People:** his husband, who does the sandwiches. Some hedgehogs, who are shy. A duck, who's fine now.
+- **Secret:** the one time he shouted.
 - **Music:** two warm chords, rocking, slower than everything round them. Nothing can make them hurry, and
   after a while the rest slows down to match.
 - **Not settled:** his husband's name.
@@ -521,8 +529,9 @@ without it.
 - **When it goes wrong:** “Right. Who's going to say sorry first? Not me.”
 - **Caught out:** “Well, shit. Don't say that at school.”
 - **Means it:** “You look like you need the noise.” She's noticed.
-- **People:** three kids, at least one of them in detention. An ex, who was a drummer, and is in all the
-  songs. A band.
+- **People:** three kids, at least one of them in detention. An ex called Darren, who was a drummer, and is in
+  all the songs. A band.
+- **Secret:** what the drummer thinks the songs are about.
 - **Music:** a riff like somebody slamming a door, and then a much smaller one, like the same person opening
   it again to see if you're all right.
 - **Not settled:** whether the band's still going. “Smaller than our last gig.”
@@ -541,13 +550,14 @@ without it.
 - **Caught out:** not seen yet. It isn't on the schedule.
 - **Means it:** it's in what she's already done for you. “I've already fastened your seat belt.”
 - **People:** your mum, who she gets on with. Two traffic lights that have replied.
+- **Secret:** the one time she was early.
 - **Music:** a neat, closed little phrase that's always finished a beat before it needs to be, and then waits
   for everybody else.
 - **Not settled:** who the minutes go to.
 
 ### Priya
 
-*The IT Crowd.* Eleven years a stage manager. Everything's a show that's about to go wrong, and the
+*The IT Crowd.* Fifteen years a stage manager. Everything's a show that's about to go wrong, and the
 audience is never going to know.
 
 - **In the data:** `priya` · Resourceful · Negotiator · hiding Local network.
@@ -559,9 +569,10 @@ audience is never going to know.
 - **Caught out:** not seen yet. She'd have a plan for it.
 - **Means it:** “And nobody noticed. That's the job.”
 - **People:** a circus, an elephant, and a second-best Robin Hood. Most of the city owes her one.
+- **Secret:** her one night on the stage.
 - **Music:** one short tune passed from hand to hand. Nothing gets to play more than a few notes of it, and
   something else always catches it just in time.
-- **Not settled:** why she left the theatre. “Eleven years a stage manager” is all she's said.
+- **Not settled:** why she left the theatre. “Fifteen years a stage manager” is all she's said.
 
 ### Kenji
 
@@ -578,6 +589,7 @@ audience is never going to know.
 - **Caught out:** “My wife's going to smell those tyres.”
 - **Means it:** “Ninety-one hairpins up that mountain. I gave them all names.”
 - **People:** his wife, who wants him home by six.
+- **Secret:** who holds the record.
 - **Music:** a slow, calm line over something very quick. It swings out wide of the note it wants, and comes
   into it from the side, exactly on time.
 - **Not settled:** which mountain. The game doesn't say how old he is, so nor does he.
@@ -596,6 +608,7 @@ audience is never going to know.
 - **Caught out:** “We'll think about that one later. At length.”
 - **Means it:** “He isn't angry with us. He's angry with a Tuesday.”
 - **People:** his wife, who leads. Thirty-one years of pupils, and now and then one of them gets in.
+- **Secret:** how far he's been.
 - **Music:** a walking tune with a ballroom step under it, and the bass leads. It gets to the end, thinks, and
   adds one more note, which is the one you remember.
 - **Not settled:** his first name.
@@ -633,6 +646,7 @@ audience is never going to know.
 - **Caught out:** “I'm going to have to do an apology video.”
 - **Means it:** it slips out. “I've never actually seen this road. Only the comments.”
 - **People:** eleven followers. You've got to say hi to all of them.
+- **Secret:** what he does when one of the eleven goes quiet.
 - **Music:** the first two seconds of something very catchy, and then the first two seconds of it again, a bit
   brighter. It never gets as far as the second line. When it stops it's very quiet.
 - **Not settled:** his name.
@@ -649,7 +663,7 @@ audience is never going to know.
 - **When it goes wrong:** “They knew we were coming.”
 - **Caught out:** “I'm not paranoid, dear. I'm early.”
 - **Means it:** “At last. Somebody who's ready to hear it.”
-- **People:** “they”. A gull, and the gull's supervisor.
+- **People:** “they”. A gull, and the gull's supervisor. Brian, a pigeon, who's never cracked.
 - **Secret:** what she used to do, and who for. It's half told.
 - **Music:** it goes up like a question, wanders off to look into it, and comes back with the answer to a
   different one. (Costa's idea.)
@@ -668,6 +682,7 @@ audience is never going to know.
 - **Caught out:** “My condolences. I mean, welcome.”
 - **Means it:** “Do lie down, if you'd prefer.” It's kindly meant.
 - **People:** his customers. “I've never had a complaint.”
+- **Secret:** where he has his sandwiches on a Wednesday.
 - **Music:** slow, correct and beautifully turned out, with a spring in its step that it's trying to hide.
 - **Not settled:** whether he still does funerals, or has only kept the car.
 
@@ -688,7 +703,7 @@ audience is never going to know.
 - **Secret:** where he goes to be near the sky, and who nods to him there. It's half told.
 - **Music:** a long, level line, high up, that comes down as gently as it can and stops one step above the
   ground.
-- **Not settled:** why he stopped flying.
+- **Not settled:** whether anybody's told him that he's landed.
 
 ### Mr Snooze
 
@@ -705,6 +720,7 @@ audience is never going to know.
 - **Caught out:** “No, Mother, I've got trousers on.”
 - **Means it:** “It's not being late that worries you. It's getting there. Zzz.”
 - **People:** his mother, an old teacher's face, and some sheep who take it in turns.
+- **Secret:** the dream that he doesn't like.
 - **Music:** two or three notes and a great deal of nothing. Leave the nothing alone. (Costa's idea.)
 - **Not settled:** what he's sleeping through.
 
@@ -740,6 +756,7 @@ audience is never going to know.
 - **Means it:** all of it, which is the trouble. “I wept at that bus stop. Nineteen verses. One of them's
   good.”
 - **People:** a muse, and it's you. A cow, who gave him his first good review.
+- **Secret:** what became of the pen.
 - **Music:** a great swoop, as if it's about to change your life, that comes down on the plainest note there
   is. It doesn't see anything odd in that.
 - **Not settled:** whether he's any good.
@@ -762,7 +779,7 @@ three lines each, and those stay as they are.
 - **When it goes wrong:** “I'm not cross. I'm disappointed in time.”
 - **Caught out:** she can't be. There's a laminated card for it.
 - **Means it:** she's given you a few of her own seconds. “Four seconds up. Don't spend them.”
-- **People:** her mother, and a sister. They were both early for the wedding, and had a lovely hour.
+- **People:** a sister. They were both early for the wedding, and had a lovely hour.
 - **Secret:** what's the matter with her stopwatch.
 - **Music:** a tune running against a stopwatch. It drops behind, hurries, and lands on the last tick exactly,
   every time, a little out of breath.
@@ -781,8 +798,8 @@ three lines each, and those stay as they are.
 - **When it goes wrong:** “That's not what the voice note said.”
 - **Caught out:** “I've got to take this. You carry on.”
 - **Means it:** he puts one of them down. It's only happened for his mum.
-- **People:** Lee, who says that they've never met. Dave, who's on the line. A cousin with a shortcut. The
-  group, and somebody in it who only ever sends a horse.
+- **People:** Lee, who says that they've never met. Dave, who's on the line, and who knows a shortcut. The
+  group, and somebody in it who only ever sends a horse. His mum.
 - **Secret:** what Lee gets up to at ten at night.
 - **Music:** two cheerful tunes, one in each hand. Neither of them gets to the end, because the other one rings.
 - **Not settled:** what's on the group, and what the horse means.
@@ -845,6 +862,7 @@ three lines each, and those stay as they are.
 - **Caught out:** “Ooh, shiny. No. Focus. Ooh.”
 - **Means it:** “Kept up. Nobody keeps up.”
 - **People:** nobody. They couldn't keep up.
+- **Secret:** how he did the winter.
 - **Music:** it can't wait for itself. Every phrase starts before the last one's finished, until it's in three
   places at once. The notes needn't be fast.
 - **Not settled:** where he's got to be.
@@ -863,6 +881,7 @@ three lines each, and those stay as they are.
 - **Caught out:** “Nobody warned me the armour would get this hot. Nobody dared.”
 - **Means it:** all of it. “You insult me. I like you.”
 - **People:** a sister, who got the ring road.
+- **Secret:** the battle that she lost.
 - **Music:** wide, open and enormous, all leaps and drums, and completely sincere. It's far too big for the
   road and it never lets on that it's noticed.
 - **Not settled:** which kingdom. “Princess of the Highway” is all she's said.
@@ -880,6 +899,7 @@ three lines each, and those stay as they are.
 - **Caught out:** “The sandals are standard issue. The socks are mine.”
 - **Means it:** “I'd have them in the line.” It's the best thing he can say about anybody.
 - **People:** Rome, which paid him in salt.
+- **Secret:** where he goes on his day off.
 - **Music:** straight up, one step at a time, looking neither left nor right. At the top it turns round on the
   spot and comes back the way it went.
 - **Not settled:** how he got here, and whether he's noticed that he has.
@@ -897,6 +917,7 @@ three lines each, and those stay as they are.
 - **Caught out:** “Ah. That's going to have been my fault.”
 - **Means it:** “We're going to get on. You'll see.”
 - **People:** you, before long. “Have we met? Good. Act surprised.”
+- **Secret:** what she came back for.
 - **Music:** a figure that keeps going and never arrives. (That's Costa's idea.) It could begin with its
   ending, so that you've heard where it's going before it sets off.
 - **Not settled:** when she's from, and what she's a professor of.
@@ -910,11 +931,12 @@ three lines each, and those stay as they are.
 - **Takes seriously:** waving, trophies, and being overtaken.
 - **Laughs at:** second place. Never at anybody getting hurt.
 - **Remember:** something small and ordinary always gets the last word.
-- **Pleased:** “And the crowd goes wild! That's you. Go wild.”
+- **Pleased:** “Rocket on the inside! Unbelievable scenes!”
 - **When it goes wrong:** “That's racing, folks.”
 - **Caught out:** “World champion, 1974. And 1975, until they checked.”
 - **Means it:** not seen yet. He's always got his helmet on.
-- **People:** “My public! Both of them!”
+- **People:** “My public! Both of them!” His mother, who went home without him and left the light on.
+- **Secret:** what's on the cassette.
 - **Music:** it's all finale. The last four bars of something triumphant, and then the last four bars of it
   again. Nobody's told it that it's over.
 - **Not settled:** what they found when they checked.
@@ -933,6 +955,7 @@ three lines each, and those stay as they are.
 - **Means it:** “Everything's so slow. That pigeon's been landing since breakfast.” Read it slowly, and it's
   lonely.
 - **People:** whoever put the statue up. “It's smudged.”
+- **Secret:** the walk home.
 - **Music:** you only ever hear the end of it. The echo's there and the tune's already gone, and you work out
   what it was from what it left behind.
 - **Not settled:** what she did to get a statue.
@@ -951,13 +974,14 @@ three lines each, and those stay as they are.
 - **Caught out:** “I'd go back and say sorry, but.”
 - **Means it:** “I can't slow down for you. It's nobody's fault.”
 - **People:** a man with a cone, who's met her before.
+- **Secret:** who the brake's from.
 - **Music:** one level line that doesn't stop for breath. Bar lines and other people's tunes go past it. It
   never gets louder or quicker, because it isn't angry and it isn't racing. It just isn't stopping.
 - **Not settled:** what she set off from in March, and where she's going.
 
 ### Voltage
 
-*The Big Bang Theory.* An inventor who's put nine batteries in a diesel and would love to tell you about it.
+*The Big Bang Theory.* An inventor who's put six batteries in a diesel and would love to tell you about it.
 
 - **In the data:** `voltage` · Electric boost · Overload · hiding Static shock.
 - **Sounds:** bright, quick and delighted, and telling you not to touch that.
@@ -967,7 +991,8 @@ three lines each, and those stay as they are.
 - **When it goes wrong:** “Something's blown. It's most of it.”
 - **Caught out:** “Don't lean on the car, officer. Officer. Never mind.”
 - **Means it:** “That's the smell of learning.”
-- **People:** nobody yet. There's a kettle.
+- **People:** next door, who thinks that it's the wind.
+- **Secret:** what's on the mains, and what isn't.
 - **Music:** a bright, sensible little figure with one loose note in it, that jumps to the wrong octave
   whenever you've stopped expecting it to. Everything else carries on as if that was the plan.
 - **Not settled:** how she came to run on electricity.
@@ -986,6 +1011,7 @@ three lines each, and those stay as they are.
 - **Caught out:** “I'd move faster, but I sat down earlier.”
 - **Means it:** “I retired and told nobody. They're still looking for me.”
 - **People:** a rival, who still breathes too loudly after sixty years.
+- **Secret:** what he broke in for.
 - **Music:** it's been playing for a while before you notice, quietly, behind something else. You only find
   out that it was there when it stops.
 - **Not settled:** who's looking for him.
@@ -1007,6 +1033,7 @@ three lines each, and those stay as they are.
 - **Means it:** “Hello, small one.” It's always to an animal.
 - **People:** whoever told him to hold the gate. A horse. “He's fine. We don't talk.” A troll, from the
   bridge.
+- **Secret:** where the horse went.
 - **Music:** one low note that never lets go, whatever comes and goes on top of it. He was told to hold it.
 - **Not settled:** who told him to, and what was on the other side. Don't let a joke decide.
 
@@ -1022,10 +1049,11 @@ three lines each, and those stay as they are.
 - **When it goes wrong:** “That was only half my power. The half that works.”
 - **Caught out:** “I was holding back. By accident.”
 - **Means it:** “Oh, brilliant. Is that for me?”
-- **People:** he's never mentioned anybody.
+- **People:** somebody he shouts at, on a cliff, on the first of the month.
+- **Secret:** what he and his enemy do when they've finished shouting.
 - **Music:** the same three notes, a step higher and a size bigger each time, until it's ridiculous. Then the
   same three notes, small, because he's hungry.
-- **Not settled:** the other two rules. “There's eleven rules for going Super. Nine of them are lunch.”
+- **Not settled:** the other two rules. “There's ten rules for going Super. Eight of them are lunch.”
 
 ### Madoria
 
@@ -1042,6 +1070,7 @@ three lines each, and those stay as they are.
 - **Caught out:** “I'm fine! I'm always fine. It's in writing.”
 - **Means it:** “Please… don't make me wish again.”
 - **People:** a girl with her face, who never got in. Whoever it is that you'd be paying.
+- **Secret:** the wish that she hasn't used.
 - **Music:** a bright phrase that a child could sing, and its shadow: the same phrase, very quiet, a moment
   behind and not quite in tune with it. When she stops, the shadow's got a little left to go.
 - **Not settled:** who she signed with, and who the girl is.
@@ -1077,7 +1106,8 @@ three lines each, and those stay as they are.
 - **When it goes wrong:** “Minor damage. Major embarrassment.”
 - **Caught out:** “Excuse me. I need to have a word with my own knee.”
 - **Means it:** “I could have been a battleship. I chose the airport run.”
-- **People:** nobody yet.
+- **People:** the ones he trained with, who all became weapons. Nigel can level a city.
+- **Secret:** who regulation twelve's for.
 - **Music:** separate parts that don't seem to go together. One after another they click into place, until
   there's one upright, honest chord. Then he checks them all again.
 - **Not settled:** who built him, and what for.
@@ -1092,7 +1122,7 @@ three lines each, and those stay as they are.
 - **Laughs at:** very little that's under four storeys. Never at anybody under her command, and that's you.
 - **Remember:** she's very good at this. It's the car that's letting her down.
 - **Pleased:** “Mission accomplished. Somebody tell accounts.”
-- **When it goes wrong:** “Damage report. Thank you. I can see that it's on fire.”
+- **When it goes wrong:** “Damage report. Thank you. I was happier not knowing.”
 - **Caught out:** “Tell the insurers. Tell them heroically.”
 - **Means it:** “I used to step over that sort of thing.”
 - **People:** the last machine, who she calls “she”. Traffic wardens, who never salute back.
@@ -1115,6 +1145,7 @@ three lines each, and those stay as they are.
 - **Caught out:** “Pompom was looking at a bun.”
 - **Means it:** all of it. “Friend! Or lunch! No. Friend.”
 - **People:** everybody who isn't lunch.
+- **Secret:** what's on the stone in the museum.
 - **Music:** three happy notes that don't belong to the key that everything else is in. They're always exactly
   the same three, and nothing ever explains them.
 - **Not settled:** what it is. Leave it like that.

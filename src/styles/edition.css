@@ -67,6 +67,10 @@
   text-wrap: balance;
 }
 
+.edition[data-tight] > .edition-foot {
+  display: none;
+}
+
 /* One paper */
 
 .rival {

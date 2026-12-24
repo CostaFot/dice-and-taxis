@@ -861,8 +861,8 @@ export interface Encounter {
   id: string;
   title: string;
   tags: readonly Tag[];
-  /** The tags a driver might say something about, when all of them would have somebody on about the engine. */
-  about?: readonly Tag[];
+  /** The ones a driver would have something to say about, when the rest are only there for the dice. None of them, if it's empty. */
+  saysAs?: readonly Tag[];
   scene: SceneId;
   /** Which part of the paper it belongs in, and what's on the left of the photo. */
   press: { section: string; shows: string };
