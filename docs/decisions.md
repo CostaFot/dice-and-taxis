@@ -429,6 +429,10 @@ in Fantasy City.
   else, in Normal City. In the other two, whatever can happen anywhere has one for when it goes well and
   one for when it doesn't, and there's one for why each of the 35 later drivers didn't turn up. Whatever's
   new, or hasn't got one yet, goes in a sentence they keep for the purpose, with the real headline inside.
+- **Everything in them is clear the first time.** Whole sentences that say who did what, headlines a
+  newspaper would print, no word in capitals, and at most one exclamation mark, which only The Red Light
+  gets. Every piece was gone over for it (Costa's brother, 24 December). The tests check the capitals and the
+  exclamation marks, and [writing.md](writing.md) has the rest.
 - **Five out of five isn't always the story.** Somebody who's good at this has a lot of those days, so
   something that happened on the way usually beats it. When it does lead, each paper has eight ways to
   say so.

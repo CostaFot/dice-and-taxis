@@ -99,6 +99,19 @@ describe('what the two papers have written', () => {
     }
   });
 
+  it('never shouts', () => {
+    // Names that are written like this.
+    const names = /\b(CABBY|DJ)\b/g;
+    const pieces = [
+      ...takes.map(({ where, paper, take }) => ({ name: `${paper}, ${where}: ${take[0]}`, paper, words: take.join(' ') })),
+      ...presses.flatMap(({ press }) => press.titles.flatMap(({ id, marks }) => marks.map((words) => ({ name: `${id}: ${words}`, paper: id as string, words })))),
+    ];
+    for (const { name, paper, words } of pieces) {
+      expect(words.replace(names, ''), name).not.toMatch(/\p{Lu}[\p{Lu}’-]*\p{Lu}/u);
+      expect((words.match(/!/g) ?? []).length, name).toBeLessThanOrEqual(paper === 'redLight' ? 1 : 0);
+    }
+  });
+
   it('never repeats a headline', () => {
     const all = takes.map(({ paper, take }) => `${paper} ${take[0].toLowerCase()}`);
     expect(all.filter((headline, i) => all.indexOf(headline) !== i)).toEqual([]);

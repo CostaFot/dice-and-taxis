@@ -52,24 +52,24 @@ const BENT_QUILL: Title = {
   ],
   trouble: [
     ['{driver} seen near a number of events', '{Count} things went wrong, and {driver} was at every one. Some people are just popular.'],
-    ['Bad things found close to {driver}', 'There were {count} of them. It could be a curse, or it could be the steering.'],
+    ['Bad things found close to {driver}', '{Count} things went wrong round the same driver. It could be a curse, or it could be the steering.'],
   ],
   profit: [
-    ['Passenger has more money than before', 'It was {start}, and then it was {end}. This is called economics, and nobody saw it happen.'],
-    ['Money found to have had young', '{start} went out, and {end} came home. It is best not to ask money where it has been.'],
+    ['Passenger has more money than before', 'They had {start}, and then they had {end}. This is called economics, and nobody saw it happen.'],
+    ['Money found to have had young', 'The passenger went out with {start}, and came home with {end}. It is best not to ask money where it has been.'],
   ],
   perfect: [
     ['Passenger does everything, and in order', 'They had five appointments, and went to five. A wizard has been asked to look into it.'],
-    ['Person not late, all day', 'It happened five times in a row. Once is a clock. Five is a prophecy.'],
+    ['Person not late, all day', 'They were on time five times in a row. Once is a clock, and five is a prophecy.'],
     ['Five appointments end with somebody in them', 'The passenger went to them all. An appointment is a small box made of time, and they were the right size for it.'],
-    ['Every appointment is kept, nobody says where', 'There were five. We asked where they are being kept, and were told that it is not that sort of keeping.'],
-    ['Passenger is early enough to be on time', 'It worked five times. Being on time is when nobody says anything about it, so we are sorry to bring it up.'],
+    ['Every appointment is kept, nobody says where', 'We asked where all five are being kept, and were told that it is not that sort of keeping.'],
+    ['Passenger is early enough to be on time', 'They managed it five times. Being on time is when nobody says anything about it, so we are sorry to bring it up.'],
     ['Day found to have no holes in it', 'The passenger was where they said, all five times. A day like that would hold water. What do people put in theirs?'],
-    ['Passenger does five things out of five', 'That was all of them. It would have been fewer with a bigger number.'],
+    ['Passenger does five things out of five', 'They went to every appointment they had. It would have been harder with a bigger number.'],
     ['Passenger and time seen together all day', 'They were at five places, and it was there each time. They looked happy. Has anybody told the moon?'],
   ],
   none: [
-    ['Passenger visits none of the places', 'There were {count}, and they were not at any of them. It is hard to say which one they were not at most.'],
+    ['Passenger visits none of the places', 'They had {count} appointments, and were not at any of them. It is hard to say which one they were not at most.'],
     ['Day takes place without passenger', '{Count} places were ready for them. The places are fine. A place cannot be late.'],
   ],
   quiet: [['Passenger goes home', 'They had {end}, and the same head as this morning. A hero is somebody who does that with a sword.']],
@@ -136,7 +136,7 @@ const ROYAL_CHRONICLE: Title = {
   ],
   profit: [
     ['The passenger returns enriched', 'They set out with {start} and came home with {end}. It is the newest money we have ever reported.'],
-    ['A fortune is made, by today’s standards', 'It was {start} in the morning, and {end} by night. The first Duke did the same, but with an army.'],
+    ['A fortune is made, by today’s standards', 'The passenger had {start} in the morning, and {end} by night. The first Duke did the same, but with an army.'],
   ],
   perfect: [
     ['Five appointments kept, as people used to', 'Every one of them was on time. We have not had to set that sentence since the old king.'],
@@ -144,15 +144,15 @@ const ROYAL_CHRONICLE: Title = {
     ['A whole day without an apology', 'The passenger was punctual five times. The last to manage it was Queen Ottoline, in 1374, and she had a horse.'],
     ['We find nothing to correct', 'Five appointments were kept, and all on time. We read the report four times, and had to sit down.'],
     ['The trumpeter is sent for', 'Every appointment was kept. That calls for a fanfare, and in 1488 it got one. We are looking for the trumpet.'],
-    ['The passenger’s word is good five times', 'It was given at breakfast, and it had not gone off by supper. Words were better made in our day, but this one held.'],
-    ['Punctuality is seen again in the city', 'It was thought to have died out in 1703. It has been reported at five addresses, and should not be startled.'],
+    ['The passenger’s word is good five times', 'They gave their word at breakfast, and it had not gone off by supper. Words were better made in our day, but this one held.'],
+    ['Punctuality is seen again in the city', 'We thought that it had died out in 1703. It has been reported at five addresses, and should not be startled.'],
     ['Nobody is kept waiting, or thanks us', 'All five appointments were kept. We have been asking for this since 1211, and should have liked a card.'],
   ],
   none: [
     ['{Count} absences in a single day', 'The passenger did not keep one appointment. The record had been held by a ghost.'],
     ['The passenger is nowhere received', 'They were expected in {count} places. In our day people were also late, but they were late in person.'],
   ],
-  quiet: [['The passenger retires for the evening', 'They did so with {end}, and without a procession. There used to be a procession.']],
+  quiet: [['The passenger retires for the evening', 'They had {end}, and went home without a procession. There used to be a procession.']],
   marks: [
     'Correction: the old king was not old. He was tired.',
     'Correction: on page four, for “heroic”, read “wet”.',
@@ -189,7 +189,7 @@ const ABOUT: About = {
   roadworks: {
     good: [
       ['Road still being invented', '{news}. It was begun in 1342, so it is one of the newer ones.', 'If it is a road, why does it need work?'],
-      ['Progress upon the road, such as it is', '{news}. The city wall took nine years. We draw no comparison. Nine years.'],
+      ['Progress upon the road, such as it is', '{news}. The city wall took nine years. We draw no comparison, but it was nine years.'],
     ],
     bad: [
       ['Cone protects road from being finished', '{news}. Nobody knows what a cone is for, but it has never lost.', 'If it is a road, why does it need work?'],
