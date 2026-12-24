@@ -26,7 +26,15 @@ function lampIn({ width, height }: Shape) {
   return { x: width / 2, y: under - r, r };
 }
 
-const FADE = { '--red-starts': `${RED_LIGHT.starts}s`, '--red-lasts': `${RED_LIGHT.lasts}s` } as CSSProperties;
+const { starts, eyes, amber, fades, lasts } = RED_LIGHT;
+const TIMES = {
+  '--red-starts': `${starts}s`,
+  '--red-eyes': `${starts + eyes[0]}s`,
+  '--red-eyes-go': `${starts + eyes[1]}s`,
+  '--red-amber': `${starts + amber}s`,
+  '--red-fades': `${starts + fades}s`,
+  '--red-fade': `${lasts - fades}s`,
+} as CSSProperties;
 
 /** One of the lights, with the hood that's over it. That's what takes the bite out of it. */
 function Lamp({ y, r, color, glow }: { y: number; r: number; color: string; glow: string }) {
@@ -48,7 +56,7 @@ export function RedLight({ shape }: { shape: Shape }) {
   const apart = r * 2.3;
   const paper = { viewBox: `${-x} ${-y} ${shape.width} ${shape.height}` };
   return (
-    <div className="red-light" style={{ ...FADE, '--red-x': `${x}px`, '--red-y': `${y}px`, '--red-r': `${r}px` } as CSSProperties}>
+    <div className="red-light" style={{ ...TIMES, '--red-x': `${x}px`, '--red-y': `${y}px`, '--red-r': `${r}px` } as CSSProperties}>
       <svg {...paper}>
         <defs>
           <clipPath id="red-light-lens">
@@ -84,7 +92,7 @@ export function RedLight({ shape }: { shape: Shape }) {
 
 /** Whoever's done it, from one side of the map to the other, and gone again. */
 export const CutIn = ({ id, form }: { id: DriverId; form: FormId }) => (
-  <div className="cut-in" aria-hidden="true" style={FADE}>
+  <div className="cut-in" aria-hidden="true" style={TIMES}>
     <svg viewBox="22 38 76 38" stroke={INK}>
       <Face id={id} mood="bad" forms={[form]} />
     </svg>
