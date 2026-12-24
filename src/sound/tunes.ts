@@ -338,5 +338,49 @@ export const RADIO: Record<DriverId, Tune> = {
       ),
     ],
   },
+  /** My Grandfather’s Clock, 1876. When the clock stops, it stops. */
+  brenda: {
+    step: 0.25,
+    parts: [
+      part(
+        clarinet,
+        0.34,
+        `C5 - B4 C5 D5 - C5 D5 | E5 - F5 E5 A4 - D5 D5 | C5 - C5 C5 B4 - A4 B4 | C5 - - - . . G4 G4 |
+         C5 - B4 C5 D5 - C5 D5 | E5 - F5 E5 A4 - D5 D5 | C5 - C5 C5 B4 - A4 B4 | C5 - - - . . C5 E5 |
+         G5 - E5 D5 C5 - B4 C5 | D5 C5 B4 A4 G4 - C5 E5 | G5 - E5 D5 C5 - B4 C5 | D5 - - - . . G4 G4 |
+         C5 . . . D5 . . . | E5 - F5 E5 A4 - D5 D5 | C5 - - - B4 - - - | C5 - . . . . G4 G4`,
+      ),
+      part(
+        pizzicato,
+        0.5,
+        `${'C3 . E3 . G2 . G3 . | C3 . E3 . F2 . F3 . | G2 . E3 . G2 . F3 . | C3 . E3 . C3 . E3 . | '.repeat(2)}
+         C3 . E3 . A2 . E3 . | G2 . F3 . C3 . E3 . | C3 . E3 . A2 . E3 . | G2 . D3 . G2 . F3 . |
+         C3 . . . G2 . . . | C3 . E3 . F2 . F3 . | G2 . . . G2 . . . | C3 . . . . . . .`,
+      ),
+      part(rim, 0.5, `${'X . x . X . x . | '.repeat(12)} X . . . X . . . | X . x . X . x . | X . . . X . . . | X . . . . . . .`),
+      part(musicBox, 0.16, `${'. . . . . . . . | '.repeat(4)} ${'E6 . . . F6 . . . | G6 . . . A5 . . . | E6 . . . D6 . . . | E6 . . . . . . . | '.repeat(1)} ${'. . . . . . . . | '.repeat(8)}`),
+    ],
+  },
+  /** Spring, 1725. He’s on hold, and there’s somebody on the other one. */
+  gary: {
+    step: 0.135,
+    parts: [
+      part(
+        chip,
+        0.4,
+        `E5 . E5 . E5 . D5 C5 G5 - - - - . G5 F5 | E5 . E5 . E5 . D5 C5 G5 - - - - . G5 F5 | E5 . F5 G5 F5 . E5 . D5 . B4 . G4 . C5 . | E5 . E5 . E5 . D5 C5 G5 - - - - . . . |
+         E5 . E5 . E5 . D5 C5 G5 - - - - . G5 F5 | E5 . E5 . E5 . D5 C5 G5 - - - - . G5 F5 | E5 . F5 G5 F5 . E5 . D5 . B4 . C5 - - . | ${'. '.repeat(16)}`,
+      ),
+      part(bass, 0.5, `${'C3 . . . C3 . . . C3 . . . G2 . . . | C3 . . . C3 . . . C3 . . . G2 . . . | C3 . . . F2 . . . G2 . . . G2 . . . | C3 . . . C3 . . . C3 . . . . . . . | '.repeat(2)}`),
+      part(keys, 0.2, `${'. . E4+G4 . . . E4+G4 . . . E4+G4 . . . D4+G4 . | '.repeat(2)} . . E4+G4 . . . F4+A4 . . . D4+G4 . . . D4+F4 . | . . E4+G4 . . . E4+G4 . . . . . . . . .`),
+      part(
+        beep,
+        0.16,
+        `${'. . . . . . . . . . . . . . . . | '.repeat(2)} . . . . . . . . . . . . E6 G#6 E6 G#6 | E6 G#6 E6 G#6 . . . . E6 G#6 E6 G#6 E6 G#6 E6 G#6 |
+         ${'. . . . . . . . . . . . . . . . | '.repeat(3)} E6 G#6 E6 G#6 E6 G#6 E6 G#6 . . . . . . . .`,
+      ),
+      part(shaker, 0.18, 'X . x . x . x .'),
+    ],
+  },
   ...CAST_RADIO,
 };

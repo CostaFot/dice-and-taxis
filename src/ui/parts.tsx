@@ -10,7 +10,9 @@ import { Burst } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { likely } from '../game/likely.ts';
+import { wayOf } from '../game/run.ts';
 import { timeLeft } from '../game/time.ts';
+import { told, troubleOf } from '../game/trouble.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, Driver, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
@@ -46,17 +48,27 @@ export function Stars({ n, of = 3, size = 14, land, once }: StarsProps) {
   );
 }
 
+/** What today's weather and so on add to this one's rolls on the way, or take off them. */
+function Today({ run, id }: { run: Run; id: TraitId }) {
+  const by = wayOf(run.journey).meets.reduce((sum, condition) => sum + (CONDITIONS[condition].traitMods?.[id] ?? 0), 0);
+  return by === 0 ? null : <b className={by > 0 ? 'today-up' : 'today-down'}>{by > 0 ? `+${by}` : `−${-by}`}</b>;
+}
+
 /** A driver's traits, with a question mark for the one they haven't mentioned. */
-export function Traits({ driver, known }: { driver: Driver; known: boolean }) {
+export function Traits({ run, driver, known }: { run: Run; driver: Driver; known: boolean }) {
   return (
     <span className={known ? 'traits traits-known' : 'traits'}>
       {driver.traits.map((id) => (
         <span key={id} className="trait">
           {TRAITS[id].short ?? TRAITS[id].name}
+          <Today run={run} id={id} />
         </span>
       ))}
       {known ? (
-        <span className="trait trait-secret">{TRAITS[driver.hidden].name}</span>
+        <span className="trait trait-secret">
+          {TRAITS[driver.hidden].name}
+          <Today run={run} id={driver.hidden} />
+        </span>
       ) : (
         <span className="trait trait-secret trait-unknown" role="img" aria-label="Hiding something">
           ?
@@ -158,15 +170,15 @@ export function Conditions({ run, children }: { run: Run; children?: ReactNode }
   const way = run.journey.ways[run.journey.way];
   return (
     <ul className="badges" aria-label="Going on in the city">
-      {run.conditions.map(({ id }) => (
-        <li key={id}>
-          <button type="button" className="badge" aria-label={CONDITIONS[id].name} popoverTarget={`about-${id}`}>
+      {run.conditions.map((item) => (
+        <li key={item.id}>
+          <button type="button" className="badge" aria-label={CONDITIONS[item.id].name} popoverTarget={`about-${item.id}`}>
             <span>
-              <Picture name={id} size={26} />
+              <Picture name={item.id} size={26} />
             </span>
           </button>
-          <div id={`about-${id}`} className="about" popover="auto">
-            <ConditionCard id={id} here={way?.meets.includes(id) === true} avoided={run.journey.avoided === id} news />
+          <div id={`about-${item.id}`} className="about" popover="auto">
+            <ConditionCard item={item} here={way?.meets.includes(item.id) === true} avoided={run.journey.avoided === item.id} news />
           </div>
         </li>
       ))}
@@ -352,7 +364,7 @@ export function SecretCard({ who, name, children, wait = 0.15, once }: SecretPro
 }
 
 interface ConditionProps {
-  id: ActiveCondition['id'];
+  item: ActiveCondition;
   here: boolean;
   /** The app's going round it without having to ask. */
   avoided: boolean;
@@ -361,8 +373,10 @@ interface ConditionProps {
 }
 
 /** What's going on in the city and what it does to you. Shorter once the player has read it. */
-export function ConditionCard({ id, here, avoided, news, children }: ConditionProps) {
+export function ConditionCard({ item, here, avoided, news, children }: ConditionProps) {
+  const { id } = item;
   const condition = CONDITIONS[id];
+  const place = troubleOf(item)?.site.place;
   return (
     <article className={`condition condition-${condition.rarity}`}>
       <Picture name={id} size={40} />
@@ -377,12 +391,15 @@ export function ConditionCard({ id, here, avoided, news, children }: ConditionPr
             {condition.effects.map((effect) => (
               <li key={effect.text} className={effect.good ? 'effect-good' : 'effect-bad'}>
                 <Icon name={effect.good ? 'plus' : 'minus'} size={14} />
-                {effect.text}
+                {told(item, effect.text)}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="condition-away">{avoided ? 'We’re taking you round it this time.' : 'You don’t go through it on this one.'}</p>
+          <p className="condition-away">
+            {place && `That’s ${place}. `}
+            {avoided ? 'We’re taking you round it this time.' : place ? 'You don’t go near it on this one.' : 'You don’t go through it on this one.'}
+          </p>
         )}
       </div>
       {children}

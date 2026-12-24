@@ -1,19 +1,22 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
+import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
 import { MOVES, POWERS } from '../src/content/powers.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
 import { edition } from '../src/game/edition.ts';
+import { nameIn, plain } from '../src/game/gossip.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { movesNow, owe } from '../src/game/powers.ts';
 import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
-import type { CityId, Driver, DriverId, Run } from '../src/game/types.ts';
+import type { CityId, ConditionId, Driver, DriverId, Gossip, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
@@ -21,7 +24,7 @@ import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, the biggest sums, every choice, every driver, what they can turn into and their dossier, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, everything that can be going on, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -38,6 +41,11 @@ const PHONES = [
   [390, 844],
   [430, 932],
 ] as const;
+/** Enough of them for anything that takes a while. */
+const THREE = [PHONES[0], PHONES[2], PHONES[3]];
+
+/** Something in each city that you can go through or round. */
+const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons' };
 
 /** Runs in the page. */
 function look(): string[] {
@@ -114,6 +122,10 @@ async function open(page: Page, run: Run, days = 1, rest: Partial<Save> = {}): P
   await sleep(80);
 }
 
+/** Something that helps or hurts this driver, for the little number after their trait. */
+const affects = ({ traits, hidden, city = 'normal' }: Driver): ConditionId[] =>
+  CONDITION_LIST.filter((item) => item.city === city && [...traits, hidden].some((id) => item.traitMods?.[id])).map(({ id }) => id).slice(0, 1);
+
 const SHEET_TOP = `document.querySelector('.sheet').getBoundingClientRect().top`;
 
 /**
@@ -123,38 +135,43 @@ const SHEET_TOP = `document.querySelector('.sheet').getBoundingClientRect().top`
 async function cast(page: Page): Promise<void> {
   const refusals = Math.max(...DRIVERS.map(({ reject }) => reject.length));
   for (const slots of [3, 4]) {
-    const day = startRun({ seed: 1, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
-    perform(day, { type: 'start' });
-    for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
-    day.market.wave = 99;
-    const [offer] = day.market.slots;
-    if (!offer) throw new Error('Nobody about');
-    for (const [width, height] of PHONES) {
-      await page.size(width, height);
-      // Where everything is with an ordinary list, and before anybody's been tapped, which is where it has to stay.
-      await open(page, day);
-      const still = await page.ask<number>(SHEET_TOP);
-      const tall = await page.ask<number>(`document.querySelector('.rows').offsetHeight`);
-      const where = `${width}×${height}, ${slots} drivers`;
-      const crowd = async (known: boolean, refusal: number | null) => {
-        const run = structuredClone(day);
-        run.known = known ? DRIVERS.map(({ id }) => id) : [];
-        run.market.slots = DRIVERS.map((d, i) => ({ ...offer, key: 1000 + i, driver: d.id, left: 600, stay: 600 }));
-        if (refusal !== null) for (const [i, d] of DRIVERS.entries()) Object.assign(run.market.slots[i] as object, { says: d.reject[refusal % d.reject.length], saysFor: 600 });
-        await open(page, run);
-        await page.ask(`(() => { const rows = document.querySelector('.rows'); rows.style.setProperty('--slots', ${slots}); rows.style.maxHeight = '${tall}px'; })()`);
-        await sleep(400);
-        await check(page, `${where}${known ? ', known' : refusal === null ? '' : ', saying no'}`);
-      };
-      for (let i = 0; i < refusals; i++) await crowd(false, i);
-      for (const known of [false, true]) {
-        await crowd(known, null);
-        // The panel's the same however long the list is.
-        if (slots === 3) for (const [i, d] of DRIVERS.entries()) {
-          await page.ask(`document.querySelectorAll('.row')[${i}].click()`);
-          await sleep(20);
-          for (const problem of await page.ask<string[]>(`(${look.toString()})()`)) if (!/runs into|too tall/.test(problem)) report(problem, `${where}, ${d.id}`);
-          if (Math.abs((await page.ask<number>(SHEET_TOP)) - still) > 0.5) report(`moves when you tap: ${d.name}`, where);
+    for (const city of new Set(DRIVERS.map((d) => d.city ?? 'normal'))) {
+      const people = DRIVERS.filter((d) => (d.city ?? 'normal') === city);
+      const day = startRun({ seed: 1, city, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
+      perform(day, { type: 'start' });
+      for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
+      day.market.wave = 99;
+      // Something for everybody who likes something, because there's a number for that.
+      for (const way of day.journey.ways) way.meets = [...new Set(people.flatMap(affects))];
+      const [offer] = day.market.slots;
+      if (!offer) throw new Error('Nobody about');
+      for (const [width, height] of PHONES) {
+        await page.size(width, height);
+        // Where everything is with an ordinary list, and before anybody's been tapped, which is where it has to stay.
+        await open(page, day);
+        const still = await page.ask<number>(SHEET_TOP);
+        const tall = await page.ask<number>(`document.querySelector('.rows').offsetHeight`);
+        const where = `${width}×${height}, ${slots} drivers`;
+        const crowd = async (known: boolean, refusal: number | null) => {
+          const run = structuredClone(day);
+          run.known = known ? people.map(({ id }) => id) : [];
+          run.market.slots = people.map((d, i) => ({ ...offer, key: 1000 + i, driver: d.id, left: 600, stay: 600 }));
+          if (refusal !== null) for (const [i, d] of people.entries()) Object.assign(run.market.slots[i] as object, { says: d.reject[refusal % d.reject.length], saysFor: 600 });
+          await open(page, run);
+          await page.ask(`(() => { const rows = document.querySelector('.rows'); rows.style.setProperty('--slots', ${slots}); rows.style.maxHeight = '${tall}px'; })()`);
+          await sleep(400);
+          await check(page, `${where}${known ? ', known' : refusal === null ? '' : ', saying no'}`);
+        };
+        for (let i = 0; i < refusals; i++) await crowd(false, i);
+        for (const known of [false, true]) {
+          await crowd(known, null);
+          // The panel's the same however long the list is.
+          if (slots === 3) for (const [i, d] of people.entries()) {
+            await page.ask(`document.querySelectorAll('.row')[${i}].click()`);
+            await sleep(20);
+            for (const problem of await page.ask<string[]>(`(${look.toString()})()`)) if (!/runs into|too tall/.test(problem)) report(problem, `${where}, ${d.id}`);
+            if (Math.abs((await page.ask<number>(SHEET_TOP)) - still) > 0.5) report(`moves when you tap: ${d.name}`, where);
+          }
         }
       }
     }
@@ -336,6 +353,22 @@ async function nerves(page: Page): Promise<void> {
   }
 }
 
+/** Everything the city can do, with some weather on top, before you set off and once you're looking for a cab. */
+async function goingOn(page: Page): Promise<void> {
+  for (const [width, height] of THREE) {
+    await page.size(width, height);
+    for (const { id, city, group } of CONDITION_LIST) {
+      const weather = CONDITION_LIST.find((other) => other.city === city && other.group === 'weather' && group !== 'weather');
+      const run = startRun({ seed: 1, city, loadout: loadoutFor(newSave()), conditions: [id, ...(weather && group !== 'strange' ? [weather.id] : [])] });
+      await open(page, run);
+      await check(page, `${width}×${height}, ${id}`);
+      perform(run, { type: 'start' });
+      await open(page, run);
+      await check(page, `${width}×${height}, ${id}, booking`);
+    }
+  }
+}
+
 /**
  * Everything there is to choose between. All of an encounter has to be there without scrolling, or the player
  * would be choosing without having read it.
@@ -371,14 +404,24 @@ async function choices(page: Page): Promise<void> {
     }
   }
 
-  const crossroads = fork();
   const words = ({ title, blurb }: (typeof APPOINTMENTS)[number]) => title.length + blurb.length;
-  crossroads.journey.appointment = APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id;
+  const crossroads = CONDITION_LIST.filter(({ ways }) => ways).map(({ id, city }) => {
+    const run = fork(1, CROSSROADS[city]);
+    // Some of them hardly ever ask on the first journey of a day, so they all borrow a crossroads that does.
+    run.conditions = run.conditions.map((item) => ({ ...item, id }));
+    Object.assign(run.journey, { event: id, appointment: APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id });
+    for (const way of run.journey.ways) way.meets = way.meets.map(() => id);
+    return { id, run };
+  });
   for (const [width, height] of PHONES) {
     await page.size(width, height);
-    for (const index of [1, 4]) {
-      await open(page, { ...crossroads, index });
-      await check(page, `${width}×${height}, which way`);
+    for (const { id, run } of crossroads) {
+      for (const index of [1, 4]) {
+        await open(page, { ...run, index });
+        const where = `${width}×${height}, which way with ${id}`;
+        await check(page, where);
+        if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
+      }
     }
   }
 }
@@ -448,6 +491,26 @@ async function papers(page: Page): Promise<void> {
       await printed(page, run, VETERAN, '.paper');
       await check(page, `${width}×${height}, the front page of day ${run.seed}`);
     }
+  }
+}
+
+/** Everything they say about each other, in the bubble on a real ride. If one's too long, the map jumps when it's said. */
+async function gossip(page: Page): Promise<void> {
+  const [first] = GOSSIP as readonly [Gossip];
+  const run = riding(first.speaker);
+  Object.assign(run.ride as Ride, { says: plain(first), gossip: first.id });
+  const lines = GOSSIP.map(({ segments }) => segments.map((each) => (each.type === 'text' ? each.text : `<b class="mention">${nameIn(each)}</b>`)).join(''));
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    await open(page, run);
+    const tooLong = await page.ask<string[]>(`document.fonts.ready.then(() => {
+      const bubble = document.querySelector('.driving .speech:has(.mention)');
+      return ${JSON.stringify(lines)}.filter((line) => {
+        bubble.firstChild.innerHTML = line;
+        return bubble.offsetHeight > parseFloat(getComputedStyle(bubble).minHeight) || bubble.scrollWidth > bubble.clientWidth;
+      });
+    })`);
+    for (const line of tooLong) report(`too long for the bubble: ${line.replace(/<[^>]*>/g, '')}`, `${width}×${height}`);
   }
 }
 
@@ -535,9 +598,9 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, sums, choices, cast, powers, dossiers, papers, editions, photo })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, powers, dossiers, papers, editions, gossip, photo })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
-  for (const [width, height] of wanted('play') ? [PHONES[0], PHONES[2], PHONES[3]] : []) {
+  for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
     await page.go(HOME);
     await play(page, DAYS);

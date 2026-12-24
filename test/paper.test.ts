@@ -237,7 +237,7 @@ describe('the front page', () => {
       }
     }
     const { lead, stories } = frontPage(run);
-    expect(APPOINTMENTS.flatMap(({ press }) => [press.onTime, press.late])).toContain(lead.news);
+    expect([...APPOINTMENTS.flatMap(({ press }) => [press.onTime, press.late]), ...PROFIT.news]).toContain(lead.news);
     expect(stories).toHaveLength(8);
   });
 });

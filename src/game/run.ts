@@ -6,15 +6,20 @@ import { driver } from '../content/drivers.ts';
 import { ENCOUNTERS } from '../content/encounters.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
-import { alongRoute, districtAt, findRoute, nodeAt, nodeNear, routeLength, stretches } from './city.ts';
+import { type City, cityOf, cityWith, findRoute, nodeAt, routeLength, spotOn, stretches } from './city.ts';
+import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
 import { forBeingEarly } from './perks.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
+import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, streetsRound, troubleOf } from './trouble.ts';
 import {
   CHEAPEST_RIDE,
+  CONDITION_GOES,
   CONDITION_ODDS,
   DETOUR,
+  IN_THE_WAY,
   JOURNEYS,
+  LONGEST_DIVERSION,
   MOST_CONDITIONS,
   PACE,
   RATING,
@@ -24,7 +29,8 @@ import {
 } from './tuning.ts';
 import type {
   ActiveCondition,
-  Condition,
+  Appointment,
+  CityId,
   ConditionId,
   DistrictId,
   Driver,
@@ -46,6 +52,8 @@ import type {
 
 export const tierOf = (run: Run): Tier => TIERS[run.index] as Tier;
 
+export const cityFor = (run: Pick<Run, 'city'>): City => cityOf(run.city ?? 'normal');
+
 export function notify(run: Run, text: string, tone: Notice['tone'] = 'info'): void {
   run.notice = { id: (run.notice?.id ?? 0) + 1, text, tone };
 }
@@ -63,28 +71,74 @@ export function pay(run: Run, label: string, amount: number, kind: LedgerKind = 
 
 /* What's going on in the city */
 
-export const conditionsAt = (active: readonly ActiveCondition[], district: DistrictId): Condition[] =>
-  active
-    .map((item) => CONDITIONS[item.id])
-    .filter((condition) => !condition.districts || condition.districts.includes(district));
+/** From where you are to where you're going next. */
+interface Trip {
+  from: NodeId;
+  to: NodeId;
+}
 
-/** One draw per journey. A new condition replaces its own kind, then the oldest. */
-export function nextConditions(run: Run, quiet: boolean): ActiveCondition[] {
-  const active = run.conditions.map((item) => ({ ...item, left: item.left - 1 })).filter((item) => item.left > 0);
+/** Whether something can be where it is without ruining this trip altogether. */
+function fair(item: Pick<ActiveCondition, 'id' | 'site'>, { from, to }: Trip): boolean {
+  const trouble = troubleOf(item);
+  if (!trouble || trouble.shut.size === 0) return true;
+  const { shut, streets } = trouble;
+  const city = cityWith(from);
+  if ([from, to].some((id) => city.roadsAt(id).every((road) => shut.has(road)))) return false;
+  const usual = findRoute(from, to);
+  if (!steps(usual).some((road) => shut.has(road))) return true;
+  return minutesFor(findRoute(from, to, streets), []) - minutesFor(usual, []) <= LONGEST_DIVERSION;
+}
+
+/**
+ * Puts a condition somewhere, if it's the kind that has to be somewhere. Given the choice, that's where it leaves
+ * the player something to decide, or at least where they'll see it.
+ */
+function placed(run: Run, item: ActiveCondition, trip: Trip): ActiveCondition | null {
+  const { sites } = CONDITIONS[item.id];
+  if (!sites) return item;
+  const site = pickWeighted(run, [...sites.keys()], (option) => {
+    const there = { ...item, site: option };
+    if (!fair(there, trip)) return 0;
+    const { ways, event } = waysBetween(trip.from, trip.to, [there], run.seen);
+    return event ? IN_THE_WAY.choice : ways[0]?.meets.includes(item.id) ? IN_THE_WAY.met : 1;
+  });
+  return site === null ? null : { ...item, site };
+}
+
+/** Whether it's the time of day for something. */
+const suits = (run: Run, id: ConditionId): boolean => !(CONDITIONS[id].daylight && tierOf(run).night);
+
+/** What's left of what was already going on. Whatever's set for the whole day keeps up with you. */
+function stillGoing(run: Run, trip: Trip): ActiveCondition[] {
+  return run.conditions
+    .map((item) => ({ ...item, left: item.left - 1 }))
+    .filter((item) => item.left > 0 && suits(run, item.id))
+    .flatMap((item) => (item.left > JOURNEYS ? (placed(run, item, trip) ?? []) : fair(item, trip) ? item : []));
+}
+
+/**
+ * One draw per journey. A new condition replaces its own kind, then the oldest. News about a street you're not
+ * going down isn't news, so it has a few goes at finding something that you are.
+ */
+export function nextConditions(run: Run, quiet: boolean, trip: Trip): ActiveCondition[] {
+  const active = stillGoing(run, trip);
   if (quiet) return active;
 
   const strange = active.some((item) => CONDITIONS[item.id].group === 'strange');
   const roll = random(run);
   let edge = 0;
-  for (const rarity of ['legendary', 'rare', 'uncommon', 'common'] as const) {
-    edge += CONDITION_ODDS[rarity];
-    if (roll >= edge) continue;
-    const found = pickWeighted(run, CONDITION_LIST, (condition) =>
-      condition.rarity === rarity && !active.some((item) => item.id === condition.id) ? 1 : 0,
-    );
+  const rarity = (['legendary', 'rare', 'uncommon', 'common'] as const).find((option) => roll < (edge += CONDITION_ODDS[option]));
+  if (!rarity) return active;
+
+  const options = CONDITION_LIST.filter(
+    (option) => option.rarity === rarity && option.city === cityFor(run).id && suits(run, option.id) && !active.some(({ id }) => id === option.id),
+  );
+  for (let goes = CONDITION_GOES; goes > 0 && options.length > 0; goes--) {
+    const found = pick(run, options);
     // Nothing ordinary competes with the dead walking.
-    if (!found || (strange && found.group !== 'strange')) return active;
-    const started = { id: found.id, left: whole(run, found.lasts[0], found.lasts[1]), since: run.index };
+    if (strange && found.group !== 'strange') return active;
+    const started = placed(run, { id: found.id, left: whole(run, found.lasts[0], found.lasts[1]), since: run.index }, trip);
+    if (!started || (goes > 1 && !waysBetween(trip.from, trip.to, [started]).ways[0]?.meets.includes(found.id))) continue;
     if (found.group === 'strange') return [started];
     const others = active.filter((item) => CONDITIONS[item.id].group !== found.group);
     return [...others, started].slice(-MOST_CONDITIONS);
@@ -92,22 +146,22 @@ export function nextConditions(run: Run, quiet: boolean): ActiveCondition[] {
   return active;
 }
 
-/** Minutes for an ordinary driver, with each stretch slowed by whatever is going on there. `pace` is for the other kind. */
-export function minutesFor(
+/**
+ * Minutes for an ordinary driver, with each stretch slowed by whatever is going on there. The other
+ * kind have a `pace` of their own, or nothing slows them by more than `most`.
+ */
+export const minutesFor = (
   route: readonly NodeId[],
   active: readonly ActiveCondition[],
   pace: (district: DistrictId) => number = () => 1,
-): number {
-  return stretches(route).reduce((sum, { district, length }) => {
-    const slow = conditionsAt(active, district).reduce((all, condition) => all * (condition.traffic ?? 1), 1);
-    return sum + (length / 100) * PACE * slow * pace(district);
-  }, 0);
-}
+  most = Infinity,
+): number =>
+  stretches(route).reduce((sum, stretch) => sum + (stretch.road.length / 100) * PACE * Math.min(most, delayOn(active, stretch)) * pace(stretch.district), 0);
 
 function wayAlong(route: NodeId[], active: readonly ActiveCondition[]): Way {
   const meets = new Set<ConditionId>();
   for (const stretch of stretches(route)) {
-    for (const condition of conditionsAt(active, stretch.district)) meets.add(condition.id);
+    for (const condition of conditionsAt(active, spotIn(stretch))) meets.add(condition.id);
   }
   return { route, minutes: minutesFor(route, active), meets: [...meets] };
 }
@@ -119,7 +173,8 @@ const waiting = (event: ConditionId, active: readonly ActiveCondition[], seen: r
 /**
  * How to get there. There are two ways only when something's going on in between and it's a real choice:
  * something's waiting for anybody who goes through, and going round is quieter but takes longer (see
- * `placeStops`). When one of them is simply better, that's the way, and nobody's asked.
+ * `placeStops`). When one of them is simply better, that's the way, and nobody's asked. Nobody's asked about
+ * a road that's shut either.
  */
 export function waysBetween(
   from: NodeId,
@@ -127,37 +182,57 @@ export function waysBetween(
   active: readonly ActiveCondition[],
   seen: readonly string[] = [],
 ): Pick<Journey, 'ways' | 'event' | 'avoided'> {
-  const through = wayAlong(findRoute(from, to), active);
-  const local = through.meets.filter((id) => CONDITIONS[id].districts);
-  const [first] = local;
-  if (!first) return { ways: [through] };
-
-  const trouble = new Set(local.flatMap((id) => CONDITIONS[id].districts ?? []));
-  const round = wayAlong(findRoute(from, to, trouble), active);
-  const inTrouble = ({ route }: Way) =>
+  const through = wayAlong(findRoute(from, to, streetsNow(active)), active);
+  /** Units of road that are in the thick of any of these. */
+  const caught = (items: readonly ActiveCondition[], route: readonly NodeId[]) =>
     stretches(route)
-      .filter((stretch) => trouble.has(stretch.district))
-      .reduce((sum, stretch) => sum + stretch.length, 0);
-  const longer = Math.round(round.minutes) - Math.round(through.minutes);
-  if (inTrouble(round) > inTrouble(through) * (1 - DETOUR.misses) || longer > DETOUR.most) return { ways: [through] };
+      .filter((stretch) => items.some((item) => isIn(item, stretch)))
+      .reduce((sum, { road }) => sum + road.length, 0);
+  const usual = findRoute(from, to);
+  const shut = active.find((item) => caught([item], usual) > 0 && caught([item], through.route) === 0);
+  const straight = { ways: [through], ...(shut && { avoided: shut.id }) };
 
-  if (longer < DETOUR.least) return { ways: [round], avoided: first };
-  const event = local.find((id) => CONDITIONS[id].ways && waiting(id, active, seen));
-  return event ? { ways: [through, round], event } : { ways: [through] };
+  const local = active.filter((item) => caught([item], through.route) > 0);
+  const [first] = local;
+  if (!first) return straight;
+
+  const round = wayAlong(findRoute(from, to, streetsRound(active, local)), active);
+  const longer = Math.round(round.minutes) - Math.round(through.minutes);
+  if (caught(local, round.route) > caught(local, through.route) * (1 - DETOUR.misses) || longer > DETOUR.most) return straight;
+
+  if (longer < DETOUR.least) return { ways: [round], avoided: first.id };
+  const event = local.find(({ id }) => CONDITIONS[id].ways && waiting(id, active, seen));
+  return event ? { ways: [through, round], event: event.id } : straight;
+}
+
+/**
+ * What a ride drives right up to: whatever the player chose to go through, or something with a place of its own
+ * that's in the road they're on. Nobody gets through what's shut, but they do get as far as the barrier.
+ */
+export function facing({ event, avoided, way, ways }: Journey, active: readonly ActiveCondition[]): ActiveCondition | null {
+  const route = ways[way]?.route ?? [];
+  const isAhead = (item: ActiveCondition) => {
+    if (event) return item.id === event && way === 0;
+    const trouble = troubleOf(item);
+    return trouble !== null && (item.id === avoided ? trouble.shut.size > 0 : stretches(route).some((stretch) => isIn(item, stretch)));
+  };
+  return active.find(isAhead) ?? null;
 }
 
 /**
  * Makes the choice of way mean something, by moving a ride's stops about. Going through, one of them is
  * where it's all going on. Going round there's one stop fewer, and none of them is.
  */
-export function placeStops({ event, way, ways }: Journey, stops: readonly number[]): number[] {
+export function placeStops(journey: Journey, active: readonly ActiveCondition[], stops: readonly number[]): number[] {
+  const { event, way, ways } = journey;
   const route = ways[way]?.route;
-  if (!event || !route) return [...stops];
+  const ahead = facing(journey, active);
+  const item = ahead ?? active.find(({ id }) => id === event);
+  if (!item || !route) return [...stops];
   // Shares of the way there. Nothing ever happens at either end.
   const shares = Array.from({ length: 41 }, (_, i) => 0.12 + i * 0.02);
-  const { districts } = CONDITIONS[event];
-  const isThere = (share: number) => districts?.includes(districtAt(alongRoute(route, share))) === true;
-  if (way === 0) {
+  const isThere = (share: number) => reaches(item, spotOn(route, share));
+  if (ahead) {
     const there = shares.filter(isThere);
     const middle = there[Math.floor(there.length / 2)];
     if (middle === undefined || stops.some(isThere)) return [...stops];
@@ -177,11 +252,12 @@ const payBoost = (active: readonly ActiveCondition[]): number =>
 
 /* Journeys */
 
-function nextAppointment(run: Run, from: NodeId) {
+function nextAppointment(run: Run, from: NodeId): Appointment {
   const tier = tierOf(run);
   const [shortest, longest] = tier.distance;
-  const options = APPOINTMENTS.filter((item) => item.tier === run.index).map((item) => {
-    const length = routeLength(findRoute(from, nodeNear(...item.at)));
+  const city = cityFor(run);
+  const options = APPOINTMENTS.filter((item) => item.tier === run.index && (item.city ?? 'normal') === city.id).map((item) => {
+    const length = routeLength(findRoute(from, city.near(...item.at)));
     const miss = length < shortest ? shortest - length : Math.max(0, length - longest);
     return { item, miss };
   });
@@ -190,15 +266,13 @@ function nextAppointment(run: Run, from: NodeId) {
   return options.reduce((best, option) => (option.miss < best.miss ? option : best)).item;
 }
 
-function planJourney(run: Run, from: NodeId, fromName: string): Journey {
+function planJourney(run: Run, { id }: Appointment, { from, to }: Trip, fromName: string): Journey {
   const tier = tierOf(run);
-  const going = nextAppointment(run, from);
-  const to = nodeNear(...going.at);
   // The deadline is set as if it were an ordinary day. What's going on is your problem.
   const plain = minutesFor(findRoute(from, to), []);
   const window = Math.round(plain + tier.slack + run.loadout.extraMinutes);
   return {
-    appointment: going.id,
+    appointment: id,
     from,
     to,
     fromName,
@@ -214,11 +288,16 @@ function planJourney(run: Run, from: NodeId, fromName: string): Journey {
   };
 }
 
+/** Journeys left for something that's been told to last all day. */
+const ALL_DAY = 99;
+
 export interface StartOptions {
   seed: number;
+  city?: CityId;
   loadout: Loadout;
   known?: Run['known'];
   met?: Run['met'];
+  /** Encounters and gossip together, the way they're saved. */
   heard?: Run['heard'];
   trips?: Run['trips'];
   /** The very first day starts quietly. */
@@ -227,9 +306,10 @@ export interface StartOptions {
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, loadout, known = [], met = [], heard = [], trips = {}, firstDay = false, conditions }: StartOptions): Run {
+export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, firstDay = false, conditions }: StartOptions): Run {
   const run: Run = {
     version: 2,
+    city,
     seed,
     rng: seed | 0,
     loadout,
@@ -258,9 +338,10 @@ export function startRun({ seed, loadout, known = [], met = [], heard = [], trip
     known: [...known],
     met: [...met],
     trips: { ...trips },
-    conditions: conditions ? conditions.map((id) => ({ id, left: JOURNEYS + 1, since: 0 })) : [],
+    conditions: conditions ? conditions.map((id) => ({ id, left: ALL_DAY, since: 0 })) : [],
     seen: [],
-    heard: [...heard],
+    heard: heard.filter((id) => !gossipBy(id)),
+    overheard: heard.filter((id) => gossipBy(id)),
     ledger: [],
     highlights: [],
     rode: [],
@@ -268,13 +349,16 @@ export function startRun({ seed, loadout, known = [], met = [], heard = [], trip
     notice: null,
     ending: null,
   };
-  if (!conditions) run.conditions = nextConditions(run, firstDay);
-  beginJourney(run, nodeNear(...HOME.at), HOME.name);
+  beginJourney(run, cityOf(city).near(...cityOf(city).plan.home), HOME, firstDay || conditions !== undefined);
   return run;
 }
 
-function beginJourney(run: Run, from: NodeId, fromName: string): void {
-  run.journey = planJourney(run, from, fromName);
+/** Where you're going comes first, so that what's going on can get in the way of it. */
+function beginJourney(run: Run, from: NodeId, fromName: string, quiet = false): void {
+  const going = nextAppointment(run, from);
+  const trip = { from, to: cityFor(run).near(...going.at) };
+  run.conditions = nextConditions(run, quiet, trip);
+  run.journey = planJourney(run, going, trip, fromName);
   run.clock = run.journey.startsAt;
   run.phase = 'brief';
   run.ride = null;
@@ -387,7 +471,6 @@ export function moveOn(run: Run): void {
   const last = appointment(run.journey.appointment);
   run.index += 1;
   run.notice = null;
-  run.conditions = nextConditions(run, false);
   beginJourney(run, run.journey.to, last.place);
 }
 

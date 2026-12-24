@@ -1,7 +1,8 @@
-import type { ConditionId, SceneId } from '../game/types.ts';
+import type { SceneId } from '../game/types.ts';
 import { clap, harp, kazoo, kick, organ, pitch, pizzicato, playLine, snare, tuba } from './band.ts';
 import { about, crunch, hiss, judder, type Kit, knocks, mouth, type Points, type Sound, struck, through, tone, up, volume, type Wave } from './kit.ts';
-import { bell, bubbles, clang, coins, crowd, door, engine, hoot, shutter, skid, slurp, splash, thud, whoosh } from './props.ts';
+import { NORMAL_SOUNDS } from './normal.ts';
+import { bell, bubbles, clang, coins, crowd, door, engine, hoot, shutter, siren, skid, slurp, splash, thud, whoosh } from './props.ts';
 
 /**
  * What you hear when something happens to the taxi, before anybody's said anything. A second or
@@ -14,14 +15,6 @@ const between = (low: number, high: number) => low + Math.random() * (high - low
 export const surprise: Sound = (k, t) => {
   playLine(k, t, pizzicato, 'E3 G3 Bb3 C#4 . E4+Bb4 . . C#3', 0.09, 0.7);
   return 1;
-};
-
-/** Nee naw nee naw, and then it's parking. */
-const siren = (k: Kit, t: number, loud = 0.4) => {
-  const [nee, naw] = [622, 466];
-  const hz: Points = [[0, nee], [0.27, nee], [0.29, naw], [0.55, naw], [0.57, nee], [0.83, nee], [0.85, naw], [1.1, naw], [1.45, 150]];
-  const roof = through(k, t, [['highpass', 300], ['peaking', 1500, 1, 8], ['lowpass', 5200]]);
-  tone(k, t, { wave: [1, 0.6, 0.7, 0.35, 0.4, 0.2, 0.2, 0.1], hz, vol: [[0.02, loud], [1.1, loud], [1.45, 0]], to: roof });
 };
 
 const police: Sound = (k, t) => {
@@ -39,7 +32,7 @@ const camera: Sound = (k, t) => {
   return 0.85;
 };
 
-const roadworks: Sound = (k, t) => {
+export const roadworks: Sound = (k, t) => {
   const hits = [...Array(17)].map((_, i) => [0.02 + i * 0.056, 0.7 + (i % 2) * 0.2] as const);
   hiss(k, t, { vol: knocks(hits, 0.05), pass: [['peaking', 1300, 0.9, 10], ['lowpass', 5200], ['highpass', 180]] });
   for (const [at, hard] of hits) {
@@ -119,7 +112,7 @@ const field: Sound = (k, t) => {
   return 2.1;
 };
 
-const lid = (k: Kit, t: number, hz: number, loud: number) => {
+export const lid = (k: Kit, t: number, hz: number, loud: number) => {
   struck(k, t, hz, [[1, 0.35, 0.5], [1.58, 0.35, 0.4], [2.24, 0.3, 0.3], [2.92, 0.25, 0.25], [4.6, 0.2, 0.12]], loud);
   hiss(k, t, { vol: [[0.001, loud * 0.5], [0.09, 0]], pass: [['highpass', 2600]] });
 };
@@ -301,14 +294,14 @@ const race: Sound = (k, t) => {
   return 1.9;
 };
 
-const flood: Sound = (k, t) => {
+export const flood: Sound = (k, t) => {
   splash(k, t, 0.9, 1);
   bubbles(k, t + 0.6, 9, 0.9, 0.7, 330);
   return 1.7;
 };
 
 /** A ship. Then, further off, something that would like to be a ship. */
-const fog: Sound = (k, t) => {
+export const fog: Sound = (k, t) => {
   for (const [to, loud] of [[k.out, 0.45], [k.hall, 0.6]] as const) {
     tone(k, t, { wave: [0.7, 1, 0.8, 0.9, 0.6, 0.55, 0.4, 0.35, 0.25, 0.2, 0.15, 0.1], hz: [[0, 98], [0.12, 110], [1.1, 110], [1.25, 84]], vol: [[0.12, loud], [1.1, loud * 0.9], [1.3, 0]], to });
   }
@@ -344,7 +337,7 @@ const drum: Sound = (k, t) => {
   return 10 * beat + 0.1;
 };
 
-function groan(k: Kit, t: number, hz: number, seconds: number, loud: number): void {
+export function groan(k: Kit, t: number, hz: number, seconds: number, loud: number): void {
   for (const [to, share] of [[k.out, 0.8], [k.hall, 0.6]] as const) {
     mouth(k, t, { hz: [[0, hz * 0.85], [seconds * 0.35, hz * 1.12], [seconds, hz * 0.7]], wobble: [7, 0.5], vol: [[seconds * 0.25, loud * share], [seconds * 0.7, loud * share * 0.8], [seconds, 0]], says: [[0, 'u'], [seconds * 0.35, 'er'], [seconds * 0.6, 'a'], [seconds, 'o']], size: 1.12, breath: 0.4, to });
   }
@@ -358,7 +351,7 @@ const zombie: Sound = (k, t) => {
   return 1.8;
 };
 
-const ufo: Sound = (k, t) => {
+export const ufo: Sound = (k, t) => {
   for (const to of [k.out, k.hall]) {
     tone(k, t, { wave: [1, 0.18, 0.06], hz: [[0, 420], [0.5, 1050], [0.9, 760], [1.3, 1250], [1.9, 520]], wobble: [[[0, 7], [1.9, 12]], [[0, 0.8], [1, 1.6], [1.9, 0.7]]], vol: [[0.15, 0.3], [1.4, 0.3], [1.9, 0]], to });
   }
@@ -366,7 +359,7 @@ const ufo: Sound = (k, t) => {
   return 2;
 };
 
-const tentacle: Sound = (k, t) => {
+export const tentacle: Sound = (k, t) => {
   const deep = crunch(k, 4, through(k, t, [['lowpass', 1300], ['peaking', 520, 1, 6]], volume(k, t, [[0.25, 0.7], [1, 0.6], [1.35, 0]])));
   tone(k, t, { wave: [1, 0.8, 0.7, 0.5, 0.4, 0.3, 0.2, 0.15], hz: [[0, 38], [0.5, 62], [1.35, 34]], wobble: [11, 1.2], vol: [[0.1, 0.9], [1.35, 0.9]], to: deep });
   splash(k, t + 0.3, 0.6, 0.9);
@@ -422,63 +415,5 @@ const crossing: Sound = (k, t) => {
 export const SCENE_SOUNDS: Partial<Record<SceneId, Sound>> = {
   police, camera, roadworks, geese, parcel, celebrity, engine: noise, field, parade, stranger, loot, suits, getaway, horse, border, notes, van, toll, briefcase, phone, roundabout, hearse,
   arrow, update, soup, argument, race, flood, fog, fans, busStop, drum, zombie, ufo, tentacle, baggage, oneWay, gull, crossing,
-};
-
-/* What's new in the city */
-
-const thunder: Sound = (k, t) => {
-  hiss(k, t, { vol: [[0.01, 1], [0.12, 0.5], [0.3, 0.8], [0.7, 0.35], [0.95, 0.45], [2, 0]], pass: [['lowpass', [[0, 3800], [0.25, 900], [2, 260]]], ['peaking', 340, 1, 8]] });
-  hiss(k, t + 0.4, { vol: [[0.5, 0.16], [1.3, 0.16], [2, 0]], pass: [['highpass', 2400]] });
-  for (let i = 0; i < 30; i++) struck(k, t + 0.5 + between(0, 1.6), between(1800, 5200), [[1, 0.09, 0.025]]);
-  return 2.4;
-};
-
-/** The sort with a pea in it. */
-const referee: Sound = (k, t) => {
-  for (const [at, seconds] of [[0, 0.16], [0.24, 0.55]] as const) {
-    const pea = judder(k, t + at, seconds, 34, 0.75);
-    for (const hz of [2280, 2440, 3050]) tone(k, t + at, { wave: [1, 0.15], hz: [[0, hz * 0.92], [0.03, hz], [seconds, hz * 0.97]], vol: [[0.012, 0.24], [seconds * 0.9, 0.24], [seconds, 0]], to: pea });
-  }
-  crowd(k, t + 0.6, { seconds: 1.4, loud: 0.6, says: ['o', 'a', 'a', 'e'], hz: 280, spread: 14, slide: 3, many: 12, breath: 0.6, late: 0.3 });
-  hiss(k, t + 0.6, { vol: [[0.4, 0.2], [1, 0.16], [1.6, 0]], pass: [['bandpass', 1100, 0.6]] });
-  return 2.2;
-};
-
-const picket: Sound = (k, t) => {
-  const shout = (at: number, hz: number) => {
-    const loudhailer = crunch(k, 6, through(k, t + at, [['highpass', 600], ['peaking', 1600, 1.4, 9], ['lowpass', 3400]], volume(k, t + at, [[0.01, 0.6], [0.5, 0.6], [0.52, 0]])));
-    for (const [i, vowel] of (['o', 'u', 'i', 'o'] as const).entries()) mouth(k, t + at + i * 0.12, { hz: [[0, hz], [0.1, hz * 0.92]], vol: [[0.015, 0.8], [0.08, 0.7], [0.11, 0]], says: [[0, vowel], [0.1, 'er']], to: loudhailer });
-  };
-  shout(0, 220);
-  crowd(k, t + 0.55, { seconds: 0.55, loud: 0.8, says: ['a', 'e', 'i'], hz: 210, many: 10, breath: 0.4 });
-  shout(1.15, 235);
-  crowd(k, t + 1.7, { seconds: 0.5, loud: 0.9, says: ['a', 'o'], hz: 215, slide: -2, many: 10, breath: 0.4 });
-  return 2.3;
-};
-
-export const NEWS_SOUNDS: Record<ConditionId, Sound> = {
-  rain: thunder,
-  fog,
-  festival: (k, t) => {
-    for (const [at, hz] of [[0, 700], [0.16, 860], [0.32, 1040]] as const) lid(k, t + at, hz, 0.6);
-    crowd(k, t + 0.35, { seconds: 1.1, loud: 0.6, says: ['e', 'e', 'i'], hz: 330, slide: 3, many: 9, size: 0.8 });
-    return 1.6;
-  },
-  derby: referee,
-  strike: picket,
-  zombies: (k, t) => {
-    bell(k, t, 233, 1.6, 0.7);
-    groan(k, t + 0.4, 98, 1.3, 0.8);
-    groan(k, t + 0.9, 140, 1, 0.55);
-    groan(k, t + 1.2, 78, 1.1, 0.7);
-    return 2.5;
-  },
-  aliens: ufo,
-  deepOne: (k, t) => {
-    tentacle(k, t + 0.3);
-    for (const [to, loud] of [[k.out, 0.5], [k.hall, 0.8]] as const) {
-      for (const hz of [55, 82.5, 110]) tone(k, t, { wave: 'sawtooth', hz: [[0, hz * 0.94], [0.08, hz], [1.3, hz * 0.97]], vol: [[0.03, loud * 0.4], [0.8, loud * 0.3], [1.5, 0]], to: crunch(k, 3, through(k, t, [['lowpass', [[0, 2600], [1.5, 500]]]], to)) });
-    }
-    return 2.4;
-  },
+  ...NORMAL_SOUNDS,
 };

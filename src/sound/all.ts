@@ -5,7 +5,8 @@ import { FORM_SOUNDS, MOVE_SOUNDS } from './changes.ts';
 import { EFFECTS } from './effects.ts';
 import type { Sound } from './kit.ts';
 import { taster } from './music.ts';
-import { NEWS_SOUNDS, SCENE_SOUNDS, surprise } from './scenes.ts';
+import { NEWS_SOUNDS } from './news.ts';
+import { SCENE_SOUNDS, surprise } from './scenes.ts';
 import { LATE, LOUNGE, RADIO, type Tune } from './tunes.ts';
 
 const under = (folder: string, sounds: Record<string, Sound>): Record<string, Sound> =>

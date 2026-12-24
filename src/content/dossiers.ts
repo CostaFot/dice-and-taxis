@@ -315,4 +315,46 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
     ],
   },
+  brenda: {
+    role: 'Driver, to the second',
+    about: 'She’s got a stopwatch, a spare stopwatch and a very low opinion of time. She thinks you’re doing your best.',
+    facts: [
+      {
+        title: 'The nine clocks',
+        text: 'There are nine clocks in her kitchen. She doesn’t use them to tell the time. She’s waiting to see which of them cracks first.',
+        says: 'It’ll be the cuckoo. He can’t look at me.',
+      },
+      {
+        title: 'The town hall clock',
+        text: 'She used to look after the town hall clock. One day it was four minutes fast. She didn’t correct the clock. She corrected the city.',
+        says: 'We’re all still four minutes up. You’re welcome.',
+      },
+      {
+        title: 'The eleven seconds',
+        text: 'Her stopwatch doesn’t work. It stopped years ago, at eleven seconds. She counts in her head now, and presses the button so that it won’t feel left out.',
+        says: 'He did his best. You don’t put that in a drawer.',
+      },
+    ],
+  },
+  gary: {
+    role: 'Networker, on two networks',
+    about: 'He knows everybody in the city. They’ve all asked him to stop saying so. He’s very easy to get hold of, and very hard to get off the line.',
+    facts: [
+      {
+        title: 'The glovebox',
+        text: 'There are thirty-one phone chargers in it. None of them fit either of his phones. He’s looking after them for people.',
+        says: 'Somebody’ll want that. Don’t pull that one, that’s the door.',
+      },
+      {
+        title: 'The phone book',
+        text: 'He used to deliver it. Then he’d ring everybody in it, to see if it had got there all right.',
+        says: 'That’s how I met Dave. Lovely bloke. Page nine.',
+      },
+      {
+        title: 'What Lee says',
+        text: 'Lee tells everybody that they’ve never met. He rings Gary every night at ten, and they talk for an hour. He’s asked Gary not to say anything.',
+        says: 'I haven’t told a soul. Only the group.',
+      },
+    ],
+  },
 };

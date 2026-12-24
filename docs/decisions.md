@@ -46,6 +46,24 @@ everybody is is in [cast.md](cast.md).
   somebody having a hard time.
 - **A good line stays.** Fewer and better beats more.
 
+## What they say about each other
+
+From Costa's brief on gossip, 24 December 2026.
+
+- **It's in the bubble they already talk in,** on about one ride in three, in place of what they'd have said
+  as they set off. It waits for a stretch of road that's long enough to read it on.
+- **It never changes anything.** Nobody's fare, dice or stars depend on it, there's nothing to answer and
+  nothing keeps score. A day goes the same way with it as it would have without.
+- **Names are in the colour of that driver's car,** in heavier type with a line round them, so they stand out
+  without the colour as well.
+- **Everybody has an opinion and sticks to it.** Two of them can tell the same story differently. Nobody's
+  everybody's favourite, and nobody's the one they all pick on.
+- **It's never about the passenger,** and it can't say that something's happened today when it might not have.
+  The weather's the exception, because it asks first.
+- **It can hint at what somebody's hiding.** It can't say it.
+- **You hear all of somebody's lines before any of them comes round again.** They're remembered in the same
+  list as the encounters.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It
@@ -90,8 +108,10 @@ From Costa's notes on the choices, 23 December 2026.
 - **A choice of way is only offered when it is one.** Going through the parade is quicker, but the parade is
   waiting for you there. The detour is one to six minutes longer, with no parade and one thing fewer to go
   wrong. When a way round is as quick, the app takes it and says so. When it's miles out of the way, or
-  you've already met the parade today, it goes through and doesn't ask. That leaves about half the journeys
+  you've already met the parade today, it goes through and doesn't ask. That leaves two in five journeys
   that cross the festival, and none past the football or the harbour, where there's never a sensible detour.
+  On the bigger map there's nearly always a street as good as the next one, so the festival's only in Old Toll
+  now, and takes twice as long to get through.
 
 ## Who to book
 
@@ -195,6 +215,36 @@ on slightly too long, and the last thing to stop is the one you're watching.
 - **Anyone who's asked their phone for less movement** gets none of it. The boot is open and the
   three perks are there.
 
+## Three cities
+
+From Costa's note on city stages, 24 December 2026: Normal City, Future City and the City of Unreason,
+picked before the day starts. Normal City is the one that's in the game. The other two have their
+streets and landmarks, and wait for something to happen in them.
+
+- **A city is somewhere else, and not another game.** The booking, the dice, the money and the length
+  of the day are the same everywhere. What's different is the roads, the landmarks, what's on, the
+  weather, two of the drivers and what the taxi looks like.
+- **What's in the road does something to the road.** Every event has a handful of places it can be, and
+  is at one of them. The roads there are shut or slow, rides go round what's shut, and every time on
+  the screen has counted it. There's always another way, and it's never more than seven minutes.
+- **Slow is half as long again.** Any slower and going round is always quicker, so nobody would ever go
+  through, and there'd be nothing to decide.
+- **It's usually in your way,** and best of all where there's a choice about it. The city's big, and news
+  about a road you were never going down isn't news. So it gets three goes at finding a place, and the
+  best one's kept. Over 400 days there was something in the road on 31% of journeys. It was in the way
+  on six in ten of those, and on nearly a quarter of them the game asked which way to go.
+- **The first time you run into something, you meet it.** Drive up to a flood you've never seen before and
+  the duck's there. After that it's up to luck, because the duck's only funny once.
+- **A road that's shut has barriers across it,** one that's slow has a stripe down it, and what's to
+  blame has a sign over it. You can tell without reading the card.
+- **“Anyone who knows the city” is a list,** in `good-at.ts`, and a driver on it has the number next to
+  their trait while it counts. Nobody should have to guess who it means.
+- **The two locals turn up more than their share.** You'd have to be lucky to see them otherwise.
+- **The app points landmarks out as you pass them,** once each. Tap one to hear it again.
+- **What was there already stayed.** The festival, the derby, the strike, the dead, the ships and the
+  harbour are all Normal City's, so it has more going on than the other two.
+- **Golden Hour and the school run are over by dark.**
+
 ## What's going on outside
 
 Costa's brother again, the same day: when it's raining, you should see it on the map. So everything
@@ -204,8 +254,8 @@ that can be going on in the city is there to look at, and not only the weather.
   post through, a parade with lids, supporters walking to the ground, pickets at the junctions,
   zombies on their way to you, ships helping themselves to things, and something in the harbour
   that's watching.
-- **It's only for show.** None of it changes a rule or how long a road takes, and the rules don't know
-  it's there. A zombie you drive into gets up again.
+- **It's only for show.** The rules say which road's shut and the drawing goes by that, never the other
+  way round. A zombie you drive into gets up again.
 - **The taxi's in it too.** It splashes through puddles, pickets wave harder as it goes past, and one
   of the ships follows it about.
 - **The map still has to work.** Your route, the cars and the pin are drawn over everything on the
@@ -380,8 +430,9 @@ Nobody has played it for real yet, so expect these to move.
   eight are the brief's eight.
 - **Route exposure** is one rule: a condition counts where your line crosses it. The
   stretch of road inside an affected district is slower, and an encounter uses the
-  conditions of the district the car is in when it happens. Prices and driver supply
-  follow the district you're standing in.
+  conditions of the district the car is in when it happens. Something with a place of its own
+  counts on its own roads and a street or so either side. Prices and driver supply follow
+  where you're standing.
 - **Route choice** is one tap, before booking, and only when both ways have something going for them.
   See Choosing.
 - **Odds** are one draw per journey, not one per condition, so events can't pile up. At
@@ -389,4 +440,4 @@ Nobody has played it for real yet, so expect these to move.
   for as long as it lasts.
 - **In the prototype:** heavy rain, dense fog, the Festival of Lids (the parade), football
   derby, transport strike, zombie outbreak, alien invasion and the Deep One. The rest of
-  the brief's shortlist is on the board.
+  the brief's shortlist is on the board. (See "Three cities" for what's been added since.)

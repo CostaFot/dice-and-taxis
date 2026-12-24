@@ -89,9 +89,9 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
               <dd>{money(journey.pay)}</dd>
             </div>
           </dl>
-          {run.conditions.map(({ id, since }) => (
-            <ConditionCard key={id} id={id} here={journey.ways[0]?.meets.includes(id) === true} avoided={journey.avoided === id} news={since === run.index}>
-              {since === run.index && CONDITIONS[id].rarity !== 'common' && <Burst of="strange" wait={0.3} once={`${run.seed} ${id}`} />}
+          {run.conditions.map((item) => (
+            <ConditionCard key={item.id} item={item} here={journey.ways[0]?.meets.includes(item.id) === true} avoided={journey.avoided === item.id} news={item.since === run.index}>
+              {item.since === run.index && CONDITIONS[item.id].rarity !== 'common' && <Burst of="strange" wait={0.3} once={`${run.seed} ${item.id}`} />}
             </ConditionCard>
           ))}
           <Debts run={run} />

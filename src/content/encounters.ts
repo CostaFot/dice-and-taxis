@@ -1,5 +1,6 @@
 import type { Encounter } from '../game/types.ts';
 import { SIGNATURES } from './cast/signatures.ts';
+import { NORMAL_ENCOUNTERS } from './normal/encounters.ts';
 
 /**
  * What can happen on a ride. {driver}, {they}, {them} and {their} are filled in for whoever
@@ -12,7 +13,7 @@ import { SIGNATURES } from './cast/signatures.ts';
  * `needs` ties an encounter to city conditions (all of them at once), `districts` to a place,
  * and `variants` retell an ordinary encounter because of what's going on outside.
  */
-export const ENCOUNTERS: readonly Encounter[] = [
+const list: readonly Encounter[] = [
   {
     id: 'pulled-over',
     title: 'Pulled over',
@@ -1471,6 +1472,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
   },
   ...SIGNATURES,
 ];
+
+export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));
 

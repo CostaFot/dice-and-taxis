@@ -52,7 +52,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
           <span className="row-line row-line-says">{offer.says}</span>
         ) : (
           <>
-            <Traits driver={d} known={known} />
+            <Traits run={run} driver={d} known={known} />
             {/* Once you know them you've heard it, and there's more to show. */}
             {!known && <span className="row-line">{d.quote}</span>}
           </>

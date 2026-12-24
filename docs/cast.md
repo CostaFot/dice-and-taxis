@@ -15,7 +15,8 @@ A new driver gets an entry first and their lines second.
 - **Quotes are lines that are in the game.** Everything else is how we read them. “Not seen yet” means that no
   line's ever shown it, so the first one that does had better be good.
 - **Laughs at, and never at,** is a rule for writers. The game's never said it.
-- **People** is everybody they've mentioned, and any driver who's in their dossier.
+- **People** is everybody they've mentioned, and any driver who's in their dossier. What they make of the
+  other drivers is in `gossip.ts`, over their lines.
 - **Secret** is what only a dossier gets to tell. Some of them are only half told: the other half's in somebody
   else's, with no name on it, and nobody in the game ever puts the two together. That's for the player to do.
   Don't do it for them in a line, a headline or any gossip. This page doesn't say who goes with who either.
@@ -25,7 +26,7 @@ A new driver gets an entry first and their lines second.
 - **Not settled** is what nobody's decided. Don't decide it in a joke.
 
 Two more files count as much as this one. `dossiers.ts` is what comes out about somebody once you've ridden with
-them enough. `gossip.ts`, which is on its way, is what the drivers think of each other.
+them enough. `gossip.ts` is what the drivers think of each other.
 
 | The show | What to take from it |
 | --- | --- |
@@ -49,6 +50,8 @@ them enough. `gossip.ts`, which is on its way, is what the drivers think of each
 | Kev and Rex Rocket | Kev would like his nan to hear about it. Rex would like everybody to |
 | DJ Handbrake, Miss Behave and Rex Rocket | Handbrake hopes there's a crowd. Miss Behave knows there is. Rex can hear one |
 | Gloria and The Influencer | She's pointing it at somebody else |
+| Ms Tanaka and Brenda Stopwatch | Ms Tanaka expects you to keep to time. Brenda expects time to keep to her |
+| Stavros and Gary Two Phones | Everybody Stavros knows is pleased to see him. Everybody Gary knows says they've never met |
 | Ms Tanaka and The Examiner | Ms Tanaka minds what time it is. The Examiner minds how you're sitting |
 | Tiny and Big Teddy | Tiny cries. Teddy's got a blanket |
 | Dr Voss and Mr Mortimer | She's in a hurry, and he's never been in one |
@@ -57,6 +60,40 @@ them enough. `gossip.ts`, which is on its way, is what the drivers think of each
 | Xandria, Maximus and Lady Overdrive | Xandria's attacking it, Maximus is marching past it, and Lady Overdrive would like a report |
 | Singh and Pablo | Singh thinks that it's a lesson. Pablo thinks that it's about him |
 | Uncle Cardboard and Priya | Either of them can mend it with what's in the glovebox. Hers stays mended |
+
+## Stories they tell
+
+These have happened, because more than one of them says so, and they don't always agree. Add to them sooner
+than starting a new one.
+
+| | What happened | Who tells it |
+| --- | --- | --- |
+| The leaf | Kev raced CABBY, and won, because CABBY stopped for a leaf | Kev, CABBY |
+| The roundabout | Keith and Marge go round it. Kev's lapped them nine times, and CABBY followed them, to learn | Kev, CABBY, Keith & Marge |
+| The boot | Norman leaves sandwiches in CABBY's boot, for the man he thinks is in there. Barry eats them | Norman, Barry, CABBY |
+| The volume knob | Tiny asked DJ Handbrake to turn it down, and he said “make me” | DJ Handbrake, Tiny |
+| The arm-wrestle | Sister Bernadette beat Tiny | Both of them |
+| The roof | Tiny patted CABBY on it. CABBY's got a sunroof now | Both of them |
+| The knitting | Doris taught Tiny, and made CABBY a hat | Doris, Tiny, CABBY |
+| The camera | Gloria took a picture of Doris, and Doris took the camera | Both of them |
+| The spleen | Dr Voss told Gloria that hers is lovely | Both of them |
+| The bow | Mr Vesper bowed to Tiny. She picked him up | Both of them |
+| The minuet | DJ Handbrake put a drop in it. Mr Vesper knew the composer | Mr Vesper |
+| The pie | Barry bought Steve one. They remember his order differently | Both of them |
+| The notebook | Steve asked Kev how fast he goes, and wrote it down | Both of them |
+| Weekends | Steve and CABBY are both trying to find out what people do at them | Both of them |
+| Being followed | Norman is. It's Steve, and Gloria, who he paid to prove it | Steve, Gloria, Tiny, Kev |
+| Being watched over | Sister Bernadette told Norman he is, and meant it kindly. He thinks it's the lamp posts | Both of them |
+| The soul | CABBY asked Sister Bernadette if it's got one. She's looking into it | Both of them |
+| The Christmas do | Mr Vesper brought a red, Keith and Marge had a row, and Steve danced for four hours | Barry, DJ Handbrake |
+| The gig at ten | It said ten, so Brenda was there at ten. DJ Handbrake counted her as the crowd | Both of them |
+| Nine decimal places | CABBY told Brenda the time. She had to look away | Both of them |
+| Tuesday | Steve asks people where they were. Keith and Marge were lost, and Brenda brought a chart | Keith & Marge, Brenda |
+| The wrong number | Doris gave Gary hers with a digit missing. He's met nine lovely people | Both of them |
+| “Speak” | It's how Mr Vesper answers the phone. It was Gary | Both of them |
+| The way | Keith and Marge ask Gary, who asks his cousin, who asks Keith and Marge | Both of them |
+| The group | Gary's. Kev can't lose it, Steve reads every word, and the phones have got one without Gary | Kev, Steve, Gary |
+| The voice notes | Tiny saves Gary's for bedtime. It's like having somebody in | Both of them |
 
 ## The regulars
 
@@ -661,6 +698,49 @@ audience is never going to know.
   is. It doesn't see anything odd in that.
 - **Not settled:** whether he's any good.
 
+## Locals
+
+Two for each city, and they never drive in another one. They're from Costa's note on city stages, which came with
+three lines each, and those stay as they are.
+
+### Brenda Stopwatch
+
+*Discworld.* Normal City. She's worked with time for years, and it still lets her down.
+
+- **In the data:** `brenda` · Runs to a timetable · hiding Has allowed for this.
+- **Sounds:** calm and exact, in seconds. It's how you'd talk about a colleague you've stopped covering for.
+- **Notices:** how long things take. It's never about how long you take. She'd counted on that.
+- **Takes seriously:** being early. She thinks that it's a nice thing to do for somebody.
+- **Laughs at:** time, and only behind its back. Never at you for being late.
+- **Pleased:** “Look at that. Time and I are speaking again.”
+- **When it goes wrong:** “I'm not cross. I'm disappointed in time.”
+- **Caught out:** she can't be. There's a laminated card for it.
+- **Means it:** she's given you a few of her own seconds. “Four seconds up. Don't spend them.”
+- **People:** her mother, and a sister. They were both early for the wedding, and had a lovely hour.
+- **Secret:** what's the matter with her stopwatch.
+- **Music:** a tune running against a stopwatch. It drops behind, hurries, and lands on the last tick exactly,
+  every time, a little out of breath.
+- **Not settled:** what time did.
+
+### Gary Two Phones
+
+*The Office (UK).* Normal City. He knows everybody, and they've all told him that he doesn't.
+
+- **In the data:** `gary` · Knows a bloke · hiding On the other phone.
+- **Sounds:** friendly, quick, and halfway through a sentence to somebody else.
+- **Notices:** his phones. The road's more of a third thing.
+- **Gets wrong:** how the group feels about him. It's never crossed his mind.
+- **Laughs at:** voice notes, and he sends more of them than anybody. Never at Lee.
+- **Pleased:** “I'm sending that to the group.”
+- **When it goes wrong:** “That's not what the voice note said.”
+- **Caught out:** “I've got to take this. You carry on.”
+- **Means it:** he puts one of them down. It's only happened for his mum.
+- **People:** Lee, who says that they've never met. Dave, who's on the line. A cousin with a shortcut. The
+  group, and somebody in it who only ever sends a horse.
+- **Secret:** what Lee gets up to at ten at night.
+- **Music:** two cheerful tunes, one in each hand. Neither of them gets to the end, because the other one rings.
+- **Not settled:** what's on the group, and what the horse means.
+
 ## Legends
 
 ### Zip
@@ -959,11 +1039,11 @@ They're meant to be as different as the drivers are, and not all of them are tun
 | --- | --- |
 | A proper tune | Doris, Steve, Mr Vesper, Don Vito, Mr Mortimer, Singh |
 | Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep |
-| One small thing, again and again | Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst |
+| One small thing, again and again | Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst |
 | Too big for a taxi | Miss Behave, Pablo, Xandria, Rex Rocket, Hexa, Lady Overdrive |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit |
 | Goes one way and won't be told | Ms Tanaka, Kenji, Maximus, Momentum Bird |
-| More than one voice | DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
+| More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie |
 | Something isn't right | Norman, Auntie Cassandra, The Blur, Voltage, Madoria, Pompom |
 

@@ -35,7 +35,8 @@
 }
 
 .wiper,
-.spin {
+.spin,
+.ticks {
   transform-box: view-box;
 }
 
@@ -76,6 +77,22 @@
 @keyframes rain {
   to {
     transform: translate(-58px, 200px);
+  }
+}
+
+.flutter {
+  animation: flutter 5s linear infinite;
+}
+
+@keyframes flutter {
+  25% {
+    transform: translate(12px, 59px);
+  }
+  75% {
+    transform: translate(-12px, 177px);
+  }
+  to {
+    transform: translate(0, 236px);
   }
 }
 
@@ -180,6 +197,17 @@
 }
 
 @keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ticks {
+  transform-origin: 0 -68px;
+  animation: ticks 11s steps(11) infinite;
+}
+
+@keyframes ticks {
   to {
     transform: rotate(360deg);
   }

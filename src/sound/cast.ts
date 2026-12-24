@@ -3,7 +3,7 @@ import { pitch } from './band.ts';
 import { CAST_HORNS } from './cast/horns.ts';
 import { CAST_VOICES, echo } from './cast/voices.ts';
 import { EFFECTS } from './effects.ts';
-import { crunch, hiss, judder, type Kit, level, mouth, type Points, type Sound, through, tone } from './kit.ts';
+import { crunch, hiss, judder, type Kit, level, mouth, type Points, type Sound, struck, through, tone } from './kit.ts';
 import { bell, crowd, ding, hoot, raspberry, shutter, slurp } from './props.ts';
 import { speak, type Voice } from './speech.ts';
 
@@ -47,6 +47,19 @@ export const VOICES: Record<DriverId, Voice> = {
   dunmores: { hz: 112, range: 4.5, speed: 1.2, size: 1.05, breath: 0.2 },
   cabby: { hz: 165, range: 0, speed: 1.05, size: 0.95, wave: 'square', robot: true, loud: 0.8, via: (k, t, seconds) => judder(k, t, seconds, 62, 0.55) },
   vesper: { hz: 84, range: 7, speed: 0.74, size: 1.12, breath: 0.24, wobble: [4.6, 0.5], via: echo },
+  brenda: { hz: 204, range: 2.2, speed: 1.48, size: 0.86, breath: 0.08 },
+  gary: {
+    hz: 134, range: 6, speed: 1.3, breath: 0.15,
+    // You're on speaker.
+    via: (k, t) => {
+      const both = level(k, 0.85);
+      const line = k.ctx.createDelay(1);
+      line.delayTime.value = 0.15;
+      both.connect(line);
+      line.connect(through(k, t, [['highpass', 700], ['peaking', 1700, 1.4, 8], ['lowpass', 3000]], level(k, 0.4)));
+      return both;
+    },
+  },
   ...CAST_VOICES,
 };
 
@@ -183,6 +196,24 @@ const mobile: Sound = (k, t) => {
   return EFFECTS.airhorn(k, t);
 };
 
+/** Tick, tick, tick. Doors closing. */
+const guard: Sound = (k, t) => {
+  for (const at of [0, 0.2, 0.4]) struck(k, t + at, 2350, [[1, 0.6, 0.03], [1.72, 0.35, 0.018], [3.1, 0.2, 0.01]], 0.9);
+  const pea = judder(k, t + 0.62, 0.62, 29, 0.65);
+  for (const hz of [2590, 2730, 3380]) tone(k, t + 0.62, { wave: [1, 0.12], hz: [[0, hz * 0.88], [0.04, hz], [0.58, hz * 0.98]], vol: [[0.015, 0.24], [0.52, 0.24], [0.6, 0]], to: pea });
+  return 1.3;
+};
+
+/** One of them's on silent, on the dashboard, which isn't silent at all. */
+const phones: Sound = (k, t) => {
+  const dashboard = through(k, t, [['peaking', 420, 1, 10], ['lowpass', 1800]]);
+  for (const at of [0, 0.62]) tone(k, t + at, { wave: 'square', hz: 158, vol: [[0.02, 0.4], [0.3, 0.4], [0.34, 0]], to: judder(k, t + at, 0.36, 26, 0.5, dashboard) });
+  for (const start of [0.2, 0.72]) {
+    for (let i = 0; i < 8; i++) tone(k, t + start + i * 0.055, { wave: [1, 0.25, 0.3], hz: i % 2 ? 1318 : 1661, vol: [[0.005, 0.3], [0.045, 0.26], [0.054, 0]] });
+  }
+  return 1.35;
+};
+
 export const HORNS: Record<DriverId, Sound> = {
   doris: klaxon,
   kev: cucaracha,
@@ -197,5 +228,7 @@ export const HORNS: Record<DriverId, Sound> = {
   dunmores: bickering,
   cabby: chirps,
   vesper: howl,
+  brenda: guard,
+  gary: phones,
   ...CAST_HORNS,
 };

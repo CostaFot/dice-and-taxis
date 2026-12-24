@@ -1473,14 +1473,6 @@ const COVERS: Covers = {
   ],
 
   /* What was going on */
-  'More rain, mostly on one person': [
-    ['It’s raining! What’s the council doing?', 'It fell on EVERYBODY. It fell on ONE PASSENGER more. Is that FAIR? Is that even LEGAL? Who’s UP there?'],
-    ['Rain, and one person in particular', 'It fell on the whole city, and a little more on the passenger. The weather has always been a judge of character.'],
-  ],
-  'City down to one lamp post': [
-    ['Who’s taken the city? One lamp post left!', 'The fog came down and it’s all GONE. We had STREETS! We had a TOWN HALL! Put it BACK! Leave the TOWN HALL!'],
-    ['City reduced to a single lamp post', 'The fog has hidden the rest. One has never seen the place look better.'],
-  ],
   'Nobody remembers why it’s lids': [
     ['Lids! Why is it lids? Why? Why lids?', 'TWO districts SHUT for the Festival of Lids and NOBODY KNOWS WHY. We asked. They held up their LIDS.'],
     ['The lids are out again', 'Nobody remembers why, and nobody likes to ask. It is as good a definition of tradition as any.'],
