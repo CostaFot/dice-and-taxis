@@ -653,9 +653,12 @@ const art = {
   ],
   /* Upside down. It's somebody's street. */
   roofDown: [
-    ink('M-10-13H10V1H-10z', '#F5ECD2', 2.4),
-    ink('M-13 0h26L7 12H-7z', 'tint', 2.4),
-    ink('M-6.5-9h4.5v5h-4.5zM2-9h4.5v5H2z', 'cab', 1.6),
+    // Its chimney's underneath, and its front door's at the top.
+    ink('M4 5h4.6v8.6H4z', '#F5ECD2', 2),
+    ink('M-9.5-14.5h19v16h-19z', '#F5ECD2', 2.4),
+    ink('M-14 1h28L0 15z', 'tint', 2.4),
+    ink('M-6.5-14.5h5.4v8.6h-5.4z', 'outline', 1),
+    ink('M2-8.6h4.6v4.6H2z', 'cab', 1.6),
   ],
 } satisfies Record<string, readonly Layer[]>;
 
