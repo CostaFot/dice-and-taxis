@@ -5,6 +5,7 @@ import { DISTRICTS } from '../content/districts.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { nodeAt } from '../game/city.ts';
 import { wayOf } from '../game/run.ts';
+import { timeLeft } from '../game/time.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Journey, Run } from '../game/types.ts';
 import { money, time } from './format.ts';
@@ -39,13 +40,17 @@ function SetOff({ journey: { ways, event } }: { journey: Journey }) {
   );
 }
 
+/** One number, or the least and the most of a few. */
+const between = (amounts: readonly number[]) => [...new Set([Math.min(...amounts), Math.max(...amounts)])].join('–');
+
 /** The next appointment. The clock is stopped here, and says so. */
 export function Brief({ run, first }: { run: Run; first: boolean }) {
   const { journey } = run;
   const going = appointment(journey.appointment);
   const { district } = nodeAt(journey.to);
-  const window = Math.round(journey.deadline - journey.startsAt);
-  const rides = (journey.event ? journey.ways : [wayOf(journey)]).map(({ minutes }) => Math.round(minutes));
+  const way = wayOf(journey);
+  // Until somebody's picked a way there are two answers to how long that leaves.
+  const spares = (journey.event ? journey.ways : [way]).map(({ minutes }) => Math.max(0, Math.floor(timeLeft(run).spare + way.minutes - minutes)));
   return (
     <>
       <MapStage run={run}>
@@ -67,15 +72,18 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
               <dd>{time(journey.deadline)}</dd>
             </div>
             <div>
-              <dt>You’ve got</dt>
-              <dd>{window} min</dd>
+              <dt>Time to book</dt>
+              <dd>{between(spares)} min</dd>
             </div>
+            {/* When there are two, it's next to each of them. */}
+            {!journey.event && (
+              <div>
+                <dt>Ride, about</dt>
+                <dd>{Math.round(way.minutes)} min</dd>
+              </div>
+            )}
             <div>
-              <dt>The ride</dt>
-              <dd>{rides.join('–')} min</dd>
-            </div>
-            <div>
-              <dt>Pays</dt>
+              <dt>Pays if on time</dt>
               <dd>{money(journey.pay)}</dd>
             </div>
           </dl>

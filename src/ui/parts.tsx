@@ -99,16 +99,16 @@ interface ChangeProps {
  */
 export function Change({ money: florins, minutes = 0, children }: ChangeProps) {
   const ends = [florins ?? minutes].flat();
-  const least = Math.min(...ends.map(Math.abs));
-  const most = Math.max(...ends.map(Math.abs));
+  const sizes = ends.map((end) => Math.ceil(Math.abs(end)));
+  const [least, most] = [Math.min(...sizes), Math.max(...sizes)];
   const amount = least === most || least === 0 ? `${most}` : `${least}–${most}`;
   const upTo = least < most && least === 0 ? 'up to ' : '';
   const added = ends.some((end) => end > 0);
   const up = florins === undefined ? !added : added;
   return (
     <span className={`change ${most === 0 ? '' : up ? 'change-up' : 'change-down'}`}>
-      <Picture name={florins === undefined ? 'watch' : 'coin'} size={17} />
-      {most > 0 && <Icon name={up ? 'up' : 'down'} size={12} />}
+      <Picture name={florins === undefined ? 'watch' : 'coin'} />
+      {most > 0 && <Icon name={up ? 'up' : 'down'} />}
       <span>
         {upTo}
         {florins === undefined ? `${amount} min ${up ? 'saved' : 'lost'}` : `${most === 0 ? '±' : up ? '+' : '−'}ƒ${amount}`}
@@ -122,6 +122,7 @@ interface ChoiceProps {
   label: string;
   /** What to compare it by, at the end of the line. */
   aside?: string;
+  /** It can still be pressed, for anybody who wants telling why not. */
   disabled?: boolean;
   onPick: () => void;
   children?: ReactNode;
@@ -129,7 +130,7 @@ interface ChoiceProps {
 
 /** One thing the player can do. Tapping it is doing it: nothing ever asks them to confirm. */
 export const Choice = ({ label, aside, disabled = false, onPick, children }: ChoiceProps) => (
-  <button type="button" className={aside ? 'choice choice-beside' : 'choice'} disabled={disabled} onClick={onPick}>
+  <button type="button" className={aside ? 'choice choice-beside' : 'choice'} aria-disabled={disabled} onClick={onPick}>
     <span className="choice-label">{label}</span>
     {children}
     {aside && <span className="choice-aside">{aside}</span>}
@@ -291,7 +292,7 @@ export function Toast({ notice }: { notice: Notice | null }) {
 }
 
 /** A driver's face with the time they'll wait shown round it. */
-export function Ring({ id, share, mood }: { id: DriverId; share: number; mood?: Mood }) {
+export function Ring({ id, share, mood, children }: { id: DriverId; share: number; mood?: Mood; children?: ReactNode }) {
   const tone = share < 0.25 ? 'ring-red' : share < 0.5 ? 'ring-amber' : '';
   return (
     <span className="face">
@@ -300,6 +301,7 @@ export function Ring({ id, share, mood }: { id: DriverId; share: number; mood?: 
         <circle cx={32} cy={32} r={29.5} className="countdown-track" />
         <circle cx={32} cy={32} r={29.5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - share} />
       </svg>
+      {children}
     </span>
   );
 }

@@ -7,6 +7,7 @@ import { ENCOUNTERS } from '../content/encounters.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { alongRoute, districtAt, findRoute, nodeAt, nodeNear, routeLength, stretches } from './city.ts';
+import { toFive } from './money.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
 import {
   CHEAPEST_RIDE,
@@ -29,6 +30,7 @@ import type {
   Highlight,
   Journey,
   JourneyResult,
+  LedgerKind,
   LedgerLine,
   Loadout,
   MissReason,
@@ -47,13 +49,13 @@ export function notify(run: Run, text: string, tone: Notice['tone'] = 'info'): v
 }
 
 /** Moves money and writes it on the receipt. Never takes the player below zero. */
-export function pay(run: Run, label: string, amount: number): number {
-  const actual = Math.max(-run.money, Math.round(amount));
+export function pay(run: Run, label: string, amount: number, kind: LedgerKind = amount > 0 ? 'reward' : 'cost'): number {
+  const actual = Math.max(-run.money, toFive(amount));
   if (actual === 0) return 0;
   run.money += actual;
-  const line = run.ledger.find((entry: LedgerLine) => entry.label === label);
+  const line = run.ledger.find((entry: LedgerLine) => entry.label === label && entry.kind === kind);
   if (line) line.amount += actual;
-  else run.ledger.push({ label, amount: actual });
+  else run.ledger.push({ kind, label, amount: actual });
   return actual;
 }
 
@@ -202,7 +204,7 @@ function planJourney(run: Run, from: NodeId, fromName: string): Journey {
     way: 0,
     startsAt: tier.due - window,
     deadline: tier.due,
-    pay: Math.round(tier.pay * payBoost(run.conditions)),
+    pay: toFive(tier.pay * payBoost(run.conditions)),
     surge: tier.surge,
     surgeReason: tier.surge > 1 ? pick(run, SURGE_REASONS) : '',
     encounters: tier.encounters,
@@ -224,7 +226,7 @@ export interface StartOptions {
 
 export function startRun({ seed, loadout, known = [], met = [], heard = [], firstDay = false, conditions }: StartOptions): Run {
   const run: Run = {
-    version: 1,
+    version: 2,
     seed,
     rng: seed | 0,
     loadout,
@@ -319,11 +321,11 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
   }
 
   if (onTime) {
-    pay(run, appointment(journey.appointment).title, journey.pay);
+    pay(run, appointment(journey.appointment).title, journey.pay, 'pay');
   } else {
     run.misses += 1;
     if (arrived && ride && run.loadout.lateRefund > 0) {
-      pay(run, 'Travel insurance', ride.fare * run.loadout.lateRefund);
+      pay(run, 'Travel insurance', ride.fare * run.loadout.lateRefund, 'refund');
     }
   }
 

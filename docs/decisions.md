@@ -78,6 +78,40 @@ From Costa's notes on the choices, 23 December 2026.
   you've already met the parade today, it goes through and doesn't ask. That leaves about half the journeys
   that cross the festival, and none past the football or the harbour, where there's never a sensible detour.
 
+## Who to book
+
+From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the clock's running.
+
+- **Every driver says how early or how late they'd get you there,** in words, with the time under it:
+  "4 min early, arriving 15:26". It's the pickup, then the ride, with nothing going wrong. The card,
+  the countdown and the offer all ask `outlook.ts`, so they always agree.
+- **Minutes are rounded against you,** because nobody was ever early by rounding. Take the arrival from
+  the deadline and you get the number it says.
+- **"On the limit" is less than three minutes early,** which is when the countdown goes red. Being on
+  the limit costs nothing. It's only what it's called.
+- **It says what you'd have left before you offer:** the fare, the pay, and what that makes. It's a
+  guess, and says so. If they'd make you late the pay isn't in it, and the insurance is.
+- **A button you can't use says why when you press it.** While nobody's chosen, what each button does,
+  what it costs and how often you can have it are listed where the offer goes.
+- **Anything that changes your money or your time looks the same everywhere:** a coin or a clock, an
+  arrow, how much, and a word. Up is always good for you, so losing three minutes points down.
+
+## Money goes in fives
+
+Costa's rule, from the same brief.
+
+- **Every amount is a multiple of ƒ5,** and what it says is what you pay: prices, offers, pay, fines,
+  refunds, new faces.
+- **Everything was doubled first.** The cheaper rides were about ƒ12, and rounding that to fives would
+  have moved it by up to a fifth. Doubled, it's half of that. Over 20,000 days played by the bots it's as
+  hard as it was, give or take two days in a hundred. You go home with twice as much money and it's worth
+  half, and the score knows, so levels come as fast as before.
+- **Halfway goes to the bigger amount,** in or out: 12.50 is 15 and −12.50 is −15. The whole sum gets
+  worked out first and is rounded once, by `toFive` in `money.ts`.
+- **A day that was half finished when this changed is dropped,** because it would carry on with half the
+  money. Levels, perks and drivers you know are kept.
+- **The receipt adds up the appointment** on a line of its own, apart from what you've got.
+
 ## How it looks
 
 Asked for by Costa's brother on 23 December 2026: colours with more brand in them, like Crazy

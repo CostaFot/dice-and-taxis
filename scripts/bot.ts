@@ -44,7 +44,7 @@ const MEANS: Record<Likely, number> = { high: 0.8, even: 0.5, low: 0.2 };
 const looks = (chance: number): number => (chance >= 1 ? 1 : chance <= 0 ? 0 : MEANS[likely(chance)]);
 
 /** Roughly what a good result is worth over a bad one, and a minute, in florins. */
-const WORTH = { result: 18, minute: START_MONEY / 20 };
+const WORTH = { result: 36, minute: START_MONEY / 20 };
 /** What finding another car costs, in minutes. */
 const ON_FOOT = 10;
 
@@ -74,7 +74,7 @@ function worth(run: Run, offer: Offer): number {
   const spare =
     run.journey.deadline - run.clock - offer.away - drive - TROUBLE[d.stars] * run.journey.encounters;
   const onTime = 1 / (1 + Math.exp(-spare / 3.5));
-  return onTime * (run.journey.pay + 70) - priceOf(offer);
+  return onTime * (run.journey.pay + 140) - priceOf(offer);
 }
 
 function chooseOffer(run: Run, style: Style, waited: number): Offer | null {
@@ -87,16 +87,16 @@ function chooseOffer(run: Run, style: Style, waited: number): Offer | null {
   if (style.chooses === 'cheapest') return offers.reduce((a, b) => (priceOf(b) < priceOf(a) ? b : a));
 
   const best = offers.reduce((a, b) => (worth(run, b) > worth(run, a) ? b : a));
-  const good = driver(best.driver).stars === 3 || worth(run, best) > run.journey.pay + 70 - 26;
+  const good = driver(best.driver).stars === 3 || worth(run, best) > run.journey.pay + 140 - 52;
   return good || waited >= style.holdOut ? best : null;
 }
 
 /** What a move looks like it's worth, going by what's on the button. */
 function gainFrom(run: Run, { move, costs }: Offered): number {
-  const price = costs.reduce((sum, { of, amount }) => sum - amount * { money: 1, minutes: WORTH.minute, meter: 0.5 }[of], 0);
+  const price = costs.reduce((sum, { of, amount }) => sum - amount * { money: 1, minutes: WORTH.minute, meter: 1 }[of], 0);
   if (move.rescues || move.again) {
     const { minutes = 0, money = 0, stranded = false, refund = 0 } = run.encounter?.outcome ?? {};
-    const lost = Math.max(0, minutes) * WORTH.minute - money + (stranded ? 30 : 0) - refund * 10;
+    const lost = Math.max(0, minutes) * WORTH.minute - money + (stranded ? 60 : 0) - refund * 20;
     return lost * (move.again ? 0.6 : 1) - price;
   }
   // Tries it on a copy, and sees what that does to the odds.
@@ -114,7 +114,7 @@ function tend(run: Run, style: Style): boolean {
     .filter(({ why }) => !why)
     .map((offer) => ({ offer, gain: gainFrom(run, offer) }))
     .sort((a, b) => b.gain - a.gain);
-  if (!best || best.gain <= 1) return false;
+  if (!best || best.gain <= 2) return false;
   perform(run, { type: 'move', move: best.offer.move.id });
   return true;
 }
@@ -154,7 +154,7 @@ export function play(run: Run, style: Style): Trace {
     switch (run.phase) {
       case 'brief': {
         // Nobody likes owing anybody, but they'd like to be able to get home.
-        for (const { to, amount } of [...(run.debts ?? [])]) if (run.money - amount >= 30) perform(run, { type: 'repay', to });
+        for (const { to, amount } of [...(run.debts ?? [])]) if (run.money - amount >= 60) perform(run, { type: 'repay', to });
         const [through, round] = run.journey.ways;
         // Something quieter is worth a few minutes, up to a point.
         const longer = through && round ? Math.round(round.minutes) - Math.round(through.minutes) : 0;

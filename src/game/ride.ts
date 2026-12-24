@@ -4,6 +4,7 @@ import { ENCOUNTERS, encounter as encounterById } from '../content/encounters.ts
 import { TRAITS } from '../content/traits.ts';
 import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
 import { alongRoute, districtAt, junctionAlong, nodeAt } from './city.ts';
+import { refundOf, toFive } from './money.ts';
 import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, takeStock, useMove } from './powers.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
 import { conditionsAt, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
@@ -16,8 +17,8 @@ import type {
   Choice,
   Condition,
   Driver,
+  Due,
   Encounter,
-  LedgerLine,
   Moment,
   MoveId,
   Outcome,
@@ -67,7 +68,7 @@ export function advancePickup(run: Run, seconds: number): void {
   const progress = 1 - ride.pickup.left / ride.pickup.total;
   if (ride.pickup.cancelAt !== null && progress >= ride.pickup.cancelAt) {
     const d = driver(ride.driver);
-    pay(run, 'Refund', ride.fare);
+    pay(run, 'Refund', ride.fare, 'refund');
     run.highlights.push({
       driver: d.id,
       title: 'Cancelled on you',
@@ -136,10 +137,10 @@ function arrive(run: Run, ride: Ride): void {
 }
 
 function giveBack(run: Run, ride: Ride, portion: number): number {
-  const amount = Math.min(Math.round(ride.fare * portion), ride.fare - ride.refunded);
-  if (amount <= 0) return 0;
+  const amount = refundOf(ride, portion);
+  if (amount === 0) return 0;
   ride.refunded += amount;
-  return pay(run, 'Refund', amount);
+  return pay(run, 'Refund', amount, 'refund');
 }
 
 /* Encounters */
@@ -219,6 +220,7 @@ function startEncounter(run: Run, ride: Ride): void {
     conditions: conditionsAround(run, ride).map((condition) => condition.id),
     ...(work.some(({ foresight }) => foresight) ? { dice: throwThem(run, work) } : {}),
   };
+  run.notice = null;
   run.phase = 'encounter';
 }
 
@@ -416,13 +418,13 @@ export function sureOf(run: Run, option: Choice): { cost: number; minutes: numbe
   const work = ride ? atWork(run, ride, false) : [];
   const { minutes = 0, money = 0 } = option.certain ?? {};
   const known = minutesAfter(work, minutes + (option.minutes ?? 0), null).minutes;
-  return { cost: costOf(run, option), minutes: known, money: money < 0 ? Math.round(money * chargesOf(work)) : money };
+  return { cost: costOf(run, option), minutes: known, money: money < 0 ? toFive(money * chargesOf(work)) : money };
 }
 
 const chargesOf = (work: readonly Source[]): number => work.reduce((all, { charges = 1 }) => all * charges, 1);
 
 export const costOf = (run: Run, option: Choice): number =>
-  Math.round((option.cost ?? 0) * (run.ride ? chargesOf(atWork(run, run.ride)) : 1));
+  toFive((option.cost ?? 0) * (run.ride ? chargesOf(atWork(run, run.ride)) : 1));
 
 /** What's come of an option, and whoever changed something about it besides the dice. */
 export type Came = Required<Pick<ActiveEncounter, 'good' | 'because' | 'aside' | 'went' | 'extras'>> & { outcome: Outcome; meddled: Source[] };
@@ -491,14 +493,15 @@ export function whatComes(
     because ??= fined.id;
   }
 
-  const extras: LedgerLine[] = [];
+  const charged = (outcome.money ?? 0) < 0;
+  // The same sum as on the button, and rounded once.
+  if (charged) outcome.money = toFive((outcome.money ?? 0) * chargesOf(work));
+
+  const extras: Due[] = [];
   for (const source of work) {
     const { charges = 1, tips, stops, overtime = 0 } = source;
     const before = extras.length;
-    if (charges !== 1 && (outcome.money ?? 0) < 0) {
-      outcome.money = Math.round((outcome.money ?? 0) * charges);
-      if (!meddled.includes(source)) meddled.push(source);
-    }
+    if (charges !== 1 && charged && !meddled.includes(source)) meddled.push(source);
     const tip = thrown && tips && covers(tips.tags ?? true, item.tags) ? (good ? tips.good : tips.bad) : undefined;
     if (tips && tip) extras.push({ label: tips.label, amount: tip });
     if (stops) extras.push({ label: stops.label, amount: stops.money });
@@ -547,7 +550,16 @@ export function choose(run: Run, choice: number): void {
     return;
   }
   const option = choices[choice];
-  if (!option || !canChoose(run, option) || refusalOf(run, choice)) return;
+  if (!option) return;
+  if (refusalOf(run, choice)) {
+    notify(run, `${driver(ride.driver).short} won’t hear of it.`);
+    return;
+  }
+  if (!canChoose(run, option)) {
+    notify(run, `That’s ƒ${costOf(run, option)}. You’ve got ƒ${run.money}.`, 'bad');
+    return;
+  }
+  run.notice = null;
   active.choice = choice;
   if (option.cost) pay(run, option.costLabel ?? option.label, -costOf(run, option));
   if (option.certain) settle(run, ride, active);

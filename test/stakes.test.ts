@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { DRIVERS, driver } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
-import { advanceEncounter, choose, oddsFor, refusalOf } from '../src/game/ride.ts';
+import { refundOf } from '../src/game/money.ts';
+import { advanceEncounter, canChoose, choose, closeEncounter, oddsFor, refusalOf } from '../src/game/ride.ts';
 import { isForegone, type Range, type Stakes, stakesFor } from '../src/game/stakes.ts';
 import { START_MONEY } from '../src/game/tuning.ts';
 import type { Band, DriverId, Effects, Encounter, Outcome, Run } from '../src/game/types.ts';
@@ -60,7 +61,7 @@ function check(run: Run, what = ''): void {
         }
         expect(stake.onFoot, where).not.toBe('surely');
         expect(within(minutes - said.first.minutes, stake.minutes), `${where}: ${minutes} minutes`).toBe(true);
-        const back = Math.min(Math.round(ride.fare * refund), ride.fare - ride.refunded);
+        const back = refundOf(ride, refund);
         const all = extras.reduce((sum, { amount }) => sum + amount, money + back);
         expect(within(all, stake.money), `${where}: ƒ${all}`).toBe(true);
       }
@@ -109,6 +110,37 @@ describe('what a button says', () => {
     if (effects.foresight) check(aboard('steve', false), `a stranger who ${what}`);
   }, 30_000);
 
+  it('is no more than you’ve got to lose', () => {
+    for (const purse of [0, 5, 15]) {
+      const run = aboard('doris');
+      for (const item of ENCOUNTERS.filter((each) => castOf(each).includes(driver('doris')))) {
+        for (const [choice, option] of (item.choices ?? []).entries()) {
+          for (let throws = 0; throws < 24; throws++) {
+            Object.assign(run, { rng: throws * 7919, money: purse });
+            meet(run, item.id, item.needs?.slice());
+            const said = stakesFor(run, choice);
+            if (!said || !canChoose(run, option)) continue;
+            choose(run, choice);
+            if (run.encounter?.stage === 'rolling') advanceEncounter(run, 60);
+            const stake = run.encounter?.good ? said.well : said.badly;
+            if (!stake || run.encounter?.outcome?.stranded) continue;
+            const after = structuredClone(run);
+            closeEncounter(after);
+            const change = after.money - purse - said.first.money;
+            expect(within(change, stake.money), `${item.id}, option ${choice}, with ƒ${purse}: ƒ${change}`).toBe(true);
+          }
+        }
+      }
+    }
+    // The troll wants ƒ10, and takes what there is.
+    for (const [purse, takes] of [[0, 0], [5, -5], [40, -10]] as const) {
+      const run = aboard('steve');
+      meet(run, 'toll');
+      run.money = purse;
+      expect(stakesFor(run, 1)?.well?.money).toEqual([takes, takes]);
+    }
+  });
+
   it('counts what a driver does about it, once you know them', () => {
     const engine = aboard('voss');
     meet(engine, 'engine');
@@ -151,6 +183,31 @@ describe('what a button says', () => {
       expect(stakesFor(run, 0)?.well?.minutes).toEqual(minutes);
       expect(stakesFor(run, 0)?.badly === null).toBe(known);
     }
+  });
+});
+
+describe('an option you can’t take', () => {
+  it('says why when it’s pressed, and does nothing else', () => {
+    const run = aboard('doris');
+    meet(run, 'pulled-over');
+    run.money = 5;
+    choose(run, 1);
+    expect(run.notice?.text).toBe('That’s ƒ20. You’ve got ƒ5.');
+    expect([run.money, run.encounter?.stage]).toEqual([5, 'setup']);
+    choose(run, 0);
+    expect([run.notice, run.encounter?.stage]).toEqual([null, 'rolling']);
+  });
+
+  it('says it’s the driver, when it is', () => {
+    const { refuses } = TRAITS.normal;
+    TRAITS.normal.refuses = true;
+    const run = aboard('steve');
+    meet(run, 'pulled-over');
+    choose(run, 1);
+    expect(run.notice?.text).toBe('Steve won’t hear of it.');
+    expect(run.encounter?.stage).toBe('setup');
+    if (refuses) TRAITS.normal.refuses = refuses;
+    else delete TRAITS.normal.refuses;
   });
 });
 

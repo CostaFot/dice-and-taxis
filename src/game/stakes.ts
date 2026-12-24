@@ -1,7 +1,8 @@
 import { encounter as encounterById } from '../content/encounters.ts';
+import { refundOf, taken } from './money.ts';
 import { atWork } from './powers.ts';
 import { oddsFor, sureOf, takesOver, whatComes } from './ride.ts';
-import type { Band, Choice, Ride, Run } from './types.ts';
+import type { Band, Choice, Run } from './types.ts';
 
 /** The least and the most it could be. */
 export type Range = readonly [number, number];
@@ -44,9 +45,6 @@ function stakeOf(ways: readonly Way[]): Stake | null {
   };
 }
 
-/** What a share of the fare comes to, going by what's left of it. */
-const back = (ride: Ride, share: number): number => Math.min(Math.round(ride.fare * share), ride.fare - ride.refunded);
-
 /**
  * What an option costs before anything's happened, as far as the player knows. What's certain about an option
  * without any dice is all in how it ends, so that's only the money.
@@ -75,8 +73,8 @@ export function stakesFor(run: Run, choice: number | null): Stakes | null {
     [false, true].map((luck): Way => {
       const { outcome, good, extras } = whatComes(run, ride, choice, band, work, () => luck);
       const { minutes = 0, money = 0, refund = 0, stranded = false } = outcome;
-      const extra = extras.reduce((sum, { amount }) => sum + amount, 0);
-      return { good, minutes: minutes - first.minutes, money: money + back(ride, refund) + extra, stranded };
+      const changes = taken(run.money + first.money, [money, refundOf(ride, refund), ...extras.map(({ amount }) => amount)]);
+      return { good, minutes: minutes - first.minutes, money: changes.reduce((sum, amount) => sum + amount, 0), stranded };
     }),
   );
   return { first, well: stakeOf(ways.filter(({ good }) => good)), badly: stakeOf(ways.filter(({ good }) => !good)) };

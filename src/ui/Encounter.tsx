@@ -1,4 +1,4 @@
-import { type CSSProperties, useRef } from 'react';
+import { type CSSProperties, type ReactNode, useRef } from 'react';
 import type { Mood } from '../art/kit.tsx';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Windscreen } from '../art/Windscreen.tsx';
@@ -6,14 +6,15 @@ import { driver } from '../content/drivers.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
-import { ready } from '../game/booking.ts';
+import { cooldownOf, ready } from '../game/booking.ts';
+import { refundOf, taken } from '../game/money.ts';
 import { allOrNothing, canChoose, costOf, fill, oddsFor, refusalOf, rollSeconds, told } from '../game/ride.ts';
 import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, Choice as Option, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
+import type { ActiveEncounter, Band, Choice as Option, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Chance, Change, Choice, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
+import { Chance, Change, Choice, SecretCard, Sheet, Speech, Tip, Toast, TopBar } from './parts.tsx';
 import { game } from './store.ts';
 
 const BANDS: Record<Band, string> = { disaster: 'Disaster', rough: 'Rough', fine: 'Fine', brilliant: 'Brilliant' };
@@ -179,28 +180,27 @@ function Choices({ run, item }: { run: Run; item: Item }) {
 
 /** What it did, down to what the option cost before anything had happened. */
 function Effects({ run, ride, active, outcome }: { run: Run; ride: Ride; active: ActiveEncounter; outcome: Outcome }) {
-  const { minutes = 0, money: change = 0, refund = 0 } = outcome;
+  const { minutes = 0, money: change = 0, refund = 0, label = '' } = outcome;
   const option = encounterById(active.id).choices?.[active.choice ?? -1];
   const first = upFront(run, option);
-  const back = Math.min(Math.round(ride.fare * refund), ride.fare - ride.refunded);
-  const list: { text: string; good: boolean }[] = [];
   // Time put in and time got back both happened, even when they come to nothing.
   const lost = Math.max(0, first.minutes, minutes);
-  const saved = lost - minutes;
-  if (first.money < 0) list.push({ text: `−ƒ${-first.money} ${option?.costLabel ?? ''}`.trim(), good: false });
-  if (lost > 0) list.push({ text: `${mins(lost)} lost`, good: false });
-  if (saved > 0) list.push({ text: `${mins(saved)} saved`, good: true });
-  for (const { label = '', amount } of [{ label: outcome.label, amount: change }, ...(active.extras ?? [])]) {
-    if (amount !== 0) list.push({ text: `${signed(amount).replace(/(\d)/, 'ƒ$1')} ${label}`.trim(), good: amount > 0 });
+  const sums: Due[] = [{ label, amount: change }, { label: 'back', amount: refundOf(ride, refund) }, ...(active.extras ?? [])];
+  const changes = taken(run.money, sums.map(({ amount }) => amount));
+  const list: { what: ReactNode; good: boolean }[] = [];
+  if (first.money < 0) list.push({ what: <Change money={first.money}>{option?.costLabel}</Change>, good: false });
+  if (lost > 0) list.push({ what: <Change minutes={lost} />, good: false });
+  if (lost > minutes) list.push({ what: <Change minutes={minutes - lost} />, good: true });
+  for (const [i, { label: what, amount }] of sums.entries()) {
+    if (amount !== 0) list.push({ what: <Change money={changes[i] ?? 0}>{what}</Change>, good: amount > 0 });
   }
-  if (back > 0) list.push({ text: `ƒ${back} back`, good: true });
-  if (outcome.stranded) list.push({ text: 'You’re on foot', good: false });
-  if (list.length === 0) list.push({ text: 'No harm done', good: true });
+  if (outcome.stranded) list.push({ what: 'You’re on foot', good: false });
+  if (list.length === 0) list.push({ what: 'No harm done', good: true });
   return (
     <ul className="effects">
-      {list.map((effect) => (
-        <li key={effect.text} className={effect.good ? 'effect effect-up' : 'effect effect-down'}>
-          {effect.text}
+      {list.map(({ what, good }, i) => (
+        <li key={i} className={good ? 'effect effect-up' : 'effect effect-down'}>
+          {what}
         </li>
       ))}
     </ul>
@@ -236,6 +236,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           rolling={active.stage === 'rolling' && shown === null}
         />
         {live.current && active.roll?.band === 'disaster' && shown === active.roll.steps.length && <Jolt />}
+        <Toast notice={run.notice} />
       </div>
       <Sheet name={`encounter-${active.stage}`} className="sheet-encounter">
         <div className="scroll">
@@ -279,7 +280,8 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           <footer className="actions actions-row">
             {active.roll && !active.rerolled && !active.good && ready(run, 'backseat') && (
               <button type="button" className="button button-quiet" onClick={() => game.act({ type: 'ability', ability: 'backseat' })}>
-                <Picture name="backseat" size={24} /> Shout, roll again
+                <Picture name="backseat" size={21} /> Shout, roll again
+                <small>once in {mins(cooldownOf(run, 'backseat'))}</small>
               </button>
             )}
             <button type="button" className="button" onClick={() => game.act({ type: 'continue' })}>
