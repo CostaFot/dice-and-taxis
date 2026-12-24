@@ -86,7 +86,7 @@ than starting a new one.
 | The pie | Barry bought Steve one. They remember his order differently | Both of them |
 | The notebook | Steve asked Kev how fast he goes, and wrote it down | Both of them |
 | Weekends | Steve and CABBY are both trying to find out what people do at them | Both of them |
-| Being followed | Norman is. It's Steve, and Gloria, who he paid to prove it | Steve, Gloria, Tiny, Kev |
+| Being followed | Norman is. It's Steve, and Gloria, who he paid to prove it | Steve, Gloria, Tiny |
 | Being watched over | Sister Bernadette told Norman he is, and meant it kindly. He thinks it's the lamp posts | Both of them |
 | The soul | CABBY asked Sister Bernadette if it's got one. She's looking into it | Both of them |
 | The Christmas do | Mr Vesper brought a red, Keith and Marge had a row, and Steve danced for four hours | Barry, DJ Handbrake |
@@ -120,7 +120,7 @@ than starting a new one.
 | The race | The Blur beat Zip by nothing, and says she had time to learn the cello. Momentum Bird beat everybody, and hadn't heard it was on | Zip, The Blur, Momentum Bird, Rex Rocket |
 | Sideways | Kenji beat Rex Rocket by a door, with the back of his car | Both of them |
 | The corner | Kenji showed Momentum Bird one. She's still got it | Both of them |
-| The car park | Maximus holds it. Xandria's got the trolleys | Both of them |
+| The car park | Maximus holds it. Xandria's got the trolleys, and Old Man Flashstep's in there somewhere | Maximus, Xandria, Old Man Flashstep |
 | The nice car | Don Vito told Uncle Cardboard it'd be a shame if it rained | Both of them |
 | The jump start | Voltage gave Uncle Cardboard's car one. It's smaller now | Both of them |
 | Never having met | Doris and Don Vito. They've both said so | Both of them |
@@ -136,7 +136,7 @@ than starting a new one.
 | The haggling | Hexa wanted Sister Bernadette's soul. She got it down to a biscuit | Both of them |
 | The box | Mr Mortimer measured Mr Vesper, who's already got one. He admired the hinges | Both of them |
 | “Man, lost” | The Influencer gets in all of Gloria's pictures, and that's what she sells them as | Both of them |
-| The same second | Brenda and Ms Tanaka arrived in it. Brenda's kept it | Both of them |
+| The same second | Brenda and Ms Tanaka arrived in it. Brenda's kept it, and Ms Tanaka's minuted the nod | Both of them |
 | The timetable | Ms Tanaka sent Keith and Marge one, with their row on it, at twenty past. They're never late for it | Both of them |
 | The pigeon | Auntie Cassandra asked Captain Altitude if he'd ever hit one, and if it beeped | Both of them |
 | The entrance | Old Man Flashstep taught Miss Behave to make one that nobody sees. She thinks it's a waste | Both of them |
@@ -147,6 +147,9 @@ than starting a new one.
 | The guns | Lady Overdrive asked Gearshift for his. He's got an umbrella | Both of them |
 | “Always” | What CABBY said when Auntie Cassandra asked if it was listening. She was very pleased | Both of them |
 | The park | Steve followed Old Man Flashstep round it, or it was the other way about | Both of them |
+| The video | The Influencer filmed Kev. It's one frame, and Kev's delighted | Both of them |
+| Take-off | Captain Altitude says that Kev got up to the speed for it, by the chemist's, and that they stayed on the ground. Kev says that they didn't | Both of them |
+| A second ahead | The Blur thinks that she is. Professor Chronos beat her by a week | Both of them |
 
 ## The regulars
 
