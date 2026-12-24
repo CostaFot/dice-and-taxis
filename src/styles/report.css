@@ -65,6 +65,20 @@
   border-top: 2px dashed var(--line);
 }
 
+/* What they turned into on the way. It's the gauge again, for the last time. */
+.report-turned {
+  grid-column: 1 / -1;
+  border-radius: 0;
+  padding: 7px 12px 9px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.report-turned strong {
+  color: var(--press);
+  font: italic 800 19px/1 var(--display);
+}
+
 /* Something new */
 
 .report-news {

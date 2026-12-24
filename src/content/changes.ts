@@ -23,11 +23,19 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.9.0',
+    version: '0.10.0',
     date: '2026-12-24',
     changes: [
       { says: 'The home screen says which day it is, at the top, where you’d look for it.', ticket: 'COS-599', issue: 3 },
       { says: 'Your perks are sorted into permanent bonuses, abilities and special perks. They all still do what they did.', ticket: 'COS-600', issue: 26 },
+    ],
+  },
+  {
+    version: '0.9.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'When a driver turns into something, you see it happen. It comes after you’ve read how it went.', ticket: 'COS-584', issue: 15 },
+      { says: 'They’re still like that on the results, if they still are. If they’ve changed back, the driver report mentions it.', ticket: 'COS-584', issue: 15 },
     ],
   },
   {

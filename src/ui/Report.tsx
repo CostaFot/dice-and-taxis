@@ -3,12 +3,14 @@ import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { nearestTo } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
+import { FORMS } from '../content/powers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { slipIn } from '../game/familiar.ts';
+import { partedFrom } from '../game/powers.ts';
 import { cityOf } from '../game/progress.ts';
 import { REVIEW } from '../game/tuning.ts';
-import type { DriverId, JourneyResult, Run } from '../game/types.ts';
+import type { DriverId, FormId, JourneyResult, Run } from '../game/types.ts';
 import { Opens } from './Dossier.tsx';
 import { signed } from './format.ts';
 import { Speech, Stars } from './parts.tsx';
@@ -60,14 +62,25 @@ function Found({ run, result: { learned }, once }: { run: Run; result: JourneyRe
   );
 }
 
+/** What they turned into, and whether they still are. */
+export function TurnLine({ form, still = false }: { form: FormId; still?: boolean }) {
+  const { name, report } = FORMS[form];
+  return (
+    <p>
+      <strong>{name}.</strong> {still ? report?.still : report?.was}
+    </p>
+  );
+}
+
 export function DriverReport({ run, result, once }: { run: Run; result: JourneyResult; once: string }) {
   const { review } = result;
   if (!review) return null;
   const { id, short, car, farewell } = driver(review.driver);
   const { stars, text, why = [] } = review;
+  const { forms = [], turned } = partedFrom(result, id) ?? {};
   return (
     <section className="report" style={{ '--car': car, '--wait': `${OUT}s` } as CSSProperties}>
-      <Portrait id={id} mood={stars >= REVIEW.happy ? 'good' : 'bad'} />
+      <Portrait id={id} mood={stars >= REVIEW.happy ? 'good' : 'bad'} forms={forms} />
       <Opens id={id} />
       <div className="report-rating">
         <p className="over">Driver report</p>
@@ -84,6 +97,11 @@ export function DriverReport({ run, result, once }: { run: Run; result: JourneyR
         )}
         <Speech className="speech-plain">{text}</Speech>
       </div>
+      {turned && (
+        <div className="report-turned meter">
+          <TurnLine form={turned} still={forms.includes(turned)} />
+        </div>
+      )}
       {farewell && (
         <div className="report-said">
           <p className="over">{short}, as you got out</p>
