@@ -30,7 +30,7 @@ import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier and everything they say about each other and to the player, the photo, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier and everything they say about each other and to the player, the photo, who's travelling, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -116,11 +116,13 @@ async function check(page: Page, where: string): Promise<void> {
   for (const problem of [...(await page.ask<string[]>(`(${look.toString()})()`)), ...page.errors().map((error) => `error: ${error}`)]) report(problem, where);
 }
 
+/** Somebody the way `slots.ts` keeps them, as something to write in a script. */
+const passenger = (save: Save, run: Run | null = null, gone = false): string => JSON.stringify(JSON.stringify({ save, run, at: 1, ...(gone && { gone }) }));
+
 /** Opens the app with this much behind you, and in the middle of this day if there is one. */
 async function start(page: Page, save: Save, run?: Run): Promise<void> {
   // The app saves on its way out, which would write over what's just been put there.
-  await page.ask(`localStorage.setItem('dice-and-taxis:save', ${JSON.stringify(JSON.stringify(save))});
-    ${run ? `localStorage.setItem('dice-and-taxis:run', ${JSON.stringify(JSON.stringify(run))})` : `localStorage.removeItem('dice-and-taxis:run')`};
+  await page.ask(`localStorage.setItem('dice-and-taxis:passenger-1', ${passenger(save, run)});
     Storage.prototype.setItem = Storage.prototype.removeItem = () => {}`);
   await page.go(HOME);
 }
@@ -739,6 +741,43 @@ async function home(page: Page): Promise<void> {
   }
 }
 
+/** Everybody who plays on this phone, with all sorts in the three places, and then deleting, undoing and switching for real. */
+async function passengers(page: Page): Promise<void> {
+  const run = newRun();
+  perform(run, { type: 'start' });
+  const old: Save = { ...newSave(), days: 1234, points: 9_999_999, you: SOMEBODY };
+  const row = (n: number) => `document.querySelectorAll('.passenger')[${n}]`;
+  const list = async (saves: readonly (Save | null)[], gone: readonly number[] = [], who = 0) => {
+    await page.ask(`localStorage.clear();
+      ${saves.map((save, i) => save && `localStorage.setItem('dice-and-taxis:passenger-${i + 1}', ${passenger(save, run, gone.includes(i))});`).filter(Boolean).join('\n')}
+      localStorage.setItem('dice-and-taxis:who', '${who}');
+      Storage.prototype.setItem = Storage.prototype.removeItem = () => {};`);
+    await page.go(HOME);
+    await page.ask(`document.querySelector('.not-you .link').click()`);
+    await sleep(80);
+  };
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    const where = `${width}×${height}, who’s travelling`;
+    await list([old, null, null]);
+    await check(page, `${where}, one of them`);
+    await list([old, { ...old, days: 1 }, { ...old, you: null }], [], 2);
+    await check(page, `${where}, all three`);
+    await list([old, old, old], [0, 1, 2]);
+    await check(page, `${where}, all deleted`);
+  }
+  await list([old, null, null]);
+  await page.ask(`${row(0)}.querySelector('.link').click()`);
+  await sleep(80);
+  if (!(await page.ask<boolean>(`${row(0)}.matches('.passenger-gone')`))) report('can’t be deleted', 'who’s travelling');
+  await page.ask(`${row(0)}.querySelector('.button').click()`);
+  await sleep(80);
+  if (await page.ask<boolean>(`${row(0)}.matches('.passenger-gone')`)) report('can’t be undone', 'who’s travelling');
+  await page.ask(`${row(1)}.querySelector('.row-pick').click()`);
+  await sleep(80);
+  if ((await page.ask<string>(`document.querySelector('.today h1')?.textContent`)) !== 'Day 1') report('somebody new doesn’t start on day 1', 'who’s travelling');
+}
+
 /** On its side, a phone gets asked to turn round, and the clock waits. Half a phone's screen is only a small one. */
 async function sideways(page: Page): Promise<void> {
   const run = newRun();
@@ -956,7 +995,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, reports, choices, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, where, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, reports, choices, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
