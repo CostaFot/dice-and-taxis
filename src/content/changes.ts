@@ -23,6 +23,11 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.18.3',
+    date: '2026-12-24',
+    changes: [{ says: 'The taxi waits at Grit’s red light until it changes, and so does the clock. His drums are louder in Fantasy City.', ticket: 'COS-616', issue: 20 }],
+  },
+  {
     version: '0.18.2',
     date: '2026-12-24',
     changes: [
