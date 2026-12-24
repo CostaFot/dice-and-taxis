@@ -1574,10 +1574,12 @@ strong {
   min-height: 104px;
 }
 
+/* The frame's taller than the drawing, and helmets stick out of the top of that. The frame does the cutting off. */
 .driving > .portrait svg {
   position: absolute;
   bottom: 0;
   height: auto;
+  overflow: visible;
 }
 
 .portrait-big {
