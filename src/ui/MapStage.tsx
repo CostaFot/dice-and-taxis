@@ -1,14 +1,17 @@
-import { type MouseEvent, type ReactNode, useRef } from 'react';
+import { type MouseEvent, type PointerEvent, type ReactNode, useRef, useState } from 'react';
 import { CarMarker, CityMap, type Place, Route, type Spot, tagSize, type View, viewOf, YouMarker } from '../art/CityMap.tsx';
 import { FromAbove } from '../art/inspector.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
-import { still } from '../fx/Burst.tsx';
+import { setOff, still } from '../fx/Burst.tsx';
+import type { BurstId } from '../fx/bursts.ts';
+import { answersAt } from '../fx/nearby.ts';
 import { routeToYou } from '../game/booking.ts';
 import { behindBy } from '../game/chase.ts';
-import { alongRoute, cityOf, nodeAt, routeLength } from '../game/city.ts';
+import { alongRoute, cityOf, nodeAt, type Point, routeLength } from '../game/city.ts';
 import { troubleOf } from '../game/trouble.ts';
-import type { FormId, Offer, Run } from '../game/types.ts';
+import type { FormId, LandmarkId, Offer, Run } from '../game/types.ts';
+import { play } from '../sound/desk.ts';
 import { lightFor } from './format.ts';
 import { UNMEASURED, useShape } from './hooks.ts';
 import { CutIn, RedLight } from './RedLight.tsx';
@@ -28,6 +31,24 @@ const CLOSE_UP = 470;
 /** Near enough to the right zoom that nobody would see the rest, which would otherwise take it another ten seconds. */
 const THERE = 0.005;
 const nearly = (view: View, width: number) => Math.abs(width - view.width) < width * THERE;
+
+/** Further than this between down and up, in CSS pixels, and it was a drag. */
+const DRAGGED = 10;
+/** Milliseconds the city needs before it does something else about being tapped, and how often it bothers. */
+const NOTICES = 700;
+const BOTHERS = 0.75;
+/** And between one toot and the next. */
+const TOOTS = 1200;
+
+/** The last place that was tapped, and what was there. */
+interface Tap {
+  n: number;
+  x: number;
+  y: number;
+  /** The taxi, if it was one: whose, by its key, or the one you're in. */
+  taxi?: number | 'yours';
+  landmark?: LandmarkId;
+}
 
 /** Follows a moving target smoothly, from wherever it is once the map's been `measured`. Still views are left to CSS. */
 function useCamera(target: View, following: boolean, measured: boolean): View {
@@ -117,17 +138,56 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
 
   const light = lightFor(run);
   const [sight, show] = useSight(city, phase === 'ride' ? car : null, run.notice);
-  /** Whatever's under a finger: a sign says what's going on there, and a landmark says what it is. */
+  const [tap, setTap] = useState<Tap | null>(null);
+  const finger = useRef<readonly [x: number, y: number]>(null);
+  const noticed = useRef<{ at: number; what?: BurstId; toot: number }>({ at: -Infinity, toot: -Infinity });
+  const press = ({ clientX, clientY }: PointerEvent) => {
+    finger.current = [clientX, clientY];
+  };
+  /**
+   * Whatever's under a finger: a sign says what's going on there, and a landmark says what it is. Everywhere else the
+   * city only shows it's noticed. None of it does anything to the day.
+   */
   const ask = ({ clientX, clientY, target: hit, currentTarget }: MouseEvent) => {
-    if (tight || !(hit as Element).closest('.map')) return;
+    if (!(hit as Element).closest('.map')) return;
+    const [downX, downY] = finger.current ?? [clientX, clientY];
+    if (Math.hypot(clientX - downX, clientY - downY) > DRAGGED) return;
     const box = currentTarget.getBoundingClientRect();
+    const touched: Tap = { n: (tap?.n ?? 0) + 1, x: clientX - box.left, y: clientY - box.top };
+    setTap(touched);
+    if (tight) return;
     // How far away it is on screen, from halfway up the drawing.
     const away = ([x, y]: readonly [x: number, y: number], up: number) => Math.hypot(shape.width / 2 + (x - view.x) / k - (clientX - box.left), shape.height / 2 + (y - view.y) / k - up - (clientY - box.top));
     const sign = run.conditions.find((item) => away(troubleOf(item)?.site.at ?? [Infinity, 0], 32) < 26);
-    if (sign) document.getElementById(`about-${sign.id}`)?.showPopover();
+    if (sign) {
+      document.getElementById(`about-${sign.id}`)?.showPopover();
+      return;
+    }
+    const now = performance.now();
+    const taxis: { key: number | 'yours'; at: Point }[] = car ? [{ key: 'yours', at: car }] : pickup ? [{ key: 'yours', at: pickup }] : phase === 'booking' ? market.slots.flatMap((offer) => (offer ? [{ key: offer.key, at: nodeAt(offer.node) }] : [])) : [];
+    const taxi = taxis.find(({ at }) => away([at.x, at.y], 0) < 24);
+    if (taxi) {
+      setTap({ ...touched, taxi: taxi.key });
+      if (now - noticed.current.toot > TOOTS) {
+        noticed.current.toot = now;
+        play([{ play: 'toot' }]);
+      }
+      return;
+    }
     const [near] = cityOf(city).plan.landmarks.map((landmark) => ({ landmark, far: away(landmark.at, 40 / k) })).sort((a, b) => a.far - b.far);
-    if (!sign && near && near.far < Math.max(24, 44 / k)) show(near.landmark);
+    if (near && near.far < Math.max(24, 44 / k)) {
+      setTap({ ...touched, landmark: near.landmark.id });
+      show(near.landmark);
+      return;
+    }
+    if (now - noticed.current.at < NOTICES || Math.random() > BOTHERS) return;
+    const answers = answersAt(cityOf(city), { x: view.x + (touched.x - shape.width / 2) * k, y: view.y + (touched.y - shape.height / 2) * k }).filter((it) => it !== noticed.current.what);
+    const what = answers[Math.floor(Math.random() * answers.length)] as BurstId;
+    noticed.current = { ...noticed.current, at: now, what };
+    setOff(what, { x: clientX - 14, y: clientY - 10, width: 28, height: 20 });
   };
+
+  const hops = tap?.taxi === 'yours' ? tap.n : 0;
 
   // Before you've picked a way they both look the same, so neither looks picked.
   const others = phase === 'brief' && journey.event ? journey.ways.slice(1).map((way) => way.route) : [];
@@ -143,7 +203,7 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
   const rages = raging && measured && !tight && !still();
 
   return (
-    <div className="stage" ref={frame} onClick={ask}>
+    <div className="stage" ref={frame} onPointerDown={press} onClick={ask}>
       {measured && (
         <CityMap
           city={city}
@@ -156,8 +216,9 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
           smooth={!riding}
           close={riding || (phase === 'pickup' && view.width === CLOSE_UP) ? { ...view, width: CLOSE_UP } : phase === 'pickup' ? closeUp(here) : undefined}
           routes={routes}
-          over={rages && <RedLight shape={shape} />}
+          shade={rages && <RedLight shape={shape} />}
           along={[...others, route, ...(theirs ? [theirs] : [])]}
+          nudged={tap?.landmark && { id: tap.landmark, n: tap.n }}
         >
           {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
           {phase === 'booking' &&
@@ -177,19 +238,21 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
                   k={k}
                   color={driver(offer.driver).car}
                   chosen={offer.key === selected?.key}
+                  hops={tap?.taxi === offer.key ? tap.n : 0}
                 />
               );
             })}
-          {pickup && ride && <CarMarker city={city} {...pickup} k={k * 1.25} color={driver(ride.driver).car} />}
+          {pickup && ride && <CarMarker city={city} {...pickup} k={k * 1.25} color={driver(ride.driver).car} hops={hops} />}
           {him && (
             <g className="inspector-marker" style={{ transform: `translate(${him.x}px, ${him.y}px) rotate(${him.angle}deg) scale(${k * 1.5})` }}>
               <FromAbove city={city} />
             </g>
           )}
-          {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} />}
+          {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} hops={hops} />}
         </CityMap>
       )}
       {rages && ride && <CutIn id={ride.driver} form={raging} />}
+      {tap && <span key={tap.n} className="tapped" style={{ left: tap.x, top: tap.y }} />}
       {children}
       {sight && !tight && <Sight of={sight} />}
     </div>

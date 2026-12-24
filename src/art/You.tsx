@@ -432,8 +432,8 @@ function lid(x: number, y: number, r: number, share: number, below = false): str
 interface EyeProps {
   r?: number;
   pupil?: number;
-  /** Where they're looking, or `around` to let them wander. */
-  at?: readonly [number, number] | 'around';
+  /** Where they're looking, `around` to let them wander, or `over` the top and down the other side. */
+  at?: readonly [number, number] | 'around' | 'over';
   lids?: Lids;
   /** Degrees. Positive droops at the outside, negative scowls. */
   tilt?: number;
@@ -444,13 +444,13 @@ interface EyeProps {
 }
 
 function OpenEyes({ r = 7.8, pupil = 4.3, at = 'around', lids = [0, 0], tilt = 0, low = 0, shiny, paint }: EyeProps) {
-  const [dx, dy] = at === 'around' ? [0, 0] : at;
+  const [dx, dy] = typeof at === 'string' ? [0, 0] : at;
   return (
     <>
       {EYES.map((x) => (
         <circle key={x} cx={x} cy={LINE} r={r} fill="#fff" strokeWidth={3} />
       ))}
-      <g className={at === 'around' ? 'you-look' : undefined} stroke="none">
+      <g className={at === 'around' ? 'you-look' : at === 'over' ? 'you-roll' : undefined} stroke="none">
         {EYES.map((x) => (
           <g key={x}>
             <circle cx={x + dx} cy={LINE + dy} r={pupil} fill={INK} />
@@ -489,6 +489,7 @@ const MOUTHS = {
   smile: <path d="M50 80q10 9 20 0" />,
   flat: <path d="M51 83h18" />,
   droop: <path d="M51 85q9-6 18 0" />,
+  skew: <path d="M50 85q5-5 10-2t10-3" />,
   pout: <path d="M51 86q10-8 20-2" />,
   wobble: <path d="M47 84q4.3-5 8.6 0t8.6 0 8.6 0" />,
   small: <ellipse cx={60} cy={84} rx={4.5} ry={5.5} fill="#8E2437" strokeWidth={3} />,
@@ -534,7 +535,7 @@ const MOUTHS = {
 } as const;
 
 interface Pose {
-  eyes: Omit<EyeProps, 'paint'> | 'arcs' | 'shut' | 'squeeze' | 'crosses' | 'golden';
+  eyes: Omit<EyeProps, 'paint'> | 'arcs' | 'shut' | 'wink' | 'squeeze' | 'crosses' | 'golden';
   brows: keyof typeof BROWS;
   mouth: keyof typeof MOUTHS;
 }
@@ -555,6 +556,11 @@ const POSES: Record<Expression, Pose> = {
   calm: { eyes: 'shut', brows: 'up', mouth: 'smile' },
   out: { eyes: 'crosses', brows: 'low', mouth: 'dead' },
   golden: { eyes: 'golden', brows: 'angry', mouth: 'grin' },
+  look: { eyes: { r: 8.6, pupil: 4.6, at: [0, 0] }, brows: 'up', mouth: 'smile' },
+  blink: { eyes: 'shut', brows: 'rest', mouth: 'smile' },
+  wink: { eyes: 'wink', brows: 'one', mouth: 'smile' },
+  huh: { eyes: { r: 8.4, pupil: 3.8, at: [2.6, -2.6], lids: [0.22, 0] }, brows: 'one', mouth: 'skew' },
+  rolls: { eyes: { r: 8.8, pupil: 4, at: 'over' }, brows: 'up', mouth: 'pout' },
 };
 
 /** How far a tired eyelid comes down. By the end the two of them have stopped agreeing. */
@@ -571,6 +577,14 @@ function Eyes({ pose, paint }: { pose: Pose; paint: Paint }) {
       return <path d="M39 65q8.5-13 17 0M64 65q8.5-13 17 0" strokeWidth={4} />;
     case 'shut':
       return <path d="M39 61q8.5 8 17 0M64 61q8.5 8 17 0" strokeWidth={4} />;
+    case 'wink':
+      return (
+        <>
+          <path d="M39 65q8.5-11 17 0" strokeWidth={4} />
+          <circle cx={EYES[1]} cy={LINE} r={8.4} fill="#fff" strokeWidth={3} />
+          <circle cx={EYES[1] - 0.8} cy={LINE} r={4.5} fill={INK} stroke="none" />
+        </>
+      );
     case 'squeeze':
       return <path d="M40 55l14 7-14 7M80 55l-14 7 14 7" strokeWidth={4} />;
     case 'crosses':
@@ -734,10 +748,10 @@ export const YourFace = memo(function YourFace({ you, wear = 0, sweat = 0, face 
   const { back, front, loose, hidesEars, big } = HAIR[you.hair];
   const covers = you.beard === 'beard' || you.beard === 'wizard' || you.beard === 'goatee';
   const pose = { ...POSES[face] };
-  const resting = face === 'fine' || face === 'tense';
-  if (face === 'fine') {
+  const resting = face === 'fine' || face === 'tense' || face === 'look';
+  if (face === 'fine' || face === 'look' || face === 'blink') {
     pose.mouth = RESTING[wear] ?? 'smile';
-    if (wear > 2) pose.brows = 'low';
+    if (wear > 2 && face !== 'look') pose.brows = 'low';
   }
   if (resting && typeof pose.eyes === 'object') pose.eyes = { ...pose.eyes, lids: TIRED[wear], tilt: wear * 3 };
 

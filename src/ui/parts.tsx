@@ -17,6 +17,7 @@ import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, CityId, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { money, time } from './format.ts';
+import { type Poked, usePoke } from './poke.ts';
 import { game, useStore } from './store.ts';
 
 /** Shared pieces of the app. */
@@ -208,14 +209,27 @@ const TIRED = ['fresh', 'ruffled', 'tired', 'worn out', 'finished'];
 const WARM = ['', ' and warm', ' and sweaty', ' and drenched'];
 
 /** The player's photo, as the day has left them. */
-export function YourPhoto({ run, crop }: { run: Run; crop?: 'face' }) {
+export function YourPhoto({ run, crop, poked }: { run: Run; crop?: 'face'; poked?: Poked | null }) {
   const { you } = useStore().save;
-  const { wear, sweat, face } = feelingOf(run);
+  const { wear, sweat, face: own } = feelingOf(run);
+  const face = poked?.held ? poked.face : own;
+  const how = !poked ? '' : poked.held ? `poked-${poked.move}` : 'poked-over';
   return (
-    // A new key for a new expression, so that it jumps.
-    <span key={face} className={`photo photo-${face} heat-${sweat}`} role="img" aria-label={`You look ${TIRED[wear]}${WARM[sweat]}`}>
+    // A new key for a new expression, so that it jumps. It doesn't when they've only gone back to the one they had.
+    <span key={poked ? poked.n : face} className={`photo photo-${face} heat-${sweat} ${how}`} role="img" aria-label={`You look ${TIRED[wear]}${WARM[sweat]}`}>
       <YourFace you={you ?? SOMEBODY} crop={crop} wear={wear} sweat={sweat} face={face} />
     </span>
+  );
+}
+
+/** You, at the top of the screen, over the day so far. Poking you is only for fun. */
+function Me({ run }: { run: Run }) {
+  const [poked, poke] = usePoke(feelingOf(run).face);
+  return (
+    <button type="button" className="me" onClick={poke}>
+      <YourPhoto run={run} crop="face" poked={poked} />
+      <Pips run={run} />
+    </button>
   );
 }
 
@@ -262,10 +276,7 @@ export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
         {stopped && <Icon name="pause" size={13} />}
         {time(run.clock)}
       </span>
-      <div className="me">
-        <YourPhoto run={run} crop="face" />
-        <Pips run={run} />
-      </div>
+      <Me run={run} />
       <Purse run={run} className="pill pill-money" />
       <SoundButton />
     </header>

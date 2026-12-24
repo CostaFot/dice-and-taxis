@@ -247,6 +247,24 @@ sweat, like the portrait in Doom's status bar.
 - **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin,
   freckles and hair colour don't, and the headscarf and the turban get kind ones.
 
+## Tapping you, and tapping the map
+
+Issue 16, from Costa's brother, who'd watched people tap both and get nothing back. Tap the portrait and you
+react. Tap the map and the city does.
+
+- **It's all for show.** No rule knows it happened. It can't change the route, the time, the money or the dice,
+  and it isn't kept with the day.
+- **Your face goes by how it's going.** Pleased after a good stop, jumpy at a bad moment, short with you when
+  you're late. The first poke's a blink or a glance, the next few are a raised eyebrow or rolled eyes, and from
+  the fourth in a row you've had enough. It's never the same face twice running, and `poke.ts` has all of them.
+- **You never say anything.** About one poke in three gets a grunt, a sigh or a laugh, and there's only ever one at a time.
+- **News comes first.** If your face changes for a real reason in the middle of it, that's the one you see.
+- **Every tap on the map gets a ring where the finger was.** Most of the time something small happens there
+  too, and what depends on the ground: a duck in the river, leaves in the park, somebody walking past who jumps.
+  Nothing that looks like one of the city's conditions, and nothing that looks like money, or it'd mean something.
+- **Landmarks bounce and the taxi hops and toots.** A sign still opens its card and a landmark still says its line.
+- **A drag isn't a tap,** and a new tap takes over from the last one, so nothing queues up.
+
 ## What flies about
 
 Asked for by Costa's brother on 23 December 2026, with the chest in Vampire Survivors as the
