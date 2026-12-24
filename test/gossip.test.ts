@@ -48,7 +48,7 @@ describe('what the drivers say about each other', () => {
       expect(plain(line), line.id).toMatch(/^[“‘A-Z].*[.?!’”]$/);
       expect(plain(line), line.id).not.toMatch(/ {2}|["']| [.,?!]|undefined/);
     }
-    expect(plain(gossipBy('norman-picketts') as Gossip)).toBe('Doris Pickett and Kev Pickett. One surname. Lazy.');
+    expect(plain(gossipBy('norman-picketts') as Gossip)).toBe('Lazy spies, sharing a surname: Doris Pickett and Kev Pickett.');
     expect(plain(gossipBy('dunmores-tiny') as Gossip)).toBe('“Tiny gave us a push once.” “We were parked, Keith.”');
   });
 
