@@ -51,7 +51,7 @@ const PHONES = [
 const THREE = [PHONES[0], PHONES[2], PHONES[3]];
 
 /** Something in each city that you can go through or round, on the first journey of the day. */
-const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons', future: 'parkingRevolt', fantasy: 'dragon' };
+const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons', future: 'parkingRevolt', fantasy: 'dragon', eldritch: 'roofCount' };
 
 /** Runs in the page. */
 function look(): string[] {
@@ -778,7 +778,7 @@ async function where(page: Page): Promise<void> {
 }
 
 /** Somebody who's seen it all, so that most days are ordinary. */
-const VETERAN: Partial<Save> = { best: 1e9, editions: { normal: 1, future: 1, fantasy: 1 } };
+const VETERAN: Partial<Save> = { best: 1e9, editions: Object.fromEntries(OPEN.map((city) => [city, 1])) };
 
 /** From the last receipt to whatever's printed about the day, which has to be this. */
 async function printed(page: Page, run: Run, save: Partial<Save>, paper: string): Promise<void> {

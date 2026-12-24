@@ -262,7 +262,7 @@ export function highTide(city: City, trouble: Trouble): Happening {
 /** The other half of the street's up there. They've dropped something. */
 export function refolded(city: City, { site, shut, slow }: Trouble): Happening {
   const traffic = jam(city, slow, 'car', CARS, 60);
-  const upstairs = spread([...kerbs(city, shut, 24, 26), ...kerbs(city, slow, 64, 32)], 36);
+  const upstairs = spread([...kerbs(city, shut, 24, 26), ...kerbs(city, slow, 64, 32)], 54);
   const lost = spread(kerbs(city, slow, 34, 16), 44);
   const middle = point(site.at);
   const hats: Bit[] = [];
@@ -331,6 +331,9 @@ export function returnsDay(city: City, { site, slow }: Trouble): Happening {
     },
   };
 }
+
+/** Lumps of one, as shares of whatever's going into it: where they are, and how big. */
+const CLOUD = [[-0.62, 0.12, 0.4], [0.62, 0.14, 0.38], [-0.24, -0.26, 0.5], [0.32, -0.2, 0.46], [0, 0.22, 0.46]] as const;
 
 /** It isn't all here yet. */
 export function longThing(city: City, { site, slow }: Trouble): Happening {
@@ -402,7 +405,16 @@ export function longThing(city: City, { site, slow }: Trouble): Happening {
       // The rest of it's round the corner, both ways.
       for (const [i, share] of [-1, 1].entries()) {
         const at = along(scene, share);
-        for (let n = 0; n < 7; n++) put(scene, 'puff', n % 3 ? 'cream' : 'steel', at.x + (lot(n + i * 5) - 0.5) * thick * 1.7, at.y + (lot(n * 3 + i) - 0.5) * thick * 1.4, thick * (0.52 + 0.1 * Math.sin(now * 3 + n * 2)));
+        // One cloud, with one edge round all of it.
+        const lumps = CLOUD.map(([x, y, r], n) => [at.x + x * thick * (i ? 1 : -1), at.y + y * thick, r * thick * (1 + 0.05 * Math.sin(now * 2 + n * 2))] as const);
+        for (const [paint, more] of [['outline', 2.4], ['cream', 0]] as const) {
+          context.fillStyle = color(paint);
+          for (const [x, y, r] of lumps) {
+            context.beginPath();
+            context.arc(x, y, r + more, 0, Math.PI * 2);
+            context.fill();
+          }
+        }
       }
       const somewhere = onMap(scene, along(scene, Math.sin(now) * 0.7));
       for (due += since * 1.3; due > 1; due--) {
