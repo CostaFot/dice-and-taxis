@@ -78,13 +78,28 @@ function Track({ roll, shown, extreme, live }: TrackProps) {
   );
 }
 
+/** What could happen to the clock, or to the purse. If that's a gain or a loss, it goes from the best of it to the worst. */
+function Swing({ minutes, money: florins = [0, 0] }: { minutes?: Range; money?: Range }) {
+  const [least, most] = minutes ?? florins;
+  if (least === 0 && most === 0) return null;
+  const say = (amount: number | Range) => (minutes ? <Change minutes={amount} /> : <Change money={amount} />);
+  if (least >= 0 || most <= 0) return say([least, most]);
+  return (
+    <span>
+      {say(minutes ? least : most)} to {say(minutes ? most : least)}
+    </span>
+  );
+}
+
 /** What comes of something, in the same order every time: the clock, the purse, then whether you're still in the car. */
 function What({ is: { minutes, money: change, onFoot } }: { is: Stake }) {
-  const changes = [
-    ...split(minutes).map((range) => <Change key={`min ${range}`} minutes={range} />),
-    ...split(change).map((range) => <Change key={`ƒ ${range}`} money={range} />),
-  ];
-  if (onFoot === 'never') return changes.length > 0 ? changes : 'No harm done';
+  const changes = [...minutes, ...change].some((amount) => amount !== 0) && (
+    <>
+      <Swing minutes={minutes} />
+      <Swing money={change} />
+    </>
+  );
+  if (onFoot === 'never') return changes || 'No harm done';
   return (
     <>
       {onFoot === 'maybe' && changes}
@@ -92,10 +107,6 @@ function What({ is: { minutes, money: change, onFoot } }: { is: Stake }) {
     </>
   );
 }
-
-/** A range that goes from losing to gaining is two things to say, and one that's always nothing is none. */
-const split = ([least, most]: Range): Range[] =>
-  least < 0 && most > 0 ? [[least, 0], [0, most]] : least === 0 && most === 0 ? [] : [[least, most]];
 
 const HOPE: readonly Option[] = [{ label: 'Hope for the best' }];
 const LEAVE_IT: readonly Option[] = [{ label: 'Leave it to {driver}' }];
