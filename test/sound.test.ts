@@ -253,7 +253,7 @@ describe('sounds', () => {
       const slips = [...facts, ...(talent ? [talent] : [])].map(({ says }) => says);
       const asked = (POWERS[d.id]?.moves ?? []).flatMap((id) => [MOVES[id].says, ...(MOVES[id].surprises ?? []).map(({ says }) => says)]);
       const farewell = d.farewell ? [d.farewell] : [];
-      for (const line of [d.quote, d.cancelReason, ...farewell, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says), ...slips, ...asked]) {
+      for (const line of [d.quote, d.cancelReason, ...farewell, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says), ...Object.values(d.saysAt ?? {}), ...slips, ...asked]) {
         expect(phones(line).length, line).toBeGreaterThan(1);
       }
     }
