@@ -374,7 +374,7 @@ export const FUTURE_CAST: About = {
 export const FUTURE_EXCUSES: Covers = {
   'Taxi goes soggy': [
     ['Taxi completes its transition to liquid', '{news}. It is now our most flexible vehicle.'],
-    ['it got wet. that’s the official story', '“{news}.” Half this city’s made of cardboard. He’s just the only one who [admits] it.'],
+    ['the taxi got wet. that’s the official story', '“{news}.” Half this city’s made of cardboard. He’s just the only one who [admits] it.'],
   ],
   'Family matter resolved': [
     ['Personal matter reaches a conclusion', '{news}. We asked how, and have been asked not to.'],
@@ -410,7 +410,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Retired champion finds better corner': [
     ['Corner market grows more competitive', '{news}. Existing corners are being offered support.'],
-    ['he turned off. nobody saw him turn back', '“{news}.” I looked it up. There’s nothing on the map there. There’s just a [corner].'],
+    ['the champion turned off. he hasn’t turned back', '“{news}.” I looked it up. There’s nothing on the map there. There’s just a [corner].'],
   ],
   'Driver still considering it': [
     ['Decision enters extended thinking period', '{news}. Rushing is how other cities get things done.'],
@@ -426,7 +426,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Woman followed by own car': [
     ['Vehicle loyalty reaches new levels', '{news}. It has not left her side since she bought it.'],
-    ['it was her own car. clever', '“{news}.” Best place there is to hide a tail. In the car they’re already [driving].'],
+    ['she was followed by her own car. clever', '“{news}.” Best place there is to hide a tail. In the car they’re already [driving].'],
   ],
   'Hearse passed by bus': [
     ['Bus confirmed as the faster service', '{news}. It is survived by two more, directly behind it.'],
@@ -434,7 +434,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Taxi waits for permission to land': [
     ['Arrival on hold, pending approval', '{news}. The request has gone to a tower that we have yet to build.'],
-    ['he’s circling. so what’s in the middle?', '“{news}.” Nobody goes round and round [nothing].'],
+    ['that taxi’s circling. so what’s in the middle?', '“{news}.” Nobody goes round and round [nothing].'],
   ],
   'Man oversleeps, still at it': [
     ['Rest targets exceeded, and still counting', '{news}. Nobody wants to wake him while the figures are this good.'],
@@ -442,7 +442,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Examiner fails self': [
     ['Self-assessment produces clear result', '{news}. We thank her for her honesty, which has also been marked.'],
-    ['they got to the examiner', '“{news}.” She was the last one checking. So who’s marking [them]?'],
+    ['the examiner failed the examiner', '“{news}.” She was the last one checking. So who’s marking [them]?'],
   ],
   'Sunset delays taxi': [
     ['Sunset beats taxi on customer appeal', '{news}. It ran on time, and nobody had to book it.'],
@@ -450,7 +450,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Taxi finishes ride without passenger': [
     ['Journey time cut by removing passenger', '{news}. Boarding had long been our slowest process.'],
-    ['it says somebody got out at the other end', '“{news}.” They never got in. So who [got out]?'],
+    ['the taxi says thanks for riding. nobody rode', '“{news}.” They never got in. So who [got out]?'],
   ],
   'Duchess busy slaying, back by tea': [
     ['Slaying to be completed by close of business', '{news}. The creature’s position will be advertised on Monday.'],
@@ -462,11 +462,11 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Taxi cancelled before it was booked': [
     ['Cancellation now available before booking', '{news}. It saves the passenger the trouble of wanting a taxi.'],
-    ['they know what we’ll do next', '“{news}.” I was going to write about this tomorrow. Somebody already [had].'],
+    ['cancelled before it was booked. so they know', '“{news}.” I was going to write about this tomorrow. Somebody already [had].'],
   ],
   'Champion refuses to leave podium': [
     ['Champion commits to podium long term', '{news}. First place is now also his address.'],
-    ['he won’t come down. what can he see?', '“{news}.” Three steps up, and he won’t come back. Somebody get me a [ladder].'],
+    ['the champion won’t come down. what can he see?', '“{news}.” Three steps up, and he won’t come back. Somebody get me a [ladder].'],
   ],
   'Taxi waits nearly a second': [
     ['Waiting time cut to under a second', '{news}. All of it was the driver’s.'],
@@ -490,7 +490,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Man shouts on cliff until teatime': [
     ['Outdoor shouting sees strong returns', '{news}. Most of it came back within seconds.'],
-    ['why’s he only allowed to shout out there?', '“{news}.” He knows something. He’s told the [sea]. The sea won’t talk to me.'],
+    ['he shouts at the sea. nobody says what', '“{news}.” He knows something. He’s told the [sea]. The sea won’t talk to me.'],
   ],
   'Something comes to collect taxi': [
     ['Taxi collected, by something', '{news}. This is not one of our services.'],
@@ -498,7 +498,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Ancient entity naps in sunbeam': [
     ['Ancient being switches to solar', '{news}. It runs very quietly, and on one side.'],
-    ['it’s asleep. good. leave it', '“{news}.” I’ve read what it does when it’s [up].'],
+    ['the ancient thing’s asleep. good. leave it', '“{news}.” I’ve read what it does when it’s [up].'],
   ],
   'Taxi finds one bolt too many': [
     ['Taxi reports a surplus of bolts', '{news}. Other taxis have only ever had the opposite problem.'],
@@ -534,6 +534,6 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Accident fails to have happened': [
     ['Accident relocated to an earlier market', '{news}. The year 1642 has been thanked for its flexibility.'],
-    ['look it up. sixteen forty-two', '“{news}.” There’s a page where a man’s hit by something. They’ve drawn it. It’s got a [meter].'],
+    ['a taxi hit somebody in 1642. look it up', '“{news}.” There’s a page where a man’s hit by something. They’ve drawn it. It’s got a [meter].'],
   ],
 };
