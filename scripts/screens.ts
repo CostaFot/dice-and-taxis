@@ -37,6 +37,9 @@ const PHONES = [
 /** Enough of them for anything that takes a while. */
 const THREE = [PHONES[0], PHONES[2], PHONES[3]];
 
+/** Something in each city that you can go through or round. */
+const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons' };
+
 /** Runs in the page. */
 function look(): string[] {
   const found: string[] = [];
@@ -251,14 +254,24 @@ async function choices(page: Page): Promise<void> {
     }
   }
 
-  const crossroads = fork();
   const words = ({ title, blurb }: (typeof APPOINTMENTS)[number]) => title.length + blurb.length;
-  crossroads.journey.appointment = APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id;
+  const crossroads = CONDITION_LIST.filter(({ ways }) => ways).map(({ id, city }) => {
+    const run = fork(1, CROSSROADS[city]);
+    // Some of them hardly ever ask on the first journey of a day, so they all borrow a crossroads that does.
+    run.conditions = run.conditions.map((item) => ({ ...item, id }));
+    Object.assign(run.journey, { event: id, appointment: APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id });
+    for (const way of run.journey.ways) way.meets = way.meets.map(() => id);
+    return { id, run };
+  });
   for (const [width, height] of PHONES) {
     await page.size(width, height);
-    for (const index of [1, 4]) {
-      await open(page, { ...crossroads, index });
-      await check(page, `${width}×${height}, which way`);
+    for (const { id, run } of crossroads) {
+      for (const index of [1, 4]) {
+        await open(page, { ...run, index });
+        const where = `${width}×${height}, which way with ${id}`;
+        await check(page, where);
+        if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
+      }
     }
   }
 }

@@ -134,7 +134,7 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     headline: 'The road has developed a basement.',
     news: 'Road develops basement',
     effects: [
-      { good: false, text: '{Place} takes half as long again, one car at a time.' },
+      { good: false, text: '{Place} takes half as long again.' },
       { good: false, text: 'It’s bad for the car. Take 1 off rolls about engines.' },
       { good: true, text: 'Anyone who’s good with engines adds 2 to every roll there.' },
     ],

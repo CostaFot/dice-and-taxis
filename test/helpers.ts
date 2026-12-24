@@ -1,7 +1,8 @@
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun, type StartOptions } from '../src/game/run.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import type { DriverId, Encounter, Outcome, Run } from '../src/game/types.ts';
+import { CONDITIONS } from '../src/content/conditions.ts';
+import type { ConditionId, DriverId, Encounter, Outcome, Run } from '../src/game/types.ts';
 
 /** Every way an encounter can go. */
 export const outcomesOf = (item: Encounter): Outcome[] => [
@@ -45,13 +46,14 @@ export function riding(driver: DriverId, options: Partial<StartOptions> = {}): R
   return run;
 }
 
-/** The nth day that begins with a real choice of way. */
-export function fork(nth = 1): Run {
+/** The nth day that begins with a real choice of way, because of this. */
+export function fork(nth = 1, because: ConditionId = 'pigeons'): Run {
   let found = 0;
-  for (let seed = 1; ; seed++) {
-    const run = newRun({ seed, conditions: ['pigeons'], firstDay: false });
+  for (let seed = 1; seed < 1000; seed++) {
+    const run = newRun({ seed, city: CONDITIONS[because].city, conditions: [because], firstDay: false });
     if (run.journey.event && ++found === nth) return run;
   }
+  throw new Error(`No choice of way because of ${because}`);
 }
 
 /** Starts one particular encounter now. */

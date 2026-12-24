@@ -637,9 +637,10 @@ strong {
   max-height: calc(100% - clamp(140px, 24cqh, 210px));
 }
 
-/* Two ways take up more room than one button, and nobody should have to scroll to find out what they're choosing. */
+/* Two ways take up more room than one button, and nobody should have to scroll to find out what they're choosing.
+   On the shortest phones that's all the room there is, so the map goes. */
 .sheet-brief:has(.which-way) {
-  max-height: calc(100% - 44px - clamp(64px, 12cqh, 130px));
+  max-height: calc(100% - 44px - clamp(0px, 200cqh - 1110px, clamp(56px, 9.5cqh, 130px)));
 }
 
 .where {
