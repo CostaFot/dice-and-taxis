@@ -885,4 +885,58 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'shoggoth-norman', category: 'opinion', segments: say`${'norman'} says that the walls have ears. I tell them nice things.` },
     { id: 'shoggoth-pablo-rain', category: 'shared_history', needs: ['risingRain'], segments: say`${'pablo'} said that he needed a lift. The rain gave him one. I’m waving.` },
   ]),
+
+  // They've all been so kind to her. She'd like to thank them, and it might take a while.
+  ...by('tattie', [
+    { id: 'tattie-misty', category: 'shared_history', segments: say`${'misty'} watches all of my streams. She says that it’s for the adverts.` },
+    { id: 'tattie-barry', category: 'opinion', segments: say`${'barry'} always looks at me for ages. I think he likes the jacket.` },
+    { id: 'tattie-doris', category: 'shared_history', segments: say`${'doris'} gave me a wash and put me on the window sill. So thoughtful!` },
+    { id: 'tattie-teddy', category: 'respect', segments: say`${'teddy'} thanked me for thanking him. We were there till it got dark.` },
+    { id: 'tattie-stavros', category: 'personal_revelation', segments: say`${'stavros'} asked me to lunch! I did check which way he meant it.` },
+    { id: 'tattie-lyra', category: 'personal_revelation', segments: say`${'lyra'} says that I’m in C. I’ve never been in anything before!` },
+    { id: 'tattie-influencer', category: 'shared_history', segments: say`${'influencer'} gave me a lot of advice. Chat said to say thank you.` },
+  ]),
+
+  // They don't like her. They sent her a card, but it was probably meant for somebody else.
+  ...by('misty', [
+    { id: 'misty-tattie', category: 'personal_revelation', segments: say`${'tattie'} sent me a heart. I looked at it for an hour. I’m still annoyed.` },
+    { id: 'misty-influencer', category: 'reputation', segments: say`${'influencer'} said that I was amazing. He was talking to a bus stop.` },
+    { id: 'misty-cassandra', category: 'rivalry', segments: say`${'cassandra'} knows what’s going to go wrong. I’d rather find out.` },
+    { id: 'misty-madoria', category: 'opinion', segments: say`${'madoria'} says that she’s fine. I say that I’m not. We’re both fibbing.` },
+    { id: 'misty-teddy', category: 'personal_revelation', segments: say`${'teddy'} asked how I was, and then he listened. I’d only got one thing.` },
+    { id: 'misty-grit', category: 'respect', segments: say`${'grit'} and I had a lovely afternoon. Neither of us enjoyed it.` },
+    { id: 'misty-viola', category: 'shared_history', segments: say`${'viola'} sighed at me. I sighed back. We were there until lunch.` },
+  ]),
+
+  // She doesn't remember faces. She remembers what everybody sounds like, and she thinks they're all lovely.
+  ...by('lyra', [
+    { id: 'lyra-viola', category: 'rivalry', segments: say`${'viola'} is never on the beat. She’s always just next to it, waving.` },
+    { id: 'lyra-handbrake', category: 'respect', segments: say`${'handbrake'} only plays the one note. He’s taken such good care of it.` },
+    { id: 'lyra-kev', category: 'reputation', segments: say`I’ve only ever heard ${'kev'} go past. He starts in A and ends in F.` },
+    { id: 'lyra-voss', category: 'shared_history', segments: say`${'voss'} listened to my heart. She said that it had a lovely chorus.` },
+    { id: 'lyra-misty', category: 'shared_history', segments: say`${'misty'} sighs in a minor key. I’ve written a piano part for it.` },
+    { id: 'lyra-snooze', category: 'opinion', segments: say`${'snooze'} snores in two notes. I’ve been waiting years for the third.` },
+    { id: 'lyra-brenda', category: 'respect', segments: say`${'brenda'} and I walked down a corridor together. It was perfect.` },
+  ]),
+
+  // They've all got parts. None of them has been told.
+  ...by('viola', [
+    { id: 'viola-lyra', category: 'rivalry', segments: say`${'lyra'} counts me in. I come in on six. There’s only four.` },
+    { id: 'viola-miss-behave', category: 'rivalry', segments: say`${'missBehave'} comes back on for the applause. I come back for my coat.` },
+    { id: 'viola-priya', category: 'respect', segments: say`${'priya'} holds the door when I storm out. She’s got it on a list.` },
+    { id: 'viola-alex', category: 'shared_history', segments: say`I told ${'alex'} that I was leaving for ever. They said, ‘Cool.’ I stayed.` },
+    { id: 'viola-tattie', category: 'shared_history', segments: say`I shouted at ${'tattie'}, and she thanked me. I had to go and lie down.` },
+    { id: 'viola-norman', category: 'opinion', segments: say`${'norman'} thinks that he’s being watched. Some people get all the luck.` },
+    { id: 'viola-bernadette', category: 'personal_revelation', segments: say`I confessed to ${'bernadette'}. She said that the middle was a bit long.` },
+  ]),
+
+  // The four newest ones, from people who've been here longer.
+  ...by('barry', [{ id: 'barry-tattie', category: 'respect', segments: say`${'tattie'}’s a friend. I’d never. I’ve thought about it, and I’d never.` }]),
+  ...by('influencer', [{ id: 'influencer-tattie', category: 'rivalry', segments: say`${'tattie'} has more followers than me. Guys. She’s a POTATO.` }]),
+  ...by('madoria', [{ id: 'madoria-misty', category: 'opinion', segments: say`${'misty'} says that it’s all going wrong! It’s fine! Who TOLD her?` }]),
+  ...by('teddy', [{ id: 'teddy-misty', category: 'shared_history', segments: say`${'misty'} says that nobody ever listens. So I fetched us a chair each.` }]),
+  ...by('handbrake', [{ id: 'handbrake-lyra', category: 'opinion', segments: say`${'lyra'} sang over my set, mate. Turns out it’s got a tune in it.` }]),
+  ...by('snooze', [{ id: 'snooze-lyra', category: 'respect', segments: say`${'lyra'} sang me a… it was a… I never did hear the end.` }]),
+  ...by('missBehave', [{ id: 'miss-behave-viola', category: 'rivalry', segments: say`${'viola'} walked out of my show, darling. She wasn’t even in it.` }]),
+  ...by('priya', [{ id: 'priya-viola', category: 'reputation', segments: say`${'viola'} has left twelve shows. I’ve put a better hinge on the door.` }]),
 ];

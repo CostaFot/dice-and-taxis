@@ -1,4 +1,5 @@
 import type { DriverId, Form, FormId, Move, MoveId, Owing, Power } from '../game/types.ts';
+import { ONAIR_FORMS, ONAIR_POWERS } from './cast/onair.ts';
 
 /**
  * Drivers with more to them than their traits: the ones who change, the ones who make deals, and
@@ -166,6 +167,8 @@ const forms: Form[] = [
     does: 'Adds 3 to animals, traffic, engines and finding the way. Takes 2 off conversations.',
     mods: { animal: 3, traffic: 3, mechanical: 3, route: 3, conversation: -2 },
   },
+
+  ...ONAIR_FORMS,
 ];
 
 const ANY_TIME = ['road', 'setup'] as const;
@@ -525,6 +528,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
     moves: ['bun', 'cake'],
     verb: 'Feed it',
   },
+  ...ONAIR_POWERS,
 };
 
 /** Who can be owed. Anything that's still owed at the end of the day comes out of whatever's left. */

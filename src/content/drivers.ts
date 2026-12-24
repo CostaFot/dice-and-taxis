@@ -1,5 +1,6 @@
 import type { Driver, DriverId } from '../game/types.ts';
 import { LEGENDS } from './cast/legends.ts';
+import { ONAIR } from './cast/onair.ts';
 import { he, it, she, they } from './cast/pronouns.ts';
 import { TOWN } from './cast/town.ts';
 import { WONDERS } from './cast/wonders.ts';
@@ -816,6 +817,7 @@ export const DRIVERS: readonly Driver[] = [
   ...TOWN,
   ...LEGENDS,
   ...WONDERS,
+  ...ONAIR,
 ];
 
 const byId = new Map<DriverId, Driver>(DRIVERS.map((driver) => [driver.id, driver]));

@@ -3,6 +3,7 @@ import { driver } from '../content/drivers.ts';
 import type { DriverId, FormId } from '../game/types.ts';
 import { LEGENDS_ART } from './cast/legends.tsx';
 import { TOWN_ART } from './cast/town.tsx';
+import { ONAIR_ART } from './cast/onair.tsx';
 import { ELDRITCH_ART } from './eldritch/cast.tsx';
 import { FANTASY_ART } from './fantasy/cast.tsx';
 import { WONDERS_ART } from './cast/wonders.tsx';
@@ -658,6 +659,7 @@ const DRAWINGS: Record<DriverId, Drawing> = {
   ...ELDRITCH_ART,
   ...TOWN_ART,
   ...LEGENDS_ART,
+  ...ONAIR_ART,
   ...WONDERS_ART,
 };
 

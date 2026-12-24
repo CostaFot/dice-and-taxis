@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { SceneId, You } from '../game/types.ts';
 import { type BackdropId, type Light, TONES } from './backdrops.tsx';
+import { ONAIR_SCENES } from './cast/onair-scenes.tsx';
 import { ELDRITCH_SCENES } from './eldritch/scenes.tsx';
 import { FANTASY_SCENES } from './fantasy/scenes.tsx';
 import { FUTURE_SCENES } from './future/scenes.tsx';
@@ -58,6 +59,7 @@ export const SCENES: Record<SceneId, SceneArt> = {
   ...FANTASY_SCENES,
   ...ELDRITCH_SCENES,
   ...INSPECTOR_SCENES,
+  ...ONAIR_SCENES,
   police: {
     outside: () => (
       <>

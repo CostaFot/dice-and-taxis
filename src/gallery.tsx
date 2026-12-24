@@ -60,6 +60,9 @@ import './styles/paper.css';
 /** Every drawing and every sound on one page, for checking new ones. Only served by `npm run dev`. */
 const query = new URLSearchParams(location.search);
 const only = query.get('only');
+/** `&who=doris,kev` is only those, on any page that goes through the drivers. */
+const who = query.get('who')?.split(',');
+const CAST = DRIVERS.filter(({ id }) => !who || who.includes(id));
 const light = (query.get('light') ?? 'day') as Light;
 /** `rain`, or `market@1` for the second place it can be. */
 const active = (query.get('city')?.split(',') ?? []).map((key) => ({ ...unkey(key), left: 1, since: 0 }));
@@ -70,7 +73,7 @@ const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('sce
 const TITLES: TitleId[] = ['redLight', 'gildedGazette', 'optimisedTimes', 'nullSignal', 'bentQuill', 'royalChronicle', 'drownedHerald', 'rationalObserver'];
 
 /** Scenes that only happen with one driver. */
-const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', crossing: 'madoria', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx', daisies: 'hester', giveWay: 'pouncealot' };
+const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', crossing: 'madoria', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx', daisies: 'hester', giveWay: 'pouncealot', chipVan: 'tattie', greenLights: 'misty' };
 
 /** Where it happens. The ones that can happen anywhere go by `stage`. */
 const cityOfScene = (id: SceneId): CityId => {
@@ -357,7 +360,7 @@ const formsFor = (id: DriverId): FormId[] => {
 function Changes() {
   return (
     <div className="row">
-      {DRIVERS.flatMap(({ id }) =>
+      {CAST.flatMap(({ id }) =>
         formsFor(id).map((form) => (
           <div key={`${id} ${form}`} style={{ width: 268 }}>
             <div className="row big" style={{ gap: 4, flexWrap: 'nowrap' }}>
@@ -381,14 +384,13 @@ function Changes() {
 /** Everything the drivers say about each other, or to the player, as it looks on the way. `?only=gossip&who=doris,kev&size=360x640&light=night`, or `?only=chat`. */
 function Overheard() {
   const width = parseInt(query.get('size') ?? '390', 10);
-  const who = query.get('who')?.split(',');
   const lines =
     only === 'chat'
       ? CHAT.map(({ id, speaker, kind, says }) => ({ id, speaker, kind, says, gossip: undefined }))
       : GOSSIP.map((line) => ({ id: line.id, speaker: line.speaker, kind: line.category, says: plain(line), gossip: line.id }));
   return (
     <div className="row">
-      {DRIVERS.filter(({ id }) => !who || who.includes(id)).map((d) => (
+      {CAST.map((d) => (
         <div key={d.id} className={`app app-${light}`} style={{ flexShrink: 0, width, height: 'auto' }}>
           <section className="sheet" style={{ gap: 10, maxHeight: 'none' }}>
             {lines.filter(({ speaker }) => speaker === d.id).map(({ id, kind, says, gossip }) => (
@@ -455,7 +457,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
       {(!only || only === 'portraits') && (
         <>
           <div className="row big">
-            {DRIVERS.map((d) => (
+            {CAST.map((d) => (
               <div key={d.id}>
                 <div style={{ display: 'flex', gap: 4 }}>
                   <Portrait id={d.id} />
@@ -467,7 +469,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
             ))}
           </div>
           <div className="row small" style={{ marginTop: 16 }}>
-            {DRIVERS.map((d) => (
+            {CAST.map((d) => (
               <Portrait key={d.id} id={d.id} />
             ))}
           </div>
@@ -509,10 +511,10 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
       {(!only || only === 'scenes') && (
         <div className="row">
           {scenes.map((id, i) => {
-            const who = STARS[id] ?? (DRIVERS[i % DRIVERS.length]?.id as DriverId);
+            const star = STARS[id] ?? (DRIVERS[i % DRIVERS.length]?.id as DriverId);
             return (
               <div key={id} style={{ width: 360 }}>
-                <Windscreen scene={id} city={cityOfScene(id)} id={who} mood="calm" light={light} conditions={conditions} meter="ƒ35" roll={null} rolling={false} you={SOMEBODY} />
+                <Windscreen scene={id} city={cityOfScene(id)} id={star} mood="calm" light={light} conditions={conditions} meter="ƒ35" roll={null} rolling={false} you={SOMEBODY} />
                 {id}
               </div>
             );

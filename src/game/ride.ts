@@ -9,7 +9,7 @@ import { chat, chatAfter } from './chat.ts';
 import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { gossip } from './gossip.ts';
 import { refundOf, toFive } from './money.ts';
-import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, takeStock, useMove } from './powers.ts';
+import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
 import { cityFor, facing, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
@@ -720,7 +720,9 @@ export function closeEncounter(run: Run): void {
   if (active.roll) ride.rolls += 1;
   if (active.because && TRAITS[active.because].saves) ride.saved = true;
   else if (active.went === 'disaster' && !active.good) ride.disasters += 1;
+  const before = stateOf(run, ride);
   changing(run, ride, () => takeStock(run, ride));
+  const now = stateOf(run, ride);
 
   run.highlights.push({
     driver: d.id,
@@ -744,6 +746,8 @@ export function closeEncounter(run: Run): void {
   }
   ride.mood = active.good ? 'good' : 'bad';
   ride.says = pick(run, active.good ? d.good : d.bad);
-  chatAfter(run, ride, active);
+  // Something that's just happened to them comes before anything they'd have had to say about the player.
+  if (now?.says && now !== before) ride.says = now.says;
+  else chatAfter(run, ride, active);
   run.phase = 'ride';
 }

@@ -896,4 +896,67 @@ export const CHAT: readonly Chat[] = [
     onTheWay('late', 'Late is when the good bits are gone! DRIVE!', { when: ['late'] }),
     justThem('hat', 'Dollop had a nap in a hat! It wasn’t a hat! It was soup!'),
   ]),
+
+  // You're a guest, and everybody's so pleased. She's talking to about ninety people, and none of them feel left out.
+  ...by('tattie', [
+    toYou('wave', 'Chat’s waving at you! Just wave anywhere. They’re not fussy.'),
+    toYou('potato', 'Go on, you can ask. Yes, I’m a potato. See? That’s that done.'),
+    toYou('thank-you', 'I’m going to thank you by name. Don’t tell me what it is. I’ll guess.'),
+    toYou('again', 'You came back! Chat’s made you a card. It just says ‘card’.', { when: ['again'] }),
+    picked('brave', 'Ooh, that was brave! Chat’s stopped typing. They never stop typing.', { chose: 'risked' }),
+    picked('stairs', 'Don’t you worry. I fell down some stairs once, and I liked it.', { chose: 'risked', went: 'bad' }),
+    picked('hot', 'Very sensible. That’s how I am about anything with a lid.', { chose: 'safe' }),
+    picked('paid', 'You paid! That’s a donation! Thank you so much for your support!', { chose: 'paid' }),
+    onTheWay('rain', 'Rain! Don’t worry about me. It gets the mud off.', { needs: ['rain', 'paidRain'] }),
+    onTheWay('early', 'We’re early! I’ve got time to thank everybody again.', { when: ['early'] }),
+    onTheWay('late', 'We’re late, but nobody’s stopped watching. That means that it’s good.', { when: ['late'] }),
+    justThem('eyes', 'I’ve got six eyes, and two of them can see. The others just like it.'),
+  ]),
+
+  // Don't look. Were you looking? She'd like it to go wrong, so that she's got something to tell people.
+  ...by('misty', [
+    toYou('look', 'Don’t look at me. You weren’t? You could look a bit.'),
+    toYou('hopeful', 'You look hopeful. It’ll clear up by the afternoon.'),
+    toYou('again', 'You came back. I’d said that you wouldn’t, and now I look silly.', { when: ['again'] }),
+    toYou('let-down', 'Somebody left you behind? How awful. Tell me all of it, slowly.', { when: ['letDown'] }),
+    picked('both', 'You could’ve done the other thing. It’d have gone wrong as well.', { chose: 'risked' }),
+    picked('worked', 'It worked. I’d already done the face, and now I can’t use it.', { chose: 'risked', went: 'good' }),
+    picked('not-saying', 'I’m not going to say it. I’m going to look out of the window at it.', { chose: 'risked', went: 'bad' }),
+    picked('careful', 'You were careful. People are always careful just before.', { chose: 'safe' }),
+    picked('paid', 'You paid to make it go away. I tried that. It sent me a receipt.', { chose: 'paid' }),
+    onTheWay('rain', 'It’s raining. I’m not going to say anything. I’m just going to point.', { needs: ['rain', 'paidRain'] }),
+    onTheWay('early', 'We’re early. That’s just more time for something to happen in.', { when: ['early'] }),
+    onTheWay('late', 'We’re late. I knew this morning. I didn’t want to spoil it.', { when: ['late'] }),
+    justThem('fine', 'I’m fine. You didn’t ask. Nobody asked. I’m only saying that I’m fine.'),
+  ]),
+
+  // Everything's got a note, and so have you. She's never once said that anybody was out of tune.
+  ...by('lyra', [
+    toYou('belt', 'Your seat belt clicked exactly on the beat. We’re going to get on.'),
+    toYou('hum', 'You were humming, and then you stopped. I’ll wait.'),
+    toYou('again', 'It’s you! I’d know that way of shutting a door anywhere.', { when: ['again'] }),
+    picked('early', 'You came in early, and you meant it. That’s called a style.', { chose: 'risked' }),
+    picked('drums', 'Every song’s got a bit where the drums fall over. That was it.', { chose: 'risked', went: 'bad' }),
+    picked('gap', 'You left a gap. People forget that the gaps are music as well.', { chose: 'safe' }),
+    picked('coins', 'Did you hear those coins? You paid them in G.', { chose: 'paid' }),
+    onTheWay('rain', 'Listen. That’s a million drummers, and nobody’s counting them in.', { needs: ['rain', 'paidRain'] }),
+    onTheWay('late', 'We’re late. I’ll take the next bit a little faster. Breathe in.', { when: ['late'] }),
+    onTheWay('night', 'I’m brighter at night. If you’d like to sleep, there’s a tea towel.', { when: ['night'] }),
+    justThem('flicker', 'If I flicker, tap the glovebox. Gently, please. That’s my house.'),
+  ]),
+
+  // You're the audience, or the understudy, or the villain. She'll let you know, and then she'll change it.
+  ...by('viola', [
+    toYou('clap', 'Don’t clap yet. You’ll know when. I’ll look at you.'),
+    toYou('critic', 'You’re very quiet. Are you a critic? Don’t tell me. Are you?'),
+    toYou('again', 'You came back for the second half! Nobody’s ever done that.', { when: ['again'] }),
+    picked('unnecessary', 'That was completely unnecessary. I wish I’d thought of it.', { chose: 'risked' }),
+    picked('slower', 'That went wrong beautifully. Could you do it again, but slower?', { chose: 'risked', went: 'bad' }),
+    picked('quiet', 'You did the quiet one. I’d have walked out, but I’m driving.', { chose: 'safe' }),
+    picked('paid', 'You paid them? I’d have wept. It’s cheaper, and they remember you.', { chose: 'paid' }),
+    picked('shouted', 'You shouted! I’ve got goose bumps. Next time, use your arms.', { chose: 'shouted' }),
+    onTheWay('last', 'It’s the last ride of the day. I’ve been saving a cry for it.', { when: ['last'] }),
+    onTheWay('late', 'We’re late. Good. Nobody’s ever wept because somebody was on time.', { when: ['late'] }),
+    justThem('door', 'I’ve slammed every door in this car. I’m working up to the boot.'),
+  ]),
 ];

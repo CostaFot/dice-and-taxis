@@ -284,6 +284,10 @@ export type DriverId =
   | 'pouncealot'
   | 'evelyn'
   | 'shoggoth'
+  | 'tattie'
+  | 'misty'
+  | 'lyra'
+  | 'viola'
   | 'cardboard'
   | 'vito'
   | 'stavros'
@@ -472,7 +476,19 @@ export type TraitId =
   | 'tidal'
   | 'theOtherOne'
   | 'literal'
-  | 'bigHug';
+  | 'bigHug'
+  | 'feelGood'
+  | 'thankYous'
+  | 'goesWithAnything'
+  | 'sympathyVote'
+  | 'expectsTheWorst'
+  | 'toldYouSo'
+  | 'goodEar'
+  | 'perfectionist'
+  | 'straightThrough'
+  | 'keyChange'
+  | 'makesAScene'
+  | 'understudy';
 
 /** What can be true when the dice go, for anyone who drives differently because of it. */
 /** `happening` is anything going on around the car, `event` is when that's what they've run into, and `chased` is when it's the inspector. */
@@ -603,7 +619,11 @@ export type FormId =
   | 'starving'
   | 'lowWater'
   | 'halfTide'
-  | 'highWater';
+  | 'highWater'
+  | 'onAir'
+  | 'goalReached'
+  | 'overcast'
+  | 'sunnySpell';
 
 export interface Form extends Effects {
   id: FormId;
@@ -614,6 +634,10 @@ export interface Form extends Effects {
   trait: TraitId;
   /** Added to the meter at every stop while they're in it. */
   meter?: number;
+  /** It all goes on one roll: the next one they're in it for empties the meter, however it lands. */
+  spends?: true;
+  /** What they say when a stop turns them into it, in place of what they'd usually say. */
+  says?: string;
   /** The whole car can feel it. */
   shakes?: boolean;
   /**
@@ -626,7 +650,7 @@ export interface Form extends Effects {
 }
 
 /** What a meter's remembered by, once somebody's been told how it works. */
-export type MeterId = 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger' | 'tide';
+export type MeterId = 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger' | 'tide' | 'donations' | 'sympathy';
 
 /** Something about a driver that goes up and down, in plain sight. */
 export interface Meter {
@@ -977,7 +1001,9 @@ export type SceneId =
   | 'curtainPerson'
   | 'endlessStairs'
   | 'changeForm'
-  | 'noStopping';
+  | 'noStopping'
+  | 'chipVan'
+  | 'greenLights';
 
 /** The same encounter, told differently because of what's going on in the city, or which city it is. */
 export interface Variant {

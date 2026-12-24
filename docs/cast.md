@@ -50,6 +50,12 @@ them enough. `gossip.ts` is what the drivers think of each other, and `chat.ts` 
 | Kev and Roland Rocket | Kev would like his nan to hear about it. Roland would like everybody to |
 | DJ Handbrake, Carrie Mehome and Roland Rocket | Handbrake hopes there's a crowd. Carrie Mehome knows there is. Roland can hear one |
 | Gloria and The Influencer | She's pointing it at somebody else |
+| The Influencer, Tattie Jackett and Misty Overcast | He'd like you to look at him. Tattie's looking at you. Misty would like you to have noticed that nobody's looking |
+| Misty Overcast and Clementine Wishwell | Clementine's frightened, and says that she's fine. Misty's fine, and says that she isn't |
+| Misty Overcast and Auntie Cassandra | Cassandra knows what they're up to. Misty only knows that it'll rain |
+| Carrie Mehome and Viola Tantrum | Carrie Mehome comes back on for the applause. Viola comes back for her coat |
+| Alex and Viola Tantrum | Alex feels it and hides it. Viola's never hidden anything, and she isn't sure that she feels it |
+| Lyra Limelight and Viola Tantrum | Lyra waits for the beat. The beat waits for Viola |
 | Ms Tanaka and Brenda Stopwatch | Ms Tanaka expects you to keep to time. Brenda expects time to keep to her |
 | Stavros and Gary Two Phones | Everybody Stavros knows is pleased to see him. Everybody Gary knows says they've never met |
 | Ms Tanaka and The Examiner | Ms Tanaka minds what time it is. The Examiner minds how you're sitting |
@@ -161,6 +167,12 @@ than starting a new one.
 | The park | Steve followed Old Man Flashstep round it, or it was the other way about | Both of them |
 | The video | The Influencer filmed Kev. It's one frame, and Kev's delighted | Both of them |
 | Take-off | Captain Altitude says that Kev got up to the speed for it, by the chemist's, and that they stayed on the ground. Kev says that they didn't | Both of them |
+| The wash | Doris gave Tattie one, and put her on the window sill. Tattie says that it was thoughtful | Tattie |
+| Lunch with a potato | Barry would never. He's thought about it. Stavros asked her to lunch, and she did check | Barry, Tattie |
+| The sigh | Viola sighed at Misty, who sighed back. They were there until lunch | Misty |
+| The piano part | Lyra's written one for Misty's sigh | Lyra |
+| Counting in | Lyra counts Viola in on four. Viola comes in on six | Both of them |
+| The show that she wasn't in | Viola walked out of Carrie Mehome's. Priya's mended the door | Carrie Mehome, Priya |
 | A second ahead | The Smudge thinks that she is. Professor Chronos beat her by a week | Both of them |
 
 ## The regulars
@@ -1269,20 +1281,118 @@ He's got two eyes and a bow tie, and he's never wet, sticky or full of anything.
   the same three, and nothing ever explains them.
 - **Not settled:** what it is. Leave it like that.
 
+## On the air
+
+Two who stream their rides, and two who sing on theirs. They all drive taxis, and that's the job. The rest is a
+hobby that's got out of hand.
+
+### Tattie Jackett
+
+*The Office (US).* She's a potato, and she streams every ride. Chat's in her headset, and she looks after them as if
+they'd all come round for tea.
+
+- **In the data:** `tattie` · Feel-good stream · Thanks everybody · hiding Goes with anything.
+- **Sounds:** a children's TV presenter who's really this pleased. She thanks people the way that others breathe.
+- **Notices:** faces, names, and whoever's gone quiet.
+- **Gets wrong:** why people look at her for so long. She thinks that it's the jacket.
+- **Takes seriously:** thank-you notes, and nobody being left out.
+- **Laughs at:** herself, first and best. Never at anybody watching.
+- **Pleased:** “Chat's clapping! You can't hear it. It's mostly typing.”
+- **When it goes wrong:** “Well, nobody got mashed. That's how I look at it.”
+- **Caught out:** “Chat, sit up straight. It's the police, and they look very smart.”
+- **Means it:** “Somebody's having a bad day. Chat, send them a heart.”
+- **People:** Chat, all ninety of them. Her mum, who's never found out how to turn it off.
+- **Secret:** she doesn't know who sends her the ƒ5. It's half told, and Misty's got the other half.
+- **Music:** a tin box with a spring in it, and three little notes that go up whenever somebody's been kind. They
+  always have been.
+- **Not settled:** how she got out of the cupboard.
+
+Nobody remarks on the potato except her. The joke's how nice she is about it, and never her size or her shape. What
+Chat says comes from her, and there's never a real message on the screen.
+
+### Misty Overcast
+
+*The IT Crowd.* She expects the worst, and she's streaming, so that somebody'll see it. She gives how she's feeling
+as a weather forecast.
+
+- **In the data:** `misty` · Sympathy vote · Expects the worst · hiding Told you so.
+- **Sounds:** the shipping forecast, sulking. Long, flat, and then a very quick bit where she cares.
+- **Notices:** clouds, and whether you were looking.
+- **Gets wrong:** good news. She holds it up to the light, to see what's the matter with it.
+- **Takes seriously:** sighing. There's a technique.
+- **Laughs at:** her own luck. Never at anybody who's having a hard time, and it's never about her health.
+- **Pleased:** “It went well. Now we've got nothing to talk about.”
+- **When it goes wrong:** “And there it is. Thank you. I've been waiting all day.”
+- **Caught out:** “I'm fine. You didn't ask. Nobody asked. I'm only saying that I'm fine.”
+- **Means it:** “I don't want them to think that I'm nice.”
+- **People:** Chat, who've gone to get snacks. A cloud, which followed her home.
+- **Secret:** she doesn't know who sends her the smiley face. It's half told, and Tattie's got the other half.
+- **Music:** a slow tune that sinks a step at a time, over rain. In the middle, for two bars, it forgets, and it's
+  rather pretty. Then it remembers.
+- **Not settled:** whose cloud it is.
+
+She's grumpy, and nothing worse than that. She likes being miserable, she's good at it, and she'd hate it if you
+helped. She's a grown woman in a cardigan, and nobody talks about how she looks.
+
+### Lyra Limelight
+
+*Cunk on Earth.* She's made of light, and she comes out of a box in the glovebox. She hears what note everything's
+in, and she's never met one that she didn't like.
+
+- **In the data:** `lyra` · Good ear · Perfectionist · hiding Straight through.
+- **Sounds:** very clear and very kind, and exactly on the beat. She'll wait half a second so that she can be.
+- **Notices:** what note it is. Horns, doors, brakes, you.
+- **Gets wrong:** what's important about it. She'll tune an alarm before she wonders why it's ringing.
+- **Takes seriously:** gaps, doorbells and coming in on four.
+- **Laughs at:** nothing. She's enchanted. She'll never say that somebody's out of tune, only that they're nearly in.
+- **Pleased:** “Did you hear that? Nobody was early, and nobody was late.”
+- **When it goes wrong:** “That was a wrong note. Most of the good songs have got one.”
+- **Caught out:** “What a lovely siren. It's only got two notes, and it means both of them.”
+- **Means it:** “Off you go, while it's still ringing.”
+- **People:** whoever's got the other half of the song. A street full of doorbells.
+- **Secret:** what goes in the gap. It's half told, and Viola's got the other half.
+- **Music:** high, clean and very even, like glasses being tapped by somebody who's washed them first. There's a gap
+  in it that she counts.
+- **Not settled:** who built the box.
+
+### Viola Tantrum
+
+*Blackadder.* She's the star, the critic and the one who's just walked out. She's always back before it matters.
+
+- **In the data:** `viola` · Key change · Makes a scene · hiding Understudy.
+- **Sounds:** an opera with the end torn off. She changes her mind halfway through a line, and both halves are final.
+- **Notices:** entrances, exits, and who's clapping.
+- **Gets wrong:** who it's about.
+- **Takes seriously:** slamming a door. It has to be the right door.
+- **Laughs at:** critics, and she's one of them. Never at somebody who's really upset. She'd fetch them a chair.
+- **Pleased:** “I meant to do that! I decided just now.”
+- **When it goes wrong:** “I'm leaving! I'm back. What did I miss?”
+- **Caught out:** “I'll confess! Not to this. I've just got a really good confession.”
+- **Means it:** “We'll tell everybody that I left you.”
+- **People:** her understudy, who's Viola in a hat. The critic, who's Viola with a pen.
+- **Secret:** what the tune that she practises is for. It's half told, and Lyra's got the other half.
+- **Music:** it struts, it stops dead, and it comes back somewhere else as if nothing had happened. It's never in the
+  same place twice, and it always lands on its feet.
+- **Not settled:** what she walked out of first.
+
+Lyra and Viola sing, and there are never any words. After two good stops on a ride, whichever of them's driving does
+a few seconds of it, and now and then the other one joins in over the radio. It's only for fun, and it never changes
+anything. What they sing is in [themes.md](themes.md).
+
 ## All the music at once
 
 They're meant to be as different as the drivers are, and not all of them are tunes.
 
 | | |
 | --- | --- |
-| A proper tune | Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh |
+| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh |
 | Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep |
-| One small thing, again and again | Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick |
+| One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick |
 | Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot |
-| In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit |
+| In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit, Misty |
 | Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
-| Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie |
+| Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie, Viola |
 | Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Smudge, Voltage, Clementine, Dollop |
 
 The ones to check against each other by ear are Keith & Marge, Clementine, Zip and The Smudge, who've all got an

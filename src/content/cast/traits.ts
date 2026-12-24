@@ -1,4 +1,5 @@
 import type { Trait } from '../../game/types.ts';
+import { ONAIR_TRAITS } from './onair.ts';
 
 /**
  * What the newer drivers do. Everything here is made of the effects in `types.ts`, so tuning one
@@ -572,4 +573,5 @@ export const CAST_TRAITS: readonly Trait[] = [
     blurb: 'One roll in five gets 5 added to it.',
     whim: [0, 0, 0, 0, 5],
   },
+  ...ONAIR_TRAITS,
 ];
