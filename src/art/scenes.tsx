@@ -109,6 +109,29 @@ export const SCENES: Record<SceneId, SceneArt> = {
       </>
     ),
   },
+  shoe: {
+    outside: () => (
+      <>
+        <At x={94} y={190} s={1.5}>
+          <Ink width={2.6}>
+            <ellipse cx={2} cy={3} rx={60} ry={7} fill={INK} stroke="none" opacity={0.25} />
+            <path d="M-52-50c2 14 2 28-2 44h34l4-7c16 6 34 9 62 7 6-1 9-5 7-11-4-11-22-13-36-19-10-4-17-11-23-20-6 7-30 12-46 6z" fill="#33222E" />
+            <path d="M-54-6h34l4-7c16 6 34 9 62 7l-1 6H-55z" fill="#C97A3A" />
+            <path d="M-54 0h31v5h-31zM14 0h32q5 0 4 5H14z" fill="#E9EDF5" />
+            <path d="M-52-50c16 6 40 1 46-6l4 6c-10 9-34 12-50 7z" fill="#5B4152" />
+            <path d="M6-34l-9 7M14-29l-8 8M23-25l-7 8" stroke="#FFF" strokeWidth={3.4} />
+            <path d="M44-19c-5-6-13-8-20-10" stroke="#FFF" strokeWidth={4} opacity={0.75} />
+            <path d="M-44-36c2 8 2 14 1 20" stroke="#FFF" strokeWidth={4} opacity={0.5} />
+          </Ink>
+        </At>
+        <g className="shine">
+          <Ink width={2.4}>
+            <path d="M160 118l5 15 15 5-15 5-5 15-5-15-15-5 15-5zM34 92l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="#FFF6B0" />
+          </Ink>
+        </g>
+      </>
+    ),
+  },
   roadworks: {
     outside: () => (
       <>

@@ -450,6 +450,14 @@ in Fantasy City.
   back for paying extra. The numbers are `REVIEW` in `tuning.ts`.
 - **It has nothing to do with being on time,** which has stars of its own at the top of the same screen.
   A driver can love you on the day you miss a wedding.
+- **It's all in one place, the driver report,** from Costa's brother's notes of 24 December 2026. The results had
+  three pictures of the same driver on them. Now there's one, with what they gave you, why, what they said, and
+  anything that's come out about them along the bottom with a folder on it. If nothing's come out there's
+  nothing there. The screen goes how you did, the driver report, the receipt, then what happened on the way. The
+  player's own picture stays where it was, because it's a different person.
+- **A star's the colour of the words around it.** They were pink, and on dusk's pink you couldn't count them
+  (1.6:1, and 4.5:1 is what's wanted). One you haven't got is hollow, so nobody has to go by the colour.
+  `test/contrast.test.ts` holds every time of day to it.
 - **You're only marked on their ride.** Somebody else's breakdown isn't your fault as far as they know,
   and neither is the long way round, because they were asked to.
 - **It's for laughs.** It isn't worth points and no rule looks at it.
