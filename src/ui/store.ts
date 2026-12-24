@@ -7,9 +7,9 @@ import { encounter } from '../content/encounters.ts';
 import { drivable } from '../game/city.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
-import { bank, chaseFor, loadoutFor, newSave, type Save, takePerk, tripsIn } from '../game/progress.ts';
+import { bank, chaseFor, loadoutFor, markedIn, newSave, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
-import { STEP } from '../game/tuning.ts';
+import { CHASE, STEP } from '../game/tuning.ts';
 import type { Action, CityId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
 import { recognise } from '../game/you.ts';
 import { reading, watchCards } from './cards.ts';
@@ -136,7 +136,7 @@ function update(change: (run: Run) => void): void {
   if (run.phase !== phase) keep();
 }
 
-/** `?stage=future` picks the city, `?city=aliens,rain` forces conditions, `?chase=1` sends the inspector after the first journey (`&again` if you've met) and `?seed=7` repeats a day. For looking at rare things. */
+/** `?stage=future` picks the city, `?city=aliens,rain` forces conditions, `?chase=1` sends the inspector after the first journey (`&again` if you've met), `?unusual` makes it a day he could come on and `?seed=7` repeats a day. For looking at rare things. */
 function asked(): { seed?: number; city?: CityId; conditions?: ConditionId[]; chase?: { again: boolean; on: number } } {
   const query = new URLSearchParams(location.search);
   const seed = Number(query.get('seed'));
@@ -145,6 +145,12 @@ function asked(): { seed?: number; city?: CityId; conditions?: ConditionId[]; ch
   const city = OPEN.find((id) => id === query.get('stage')) ?? conditions.map((id) => CONDITIONS[id].city)[0];
   return { ...(seed ? { seed } : {}), ...(city ? { city } : {}), ...(conditions.length > 0 ? { conditions } : {}), ...(chase ? { chase: { again: query.has('again'), on: chase - 1 } } : {}) };
 }
+
+/** It's a day that somewhere's marked, and he's there, if anybody's asked for that. Nothing that gets saved is any different. */
+const expecting = (save: Save): Save => (new URLSearchParams(location.search).has('unusual') ? { ...save, inspectorSince: save.days + 1 - CHASE.every[0], inspectorDue: save.days + 1 } : save);
+
+/** The city that's marked today, for whoever's choosing one. */
+export const marked = (): CityId | null => markedIn(expecting(state.save));
 
 export const game = {
   /** Another day. It has to be somewhere, so that's the first question. */
@@ -164,7 +170,7 @@ export const game = {
       trips: tripsIn(save),
       shown: save.shown,
       firstDay: save.days === 0,
-      ...chaseFor(save),
+      ...chaseFor(expecting(save), city),
       city,
       ...asked(),
     });

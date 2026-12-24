@@ -169,7 +169,10 @@ export const DETOUR = {
  * worth an ordinary appointment when it doesn't.
  */
 export const CHASE = {
-  /** The fewest and most days from one visit to the next. A new gap's picked after each, so nobody can set a watch by him. */
+  /**
+   * The first and last days he can come on, counting from the day he was last seen, or from the last day he could have
+   * been. Somewhere's marked on all of them. Which one he's there from is picked each time, so nobody can set a watch by him.
+   */
   every: [9, 11],
   /** The first and last journeys he can turn up on, counting from 0. You get to start the day, and to finish it. */
   journeys: [1, 3],

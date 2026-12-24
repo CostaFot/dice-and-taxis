@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { CityMap } from '../art/CityMap.tsx';
 import { Icon } from '../art/icons.tsx';
+import { Notice } from '../art/inspector.tsx';
 import { INK } from '../art/kit.tsx';
 import { LANDMARKS } from '../art/landmarks.tsx';
 import { Portrait } from '../art/portraits.tsx';
@@ -8,8 +9,9 @@ import { CITIES, OPEN } from '../content/cities.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import type { CityId } from '../game/types.ts';
 import { STRIP, useShape, useStatusBar } from './hooks.ts';
+import { UNUSUAL } from './Inspector.tsx';
 import { Sheet } from './parts.tsx';
-import { game } from './store.ts';
+import { game, marked } from './store.ts';
 
 /** Far enough out to see how the roads go, and for the map to leave its names off. */
 const SCALE = 0.34;
@@ -17,7 +19,7 @@ const SCALE = 0.34;
 const SKYLINE = { width: 300, height: 92 };
 
 /** The two who only drive here have no dossiers to open, because the whole card is one button. */
-function City({ id }: { id: CityId }) {
+function City({ id, unusual }: { id: CityId; unusual: boolean }) {
   const frame = useRef<HTMLSpanElement>(null);
   const shape = useShape(frame);
   const { name, line, middle: [x, y], skyline } = CITIES[id];
@@ -38,6 +40,12 @@ function City({ id }: { id: CityId }) {
             })}
           </g>
         </svg>
+        {unusual && (
+          <span className="where-unusual">
+            <Notice size={20} />
+            {UNUSUAL}
+          </span>
+        )}
       </span>
       <span className="where-says">
         <strong>{name}</strong>
@@ -55,6 +63,7 @@ function City({ id }: { id: CityId }) {
 /** Which city the day's in. One press and you're there. */
 export function Where() {
   useStatusBar(STRIP);
+  const watched = marked();
   return (
     <>
       <header className="top photo-top">
@@ -71,7 +80,7 @@ export function Where() {
       </svg>
       <Sheet name="where" className="sheet-page">
         {OPEN.map((id) => (
-          <City key={id} id={id} />
+          <City key={id} id={id} unusual={id === watched} />
         ))}
       </Sheet>
     </>

@@ -1,10 +1,11 @@
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
+import { OPEN } from '../content/cities.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { gapAfter } from './chase.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
-import { JOURNEYS, levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
+import { CHASE, JOURNEYS, levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
 import type { AbilityId, CityId, DriverId, Highlight, Loadout, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
@@ -52,8 +53,12 @@ export interface Save {
   shown: DriverId[];
   /** Which of the player's days they last saw the inspector on, in each city they've seen him in. */
   inspector: Partial<Record<CityId, number>>;
-  /** Which of their days he's next due on. Nobody knows until they've had a day. */
+  /** The day he's there from, if it's the right city. Nobody knows until they've had a day. */
   inspectorDue: number | null;
+  /** The day that's counted from: the last one they saw him on, or the last one they could have. Missing from saves older than the marks. */
+  inspectorSince: number | null;
+  /** The city that gets marked next. */
+  inspectorNext: CityId;
   /** The gauges they've read the card for. The rest open theirs by themselves. Missing from older saves, which haven't had any opened for them. */
   explained: MeterId[];
 }
@@ -74,6 +79,8 @@ export const newSave = (): Save => ({
   shown: [],
   inspector: {},
   inspectorDue: null,
+  inspectorSince: null,
+  inspectorNext: 'normal',
   explained: [],
 });
 
@@ -213,9 +220,45 @@ export function historyWith({ history, days }: Save, run: Run | null): Save['his
 export const tripsIn = (save: Save): NonNullable<Run['trips']> =>
   Object.fromEntries(Object.entries(save.history).flatMap(([id, { trips }]) => (trips > 0 ? [[id, trips]] : [])));
 
-/** The inspector, if he's due on their next day. He stays due until he's been seen, since a day can end before he gets there. */
-export const chaseFor = ({ inspector, inspectorDue, days }: Save): { chase?: { again: boolean } } =>
-  inspectorDue !== null && days + 1 >= inspectorDue ? { chase: { again: Object.keys(inspector).length > 0 } } : {};
+/**
+ * What the next three days he could come on are counted from. A save from before there were marks only knows which day he
+ * was due, so that's the first of its three. If he's late, it's tomorrow.
+ */
+const countedFrom = ({ inspectorDue, inspectorSince, days }: Save): number | null =>
+  inspectorSince ?? (inspectorDue === null ? null : Math.max(inspectorDue, days + 1) - CHASE.every[0]);
+
+/** The city that's marked on their next day, if one is. A different one each day, and he can't be in any of the others. */
+export function markedIn(save: Save): CityId | null {
+  const since = countedFrom(save);
+  const gap = since === null ? 0 : save.days + 1 - since;
+  if (gap < CHASE.every[0] || gap > CHASE.every[1]) return null;
+  return OPEN.includes(save.inspectorNext) ? save.inspectorNext : (OPEN[0] ?? null);
+}
+
+/** What their next day's got to do with the inspector, if they spend it here. He's there from the day he's due until he's been seen or the marks are over. */
+export function chaseFor(save: Save, city: CityId): { unusual?: true; chase?: { again: boolean } } {
+  if (markedIn(save) !== city) return {};
+  const { inspector, inspectorDue, days } = save;
+  return { unusual: true, ...(inspectorDue !== null && days + 1 >= inspectorDue && { chase: { again: Object.keys(inspector).length > 0 } }) };
+}
+
+/** The same once a day's over. Seeing him starts the count again, and so does the last of the three days. */
+function inspectorAfter(save: Save, run: Run): Pick<Save, 'inspector' | 'inspectorDue' | 'inspectorSince' | 'inspectorNext'> {
+  const day = save.days + 1;
+  // Getting away from him counts. You've got to have seen him to do it.
+  const seen = run.chase?.ended !== undefined;
+  const marked = markedIn(save);
+  // Somebody who's just started has been counting since before their first day, so it's the same days for everybody.
+  const since = countedFrom(save) ?? (save.days === 0 ? 0 : day);
+  const again = seen || day >= since + CHASE.every[1];
+  const from = again ? day : since;
+  return {
+    inspector: seen ? { ...save.inspector, [cityOf(run)]: day } : save.inspector,
+    inspectorDue: again || save.inspectorDue === null ? from + gapAfter(run.seed) : save.inspectorDue,
+    inspectorSince: from,
+    inspectorNext: marked ? (OPEN[(OPEN.indexOf(marked) + 1) % OPEN.length] ?? marked) : save.inspectorNext,
+  };
+}
 
 /** Banks a finished run. Even a terrible day is worth something. */
 export function bank(save: Save, run: Run): Save {
@@ -223,10 +266,9 @@ export function bank(save: Save, run: Run): Save {
   const had = [...(run.overheard ?? []), ...run.seen];
   const city = cityOf(run);
   const day = save.days + 1;
-  // Getting away from him counts. You've got to have seen him to do it.
-  const inspected = run.chase?.ended !== undefined;
   return {
     ...save,
+    ...inspectorAfter(save, run),
     points: save.points + total,
     known: [...new Set([...save.known, ...run.known])],
     met: [...new Set([...save.met, ...run.met])],
@@ -236,7 +278,5 @@ export function bank(save: Save, run: Run): Save {
     best: Math.max(save.best, total),
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
     shown: run.market.recent,
-    inspector: inspected ? { ...save.inspector, [city]: day } : save.inspector,
-    inspectorDue: inspected || save.inspectorDue === null ? day + gapAfter(run.seed) : save.inspectorDue,
   };
 }

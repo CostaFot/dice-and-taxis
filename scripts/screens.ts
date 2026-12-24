@@ -642,6 +642,17 @@ async function inspector(page: Page): Promise<void> {
     for (const city of OPEN) {
       const day = { city, firstDay: false, conditions: CONDITION_LIST.filter((item) => item.city === city && item.rarity === 'common').slice(0, 2).map(({ id }) => id) };
       const where = `${width}×${height}, the inspector in ${city}`;
+      // Somewhere he could be, and nobody's after you yet.
+      const quiet = newRun({ ...day, unusual: true });
+      perform(quiet, { type: 'start' });
+      for (const [run, screen] of [[quiet, 'booking'], [riding('norman', { ...day, unusual: true }), 'ride']] as const) {
+        await open(page, run);
+        await check(page, `${where}, maybe, ${screen}`);
+        if (height > 600 && !(await page.ask<boolean>(`document.querySelector('.badge-unusual') !== null`))) report('nothing on the map about it', `${where}, ${screen}`);
+      }
+      await page.ask(`document.getElementById('about-unusual')?.showPopover()`);
+      await sleep(250);
+      await check(page, `${where}, maybe, the card`);
       for (const again of [false, true]) {
         const chase = { on: 0, again };
         await open(page, newRun({ ...day, chase }));
@@ -771,6 +782,20 @@ async function where(page: Page): Promise<void> {
     await sleep(200);
     if ((await page.ask<number>(`document.querySelectorAll('.where-city').length`)) !== OPEN.length) throw new Error('No cities');
     await check(page, `${width}×${height}, which city`);
+    // With something going on in one of them, which can't make any difference to the size of anything.
+    const sizes = `JSON.stringify([...document.querySelectorAll('.where-city')].map((element) => { const { top, height } = element.getBoundingClientRect(); return [top, height].map(Math.round); }))`;
+    const before = await page.ask<string>(sizes);
+    for (const city of OPEN) {
+      const where = `${width}×${height}, something going on in ${city}`;
+      await start(page, { ...newSave(), days: 8, inspectorSince: 0, inspectorDue: 9, inspectorNext: city, you: SOMEBODY });
+      await page.ask(`document.querySelector('.where-to').click()`);
+      await sleep(200);
+      await check(page, where);
+      if ((await page.ask<number>(`document.querySelectorAll('.where-unusual').length`)) !== 1) report('should say so once', where);
+      if ((await page.ask<string>(sizes)) !== before) report('moves when there’s something going on', where);
+      const inside = `(() => { const [label, map] = ['.where-unusual', '.where-city:has(.where-unusual) > span'].map((which) => document.querySelector(which).getBoundingClientRect()); return label.top >= map.top && label.bottom <= map.bottom && label.left >= map.left && label.right <= map.right; })()`;
+      if (!(await page.ask<boolean>(inside))) report('the label doesn’t fit on the map', where);
+    }
   }
 }
 

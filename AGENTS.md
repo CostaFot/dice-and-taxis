@@ -38,7 +38,7 @@ For looking at rare things while developing:
 
 - `/?stage=future` starts days in that city without asking, `/?city=aliens,rain` with those conditions,
   and `/?seed=7` repeats a day. `/?chase=1` has the inspector on the first journey, and `&again` is for
-  somebody he's met. They apply when a day starts, so finish or forget the current one first.
+  somebody he's met. `/?unusual` marks a city and puts him in it, as on the days he could come. They apply when a day starts, so finish or forget the current one first.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
@@ -101,8 +101,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     Both change the run they're given.
   - `run.ts` is the day and its journeys, `booking.ts` the drivers on offer, `ride.ts` the drive
     and its encounters, `progress.ts` what's kept between days.
-  - `chase.ts` is when the inspector turns up and whether you lose him. Once he's caught up he's an
-    encounter like any other, so the rest of him is in `src/content/inspector.ts`.
+  - `chase.ts` is when the inspector turns up and whether you lose him, and `markedIn` in `progress.ts`
+    is which city he can be in. Once he's caught up he's an encounter like any other, so the rest of him
+    is in `src/content/inspector.ts`.
   - `city.ts` is the three cities and the way from one place to another in them. `streets.ts` turns
     a list of named streets into junctions and roads. `trouble.ts` is what an event has done to them:
     what's shut, what's slow and what's near enough to notice. Junctions have numbers, and each city

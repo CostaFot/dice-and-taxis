@@ -15,7 +15,7 @@ import { Countdown } from './Countdown.tsx';
 import { Opens } from './Dossier.tsx';
 import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
-import { Pursuit } from './Inspector.tsx';
+import { Pursuit, UnusualBadge } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine } from './parts.tsx';
 import { DebtBadges } from './Power.tsx';
@@ -325,6 +325,7 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
       <MapStage run={run} selected={selected}>
         <TopBar run={run} onHome={game.home} />
         <Conditions run={run}>
+          <UnusualBadge run={run} />
           <DebtBadges run={run} />
         </Conditions>
         <Toast notice={run.notice} />
