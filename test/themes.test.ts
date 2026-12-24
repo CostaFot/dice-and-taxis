@@ -38,8 +38,10 @@ describe('drivers’ themes', () => {
     expect(open).toBeLessThan(12);
     // Long enough that you're there before you've heard it twice.
     expect(body).toBeGreaterThan(33);
+    // The last thing in it lands as you get there, so that's as much notice as it needs.
+    const lands = Math.max(...readSection(music.close).events.map(({ at }) => at)) * music.step;
     expect(close).toBeGreaterThan(2.5);
-    expect(close).toBeLessThan(7.5);
+    expect(lands).toBeLessThan(6.5);
   });
 
   it('have all been turned up or down. If one hasn’t, run `npm run themes`', () => {
