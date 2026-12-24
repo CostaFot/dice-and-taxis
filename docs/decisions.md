@@ -301,6 +301,13 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   empties, and the last three minutes are In the Hall of the Mountain King, getting faster. Then a
   cuckoo clock, and the hold music comes back as if nothing had happened. Every driver has their own
   radio, which you hear coming. With the music off there's a clock ticking.
+- **The music only changes when something has.** Costa's brother found it cut out too often. Near the deadline it was
+  going by whichever driver you were looking at, so comparing three of them started the Mountain King three
+  times. Now which tune it is goes by the clock (`clockLeft`), and how fast it goes is still about the driver
+  you've picked. The hold music and the Mountain King take over from each other at the end of a bar, a radio fades out
+  while it's still playing, and somebody cancelling puts you back on hold instead of leaving you in silence.
+  It still ducks under a horn or a voice, but not so far that it sounds like it's stopped, because there's a
+  horn every time you look at somebody.
 - **Every driver has a theme of their own,** from the music brief, December 2026. It's one short tune, or a
   rhythm, or a gap in the right place, and it's the same in all three cities. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.

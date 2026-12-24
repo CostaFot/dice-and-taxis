@@ -61,28 +61,33 @@ export const taster =
   };
 
 export interface Playing {
-  /** Call it often. It writes the next bit of the future. */
-  tick(rate: number): void;
+  /** Call it often. It writes the next bit of the future, or as many seconds of it as it's asked for. */
+  tick(rate: number, ahead?: number): void;
+  /** When the next bar starts, if it's got as far as the end of this one. Only for tunes that go in eights. */
+  bar(): number | null;
   /** Which step it's got to, to pick up from later. */
   at(): number;
 }
 
 const AHEAD = 0.22;
+/** Steps to a bar, in both of the app's own tunes. */
+const BAR = 8;
 
-export function play(k: Kit, tune: Tune, from = 0): Playing {
+export function play(k: Kit, tune: Tune, from = 0, start = k.ctx.currentTime + 0.06): Playing {
   let step = from;
-  let next = k.ctx.currentTime + 0.06;
+  let next = start;
   return {
-    tick(rate) {
+    tick(rate, ahead = AHEAD) {
       const now = k.ctx.currentTime;
       // Woken up after a sleep: carry on from here, and don't play what was missed all at once.
       if (next < now - 0.1) next = now + 0.05;
-      while (next < now + AHEAD) {
+      while (next < now + ahead) {
         playStep(k, tune, next, step, rate);
         next += stepAt(tune, step, rate);
         step += 1;
       }
     },
+    bar: () => (step % BAR === 0 ? next : null),
     at: () => step % lengthOf(tune),
   };
 }
