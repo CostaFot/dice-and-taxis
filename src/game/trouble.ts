@@ -15,6 +15,8 @@ export interface Trouble {
   quick: ReadonlySet<RoadId>;
   /** The middle of every road in it, and of the thing itself. */
   spots: readonly Point[];
+  /** Where you'd have to stop: a little way into everything that's shut, and which way that goes, in radians. */
+  barriers: readonly (Point & { angle: number })[];
 }
 
 const middle = (city: City, { a, b }: Pick<Road, 'a' | 'b'>): Point => {
@@ -39,6 +41,20 @@ function roadsIn(city: City, { street, along, around }: Patch): RoadId[] {
     })
     .map(({ a, b }) => roadId(a, b));
 }
+
+/** How far into a shut road the barrier is, in map units. */
+const BARRIER = 15;
+
+const barriersOn = (city: City, shut: ReadonlySet<RoadId>) =>
+  city.roads
+    .filter(({ a, b }) => shut.has(roadId(a, b)))
+    .flatMap(({ a, b }) => [[a, b], [b, a]] as const)
+    .filter(([near]) => city.roadsAt(near).some((id) => !shut.has(id)))
+    .map(([near, far]) => {
+      const [from, to] = [city.node(near), city.node(far)];
+      const share = Math.min(0.5, BARRIER / Math.hypot(to.x - from.x, to.y - from.y));
+      return { x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share, angle: Math.atan2(to.y - from.y, to.x - from.x) };
+    });
 
 const known = new Map<string, Trouble>();
 
@@ -67,7 +83,7 @@ export function troubleOf(item: Pick<ActiveCondition, 'id' | 'site'>): Trouble |
   const slow = new Set([...all(site.slow)].filter((id) => !shut.has(id) && !quick.has(id)));
   const [x, y] = site.at;
   const spots = city.roads.filter(({ a, b }) => [shut, slow, quick].some((roads) => roads.has(roadId(a, b)))).map((road) => middle(city, road));
-  const trouble = { site, shut, slow, quick, spots: [...spots, { x, y }] };
+  const trouble = { site, shut, slow, quick, spots: [...spots, { x, y }], barriers: barriersOn(city, shut) };
   known.set(key, trouble);
   return trouble;
 }

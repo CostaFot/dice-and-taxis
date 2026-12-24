@@ -20,6 +20,7 @@ export type Paint =
   | 'bad'
   | 'outline'
   // Only on the map.
+  | 'water'
   | 'wet'
   | 'rain'
   | 'puddle'

@@ -3,7 +3,7 @@ import type { Trouble } from '../game/trouble.ts';
 import { type Bit, toss } from './air.ts';
 import { among, type Happening, inView, lot, onScreen, oval, put, shadow, sized, stand, thin, walk } from './ground.ts';
 import type { Paint } from './paint.ts';
-import { crowd, flying, jam, kerbs, procession, runs, type Standing } from './streetlife.ts';
+import { crowd, flying, jam, kerbs, procession, runs, spread, type Standing } from './streetlife.ts';
 
 /** What Normal City gets up to, one street at a time. */
 
@@ -63,7 +63,7 @@ export function pigeons(_: City, { site }: Trouble): Happening {
 
 /** Nobody's moving, and it's everybody else's fault. */
 export function schoolRun(city: City, { site, slow }: Trouble): Happening {
-  const cars = jam(city, slow, 'car', CARS, 30);
+  const cars = jam(city, slow, 'car', CARS, 33);
   const [x, y] = site.at;
   const steam: Bit[] = [];
   let due = 0;
@@ -105,7 +105,7 @@ export function pothole(city: City, { site, slow }: Trouble): Happening {
       const at = onScreen(scene, hole);
       if (!inView(scene, at, 80)) return;
       const size = Math.max(30, 74 * camera.scale);
-      put(scene, 'hole', 'steel', at.x, at.y, size);
+      put(scene, 'hole', 'steel', at.x, at.y + size * 0.1, size);
       // Up for a look, and back down.
       const up = Math.max(0, Math.min(1, Math.sin(now * 0.9) * 2.4));
       if (up > 0) {
@@ -137,12 +137,11 @@ export function roadworks(city: City, { site, shut }: Trouble): Happening {
         const at = onScreen(scene, cone);
         if (among(cone.own, share) > 0 && inView(scene, at, 20)) stand(scene, 'cone', 'orange', at, size * among(cone.own, share));
       }
-      for (due += since * 7; due > 1; due--) toss(dust, { bit: 'puff', n: 1, colors: ['cream', 'steel'], size: [7, 13], life: [0.6, 1.1], speed: [8, 26], arc: 120, drag: 1.4, grow: 1.7, ends: 'faint' }, { x: x + 16, y: y + 6, width: 8, height: 4 });
-      const at = onScreen(scene, { x: x - 2, y: y + 10 });
-      stand(scene, 'digger', 'cab', at, sized(scene, 46), { turn: Math.sin(now * 9) * 0.02 });
+      for (due += since * 7; due > 1; due--) toss(dust, { bit: 'puff', n: 1, colors: ['cream', 'steel'], size: [7, 13], life: [0.6, 1.1], speed: [8, 26], arc: 120, drag: 1.4, grow: 1.7, ends: 'faint' }, { x: x - 10, y: y + 8, width: 8, height: 4 });
+      stand(scene, 'digger', 'cab', onScreen(scene, { x: x - 30, y: y + 12 }), sized(scene, 44), { turn: Math.sin(now * 9) * 0.02 });
       flying(scene, dust);
       for (const i of [0, 1, 2]) {
-        const spot = onScreen(scene, { x: x - 34 + i * 9, y: y + 20 + (i % 2) * 5 });
+        const spot = onScreen(scene, { x: x + 20 + i * 15, y: y + 14 + (i % 2) * 7 });
         stand(scene, 'striker', 'orange', spot, sized(scene, 23), { flip: i === 1, up: i === 0 ? Math.abs(Math.sin(now * 4)) * 2 : 0 });
         put(scene, 'hat', 'cab', spot.x, spot.y - sized(scene, 21), sized(scene, 11), { flip: i === 1 });
       }
@@ -152,20 +151,20 @@ export function roadworks(city: City, { site, shut }: Trouble): Happening {
 
 /** You can get anything here, except past. */
 export function market(city: City, { slow }: Trouble): Happening {
-  const stalls = kerbs(city, slow, 58, 15);
+  const stalls = spread(kerbs(city, slow, 46, 14), 46);
   return {
     under(scene) {
       const { now } = scene;
-      const share = 0.45 + 0.55 * thin(scene);
+      const share = 0.3 + 0.7 * thin(scene);
       const people: Standing[] = [];
       stalls.forEach(({ x, y, own }, i) => {
         const here = among(own, share);
         const at = onScreen(scene, { x, y });
         if (here === 0 || !inView(scene, at, 50)) return;
-        people.push({ at, paint: CARS[i % CARS.length] as Paint, look: 'stall', size: sized(scene, 34) * here });
+        people.push({ at, paint: CARS[i % CARS.length] as Paint, look: 'stall', size: sized(scene, 27) * here });
         for (const side of i % 3 === 0 ? [-1, 1] : [1]) {
           const wander = Math.sin(now * 0.5 + own * 40 + side) * 16;
-          people.push({ at: onScreen(scene, { x: x + wander + side * 6, y: y + 11 + lot(i + side) * 5 }), paint: CLOTHES[(i + side + 7) % CLOTHES.length] as Paint, size: sized(scene, 21) * here, up: Math.abs(Math.sin(now * 5 + own * 30)) * 1.5, flip: Math.cos(now * 0.5 + own * 40 + side) < 0 });
+          people.push({ at: onScreen(scene, { x: x + wander + side * 6, y: y + 11 + lot(i + side) * 5 }), paint: CLOTHES[(i + side + 7) % CLOTHES.length] as Paint, size: sized(scene, 18) * here, up: Math.abs(Math.sin(now * 5 + own * 30)) * 1.5, flip: Math.cos(now * 0.5 + own * 40 + side) < 0 });
         }
       });
       crowd(scene, 'shopper', people);
@@ -229,11 +228,11 @@ export function flood(city: City, { shut, slow }: Trouble): Happening {
         }
         context.stroke();
       };
-      line(wide + 5, 'outline', 0.35);
-      line(wide, 'puddle', 0.92);
+      line(wide + 5, 'foam', 0.7);
+      line(wide, 'water', 0.74);
       context.globalAlpha = 1;
       context.lineWidth = 1.6;
-      context.strokeStyle = color('rain');
+      context.strokeStyle = color('foam');
       for (const { x, y, own } of [...ducks, ...pools]) {
         const at = onScreen(scene, { x, y });
         if (!inView(scene, at, 40)) continue;
@@ -255,8 +254,6 @@ export function flood(city: City, { shut, slow }: Trouble): Happening {
 /** Forty people who thought it was a queue. */
 export function marathon(city: City, { site }: Trouble): Happening {
   const ways = runs(city, site.shut);
-  const RUNNERS = 26;
-  const runners = Array.from({ length: RUNNERS }, (_, i) => ({ own: lot(i), aside: (lot(i * 3) - 0.5) * 13, quick: 21 + lot(i * 7) * 13, paint: CLOTHES[i % CLOTHES.length] as Paint }));
   const sweat: Bit[] = [];
   let due = 0;
   return {
@@ -264,9 +261,13 @@ export function marathon(city: City, { site }: Trouble): Happening {
       const { now, since } = scene;
       const people: Standing[] = [];
       for (const [w, way] of ways.entries()) {
-        for (const [i, { own, aside, quick, paint }] of runners.entries()) {
-          if (i % ways.length !== w) continue;
-          const far = (now * quick + own * way.long * 7) % way.long;
+        // Room for one every so often, or you can't see their numbers.
+        const many = Math.floor(way.long / 17);
+        for (let i = 0; i < many; i++) {
+          const own = lot(i + w * 5);
+          const aside = (lot(i * 3) - 0.5) * 13;
+          const paint = CLOTHES[i % CLOTHES.length] as Paint;
+          const far = (((now * 25 + (i / many) * way.long + Math.sin(now * 0.6 + own * 40) * 9) % way.long) + way.long) % way.long;
           const here = Math.min(1, far / 12, (way.long - far) / 12) * among(own, 0.45 + 0.55 * thin(scene));
           const spot = walk(way, far, aside);
           const at = onScreen(scene, spot);

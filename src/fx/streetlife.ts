@@ -1,9 +1,10 @@
 import type { BitId } from '../art/bits.ts';
 import { type City, type Point, roadId, type RoadId } from '../game/city.ts';
+import type { Trouble } from '../game/trouble.ts';
 import type { Patch } from '../game/types.ts';
 import { type Bit, drift } from './air.ts';
 import { paintAir } from './canvas.ts';
-import { among, inView, lot, onScreen, put, type Scene, sized, stand, thin, type Trail, trail, walk } from './ground.ts';
+import { among, type Happening, inView, lot, onScreen, put, type Scene, sized, stand, thin, type Trail, trail, walk } from './ground.ts';
 import type { Paint } from './paint.ts';
 
 /** What most of the things that go on in one street have in common. */
@@ -63,13 +64,33 @@ export function kerbs(city: City, roads: ReadonlySet<RoadId>, apart: number, asi
   return spots;
 }
 
+/** Only as many of these as there's room for, if they need this much each. */
+export function spread(spots: readonly Kerb[], room: number): Kerb[] {
+  const kept: Kerb[] = [];
+  for (const spot of [...spots].sort((a, b) => a.own - b.own)) if (kept.every(({ x, y }) => Math.hypot(x - spot.x, y - spot.y) >= room)) kept.push(spot);
+  return kept.sort((a, b) => a.y - b.y);
+}
+
+/** What stops you going down a road that's shut. It's in front of whatever's going on there. */
+export function barriers({ barriers: all }: Trouble): Happening {
+  return {
+    under(scene) {
+      const size = Math.max(15, 34 * scene.camera.scale);
+      for (const spot of all) {
+        const at = onScreen(scene, spot);
+        if (inView(scene, at, 30)) put(scene, 'barrier', 'flame', at.x, at.y, size, { turn: spot.angle + Math.PI / 2 });
+      }
+    },
+  };
+}
+
 /** Everybody nose to tail, inching along on both sides. From above, like the taxis. */
 export function jam(city: City, roads: ReadonlySet<RoadId>, look: BitId, tints: readonly Paint[], apart = 34) {
   const cars = kerbs(city, roads, apart, 5.5);
   return (scene: Scene): void => {
     const { now } = scene;
-    const share = 0.35 + 0.65 * thin(scene);
-    const size = Math.max(13, sized(scene, 25));
+    const share = 0.3 + 0.6 * thin(scene);
+    const size = Math.max(11, 25 * scene.camera.scale);
     cars.forEach(({ x, y, angle, side, own }, i) => {
       const here = among(own, share);
       // Forward a bit, stop, sigh.

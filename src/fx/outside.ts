@@ -10,6 +10,7 @@ import { derby, festival, strike, zombies } from './crowds.ts';
 import type { Happening, Scene } from './ground.ts';
 import { flood, marathon, market, motorcade, pigeons, pothole, roadworks, schoolRun } from './normal.ts';
 import { paints } from './paint.ts';
+import { barriers } from './streetlife.ts';
 import { aliens, deepOne } from './visitors.ts';
 import { fog, golden, leaves, rain, snow } from './weather.ts';
 
@@ -60,7 +61,10 @@ function take(where: CityId, ids: string): Going {
   const list = () =>
     (Object.keys(OUTSIDE) as ConditionId[]).flatMap((id) => {
       const item = active.get(id);
-      return item ? [OUTSIDE[id](cityOf(where), troubleOf(item) as Trouble)] : [];
+      if (!item) return [];
+      const trouble = troubleOf(item) as Trouble;
+      const happening = OUTSIDE[id](cityOf(where), trouble);
+      return trouble?.barriers.length > 0 ? [happening, barriers(trouble)] : [happening];
     });
   const going = left && same ? left : { where, ids, list: [...list(), exhaust()], now: 0 };
   left = null;

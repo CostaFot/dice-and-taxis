@@ -217,6 +217,10 @@ const art = {
     ink('M-11 1c0-5 5-6 9-5 5-3 13-1 13 4 0 5-6 6-10 5-5 2-12 1-12-4z', 'outline', 1),
     mark('M-4 10V-13M4 10V-13M-4-9h8M-4-3h8M-4 3h8', 'cab', 2.6),
   ],
+  barrier: [
+    ink('M-16-5h32V5h-32z', '#fff', 2.6),
+    flat('M-14.7 3.7l5-7.4h6l-5 7.4zM-3.7 3.7l5-7.4h6l-5 7.4zM7.3 3.7l5-7.4h2.4v3.9l-2.4 3.5z', 'flame'),
+  ],
   hat: [ink('M-9 4c0-14 18-14 18 0z', 'cab', 2.4), mark('M-12 4h24', 'outline', 5), mark('M-11 4h22', 'cab', 2.2), mark('M0-6v8', 'outline', 1.8)],
   digger: [
     ink('M-14 7h20v6h-20z', 'leather', 2.4),

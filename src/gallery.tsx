@@ -10,13 +10,13 @@ import { Picture, type PictureId } from './art/icons.tsx';
 import { Logo } from './art/Logo.tsx';
 import { cityOf, findRoute, nodeAt } from './game/city.ts';
 import { ABILITIES } from './content/abilities.ts';
-import { CONDITIONS } from './content/conditions.ts';
+import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
-import type { CityId, ConditionId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
+import type { CityId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
 import { LOOKS } from './content/looks.ts';
 import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
@@ -29,6 +29,7 @@ import { game } from './ui/store.ts';
 import { play, STYLES } from '../scripts/bot.ts';
 import { loadoutFor, newSave } from './game/progress.ts';
 import { startRun } from './game/run.ts';
+import { keyOf, streetsNow, unkey } from './game/trouble.ts';
 import '@fontsource/barlow-condensed/700.css';
 import '@fontsource/barlow-condensed/800-italic.css';
 import '@fontsource/barlow-condensed/900.css';
@@ -46,7 +47,9 @@ import './styles/paper.css';
 const query = new URLSearchParams(location.search);
 const only = query.get('only');
 const light = (query.get('light') ?? 'day') as Light;
-const conditions = (query.get('city')?.split(',') ?? []) as ConditionId[];
+/** `rain`, or `market@1` for the second place it can be. */
+const active = (query.get('city')?.split(',') ?? []).map((key) => ({ ...unkey(key), left: 1, since: 0 }));
+const conditions = active.map(({ id }) => id);
 const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('scene') || query.get('scene')?.split(',').includes(id));
 
 /** Scenes that only happen with one driver. */
@@ -63,10 +66,9 @@ function Maps() {
   const shape = { width: 390, height: 420 };
   const whole = { x: 600, y: 600, width: 1330 };
   const cities = (query.get('stage')?.split(',') ?? ['normal', 'future', 'fantasy']) as CityId[];
-  const active = conditions.map((id) => ({ id, left: 1, since: 0 }));
   return cities.map((id) => {
     const [from, to, taxi] = TRIPS[id].map(([x, y]) => cityOf(id).near(x, y)) as [number, number, number];
-    const route = findRoute(from, to);
+    const route = findRoute(from, to, streetsNow(active));
     const view = viewOf(route.map(nodeAt), shape);
     const k = view.width / shape.width;
     return (
@@ -89,6 +91,30 @@ function Maps() {
       </div>
     );
   });
+}
+
+/** Everything that can go on, everywhere it can. `?only=events&stage=normal&city=market&light=dusk`. */
+function Events() {
+  const cities = query.get('stage')?.split(',') ?? ['normal'];
+  const shape = { width: 300, height: 250 };
+  return CONDITION_LIST.filter(({ city, id }) => cities.includes(city) && (conditions.length === 0 || conditions.includes(id))).map((condition) => (
+    <div className="row" key={condition.id} style={{ alignItems: 'end' }}>
+      {(condition.sites ?? [undefined]).flatMap((site, i) => {
+        const [x, y] = site?.at ?? cityOf(condition.city).plan.home;
+        const item = { id: condition.id, ...(site && { site: i }), left: 1, since: 0 };
+        return [430, ...(i === 0 ? [1000] : [])].map((width) => (
+          <div key={`${keyOf(item)} ${width}`}>
+            <small>
+              {condition.name}, {site?.place ?? 'everywhere'}
+            </small>
+            <div style={shape}>
+              <CityMap city={condition.city} view={{ x, y, width }} shape={shape} light={light} conditions={[item]} />
+            </div>
+          </div>
+        ));
+      })}
+    </div>
+  ));
 }
 
 function Icons() {
@@ -292,6 +318,7 @@ function Gallery() {
       {(!only || only === 'you') && <Player />}
       {(!only || only === 'icons') && <Icons />}
       {(!only || only === 'map') && <Maps />}
+      {only === 'events' && <Events />}
       {(!only || only === 'bursts') && <Bursts />}
       {only === 'paper' && <Papers />}
       {(!only || only === 'press') && (

@@ -98,10 +98,7 @@ function drawn(id: CityId) {
   return drawing;
 }
 
-/** How far into a shut road the barrier stands, in map units. */
-const BARRIER = 15;
-
-/** Which roads something's done something to, and where the barriers go. */
+/** The roads something's been done to. */
 function marked(city: CityPlan, { shut, slow, quick }: Trouble) {
   const roads = [];
   for (const [how, ids] of [['slow', slow], ['quick', quick], ['shut', shut]] as const) {
@@ -110,17 +107,7 @@ function marked(city: CityPlan, { shut, slow, quick }: Trouble) {
       if (d) roads.push({ how, kind, d });
     }
   }
-  const barriers = city.roads.flatMap(({ a, b }) => {
-    if (!shut.has(roadId(a, b))) return [];
-    return [[a, b], [b, a]].flatMap(([near = a, far = b]) => {
-      if (city.roadsAt(near).every((id) => shut.has(id))) return [];
-      const [from, to] = [city.node(near), city.node(far)];
-      const long = Math.hypot(to.x - from.x, to.y - from.y);
-      const share = Math.min(0.5, BARRIER / long);
-      return [{ x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share, angle: (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI }];
-    });
-  });
-  return { roads, barriers };
+  return roads;
 }
 
 export const routeLine = (route: readonly NodeId[]) => line(route.map(nodeAt));
@@ -201,7 +188,7 @@ const City = memo(function City({ city: id, conditions, names }: { city: CityId;
   for (const { id: on } of active) for (const district of CONDITIONS[on].districts ?? []) busy.set(district, on);
   const marks = active.flatMap((item) => {
     const trouble = troubleOf(item);
-    return trouble ? [marked(city, trouble)] : [];
+    return trouble ? marked(city, trouble) : [];
   });
   const shown = new Set(names.split(','));
   return (
@@ -253,24 +240,11 @@ const City = memo(function City({ city: id, conditions, names }: { city: CityId;
         <path key={kind} d={d} className="map-deck-shadow" strokeWidth={widths[kind] - 4} transform="translate(9 14)" />
       ))}
       <Streets roads={over} widths={widths} className="map-over" />
-      {marks.map(({ roads, barriers }, i) => (
-        <g key={i}>
-          {roads.map(({ how, kind, d }) => (
-            <g key={`${how}-${kind}`} className={`map-${how}`} fill="none">
-              <path d={d} strokeWidth={widths[kind] + 1} />
-              <path d={d} strokeWidth={widths[kind] - 4} />
-              <path d={d} strokeWidth={widths[kind] - 4} />
-            </g>
-          ))}
-          {barriers.map(({ x, y, angle }) => (
-            <g key={`${x} ${y}`} transform={`translate(${x} ${y}) rotate(${angle + 90})`}>
-              <Ink width={2.4}>
-                <path d="M-15-4h30v8h-30z" fill="#FFF" />
-                <path d="M-15 4l5-8h6l-5 8zM-4 4l5-8h6l-5 8zM7 4l5-8h3v4l-2 4z" fill="var(--flame)" stroke="none" />
-                <path d="M-15-4h30v8h-30z" />
-              </Ink>
-            </g>
-          ))}
+      {marks.map(({ how, kind, d }) => (
+        <g key={`${how}-${kind}`} className={`map-${how}`} fill="none">
+          <path d={d} strokeWidth={widths[kind] + 1} />
+          <path d={d} strokeWidth={widths[kind] - 4} />
+          <path d={d} strokeWidth={widths[kind] - 4} />
         </g>
       ))}
       {districts.filter((district) => busy.has(district.id)).map(({ id: district, d }) => (
@@ -416,10 +390,11 @@ function Sign({ x, y, id, how, k }: Point & { id: ConditionId; how: string; k: n
   return (
     <g style={{ transform: `translate(${x}px, ${y}px) scale(${k})` }} className={`sign sign-${how}`}>
       <ellipse cx={0} cy={1} rx={6} ry={2.6} fill={INK} opacity={0.25} />
-      <path d="M0 0v-14" stroke={INK} strokeWidth={5} strokeLinecap="round" />
-      <circle cx={0} cy={-26} r={15} className="sign-ring" stroke={INK} strokeWidth={2.4} />
-      <circle cx={0} cy={-26} r={11.5} fill="#fff" />
-      <g transform="translate(-9.6 -35.6) scale(.6)">
+      <path d="M0 0v-26" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <path d="M0 0v-26" stroke="#fff" strokeWidth={1.6} />
+      <circle cx={0} cy={-36} r={15} className="sign-ring" stroke={INK} strokeWidth={2.4} />
+      <circle cx={0} cy={-36} r={11.5} fill="#fff" />
+      <g transform="translate(-9.6 -45.6) scale(.6)">
         <Picture name={id} />
       </g>
     </g>
