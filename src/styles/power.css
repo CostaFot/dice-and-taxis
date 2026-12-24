@@ -506,6 +506,7 @@
   position: absolute;
   bottom: 0;
   height: auto;
+  overflow: visible;
 }
 
 @keyframes turn-rattle {
@@ -567,7 +568,7 @@
 
 /* The gauge says it at the same time as they do it. */
 .sheet-turning :is(.gauge-state, .gauge-does) {
-  animation: speak 0.25s 1s backwards;
+  animation: speak 0.25s var(--turn) backwards;
 }
 
 /* Somebody's lost their temper, and the lights have changed for the whole city. Only the opacity ever moves in here,

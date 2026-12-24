@@ -53,13 +53,13 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
         <Conditions run={run}>
           <DebtBadges run={run} />
         </Conditions>
-        <Pursuit run={run} id={ride.driver} />
         <p className="going">
           <Icon name="pin" size={15} /> {ride.asking ? 'Not on the way to you yet' : waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
         </p>
         <Toast notice={run.notice} />
       </MapStage>
-      <Sheet name={waiting ? 'pickup' : 'ride'} className={turn && turn.wait > 0 ? 'sheet-turning' : ''}>
+      <Pursuit run={run} id={ride.driver} />
+      <Sheet name={waiting ? 'pickup' : 'ride'} className={turn && turn.wait > 0 ? 'sheet-turning' : ''} style={turn ? ({ '--turn': `${turn.wait}s` } as CSSProperties) : undefined}>
         <div className="driving">
           <Turning id={d.id} mood={waiting ? 'calm' : ride.mood} forms={formsOf(run, ride).map(({ id }) => id)} turn={turn} />
           {waiting && <Burst of="yes" beside wait={0.1} once={`${run.seed} ${run.index} ${run.rode.length} ${d.id}`} />}

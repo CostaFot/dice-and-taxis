@@ -9,7 +9,7 @@ import { tale } from '../game/ride.ts';
 import { cityFor, droppedBy } from '../game/run.ts';
 import { clockLeft, LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, FormId, JourneyResult, MoveId, Run, SceneId } from '../game/types.ts';
+import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, Form, FormId, JourneyResult, MoveId, Run, SceneId } from '../game/types.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
@@ -149,9 +149,6 @@ function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
 
 /* Drivers who turn into things */
 
-/** Seconds until a driver turns into something, once they've carried on. The minutes and the money go first. */
-export const TURN = 1;
-
 /**
  * The red light over the whole city, for somebody who's lost their temper (`redLight` on their form). It `starts` this
  * many seconds after `startsRedLight` says so, and everything else is in seconds from there: when their eyes come and
@@ -160,6 +157,12 @@ export const TURN = 1;
  * road left. `RedLight.tsx` draws it.
  */
 export const RED_LIGHT = { starts: 0.1, eyes: [0.35, 0.9], amber: 1.45, fades: 2.2, lasts: 3 } as const;
+
+/**
+ * Seconds until a driver turns into this, once they've carried on. The minutes and the money go first, unless there's a
+ * red light. Then they've changed by the time their eyes are on the map.
+ */
+export const turnsAfter = ({ redLight }: Form): number => (redLight ? RED_LIGHT.starts + RED_LIGHT.eyes[0] : 1);
 
 /** Whether they've just carried on with somebody who's turned into that, for the first time on this ride. */
 export function startsRedLight(was: Run, run: Run): boolean {
@@ -175,7 +178,7 @@ function turnCues(was: Run, run: Run): Cue[] {
   const form = stateOf(run, ride);
   if (!form || form.id === stateOf(was, was.ride)?.id) return [];
   // There's something to see for this one, if they've just come from somewhere.
-  return [{ ...(isTurn(form) && was.phase !== run.phase ? { at: TURN } : { then: -0.1 }), form: form.id }];
+  return [{ ...(isTurn(form) && was.phase !== run.phase ? { at: turnsAfter(form) } : { then: -0.1 }), form: form.id }];
 }
 
 /** They've been asked to do something. */

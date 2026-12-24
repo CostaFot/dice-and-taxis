@@ -38,7 +38,10 @@ export function Warning({ run }: { run: Run }) {
   );
 }
 
-/** How that's going, for the driver who's being looked at or the one who's driving. */
+/**
+ * It's about the journey and not about anybody in it, so the first line's the same whoever's being looked at. The
+ * second is how it's likely to go with them. It has a place of its own between the map and the sheet.
+ */
 export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
   if (!isChased(run)) return null;
   const { ride } = run;
@@ -46,11 +49,19 @@ export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
     <>
       <button type="button" className="pursuit" popoverTarget="about-inspector">
         <span>
-          <Notice size={26} />
-          <span>
-            {id ? <Chance of={losing(run, ride ?? { driver: id, ...atFirst(run, id) }, false)} /> : <b>He’s coming</b>}
-            <small>{id ? 'of losing him' : 'Pick a driver'}</small>
-          </span>
+          <Notice size={30} />
+          <strong>Inspector activity detected</strong>
+          <small>
+            {id ? (
+              <>
+                <Chance of={losing(run, ride ?? { driver: id, ...atFirst(run, id) }, false)} /> of losing him
+              </>
+            ) : (
+              <>
+                Pick a driver <span className="pursuit-more">to see your chances</span>
+              </>
+            )}
+          </small>
         </span>
       </button>
       <div id="about-inspector" className="about" popover="auto">

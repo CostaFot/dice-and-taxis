@@ -23,7 +23,7 @@ const forms: Form[] = [
     when: { always: 3 },
     tips: { good: -10, label: 'Collateral damage' },
     redLight: true,
-    report: { still: 'Grit turned on the way, and he hasn’t turned back.', was: 'That was Grit, by the time you parted.' },
+    report: { still: 'Grit lost his temper on the way, and he hasn’t got it back.', was: 'Grit was still livid the last time you saw him.' },
   },
   {
     id: 'roadRage',
@@ -33,7 +33,7 @@ const forms: Form[] = [
     when: { always: 6 },
     tips: { good: -20, label: 'Collateral damage' },
     shakes: true,
-    report: { still: 'Grit got there before you did, and he’s still there.', was: 'That was Grit, by the time you parted. You could hear him for a while.' },
+    report: { still: 'You’ve arrived, and Grit is still furious.', was: 'Grit was furious when you parted. You could hear him from the next street.' },
   },
 
   // Barry Burst. Runs on success and pasties.
@@ -46,7 +46,7 @@ const forms: Form[] = [
     does: 'Adds 2 to every roll, and a tenth faster. Strawberry at 8.',
     when: { always: 2 },
     drive: 0.9,
-    report: { still: 'It’s going well, and it’s gone to his hair.', was: 'For part of that, anyway. It goes when his luck does.' },
+    report: { still: 'Things are going well for Barry, so his hair’s gone mint.', was: 'Barry’s hair goes mint when things go well. They did, for a while.' },
   },
   {
     id: 'megaBarry',
@@ -56,7 +56,7 @@ const forms: Form[] = [
     when: { always: 3 },
     drive: 0.8,
     meter: -1,
-    report: { still: 'It’s going very well. His hair’s the last to know when to stop.', was: 'For part of that, anyway. He burns through it.' },
+    report: { still: 'Things are going so well for Barry that his hair’s gone pink.', was: 'Barry’s hair goes pink when things go very well. They did, for a while.' },
   },
   {
     id: 'beyondReason',
@@ -65,7 +65,7 @@ const forms: Form[] = [
     does: 'Adds 6 to this roll. Then he’s empty.',
     drive: 0.7,
     shakes: true,
-    report: { still: 'Barry’s still in it. Please stand back while he parks.', was: 'Barry did it for one roll, and he did it sitting down.' },
+    report: { still: 'Barry’s hair is still white. Please stand back while he parks.', was: 'Barry’s hair went white for one roll. He did it all sitting down.' },
   },
 
   // Jiyoon. One bad result and it's gone.
@@ -86,7 +86,7 @@ const forms: Form[] = [
     drive: 0.7,
     stops: { money: -10, label: 'Fuses' },
     meter: -1,
-    report: { still: 'Voltage is still humming. Touch the door with your sleeve.', was: 'Voltage was, for part of that. You may still be able to smell it.' },
+    report: { still: 'Voltage is still full of electricity. Touch the door with your sleeve.', was: 'Voltage had too much electricity for a while. You can still smell it.' },
   },
 
   // Clementine. It goes by how much you owe her.
@@ -98,7 +98,7 @@ const forms: Form[] = [
     name: 'Something’s smiling',
     does: 'Another 2 off every roll in her cab.',
     when: { always: -2 },
-    report: { still: 'Clementine isn’t smiling. Something is.', was: 'Clementine wasn’t, for some of that. Something else was smiling.' },
+    report: { still: 'Clementine has stopped smiling. Something else in the car hasn’t.', was: 'Clementine stopped smiling for a while. Something else in the car didn’t.' },
   },
 
   // Hexa. Ancient, cosmic, and in a mood.
@@ -114,7 +114,7 @@ const forms: Form[] = [
     does: 'Adds 4 against people and animals. A tenth slower.',
     drive: 1.1,
     mods: { crime: 4, conflict: 4, medical: 4, crowd: 4, animal: 4, police: 4 },
-    report: { still: 'Gearshift arrived standing up. You were inside.', was: 'Gearshift stood up for part of that. You were inside.' },
+    report: { still: 'Gearshift turned into a robot and walked here. You were inside.', was: 'Gearshift was a robot for part of the way. You were inside.' },
   },
   {
     id: 'heavyMode',
@@ -124,7 +124,7 @@ const forms: Form[] = [
     drive: 1.25,
     mods: { mechanical: 4, traffic: 4, route: 4 },
     places: { oldToll: -3, muchHonking: -3 },
-    report: { still: 'Gearshift arrived like this. The road’s been written to.', was: 'For part of that. Gearshift has thanked the bridges.' },
+    report: { still: 'Gearshift is still too heavy for the road. He’s written to apologise.', was: 'Gearshift was very heavy for part of the way. He’s thanked every bridge.' },
   },
   { id: 'sound', trait: 'mechanicalWear', name: 'Roadworthy', does: 'Worn out at 4.' },
   {
@@ -153,7 +153,7 @@ const forms: Form[] = [
     does: 'Takes 2 off every roll, and ƒ10 a stop for lunch.',
     when: { always: -2 },
     stops: { money: -10, label: 'Dollop’s lunch' },
-    report: { still: 'Dollop still is. Please count the seats.', was: 'Dollop was, for part of that. All the seats are still there.' },
+    report: { still: 'Dollop is still starving. Please count the seats.', was: 'Dollop was starving for part of the way. All the seats are still there.' },
   },
 ];
 
