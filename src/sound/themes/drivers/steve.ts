@@ -63,7 +63,7 @@ export const theme: Theme = {
       band: () => {
         const pad = (chords: string) => comp(chords, 'x*8 |', { mid: 'B3', size: 4 });
         const pluck = (chords: string) => comp(chords, '1 3 4 3 2 3 4 3 |', { mid: 'C5', size: 4 });
-        const A = 'Cmaj7 G7 Cmaj7 G7';
+        const A = 'Cmaj7 G7 Cmaj7 G7sus4';
         const B = 'Fmaj7 Cmaj7 Dm7 G7';
         const bass = (notes: string) => notes.split(' ').map((note) => `${note}, . ${shift(note, 12)}*2! ${note}, . . .`).join(' | ');
         const kit = [
@@ -86,7 +86,7 @@ export const theme: Theme = {
             { by: 'crystal', line: `${rest(32)} | ${shift(middle, 12)} | ${shift('C4*2, D4*2! E4*2, C4*2, | B3*2, C4*2! D4*4, | C4*2, D4*2! E4*2, E4*2, | D4*2, F4*2! E4*4,', 12)} | ${rest(32)} | ${rest(80)}`, loud: 0.42, pan: 0.3 },
             // Your call's important.
             { by: 'oohs', line: `${rest(96)} | ${middle} | A4*2, B4*2! C5*2, D5*2, | C5*2, D5*2! E5*4, | F5*2, E5*2! D5*2, C5*2, | B4*2, C5*2! D5*4, | ${rest(48)}`, loud: 0.62, pan: -0.1 },
-            { by: 'warm', line: `${pad(`${A} ${B} ${A} ${B} ${B}`)} ${pad('Bbmaj7 F7 Bbmaj7 F7 G7sus4 G7'.replace('G7sus4', '7sus4').replace(/(^| )7sus4/, ' G7sus4'))}`, loud: 0.36 },
+            { by: 'warm', line: `${pad(`${A} ${B} ${A} ${B} ${B}`)} ${pad('Bb6 F7 Bb6 F7 G7sus4 G7')}`, loud: 0.36 },
             { by: 'seq', line: `${rest(64)} | ${pluck(`${A} ${B} ${B}`)} ${pluck('Bbmaj7 F7 Bbmaj7 F7')} ${rest(16)}`, loud: 0.26, pan: -0.35 },
             { by: 'rubber', line: bass('C2 G1 C2 G1 F1 C2 D2 G1 C2 G1 C2 G1 F1 C2 D2 G1 F1 C2 D2 G1 Bb1 F1 Bb1 F1 G1 G1'), loud: 0.46 },
             ...kit.map((drum) => ({ ...drum, loud: drum.loud * 0.8 })),

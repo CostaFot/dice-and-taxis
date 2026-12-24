@@ -65,7 +65,7 @@ export const theme: Theme = {
           body: [
             { by: 'lead', line: `${corner('E4', 'C5', 'B4', 'A4', 4)} | A4*12 . . . . | ${corner('A4', 'F5', 'E5', 'D5', 4)} | D5*12 . . . . | ${corner('D5', 'A4', 'B4', 'C5', 4)} | C5*12 . . . . | ${corner('E5', 'B5', 'A5', 'G5', 4)} | F#5*12~ . . . . | ${rest(128)} | ${corner('E4', 'C5', 'B4', 'A4', 4)} | A4*12 . . . . | ${corner('C5', 'G5', 'F#5', 'E5', 4)} | E5*12 . . . .`, loud: 0.7 },
             { by: 'seq', line: `${spin('Em7 Cmaj7 Am7 Am7 Am7 Fmaj7 Dm7 Dm7 Dm7 Am7 Fmaj7 Fmaj7 Em7 Em7 Cmaj7 B7 Em7 G6 Am7 Cmaj7 Em7 G6 Am7 B7 Em7 Cmaj7 Am7 Am7 Fmaj7 G6 Em7 Em7')}`, loud: 0.3, pan: -0.35 },
-            { by: 'haze', line: float('Em7 Cmaj7 Am7 Am7 Am7 Fmaj7 Dm7 Dm7 Dm7 Am7 Fmaj7 Fmaj7 Em7 Em7 Cmaj7 B7 Em7 G6 Am7 Cmaj7 Em7 G6 Am7 B7 Em7 Cmaj7 Am7 Am7 Fmaj7 G6 Em7 Em7'), loud: 0.27 },
+            { by: 'haze', line: float('Em7 C6 Am7 Am7 Am7 F6 Dm7 Dm7 Dm7 Am7 Fmaj7 Fmaj7 Em7 Em7 Cmaj7 B7 Em7 G6 Am7 Cmaj7 Em7 G6 Am7 B7 Em7 C6 Am7 Am7 Fmaj7 G6 Em7 Em7'), loud: 0.27 },
             { by: 'sub', line: deep('E2 C2 A1 A1 A1 F1 D2 D2 D2 A1 F1 F1 E2 E1 C2 B1 E1 G1 A1 C2 E1 G1 A1 B1 E2 C2 A1 A1 F1 G1 E2 E1'), loud: 0.56 },
             { by: 'punch', line: `${again(`${break1} |`, 16)} ${rest(112)} . . . . . . . . . . X . X . X . | ${again(`${break1} |`, 8)}`, loud: 0.5 },
             { by: 'snare', line: `${again(`${snare} |`, 16)} ${rest(112)} | ${rest(8)} . . x . x x X x | ${again(`${snare} |`, 8)}`, loud: 0.3 },
@@ -73,8 +73,8 @@ export const theme: Theme = {
           ],
           close: [
             { by: 'lead', line: `C5*10~ B4*6~ | E4*12 . . . . | G4*10~ F#4*6~ | E4*16`, loud: 0.95 },
-            { by: 'haze', line: float('Cmaj7 Em7 B7 Em7'), loud: 0.36 },
-            { by: 'sub', line: `${deep('C2 E2 B1')} | E1*16`, loud: 0.7 },
+            { by: 'haze', line: float('C6 Em7 Em7 Em7'), loud: 0.36 },
+            { by: 'sub', line: `${deep('C2 E2 G1')} | E1*16`, loud: 0.7 },
             { by: 'punch', line: `${again(`${break1} |`, 3)} X ${rest(15)}`, loud: 0.6 },
             { by: 'snare', line: `${again(`${snare} |`, 3)} ${rest(16)}`, loud: 0.36 },
             { by: 'chip', line: `${again('x x x x x x x x x x x x x x x x |', 3)} ${rest(16)}`, loud: 0.3, pan: 0.3 },

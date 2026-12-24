@@ -6,7 +6,7 @@ const TOP = 'C5*2 C5*2 | Db5*2 C5 Bb4 | B4*3 . | C5*4';
 /** Older than the sun. Each one's a chord, and how long it goes on. */
 const OLD = 'C4+Eb4+G4+C5*2 C4+Eb4+Ab4+C5*2 | F4+Ab4+Db5*2 F4+Ab4+C5 F4+Bb4 | D4+G4+B4*3 . | C4+E4+G4+C5*4';
 /** Further away than that. */
-const FAR = 'E4+G#4+B4+E5*2 E4+G#4+C#5*2 | C4+E4+A4+C5*2 C4+E4+G4+B4*2 | F4+Ab4+C5+F5*2 F4+Ab4+Db5*2 | Eb4+G4+Bb4+Eb5*3 . | D4+F#4+A4+D5*2 C4+F#4+A4+C5*2 | Bb3+D4+G4+Bb4*2 A3+C4+F#4+A4*2 | G3+C4+Eb4+G4*2 G3+D4+F4+B4*2 | C4+E4+G4+C5*4';
+const FAR = 'E4+G#4+B4+E5*2 E4+G#4+C#5*2 | C4+E4+A4+C5*2 B3+E4+G4+B4*2 | F4+Ab4+C5+F5*2 F4+Ab4+Db5*2 | Eb4+G4+Bb4+Eb5*3 . | D4+F#4+A4+D5*2 C4+F#4+A4+C5*2 | Bb3+D4+G4+Bb4*2 A3+C4+F#4+A4*2 | G3+C4+Eb4+G4*2 G3+D4+F4+B4*2 | C4+E4+G4+C5*4';
 const HOME = 'C4+E4+G4+C5*2 C4+F4+A4+C5*2 | C4+E4+G4+C5*2 B3+E4+G#4+B4*2 | A3+E4+A4+C5*2 Ab3+Eb4+Ab4+C5*2 | F4+Ab4+Db5*2 D4+G4+B4*2 | C4+E4+G4+C5*4';
 
 const FEET = 'C3*2 Ab2*2 | Db3*2 F2 Bb2 | G2*4 | C2+C3*4';

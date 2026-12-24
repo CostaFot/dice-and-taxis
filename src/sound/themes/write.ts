@@ -1,3 +1,6 @@
+import { readLine } from '../band.ts';
+import type { Part } from './theme.ts';
+
 /** For writing music down without writing all of it down. Everything here takes and gives lines that `readLine` can read. */
 
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -27,6 +30,19 @@ export const again = (line: string, times: number): string => Array.from({ lengt
 
 /** Louder or quieter from here. */
 export const at = (loud: number, line: string): string => `{${loud}} ${line} {1}`;
+
+const lengthOf = (line: string): number => readLine(line).steps;
+const longest = (parts: readonly Part[]): number => Math.max(...parts.map(({ line }) => lengthOf(line)));
+const filled = (line: string, steps: number): string => Array.from({ length: steps / lengthOf(line) }, () => line.replace(/[\s|]+$/, '')).join(' | ');
+
+/** And then another stretch. Whoever isn't in it sits it out, and whoever's new has been waiting. */
+export function then(parts: readonly Part[], more: readonly Part[]): Part[] {
+  const [before, after] = [longest(parts), longest(more)];
+  return [
+    ...parts.map((part) => ({ ...part, line: `${filled(part.line, before)} | ${rest(after)}` })),
+    ...more.map((part) => ({ ...part, line: `${rest(before)} | ${filled(part.line, after)}` })),
+  ];
+}
 
 /* Chords */
 

@@ -1,8 +1,11 @@
 import type { Theme } from '../theme.ts';
-import { comp, rest, shift, slow } from '../write.ts';
+import { comp, rest, shift, slow, then } from '../write.ts';
 
 /** In, and out. */
 const breathe = 'F3+A3+C4+E4*8, | G3+Bb3+D4+F4*8,';
+
+/** Somebody's thinking of something nice. */
+const NICE = 'A4*6, C5*2, A4*8, | G4*6, Bb4*2, G4*8, | A4*6, C5*2, E5*8, | D5*14, . .';
 
 export const theme: Theme = {
   id: 'teddy',
@@ -22,14 +25,19 @@ export const theme: Theme = {
             { by: 'upright', line: 'F2*8 C3*7 . | C2*8 G2*7 .', loud: 0.7 },
             { by: 'piano', line: `${rest(16)} | ${rest(10)} F5' D5' A5' F5' D5' Bb4'`, loud: 0.5, pan: 0.3 },
           ],
-          body: [
+          body: then([
             // Four times faster than him, then twice, then the same.
             { by: 'musette', line: slow(breathe, 2), loud: 0.72 },
             { by: 'piano', line: `${hurry} | A4' C5' E5' C5' A4' C5' G5' E5' C5' E5' A5'*2 G5'*2 E5'*2 | F5*2 D5*2 A5*2 F5*2 D5*2 Bb4*2 F5*2 D5*2 | C5*2, E5*2, G5*2, E5*2, C5*3, E5*3, C5*2, | D5*4, F5*4, A5*4, F5*4, | E5*4, C5*4, G5*4, E5*4, | F5*8, D5*8, | E5*8, C5*8, | D5+F5*16, | C5+E5*16, | D5+F5*16, | ${rest(32)}`.replace(/'\*2/g, '*2'), loud: 0.46, pan: 0.3 },
             { by: 'upright', line: 'F2*8 C3*7 . | C2*8 G2*7 .', loud: 0.6 },
             { by: 'brush', line: `${Array.from({ length: 2 }, () => 'x . x x X . x x x . x x X . x x').join(' | ')} | ${Array.from({ length: 3 }, () => 'x . . x X . . x x . . x X . . .').join(' | ')} | ${Array.from({ length: 3 }, () => 'x . . . X . . . x . . . X . . .').join(' | ')} | ${Array.from({ length: 3 }, () => 'x . . . . . . . X . . . . . . .').join(' | ')} | ${rest(48)}`, loud: 0.3, pan: -0.2 },
             { by: 'clarinet', line: `${rest(64)} | G4*4, A4*4, C5*8, | D5*8, A4*6, . . | G4*8, E4*8, | F4*16, | A4*12, G4*4, | F4*16, | E4*12, G4*4, | F4*14, . . | ${rest(32)}`, loud: 0.42, pan: -0.3 },
-          ],
+          ], [
+            { by: 'musette', line: slow(breathe, 2), loud: 0.72 },
+            { by: 'piano', line: NICE, loud: 0.56, pan: 0.3 },
+            { by: 'upright', line: 'F2*8 C3*7 . | C2*8 G2*7 .', loud: 0.6 },
+            { by: 'brush', line: 'x . . . . . . . X . . . . . . .', loud: 0.27, pan: -0.2 },
+          ]),
           close: [
             { by: 'musette', line: 'G3+Bb3+D4+F4*16, | F3+A3+C4+E4*16,', loud: 1 },
             { by: 'upright', line: 'C2*8 G2*7 . | F2*16', loud: 0.7 },
@@ -84,14 +92,19 @@ export const theme: Theme = {
             { by: 'gamba', line: by('F2*15, . | C3*15, .'), loud: 0.55, pan: 0.15 },
             { by: 'recorder', line: by(`${rest(16)} | ${rest(8)} D5' F5' A5' F5' G5' F5' D5' F5'`), loud: 0.48, pan: -0.35 },
           ],
-          body: [
+          body: then([
             { by: 'humming', line: by(slow(breathe, 2)), loud: 0.82 },
             { by: 'gamba', line: by('F2*15, . | C3*15, .'), loud: 0.46, pan: 0.15 },
             { by: 'recorder', line: by(`E5' G5' A5' G5' E5' G5' C6' A5' G5' A5' E5' G5' C5' E5' G5' A5' | F5' A5' Bb5' A5' F5' D5' F5' A5' D6' Bb5' A5' F5' G5' F5' D5' F5' | E5' . G5' . A5' . G5' . E5*2, C5*2, E5*2, G5*2, | F5*2, D5*2, F5*2, A5*2, G5*4, F5*4, | E5*4, C5*4, G5*4, E5*4, | F5*6, D5*2, F5*8, | E5*8, C5*8, | D5*16, | C5*16, | ${rest(16)} | ${rest(32)}`), loud: 0.5, pan: -0.35 },
             { by: 'harp', line: by(comp('F Gm F Gm F Gm F Gm F Gm F Gm', 'b*4, 1*4, 2*4, 3*4, |', { mid: 'G4', low: 'F2' })), loud: 0.4, pan: 0.4 },
             { by: 'fiddle', line: by(`${rest(80)} | Bb4*8, A4*8, | G4*12, A4*4, | F4*16, | G4*8, C5*8, | D5*12, C5*4, | A4*16, | ${rest(16)}`), loud: 0.38, pan: 0.2 },
             { by: 'finger', line: `x . x x x . x x x . x x x . x x | x . x x x . x x x . x x x . x x | x . . x . . x . x . . x . . x . | x . . x . . x . x . . . x . . . | x . . . x . . . x . . . x . . . | x . . . . . . . x . . . . . . . | ${rest(96)}`, loud: 0.3, pan: -0.15 },
-          ],
+          ], [
+            { by: 'humming', line: by(slow(breathe, 2)), loud: 0.82 },
+            { by: 'recorder', line: by(NICE), loud: 0.5, pan: -0.35 },
+            { by: 'gamba', line: by('F2*15, . | C3*15, .'), loud: 0.46, pan: 0.15 },
+            { by: 'harp', line: by(comp('F Gm F Gm', 'b*4, 1*4, 2*4, 3*4, |', { mid: 'G4', low: 'F2' })), loud: 0.36, pan: 0.4 },
+          ]),
           close: [
             { by: 'humming', line: by('G3+Bb3+D4+F4*16, | F3+A3+C4+E4*16,'), loud: 1.05 },
             { by: 'gamba', line: by('C3*15, . | F2*16,'), loud: 0.55, pan: 0.15 },

@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, rest } from '../write.ts';
+import { again, rest, shift, then } from '../write.ts';
 
 /** One note for each number, all the way to ten. */
 const ten = 'D4*2 E4*2 F#4*2 A4*2 B4*2 A4*2 F#4*2 E4*2 D4*4';
@@ -23,7 +23,7 @@ export const theme: Theme = {
             { by: 'felt', line: ten, loud: 1.05, pan: -0.1 },
             { by: 'cello', line: 'D3*8, A2*8, D3*4,', loud: 0.55, pan: 0.2 },
           ],
-          body: [
+          body: then([
             // Ten, ten, seven, what happened then, a breath, and from the top.
             { by: 'felt', line: `${ten} ${nearly} ${seven} ${rest(14)} ${rest(12)} ${ten} ${ten}`, loud: 0.85, pan: -0.1 },
             { by: 'cello', line: `${rest(20)} A3*6, B3*6, C#4*4, A3*4, F#3*4, G3*4, A3*6, ${rest(26)} D3*8, G3*8, F#3*4, B3*6, G3*6, A3*4, F#3*4,`, loud: 0.6, pan: 0.2 },
@@ -33,7 +33,13 @@ export const theme: Theme = {
             { by: 'trombone', line: `${rest(54)} F#3' F#3' . F#3' C3*2! . F#3' . C3*3! . . ${rest(12)} ${rest(40)}`, loud: 0.7, pan: -0.3 },
             { by: 'crash', line: `${rest(54)} X ${rest(13)} ${rest(12)} ${rest(40)}`, loud: 0.4 },
             { by: 'clarinet', line: `${rest(80)} ${rest(20)} F#4*6, G4*8, F#4*2, E4*4,`, loud: 0.42, pan: 0.1 },
-          ],
+          ], [
+            // The cello counts for her, so that she can look out of the window. Then everybody breathes out.
+            { by: 'cello', line: `${shift(ten, -12)} ${shift(nearly, -12)} ${rest(20)}`, loud: 0.76, pan: 0.2 },
+            { by: 'felt', line: `F#4+A4*8, D4+B4*8, F#4+A4*4, F#4+D5*6, D4+B4*6, E4+C#5*8, D4+A4*10, ${rest(10)}`, loud: 0.5, pan: -0.1 },
+            { by: 'upright', line: `D2*8 G2*8 D2*4 B2*6 G2*6 A2*8 D2*8 ${rest(12)}`, loud: 0.6 },
+            { by: 'clarinet', line: `${rest(36)} {0.6} F#4*4, {1} E4*4, F#4*8, ${rest(8)}`, loud: 0.42, pan: 0.1 },
+          ]),
           close: [
             { by: 'felt', line: 'B4*2 A4*2 F#4*2 E4*2 D4*8', loud: 1, pan: -0.1 },
             { by: 'cello', line: 'G3*4, A3*4, F#3*8,', loud: 0.6, pan: 0.2 },
@@ -53,7 +59,7 @@ export const theme: Theme = {
           { by: 'glassy', line: 'D3+A3+E4*20', loud: 0.45 },
           { by: 'chimes', line: `D6*2, ${rest(18)}`, loud: 0.28, pan: 0.4 },
         ],
-        body: [
+        body: then([
           { by: 'rhodes', line: `${ten} ${nearly} ${seven} ${rest(26)} ${ten} ${ten}`, loud: 0.82, pan: -0.1 },
           { by: 'glassy', line: `D3+A3+E4*20 G3+B3+F#4*12 A3+C#4+E4*8 G3+B3+D4*14 ${rest(14)} D3+A3+E4*12 D3+A3+F#4*20 G3+B3+F#4*12 D3+A3+F#4*8`, loud: 0.4 },
           { by: 'chimes', line: `D6*2, ${rest(18)} D6*2, ${rest(18)} D6*2, ${rest(12)} ${rest(26)} D6*2, ${rest(18)} D6*2, ${rest(18)}`, loud: 0.24, pan: 0.4 },
@@ -62,7 +68,14 @@ export const theme: Theme = {
           { by: 'punch', line: `${rest(40)} ${rest(14)} X X . X X . . X . X . . . . ${rest(52)}`, loud: 0.8 },
           { by: 'stab', line: `${rest(54)} F#3+C4+F4' F#3+C4+F4' . F#3+C4+F4' C3+F#3+B3*2! . F#3+C4+F4' . C3+F#3+B3*3! . . ${rest(52)}`, loud: 0.7 },
           { by: 'hush', line: `${rest(20)} ${rest(20)} {0.4>1} ${again('x', 14)} {1} ${rest(14)} ${rest(52)}`, loud: 0.45, pan: -0.3 },
-        ],
+        ], [
+          // “Well done. Let’s do one more together.”
+          { by: 'oohs', line: `${ten} ${nearly} ${rest(20)}`, loud: 0.7, pan: 0.1 },
+          { by: 'rhodes', line: `F#4+A4*8, D4+B4*8, F#4+A4*4, F#4+D5*6, D4+B4*6, E4+C#5*8, D4+A4*10, ${rest(10)}`, loud: 0.46, pan: -0.1 },
+          { by: 'glassy', line: `D3+A3+E4*20 G3+B3+F#4*12 A3+C#4+E4*8 D3+A3+F#4*14 ${rest(6)}`, loud: 0.4 },
+          { by: 'sub', line: `D2*8 G1*8 D2*4 B1*6 G1*6 A1*8 D2*8 ${rest(12)}`, loud: 0.55 },
+          { by: 'chimes', line: `D6*2, ${rest(18)}`, loud: 0.24, pan: 0.4 },
+        ]),
         close: [
           { by: 'rhodes', line: 'B4*2 A4*2 F#4*2 E4*2 D4*8', loud: 1, pan: -0.1 },
           { by: 'glassy', line: 'G3+B3+E4*8 D3+A3+F#4*8', loud: 0.45 },
@@ -81,7 +94,7 @@ export const theme: Theme = {
           { by: 'women', line: ten, loud: 1.05 },
           { by: 'harp', line: 'D3*8 A2*8 D3*4', loud: 0.55, pan: 0.3 },
         ],
-        body: [
+        body: then([
           { by: 'women', line: `${ten} ${rest(20)} ${seven} ${rest(26)} ${ten} ${rest(20)}`, loud: 0.85 },
           { by: 'tenor', line: `${rest(20)} ${nearly} ${rest(40)} ${rest(20)} ${ten}`, loud: 0.8, pan: -0.15 },
           { by: 'harp', line: `D3 A3 D4 A3 F#3 A3 D4 A3 G2 D3 G3 D3 B2 D3 G3 D3 D3 A3 D4 A3 B2 F#3 B3 F#3 B2 F#3 G2 D3 G3 D3 G2 D3 A2 E3 A3 E3 C#3 E3 A3 E3 ${rest(40)} D3 A3 D4 A3 F#3 A3 D4 A3 G2 D3 G3 D3 B2 D3 G3 D3 D3 A3 D4 A3 B2 F#3 B3 F#3 B2 F#3 G2 D3 G3 D3 G2 D3 A2 E3 A3 E3 D3*4`, loud: 0.42, pan: 0.3 },
@@ -89,7 +102,12 @@ export const theme: Theme = {
           { by: 'shawm', line: `${rest(54)} F#4' F#4' . F#4' C4*2! . F#4' . C4*3! . . ${rest(12)} ${rest(40)}`, loud: 0.7, pan: 0.2 },
           { by: 'crumhorn', line: `${rest(40)} {0.3>1.2} F3*2 F#3*2 G3*2 Ab3*2 A3*2 Bb3*2 B3*2 {1} C4' C4' . C4' F#3*2! . C4' . F#3*3! . . ${rest(52)}`, loud: 0.75, pan: -0.25 },
           { by: 'war', line: `${rest(40)} {0.25>1} x . x . x . x . x x x x x x {1} X X . X X . . X . X . . . . ${rest(52)}`, loud: 0.8 },
-        ],
+        ], [
+          // A lute, by the door, doing it with them. Nobody's asked it to.
+          { by: 'lute', line: `${ten} ${nearly} D4*4, A3*4, D3*2, ${rest(10)}`, loud: 0.85, pan: -0.15 },
+          { by: 'women', line: `F#4+A4*8, D4+B4*8, F#4+A4*4, F#4+D5*6, D4+B4*6, E4+C#5*8, D4+A4*12, ${rest(8)}`, loud: 0.42 },
+          { by: 'harp', line: `D3*8 G2*8 D3*4 B2*6 G2*6 A2*8 D2*8 ${rest(12)}`, loud: 0.5, pan: 0.3 },
+        ]),
         close: [
           { by: 'women', line: 'B4*2 A4*2 F#4*2 E4*2 D4*8', loud: 1 },
           { by: 'harp', line: 'G2 D3 G3 D3 A2 E3 A3 E3 D2+A2+D3+F#3+A3+D4*8', loud: 0.6, pan: 0.3 },

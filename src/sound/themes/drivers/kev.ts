@@ -1,11 +1,18 @@
 import type { Theme } from '../theme.ts';
-import { again, comp, rest, shift, slow } from '../write.ts';
+import { again, comp, rest, shift, slow, then } from '../write.ts';
 
 /** Everything he's got, all at once. Then somebody walks in. */
 const swagger = "E4'! E4' G4 . B4'! E5'! D5 B4' | Bb4'! E4'! . . . . . .";
 const manners = `${rest(8)} | . . . . . A4*2, C5,`;
 /** What she plays, and he knows all of it. */
 const hers = 'A4*2, C5, D5, C5*2, . A4, | C5, Bb4, A4, G4, . . . .';
+
+/** The same tune with its shirt tucked in. It lasts nearly a whole verse. */
+const behaving = 'E4, E4, G4*2, B4, E5, D5, B4, | C5*5, . . . | E4, E4, G4*2, A4, E5, D5, A4, | B4*5, . . . | E4, E4, G4*2, B4, E5, G5, E5, | D5*2, C5*2, A4*4, | F4, F4, A4*2, C5, F5, E5, C5, | .*8';
+const pleased = `${rest(13)} E5*2, C5, | ${rest(13)} D5*2, B4, | ${rest(32)}`;
+const CAREFUL = 'Cmaj7 Am7 Fmaj7 G6 Cmaj7 Am7 Dm7';
+/** It was never going to be more than nearly. */
+const burst = "B3'! . D4'! E4'! . G4'! A4'! Bb4'!";
 
 export const theme: Theme = {
   id: 'kev',
@@ -30,7 +37,7 @@ export const theme: Theme = {
             { by: 'snare', line: '. . X . . . X x | X X . . . . . .', loud: 0.7, pan: 0.05 },
             { by: 'tss', line: 'x x x x x x x x | X . . . . . . .', loud: 0.4, pan: 0.25 },
           ],
-          body: [
+          body: then([
             // Four goes at it. In the middle he gets most of the way through her tune before he notices.
             { by: 'sax', line: `${swagger} | ${shift(swagger, 5)} | E5'! . E5' D5' . B4'! G4' E4' | A4'! . A4' G4' . E4'! D4' E4' | E5'! . G5' E5' . D5'! B4' G4' | A4'! Bb4'! B4*4 . . | ${rest(16)} | . . . . B3'! D4'! E4*2! | ${rest(8)} | ${swagger} | ${shift(swagger, 5)}`, loud: 0.85, pan: 0.1 },
             { by: 'twang', line: `${swagger} | ${shift(swagger, 5)} | ${comp('E7#9 A7 E7#9 B7#9', "x'! . . x' . x'! . . |", { mid: 'B3' })} ${rest(24)} | ${rest(8)} | ${swagger} | ${shift(swagger, 5)}`, loud: 0.72, pan: -0.35 },
@@ -41,7 +48,17 @@ export const theme: Theme = {
             { by: 'stomp', line: `${two('X . . x X . . .', 'X X . . . . . .', 2)} ${again('X . . x X . . . |', 4)} ${rest(20)} X X X . | X . . x X . . . | ${two('X . . x X . . .', 'X X . . . . . .', 2)}`, loud: 0.7 },
             { by: 'snare', line: `${two('. . X . . . X x', 'X X . . . . . .', 2)} ${again('. . X . . . X x |', 4)} ${rest(20)} X X X x | . . X . . . X x | ${two('. . X . . . X x', 'X X . . . . . .', 2)}`, loud: 0.58, pan: 0.05 },
             { by: 'tss', line: `${two('x x x x x x x x', 'X . . . . . . .', 2)} ${again('x x x x x x x x |', 4)} ${rest(24)} | x x x x x x x x | ${two('x x x x x x x x', 'X . . . . . . .', 2)}`, loud: 0.32, pan: 0.25 },
-          ],
+          ], [
+            { by: 'sax', line: behaving, loud: 0.5, pan: 0.1 },
+            { by: 'clarinet', line: pleased, loud: 0.6 },
+            { by: 'felt', line: `${comp(CAREFUL, 'x*4, x*4, |', { mid: 'C4' })} ${rest(8)}`, loud: 0.5, pan: -0.2 },
+            { by: 'fingers', line: 'C3*3, . G2*3, . | A2*3, . E2*3, . | F2*3, . C3*3, . | G2*3, . D3*3, . | C3*3, . G2*3, . | A2*3, . G2*3, . | D3*3, . A2*3, . | .*8', loud: 0.66 },
+            { by: 'brush', line: `${again('x . X x x . X . |', 7)} ${rest(8)}`, loud: 0.3, pan: 0.05 },
+            { by: 'twang', line: `${rest(56)} | ${burst}`, loud: 0.8, pan: -0.35 },
+            { by: 'trombone', line: `${rest(56)} | ${shift(burst, -12)}`, loud: 0.62, pan: 0.35 },
+            { by: 'snare', line: `${rest(56)} | X . X X . X X X`, loud: 0.6, pan: 0.05 },
+            { by: 'stomp', line: `${rest(56)} | X . X X . X X X`, loud: 0.66 },
+          ]),
           close: [
             { by: 'sax', line: "E4'! E4' G4 . B4'! E5'! D5 B4' | Bb4'! E4'! . . . . . .", loud: 1, pan: 0.1 },
             { by: 'twang', line: "E4'! E4' G4 . B4'! E5'! D5 B4' | Bb4'! E4'! . . . . . .", loud: 0.9, pan: -0.35 },
@@ -74,7 +91,7 @@ export const theme: Theme = {
             { by: 'clap', line: '. . . . X . . . . . . . X . . x | X . X . . . . . . . . . . . . .', loud: 0.6 },
             { by: 'chip', line: 'x . x x . x x . x . x x . x x x | ' + rest(16), loud: 0.4, pan: 0.35 },
           ],
-          body: [
+          body: then([
             { by: 'stab', line: `${big} | ${shift(big, 5)} | ${again("E3+G3+D4*2'! . . . E3+G3+D4' . . . . E3+G3+D4*2'! . . . . | ", 4)} ${rest(32)} | ${big} | ${shift(big, 5)}`, loud: 0.8, pan: 0.05 },
             { by: 'acid', line: `${shift(big, 12)} | ${shift(big, 17)} | E4' . E4' G4' . E4' . D4' E4' . B3' . D4' . E4' . | A4' . A4' G4' . E4' . D4' E4' . B3' . D4' . E4' . | E4' . E4' G4' . E4' . D4' E4' . B4' . D5' . E5' . | Bb4' . A4' G4' . E4' . D4' B3' . . . . . . . | ${rest(32)} | ${shift(big, 12)} | ${shift(big, 17)}`, loud: 0.5, pan: -0.3 },
             { by: 'robots', line: `${small} | ${small} | ${rest(64)} | ${slow(hers, 2)} | ${small} | ${small}`, loud: 0.72 },
@@ -83,7 +100,18 @@ export const theme: Theme = {
             { by: 'punch', line: `${again('X . . . . . x . . . x . . . . . | X . X . . . . . . . . . . . . . |', 2)} ${again('X . . . . . x . . . x . . . . . | X . . x . . . . . . x . . . x . |', 2)} ${rest(32)} | ${again('X . . . . . x . . . x . . . . . | X . X . . . . . . . . . . . . . |', 2)}`, loud: 0.55 },
             { by: 'clap', line: `${again('. . . . X . . . . . . . X . . x | X . X . . . . . . . . . . . . . |', 2)} ${again('. . . . X . . . . . . . X . . x |', 4)} ${rest(32)} | ${again('. . . . X . . . . . . . X . . x | X . X . . . . . . . . . . . . . |', 2)}`, loud: 0.46 },
             { by: 'chip', line: `${again(`x . x x . x x . x . x x . x x x | ${rest(16)} |`, 2)} ${again('x . x x . x x . x . x x . x x x |', 4)} ${rest(32)} | ${again(`x . x x . x x . x . x x . x x x | ${rest(16)} |`, 2)}`, loud: 0.32, pan: 0.35 },
-          ],
+          ], [
+            { by: 'robots', line: slow(behaving, 2), loud: 0.6 },
+            { by: 'crystal', line: slow(pleased, 2), loud: 0.36, pan: 0.3 },
+            { by: 'glassy', line: `${comp(CAREFUL, 'x*16 |', { mid: 'C4', size: 4 })} ${rest(16)}`, loud: 0.4 },
+            { by: 'sub', line: `C2*14 . . | A1*14 . . | F1*14 . . | G1*14 . . | C2*14 . . | A1*14 . . | D2*14 . . | ${rest(16)}`, loud: 0.56 },
+            { by: 'chip', line: `${again('. . . . x . . . . . . . x . . . |', 7)} ${rest(16)}`, loud: 0.3, pan: 0.35 },
+            // It's still running.
+            { by: 'acid', line: `${rest(64)} | {0.2>1} ${again("E4' . E4' . E4' . E4' . E4' . E4' . E4' . E4' .", 3)} {1} ${slow(shift(burst, 0), 2)}`, loud: 0.42, pan: -0.3 },
+            { by: 'stab', line: `${rest(112)} | ${slow(shift(burst, -12), 2)}`, loud: 0.72, pan: 0.05 },
+            { by: 'clap', line: `${rest(112)} | X . . . X . X . . . X . X . X .`, loud: 0.46 },
+            { by: 'punch', line: `${rest(112)} | X . . . X . X . . . X . X . X .`, loud: 0.55 },
+          ]),
           close: [
             { by: 'stab', line: big, loud: 0.88, pan: 0.05 },
             { by: 'acid', line: shift(big, 12), loud: 0.55, pan: -0.3 },
@@ -112,7 +140,7 @@ export const theme: Theme = {
             { by: 'hums', line: manners, loud: 0.9 },
             { by: 'hurdy', line: 'E3+B3*7 . | E3+B3*2 . . . . . .', loud: 0.5, pan: 0.1 },
           ],
-          body: [
+          body: then([
             { by: 'shawm', line: `${swagger} | ${shift(swagger, 5)} | ${rest(16)} | E5'! . G5' E5' . D5'! B4' G4' | A4'! Bb4'! B4*4 . . | ${rest(32)} | ${swagger} | ${shift(swagger, 5)}`, loud: 0.8, pan: -0.2 },
             { by: 'crumhorn', line: `${shift(swagger, -12)} | ${shift(swagger, -7)} | E4'! . E4' D4' . B3'! G3' E3' | A3'! . A3' G3' . E3'! D3' E3' | E3*3' . . D3*3' | B3'! Bb3'! B3*4 . . | ${rest(24)} | . . . . B3'! D4'! E4*2! | ${shift(swagger, -12)} | ${shift(swagger, -7)}`, loud: 0.72, pan: 0.25 },
             { by: 'hums', line: `${manners} | ${manners} | ${rest(32)} | ${hers} | ${rest(16)} | ${manners} | ${manners}`, loud: 0.78 },
@@ -121,7 +149,15 @@ export const theme: Theme = {
             { by: 'war', line: `${again('X . . x X . . . | X X . . . . . . |', 2)} ${again('X . . x X . . . |', 4)} ${rest(20)} X X X . | X . . x X . . . | ${again('X . . x X . . . | X X . . . . . . |', 2)}`, loud: 0.62 },
             { by: 'tabor', line: `${again(`${drums()} |`, 2)} ${again('X . x x X . x x |', 4)} ${rest(20)} x x X X | X . x x X . x x | ${again(`${drums()} |`, 2)}`, loud: 0.48, pan: 0.15 },
             { by: 'tambourine', line: `${again('. . x . . . x . | X . . . . . . . |', 2)} ${again('. . x . . . x x |', 4)} ${rest(24)} | . . x . . . x x | ${again('. . x . . . x . | X . . . . . . . |', 2)}`, loud: 0.34, pan: 0.4 },
-          ],
+          ], [
+            { by: 'crumhorn', line: shift(behaving, -12), loud: 0.62, pan: 0.25 },
+            { by: 'hums', line: pleased, loud: 0.6 },
+            { by: 'lute', line: `${comp(CAREFUL, 'b 1 2 3 2 3 1 2 |', { mid: 'C4', low: 'C3' })} ${rest(8)}`, loud: 0.5, pan: -0.3 },
+            { by: 'finger', line: `${again('x . . x . . x . |', 7)} ${rest(8)}`, loud: 0.36, pan: 0.15 },
+            { by: 'shawm', line: `${rest(56)} | ${burst}`, loud: 0.76, pan: -0.2 },
+            { by: 'war', line: `${rest(56)} | X . X X . X X X`, loud: 0.6 },
+            { by: 'tabor', line: `${rest(56)} | X . X X . X X X`, loud: 0.48, pan: 0.15 },
+          ]),
           close: [
             { by: 'shawm', line: swagger, loud: 1, pan: -0.2 },
             { by: 'crumhorn', line: shift(swagger, -12), loud: 0.75, pan: 0.25 },

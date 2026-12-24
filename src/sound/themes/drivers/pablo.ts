@@ -79,7 +79,7 @@ export const theme: Theme = {
             { by: 'brassy', line: `${rest(8)} | ${tops.C}*8 | ${rest(8)}`, loud: 0.5, pan: -0.2 },
             { by: 'sub', line: `${roots.C}*16 | ${rest(8)}`, loud: 0.7 },
             { by: 'chip', line: `x x x x x x X X | X ${rest(15)}`, loud: 0.4 },
-            { by: 'blip', line: `${rest(16)} | ${PLAIN}`, loud: 1.2 },
+            { by: 'pulse', line: `${rest(16)} | ${PLAIN}`, loud: 1.2 },
           ],
           body: [
             { by: 'lead', line: `${each((sky) => `${SWOOPS[sky]} | ${rest(8)}`)} | ${VERSE} | ${rest(8)} | ${rest(64)} | ${SWOOPS.C} | ${rest(8)}`, loud: 0.55 },
@@ -89,14 +89,14 @@ export const theme: Theme = {
             { by: 'seq', line: `${rest(96)} | ${drift('C Am F C F Am G7')} ${rest(8)} | ${drift('C Am F C F Am G7')} ${rest(8)} | ${rest(24)}`, loud: 0.4, pan: -0.3 },
             { by: 'warm', line: `${rest(160)} | ${['C4+E4+G4', 'C4+E4+A4', 'C4+F4+A4', 'C4+E4+G4', 'C4+F4+A4', 'C4+E4+A4', 'B3+D4+F4'].map((it) => `${it}*8`).join(' | ')} | ${rest(8)} | ${rest(24)}`, loud: 0.4 },
             { by: 'chip', line: `${each(() => `x x x x x x X X | X ${rest(15)}`)} | ${rest(128)} | x x x x x x X X | X ${rest(15)}`, loud: 0.3 },
-            { by: 'blip', line: `${each(() => `${rest(16)} | ${PLAIN}`)} | ${rest(56)} | ${PLAIN} | ${rest(56)} | ${PLAIN} | ${rest(16)} | ${PLAIN}`, loud: 1.05 },
+            { by: 'pulse', line: `${each(() => `${rest(16)} | ${PLAIN}`)} | ${rest(56)} | ${PLAIN} | ${rest(56)} | ${PLAIN} | ${rest(16)} | ${PLAIN}`, loud: 1.05 },
           ],
           close: [
             { by: 'lead', line: `${SWOOPS.Am} | ${rest(8)}`, loud: 0.8 },
             { by: 'crystal', line: `${SWOOPS.Am} | ${rest(8)}`, loud: 0.6, pan: 0.25 },
             { by: 'brassy', line: `${rest(8)} | ${tops.Am}*8 | ${rest(8)}`, loud: 0.5, pan: -0.2 },
             { by: 'sub', line: `${roots.Am}*16 | ${rest(8)}`, loud: 0.7 },
-            { by: 'blip', line: `${rest(16)} | C4*8`, loud: 1.2 },
+            { by: 'pulse', line: `${rest(16)} | C4*8`, loud: 1.2 },
           ],
         };
       },

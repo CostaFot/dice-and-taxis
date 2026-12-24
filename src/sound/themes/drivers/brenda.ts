@@ -3,7 +3,7 @@ import { rest } from '../write.ts';
 
 /** Four seconds of ticks, and a tune that thinks it's got longer than that. */
 const LAPS = [
-  ["C5*4 B4*4 A4*5 G4*5 F4*5 E4' F4' G4' A4' B4' C5' D5' C5' B4'", 'C5'],
+  ["C5*4 A4*4 B4*5 G4*5 A4*5 E4' F4' G4' A4' B4' C5' D5' C5' B4'", 'C5'],
   ["E5*5 D5*5 C5*6 . A4*6 B4' A4' G4' A4' B4' C5' D5' E5' F5'", 'G5'],
   ["G4*4 A4*4 G4*6 E4*7 . F4' E4' D4' E4' F4' G4' A4' B4' C5' D5'", 'E5'],
   ["C5*6 D5*6 E5*6 . C5*3 . D5' C5' B4' A4' G4' A4' B4' C5' D5'", 'C5'],

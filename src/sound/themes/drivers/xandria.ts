@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, comp, rest, shift } from '../write.ts';
+import { again, comp, rest, shift, then } from '../write.ts';
 
 /** Every leap's off the same rock. */
 const CHARGE = 'D4! A4*5! | D4! B4*5! | D4! D5*3! E5*2! | A4*6!';
@@ -7,6 +7,11 @@ const BANNER = 'D4! F#5*5! | D4! E5*5! | D4! D5*3! B4*2! | A4*6!';
 /** The view from the top of the ring road. */
 const PLAIN = 'G4*2 D5*4 | B4*2 F#5*4 | E5*3 D5*3 | A4*6 | G4*2 D5*4 | B4*2 G5*4 | F#5*2 E5*2 D5*2 | E5*6';
 const VICTORY = 'D4! A4*5! | D4! D5*5! | D4! F#5*3! E5*2! | D5*6!';
+
+/** She calls. Somebody answers, from the far side of the multi-storey. It's her. */
+const CALLS = `D4! A4*5! | ${rest(6)} | D4! B4*5! | ${rest(6)} | D4! D5*5! | ${rest(6)} | ${rest(12)}`;
+const ECHO = `${rest(6)} | D4, A4*5, | ${rest(6)} | D4, B4*5, | ${rest(6)} | D4, D5*5, | ${rest(12)}`;
+const ROLL = `X . . . . . | ${rest(6)} | X . . . . . | ${rest(6)} | X . . . . . | {0.25>1} x x x x x x x x x x x x X X X X X X`;
 
 export const theme: Theme = {
   id: 'xandria',
@@ -31,7 +36,7 @@ export const theme: Theme = {
             { by: 'timpani', line: again(`${drums} |`, 4), loud: 0.75 },
             { by: 'crash', line: `X ${rest(23)}`, loud: 0.3 },
           ],
-          body: [
+          body: then([
             { by: 'horn', line: `${CHARGE} | ${BANNER} | ${rest(48)} | ${CHARGE} | ${VICTORY}`, loud: 0.8, pan: -0.15 },
             { by: 'trumpet', line: `${rest(24)} | ${BANNER} | ${rest(48)} | ${CHARGE} | ${VICTORY}`, loud: 0.5, pan: 0.2 },
             { by: 'strings', line: `${rest(48)} | ${PLAIN} | ${sky('D G D A D G A D')}`, loud: 0.62 },
@@ -40,7 +45,12 @@ export const theme: Theme = {
             { by: 'tuba', line: 'D2*4! . . | G2*4! . . | D2*4! . . | A2*4! . . | D2*4! . . | G2*4! . . | B2*4! . . | A2*4! . . | G2*6 | G2*6 | E2*6 | D2*6 | G2*6 | G2*6 | A2*6 | A2*6 | D2*4! . . | G2*4! . . | D2*4! . . | A2*4! . . | D2*4! . . | G2*4! . . | A2*4! . . | D2*4! . .', loud: 0.6 },
             { by: 'timpani', line: `${again(`${drums} |`, 8)} ${again('x . . . . . |', 7)} x x x X X X | ${again(`${drums} |`, 8)}`, loud: 0.56 },
             { by: 'crash', line: `X ${rest(23)} | X ${rest(23)} | ${rest(48)} | X ${rest(23)} | X ${rest(23)}`, loud: 0.24 },
-          ],
+          ], [
+            { by: 'horn', line: CALLS, loud: 0.8, pan: -0.15 },
+            { by: 'trumpet', line: ECHO, loud: 0.3, pan: 0.5, wet: 1 },
+            { by: 'strings', line: `D3+A3*48,`, loud: 0.42 },
+            { by: 'timpani', line: ROLL, loud: 0.56 },
+          ]),
           close: [
             { by: 'horn', line: VICTORY, loud: 1.05, pan: -0.15 },
             { by: 'trumpet', line: VICTORY, loud: 0.6, pan: 0.2 },
@@ -108,7 +118,7 @@ export const theme: Theme = {
             { by: 'hurdy', line: by('D3+A3*24'), loud: 0.27, pan: 0.35 },
             { by: 'war', line: again(`${drums} |`, 4), loud: 0.85 },
           ],
-          body: [
+          body: then([
             { by: 'shawm', line: by(`${CHARGE} | ${BANNER} | ${rest(48)} | ${CHARGE} | ${VICTORY}`), loud: 0.66, pan: -0.2 },
             { by: 'women', line: by(`${rest(24)} | ${BANNER} | ${PLAIN} | ${CHARGE} | ${VICTORY}`), loud: 0.56, pan: 0.2 },
             { by: 'men', line: `${wall('D5 G D A D G Bm A')} ${wall('G Bm Em D G G D A')} ${wall('D5 G D A D G A D')}`, loud: 0.5 },
@@ -116,7 +126,12 @@ export const theme: Theme = {
             { by: 'hurdy', line: by(`D3+A3*48 | ${rest(48)} | D3+A3*48`), loud: 0.24, pan: 0.35 },
             { by: 'war', line: `${again(`${drums} |`, 8)} ${again('X . . . . . |', 7)} x x x X X X | ${again(`${drums} |`, 8)}`, loud: 0.6 },
             { by: 'frame', line: `${rest(48)} | ${again('. . x . x x |', 8)} ${rest(48)}`, loud: 0.4, pan: -0.35 },
-          ],
+          ], [
+            { by: 'shawm', line: by(CALLS), loud: 0.66, pan: -0.2 },
+            { by: 'women', line: by(ECHO), loud: 0.34, pan: 0.5, wet: 1 },
+            { by: 'hurdy', line: by('D3+A3*48'), loud: 0.27, pan: 0.35 },
+            { by: 'war', line: ROLL, loud: 0.6 },
+          ]),
           close: [
             { by: 'shawm', line: by(VICTORY), loud: 0.95, pan: -0.2 },
             { by: 'women', line: by(VICTORY), loud: 0.6, pan: 0.2 },

@@ -86,7 +86,7 @@ export const theme: Theme = {
             { by: 'reese', line: `${bass('C')} | ${rest(8)}`, loud: 0.5 },
             { by: 'punch', line: `${kick} | ${rest(8)}`, loud: 0.55 },
             { by: 'spark', line: `${zip} | ${rest(8)}`, loud: 0.3, pan: 0.35 },
-            { by: 'blip', line: `${rest(32)} | . . . . ${small.slice(0, 9)}`, loud: 1 },
+            { by: 'bits', line: `${rest(32)} | . . . . ${small.slice(0, 9)}`, loud: 1 },
           ],
           body: [
             { by: 'lead', line: `${FINALE} | ${FINALE} | ${rest(40)} | ${rest(72)} | ${lap(FINALE, 3)} | ${lap(FINALE, 3)} | ${rest(8)}`, loud: 0.52 },
@@ -99,7 +99,7 @@ export const theme: Theme = {
             { by: 'reese', line: `${bass('Ab')} | ${bass('D')} | ${rest(112)} | ${lap(bass('F'), 3)} | ${lap(bass('C'), 3)} | ${rest(8)}`, loud: 0.36 },
             { by: 'punch', line: `${kick} | ${kick} | ${kick} | ${rest(8)} | ${rest(72)} | ${kick} | ${kick} | ${rest(8)}`, loud: 0.42 },
             { by: 'spark', line: `${zip} | ${zip} | ${rest(112)} | ${zip} | ${zip} | ${rest(8)}`, loud: 0.24, pan: 0.35 },
-            { by: 'blip', line: `${rest(96)} | . . . . ${small.slice(0, 9)} | ${rest(64)} | . . . . ${small.slice(0, 9)} | ${rest(64)} | . . . . ${shift(small.slice(0, 9), 3)}`, loud: 0.85 },
+            { by: 'bits', line: `${rest(96)} | . . . . ${small.slice(0, 9)} | ${rest(64)} | . . . . ${small.slice(0, 9)} | ${rest(64)} | . . . . ${shift(small.slice(0, 9), 3)}`, loud: 0.85 },
           ],
           close: [
             { by: 'lead', line: `${FINALE} | ${rest(8)}`, loud: 0.72 },
@@ -108,7 +108,7 @@ export const theme: Theme = {
             { by: 'reese', line: `${bass('C')} | ${rest(8)}`, loud: 0.5 },
             { by: 'punch', line: `${kick} | ${rest(8)}`, loud: 0.55 },
             { by: 'spark', line: `${zip} | ${rest(8)}`, loud: 0.3, pan: 0.35 },
-            { by: 'blip', line: `${rest(32)} | . . . . C6*4`, loud: 1 },
+            { by: 'bits', line: `${rest(32)} | . . . . C6*4`, loud: 1 },
           ],
         };
       },

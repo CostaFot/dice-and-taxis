@@ -10,7 +10,7 @@ const sofar = (notes: number, by = 0): string => shift(`${PATTERN.slice(0, notes
 const slip = (notes: number, by = 0): string => shift(`${PATTERN.slice(0, notes - 1).join(' ')}${notes > 1 ? ' ' : ''}${shift(PATTERN[notes - 1] as string, 1)}'! ${rest(8 - notes)}`, by);
 
 /** How far she gets on each go. The last number in each is the one she misses. */
-const GOES = [5, 7, 4, 7] as const;
+const GOES = [5, 7, 4, 6, 7] as const;
 const game = (hit: (notes: number) => string, miss: (notes: number) => string): string =>
   GOES.map((far) => [...Array.from({ length: far - 1 }, (_, i) => hit(i + 1)), miss(far)].join(' | ')).join(' | ');
 
@@ -46,7 +46,7 @@ export const theme: Theme = {
             { by: 'upright', line: walking, loud: 0.62 },
             { by: 'brush', line: game(() => "x . X' x x . X' x", () => "x . X' . . . . ."), loud: 0.3, pan: 0.15 },
             // Somebody at the bar's started to care.
-            { by: 'sax', line: `${rest(8 * 12)} | E4*7, . | F4*7, . | ${rest(16)} | C5*4, B4*4, | A4*7, . | C5*7, . | D5*4, B4*4, | E5*7, . | G5*6, . . | ${rest(8)}`, loud: 0.36, pan: -0.35 },
+            { by: 'sax', line: `${rest(8 * 12)} | E4*7, . | F4*7, . | ${rest(16)} | ${rest(48)} | C5*4, B4*4, | A4*7, . | C5*7, . | D5*4, B4*4, | E5*7, . | G5*6, . . | ${rest(8)}`, loud: 0.36, pan: -0.35 },
           ],
           close: [
             { by: 'vibes', line: `${sofar(6)} | ${sofar(7)}`.replace(/D5 \.\*1$/, 'D5*2'), loud: 1.1, pan: -0.1 },

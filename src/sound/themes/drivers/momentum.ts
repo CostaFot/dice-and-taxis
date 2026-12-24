@@ -89,14 +89,16 @@ export const theme: Theme = {
           bar: 8,
           beat: 2,
           open: [
-            { by: 'blip', line: onward(OPEN, 0), loud: 0.95 },
+            { by: 'sine', line: onward(OPEN, 0), loud: 0.95 },
+            { by: 'knock', line: onward(OPEN, 0), loud: 0.42 },
             { by: 'seq', line: shift(onward(OPEN, 0), -12), loud: 0.62, pan: -0.2 },
             { by: 'rubber', line: road('A1 A1 F1 F1 G1'), loud: 0.62 },
             { by: 'thump', line: kick, loud: 0.5 },
             { by: 'chip', line: '. . x . . . x .', loud: 0.36, pan: 0.3 },
           ],
           body: [
-            { by: 'blip', line: onward(BODY, OPEN), loud: 0.8 },
+            { by: 'sine', line: onward(BODY, OPEN), loud: 0.8 },
+            { by: 'knock', line: onward(BODY, OPEN), loud: 0.34 },
             { by: 'seq', line: shift(onward(BODY, OPEN), -12), loud: 0.5, pan: -0.2 },
             { by: 'haze', line: `${hum(chords)} A3+B3+C4+E4*8`, loud: 0.26 },
             { by: 'rubber', line: road(bass), loud: 0.5 },
@@ -108,7 +110,8 @@ export const theme: Theme = {
             { by: 'chip', line: '. . x . . . x .', loud: 0.3, pan: 0.3 },
           ],
           close: [
-            { by: 'blip', line: onward(CLOSE, OPEN + BODY), loud: 0.95 },
+            { by: 'sine', line: onward(CLOSE, OPEN + BODY), loud: 0.95 },
+            { by: 'knock', line: onward(CLOSE, OPEN + BODY), loud: 0.42 },
             { by: 'seq', line: shift(onward(CLOSE, OPEN + BODY), -12), loud: 0.62, pan: -0.2 },
             { by: 'rubber', line: `${road('F1 G1')} | A1*16`, loud: 0.62 },
             { by: 'thump', line: `${kick} | ${kick} | x ${rest(15)}`, loud: 0.5 },

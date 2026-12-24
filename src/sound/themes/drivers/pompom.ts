@@ -69,7 +69,7 @@ export const theme: Theme = {
           open: [
             { by: 'bits', line: OPEN, loud: 1, pan: 0.1 },
             { by: 'sine', line: STROLL, loud: 0.72, pan: -0.15 },
-            { by: 'rhodes', line: lift('Cmaj7 Fmaj7 Cmaj7 G6'), loud: 0.42, pan: 0.25 },
+            { by: 'rhodes', line: lift('Cmaj7 F6 Cmaj7 G6'), loud: 0.42, pan: 0.25 },
             { by: 'rubber', line: low('C2 F1 C2 G1'), loud: 0.62 },
             { by: 'chip', line: '. . x . . . x .', loud: 0.36, pan: -0.35 },
           ],
@@ -77,7 +77,7 @@ export const theme: Theme = {
             { by: 'bits', line: BODY, loud: 0.92, pan: 0.1 },
             { by: 'sine', line: `${BACK} | ${ROUND} | ${rest(32)} | ${STROLL} | ${STROLL} | ${BACK}`, loud: 0.56, pan: -0.15 },
             { by: 'oohs', line: `${rest(64)} | ${BENCH} | ${rest(96)}`, loud: 0.56, pan: 0.05 },
-            { by: 'rhodes', line: lift('Cmaj7 Fmaj7 G6 C6 Fmaj7 Cmaj7 Dm7 C6 Am7 Em7 Fmaj7 G6 Cmaj7 Fmaj7 C6 G6 Cmaj7 Fmaj7 Cmaj7 G6 Cmaj7 Fmaj7 G6 C6'), loud: 0.34, pan: 0.25 },
+            { by: 'rhodes', line: lift('Cmaj7 F6 G6 C6 F6 Cmaj7 Dm7 C6 Am7 Em7 F6 G6 Cmaj7 F6 C6 G6 Cmaj7 F6 Cmaj7 G6 Cmaj7 F6 G6 C6'), loud: 0.34, pan: 0.25 },
             { by: 'warm', line: `${rest(64)} | C4+E4*8 | B3+G4*8 | C4+F4*8 | B3+D4*8 | ${rest(96)}`, loud: 0.34 },
             { by: 'rubber', line: low('C2 F1 G1 C2 F1 C2 D2 C2 A1 E1 F1 G1 C2 F1 C2 G1 C2 F1 C2 G1 C2 F1 G1 C2'), loud: 0.5 },
             { by: 'chip', line: '. . x . . . x .', loud: 0.3, pan: -0.35 },

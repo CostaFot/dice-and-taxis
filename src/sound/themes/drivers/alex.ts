@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, comp, rest, shift } from '../write.ts';
+import { again, comp, rest, shift, then } from '../write.ts';
 
 /** The whole thing, which hardly ever happens. */
 const all = 'A4 C5 B4*2 G4*2 E5*2 | D5*3 B4 C5*4 | A4 C5 B4*2 G4*2 A4*2 | G4*8';
@@ -7,6 +7,10 @@ const all = 'A4 C5 B4*2 G4*2 E5*2 | D5*3 B4 C5*4 | A4 C5 B4*2 G4*2 A4*2 | G4*8';
 const most = 'A4 C5 B4*2 G4*2, {0.7} E4, {0.5} D4, {1} | .*8';
 const some = 'A4 C5 B4*2 {0.7} G4*3, {1} . | .*8';
 const hardly = 'A4 C5 {0.7} B4*5, {1} . | .*8';
+
+/** Stuck on the first two. It might be on purpose. */
+const fiddling = `${again('A4, C5, A4, C5, A4, C5, A4, C5, |', 5)} A4, C5, {0.7} A4*5, {1} .`;
+const elsewhere = 'D4*3, F4, E4*4, | C4*6, . . | C4*3, E4, D4*4, | G3*6, . . | D4*3, F4, E4*2, C4*2, | D4*7, .';
 
 export const theme: Theme = {
   id: 'alex',
@@ -26,18 +30,24 @@ export const theme: Theme = {
             { by: 'felt', line: `F2+C4+E4*8, | ${rest(8)} | F2+C4+E4*8, | ${rest(8)}`, loud: 0.55, pan: 0.25 },
             { by: 'fingers', line: `F2*4 C3*3 . | F2*3 . . . . . | F2*4 C3*3 . | E2*3 . . . . .`, loud: 0.6 },
           ],
-          body: [
+          body: then([
             { by: 'twang', line: `${most} | ${hardly} | ${rest(16)} | ${all} | ${rest(16)} | ${some}`, loud: 0.85, pan: -0.15 },
-            { by: 'felt', line: `F2+C4+E4*8, | ${rest(8)} | F2+C4+E4*8, | ${rest(8)} | ${under('Am7 G6')} ${under('Fmaj7 G6 Fmaj7 C')} ${under('Fmaj7 Am7')} F2+C4+E4*8, | ${rest(8)}`, loud: 0.42, pan: 0.25 },
+            { by: 'felt', line: `F2+C4+E4*8, | ${rest(8)} | F2+C4+E4*8, | ${rest(8)} | ${under('Am7 G6')} ${under('Fmaj7')} ${comp('G6', 'b3*3, 2,', { mid: 'C4', low: 'F2' })} ${comp('C', 'b1*2, 2*2, |', { mid: 'C4', low: 'F2' })} ${under('Fmaj7 C')} ${under('Fmaj7 Am7')} F2+C4+E4*8, | ${rest(8)}`, loud: 0.42, pan: 0.25 },
             { by: 'fingers', line: `F2*4 C3*3 . | F2*3 . . E2 . . | F2*4 C3*3 . | D2*3 . . . . . | A2*4 E3*3 . | G2*4 D3*2 E2*2 | F2*4 C3*4 | G2*4 D3*3 G2 | F2*4 C3*3 G2 | C3*6 G2*2 | F2*4 C3*3 . | A2*4 G2*3 . | F2*4 C3*3 . | F2*3 . . . . .`, loud: 0.55 },
             { by: 'brush', line: `${rest(64)} | ${again('x . . x X . x . |', 4)} x . . x X . . . | ${rest(8)} | ${rest(16)}`.replace(`${rest(64)}`, `${rest(16)} | x . . x X . x . | x . . . . . . . | x . . x X . x . | x . . x X . x .`), loud: 0.34, pan: 0.1 },
             // The bit he doesn't mention.
             { by: 'cello', line: `${rest(48)} | C4*4, D4*2, C4*2, | B3*4, D4*4, | C4*4, E4*2, F4*2, | E4*6, . . | ${rest(32)}`, loud: 0.62, pan: 0.1 },
             { by: 'glock', line: `${rest(64)} | . . . . . . C6, B5, | G5*4, E6*4, | ${rest(32)}`.replace(`${rest(64)}`, `${rest(48)} | ${rest(16)}`), loud: 0.22, pan: 0.4 },
-          ],
+          ], [
+            { by: 'twang', line: fiddling, loud: 0.5, pan: -0.15 },
+            { by: 'cello', line: elsewhere, loud: 0.62, pan: 0.1 },
+            { by: 'felt', line: under('Dm7 Am7 Fmaj7 C Dm7 G'), loud: 0.4, pan: 0.25 },
+            { by: 'fingers', line: 'D2*4 A2*3 . | A2*4 E2*3 . | F2*4 C3*3 . | C3*4 G2*3 . | D2*4 A2*3 . | G2*5 . . .', loud: 0.55 },
+            { by: 'brush', line: 'x . . x X . x .', loud: 0.3, pan: 0.1 },
+          ]),
           close: [
             { by: 'twang', line: 'A4 C5 B4*2 G4*2, E5*2 | D5*3, B4, C5*4,', loud: 1, pan: -0.15 },
-            { by: 'felt', line: 'F2+C4+E4*8, | G2+B3+F4*4, C3+B3+E4*4,', loud: 0.5, pan: 0.25 },
+            { by: 'felt', line: 'F2+C4+E4*8, | G2+B3+F4*4, C3+G3+E4*4,', loud: 0.5, pan: 0.25 },
             { by: 'cello', line: 'C4*4, A3*4, | B3*4, G3*4,', loud: 0.5, pan: 0.1 },
           ],
         };
@@ -60,17 +70,17 @@ export const theme: Theme = {
           body: [
             { by: 'rhodes', line: `${some} | ${most} | ${shift(hardly, -2)} | ${rest(16)} | ${all} | ${rest(16)} | ${hardly}`, loud: 0.8 },
             { by: 'backwards', line: `${rest(8)} | . . G4, . . . . . | ${rest(8)} | . . . E5, . . . . | ${rest(8)} | . . A4, . . . F4, . | . . . . . . D5, . | . . . . E5, . . . | ${rest(32)} | . . C5, . . . . . | . . . . . . . . | ${rest(8)} | . . A4, . . . . .`, loud: 0.4, pan: 0.4 },
-            { by: 'warm', line: wash('Fmaj7 Fmaj7 Fmaj7 Em7 Bbmaj7 Bbmaj7 Am7 G6 Fmaj7 G6 Fmaj7 Cmaj7 Fmaj7 Em7 Fmaj7 Fmaj7'), loud: 0.36 },
+            { by: 'warm', line: `${wash('Fmaj7 Fmaj7 Fmaj7 Em7 Bbmaj7 Bbmaj7 Am7 G6 Fmaj7')} ${comp('G7 C', 'x*4', { mid: 'C4', size: 4 })} | ${wash('Fmaj7 Cmaj7 Fmaj7 Em7 Fmaj7 Fmaj7')}`, loud: 0.36 },
             { by: 'sub', line: 'F1*5 . . . | F1*3 . . . . . | F1*5 . . . | E1*5 . . . | Bb1*5 . . . | Bb1*3 . . . . . | A1*5 . . . | G1*5 . . . | F1*7 . | G1*7 . | F1*7 . | C2*7 . | F1*5 . . . | E1*5 . . . | F1*5 . . . | F1*3 . . . . .', loud: 0.5 },
             { by: 'boom', line: 'x . . . . x . . | x . . . . . . .', loud: 0.42 },
             { by: 'rim', line: '. . . . x . . .', loud: 0.36, pan: 0.15 },
             { by: 'tape', line: '. . x . . . x .', loud: 0.28, pan: -0.2 },
-            { by: 'oohs', line: `${rest(64)} | E4*4, D4*4, | F4*3, D4, E4*4, | E4*4, F4*4, | E4*7, . | ${rest(32)}`, loud: 0.5, pan: 0.1 },
+            { by: 'oohs', line: `${rest(64)} | E4*4, D4*4, | F4*3, D4, E4*4, | E4*8, | E4*7, . | ${rest(32)}`, loud: 0.5, pan: 0.1 },
             { by: 'crystal', line: `${rest(64)} | . . . . . . . . | . . . . G5 B5 C6*2 | . . . . . . . . | . . C5 E5 G5 B5 E6*2 | ${rest(32)}`, loud: 0.26, pan: -0.4 },
           ],
           close: [
             { by: 'rhodes', line: 'A4 C5 B4*2 G4*2, E5*2 | D5*3, B4, C5*4,', loud: 1 },
-            { by: 'warm', line: 'E3+A3+C4*8 | F3+B3+D4*4 E3+G3+B3*4', loud: 0.42 },
+            { by: 'warm', line: 'E3+A3+C4*8 | F3+B3+D4*4 E3+G3+C4*4', loud: 0.42 },
             { by: 'sub', line: 'F1*7 . | G1*4 C2*4', loud: 0.6 },
           ],
         };
@@ -88,14 +98,20 @@ export const theme: Theme = {
             { by: 'lute', line: `${some} | ${most}`, loud: 1.1, pan: -0.1 },
             { by: 'gamba', line: 'F2*8, | F2*5, . . . | F2*8, | E2*5, . . .', loud: 0.55, pan: 0.15 },
           ],
-          body: [
+          body: then([
             { by: 'lute', line: `${hardly} | ${most} | A2*8, | E3 B3 E4 G4*2, . . . | ${all} | ${hardly} | ${rest(16)}`, loud: 0.9, pan: -0.1 },
             { by: 'gamba', line: 'F2*8, | F2*5, . . . | F2*8, | D2*5, . . . | A2*8, | E2*8, | F2*8, | G2*8, | F2*8, | C3*8, | F2*8, | F2*5, . . . | D2*8, | E2*8,', loud: 0.48, pan: 0.15 },
             { by: 'viols', line: `${rest(48)} | A3+C4+E4*8, | G3+B3+D4*4, G3+C4+E4*4, | F3+A3+C4*4, A3+C4+F4*4, | G3+C4+E4*8, | ${rest(32)}`, loud: 0.5 },
             { by: 'harp', line: `${rest(48)} | ${roll('F G F C')} ${rest(32)}`, loud: 0.4, pan: 0.35 },
             { by: 'tenor', line: `${rest(80)} | ${rest(16)} | A4*5, G4, F4*2, | G4*7, .`.replace(`${rest(80)} | ${rest(16)}`, rest(96)), loud: 0.42, pan: -0.35 },
             { by: 'finger', line: `${rest(16)} | x . . . x . . . | . . . . . . . . | x . . . x . x . | x . . . x . . . | ${again('x . . x x . x . |', 4)} ${rest(16)} | x . . . x . x . | x . . . . . . .`, loud: 0.32, pan: 0.3 },
-          ],
+          ], [
+            { by: 'lute', line: fiddling, loud: 0.62, pan: -0.1 },
+            { by: 'viol', line: elsewhere, loud: 0.6, pan: 0.2 },
+            { by: 'gamba', line: 'D2*8, | A2*8, | F2*8, | C3*8, | D2*8, | G2*7, .', loud: 0.45, pan: 0.15 },
+            { by: 'harp', line: roll('Dm Am F C Dm G'), loud: 0.34, pan: 0.35 },
+            { by: 'finger', line: 'x . . . x . x .', loud: 0.3, pan: 0.3 },
+          ]),
           close: [
             { by: 'lute', line: 'A4 C5 B4*2 G4*2 E5*2 | D5*3 B4 C5*4', loud: 1.05, pan: -0.1 },
             { by: 'gamba', line: 'F2*8, | G2*4, C2*4,', loud: 0.55, pan: 0.15 },

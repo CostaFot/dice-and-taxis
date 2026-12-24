@@ -3,12 +3,12 @@ import { again, comp, rest, shift } from '../write.ts';
 
 /** The same sensible figure on each of its chords. The third note's the one that's come loose. */
 const FIGURES = {
-  C: ["C5' E5'", 'D5', "G4' A4' C5' B4' G4'"],
-  Am: ["A4' C5'", 'B4', "E4' F4' A4' G4' E4'"],
-  F: ["F4' A4'", 'G4', "C5' D5' F5' E5' C5'"],
-  G: ["G4' B4'", 'A4', "D5' E5' D5' B4' G4'"],
-  Dm: ["D5' F5'", 'E5', "A4' B4' D5' C5' A4'"],
-  Em: ["E5' G5'", 'F#5', "B4' C5' E5' D5' B4'"],
+  C: ["C5' E5'", 'D5', "G4' C5' B4' A4' B4'"],
+  Am: ["A4' C5'", 'B4', "E4' A4' G4' F4' G4'"],
+  F: ["F4' A4'", 'G4', "C5' F5' E5' D5' E5'"],
+  G: ["G4' B4'", 'A4', "D5' G5' F5' E5' F5'"],
+  Dm: ["D5' F5'", 'E5', "A4' D5' C5' B4' C5'"],
+  Em: ["E5' G5'", 'F#5', "B4' E5' D5' C5' D5'"],
 } as const;
 type Chord = keyof typeof FIGURES;
 
