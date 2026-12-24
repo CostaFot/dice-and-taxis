@@ -194,6 +194,9 @@
   --beam: #8dffb0;
   --foam: #ffffff;
   --sucker: #ffb3d9;
+  --golden: rgb(255 176 0 / 0.2);
+  --frost: rgb(255 255 255 / 0.4);
+  --snow: #ffffff;
 }
 
 .map-dusk {
@@ -218,6 +221,9 @@
   --undead: rgb(110 170 0 / 0.26);
   --eerie: rgb(70 10 160 / 0.2);
   --foam: #ffb9d2;
+  --golden: rgb(255 200 40 / 0.24);
+  --frost: rgb(255 236 246 / 0.36);
+  --snow: #fff0f6;
 }
 
 .map-night {
@@ -244,4 +250,7 @@
   --undead: rgb(120 210 0 / 0.15);
   --eerie: rgb(110 60 255 / 0.18);
   --foam: #8f86ff;
+  --golden: rgb(255 170 60 / 0.16);
+  --frost: rgb(190 200 255 / 0.2);
+  --snow: #d5d9ff;
 }

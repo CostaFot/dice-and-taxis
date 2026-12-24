@@ -2,10 +2,12 @@ import { type CSSProperties, memo, type ReactNode, useRef } from 'react';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { useOutside } from '../fx/outside.ts';
-import { CITY_BOUNDS, type City as CityPlan, cityOf, nodeAt, type Point, type Road, type RoadKind } from '../game/city.ts';
-import type { ActiveCondition, CityId, DistrictId, NodeId } from '../game/types.ts';
+import { CITY_BOUNDS, type City as CityPlan, cityOf, nodeAt, type Point, type Road, roadId, type RoadKind } from '../game/city.ts';
+import { keyOf, type Trouble, troubleOf, unkey } from '../game/trouble.ts';
+import type { ActiveCondition, CityId, ConditionId, DistrictId, NodeId } from '../game/types.ts';
 import type { Light } from './backdrops.tsx';
 import { buildingsOf, WIDTHS } from './buildings.ts';
+import { Drawing as Picture } from './icons.tsx';
 import { INK, Ink } from './kit.tsx';
 import { LANDMARKS } from './landmarks.tsx';
 import { Taxi } from './taxis.tsx';
@@ -96,6 +98,31 @@ function drawn(id: CityId) {
   return drawing;
 }
 
+/** How far into a shut road the barrier stands, in map units. */
+const BARRIER = 15;
+
+/** Which roads something's done something to, and where the barriers go. */
+function marked(city: CityPlan, { shut, slow, quick }: Trouble) {
+  const roads = [];
+  for (const [how, ids] of [['slow', slow], ['quick', quick], ['shut', shut]] as const) {
+    for (const kind of ['lane', 'side', 'main', 'ferry'] as const) {
+      const d = city.roads.filter((road) => road.kind === kind && ids.has(roadId(road.a, road.b))).map(({ a, b }) => line([city.node(a), city.node(b)])).join('');
+      if (d) roads.push({ how, kind, d });
+    }
+  }
+  const barriers = city.roads.flatMap(({ a, b }) => {
+    if (!shut.has(roadId(a, b))) return [];
+    return [[a, b], [b, a]].flatMap(([near = a, far = b]) => {
+      if (city.roadsAt(near).every((id) => shut.has(id))) return [];
+      const [from, to] = [city.node(near), city.node(far)];
+      const long = Math.hypot(to.x - from.x, to.y - from.y);
+      const share = Math.min(0.5, BARRIER / long);
+      return [{ x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share, angle: (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI }];
+    });
+  });
+  return { roads, barriers };
+}
+
 export const routeLine = (route: readonly NodeId[]) => line(route.map(nodeAt));
 
 /** How big a district's name is on screen. It stays readable as the map shrinks. */
@@ -170,9 +197,12 @@ const City = memo(function City({ city: id, conditions, names }: { city: CityId;
   const { districts, under, ground, over, ferry, boats, bridges, enchanted, river, sea, landmarks } = drawn(id);
   const widths = WIDTHS[id];
   const busy = new Map<DistrictId, string>();
-  for (const active of conditions ? conditions.split(',') : []) {
-    for (const district of CONDITIONS[active as keyof typeof CONDITIONS].districts ?? []) busy.set(district, active);
-  }
+  const active = conditions ? conditions.split(',').map(unkey) : [];
+  for (const { id: on } of active) for (const district of CONDITIONS[on].districts ?? []) busy.set(district, on);
+  const marks = active.flatMap((item) => {
+    const trouble = troubleOf(item);
+    return trouble ? [marked(city, trouble)] : [];
+  });
   const shown = new Set(names.split(','));
   return (
     <>
@@ -223,6 +253,26 @@ const City = memo(function City({ city: id, conditions, names }: { city: CityId;
         <path key={kind} d={d} className="map-deck-shadow" strokeWidth={widths[kind] - 4} transform="translate(9 14)" />
       ))}
       <Streets roads={over} widths={widths} className="map-over" />
+      {marks.map(({ roads, barriers }, i) => (
+        <g key={i}>
+          {roads.map(({ how, kind, d }) => (
+            <g key={`${how}-${kind}`} className={`map-${how}`} fill="none">
+              <path d={d} strokeWidth={widths[kind] + 1} />
+              <path d={d} strokeWidth={widths[kind] - 4} />
+              <path d={d} strokeWidth={widths[kind] - 4} />
+            </g>
+          ))}
+          {barriers.map(({ x, y, angle }) => (
+            <g key={`${x} ${y}`} transform={`translate(${x} ${y}) rotate(${angle + 90})`}>
+              <Ink width={2.4}>
+                <path d="M-15-4h30v8h-30z" fill="#FFF" />
+                <path d="M-15 4l5-8h6l-5 8zM-4 4l5-8h6l-5 8zM7 4l5-8h3v4l-2 4z" fill="var(--flame)" stroke="none" />
+                <path d="M-15-4h30v8h-30z" />
+              </Ink>
+            </g>
+          ))}
+        </g>
+      ))}
       {districts.filter((district) => busy.has(district.id)).map(({ id: district, d }) => (
         <path key={district} d={d} className={`map-busy map-busy-${busy.get(district)}`} />
       ))}
@@ -321,7 +371,7 @@ export function CityMap({
   smooth?: boolean;
   children?: ReactNode;
 }) {
-  const key = conditions.map((item) => item.id).join();
+  const key = conditions.map(keyOf).join();
   const scale = shape.width / view.width;
   const transform = `translate(${shape.width / 2}px, ${shape.height / 2}px) scale(${scale}) translate(${-view.x}px, ${-view.y}px)`;
   const camera = {
@@ -341,6 +391,7 @@ export function CityMap({
       <canvas ref={under} />
       <svg {...paper}>
         <g {...camera}>
+          {conditions.flatMap((item) => signsOf(item).map((sign, i) => <Sign key={`${item.id}${i}`} {...sign} k={1 / scale} />))}
           {children}
           {place && <PinMarker place={place} k={1 / scale} />}
         </g>
@@ -351,6 +402,29 @@ export function CityMap({
 }
 
 /* Things on the map. Sizes are in map units, so `k` undoes the zoom. */
+
+/** Where to put the sign that says what's going on, and which colour. A portal's got two ends. */
+function signsOf(item: ActiveCondition) {
+  const trouble = troubleOf(item);
+  if (!trouble) return [];
+  const { site, shut, quick } = trouble;
+  const how = quick.size > 0 ? 'quick' : shut.size > 0 ? 'shut' : 'slow';
+  return [site.at, ...(site.out ? [site.out] : [])].map(([x, y]) => ({ x, y, id: item.id, how }));
+}
+
+function Sign({ x, y, id, how, k }: Point & { id: ConditionId; how: string; k: number }) {
+  return (
+    <g style={{ transform: `translate(${x}px, ${y}px) scale(${k})` }} className={`sign sign-${how}`}>
+      <ellipse cx={0} cy={1} rx={6} ry={2.6} fill={INK} opacity={0.25} />
+      <path d="M0 0v-14" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <circle cx={0} cy={-26} r={15} className="sign-ring" stroke={INK} strokeWidth={2.4} />
+      <circle cx={0} cy={-26} r={11.5} fill="#fff" />
+      <g transform="translate(-9.6 -35.6) scale(.6)">
+        <Picture name={id} />
+      </g>
+    </g>
+  );
+}
 
 export function CarMarker({ city, x, y, angle = 0, color, k, chosen }: Point & { city: CityId; angle?: number; color: string; k: number; chosen?: boolean }) {
   return (

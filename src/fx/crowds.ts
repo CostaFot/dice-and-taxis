@@ -1,35 +1,14 @@
-import type { BitId } from '../art/bits.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import { type City, nodeAt, type Point, type Road } from '../game/city.ts';
 import type { DistrictId, NodeId } from '../game/types.ts';
-import { type Bit, drift, toss } from './air.ts';
-import { paintAir } from './canvas.ts';
-import { among, type Happening, inView, lot, onMap, onScreen, put, type Scene, shadow, sized, stand, thin, trail, walk, wash } from './ground.ts';
+import { type Bit, toss } from './air.ts';
+import { among, type Happening, inView, lot, onMap, onScreen, put, shadow, sized, stand, thin, trail, walk, wash } from './ground.ts';
 import type { Paint } from './paint.ts';
+import { crowd, flying, type Standing } from './streetlife.ts';
 
 /** Who's out on the streets. */
 
 const PARTY: readonly Paint[] = ['pink', 'sky', 'cab', 'lime', 'teal', 'cream'];
-
-function flying(scene: Scene, air: Bit[]): void {
-  const { context, sharp, color, camera, since } = scene;
-  drift(air, since);
-  paintAir(context, air, sharp, color, camera);
-  context.setTransform(sharp, 0, 0, sharp, 0, 0);
-}
-
-interface Standing {
-  at: Point;
-  paint: Paint;
-  size: number;
-  up: number;
-  turn: number;
-}
-
-/** Whoever's nearest is in front. */
-function crowd(scene: Scene, look: BitId, people: Standing[]): void {
-  for (const { at, paint, size, up, turn } of people.sort((a, b) => a.at.y - b.at.y)) stand(scene, look, paint, at, size, { up, turn });
-}
 
 /** Three parades going round and round, everybody with a lid over their head and a Mexican wave going down the line. */
 export function festival(city: City): Happening {

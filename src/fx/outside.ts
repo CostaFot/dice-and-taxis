@@ -1,18 +1,24 @@
 import { type RefObject, useEffect, useRef } from 'react';
 import type { Light } from '../art/backdrops.tsx';
 import { type City, cityOf, type Point } from '../game/city.ts';
+import { type Trouble, troubleOf, unkey } from '../game/trouble.ts';
 import type { CityId, ConditionId } from '../game/types.ts';
 import { type Bit, drift, toss } from './air.ts';
 import { still } from './Burst.tsx';
 import { type Camera, fit, paintAir } from './canvas.ts';
 import { derby, festival, strike, zombies } from './crowds.ts';
 import type { Happening, Scene } from './ground.ts';
+import { flood, marathon, market, motorcade, pigeons, pothole, roadworks, schoolRun } from './normal.ts';
 import { paints } from './paint.ts';
 import { aliens, deepOne } from './visitors.ts';
-import { fog, rain } from './weather.ts';
+import { fog, golden, leaves, rain, snow } from './weather.ts';
 
-/** In the order they're drawn. */
-export const OUTSIDE: Record<ConditionId, (city: City) => Happening> = { deepOne, zombies, strike, derby, festival, aliens, rain, fog };
+/** In the order they're drawn. The ones that are somewhere in particular are told where. */
+export const OUTSIDE: Record<ConditionId, (city: City, trouble: Trouble) => Happening> = {
+  deepOne, zombies, strike, derby, festival, aliens,
+  flood, pothole, roadworks, market, schoolRun, motorcade, marathon, pigeons,
+  golden, leaves, snow, rain, fog,
+};
 
 /** Map units a second. Slower than this isn't going anywhere, and faster than that is a different car. */
 const DRIVING = [3, 900] as const;
@@ -50,7 +56,12 @@ let left: Going | null = null;
 
 function take(where: CityId, ids: string): Going {
   const same = left?.ids === ids && left.where === where;
-  const list = () => (Object.keys(OUTSIDE) as ConditionId[]).filter((id) => ids.split(',').includes(id)).map((id) => OUTSIDE[id](cityOf(where)));
+  const active = new Map((ids ? ids.split(',') : []).map(unkey).map((item) => [item.id, item]));
+  const list = () =>
+    (Object.keys(OUTSIDE) as ConditionId[]).flatMap((id) => {
+      const item = active.get(id);
+      return item ? [OUTSIDE[id](cityOf(where), troubleOf(item) as Trouble)] : [];
+    });
   const going = left && same ? left : { where, ids, list: [...list(), exhaust()], now: 0 };
   left = null;
   return going;
@@ -69,7 +80,7 @@ const SLIVER = 86;
 
 /**
  * Shows what's going on in the city: one canvas for what's on the ground and one for what's over
- * your head. `streets` is the part of the map that moves.
+ * your head. `ids` are the conditions as `keyOf` has them, and `streets` is the part of the map that moves.
  */
 export function useOutside(city: CityId, ids: string, light: Light, focus: Point, pin: Point | undefined, streets: RefObject<SVGGElement | null>) {
   const under = useRef<HTMLCanvasElement>(null);

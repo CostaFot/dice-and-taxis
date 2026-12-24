@@ -1,7 +1,9 @@
+import type { BitId } from '../art/bits.ts';
 import type { City, Point } from '../game/city.ts';
-import { type Bit, drift, toss } from './air.ts';
+import { type Bit, drift, type Throw, toss } from './air.ts';
 import { paintAir } from './canvas.ts';
-import { among, type Happening, inView, lot, onMap, onScreen, oval, type Scene, sized, thin, wash } from './ground.ts';
+import { among, type Happening, inView, lot, onMap, onScreen, oval, put, type Scene, sized, stand, thin, wash } from './ground.ts';
+import type { Paint } from './paint.ts';
 
 /** What falls out of the sky. */
 
@@ -82,7 +84,7 @@ export function rain(city: City): Happening {
     while (splashes[0] && splashes[0].age >= SPLASH) splashes.shift();
   }
 
-  function falling({ context, width, height, since, color }: Scene): void {
+  function drizzle({ context, width, height, since, color }: Scene): void {
     const count = Math.min(MOST_DROPS, (width * height) / ROOM.drop);
     const wide = width - SLANT * height;
     context.strokeStyle = color('rain');
@@ -116,7 +118,143 @@ export function rain(city: City): Happening {
       drift(spray, since);
       paintAir(context, spray, sharp, color, camera);
       context.setTransform(sharp, 0, 0, sharp, 0, 0);
-      falling(scene);
+      drizzle(scene);
+    },
+  };
+}
+
+export interface Falling {
+  look: BitId;
+  tints: readonly Paint[];
+  /** How many there are on a full screen. */
+  many: number;
+  size: readonly [from: number, to: number];
+  /** Pixels a second, down and sideways. */
+  speed: number;
+  slant?: number;
+  /** Pixels it swings from side to side, and times a second. */
+  sway?: number;
+  /** Turns a second. */
+  spin?: number;
+  alpha?: number;
+}
+
+/** Things coming down in front of the map, not quite straight. */
+export function falling({ look, tints, many, size: [small, large], speed, slant = 0, sway = 0, spin = 0, alpha = 1 }: Falling) {
+  const all = Array.from({ length: many }, (_, i) => ({ x: lot(i * 3 + 1), y: lot(i * 7 + 2), own: lot(i), tint: tints[i % tints.length] as Paint }));
+  return (scene: Scene): void => {
+    const { width, height, now, since } = scene;
+    const count = Math.min(many, (many * width * height) / 130_000);
+    const wide = width + Math.abs(slant) * height + 40;
+    for (const [i, one] of all.entries()) {
+      if (i >= count) break;
+      one.y += (since * speed * (0.7 + one.own * 0.6)) / (height + 60);
+      if (one.y > 1 || one.y < 0) Object.assign(one, { x: Math.random(), y: one.y - Math.floor(one.y) });
+      const y = one.y * (height + 60) - 30;
+      const x = one.x * wide - 20 - Math.max(0, slant * height) + slant * y + Math.sin(now * 1.7 + one.own * 40) * sway;
+      put(scene, look, one.tint, x, y, small + (large - small) * one.own, { turn: one.own * 6 + now * spin * Math.PI * 2 * (i % 2 ? 1 : -1), alpha });
+    }
+  };
+}
+
+/** What's settled at the corners. It goes everywhere when you drive through it. */
+function heaps(city: City, share: number, draw: (scene: Scene, at: Point, size: number, id: number) => void, spill: Omit<Throw, 'aim'>) {
+  const air: Bit[] = [];
+  let through = -1;
+  return (scene: Scene): void => {
+    const { camera, focus, heading } = scene;
+    for (const { id, x, y } of city.corners) {
+      const own = lot(id);
+      const size = Math.max(9, 21 * camera.scale) * (0.8 + own) * among(own, share * thin(scene));
+      const at = onScreen(scene, { x: x + own * 24 - 6, y: y + 6 });
+      if (size < 1 || !inView(scene, at, 40)) continue;
+      draw(scene, at, size, id);
+      if (heading !== null && through !== id && Math.hypot(focus.x - x, focus.y - y) < 15) {
+        through = id;
+        for (const side of [-90, 90]) toss(air, { ...spill, aim: heading + side }, { ...focus, width: 0, height: 0 });
+      }
+    }
+    drift(air, scene.since);
+    paintAir(scene.context, air, scene.sharp, scene.color, camera);
+    scene.context.setTransform(scene.sharp, 0, 0, scene.sharp, 0, 0);
+  };
+}
+
+const AUTUMN: readonly Paint[] = ['orange', 'flame', 'cab', 'orange'];
+
+/** They've all come down at once. */
+export function leaves(city: City): Happening {
+  const down = falling({ look: 'leaf', tints: AUTUMN, many: 46, size: [10, 19], speed: 62, slant: 0.35, sway: 16, spin: 0.16 });
+  const piles = heaps(
+    city,
+    0.5,
+    (scene, at, size, id) => {
+      for (let i = 0; i < 5; i++) put(scene, 'leaf', AUTUMN[(id + i) % AUTUMN.length] as Paint, at.x + (lot(id + i) - 0.5) * size * 1.5, at.y + (lot(id * 3 + i) - 0.5) * size, size * 0.85, { turn: lot(id + i * 5) * 6 });
+    },
+    { bit: 'leaf', n: 9, colors: AUTUMN, size: [10, 16], life: [0.7, 1.4], speed: [50, 170], arc: 110, drag: 2.6, pull: 26, spin: 0.9 },
+  );
+  return {
+    under(scene) {
+      piles(scene);
+      down(scene);
+    },
+  };
+}
+
+/** Nobody saw it coming, apart from the forecast. */
+export function snow(city: City): Happening {
+  const down = falling({ look: 'dot', tints: ['snow'], many: 90, size: [3, 8], speed: 74, slant: 0.12, sway: 11, alpha: 0.95 });
+  let shapes: Path2D[] | undefined;
+  const drifts = heaps(
+    city,
+    0.62,
+    (scene, at, size, id) => {
+      const { context, color, sharp } = scene;
+      shapes ??= PUDDLES.map((d) => new Path2D(d));
+      context.setTransform(size * 1.25 * sharp, 0, 0, size * sharp, at.x * sharp, at.y * sharp);
+      context.fillStyle = color('snow');
+      context.fill(shapes[id % shapes.length] as Path2D);
+      context.setTransform(sharp, 0, 0, sharp, 0, 0);
+      if (id % 6 === 0) stand(scene, 'snowman', id % 4 ? 'flame' : 'teal', { x: at.x, y: at.y - size * 0.1 }, sized(scene, 27));
+    },
+    { bit: 'dot', n: 22, colors: ['snow'], size: [5, 11], life: [0.4, 0.8], speed: [60, 210], arc: 95, drag: 3, pull: 40, over: 0.12 },
+  );
+  return {
+    under(scene) {
+      wash(scene, 'frost');
+      drifts(scene);
+      down(scene);
+    },
+  };
+}
+
+/** For an hour, all of it looks as if it was meant to. */
+export function golden({ corners }: City): Happening {
+  const motes = falling({ look: 'dot', tints: ['cab', 'cream'], many: 26, size: [3, 6], speed: -13, sway: 26, alpha: 0.8 });
+  return {
+    under(scene) {
+      const { context, width, height, now, color } = scene;
+      wash(scene, 'golden');
+      // Long light, coming in low from one side.
+      context.fillStyle = color('golden');
+      for (const i of [0, 1, 2, 3]) {
+        const x = ((i * 0.31 + now * 0.012) % 1.3) * (width + 160) - 160;
+        const wide = 26 + lot(i) * 46;
+        context.beginPath();
+        context.moveTo(x, -10);
+        context.lineTo(x + wide, -10);
+        context.lineTo(x + wide - height * 0.6, height + 10);
+        context.lineTo(x - height * 0.6, height + 10);
+        context.fill();
+      }
+      const share = 0.4 * thin(scene);
+      for (const { id, x, y } of corners) {
+        const own = lot(id);
+        const at = onScreen(scene, { x, y });
+        const beat = Math.sin(now * 1.3 + own * 40) ** 9;
+        if (own < share && beat > 0.02 && inView(scene, at, 20)) put(scene, 'glint', 'cab', at.x, at.y - 6, 17 * beat, { turn: now * 0.4 });
+      }
+      motes(scene);
     },
   };
 }
