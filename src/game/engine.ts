@@ -29,9 +29,10 @@ export function advance(run: Run, seconds: number): void {
 export function perform(run: Run, action: Action): void {
   switch (run.phase) {
     case 'brief':
-      if (action.type === 'way' && run.journey.ways[action.way]) run.journey.way = action.way;
-      if (action.type === 'start') openMarket(run);
       if (action.type === 'repay') repay(run, action.to);
+      if (action.type !== 'start') return;
+      if (action.way !== undefined && run.journey.ways[action.way]) run.journey.way = action.way;
+      openMarket(run);
       return;
     case 'booking':
       if (action.type === 'select') select(run, action.key);

@@ -1,20 +1,22 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
+import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
-import type { DriverId, Run } from '../src/game/types.ts';
+import type { Driver, DriverId, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
+import { fork, meet, riding } from '../test/helpers.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, every driver, the biggest sums, the photo and the front page on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, every driver, the biggest sums, every choice, the photo and the front page on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199.
@@ -73,8 +75,8 @@ async function check(page: Page, where: string): Promise<void> {
 }
 
 /** Opens the app in the middle of this day. */
-async function open(page: Page, run: Run): Promise<void> {
-  const save = JSON.stringify({ ...newSave(), days: 1 });
+async function open(page: Page, run: Run, days = 1): Promise<void> {
+  const save = JSON.stringify({ ...newSave(), days });
   // The app saves on its way out, which would write over what's just been put there.
   await page.ask(`localStorage.setItem('dice-and-taxis:save', ${JSON.stringify(save)});
     localStorage.setItem('dice-and-taxis:run', ${JSON.stringify(JSON.stringify(run))});
@@ -184,6 +186,53 @@ async function nerves(page: Page): Promise<void> {
   }
 }
 
+/**
+ * Everything there is to choose between. All of an encounter has to be there without scrolling, or the player
+ * would be choosing without having read it.
+ */
+async function choices(page: Page): Promise<void> {
+  const scrolls = `(() => { const words = document.querySelector('.sheet .scroll'); return words.scrollHeight > words.clientHeight + 1; })()`;
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const { id, tags, needs, not, onlyTrait, choices } of ENCOUNTERS) {
+      if (!choices) continue;
+      const cast = DRIVERS.filter((d) => !not?.includes(d.id) && (!onlyTrait || [...d.traits, d.hidden].includes(onlyTrait)));
+      const says = (d: Driver) => tags.map((tag) => d.says[tag]).find(Boolean) ?? d.says.default;
+      const chatty = cast.reduce((a, b) => (says(b).length > says(a).length ? b : a));
+      const run = riding(chatty.id);
+      run.money = 995;
+      meet(run, id, needs?.slice());
+      if (run.encounter) run.encounter.says = says(chatty);
+      // Anything that can happen on an ordinary day could be the first ever, and that comes with a tip.
+      run.seen = [id];
+      await open(page, run, needs ? 1 : 0);
+      const where = `${width}×${height}, ${id} with ${chatty.id}`;
+      await check(page, where);
+      if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
+      if (!choices.some(({ cost }) => cost)) continue;
+      // Not being able to afford one of them, and pressing it anyway.
+      run.money = 5;
+      await open(page, run);
+      await sleep(400);
+      await page.ask(`document.querySelector('.choice[aria-disabled="true"]').click()`);
+      await sleep(60);
+      if (!(await page.ask<boolean>(`document.querySelector('.view .toast') !== null`))) report(`doesn’t say why not: ${id}`, where);
+      await check(page, `${where}, broke`);
+    }
+  }
+
+  const crossroads = fork();
+  const words = ({ title, blurb }: (typeof APPOINTMENTS)[number]) => title.length + blurb.length;
+  crossroads.journey.appointment = APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id;
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const index of [1, 4]) {
+      await open(page, { ...crossroads, index });
+      await check(page, `${width}×${height}, which way`);
+    }
+  }
+}
+
 /** Every page of the photo, on every size of phone. */
 async function photo(page: Page): Promise<void> {
   // A clean start, which the app would undo by saving on its way out.
@@ -258,6 +307,7 @@ async function play(page: Page, days: number): Promise<void> {
     else if (screen.startsWith('perks')) await press(page, '.perk');
     // The middle of it is a light show, which a tap anywhere skips.
     else if (screen.startsWith('boot')) await press(page, '.boot-skip, .actions .button');
+    else if (screen === 'brief') await press(page, '.actions .button, .choice');
     else if (screen === 'booking') await press(page, Math.random() < 0.5 ? '.row:not(.row-empty)' : Math.random() < 0.85 ? '.button-offer' : '.ability');
     else await press(page, '.actions .button');
     await sleep(40);
@@ -272,6 +322,7 @@ try {
   await page.go(HOME);
   await nerves(page);
   await sums(page);
+  await choices(page);
   await cast(page);
   await papers(page);
   await photo(page);
