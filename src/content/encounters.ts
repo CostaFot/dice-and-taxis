@@ -32,7 +32,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         label: 'Police fine',
       },
       rough: { text: 'A breath test, an eye test and, for some reason, a spelling test.', news: 'Taxi given spelling test', minutes: 6 },
-      fine: { text: 'You get off with a warning. It was mostly about your hair.', news: 'Passenger warned about hair' },
+      fine: { text: 'You get off with a warning. The warning’s about geese.', news: 'Passenger warned about geese' },
       brilliant: { text: 'She’s going your way. You get a police escort.', news: 'Police escort for late passenger', minutes: -5 },
     },
     variants: [
@@ -370,7 +370,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         trait: 'intimidating',
         choice: 0,
         good: true,
-        outcome: { text: 'Tiny gets out to help and is mistaken for a float. She wins.', news: 'Woman wins best float', minutes: 2, money: 25, label: 'Best float' },
+        outcome: { text: 'A float’s broken down, so Tiny carries it. It wins. She gives you the prize.', news: 'Woman wins best float', minutes: 2, money: 25, label: 'Best float' },
       },
     ],
   },
@@ -387,7 +387,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'He’s with his brother. His brother’s with a cello.', news: 'Taxi now mostly cello', minutes: 8 },
-      rough: { text: 'He falls asleep on you. He’s heavier than he looks.', news: 'Stranger asleep on passenger', minutes: 5 },
+      rough: { text: 'He falls asleep on you. You don’t like to move.', news: 'Stranger asleep on passenger', minutes: 5 },
       fine: { text: 'He gets out at the station and pays his half.', news: 'Stranger pays his half', refund: 0.5 },
       brilliant: { text: 'He pays for the whole thing and leaves you half a cake.', news: 'Stranger leaves half a cake', refund: 1 },
     },
@@ -491,7 +491,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         trait: 'intimidating',
         choice: 0,
         good: true,
-        outcome: { text: 'Tiny gets out. She keeps getting out. The van leaves backwards.', news: 'Van meets {driver}, leaves backwards', minutes: -4 },
+        outcome: { text: 'Tiny gets out and asks him what’s wrong. She means it. The van leaves backwards.', news: 'Van meets {driver}, leaves backwards', minutes: -4 },
       },
       {
         trait: 'temper',
@@ -565,7 +565,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
       disaster: { text: 'Bees.', news: 'Bees', minutes: 8 },
       rough: { text: 'It’s a wig. It’s warm, and it seems to like you.', news: 'Warm wig takes to passenger', minutes: 4 },
       fine: { text: 'Sandwiches, and an envelope of money marked “sandwiches”.', news: 'Sandwich money found with sandwiches', money: 20, label: 'Sandwiches' },
-      brilliant: { text: 'Unmarked notes, and a card that says “Sorry about Dad”.', news: 'Someone is sorry about Dad', money: 40, label: 'Sorry about Dad' },
+      brilliant: { text: 'Unmarked notes, and a card that says “Sorry about the boat”.', news: 'Someone is sorry about boat', money: 40, label: 'Sorry about the boat' },
     },
     specials: [
       {
@@ -615,7 +615,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'She wants a word with you alone. {driver} pulls over and gets out.', news: 'Driver’s mother wants a word', minutes: 9 },
       rough: { text: 'You’re going for lunch on Sunday. It took a while to find a time.', news: 'Passenger going to lunch on Sunday', minutes: 6 },
-      fine: { text: 'She says you sound thin. {driver} takes something off the fare.', news: 'Passenger sounds thin, says mother', refund: 0.35 },
+      fine: { text: 'She can hear that you haven’t eaten. {driver} takes something off the fare.', news: 'Passenger hasn’t eaten, says mother', refund: 0.35 },
       brilliant: { text: 'She tells {driver} to give you your money back and sit up straight.', news: 'Driver told to sit up straight', refund: 1 },
     },
     specials: [
