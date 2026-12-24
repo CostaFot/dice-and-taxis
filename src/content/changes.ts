@@ -39,6 +39,13 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.12.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'What the drivers say about each other is easier to follow. They still mean every word of it.', ticket: 'COS-603', issue: 29 },
+    ],
+  },
+  {
     version: '0.12.0',
     date: '2026-12-24',
     changes: [
