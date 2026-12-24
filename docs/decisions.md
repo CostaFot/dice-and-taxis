@@ -287,6 +287,35 @@ thing that happened is the headline. It's called the Daily Detour.
 - **It's the same colours at any hour,** because it's printed. On a short phone the advert makes way for
   the photo.
 
+## The two papers
+
+From the brief on rival newspapers, December 2026. Every city has two papers that can't stand each
+other, and on a day worth remembering both of them cover it. The Red Light and The Gilded Gazette in
+Normal City, The Optimised Times and Null Signal in Future City, The Bent Quill and The Royal Chronicle
+in Fantasy City.
+
+- **They come out about one day in three, in the Detour's place.** The first day in each city, five out
+  of five, none at all, and your best day yet. Every other day still ends on the Detour, so it's never
+  two papers' worth of reading in a row. Somebody who was already playing gets theirs after their next day.
+- **Three stories and nothing to press.** One lead each, the same size, and a small one that goes to each
+  paper in turn. They nearly always lead on different things. About one time in four it's the same thing,
+  told two ways.
+- **Different versions of the truth, and the same facts.** Every story is about something that happened
+  that day, and starts from the Detour's headline for it. They can be wrong about how much it matters
+  and never about what happened. They don't say what anything cost, and never give away a trait nobody's
+  found out about.
+- **In Normal City every headline in the game has a version from each of them.** Whatever's new, or
+  hasn't got one yet, goes in a sentence they keep for the purpose, with the real headline inside it. The
+  other two cities mostly work that way.
+- **What each of them does to a page** (the stamp, the footnote, the black bars, the question at the
+  bottom) turns up a bit less than half the time, and is the first thing to go on a short phone.
+- **The headline takes whatever room there is.** Each paper is set on the phone, with the biggest
+  headline that leaves everything else on the page. Nothing scrolls, down to 375 × 553.
+- **They only arrive when they're needed,** with their typefaces, during the last receipt. If they don't
+  turn up in two and a half seconds the day ends on the Detour, and nobody's told.
+- **It isn't a system.** Nobody's counting readers, the journalists don't remember you, and nothing in
+  the rules looks at it. All that's kept is how many editions there have been in each city.
+
 ## What the driver thinks of you
 
 - **The rating says why.** It used to be partly luck, and could look wrong next to a ride that went well.

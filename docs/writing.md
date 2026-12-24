@@ -59,6 +59,23 @@ gets cut short on somebody's phone.
 - **It's never unkind to the player.** It can report that it went badly. It can't have an opinion about it.
 - **An encounter's text is 150 letters at most,** and a headline's 38. `npm test` counts.
 
+## Writing the two papers
+
+They come out on a day worth remembering, and every line is somebody's. They can be wrong about what it
+means and never about what happened. If two of them could have written it, it needs another go.
+
+| | | |
+| --- | --- | --- |
+| The Red Light | Rex Ruckus | Shouts, with two or three words in capitals, and it's usually the taxis' fault. Asks questions nobody could answer. He's cross about the wrong part |
+| The Gilded Gazette | Penelope Worthington | “One”, and never “I”. Reviews a disaster as if she'd been to dinner there. She's fond of anybody with manners, robbers included |
+| The Optimised Times | Vera Voltage | It's all good news, and there's an official word for it. She doesn't lie. She just won't call it a crash |
+| Null Signal | Patch Null | Small letters, short sentences, and it's no accident. They're suspicious of the thing next to the thing |
+| The Bent Quill | Marnie Thistle | Explains what everybody knows, carefully and wrong. Never sarcastic, never mean, and often left with a question |
+| The Royal Chronicle | Barnaby Scribble | “We”. It was done properly once, with a trumpet. He gives the year |
+
+A headline's 48 letters at most and a story's 132. The first sentence has to do on its own, because that's
+all the small story gets.
+
 ## Drivers on each other
 
 What somebody says about another driver is mostly about themselves: who they look up to, who owes them

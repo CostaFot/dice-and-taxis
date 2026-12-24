@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { type BitId, BITS, draw, STAMP_ROOM } from './art/bits.ts';
 import { Portrait } from './art/portraits.tsx';
+import { Journalist } from './art/journalists.tsx';
 import { Missed, PRESS } from './art/press.tsx';
 import { SCENES } from './art/scenes.tsx';
 import type { Light } from './art/backdrops.tsx';
@@ -11,19 +12,22 @@ import { Logo } from './art/Logo.tsx';
 import { findRoute, nodeAt, nodeNear } from './game/city.ts';
 import { ABILITIES } from './content/abilities.ts';
 import { CONDITIONS } from './content/conditions.ts';
+import type { Press, TitleId } from './game/edition.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
 import { GOSSIP } from './content/gossip.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
-import type { ConditionId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
+import type { CityId, ConditionId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
 import { LOOKS } from './content/looks.ts';
 import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
 import { SOUNDS } from './sound/all.ts';
 import { test } from './sound/desk.ts';
 import { lightFor } from './ui/format.ts';
+import { PRESSES } from './content/papers/index.ts';
+import { Edition } from './ui/Edition.tsx';
 import { FrontPage } from './ui/FrontPage.tsx';
 import { Says } from './ui/Ride.tsx';
 import { SoundButton, Speech } from './ui/parts.tsx';
@@ -51,6 +55,9 @@ const only = query.get('only');
 const light = (query.get('light') ?? 'day') as Light;
 const conditions = (query.get('city')?.split(',') ?? []) as ConditionId[];
 const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('scene') || query.get('scene')?.split(',').includes(id));
+
+/** Everybody who writes for the two papers in each city. */
+const TITLES: TitleId[] = ['redLight', 'gildedGazette', 'optimisedTimes', 'nullSignal', 'bentQuill', 'royalChronicle'];
 
 /** Scenes that only happen with one driver. */
 const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper' };
@@ -282,7 +289,47 @@ function Overheard() {
   );
 }
 
-function Gallery() {
+/**
+ * Both papers after a day somebody else played, in as many cities as you like.
+ * `?only=editions&stage=normal,future,fantasy&seed=40,41&style=1&size=375x553`. A seed's edition is also how many there've been.
+ */
+function Editions({ presses }: { presses: readonly (readonly [CityId, Press])[] }) {
+  const [width, height] = (query.get('size') ?? '390x844').split('x').map(Number);
+  const seeds = query.get('seed')?.split(',').map(Number) ?? [1, 2, 3, 4];
+  const styles = query.get('style')?.split(',').map(Number) ?? [0];
+  return (
+    <div className="row">
+      {presses.flatMap(([city, press]) =>
+        seeds.map((seed, i) => {
+          const how = STYLES[styles[i % styles.length] ?? 0];
+          const run = startRun({ seed, loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
+          if (how) play(run, how);
+          run.city = city;
+          return (
+            <div key={`${city} ${seed}`} className={`app app-${lightFor(run)}`} style={{ width, height }}>
+              <main className="phone" style={{ height, borderRadius: 0, boxShadow: 'none' }}>
+                <header className="top results-top">
+                  <strong>Seed {seed}</strong>
+                  <SoundButton />
+                </header>
+                <section className="sheet sheet-page sheet-edition">
+                  <Edition run={run} before={{ ...newSave(), editions: { [city]: seed }, days: seed }} city={city} press={press} number={seed} />
+                  <footer className="actions">
+                    <button type="button" className="button">
+                      Turn the page
+                    </button>
+                  </footer>
+                </section>
+              </main>
+            </div>
+          );
+        }),
+      )}
+    </div>
+  );
+}
+
+function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }) {
   return (
     <main style={{ font: '14px system-ui', padding: 16, background: '#fff', color: '#240A12' }}>
       <style>{`.portrait{border-radius:14px}
@@ -311,10 +358,21 @@ function Gallery() {
       {(!only || only === 'sounds') && <Soundboard />}
       {(!only || only === 'you') && <Player />}
       {(!only || only === 'icons') && <Icons />}
+      {(!only || only === 'journalists') && (
+        <div className="row">
+          {TITLES.map((id) => (
+            <div key={id} className={`rival-${id} rival`} style={{ width: 260 }}>
+              <Journalist of={id} />
+              {id}
+            </div>
+          ))}
+        </div>
+      )}
       {(!only || only === 'map') && <Maps />}
       {(!only || only === 'bursts') && <Bursts />}
       {only === 'paper' && <Papers />}
       {only === 'gossip' && <Overheard />}
+      {only === 'editions' && <Editions presses={presses} />}
       {(!only || only === 'press') && (
         <div className="row">
           {Object.keys(PRESS).map((id) => (
@@ -345,6 +403,8 @@ function Gallery() {
 }
 
 // The rest of the app's styles would only get in the way of the drawings.
-if (only === 'paper' || only === 'gossip') await import('./styles/app.css');
+if (only === 'paper' || only === 'editions' || only === 'gossip') await import('./styles/app.css');
 if (only === 'gossip') await import('./styles/dossier.css');
-createRoot(document.getElementById('root') as HTMLElement).render(<Gallery />);
+const stages = (query.get('stage')?.split(',') ?? ['normal']) as CityId[];
+const presses = only === 'editions' ? await Promise.all(stages.map(async (city) => [city, await PRESSES[city]()] as const)) : [];
+createRoot(document.getElementById('root') as HTMLElement).render(<Gallery presses={presses} />);

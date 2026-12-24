@@ -39,6 +39,8 @@ export interface District {
   weights: Partial<Record<Tag, number>>;
 }
 
+export type CityId = 'normal' | 'future' | 'fantasy';
+
 export type ConditionId = 'rain' | 'fog' | 'festival' | 'derby' | 'strike' | 'zombies' | 'aliens' | 'deepOne';
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'legendary';
@@ -1100,6 +1102,8 @@ export interface Run {
   debts?: Debt[];
   /** Where today's meters were left. */
   gauges?: Partial<Record<DriverId, number>>;
+  /** Which city the day's in. Normal City when it doesn't say. */
+  city?: CityId;
 }
 
 export type Action =
