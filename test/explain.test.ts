@@ -119,6 +119,16 @@ describe('a badge', () => {
       for (const id of d.traits) if (meterFor(newRun(), d, id)) expect(meter.forms.map(({ form }) => FORMS[form].trait), d.name).not.toContain(d.hidden);
     }
   });
+
+  it('doesn’t keep quiet about something there’s a button for', () => {
+    const run = riding('hexa');
+    const { meter } = POWERS.hexa ?? {};
+    if (!run.ride || !meter) throw new Error('Hexa hasn’t got a gauge');
+    const says = () => meterSays(run, driver('hexa'), meter).join(' ');
+    expect(says()).not.toContain('Rub its ears');
+    run.ride.gauge = 2;
+    expect(says()).toContain('−2, for any of these: Lucky paw, Nine lives, Rub its ears and Tiny rewind.');
+  });
 });
 
 describe('a gauge', () => {

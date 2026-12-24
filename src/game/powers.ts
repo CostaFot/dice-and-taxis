@@ -60,7 +60,8 @@ export function gaugeOf(run: Run, ride: Powered): number | null {
   const meter = POWERS[ride.driver]?.meter;
   if (!meter) return null;
   if (meter.owed) return Math.min(meter.most, debtTo(run, ride.driver)?.count ?? 0);
-  return ride.gauge ?? meter.start;
+  // A ride from before the gauge got shorter can have more on it than there's room for.
+  return Math.min(meter.most, ride.gauge ?? meter.start);
 }
 
 /** What the meter's made of them, if anything. Some moves take over from it while they last. */

@@ -4,7 +4,7 @@ import { ENCOUNTERS } from '../content/encounters.ts';
 import { FORMS, MOVES, OWING, POWERS } from '../content/powers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { knownTraits } from '../game/familiar.ts';
-import { owedFor } from '../game/powers.ts';
+import { movesNow, owedFor } from '../game/powers.ts';
 import { fill } from '../game/ride.ts';
 import { cityFor, wayOf } from '../game/run.ts';
 import { SOON } from '../game/time.ts';
@@ -270,12 +270,13 @@ function movesByItself({ adds = {} }: Meter): string {
   return says.length > 0 ? `${says.join(', ')}.` : '';
 }
 
-/** What the player can do about it. Nothing about whatever they haven't found out. */
+/** What the player can do about it. Nothing about whatever they haven't found out, unless there's a button for it on the screen. */
 function movesByAsking(run: Run, d: Driver): string {
   const known = knownTraits(run, d);
+  const buttons = run.ride?.driver === d.id ? movesNow(run).map(({ move }) => move.id) : [];
   const says = (POWERS[d.id]?.moves ?? []).flatMap((id) => {
     const { label, trait, meter, late } = MOVES[id];
-    return meter && known.includes(trait) ? [{ label, by: late ? `${signed(meter)}, or ${signed(late.meter)} once you’ve set off` : signed(meter) }] : [];
+    return meter && (known.includes(trait) || buttons.includes(id)) ? [{ label, by: late ? `${signed(meter)}, or ${signed(late.meter)} once you’ve set off` : signed(meter) }] : [];
   });
   // Three protocols that all cost the same are one thing to know.
   if (says.length > 2 && says.every(({ by }) => by === says[0]?.by)) return `${says[0]?.by}, for any of these: ${list(says.map(({ label }) => label))}.`;

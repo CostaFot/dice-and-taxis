@@ -222,7 +222,7 @@ const moves: Move[] = [
     limit: 1,
     bill: { money: 10, label: 'Hexa’s small print' },
     boost: { rolls: 1, effects: { when: { always: 3 } } },
-    meter: -3,
+    meter: -2,
   },
   {
     id: 'nineLives',
@@ -234,9 +234,9 @@ const moves: Move[] = [
     limit: 1,
     minutes: 2,
     boost: { rolls: 1, effects: { softens: true } },
-    meter: -3,
+    meter: -2,
   },
-  { id: 'earRub', trait: 'cuteDistraction', label: 'Rub its ears', does: '', says: 'Left a bit. I have watched stars die. Left a bit more.', at: ANY_TIME, from: 2, meter: -3, minutes: 1 },
+  { id: 'earRub', trait: 'cuteDistraction', label: 'Rub its ears', does: '', says: 'Left a bit. I have watched stars die. Left a bit more.', at: ANY_TIME, from: 2, meter: -2, minutes: 1 },
   {
     id: 'tinyRewind',
     trait: 'temptingOffer',
@@ -247,7 +247,7 @@ const moves: Move[] = [
     limit: 1,
     bill: { money: 20, label: 'Hexa’s small print' },
     again: true,
-    meter: -3,
+    meter: -2,
   },
 
   /* Gearshift */
@@ -430,8 +430,8 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
     meter: {
       id: 'sulk',
       name: 'Sulk',
-      most: 3,
-      start: 0,
+      most: 2,
+      start: 1,
       better: 'down',
       adds: { stop: 1 },
       forms: [
