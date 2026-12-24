@@ -125,7 +125,7 @@ export const FANTASY_CONDITIONS: readonly Condition[] = [
     headline: 'The dragon is not dangerous. The insurance company disagrees.',
     news: 'Dragon safe, insurers disagree',
     effects: [
-      { good: false, text: 'Roads round {place} take half as long again. The dragon’s sitting on the roofs.' },
+      { good: false, text: 'Roads round {place} take half as long again. It’s on the roofs.' },
       { good: true, text: 'Anyone who’s good with animals adds 2 to every roll there.' },
     ],
     lasts: [1, 2],
@@ -199,7 +199,7 @@ export const FANTASY_CONDITIONS: readonly Condition[] = [
     headline: 'The troll demands fair compensation and a less insulting bridge.',
     news: 'Troll wants less insulting bridge',
     effects: [
-      { good: false, text: 'The roads on and off {place} take half as long again. He’s sitting on it.' },
+      { good: false, text: 'Roads by {place} take half as long again. He’s sitting on it.' },
       { good: true, text: 'He’s talking to everybody. Add 2 to rolls about conversations.' },
     ],
     lasts: [1, 2],
@@ -253,7 +253,7 @@ export const FANTASY_CONDITIONS: readonly Condition[] = [
     headline: 'The meeting is expected to last until everyone is dead. Again.',
     news: 'Meeting to last until everyone’s dead',
     effects: [
-      { good: false, text: 'Roads round {place} take half as long again. The dead are out in them.' },
+      { good: false, text: 'Roads round {place} take half as long again. The dead are out.' },
       { good: true, text: 'They remember all the old roads. Add 2 to rolls about finding the way.' },
     ],
     lasts: [1, 2],
@@ -280,7 +280,7 @@ export const FANTASY_CONDITIONS: readonly Condition[] = [
     headline: 'Please dismount before entering the queue. Brooms are not exempt.',
     news: 'Brooms told to dismount',
     effects: [
-      { good: false, text: 'Roads round {place} take half as long again. There’s a queue in them, and over them.' },
+      { good: false, text: 'Roads round {place} take half as long again. It’s a tall queue.' },
       { good: true, text: 'They’re looking at everything on wheels as well. Engines won’t break down.' },
     ],
     lasts: [1, 1],
