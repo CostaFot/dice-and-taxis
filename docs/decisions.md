@@ -208,6 +208,15 @@ laid out for a screen that short, and the drivers were left with no room at all,
 small window on a computer doesn't get asked, and neither does half a phone's screen, which can be wider
 than it's tall. Once the game's on somebody's home screen it stays upright by itself.
 
+**The clock stops while you're reading a card,** and starts again however it's closed. That's every card there is
+during the day: a badge, a gauge, a debt, the inspector and whatever's going on in the city. A tap outside one
+closes it and does nothing else. It used to press whatever was behind it too, which could be “Offer”.
+
+**A badge says exactly what it does.** The blurb comes first and it's still the joke. Under it is whatever the
+blurb was too short to say, worked out from the numbers the rules use: how much, how often and about what. When
+the blurb's said it all, there's nothing under it. In the list of drivers a tap on a badge opens its card and
+anywhere else picks the driver. “Hidden” has a card as well, and all it says is how to find out.
+
 ## The countdown
 
 - **It counts the minutes you can waste**, not the minutes to the deadline, because that's the
@@ -447,6 +456,10 @@ in Fantasy City.
   else, in Normal City. In the other two, whatever can happen anywhere has one for when it goes well and
   one for when it doesn't, and there's one for why each of the 35 later drivers didn't turn up. Whatever's
   new, or hasn't got one yet, goes in a sentence they keep for the purpose, with the real headline inside.
+- **Everything in them is clear the first time.** Whole sentences that say who did what, headlines a
+  newspaper would print, no word in capitals, and at most one exclamation mark, which only The Red Light
+  gets. Every piece was gone over for it (Costa's brother, 24 December). The tests check the capitals and the
+  exclamation marks, and [writing.md](writing.md) has the rest.
 - **Five out of five isn't always the story.** Somebody who's good at this has a lot of those days, so
   something that happened on the way usually beats it. When it does lead, each paper has eight ways to
   say so.
@@ -526,12 +539,17 @@ thirteen who were there first. Booking, the road and the money work the way they
   warning on every step from there. He suggested 2/4, but there are five steps, and it can be hungrier than
   starving. It's the same for anybody whose gauge is better empty. The gauge also used to wait for “Carry on”
   before it moved, so for a moment it disagreed with the “+1 Hunger” underneath it. Now it moves with it.
+- **A gauge explains itself once.** The first time you're waiting for somebody with one, or in the car with them,
+  its card opens by itself. After that it's there when you tap the gauge, and it's the same card. It isn't
+  counted as read until it's been closed, so a phone that rings in the middle doesn't use it up. Everybody
+  who'd played already gets each of them once as well.
 - **You know what it costs before you ask.** The button has the money, the minutes and what it does to the
   gauge, now and later. One you can't use says why.
 - **Some gauges are how you left them** when you get in again later the same day. Barry Burst stays fed,
   Gearshift stays worn out, Dollop stays hungry and Jiyoon keeps her streak. The next day it's forgotten.
 - **What you owe follows you.** A wish from Clementine takes 1 off every roll, whoever's driving, until it's
-  paid. Don Meteretti wants his favour back on a later journey. Both are on the screen the whole time, and
+  paid. In her own cab it's more: 2, 4 or 5 for one, two or three of them. Costa's brother couldn't tell from
+  her card whether that was each or altogether (issue 14), so it's a table now, and it's altogether. Don Meteretti wants his favour back on a later journey. Both are on the screen the whole time, and
   whatever's still owed at the end of the day comes out of what you've got left.
 - **Some names have changed since,** on 24 December 2026: Carrie Mehome, Clementine Wishwell, Dollop, Roland
   Rocket, The Smudge and Don Meteretti. Their ids are what they were (`missBehave`, `madoria`, `pompom`, `rex`,
