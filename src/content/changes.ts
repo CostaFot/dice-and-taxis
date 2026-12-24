@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.8.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Tap your photo during the day and you’ll do something about it. You won’t say anything. That’s being polite.', ticket: 'COS-589', issue: 16 },
+      { says: 'Tap the map and the city notices. It changes nothing, and you’re welcome to keep going.', ticket: 'COS-589', issue: 16 },
+    ],
+  },
+  {
     version: '0.7.0',
     date: '2026-12-24',
     changes: [

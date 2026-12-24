@@ -41,6 +41,8 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'app/pipe': 0.87,
   'app/boom': 0.38,
   'app/crash': 0.64,
+  'app/poke': 0.5,
+  'app/toot': 0.57,
   'app/stamp': 1.3,
   'app/star': 0.85,
   'app/level': 1.4,

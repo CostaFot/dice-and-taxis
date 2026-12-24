@@ -249,7 +249,7 @@ function Bursts() {
   );
 }
 
-const FACES: Expression[] = ['fine', 'glad', 'grin', 'sour', 'wary', 'plead', 'cross', 'gasp', 'wince', 'ouch', 'tense', 'panic', 'calm', 'out', 'golden'];
+const FACES: Expression[] = ['fine', 'glad', 'grin', 'sour', 'wary', 'plead', 'cross', 'gasp', 'wince', 'ouch', 'tense', 'panic', 'calm', 'out', 'golden', 'look', 'blink', 'wink', 'huh', 'rolls'];
 
 /** Somebody different for each place in a list, and always the same somebody. */
 const somebody = (i: number, fixed: Partial<You> = {}): You => ({ ...anybody({ rng: i * 7919 }), ...fixed });

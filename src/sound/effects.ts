@@ -498,10 +498,38 @@ const gulp: Sound = (k, t) => {
   return 0.24;
 };
 
+/**
+ * You, being poked: a grunt, a sigh or a laugh, going by `n`. Nobody says what the player sounds like,
+ * so it's in the middle and there are never any words.
+ */
+const poke: Sound = (k, t, n = 0) => {
+  if (n === 1) {
+    mouth(k, t, { hz: [[0, about(196)], [0.55, 118]], vol: [[0.07, 0.5], [0.22, 0.4], [0.58, 0]], says: [[0, 'er'], [0.5, 'u']], size: 0.92, breath: 0.86 });
+    return 0.58;
+  }
+  if (n === 2) {
+    const hz = about(205);
+    for (const [at, loud, off] of [[0, 0.8, 2], [0.14, 0.9, 0], [0.28, 0.65, -2]] as const) {
+      mouth(k, t + at, { hz: [[0, up(hz, off + 1)], [0.09, up(hz, off - 2)]], vol: [[0.012, loud], [0.05, loud * 0.6], [0.105, 0]], says: [[0, 'e'], [0.1, 'er']], size: 0.92, breath: 0.42 });
+    }
+    return 0.39;
+  }
+  const hz = about(172);
+  mouth(k, t, { hz: [[0, hz * 0.92], [0.07, hz * 1.12], [0.2, hz * 0.88]], vol: [[0.02, 0.8], [0.13, 0.6], [0.23, 0]], says: [[0, 'er'], [0.04, 'm'], [0.23, 'm']], size: 0.92, breath: 0.14 });
+  return 0.23;
+};
+
+/** The taxi on the map. It's a small one from up here. */
+const toot: Sound = (k, t) => {
+  for (const [at, long] of [[0, 0.07], [0.12, 0.11]] as const) hoot(k, t + at, [pitch('A5'), pitch('C6')], long, 0.4);
+  return 0.24;
+};
+
 export const EFFECTS = {
   tap, pip, photo, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, engineStart, cardoor, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, gulp,
   rattle, drumroll, clack, good, bad,
   airhorn, tada, heavens, rimshot, polite, deskBell, slide, boing, whoopee, trombone, pipe, boom, crash,
+  poke, toot,
   stamp, star, level: level_, levelUp, power, fanfare, flatFanfare, funeral, crickets, cough, broken, pursued,
 } satisfies Record<string, Sound>;
 

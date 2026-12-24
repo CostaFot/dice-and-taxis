@@ -42,7 +42,7 @@ export type Cue = {
 );
 
 /** Little things that are always on top of whatever else is going on. */
-const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo']);
+const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo', 'poke', 'toot']);
 export const isSmall = (cue: Cue): boolean => 'buzz' in cue || cue.over === true || ('play' in cue && SMALL.has(cue.play));
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));

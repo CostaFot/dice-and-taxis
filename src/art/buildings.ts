@@ -536,7 +536,7 @@ const WILD: Record<CityId, Build> = { normal: tree, future: pod, fantasy: tree, 
 /** Rooms for the landmarks, as a share of the size they're drawn at. */
 export const LANDMARK_ROOM = { half: 46, above: 82, below: 9 };
 
-const inside = (p: Point, shape: readonly Point[]): boolean => {
+export const inside = (p: Point, shape: readonly Point[]): boolean => {
   let within = false;
   shape.forEach((a, i) => {
     const b = shape[(i + 1) % shape.length] as Point;

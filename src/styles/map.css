@@ -382,6 +382,68 @@
   stroke: var(--route-done);
 }
 
+/* Where somebody's just tapped. Only ever the last one, and nothing but the two things a browser can animate without drawing it again. */
+.tapped {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--outline), inset 0 0 0 2px var(--outline);
+  pointer-events: none;
+  animation: tapped 0.42s ease-out both;
+}
+
+@keyframes tapped {
+  from {
+    transform: scale(0.25);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+.map-nudged {
+  animation: map-nudged 0.55s ease-out;
+}
+
+/* Never any smaller than it is, because the real one's still there behind it. */
+@keyframes map-nudged {
+  22% {
+    transform: scale(1.22, 1.3);
+  }
+  45% {
+    transform: none;
+  }
+  65% {
+    transform: scale(1.08, 1.12);
+  }
+  85% {
+    transform: none;
+  }
+}
+
+.car-hop {
+  animation: car-hop 0.42s ease-out;
+}
+
+@keyframes car-hop {
+  25% {
+    transform: scale(1.28) rotate(-7deg);
+  }
+  50% {
+    transform: none;
+  }
+  72% {
+    transform: scale(1.12) rotate(4deg);
+  }
+}
+
 /* Which way the ramp goes. The arrow's drawn going up. */
 .climb circle {
   fill: var(--sign);

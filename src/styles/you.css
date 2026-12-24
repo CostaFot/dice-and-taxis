@@ -58,6 +58,79 @@
   }
 }
 
+/* Somebody's poked it. The photo gives a little, and the rest is up to the head. */
+.me [class*='poked-'] {
+  animation: poked 0.24s ease-out;
+}
+
+/* They've gone back to what they were doing, which isn't news. */
+.me .poked-over {
+  animation: none;
+}
+
+@keyframes poked {
+  35% {
+    transform: scale(0.92);
+  }
+}
+
+[class*='poked-'] .you-head {
+  transform-origin: 60px 98px;
+}
+
+.poked-nod .you-head {
+  animation: poked-nod 0.5s ease-in-out;
+}
+
+@keyframes poked-nod {
+  25%,
+  75% {
+    transform: translateY(5px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.poked-shake .you-head {
+  animation: poked-shake 0.55s ease-in-out;
+}
+
+@keyframes poked-shake {
+  20%,
+  60% {
+    transform: translateX(-5px) rotate(-4deg);
+  }
+  40%,
+  80% {
+    transform: translateX(5px) rotate(4deg);
+  }
+}
+
+.poked-hop .you-head {
+  animation: poked-hop 0.45s ease-out;
+}
+
+@keyframes poked-hop {
+  25%,
+  70% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: none;
+  }
+}
+
+.poked-flinch .you-head {
+  animation: poked-flinch 0.4s ease-out;
+}
+
+@keyframes poked-flinch {
+  20% {
+    transform: translate(4px, 3px) rotate(7deg) scale(0.94);
+  }
+}
+
 .me .pips {
   gap: 2px;
   margin-top: 4px;
@@ -310,6 +383,24 @@
 
 .you-look {
   animation: you-look 6.5s infinite;
+}
+
+/* Up, over and down the other side. */
+.you-roll {
+  transform: translate(3px, -3px);
+  animation: you-roll 0.8s ease-in-out;
+}
+
+@keyframes you-roll {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: translate(-3.2px, -1.5px);
+  }
+  55% {
+    transform: translate(0, -4.2px);
+  }
 }
 
 /* A row of faces all looking the same way at once is unsettling. */

@@ -78,6 +78,13 @@ const FIRST: Record<CityId, NodeId> = { normal: 1000, future: 2000, fantasy: 300
 
 export type RoadId = string;
 
+/** How far somewhere is from the nearest part of a straight line. */
+export function offLine(p: Point, a: Point, b: Point): number {
+  const [dx, dy] = [b.x - a.x, b.y - a.y];
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(p.x - a.x - dx * t, p.y - a.y - dy * t);
+}
+
 /** The same road from either end. */
 export const roadId = (a: NodeId, b: NodeId): RoadId => (a < b ? `${a} ${b}` : `${b} ${a}`);
 
