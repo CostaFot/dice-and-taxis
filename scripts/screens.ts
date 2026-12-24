@@ -418,7 +418,8 @@ async function choices(page: Page): Promise<void> {
     const run = fork(1, CROSSROADS[city]);
     // Some of them hardly ever ask on the first journey of a day, so they all borrow a crossroads that does.
     run.conditions = run.conditions.map((item) => ({ ...item, id }));
-    Object.assign(run.journey, { event: id, appointment: APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id });
+    const wordiest = APPOINTMENTS.filter((item) => (item.city ?? 'normal') === city).reduce((a, b) => (words(b) > words(a) ? b : a));
+    Object.assign(run.journey, { event: id, appointment: wordiest.id });
     for (const way of run.journey.ways) way.meets = way.meets.map(() => id);
     return { id, run };
   });

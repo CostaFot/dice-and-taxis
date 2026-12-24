@@ -110,14 +110,14 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     headline: 'The machines have become self-aware. Their first demand is better parking.',
     news: 'Machines demand better parking',
     effects: [
-      { good: false, text: 'Roads round {place} take half as long again. There are machines standing in them.' },
+      { good: false, text: 'Roads round {place} take half as long again.' },
       { good: true, text: 'Nobody’s giving out tickets. The police won’t stop you.' },
     ],
     lasts: [1, 2],
     traffic: 1.5,
     weights: { conflict: 1.6, police: 0.1 },
     ways: {
-      through: { label: 'Go past the machines', text: 'They may want a word. They may want a coin.' },
+      through: { label: 'Go past the machines', text: 'They may want a word, or a coin.' },
       round: { label: 'Go round them', text: 'No demands, and less to go wrong.' },
     },
     sites: [
@@ -160,17 +160,15 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     headline: 'Please remain calm. You have already been identified.',
     news: 'City asked to hold still',
     effects: [
-      { good: false, text: 'Roads round {place} take half as long again. There are gates across them.' },
-      { good: false, text: 'It knows what you did. Take 1 off rolls about the police.' },
+      { good: false, text: 'Roads round {place} take half as long again.' },
       { good: true, text: 'Anyone who’s good with technology adds 2 to every roll there.' },
     ],
     lasts: [1, 2],
     traffic: 1.5,
     weights: { police: 1.8 },
-    mods: { police: -1 },
     traitMods: goodAt('technology', 2),
     ways: {
-      through: { label: 'Go through the gates', text: 'They know you already. That may not help.' },
+      through: { label: 'Go through the gates', text: 'They know you. That may not help.' },
       round: { label: 'Go where it can’t see', text: 'No gates, and less to go wrong.' },
     },
     sites: [
@@ -210,7 +208,7 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     headline: 'Please use water responsibly. The fountain is still on.',
     news: 'Water rationed, fountain isn’t',
     effects: [
-      { good: false, text: 'Roads round {place} take half as long again. There’s a queue in them.' },
+      { good: false, text: 'Roads round {place} take half as long again.' },
       { good: true, text: 'Everybody’s thirsty. Add 2 to rolls about making some money.' },
     ],
     lasts: [1, 2],
@@ -236,7 +234,7 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     headline: 'The drones have formed a union. Their demands are mostly snacks.',
     news: 'Drone union demands snacks',
     effects: [
-      { good: false, text: 'Roads round {place} take half as long again. The drones are sitting in them.' },
+      { good: false, text: 'Roads round {place} take half as long again.' },
       { good: true, text: 'Parcels are landing on everybody. Add 1 to rolls about making some money.' },
     ],
     lasts: [1, 2],
@@ -295,7 +293,7 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     traitMods: goodAt('beingCareful', 2),
     ways: {
       through: { label: 'Go through the weather', text: 'It may rain. It may rain in the car.' },
-      round: { label: 'Stay outside', text: 'It’s dry out there, and less can go wrong.' },
+      round: { label: 'Stay outside', text: 'It’s dry, and less to go wrong.' },
     },
     sites: [
       { place: 'Block 9000', at: [125, 990], slow: [{ around: [125, 960, 190] }] },

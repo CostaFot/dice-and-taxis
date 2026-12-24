@@ -201,7 +201,7 @@ export const FUTURE_APPOINTMENTS: readonly Appointment[] = [
     title: 'A shift at the Eye',
     place: 'The All-Seeing Eye',
     at: [505, 420],
-    blurb: 'You’re watching everybody tonight. The last man’s gone missing. They can’t find him anywhere.',
+    blurb: 'You’re watching everybody tonight. The last man’s missing. They can’t find him.',
     onTime: 'You saw everything. You’d rather you hadn’t. The money was good.',
     late: 'Nobody was watching for an hour. It was the nicest hour the city’s ever had.',
     press: { section: 'Crime', onTime: 'Passenger sees everything', late: 'City has nice hour unwatched', shows: 'Nobody watching' },
