@@ -608,3 +608,4 @@ This one goes under whatever the driver's playing, in their time and in a key th
 - **Normal City:** A double bass and an office clock, and then a bassoon that’s been sent to help. When he stops you it’s a tuba, the bassoon’s going twice as fast, and somebody’s typing it all up.
 - **Future City:** Something with a motor in it, walking, a floor below the music. When he stops you, every machine in the building’s been told.
 - **Fantasy City:** A viol that’s being plucked very low down, and a stick on a block, and then a row of men who’ve been told what to hum. When he stops you there’s a sackbut, a war drum, a crumhorn in a hurry and a dragon breathing in time.
+- **Eldritch City:** A piano that’s been under the sea, and a drip that’s been told to keep time. A harmonium joins in when he gets closer. When he stops you there’s a tuba, a ship’s bell and somebody writing it all down, and the tide comes in exactly when he says.

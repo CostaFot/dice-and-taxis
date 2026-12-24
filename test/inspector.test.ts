@@ -264,7 +264,7 @@ describe('being caught', () => {
       const { outcomes } = tale({ city }, { id: him.id, conditions: [] });
       for (const news of [...Object.values(outcomes).map((outcome) => outcome.news), INSPECTOR.cities[city].away.news]) expect(covers[news], news).toHaveLength(2);
     }
-    expect(outcomesOf(him)).toHaveLength(12);
+    expect(outcomesOf(him)).toHaveLength(HERE.length * 4);
   });
 });
 
