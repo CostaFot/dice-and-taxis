@@ -5,8 +5,8 @@ export const FUTURE_CAST: About = {
   /* People from round here */
   'new-door': {
     good: [
-      ['Packaging now outperforms product', '{news}. From next year, the product will be left out.'],
-      ['who’s still making real doors? ask why', '“{news}.” All those years of metal. Somebody knew about the [boxes].'],
+      ['Packaging now outperforms product', '{news}. From next year, there will be no product in the box.'],
+      ['who’s still making real doors? ask why', '“{news}.” They’ve sold us metal ones for years, and somebody knew about the [boxes].'],
     ],
     bad: [
       ['Taxi rethinks the concept of a door', '{news}. A door is only one way of thinking about getting in.'],
@@ -26,11 +26,11 @@ export const FUTURE_CAST: About = {
   favour: {
     good: [
       ['Outstanding favour settled in full', '{news}. No paperwork was left, and nobody has asked for any.'],
-      ['he remembers everybody. it said so in the note', '“{news}.” It’s a nice note. Very nice handwriting. I’ve still got [mine].'],
+      ['he remembers everybody. it said so in the note', '“{news}.” It’s a nice note, in very nice handwriting. I’ve still got [mine].'],
     ],
     bad: [
       ['Passenger joins informal delivery network', '{news}. The work is flexible, with no contract and no option to leave.'],
-      ['what’s in the case? wrong question', '“{news}.” The right one is who’s got the [other] case. There’s always another case.'],
+      ['what’s in the case? that’s the wrong question', '“{news}.” The right question is who’s got the [other] case. There’s always another case.'],
     ],
   },
   'five-friends': {
@@ -40,7 +40,7 @@ export const FUTURE_CAST: About = {
     ],
     bad: [
       ['Taxi adds social features mid-journey', '{news}. There is currently no way to turn them off.'],
-      ['he knew all five of them. who told them?', '“{news}.” They were there before he was. They’ll say it was for a [bus].'],
+      ['he knew all five of them. who told them?', '“{news}.” They were there before he was. They’ll say that it was for a [bus].'],
     ],
   },
   'given-a-beat': {
@@ -50,13 +50,13 @@ export const FUTURE_CAST: About = {
     ],
     bad: [
       ['Journey upgraded to a live event', '{news}. There are no refunds, as it was extraordinary.'],
-      ['while she sang, who was watching the road?', '“{news}.” Best show I’ve ever seen. I forgot what I was looking for. That’s how they [do] it.'],
+      ['while she sang, who was watching the road?', '“{news}.” It’s the best show I’ve ever seen. I forgot what I was looking for. That’s how they [do] it.'],
     ],
   },
   'next-song': {
     good: [
       ['Navigation handed over to the playlist', '{news}. Maps have been thanked, and asked to clear their desks.'],
-      ['that song knew the way. how?', '“{news}.” One song knows the road. So what do all the [others] know?'],
+      ['that song knew the way. how?', '“{news}.” That’s one song. So what do all the [others] know?'],
     ],
     bad: [
       ['Passenger experiences curated detour', '{news}. People who liked this journey also liked arriving.'],
@@ -66,7 +66,7 @@ export const FUTURE_CAST: About = {
   'cup-of-tea': {
     good: [
       ['Complaint resolved using hot liquid', '{news}. The process has been studied, and is mostly milk.'],
-      ['three cups. he’d packed three cups', '“{news}.” There were two of them in that taxi. So who was the third one [for]?'],
+      ['he’d packed three cups', '“{news}.” There were two of them in that taxi. So who was the third cup [for]?'],
     ],
     bad: [
       ['Angry customer given space to develop', '{news}. His issue has been escalated to several other issues.'],
@@ -90,23 +90,23 @@ export const FUTURE_CAST: About = {
     ],
     bad: [
       ['Passenger enters personal growth phase', '{news}. Members of the panel had known them for up to a lifetime.'],
-      ['every mother keeps a file', '“{news}.” Ask to see it. They’ll say that it’s an [album].'],
+      ['every mother keeps a file', '“{news}.” Ask to see it, and they’ll say that it’s an [album].'],
     ],
   },
   understudy: {
     good: [
       ['Leading man delivered ready to use', '{news}. He came with the arrow already fitted.'],
-      ['robs the rich. who told him who’s rich?', '“{news}.” Somebody’s got a list. Everybody on it’s got a [nice hat].'],
+      ['he robs the rich. who told him who’s rich?', '“{news}.” Somebody’s got a list. Everybody on it’s got a [nice hat].'],
     ],
     bad: [
       ['Wealth redistribution briefly unavailable', '{news}. The rich have been asked to hold on to it for now.'],
-      ['second-best robin hood. so where’s the best one?', '“{news}.” She said it out loud, in the street. Second best. Nobody [asked].'],
+      ['second-best robin hood. so where’s the best one?', '“{news}.” She said “second-best” out loud, in the street, and nobody [asked].'],
     ],
   },
   slalom: {
     good: [
       ['Cone delivers return on investment', '{news}. Until today it had only been standing there.'],
-      ['he put his gloves on first', '“{news}.” So there’s no prints. Not on the wheel, and not on the [cone].'],
+      ['he put his gloves on first', '“{news}.” So he’s left no prints on the wheel, and none on the [cone].'],
     ],
     bad: [
       ['Single cone now supports entire sport', '{news}. A second cone is at the planning stage.'],
@@ -116,17 +116,17 @@ export const FUTURE_CAST: About = {
   'old-pupil': {
     good: [
       ['Customer query from 1988 now resolved', '{news}. We apologise for nothing, as this is within our response time.'],
-      ['he’s been waiting to ask that since 1988', '“{news}.” One question. All those years. Who told him not to ask it [sooner]?'],
+      ['he’s been waiting to ask that since 1988', '“{news}.” It’s only one question. So who told him not to ask it [sooner]?'],
     ],
     bad: [
       ['Query from 1988 moves to the next stage', '{news}. His place in the queue is important to us.'],
-      ['where do the rivers go? go on, ask', '“{news}.” They all run the same way. Every one of them. Who [arranged] that?'],
+      ['where do the rivers go? go on, ask', '“{news}.” They all run the same way, every one of them. So who [arranged] that?'],
     ],
   },
   'boss-fight': {
     good: [
       ['Taxi completes goose in one sitting', '{news}. Further geese are available to existing customers.'],
-      ['the goose let them past. ask it why', '“{news}.” A goose that size doesn’t lose. Not unless it’s been [told to].'],
+      ['the goose let them past. ask it why', '“{news}.” A goose that size doesn’t lose unless it’s been [told to].'],
     ],
     bad: [
       ['Goose introduces new difficulty setting', '{news}. The old one was felt to be too much like a road.'],
@@ -139,7 +139,7 @@ export const FUTURE_CAST: About = {
       ['everybody was watching the dog', '“{news}.” So look at the background. It’s always in the [background].'],
     ],
     bad: [
-      ['Reality fails to perform for camera', '{news}. It has been given notes.'],
+      ['Reality fails to perform for camera', '{news}. We have given reality some notes.'],
       ['eleven people were watching. who are they?', '“{news}.” It’s always the same eleven. I’ve watched them watching. They never [blink].'],
     ],
   },
@@ -150,7 +150,7 @@ export const FUTURE_CAST: About = {
     ],
     bad: [
       ['Monitoring programme now has a beak', '{news}. Residents who preferred the old monitoring may carry on looking up.'],
-      ['a gull, upside down, with a phone', '“{news}.” That’s what happened. And I’m the one who’s told to have a [lie-down].'],
+      ['a gull, upside down, with a phone', '“{news}.” That’s what happened, and I’m the one who’s told to have a [lie-down].'],
     ],
   },
   'hats-off': {
@@ -160,23 +160,23 @@ export const FUTURE_CAST: About = {
     ],
     bad: [
       ['Strangers unite around a misunderstanding', '{news}. Community has rarely been delivered so quietly.'],
-      ['they all took their hats off at once', '“{news}.” Nobody said to. Now ask what’s [in] the hats.'],
+      ['they all took their hats off at once', '“{news}.” Nobody told them to. Now ask what’s [in] the hats.'],
     ],
   },
   instruments: {
     good: [
       ['Road travel achieves touchdown', '{news}. Passengers are thanked for choosing the ground.'],
-      ['there was a man in that fog. who sent him?', '“{news}.” One torch. No name. I went back to find him. He’d never been [there].'],
+      ['there was a man in that fog. who sent him?', '“{news}.” He had a torch and no name. I went back to find him, and he’d never been [there].'],
     ],
     bad: [
       ['Ground flight delayed on the ground', '{news}. The delay was announced clearly, and in a very good voice.'],
-      ['fog in one place. just the one', '“{news}.” One patch, with one man in it. Fog doesn’t [wait] for people.'],
+      ['there was fog in one place, and nowhere else', '“{news}.” It was one patch, with one man in it. Fog doesn’t [wait] for people.'],
     ],
   },
   'one-cow': {
     good: [
       ['Rural workforce shows initiative', '{news}. The cow has now met every target that is set for a cow.'],
-      ['one cow in that whole field. where are the rest?', '“{news}.” Two cows is a farm. One cow’s a [witness].'],
+      ['one cow in that whole field. where are the rest?', '“{news}.” Two cows are a farm. One cow’s a [witness].'],
     ],
     bad: [
       ['Off-road programme reaches first field', '{news}. The field had seen no growth all year, apart from the grass.'],
@@ -186,7 +186,7 @@ export const FUTURE_CAST: About = {
   'own-time': {
     good: [
       ['Driving test expands into water', '{news}. Candidates are no longer held back by roads.'],
-      ['there’s a question they skip on that test', '“{news}.” It goes six, seven, [nine]. Ask them about eight.'],
+      ['there’s a question they skip on that test', '“{news}.” The questions go six, seven, [nine]. Ask them about eight.'],
     ],
     bad: [
       ['Underpass achieves full immersion', '{news}. Learning has never been so hard to get out of.'],
@@ -200,7 +200,7 @@ export const FUTURE_CAST: About = {
     ],
     bad: [
       ['Poem reaches every cow in its field', '{news}. The field was fenced, which experts now recommend for poetry.'],
-      ['who tells a secret to a cow?', '“{news}.” Somebody who knows that nobody ever takes a statement from a [cow].'],
+      ['who tells a secret to a cow?', '“{news}.” It’s somebody who knows that nobody ever takes a statement from a [cow].'],
     ],
   },
 
@@ -208,7 +208,7 @@ export const FUTURE_CAST: About = {
   'so-shiny': {
     good: [
       ['Camera builds relationship with customer', '{news}. Enforcement works best when it feels wanted.'],
-      ['it’s shiny for a reason', '“{news}.” They could’ve painted it grey. They want it [looked at].'],
+      ['that camera’s shiny for a reason', '“{news}.” They could’ve painted it grey. They want it [looked at].'],
     ],
     bad: [
       ['Speed camera finds its ideal customer', '{news}. He stopped for it, which it had never seen anybody do.'],
@@ -242,7 +242,7 @@ export const FUTURE_CAST: About = {
     ],
     bad: [
       ['Bus queue posts record loyalty', '{news}. Nobody left, which is how we define satisfied.'],
-      ['how long can they make people wait?', '“{news}.” Since Monday, it turns out. It was never about a bus. It was [a test].'],
+      ['how long can they make people wait?', '“{news}.” It’s since Monday, it turns out. It was never about a bus. It was [a test].'],
     ],
   },
   'pole-position': {
@@ -252,13 +252,13 @@ export const FUTURE_CAST: About = {
     ],
     bad: [
       ['Motorsport opens up to people buying milk', '{news}. No training, helmet or awareness was required.'],
-      ['a small pink car. they always send a small one', '“{news}.” Now try and remember the number plate. Nobody can. It was [pink].'],
+      ['they always send a small pink car', '“{news}.” Now try and remember the number plate. Nobody can. They only remember that it was [pink].'],
     ],
   },
   'not-in-it': {
     good: [
       ['Driver achieves complete photo privacy', '{news}. Residents who would like the same are advised to be faster.'],
-      ['there’s nobody driving. look at the photo', '“{news}.” “Too fast for the camera.” That’s what I’d say, if there was [nobody driving].'],
+      ['there’s nobody driving. look at the photo', '“{news}.” They say she’s too fast for the camera. That’s what I’d say, if there was [nobody driving].'],
     ],
     bad: [
       ['Speed camera discovers its growth areas', '{news}. Being too slow has gone straight into its development plan.'],
@@ -278,11 +278,11 @@ export const FUTURE_CAST: About = {
   'hold-these': {
     good: [
       ['Passenger becomes key component', '{news}. They were compatible straight out of the box.'],
-      ['two wires. nobody’s asking about the third', '“{news}.” She handed over two. I counted [three].'],
+      ['two wires. nobody’s asking about the third', '“{news}.” She handed over two of them. I counted [three].'],
     ],
     bad: [
       ['Battery trial generates strong output', '{news}. Some of it was even electricity.'],
-      ['why would an engine play music?', '“{news}.” To cover up the [other] noise. There’s always another noise.'],
+      ['why would an engine play music?', '“{news}.” It’s to cover up the [other] noise. There’s always another noise.'],
     ],
   },
   'sixty-years': {
@@ -292,7 +292,7 @@ export const FUTURE_CAST: About = {
     ],
     bad: [
       ['Rivalry enters its seventh decade', '{news}. Few of our projects have kept the same team for so long.'],
-      ['two people nobody ever sees, in one taxi', '“{news}.” That’s the two we know about. That’s the [problem].'],
+      ['two people nobody ever sees, in one taxi', '“{news}.” Those are the two that we know about. That’s the [problem].'],
     ],
   },
 
@@ -310,7 +310,7 @@ export const FUTURE_CAST: About = {
   'free-if-finished': {
     good: [
       ['Soup consumption hits all-time high', '{news}. Free remains our most popular price.'],
-      ['free soup. so what’s it cost?', '“{news}.” Five minutes, they told him. Now ask who was holding the [clock].'],
+      ['free soup. so what’s it cost?', '“{news}.” They told him that he’d got five minutes. Now ask who was holding the [clock].'],
     ],
     bad: [
       ['Soup challenge continues to scale', '{news}. The bowl is the size of a wheel, so the taxi now has a spare.'],
@@ -331,7 +331,7 @@ export const FUTURE_CAST: About = {
   solicitor: {
     good: [
       ['Legal services now fit on the back seat', '{news}. He is the only solicitor in the city who can be shut.'],
-      ['who keeps a solicitor in a briefcase?', '“{news}.” Somebody who’s going to need one. Every day. For [ever].'],
+      ['who keeps a solicitor in a briefcase?', '“{news}.” It’s somebody who’s going to need one every day, for [ever].'],
     ],
     bad: [
       ['Terms and conditions now glow', '{news}. This makes them easier to find, and no easier to read.'],
@@ -341,11 +341,11 @@ export const FUTURE_CAST: About = {
   'says-hes-fine': {
     good: [
       ['Rescue delivered without an emergency', '{news}. Waiting for an emergency is how other cities fall behind.'],
-      ['same underpass. same water. every time', '“{news}.” They like it full. Ask what’s [down there] when it isn’t.'],
+      ['it’s always that underpass, and it’s always full', '“{news}.” They like the water in there. Ask what’s [down there] when it isn’t.'],
     ],
     bad: [
       ['Satisfied man offered more satisfaction', '{news}. He had said that he was fine, which we took as a starting point.'],
-      ['he said he was fine. who’d asked him?', '“{news}.” Nobody says “fine” first. Not unless somebody’s [told] them to.'],
+      ['he said he was fine. who’d asked him?', '“{news}.” Nobody says “fine” first unless somebody’s [told] them to.'],
     ],
   },
   'the-enemy': {
@@ -386,11 +386,11 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'City mourns lost eyelash': [
     ['Eyelash begins independent career', '{news}. We look forward to following its journey.'],
-    ['she lost a lash. somebody’s got it', '“{news}.” A whole city, looking at the ground. So who was looking [up]?'],
+    ['she lost a lash. somebody’s got it', '“{news}.” The whole city was looking at the ground. So who was looking [up]?'],
   ],
   'Taxi blames Mercury': [
     ['Outage traced to third-party planet', '{news}. We do not operate Mercury at this time.'],
-    ['mercury’s “doing something”. doing what?', '“{news}.” They wouldn’t say. So it isn’t [Mercury].'],
+    ['mercury’s “doing something”. doing what?', '“{news}.” Nobody would say. So it isn’t [Mercury].'],
   ],
   'Duck helped across road': [
     ['Duck completes full crossing experience', '{news}. The passenger remains on the original side.'],
@@ -398,7 +398,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Parents’ evening gets loud': [
     ['Parent engagement reaches car park', '{news}. It can now be enjoyed without going inside.'],
-    ['somebody finally asked the school a question', '“{news}.” Good. About time. I’ve got [forty].'],
+    ['somebody finally asked the school a question', '“{news}.” It’s about time that somebody did. I’ve got [forty].'],
   ],
   'Passenger double-books self': [
     ['Demand for passenger exceeds passenger', '{news}. A second one is not currently planned.'],
@@ -406,31 +406,31 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Ladder, cake and vicar all found': [
     ['Three-item request fulfilled in full', '{news}. A taxi had not been on the list.'],
-    ['a ladder. a cake. a vicar. say it slowly', '“{news}.” I’ve tried them in every order. It’s worse if the [vicar] goes first.'],
+    ['a ladder, a cake and a vicar. say it slowly', '“{news}.” I’ve tried them in every order. It’s worse if the [vicar] goes first.'],
   ],
   'Retired champion finds better corner': [
     ['Corner market grows more competitive', '{news}. Existing corners are being offered support.'],
-    ['the champion turned off. he hasn’t turned back', '“{news}.” I looked it up. There’s nothing on the map there. There’s just a [corner].'],
+    ['the champion turned off. he hasn’t turned back', '“{news}.” I looked it up, and there’s nothing on the map there. There’s just a [corner].'],
   ],
   'Driver still considering it': [
     ['Decision enters extended thinking period', '{news}. Rushing is how other cities get things done.'],
-    ['a taxi driver stopped to think. careful', '“{news}.” That’s how it starts. One man stops and thinks. By Friday it’s [two].'],
+    ['a taxi driver stopped to think. careful', '“{news}.” That’s how it starts. One man stops and thinks, and by Friday it’s [two].'],
   ],
   'Taxi delayed by extra level': [
     ['Driver remains highly engaged, elsewhere', '{news}. Attention is our most valuable resource, and she has given all of it.'],
-    ['a fifth game. there were only ever four', '“{news}.” Nobody’s meant to get as far as the [fifth]. Ask her what’s in it.'],
+    ['a fifth game? there were only ever four', '“{news}.” Nobody’s meant to get as far as the [fifth]. Ask her what’s in it.'],
   ],
   'Ring light dies, tributes pour in': [
     ['Light retires after a bright career', '{news}. It will be replaced as soon as the tributes are in.'],
-    ['the light went out. who was in the room?', '“{news}.” The last thing it ever saw was [him]. The first thing as well. Draw a line.'],
+    ['the ring light went out. who was in the room?', '“{news}.” He was the last thing it ever saw. He was the [first] thing as well.'],
   ],
   'Woman followed by own car': [
     ['Vehicle loyalty reaches new levels', '{news}. It has not left her side since she bought it.'],
-    ['she was followed by her own car. clever', '“{news}.” Best place there is to hide a tail. In the car they’re already [driving].'],
+    ['she was followed by her own car. clever', '“{news}.” There’s no better place to hide one than the car they’re already [driving].'],
   ],
   'Hearse passed by bus': [
     ['Bus confirmed as the faster service', '{news}. It is survived by two more, directly behind it.'],
-    ['a bus went past. did anybody look inside?', '“{news}.” Nobody ever gets on. Nobody ever gets off. So who’s it [for]?'],
+    ['a bus went past. did anybody look inside?', '“{news}.” Nobody ever gets on, and nobody ever gets off. So who’s it [for]?'],
   ],
   'Taxi waits for permission to land': [
     ['Arrival on hold, pending approval', '{news}. The request has gone to a tower that we have yet to build.'],
@@ -438,7 +438,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Man oversleeps, still at it': [
     ['Rest targets exceeded, and still counting', '{news}. Nobody wants to wake him while the figures are this good.'],
-    ['“zzz”. three letters. always the same three', '“{news}.” It’s the last letter there is. He’s telling us that it’s the [end].'],
+    ['“zzz”. it’s always the same three letters', '“{news}.” It’s the last letter there is. He’s telling us that it’s the [end].'],
   ],
   'Examiner fails self': [
     ['Self-assessment produces clear result', '{news}. We thank her for her honesty, which has also been marked.'],
@@ -446,15 +446,15 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Sunset delays taxi': [
     ['Sunset beats taxi on customer appeal', '{news}. It ran on time, and nobody had to book it.'],
-    ['same sunset as last night. compare them', '“{news}.” Same colours. Same place. They’re not even bothering to [change] it now.'],
+    ['same sunset as last night. compare them', '“{news}.” It’s got the same colours, and it’s in the same place. They’re not even bothering to [change] it now.'],
   ],
   'Taxi finishes ride without passenger': [
     ['Journey time cut by removing passenger', '{news}. Boarding had long been our slowest process.'],
-    ['the taxi says thanks for riding. nobody rode', '“{news}.” They never got in. So who [got out]?'],
+    ['the taxi finished the ride. nobody rode', '“{news}.” They never got in. So who [got out]?'],
   ],
   'Duchess busy slaying, back by tea': [
     ['Slaying to be completed by close of business', '{news}. The creature’s position will be advertised on Monday.'],
-    ['she’s slaying something. she won’t say what', '“{news}.” First honest reason I’ve ever seen on that app. They’ll [take it down].'],
+    ['she’s slaying something. she won’t say what', '“{news}.” It’s the first honest reason I’ve ever seen on that app. They’ll [take it down].'],
   ],
   'Taxi recalled to Rome': [
     ['Driver subject to product recall', '{news}. Anybody else with a legionary should return him to the place of purchase.'],
@@ -466,7 +466,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Champion refuses to leave podium': [
     ['Champion commits to podium long term', '{news}. First place is now also his address.'],
-    ['the champion won’t come down. what can he see?', '“{news}.” Three steps up, and he won’t come back. Somebody get me a [ladder].'],
+    ['the champion won’t come down. what can he see?', '“{news}.” It’s only three steps up, and he won’t come back. Somebody get me a [ladder].'],
   ],
   'Taxi waits nearly a second': [
     ['Waiting time cut to under a second', '{news}. All of it was the driver’s.'],
@@ -478,7 +478,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Power cut blamed on taxi': [
     ['Darkness rolled out to all customers', '{news}. It is available to everybody, at no charge.'],
-    ['every light in the city. off. finally', '“{news}.” It’s the only time they can’t [see] us. I went for a lovely walk.'],
+    ['every light in the city’s off. finally', '“{news}.” It’s the only time they can’t [see] us. I went for a lovely walk.'],
   ],
   'Man defeated by low chair': [
     ['Low chair achieves total customer retention', '{news}. No other product in the city has kept him in one place.'],
@@ -486,11 +486,11 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Darkness calls wrong number': [
     ['Darkness invests in direct outreach', '{news}. Residents may ask to be taken off its list.'],
-    ['there’s no such thing as a wrong number', '“{news}.” They ring. They listen. They say “[sorry]”. Now they know who’s in.'],
+    ['there’s no such thing as a wrong number', '“{news}.” They ring, they listen, and they say “[sorry]”. Now they know who’s in.'],
   ],
   'Man shouts on cliff until teatime': [
     ['Outdoor shouting sees strong returns', '{news}. Most of it came back within seconds.'],
-    ['he shouts at the sea. nobody says what', '“{news}.” He knows something. He’s told the [sea]. The sea won’t talk to me.'],
+    ['he shouts at the sea. nobody says what', '“{news}.” He knows something, and he’s told the [sea]. The sea won’t talk to me.'],
   ],
   'Something comes to collect taxi': [
     ['Taxi collected, by something', '{news}. This is not one of our services.'],
@@ -510,11 +510,11 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Taxi smells bakery, is gone': [
     ['Bakery outperforms passenger', '{news}. Passengers are advised to smell more like one.'],
-    ['who left the bakery door open?', '“{news}.” One whiff, and there’s a taxi off the road. Somebody knew which [bun].'],
+    ['who left the bakery door open?', '“{news}.” It took one whiff to get a taxi off the road. Somebody knew which [bun].'],
   ],
   'Nothing happened, say witnesses': [
     ['Nothing happens, to universal approval', '{news}. It is our most consistent feedback to date.'],
-    ['at last. the official version', '“{news}.” Word for word. All of them. There’s a [card] with it on. I’ve seen the card.'],
+    ['at last, the official version', '“{news}.” They all said it, word for word. There’s a [card] with it on. I’ve seen the card.'],
   ],
   'Taxi trouble solved with hairgrip': [
     ['Hairgrip replaces entire repair industry', '{news}. The industry is now looking down the back of the sofa for another.'],
@@ -526,7 +526,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Woman had folder ready': [
     ['Incident runs exactly to paperwork', '{news}. There was a diagram, and it kept to the diagram.'],
-    ['she’s got a folder. I’ve got a bigger one', '“{news}.” We’ve never met. We [leave things] for each other. Behind the bins.'],
+    ['she’s got a folder. I’ve got a bigger one', '“{news}.” We’ve never met. We [leave things] for each other, behind the bins.'],
   ],
   'It was all a dream': [
     ['Incident removed at source', '{news}. We recommend this approach for all incidents.'],
@@ -534,6 +534,6 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Accident fails to have happened': [
     ['Accident relocated to an earlier market', '{news}. The year 1642 has been thanked for its flexibility.'],
-    ['a taxi hit somebody in 1642. look it up', '“{news}.” There’s a page where a man’s hit by something. They’ve drawn it. It’s got a [meter].'],
+    ['a taxi hit somebody in 1642. look it up', '“{news}.” There’s an old book with a drawing of it. The thing that hit him’s got a [meter].'],
   ],
 };

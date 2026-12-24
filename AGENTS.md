@@ -164,7 +164,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     frame to the next. Whatever does goes in the second SVG, with the route and the car.
     They come in one size, so while the map zooms it's the whole city, and they're got ready behind it from
     the moment the car's on its way to you. That's why the map's already at the ride's size by then, unless the
-    car's a long way off: with nothing to zoom, the ride starts on squares.
+    car's a long way off: with nothing to zoom, waiting for them and the ride are both squares from the start.
+  - A map isn't drawn until its size is known (`UNMEASURED` in `src/ui/hooks.ts`). Drawn at a guess first, it
+    slides to the right place for a second on every screen, and in Firefox that's the whole city every frame.
   - Names are part of the city, and a route goes over it. `NamesOver` puts the ones it covers back on top, so
     whatever draws a `Route` also says which way it goes, with `along`.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
