@@ -280,6 +280,17 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   empties, and the last three minutes are In the Hall of the Mountain King, getting faster. Then a
   cuckoo clock, and the hold music comes back as if nothing had happened. Every driver has their own
   radio, which you hear coming. With the music off there's a clock ticking.
+- **Every driver has a theme of their own,** from the music brief, December 2026. It's one short tune, or a
+  rhythm, or a gap in the right place, and it's the same in all three cities. What changes is who's playing
+  it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
+- **The radio's on until you're in the car, and then it's the theme.** Costa left that choice to Claude, 24
+  December 2026. It's only ever heard on a journey: nothing in the marketplace, the menus or the paper. It
+  opens with the tune, stays out of the way, and its last note lands as you arrive, however long that takes.
+- **The theme doesn't stop for encounters,** which the radio did. It carries on quietly, as if through a door,
+  and doesn't care what happened. Stopping and starting for every one would have been a reaction, and the
+  brief didn't want any.
+- **The themes are worked out on the phone too.** Each one's two or three kilobytes of notes, and the instruments are
+  made while you wait for the car. If one isn't ready, or there's no signal, the radio carries on.
 - **You hear it when you see it.** The verdict on the dice is there as they land, not when the words
   turn up, and the till rings when the coins reach the purse. The boot is one tune from the lid to
   the last picture: a ding for each one that stops, each higher than the one before, and a ta-da.

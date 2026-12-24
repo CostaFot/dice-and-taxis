@@ -19,24 +19,72 @@ export interface Note {
   steps: number;
   loud: number;
   hz: readonly number[];
+  /** How much of its time it's held for, if it's said. */
+  held?: number;
+  /** Quick ones on the way to it. */
+  grace?: readonly number[];
+  /** It slides there from the one before. */
+  slides?: boolean;
 }
+
+/** `'` is short, `_` runs into the next one, `!` is hard and `,` is soft. `~` slides. */
+const STEP = /^([^',_!~*]+)([',_!~]*)(?:\*(\d+))?([',_!~]*)$/;
 
 /**
  * Reads a line of music, one step at a time. `C4` is a note and `C4+E4+G4` a chord, `-` holds it
  * and `.` is a rest. For drums, `x` is a hit and `X` a hard one. Bar lines are for people.
+ *
+ * `C4*6` is six steps of it, and so is `.*6` of nothing. `D4^C4` is a quick D4 on the way to C4.
+ * `{0.5}` is how loud from here on, and `{0.5>1}` gets there gradually, by the next one of those.
  */
 export function readLine(line: string): { notes: Note[]; steps: number } {
   const notes: Note[] = [];
-  const steps = line.split(/[\s|]+/).filter(Boolean);
-  steps.forEach((step, at) => {
+  let at = 0;
+  let loud = 1;
+  let swell: { from: number; low: number; high: number; first: number } | null = null;
+  const settle = () => {
+    if (!swell || at === swell.from) return;
+    const { from, low, high, first } = swell;
+    for (const note of notes.slice(first)) note.loud *= low + ((high - low) * (note.at - from)) / (at - from);
+    swell = null;
+  };
+  for (const step of line.split(/[\s|]+/)) {
+    if (!step) continue;
+    if (step.startsWith('{')) {
+      settle();
+      const [low = 1, high] = step.slice(1, -1).split('>').map(Number);
+      loud = high === undefined ? low : 1;
+      swell = high === undefined ? null : { from: at, low, high, first: notes.length };
+      continue;
+    }
+    const [, what = '', marks = '', long = '1', more = ''] = STEP.exec(step) ?? [];
+    const how = marks + more;
+    const steps = Number(long);
     const last = notes[notes.length - 1];
-    if (step === '.') return;
-    if (step === '-') {
-      if (last && last.at + last.steps === at) last.steps += 1;
-    } else if (step === 'x' || step === 'X') notes.push({ at, steps: 1, loud: step === 'X' ? 1 : 0.6, hz: [220] });
-    else notes.push({ at, steps: 1, loud: 1, hz: step.split('+').map(pitch) });
-  });
-  return { notes, steps: steps.length };
+    if (!what) throw new Error(`Nobody can play "${step}"`);
+    if (what === '-') {
+      if (last && last.at + last.steps === at) last.steps += steps;
+    } else if (what !== '.') {
+      const hard = loud * (how.includes('!') ? 1.35 : how.includes(',') ? 0.6 : 1);
+      if (what === 'x' || what === 'X') notes.push({ at, steps, loud: hard * (what === 'X' ? 1 : 0.6), hz: [220] });
+      else {
+        const quick = what.split('^');
+        const hz = (quick.pop() ?? '').split('+').map(pitch);
+        notes.push({
+          at,
+          steps,
+          loud: hard,
+          hz,
+          ...(how.includes("'") ? { held: 0.4 } : how.includes('_') ? { held: 1.06 } : {}),
+          ...(quick.length > 0 ? { grace: quick.map(pitch) } : {}),
+          ...(how.includes('~') ? { slides: true } : {}),
+        });
+      }
+    }
+    at += steps;
+  }
+  settle();
+  return { notes, steps: at };
 }
 
 /** Plays a line once, straight through. Says how long it took. */
