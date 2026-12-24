@@ -105,7 +105,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
       disaster: { text: 'You get to the top. The rest of the desert’s behind it. It’s been queuing.', news: 'Desert queues behind dune', minutes: 10 },
       rough: { text: 'There’s a bus underneath. They’ve been doing the crossword since Tuesday. They need you for six across.', news: 'Bus under dune stuck on six across', minutes: 7 },
       fine: { text: 'Up one side and down the other. You’ll be finding it in your shoes for the rest of your life.', news: 'Taxi goes over dune', minutes: 1 },
-      brilliant: { text: 'You go down the other side for eleven streets. Somebody at the bottom’s holding up scores. It’s a nine.', news: 'Dune run scores nine', minutes: -7 },
+      brilliant: { text: 'You go down the other side for six streets. Somebody at the bottom’s holding up scores. You lose a point for the landing.', news: 'Dune run loses point for landing', minutes: -7 },
     },
     specials: [
       {
@@ -154,7 +154,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     scene: 'machine',
     press: { section: 'Jobs', shows: 'The machine' },
     needs: ['parkingRevolt'],
-    setup: 'There’s a parking machine standing in the road. It’s been by the same wall for nine years. It would like to be asked how it is.',
+    setup: 'There’s a parking machine standing in the road. It’s been by the same wall for twelve years. It would like to be asked how it is.',
     choices: [
       { label: 'Ask how it is' },
       { label: 'Put some money in it', cost: 10, costLabel: 'Parking', certain: { text: 'It gives you a ticket. It says “Thank you” on it. They’ve all said that. This one means it.', news: 'Machine means it this time', minutes: 1 } },
@@ -394,7 +394,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
       { label: 'Let the law take its course', certain: { text: 'The bollard has the right to remain silent. It’s very good at it.', news: 'Bollard says nothing', minutes: 4 } },
     ],
     outcomes: {
-      disaster: { text: 'It goes to court. You’re its only witness. It gets eleven years, in the same place.', news: 'Bollard gets eleven years', minutes: 10 },
+      disaster: { text: 'It goes to court. You’re its only witness. It gets twenty years, in the same place.', news: 'Bollard gets twenty years', minutes: 10 },
       rough: { text: 'Unit 404 asks how long you’ve known the bollard. It’s writing everything down.', news: 'Passenger denies knowing bollard', minutes: 7 },
       fine: { text: 'It’s let off with a warning. You both wait to see if it’s learned anything.', news: 'Bollard let off with warning', minutes: 1 },
       brilliant: { text: 'Case dismissed. Unit 404’s so proud of the system that it puts the siren on.', news: 'Case against bollard collapses', minutes: -6 },
@@ -423,16 +423,16 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
 
   {
     id: 'thursday',
-    title: 'Thursday',
+    title: 'Next week',
     tags: ['police', 'crime'],
     scene: 'thursday',
     press: { section: 'Crime', shows: 'The officer' },
     cities: ['future'],
     weight: 1.5,
-    setup: 'An officer waves you down. It’s about something you’re going to do on Thursday. She’s happy to wait.',
+    setup: 'An officer waves you down. It’s about something you’re going to do next week. She’s happy to wait.',
     choices: [
       { label: 'Ask what it is' },
-      { label: 'Say sorry in advance', certain: { text: 'She’s touched. Nobody ever does. She writes it down.', news: 'Passenger sorry about Thursday', minutes: 3 } },
+      { label: 'Say sorry in advance', certain: { text: 'She’s touched. Nobody ever does. She writes it down.', news: 'Passenger sorry about next week', minutes: 3 } },
     ],
     outcomes: {
       disaster: { text: 'It’s assaulting an officer. She wishes she hadn’t said. Now you’ve both got to wait and see.', news: 'Officer awaits own assault', minutes: 10 },
@@ -444,7 +444,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'undercover',
         good: true,
-        outcome: { text: 'Steve looks at her screen and moves his finger. “It’s somebody else’s now,” he says.', news: 'Thursday crime moved to someone else', minutes: -4 },
+        outcome: { text: 'Steve looks at her screen and moves his finger. “It’s somebody else’s now,” he says.', news: 'Next week’s crime goes to someone else', minutes: -4 },
       },
       {
         trait: 'getaway',
@@ -578,7 +578,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
       { label: 'Fill in a form', certain: { text: 'It’s the form for asking for the form. You’ve got lovely handwriting by the end of it.', news: 'Form received for form', minutes: 4 } },
     ],
     outcomes: {
-      disaster: { text: 'He sees it. He’s been there eleven years, and he sees it. He’s gone. You’re in the booth until they find somebody.', news: 'Man in booth replaced by passenger', minutes: 10 },
+      disaster: { text: 'He sees it. He’s been there fourteen years, and he sees it. He’s gone. You’re in the booth until they find somebody.', news: 'Man in booth replaced by passenger', minutes: 10 },
       rough: { text: 'He agrees with everything you say. He always has. He’d still need to see it.', news: 'Man in booth agrees completely', minutes: 7 },
       fine: { text: 'He goes for his lunch. The barrier isn’t attached to anything.', news: 'Barrier not attached to anything' },
       brilliant: { text: 'He asks the booth above. They ask the one above that. It goes up for a long time. “Oh, go on,” says somebody.', news: '“Oh, go on,” says somebody high up', minutes: -5 },

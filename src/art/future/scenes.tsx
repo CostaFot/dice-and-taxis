@@ -509,7 +509,7 @@ export const FUTURE_SCENES = {
             <circle cx={58} cy={72} r={11} fill="#7C6B75" />
             <path d="M34 108c0-24 48-24 48 0z" fill="#7C6B75" />
           </Ink>
-          <Words x={58} y={38} size={14} fill="#FFF" lines={['THURSDAY']} />
+          <Words x={58} y={38} size={14} fill="#FFF" lines={['NEXT WEEK']} />
           <Words x={58} y={73} size={16} fill="#FFF" lines={['?']} />
         </g>
         <Person x={142} y={198} s={1.85} top="#1F3FA8" legs="#1B2348" arms="wave" look="calm" skin="#C98D62">
