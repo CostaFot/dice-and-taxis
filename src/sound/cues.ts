@@ -386,7 +386,7 @@ export function scoreFor({ screen, run }: State): Score | null {
     const radio = { tune: RADIO[id], id: `music/${id}`, rate: 1, loud: 0.25 + 0.75 * near, top: 260 * 21 ** near, bottom: 60 + 130 * near };
     const theme = { who: id, city: cityFor(run).id, waits, loud: 1, top: 18000 };
     // Nobody has the radio on for this bit. Their own band doesn't stop for things in the road, it just keeps its head down.
-    if (run.phase === 'encounter') return { ...radio, loud: 0, theme: { ...theme, loud: 0.5, top: 2200 } };
+    if (run.phase === 'encounter') return { ...radio, loud: 0, theme: { ...theme, loud: 0.7, top: 3200 } };
     return { ...radio, theme: waits || stops.length > 0 ? theme : { ...theme, left: left / CLOCK.driving } };
   }
   return LOBBY;
