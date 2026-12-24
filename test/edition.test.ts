@@ -5,6 +5,7 @@ import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
+import { MOVES } from '../src/content/powers.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { edition, opening, type Take, type Voice } from '../src/game/edition.ts';
@@ -23,7 +24,8 @@ const headlines = new Set([
   ...APPOINTMENTS.flatMap(({ press }) => [press.onTime, press.late]),
   ...CONDITION_LIST.map(({ news }) => news),
   ...DRIVERS.map(({ cancelNews }) => cancelNews),
-  ...Object.values(TRAITS).flatMap(({ saves, bonus }) => [saves, bonus].flatMap((each) => (each ? [each.news] : []))),
+  ...Object.values(TRAITS).flatMap(({ saves, bonus, shrugs }) => [saves, bonus, shrugs].flatMap((each) => (each ? [each.news] : []))),
+  ...Object.values(MOVES).flatMap(({ rescues }) => (rescues?.outcome?.news ? [rescues.outcome.news] : [])),
   'Lottery winner just likes the company',
 ]);
 
