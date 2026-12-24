@@ -414,7 +414,7 @@ export const FUTURE_EXCUSES: Covers = {
   ],
   'Driver still considering it': [
     ['Decision enters extended thinking period', '{news}. Rushing is how other cities get things done.'],
-    ['he stopped to think. careful', '“{news}.” That’s how it starts. One man stops and thinks. By Friday it’s [two].'],
+    ['a taxi driver stopped to think. careful', '“{news}.” That’s how it starts. One man stops and thinks. By Friday it’s [two].'],
   ],
   'Taxi delayed by extra level': [
     ['Driver remains highly engaged, elsewhere', '{news}. Attention is our most valuable resource, and she has given all of it.'],

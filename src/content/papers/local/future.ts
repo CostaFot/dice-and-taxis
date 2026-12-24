@@ -255,7 +255,7 @@ export const FUTURE_LOCAL: Covers = {
   /* The fountain */
   'Passenger caught looking at fountain': [
     ['Passenger given longer in popular queue', 'They were seen looking at the fountain, and moved to the back. It is four miles long, and our best queue so far.'],
-    ['you can’t even look at a fountain now', 'Four miles to the back of the queue, just for looking at a fountain. So what happens when somebody [drinks]?'],
+    ['nobody’s allowed to look at the fountain now', 'Four miles to the back of the queue, just for looking at a fountain. So what happens when somebody [drinks]?'],
   ],
   '“What fountain?” asks wet man': [
     ['Officer has no knowledge of any fountain', 'He said so very clearly, and some water came out of his sleeves. We stand by him, a little to one side.'],
@@ -267,11 +267,11 @@ export const FUTURE_LOCAL: Covers = {
   ],
   'Queue moves to fountain': [
     ['Queue discovers water', 'It was at the side of the road, and had been on all day. We are proud to have brought the queue this close to it.'],
-    ['one person looked. then they all did', 'There was a queue for water, right next to a fountain. Then somebody [looked]. That’s all it ever takes.'],
+    ['somebody looked at a fountain. now they all are', 'There was a queue for water, right next to a fountain. Then somebody [looked]. That’s all it ever takes.'],
   ],
   'Cup has line on it': [
     ['Every customer now receives a full line', 'There is a line on the cup, and the water comes all the way up to it. The rest of the cup is for growth.'],
-    ['look where they’ve put the line', 'It’s the same water cup as last year. The line’s gone [down]. I kept mine.'],
+    ['the line on the water cup’s gone down', 'It’s the same water cup as last year. The line’s gone [down]. I kept mine.'],
   ],
   'Doctor prescribes water': [
     ['Thirst now officially an illness', 'A doctor wrote out four hundred prescriptions for water, on the bonnet of a taxi. Early results are very wet.'],
@@ -427,7 +427,7 @@ export const FUTURE_LOCAL: Covers = {
   ],
   'Passenger sorry about next week': [
     ['Apology received before it was needed', 'The officer was touched, and wrote it down. We now take apologies for anything up to a year ahead.'],
-    ['it’s in writing now', 'They said sorry for something that they haven’t done yet. Next week, somebody only has to [do it].'],
+    ['they’ve said sorry for next week, in writing', 'They said sorry for something that they haven’t done yet. Next week, somebody only has to [do it].'],
   ],
   'Next week’s crime goes to someone else': [
     ['Crime finds a better home', 'A passenger was down for it next week. A taxi driver had a look, and it has gone to somebody with more room for it.'],
@@ -483,11 +483,11 @@ export const FUTURE_LOCAL: Covers = {
   ],
   'Passenger looks happy with feet': [
     ['Passenger delighted, at forty metres', 'Their face is on a billboard for foot cream, and they drove past under the chin. It is a very good likeness of joy.'],
-    ['they never sat for that photo', 'Forty metres of their own face, smiling about foot cream. They’ve never smiled like that. So who [has]?'],
+    ['that’s their face on the foot cream. who smiled?', 'Forty metres of their own face, smiling about foot cream. They’ve never smiled like that. So who [has]?'],
   ],
   'Star seen looking at self': [
     ['Passenger meets self, and it goes well', 'They looked up at their own billboard, and it looked down at them. The photograph was sold before the lights changed.'],
-    ['one of them’s the real one', 'There’s a photo of the passenger, looking up at the passenger on the billboard. The big one’s looking [back].'],
+    ['two of the same face. one’s the real one', 'There’s a photo of the passenger, looking up at the passenger on the billboard. The big one’s looking [back].'],
   ],
 
   /* The seaside */
@@ -539,7 +539,7 @@ export const FUTURE_LOCAL: Covers = {
   ],
   'Taxi beats train, says driver': [
     ['Victory over train cannot be ruled out', 'There are no tracks, and there was no train. The driver says that he won, and no other result has come in.'],
-    ['he says he beat the train. so he saw a train', 'Kev says that he won the race, and everybody laughed. Nobody asked him what the train [looked like].'],
+    ['he says he beat the train. so he saw it', 'Kev says that he won the race, and everybody laughed. Nobody asked him what the train [looked like].'],
   ],
 
   /* A permit */
@@ -553,7 +553,7 @@ export const FUTURE_LOCAL: Covers = {
   ],
   'Barrier not attached to anything': [
     ['Barrier found to be voluntary', 'It is not joined on at either end. Everybody who ever stopped at it did so out of kindness.'],
-    ['that barrier’s not stopping you. it never was', 'The man went for his lunch, and they had a look. That barrier isn’t joined to [anything]. Go and try another one.'],
+    ['that barrier never stopped anybody', 'The man went for his lunch, and they had a look. That barrier isn’t joined to [anything]. Go and try another one.'],
   ],
   '“Oh, go on,” says somebody high up': [
     ['Request approved at very high level', 'It went up through a great many booths, and came back as “oh, go on”. This is now the official wording.'],

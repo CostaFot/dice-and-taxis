@@ -241,7 +241,7 @@
   }
 }
 
-/* The small story */
+/* The third story, which is only a headline */
 
 .edition-extra {
   flex: none;
@@ -255,12 +255,7 @@
 .edition-extra p {
   margin-top: 2px;
   font: var(--body);
-}
-
-.edition-extra em {
-  font-style: normal;
   opacity: 0.75;
-  white-space: nowrap;
 }
 
 /* The Red Light: whatever ink was left, wherever it landed. */

@@ -74,8 +74,8 @@ means and never about what happened. If two of them could have written it, it ne
 | The Bent Quill | Marnie Thistle | Explains what everybody knows, carefully and wrong. Never sarcastic, never mean, and often left with a question |
 | The Royal Chronicle | Barnaby Scribble | “We”. It was done properly once, with a trumpet. He gives the year |
 
-A headline's 48 letters at most and a story's 132. The first sentence has to do on its own, because that's
-all the small story gets.
+A headline's 48 letters at most and a story's 132. The headline has to be funny on its own, because that's
+all the third story gets. Say who or what it's about: “go back” isn't one, and “go back for the washing machine” is.
 
 ## Drivers on each other
 

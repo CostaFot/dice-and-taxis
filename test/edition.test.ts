@@ -8,7 +8,7 @@ import { PRESSES } from '../src/content/papers/index.ts';
 import { MOVES } from '../src/content/powers.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import { edition, opening, type Take, type Voice } from '../src/game/edition.ts';
+import { edition, type Take, type Voice } from '../src/game/edition.ts';
 import { gotRich } from '../src/game/paper.ts';
 import { bank, milestoneOf, newSave, type Save, scoreRun } from '../src/game/progress.ts';
 import type { CityId, Run } from '../src/game/types.ts';
@@ -80,7 +80,6 @@ describe('what the two papers have written', () => {
       expect(headline.length, name).toBeLessThanOrEqual(48);
       expect(headline.split(' ').length, name).toBeLessThanOrEqual(10);
       expect(story.length, name).toBeLessThanOrEqual(voice ? 125 : 132);
-      expect(opening(story).length, name).toBeLessThanOrEqual(118);
     }
   });
 
@@ -150,7 +149,7 @@ describe('an edition', () => {
         const { leads, extra } = edition(run, before, press);
         const facts = happened(run);
         const kept = run.results.filter(({ onTime }) => onTime).length;
-        for (const { news, headline, story, mark } of [...leads, extra]) {
+        for (const { news, headline, story, mark } of [...leads, { ...extra, story: '', mark: null }]) {
           const name = `${city} ${seed}: ${headline}`;
           if (news === 'Every appointment kept') expect(kept, name).toBe(5);
           else if (news === 'No appointment kept') expect(kept, name).toBe(0);
@@ -184,7 +183,7 @@ describe('an edition', () => {
     }
   });
 
-  it('gives the small story to each paper in turn', () => {
+  it('gives the third story to each paper in turn', () => {
     for (const { city, press } of presses) {
       const run = played(12, 0, city);
       expect([0, 1, 2, 3].map((number) => edition(run, saveWith(number, city), press).extra.by)).toEqual([0, 1, 0, 1]);
@@ -247,7 +246,8 @@ describe('an edition', () => {
     for (const { city, press } of presses) {
       for (const day of [run, old, short]) {
         const { leads, extra } = edition({ ...day, city }, saveWith(0, city), press);
-        for (const { headline, story } of [...leads, extra]) expect(headline && story).toBeTruthy();
+        for (const { headline, story } of leads) expect(headline && story).toBeTruthy();
+        expect(extra.headline).toBeTruthy();
       }
     }
   });

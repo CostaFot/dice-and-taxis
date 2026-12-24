@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.2.5',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The third story in the two papers is only a headline now, and every headline’s been written to stand up by itself.', ticket: 'COS-560', issue: 1 },
+    ],
+  },
+  {
     version: '0.2.4',
     date: '2026-12-24',
     changes: [
