@@ -22,6 +22,15 @@ not mentioned here. Balance numbers live in `src/game/tuning.ts`, not in this fi
 The city-state edition of the brief arrived the same day, partway through the build. It adds
 districts and city conditions and changes nothing above.
 
+## The name
+
+It's **Get in the Fkin Taxi**, picked by Costa on 24 December 2026 and spelled the way Costa typed it.
+It was Dice & Taxis until then. The brief for it was irreverent, and not mediocre.
+
+- **Nothing under the sign changed.** The app is as polite as it ever was, which is the joke.
+- **Under the icon on a phone it's “Fkin Taxi”,** because phones cut the whole name short.
+- **The sign is two lines tall.** The dice used to hang from the ampersand, and now they hang from the strip.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It

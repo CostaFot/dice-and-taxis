@@ -1,4 +1,4 @@
-# Dice & Taxis --- Game Concept & Agent Brief
+# Get in the Fkin Taxi --- Game Concept & Agent Brief
 
 ## Purpose
 
