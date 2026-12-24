@@ -1,4 +1,4 @@
-import { type MouseEvent, type PointerEvent, type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type MouseEvent, type PointerEvent, type RefObject, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 /** The size of an element, kept up to date. */
 export function useShape(ref: RefObject<HTMLElement | null>): { width: number; height: number } {
@@ -17,6 +17,23 @@ export function useShape(ref: RefObject<HTMLElement | null>): { width: number; h
   }, [ref]);
   return shape;
 }
+
+/**
+ * A phone that's been turned on its side. Nothing fits, and the drivers don't get any room at all. A
+ * small window on a computer isn't one, and neither is half a phone's screen, which can be wider than
+ * it's tall and still the right way up.
+ */
+const ON_ITS_SIDE = '(orientation: landscape) and (min-width: 520px) and (max-height: 500px) and (pointer: coarse)';
+
+let turned: MediaQueryList | undefined;
+const query = () => (turned ??= window.matchMedia(ON_ITS_SIDE));
+export const sideways = (): boolean => query().matches;
+
+export const useSideways = (): boolean =>
+  useSyncExternalStore((changed) => {
+    query().addEventListener('change', changed);
+    return () => query().removeEventListener('change', changed);
+  }, sideways);
 
 /** The strip along the top of every screen but the first. `--strip-colour` in palette.css. */
 export const STRIP = '#1c060d';

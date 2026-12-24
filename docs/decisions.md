@@ -186,6 +186,11 @@ either.
 - **On a big screen it sits on plain asphalt grey.** It was maroon for an hour, and that much of any
   colour is too much.
 
+**A phone on its side is asked to turn round,** and the clock stops until it has. Nothing in the game is
+laid out for a screen that short, and the drivers were left with no room at all, so nobody could book. A
+small window on a computer doesn't get asked, and neither does half a phone's screen, which can be wider
+than it's tall. Once the game's on somebody's home screen it stays upright by itself.
+
 ## The countdown
 
 - **It counts the minutes you can waste**, not the minutes to the deadline, because that's the

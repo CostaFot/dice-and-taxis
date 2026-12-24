@@ -19,6 +19,7 @@ import './styles/where.css';
 import './styles/fx.css';
 import './styles/paper.css';
 import './styles/dossier.css';
+import './styles/sideways.css';
 import { listen } from './sound/desk.ts';
 import { App } from './ui/App.tsx';
 import { run } from './ui/store.ts';

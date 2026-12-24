@@ -102,6 +102,7 @@ export async function browser(): Promise<Page> {
   const page: Page = {
     async size(width, height) {
       await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
+      await call('Emulation.setTouchEmulationEnabled', { enabled: true });
     },
     async calm(asked) {
       await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: asked ? 'reduce' : '' }] });

@@ -27,7 +27,7 @@ import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other, the photo, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -559,6 +559,34 @@ async function home(page: Page): Promise<void> {
   }
 }
 
+/** On its side, a phone gets asked to turn round, and the clock waits. Half a phone's screen is only a small one. */
+async function sideways(page: Page): Promise<void> {
+  const run = newRun();
+  perform(run, { type: 'start' });
+  const clock = `document.querySelector('.meter')?.textContent`;
+  for (const [width, height] of [[568, 320], [800, 300], [844, 390], [932, 430]] as const) {
+    await page.size(390, 844);
+    await open(page, run);
+    await page.size(width, height);
+    await sleep(100);
+    const where = `${width}×${height}, on its side`;
+    const cut = await page.ask<boolean | null>(`(() => { const it = document.querySelector('.sideways'); return it && (it.scrollHeight > it.clientHeight + 1 || it.scrollWidth > it.clientWidth + 1); })()`);
+    if (cut === null) report('nobody’s asked to turn it round', where);
+    else if (cut) report('doesn’t fit', where);
+  }
+  // Long enough for a minute to go by, if any are.
+  const was = await page.ask<string>(clock);
+  await sleep(6000);
+  if ((await page.ask<string>(clock)) !== was) report('the clock’s still going', 'on its side');
+  await page.size(390, 844);
+  await sleep(6000);
+  if (await page.ask<boolean>(`document.querySelector('.sideways') !== null`)) report('turning it back does nothing', 'on its side');
+  if ((await page.ask<string>(clock)) === was) report('the clock never starts again', 'on its side');
+  await page.size(412, 400);
+  await sleep(100);
+  if (await page.ask<boolean>(`document.querySelector('.sideways') !== null`)) report('asked to turn a phone that’s the right way up', '412×400');
+}
+
 /** Every city there is to go to, all on the one screen. */
 async function where(page: Page): Promise<void> {
   for (const [width, height] of PHONES) {
@@ -731,7 +759,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, choices, cast, powers, dossiers, papers, editions, gossip, photo, home, where })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, choices, cast, powers, dossiers, papers, editions, gossip, photo, home, where, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

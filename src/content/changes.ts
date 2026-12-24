@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.4.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'If your phone’s on its side, the game asks you to turn it back, and stops the clock until you do.', ticket: 'COS-579' },
+    ],
+  },
+  {
     version: '0.4.0',
     date: '2026-12-24',
     changes: [

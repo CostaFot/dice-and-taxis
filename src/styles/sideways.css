@@ -1,0 +1,31 @@
+/* A phone on its side. The game stays where it is, so that nothing starts again when it's turned back. */
+
+.app-sideways .phone {
+  visibility: hidden;
+}
+
+.sideways {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 16px max(24px, env(safe-area-inset-right)) 16px max(24px, env(safe-area-inset-left));
+  background: var(--field);
+}
+
+.sideways svg {
+  flex: none;
+  height: min(70%, 220px);
+}
+
+.sideways > div {
+  display: grid;
+  gap: 8px;
+  max-width: 340px;
+}
+
+.sideways .lead {
+  text-wrap: balance;
+}

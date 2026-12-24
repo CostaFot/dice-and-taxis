@@ -7,9 +7,10 @@ import { Dossier } from './Dossier.tsx';
 import { Encounter } from './Encounter.tsx';
 import { lightFor } from './format.ts';
 import { Home } from './Home.tsx';
-import { FIELD, STRIP, useStatusBar } from './hooks.ts';
+import { FIELD, STRIP, useSideways, useStatusBar } from './hooks.ts';
 import { Results } from './Results.tsx';
 import { Cancelled, Ride } from './Ride.tsx';
+import { Sideways } from './Sideways.tsx';
 import { type State, useStore } from './store.ts';
 import { Where } from './Where.tsx';
 
@@ -39,12 +40,13 @@ function Screen({ save, run, screen, finished }: State) {
 
 export function App() {
   const state = useStore();
+  const turned = useSideways();
   const { run, screen, dossier } = state;
   const today = screen === 'over' ? state.finished?.run : screen === 'day' ? run : null;
   const light = today ? lightFor(today) : 'day';
   useStatusBar(screen === 'day' || screen === 'over' ? STRIP : FIELD[light]);
   return (
-    <div className={`app app-${light}`}>
+    <div className={`app app-${light} ${turned ? 'app-sideways' : ''}`}>
       <main className="phone">
         <Boundary key={screen}>
           <Screen {...state} />
@@ -52,6 +54,7 @@ export function App() {
         </Boundary>
         <Air />
       </main>
+      {turned && <Sideways />}
     </div>
   );
 }
