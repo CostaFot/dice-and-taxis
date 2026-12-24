@@ -20,7 +20,7 @@ export const ONAIR_TRAITS: readonly Trait[] = [
   { id: 'goesWithAnything', name: 'Goes with anything', blurb: 'Adds 1 to every roll. She’s a potato.', when: { always: 1 } },
 
   /* Misty Overcast */
-  { id: 'sympathyVote', name: 'Sympathy vote', short: 'Sympathy', blurb: 'A bad roll brings a donation. At 2, her next roll gets 2 added and can’t be a disaster.' },
+  { id: 'sympathyVote', name: 'Sympathy vote', short: 'Sympathy', blurb: 'A bad stop brings a donation. At 2, her next roll gets 2 added and can’t be a disaster.' },
   { id: 'expectsTheWorst', name: 'Expects the worst', short: 'Gloomy', blurb: 'Takes 1 off the roll after a good one.', when: { afterGood: -1 } },
   { id: 'toldYouSo', name: 'Told you so', blurb: 'Adds 2 when something’s going on in the city.', when: { happening: 2 } },
 
@@ -66,7 +66,7 @@ export const ONAIR_FORMS: readonly Form[] = [
   },
 
   // Misty. It has to go wrong a bit first.
-  { id: 'overcast', trait: 'sympathyVote', name: 'Overcast', does: 'A bad roll brings a donation. The sun comes out at 2.' },
+  { id: 'overcast', trait: 'sympathyVote', name: 'Overcast', does: 'A bad stop brings a donation. The sun comes out at 2.' },
   {
     id: 'sunnySpell',
     trait: 'sympathyVote',
@@ -85,8 +85,9 @@ export const ONAIR_POWERS = {
     meter: {
       id: 'donations',
       name: 'Donations',
+      about: 'Her mum always sends the first two.',
       most: 3,
-      start: 0,
+      start: 2,
       better: 'up',
       adds: { good: 1 },
       keeps: true,
@@ -101,10 +102,13 @@ export const ONAIR_POWERS = {
     meter: {
       id: 'sympathy',
       name: 'Donations',
+      about: 'Chat always sends the first one early. They know how this goes.',
       most: 2,
-      start: 0,
+      start: 1,
       better: 'up',
       adds: { bad: 1 },
+      // Nobody has to roll anything for her to feel sorry for herself.
+      undiced: true,
       keeps: true,
       forms: [
         { from: 0, form: 'overcast' },

@@ -659,7 +659,7 @@ export function makeMove(run: Run, id: MoveId): void {
   const { move, why } = movesNow(run).find((offer) => offer.move.id === id) ?? {};
   if (!ride || !move) return;
   if (why) {
-    notify(run, `That’s ƒ${move.price}. You’ve got ƒ${run.money}.`, 'bad');
+    notify(run, (move.price ?? 0) > run.money ? `That’s ƒ${move.price}. You’ve got ƒ${run.money}.` : `${why}.`, 'bad');
     return;
   }
   run.notice = null;
