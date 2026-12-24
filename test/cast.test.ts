@@ -188,6 +188,26 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'Small car. Big destiny. Bigger tummy.',
     'Was that your lunch? It was delicious!',
   ],
+  tattie: [
+    'I’m live, I’m driving, and I’m a potato. Chat’s so proud of me.',
+    'Look, it’s Chat! They’ve got legs!',
+    'This is you! Chat wants to wave, so I’ll do it for them.',
+  ],
+  misty: [
+    'Today’s outlook is bad, with a good chance of me telling you about it.',
+    'It went well. Now we’ve got nothing to talk about.',
+    'You’re here, and you’re fine. I don’t know what I’m going to tell Chat.',
+  ],
+  lyra: [
+    'That horn’s a B flat. It could be a B, if somebody believed in it.',
+    'And hold it… and breathe. That was perfect.',
+    'That’s the last note. Off you go, while it’s still ringing.',
+  ],
+  viola: [
+    'I’m never singing again. That was the old me. This is a new song.',
+    'I’m leaving! I’m back. What did I miss?',
+    'This is where you leave me. We’ll tell everybody that I left you.',
+  ],
 };
 
 /** The same for the ones who only work in one city, from his note about those. These can turn up anywhere. */
@@ -294,7 +314,7 @@ describe('what they’re known for saying', () => {
 
   it('is there for everybody who says goodbye', () => {
     expect(DRIVERS.filter((d) => d.farewell && !d.city && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
-    expect(Object.keys(SAYINGS)).toHaveLength(35);
+    expect(Object.keys(SAYINGS)).toHaveLength(39);
   });
 });
 

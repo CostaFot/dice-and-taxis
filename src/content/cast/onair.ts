@@ -370,11 +370,11 @@ export const ONAIR_DOSSIERS = {
     ],
   },
   viola: {
-    role: 'Driver, singer, and everybody else in it',
+    role: 'Driver, singer and whole cast',
     about: 'She’s been in a great many shows, and she’s walked out of most of them. She’s usually back before anybody’s noticed.',
     facts: [
       {
-        title: 'The hat',
+        title: 'A grey hat',
         text: 'She’s got an understudy, in case she ever can’t go on. It’s Viola, in a hat. The two of them aren’t speaking.',
         says: 'She wants my part. She knows all of my lines.',
       },

@@ -136,8 +136,8 @@ export const ONAIR_RADIOS = {
     step: 0.17,
     parts: [
       part(brass, 0.4, `D5 - - C#5 D5 Bb4 G4 . | G4+B4+D5 - - - - - . . | ${rest(48)}`),
-      part(bows, 0.5, `${rest(12)} x - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - . . . . . . . .`),
-      part(fans, 0.4, `${rest(14)} x - - - . . . . . . . . . . x - - - . . . . . . . . . . . . x - - - . . . . . . . . . . . . . .`),
+      part(bows, 0.5, `${rest(12)} x ${'- '.repeat(43)}${rest(8)}`),
+      part(fans, 0.4, `${rest(14)} x - - - ${rest(10)} x - - - ${rest(12)} x - - - ${rest(16)}`),
       part(recite({ ...ONAIR_VOICES.viola, speed: 1.1 }, ['no no', 'stop it', 'please', 'dont stop']), 0.9, `${rest(16)}| . . . . C3 . . . | ${rest(8)}| C#3 . . . . . . . | . . . . D3 . . . | ${rest(8)}| D#3 . . . . . . .`),
       part(heels, 0.3, `${rest(56)}| . . C7 . B6 . C7 .`),
       part(pizzicato, 0.5, `G2 . . D3 G2 . D3 . | G2 . . . . . . . | ${rest(48)}`),

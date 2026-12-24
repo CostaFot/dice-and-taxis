@@ -912,7 +912,7 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('lyra', [
     { id: 'lyra-viola', category: 'rivalry', segments: say`${'viola'} is never on the beat. She’s always just next to it, waving.` },
     { id: 'lyra-handbrake', category: 'respect', segments: say`${'handbrake'} only plays the one note. He’s taken such good care of it.` },
-    { id: 'lyra-kev', category: 'reputation', segments: say`I’ve only ever heard ${'kev'} go past. He starts in A and ends in F.` },
+    { id: 'lyra-blur', category: 'reputation', segments: say`I’ve only heard ${'blur'} go past. She starts in A and ends in F.` },
     { id: 'lyra-voss', category: 'shared_history', segments: say`${'voss'} listened to my heart. She said that it had a lovely chorus.` },
     { id: 'lyra-misty', category: 'shared_history', segments: say`${'misty'} sighs in a minor key. I’ve written a piano part for it.` },
     { id: 'lyra-snooze', category: 'opinion', segments: say`${'snooze'} snores in two notes. I’ve been waiting years for the third.` },
@@ -927,7 +927,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'viola-alex', category: 'shared_history', segments: say`I told ${'alex'} that I was leaving for ever. They said, ‘Cool.’ I stayed.` },
     { id: 'viola-tattie', category: 'shared_history', segments: say`I shouted at ${'tattie'}, and she thanked me. I had to go and lie down.` },
     { id: 'viola-norman', category: 'opinion', segments: say`${'norman'} thinks that he’s being watched. Some people get all the luck.` },
-    { id: 'viola-bernadette', category: 'personal_revelation', segments: say`I confessed to ${'bernadette'}. She said that the middle was a bit long.` },
+    { id: 'viola-bernadette', category: 'personal_revelation', segments: say`I confessed to ${'bernadette'}. She said the middle was a bit long.` },
   ]),
 
   // The four newest ones, from people who've been here longer.
