@@ -26,7 +26,7 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
-| `npm run screens` | Every driver, everything that can be going on in the city, the biggest sums, everything there is to choose and the wordiest front pages on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about nine minutes |
+| `npm run screens` | Every driver, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and both papers in every city on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about ten minutes. `ONLY=cast,papers` does part of it |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and about ten seconds |
 | `npm run build` | Typecheck, then build to `dist/` |
 
@@ -42,6 +42,8 @@ For looking at rare things while developing:
   `market@2` picks which of its places, and `&stage=normal` the city.
 - `/gallery.html?only=paper` is the front page after eight days that the bots played. `&seed=24,27`
   picks the days, `&style=1` which bot, and `&size=375x553` the phone.
+- `/gallery.html?only=editions&stage=normal,future,fantasy` is the two papers in each city, and takes the
+  same `seed`, `style` and `size`. `?only=journalists` is who writes them.
 
 ## Hosting
 
@@ -82,6 +84,8 @@ pull request (Costa, 23 December 2026).
     the rules looks at it. `you.ts` is who they are.
   - `paper.ts` reads a finished day the way the local paper would: which story leads, who's in the
     photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
+  - `edition.ts` does the same for the two papers that come out instead on a day worth remembering.
+    `milestoneOf` in `progress.ts` says which days those are.
   - `familiar.ts` says how well the player knows each driver, what's come out about them and what's new.
     It's a count of the journeys they've finished together, and it never changes how anybody drives.
   - `likely.ts` turns a chance into High, Even or Low. That's all a player is ever told about one.
@@ -95,7 +99,7 @@ pull request (Costa, 23 December 2026).
   looks for the player. Data only. `powers.ts` is the drivers who change, make deals or need feeding,
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
-  a quiet one.
+  a quiet one. `papers/` has a file for each city, with everything its two papers have ever written.
   - `normal/`, `future/` and `fantasy/` have what belongs to one city: its streets and landmarks in
     `map.ts`, what goes on there in `conditions.ts` and what comes of it in `encounters.ts`. Its
     pictures are in the folder with the same name in `src/art/`, its sounds in `src/sound/normal.ts`
@@ -103,7 +107,7 @@ pull request (Costa, 23 December 2026).
     city” is, and `districts.ts` which district in Normal City each of the others is most like.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths. `bits.ts` is
   the exception: small things that fly about, drawn on a canvas. `press.tsx` is what they used
-  instead of you, for each appointment.
+  instead of you, for each appointment. `journalists.tsx` and `mastheads.tsx` are the two papers'.
   - The map is `CityMap.tsx`, with `buildings.ts`, `landmarks.tsx`, `taxis.tsx` and `happenings.tsx`,
     which is what's in the road and the sign over it.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
@@ -115,12 +119,14 @@ pull request (Costa, 23 December 2026).
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
+  `Edition.tsx` is the two papers, and measures itself instead. It comes in a piece of its own with its
+  typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
-  player, `paper.css` the front page, `dossier.css` the drivers' dossiers, `map.css` and `art.css` the
-  drawings.
+  player, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
+  `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
@@ -169,6 +175,12 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   outcome costs has to be fair (see Choices).
 - **A headline:** 38 letters at most, hardly ever a “the”, no full stop, and never “you”, who the
   paper calls the passenger. It says what happened and doesn't let on that it's funny.
+- **What the two papers make of it:** nothing, unless you want to. A headline they've never seen goes in a
+  sentence they keep for that. One that's been written for has a pair in `covers` (`papers/normal.ts`),
+  under the headline word for word, so change both together or the tests will tell you which. `about` is
+  for a whole encounter. Each paper has a voice, which is at the top of its file. No new facts and no amounts.
+- **A city's papers:** a file in `papers/`, two ids in `TitleId`, two journalists, two mastheads, and what
+  each of them looks like in `edition.css`.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
   encounter that `needs` it, a headline in `news`, a sound in `NEWS_SOUNDS`, and something to see on
   the map, in `OUTSIDE` (`outside.ts`). Give it an upside. Look at the map with the whole city in view
@@ -238,7 +250,8 @@ depends on what the game is called.
 - **The time of day is the theme.** Yellow for the first three journeys, hot pink for the fourth,
   neon on maroon for the last. `lightFor(run)` decides, and the class `app-day`, `app-dusk` or
   `app-night` sets the variables. Use those (`--field`, `--card`, `--ink`, `--press`, `--good`…)
-  and never a colour of your own, so a new screen works at night without being told.
+  and never a colour of your own, so a new screen works at night without being told. The papers are the
+  exception, because they're printed.
 - **Only `--ink` and `--ink-2` can be read on the field.** Green, red and amber go on a card, on a
   `.meter` or in a solid chip.
 - **`.meter`** is the dark instrument panel. Put it on anything that counts, and what's inside gets
