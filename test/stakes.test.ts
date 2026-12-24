@@ -75,7 +75,7 @@ function check(run: Run, what = ''): void {
 describe('what a button says', () => {
   it('is what can happen, for every option with every driver', () => {
     for (const d of DRIVERS) check(aboard(d.id));
-  }, 30_000);
+  });
 
   /** Everything a trait can do, lent to Steve one at a time. He's normal, so nothing else gets in the way. */
   const DOES: Record<string, Effects> = {
@@ -108,7 +108,7 @@ describe('what a button says', () => {
     check(aboard('steve'), `Steve ${what}`);
     // Somebody who's seen how it ends doesn't keep anything back, even from a stranger.
     if (effects.foresight) check(aboard('steve', false), `a stranger who ${what}`);
-  }, 30_000);
+  });
 
   it('is no more than you’ve got to lose', () => {
     for (const purse of [0, 5, 15]) {
