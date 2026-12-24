@@ -599,6 +599,50 @@ Three happy notes that don’t belong to the key that everything else is in. The
 - **Fantasy City:** Three good musicians and a pleasant tune in a rose garden. There’s something in the roses with a tin whistle, and it’s having the best day of its life.
 - **Eldritch City:** A perfectly good quartet on the esplanade, in C. There’s something in the water that isn’t, and every so often it comes up to say so.
 
+## Tattie Jackett
+
+A tin box with a spring in it, and three little notes that go up whenever somebody’s been kind. They always have been. In the middle she goes round everybody by name.
+
+`E4*2' C4' E4' G4*2 E4' . | F4*2' D4' F4' A4*2 F4' . | C5' E5' G5*2 . . . .`
+
+- **Normal City:** A toy piano, a ukulele and a very small tuba, in a biscuit tin. The thank-yous are on a glockenspiel, and she’s never missed one.
+- **Future City:** It’s live, so there’s a noise for everything. Each thank-you’s got a coin in it, and she reads all of them out.
+- **Fantasy City:** Harvest supper. An ocarina’s been round the tables twice, to say thank you for the soup, and then the bowl, and then the spoon.
+- **Eldritch City:** A musical box on the harbour wall. She says thank you to the sea, and after a bit there’s a bell, a long way out, and it’s saying it back.
+
+## Misty Overcast
+
+It sinks a step at a time, over rain, and it’s very good at it. In the middle, for two bars, it forgets, and it’s rather pretty. Then it remembers.
+
+`A4*3 G4*3 F4*2 | E4*6 . . | F4*3 E4*3 D4*2 | C#4*6 . .`
+
+- **Normal City:** A bassoon having a bad day, and the rain’s all plucked strings. For two bars somebody opens the curtains and there’s a string section out there. The bassoon shuts them.
+- **Future City:** A weather service that’s been asked how it feels. It’s got a chart. Two bars of it are a mistake, and it’s sorry for any inconvenience.
+- **Fantasy City:** A viol by a window, with the rain on a psaltery. A minstrel goes past underneath and he’s in love with somebody. She waits for him to turn the corner.
+- **Eldritch City:** It’s raining on the sea, which she says is typical. A musical saw does the sighing. For two bars something under the water has a lovely time, and then it notices her.
+
+## Lyra Limelight
+
+High, clean and very even, like glasses being tapped by somebody who’s washed them first. Every fourth bar there’s nothing in it at all. She counts that, and she’s never said who it’s for.
+
+`E5 B4 F#5 B4 G#5 B4 F#5 B4 | E5 C#5 F#5 C#5 G#5*2 E5*2 | A5*2 G#5 F#5 E5*4`
+
+- **Normal City:** The good glasses, out of the cabinet, and a double bass being careful round them. In the gap there’s only a triangle, counting to four.
+- **Future City:** Forty thousand people with their hands in the air, and one very tidy singer. In the gap the drums stop, and all of them count to four.
+- **Fantasy City:** A psaltery, up a tower, on a clear night. The ladies in the gallery come in under it, and in the gap somebody turns a page.
+- **Eldritch City:** She taps a glass, and far down something taps one back. It’s very good at counting. In the gap it does all four, and it’s never once been early.
+
+## Viola Tantrum
+
+It struts, it stops dead, and it comes back somewhere else as if nothing had happened. It’s never in the same place twice, and it always lands on its feet.
+
+`D5*3 C#5 D5' Bb4' G4' . | A4*3 G4 A4' F#4' D4' . | G4*2' . . . . . .`
+
+- **Normal City:** A small theatre with a big fiddle player. Every time she walks out the band stop where they are, and every time she’s back they’re in the wrong key.
+- **Future City:** A very large show with the plugs coming out. Each time she storms off the whole building loses power, and it comes back on in another key.
+- **Fantasy City:** A shawm with a grievance, at a wedding that isn’t hers. She leaves by the main doors and comes back in through the chapel, two notes up and in a different hat.
+- **Eldritch City:** She storms out along the pier. It’s a short pier. Each time she stops there’s a wave, and she comes back from the other direction with a bit more to say.
+
 ## Inspector Yesterday
 
 This one goes under whatever the driver's playing, in their time and in a key that suits it. Low, slow and in no doubt at all, because he’s got the form. It’s the same backwards as forwards, and so’s his clockwork. He never hurries. There just gets to be more of him.

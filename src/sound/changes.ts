@@ -1,6 +1,7 @@
 import type { FormId, MoveId } from '../game/types.ts';
 import { brass, chip, harp, pitch, playLine, strings, timpani } from './band.ts';
 import { latch, munch, servo, zap } from './cast/horns.ts';
+import { ONAIR_FORMS } from './cast/onair.ts';
 import { bowed, drip, foghorn, wave } from './eldritch.ts';
 import { about, crunch, hiss, judder, type Kit, knocks, mouth, type Points, type Sound, struck, through, tone, up, type Vowel } from './kit.ts';
 import { purr } from './oddities.ts';
@@ -284,6 +285,7 @@ export const FORM_SOUNDS: Record<FormId, Sound> = {
     bowed(k, t + 0.6, 440, 0.8, 0.4);
     return 1.45;
   },
+  ...ONAIR_FORMS,
 };
 
 /** Every move that doesn't turn them into something, which would have its own. */

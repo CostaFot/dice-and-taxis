@@ -10,6 +10,7 @@ import {
 } from '../oddities.ts';
 import { backwards, comp, oom, pah, part, rest, type Tune } from '../score.ts';
 import { coo, munch, snore, tick, zap } from './horns.ts';
+import { ONAIR_RADIOS } from './onair.ts';
 import { CAST_VOICES } from './voices.ts';
 
 /** What's on in the newer drivers' cars. The rules are the same as in `tunes.ts`: ours, or older than anybody. */
@@ -557,4 +558,5 @@ export const CAST_RADIO = {
       part(boot, 0.4, 'X . . . . . X .'),
     ],
   },
+  ...ONAIR_RADIOS,
 } satisfies Partial<Record<DriverId, Tune>>;
