@@ -60,7 +60,7 @@ export const WONDERS: readonly Driver[] = [
     dice: '#2F6BFF',
     quote: 'I could carry you there! But then who’d bring the car?',
     accept: ['Brilliant! Stand back while I start the car. It’s just loud.', 'Yeah, go on! Is that a sandwich? Are you having that?'],
-    reject: ['I can’t go on that. That’s not even a starter.', 'I’ve tried to sense that offer, mate. There’s nothing there.'],
+    reject: ['I can’t drive on that. That’s not even a starter.', 'I’ve tried to sense that offer, mate. There’s nothing there.'],
     leave: 'Barry Burst has gone. You can see where he was standing.',
     idle: [
       'I do a thousand press-ups before breakfast. Then I do breakfast.',
@@ -218,7 +218,7 @@ export const WONDERS: readonly Driver[] = [
     reject: ['Denied. My last vehicle cost four thousand a step.', 'That’s beneath this command. Not much is, these days.'],
     leave: 'Lady Overdrive has moved the bridge.',
     idle: [
-      'She was nine storeys tall. She had cup holders you could swim in.',
+      'My last machine was nine storeys tall. You could swim in the cup holders.',
       'That lever was the main cannon. Now it’s the wipers.',
       'I salute the traffic wardens. They never salute back.',
     ],

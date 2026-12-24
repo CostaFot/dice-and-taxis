@@ -23,7 +23,7 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'There was a fridge in it. You carry the fridge up to the fourth floor. It’s the wrong fourth floor.', news: 'Fridge carried up four floors', minutes: 10 },
+      disaster: { text: 'There was a fridge in the box. You carry the fridge up to the fourth floor. It’s the wrong fourth floor.', news: 'Fridge carried up four floors', minutes: 10 },
       rough: { text: 'It fits. It says “this way up”, and it isn’t.', news: 'Car door is wrong way up', minutes: 7 },
       fine: { text: 'He’s fitted it in a minute. It’s better than the other three.', news: 'Cardboard door beats real ones', minutes: 1 },
       brilliant: { text: 'It weighs nothing. It’s the fastest the car’s ever been.', news: 'Taxi faster without real door', minutes: -6 },
@@ -136,14 +136,14 @@ export const SIGNATURES: readonly Encounter[] = [
       { label: 'Trust the whales' },
       {
         label: 'Skip the track',
-        certain: { text: 'Alex needs a moment. It’s a long moment. It’s got strings on it.', news: 'Song skipped, feelings hurt', minutes: 4 },
+        certain: { text: 'Alex needs a moment. It’s a long moment. It’s got violins in it.', news: 'Song skipped, feelings hurt', minutes: 4 },
       },
     ],
     outcomes: {
       disaster: { text: 'The whales wanted the sea. Of course they did. It isn’t even the right sea.', news: 'Taxi follows whale song to sea', minutes: 10 },
       rough: { text: 'You go round in a slow, sad circle. It does fit the music.', news: 'Taxi drives in slow, sad circle', minutes: 7 },
-      fine: { text: 'It’s left. The horse agrees with the whales.', news: 'Horse agrees with whales' },
-      brilliant: { text: 'There’s a key change, and a road that nobody’s ever noticed. It’s empty, and it goes there.', news: 'Key change reveals empty road', minutes: -7 },
+      fine: { text: 'The answer’s left. The horse agrees with the whales.', news: 'Horse agrees with whales' },
+      brilliant: { text: 'There’s a key change, and a road that nobody’s ever noticed. It’s empty, and it goes where you’re going.', news: 'Key change reveals empty road', minutes: -7 },
     },
   },
   {
@@ -212,7 +212,7 @@ export const SIGNATURES: readonly Encounter[] = [
       disaster: { text: 'Your mum’s got photos. Ms Tanaka’s got a projector.', news: 'Mother has photos of passenger', minutes: 9 },
       rough: { text: 'They’d like to hear that again, without the word “but”.', news: 'Passenger told not to say “but”', minutes: 6 },
       fine: { text: 'You’ve met expectations. Your mum would like that in writing, for the fridge.', news: 'Passenger meets expectations' },
-      brilliant: { text: 'They agree that it’s the roads. Ms Tanaka has a word with the roads.', news: 'Roads told to do better', minutes: -6 },
+      brilliant: { text: 'They agree that it’s all the roads’ fault. Ms Tanaka has a word with the roads.', news: 'Roads told to do better', minutes: -6 },
     },
   },
   {
@@ -232,8 +232,8 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'He’s lost his voice. You’re on. There are forty lines, and you don’t know any of them.', news: 'Passenger plays Robin Hood badly', minutes: 10 },
-      rough: { text: 'It’s the wrong theatre. They’re doing one about a submarine. He does what he can.', news: 'Robin Hood appears in submarine play', minutes: 6 },
+      disaster: { text: 'He’s lost his voice, so you’re on instead. There are forty lines, and you don’t know any of them.', news: 'Passenger plays Robin Hood badly', minutes: 10 },
+      rough: { text: 'It’s the wrong theatre. They’re doing a play about a submarine. He does what he can.', news: 'Robin Hood appears in submarine play', minutes: 6 },
       fine: { text: 'He’s on time. They give you something for your trouble, and a small arrow.', news: 'Robin Hood just in time', minutes: 2, money: 10, label: 'From the theatre' },
       brilliant: { text: 'He knows a way through the trapdoors. You come up two streets from where you’re going.', news: 'Taxi comes up through trapdoor', minutes: -6 },
     },
@@ -246,7 +246,7 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'Sport', shows: 'The course' },
     onlyTrait: 'drift',
     weight: 3,
-    setup: 'There’s one cone in the road. Kenji has stopped, reversed and put his gloves on. “Slalom,” he says.',
+    setup: 'There’s a cone in the road, and a man looking after it. Kenji has stopped, reversed and put his gloves on. “Slalom,” he says.',
     choices: [
       { label: 'Hold on' },
       {
@@ -256,7 +256,7 @@ export const SIGNATURES: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'He’s magnificent. He’s done it twelve times. He’d stop, but the man’s clapping.', news: 'Pensioner goes round cone twelve times', minutes: 10 },
-      rough: { text: 'He’s clipped it. He’d like to go again, and he’d like you to get out, for the weight.', news: 'Passenger asked to get out, for speed', minutes: 7 },
+      rough: { text: 'He’s clipped it. He’d like to go again, and he’d like you to get out, to save weight.', news: 'Passenger asked to get out, for speed', minutes: 7 },
       fine: { text: 'He goes round it sideways, and gives the man his hat back.', news: 'Workman gets hat back from driver', minutes: -1 },
       brilliant: { text: 'The cone doesn’t move, but the road does. You’re somewhere much better.', news: 'Cone stays put, road moves', minutes: -7 },
     },
@@ -416,7 +416,7 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'There are four hundred of them now. You drop off at ninety. When you wake up it’s later.', news: 'Taxi asleep in field of cows', minutes: 10 },
+      disaster: { text: 'There are four hundred of them now. You fall asleep at ninety. When you wake up it’s later.', news: 'Taxi asleep in field of cows', minutes: 10 },
       rough: { text: 'The cow’s counting you.', news: 'Cow counts taxi', minutes: 7 },
       fine: { text: 'One. That was all of them. He feels much better, and so does the cow.', news: 'Only one cow, says driver' },
       brilliant: { text: 'The cow’s driving now. She knows the way, and she’s very good on the corners.', news: 'Cow drives taxi, knows way', minutes: -7 },
@@ -487,7 +487,7 @@ export const SIGNATURES: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: {
-        text: 'It’s come off in his hands, and it’s still flashing. You look surprised in all twelve.',
+        text: 'It’s come off in his hands, and it’s still flashing. You look surprised in all twelve photos.',
         news: 'Passenger surprised twelve times',
         minutes: 5,
         money: -20,
@@ -515,7 +515,7 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'It’s from a chorus line. There are thirty of them, and nobody’s moving until they’re even.', news: 'Chorus line stops traffic over shoe', minutes: 10 },
+      disaster: { text: 'It’s from a chorus line. There are thirty dancers, and nobody’s moving until they’ve got all their shoes.', news: 'Chorus line stops traffic over shoe', minutes: 10 },
       rough: { text: 'He’s got it. Now he’d like the other one. It’s a very long road, and he’s done it twice.', news: 'Driver searches whole road for shoe', minutes: 7 },
       fine: { text: 'He’s put it on over the one he’s wearing. He’s a lot louder on that side.', news: 'Driver now louder on one side' },
       brilliant: {
@@ -683,7 +683,7 @@ export const SIGNATURES: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'Everything in the street comes on at once. Then nothing does.', news: 'Street comes on, then goes off', minutes: 8, money: -10, label: 'A street light' },
-      rough: { text: 'You’re a radio now. It’s mostly the shipping forecast.', news: 'Passenger picks up shipping forecast', minutes: 7 },
+      rough: { text: 'You’re a radio now. It’s mostly the weather forecast for ships.', news: 'Passenger picks up shipping forecast', minutes: 7 },
       fine: { text: 'There’s a ding, like a microwave. It’s done.', news: 'Taxi goes ding, is fine' },
       brilliant: { text: 'Your hair goes up, and so does the speed. You can taste Thursday.', news: 'Passenger can taste Thursday', minutes: -7 },
     },

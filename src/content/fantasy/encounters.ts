@@ -299,7 +299,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'nightsOnly',
         good: true,
-        outcome: { text: 'Mr Vesper used to know the man who had it. He takes you round the back, and in through a cupboard.', news: 'Portal has door round back', minutes: -5 },
+        outcome: { text: 'Mr Vesper used to know the man who owned it. He takes you round the back, and in through a cupboard.', news: 'Portal has door round back', minutes: -5 },
       },
       {
         trait: 'temporalShift',
@@ -398,7 +398,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'They’re on item one. It’s the minutes of the last meeting. The last meeting was in 1340.', news: 'Dead read minutes from 1340', minutes: 10 },
       rough: { text: 'They’re voting on worms. It’s very close.', news: 'Worms vote too close to call', minutes: 6 },
-      fine: { text: 'Any other business? You say that you’ve got a taxi waiting. It’s carried.', news: 'Dead vote to let taxi go', minutes: 1 },
+      fine: { text: 'Any other business? You say that you’ve got a taxi waiting. They all vote to let you go.', news: 'Dead vote to let taxi go', minutes: 1 },
       brilliant: { text: 'You propose that everybody has a lie down. It’s the most popular thing that anybody’s ever said.', news: 'Dead vote for lie down', minutes: -5 },
     },
     specials: [
@@ -511,7 +511,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     weight: 1.5,
     setup: 'The street’s changed its name since you turned into it. It’s changed it again. It doesn’t seem happy.',
     choices: [
-      { label: 'Suggest one' },
+      { label: 'Suggest a name' },
       { label: 'Say you like this one', certain: { text: 'It’s gone quiet. You think that it’s blushing. The cobbles are warm.', news: 'Street blushes', minutes: 3 } },
     ],
     outcomes: {
