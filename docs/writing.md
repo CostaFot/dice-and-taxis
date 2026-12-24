@@ -69,12 +69,40 @@ means and never about what happened. If two of them could have written it, it ne
 
 | | | |
 | --- | --- | --- |
-| The Red Light | Rex Ruckus | Shouts, with two or three words in capitals, and it's usually the taxis' fault. Asks questions nobody could answer. He's cross about the wrong part |
-| The Gilded Gazette | Penelope Worthington | “One”, and never “I”. Reviews a disaster as if she'd been to dinner there. She's fond of anybody with manners, robbers included |
+| The Red Light | Rex Ruckus | Sensationalist. It's a scandal, an outrage or a cover-up, and it's usually the taxis' fault. He demands inquiries, he has sources, and he's always cross about the wrong part. He's writing it and not shouting it |
+| The Gilded Gazette | Penelope Worthington | Refined, restrained and politely cutting. “One”, and never “I”. Reviews a disaster as if she'd been to dinner there. She's fond of anybody with manners, robbers included |
 | The Optimised Times | Vera Voltage | It's all good news, and there's an official word for it. She doesn't lie. She just won't call it a crash |
-| Null Signal | Patch Null | Small letters, short sentences, and it's no accident. They're suspicious of the thing next to the thing |
+| Null Signal | Patch Null | Small letters in the headline, short sentences, and it's no accident. They're suspicious of the thing next to the thing |
 | The Bent Quill | Marnie Thistle | Explains what everybody knows, carefully and wrong. Never sarcastic, never mean, and often left with a question |
 | The Royal Chronicle | Barnaby Scribble | “We”. It was done properly once, with a trumpet. He gives the year |
+
+These go for all of them, and for any paper that comes later. Costa's brother found the first lot clunky (issue 13),
+and each of these is a reason why.
+
+- **It's clear the first time.** Somebody who didn't see it happen knows who did what by the end of the first
+  sentence. The headline's in much bigger type and might be read last, so the story can't lean on it: “It was a
+  wardrobe” has to say what was.
+- **Every sentence is a whole one,** with somebody in it doing something. Nothing's left out for the reader to put
+  back: “Kev Pickett telephoned his” has lost a grandmother. Short is fine, and so is a question.
+- **First the news, then what this paper makes of it, then stop.** If the last sentence says why the one before it
+  was funny, it goes. “The flask was for afterwards. That is planning.” was finished after “afterwards”.
+- **The personality's in what they say.** Nobody types a word in capitals, unless that's its name. There's one
+  exclamation mark at most in a piece, headline included, and only in The Red Light. Most of his don't need it.
+- **A headline is one a newspaper would print.** Somebody does something, in the present: “Grandmother comes to taxi
+  driver’s rescue”, and not “A grandmother is sent for”. Formal is fine if it's on purpose, and it still has to be
+  how a person would put it.
+- **Only what happened.** They can have opinions, theories and long memories. They can't add anything to the
+  day.
+- **They don't all end the same way.** Not every story in the Gazette needs a “one” in it, and not every one of
+  Rex's ends with a question. Read ten in a row.
+- **Read it out loud.** If you have to go back to the start of a sentence, so does everybody.
+
+The same thing in both of Normal City's papers, before and after:
+
+| | It was | It is |
+| --- | --- | --- |
+| The Red Light | He rang his nan! She brought a spanner! Kev Pickett was in TROUBLE and Doris TURNED UP. With a FLASK. Does every cabbie have one of these? WHY NOT? | Cabbie’s nan shames every garage in the city. Kev Pickett rang his nan for help, and Doris arrived with a spanner and a flask. No garage in this city has ever brought us a flask. |
+| The Gilded Gazette | A grandmother is sent for. Kev Pickett telephoned his, and she came with a spanner and a flask. The flask was for afterwards. That is planning. | Grandmother comes to taxi driver’s rescue. Doris Pickett went to her grandson Kev’s aid with a spanner and a flask. One’s own mechanic has never thought to bring refreshments. |
 
 A headline's 48 letters at most and a story's 132. The headline has to be funny on its own, because that's
 all the third story gets. Say who or what it's about: “go back” isn't one, and “go back for the washing machine” is.
