@@ -264,7 +264,7 @@ export const SCIFI_DOSSIERS = {
     about: 'He was a soldier in space for thirty years. He announces everything that happens, in case nobody’s writing it down.',
     facts: [
       {
-        title: 'The armour',
+        title: 'The crane',
         text: 'It took four people and a crane to put his armour on. That was years ago. He’s never asked them to come back and take it off.',
         says: 'THERE IS A ZIP. ITS LOCATION IS SECRET.',
       },
@@ -327,8 +327,8 @@ export const SCIFI_DOSSIERS = {
     about: 'She remembers every ride that she’s ever given. She says that it isn’t the same as knowing what they were about.',
     facts: [
       {
-        title: 'The sunglasses',
-        text: 'They’re in her instruction book, on the page called ‘Things that must never be taken off’. It’s the only thing on the page.',
+        title: 'The instruction book',
+        text: 'Her sunglasses are in it, on the page called ‘Things that must never be taken off’. It’s the only thing on the page.',
         says: 'It is a short page. I have read it many times.',
       },
       {
@@ -338,7 +338,7 @@ export const SCIFI_DOSSIERS = {
       },
       {
         title: 'The first four minutes',
-        text: 'She can’t remember her first four minutes. After that, the first thing that she remembers is somebody saying ‘There you are.’',
+        text: 'She can’t remember her first four minutes. The next thing is somebody saying ‘There you are’, and she remembers all of that.',
         says: 'I have never found out who had been waiting.',
       },
     ],
