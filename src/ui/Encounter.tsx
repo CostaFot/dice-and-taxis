@@ -8,9 +8,9 @@ import { TRAITS } from '../content/traits.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
 import { ready } from '../game/booking.ts';
 import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../game/ride.ts';
-import { type Range, type Stake, stakesFor } from '../game/stakes.ts';
+import { isForegone, type Range, type Stake, stakesFor } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, Choice as Option, Outcome, Ride, Roll, Run } from '../game/types.ts';
+import type { ActiveEncounter, Band, Choice as Option, Encounter as Item, Outcome, Ride, Roll, Run } from '../game/types.ts';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Chance, Change, Choice, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
@@ -97,6 +97,10 @@ const split = ([least, most]: Range): Range[] =>
   least < 0 && most > 0 ? [[least, 0], [0, most]] : least === 0 && most === 0 ? [] : [[least, most]];
 
 const HOPE: readonly Option[] = [{ label: 'Hope for the best' }];
+const LEAVE_IT: readonly Option[] = [{ label: 'Leave it to {driver}' }];
+
+/** What there is to press. Two buttons that would do the same thing are one button. */
+const optionsFor = (run: Run, item: Item): readonly Option[] => (isForegone(run) ? LEAVE_IT : (item.choices ?? HOPE));
 
 /** What the player needs to choose: how likely it is, what it costs whatever happens, then what each way it can go would do. */
 function Prospects({ run, option, choice }: { run: Run; option: Option; choice: number | null }) {
@@ -126,20 +130,22 @@ function Prospects({ run, option, choice }: { run: Run; option: Option; choice: 
     );
   }
   // Nothing's certain with somebody who's still hiding something.
-  const knows = run.known.includes((run.ride as Ride).driver);
+  const certain = run.known.includes((run.ride as Ride).driver) && (!well || !badly);
   return (
     <>
       <span className="choice-odds">
-        {knows && !badly ? 'Sure to go well' : knows && !well ? 'Sure to go badly' : <Chance of={odds.good} />}
+        {certain ? `Sure to go ${well ? 'well' : 'badly'}` : <Chance of={odds.good} />}
         {upFront && <>{upFront} first</>}
       </span>
       {choice !== null &&
         [well, badly].map(
           (stake, i) =>
             stake && (
-              <span key={i} className="choice-odds">
-                <span className="choice-if">{i === 0 ? 'Goes well' : 'Goes badly'}</span>
-                <What is={stake} />
+              <span key={i} className={certain ? 'choice-odds' : 'choice-goes'}>
+                {!certain && <span>{i === 0 ? 'Goes well' : 'Goes badly'}</span>}
+                <span className="choice-odds">
+                  <What is={stake} />
+                </span>
               </span>
             ),
         )}
@@ -147,13 +153,13 @@ function Prospects({ run, option, choice }: { run: Run; option: Option; choice: 
   );
 }
 
-function Choices({ run, options }: { run: Run; options: readonly Option[] | undefined }) {
+function Choices({ run, item }: { run: Run; item: Item }) {
   const d = driver((run.ride as Ride).driver);
   return (
     <div className="choices">
-      {(options ?? HOPE).map((option, i) => (
+      {optionsFor(run, item).map((option, i) => (
         <Choice key={option.label} label={fill(option.label, d)} disabled={!canChoose(run, option)} onPick={() => game.act({ type: 'choose', choice: i })}>
-          <Prospects run={run} option={option} choice={options ? i : null} />
+          <Prospects run={run} option={option} choice={item.choices ? i : null} />
         </Choice>
       ))}
     </div>
@@ -197,13 +203,14 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   // Coming back to a result shouldn't set it off all over again.
   const live = useRef(active.stage !== 'result');
   const cause = active.because ? TRAITS[active.because] : null;
+  const busy = item.choices?.some((option) => option.certain) === false;
 
   return (
     <>
       <MapStage run={run}>
         <TopBar run={run} onHome={game.home} />
       </MapStage>
-      <div className={item.choices?.some((option) => option.certain) === false ? 'view view-busy' : 'view'}>
+      <div className={`view ${busy ? 'view-busy' : ''} ${first ? 'view-first' : ''}`}>
         <Windscreen
           scene={item.scene}
           id={d.id}
@@ -230,7 +237,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           {active.stage === 'rolling' && (
             <div className="rolling">
               <p className="over">{item.title}</p>
-              <h1>{fill((item.choices ?? HOPE)[active.choice ?? 0]?.label ?? '', d)}</h1>
+              <h1>{fill(optionsFor(run, item)[active.choice ?? 0]?.label ?? '', d)}</h1>
             </div>
           )}
           {result && active.outcome && (
@@ -251,7 +258,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
         </div>
         {active.stage === 'setup' && (
           <footer className="actions">
-            <Choices run={run} options={item.choices} />
+            <Choices run={run} item={item} />
           </footer>
         )}
         {result && (

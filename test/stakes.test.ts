@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { advanceEncounter, choose, oddsFor } from '../src/game/ride.ts';
-import { type Range, stakesFor } from '../src/game/stakes.ts';
+import { isForegone, type Range, stakesFor } from '../src/game/stakes.ts';
 import { START_MONEY } from '../src/game/tuning.ts';
 import type { Band, DriverId, Encounter, Outcome, Run } from '../src/game/types.ts';
 import { meet, riding } from './helpers.ts';
@@ -73,6 +73,27 @@ describe('what a button says', () => {
     expect(stakesFor(kev, 0)?.badly?.minutes).toEqual([6, 6]);
     if (kev.ride) kev.ride.saved = true;
     expect(stakesFor(kev, 0)?.badly?.minutes).toEqual([6, 10]);
+  });
+
+  it('is one button when a driver you know settles it whatever you press', () => {
+    for (const [id, item, known, one] of [
+      ['voss', 'arrow', false, true],
+      ['kev', 'arrow', true, false],
+      ['doris', 'toll', true, true],
+      ['doris', 'toll', false, false],
+      // Norman's different: it matters a lot what you say to him.
+      ['norman', 'theory', true, false],
+      ['tiny', 'road-rage', true, false],
+    ] as const) {
+      const run = aboard(id, known);
+      meet(run, item);
+      expect(isForegone(run), `${id}, ${item}, ${known ? 'known' : 'not known'}`).toBe(one);
+    }
+    // The one button does what the first one would have, so that can't cost anything up front.
+    for (const { id, choices, specials = [] } of ENCOUNTERS) {
+      if (!choices || !specials.some((special) => special.choice === undefined && !special.bands)) continue;
+      expect([choices[0].cost ?? 0, choices[0].minutes ?? 0], id).toEqual([0, 0]);
+    }
   });
 
   it('gives nothing away about a driver you don’t know', () => {

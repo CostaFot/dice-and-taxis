@@ -73,8 +73,8 @@ async function check(page: Page, where: string): Promise<void> {
 }
 
 /** Opens the app in the middle of this day. */
-async function open(page: Page, run: Run): Promise<void> {
-  const save = JSON.stringify({ ...newSave(), days: 1 });
+async function open(page: Page, run: Run, days = 1): Promise<void> {
+  const save = JSON.stringify({ ...newSave(), days });
   // The app saves on its way out, which would write over what's just been put there.
   await page.ask(`localStorage.setItem('dice-and-taxis:save', ${JSON.stringify(save)});
     localStorage.setItem('dice-and-taxis:run', ${JSON.stringify(JSON.stringify(run))});
@@ -149,7 +149,9 @@ async function choices(page: Page): Promise<void> {
       run.money = 99;
       meet(run, id, needs?.slice());
       if (run.encounter) run.encounter.says = says(chatty);
-      await open(page, run);
+      // Anything that can happen on an ordinary day could be the first ever, and that comes with a tip.
+      run.seen = [id];
+      await open(page, run, needs ? 1 : 0);
       const where = `${width}×${height}, ${id} with ${chatty.id}`;
       await check(page, where);
       if (await page.ask<boolean>(scrolls)) problems.set(`has to scroll: ${id}`, (problems.get(`has to scroll: ${id}`) ?? new Set()).add(where));

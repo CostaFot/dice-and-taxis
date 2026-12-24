@@ -1326,7 +1326,7 @@ strong {
 
 /* On the shortest phones the dashboard goes, and a bit of roof, because the words can't. */
 .view {
-  --room: max(142px, 100cqh - var(--strip) - var(--words));
+  --room: max(142px - var(--tip), 100cqh - var(--strip) - var(--words));
 
   flex: none;
   max-height: var(--room);
@@ -1349,13 +1349,20 @@ strong {
 /* The same height from the first line to the last, or the picture would jump while the dice are rolling. */
 .view,
 .sheet-encounter {
-  --words: 382px;
+  --tip: 0px;
+  --words: calc(382px + var(--tip));
 }
 
 /* Two gambles have more to say. */
 .view-busy,
 .view-busy + .sheet-encounter {
-  --words: 392px;
+  --words: calc(392px + var(--tip));
+}
+
+/* So has the first one anybody ever gets. */
+.view-first,
+.view-first + .sheet-encounter {
+  --tip: 38px;
 }
 
 .sheet-encounter {
@@ -1393,7 +1400,7 @@ strong {
   color: var(--on-press);
 }
 
-.choice:active:not(:disabled) :is(.choice-says, .choice-odds, .choice-odds *) {
+.choice:active:not(:disabled) :is(.choice-says, .choice-odds, .choice-odds *, .choice-goes) {
   color: inherit;
 }
 
@@ -1435,9 +1442,14 @@ strong {
   color: var(--ink-2);
 }
 
-/* As wide as the longer one, so what they'd do lines up. */
-.choice-if {
-  width: 66px;
+/* The first is as wide as the longer one, so what they'd do lines up. */
+.choice-goes {
+  display: grid;
+  grid-template-columns: 66px 1fr;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--ink-2);
 }
 
 /* The words say how likely it is. The colour's only there to help. */

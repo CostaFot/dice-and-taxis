@@ -74,3 +74,13 @@ export function stakesFor(run: Run, choice: number | null): Stakes | null {
     badly: stakeOf(ways.filter(({ good }) => !good)),
   };
 }
+
+/** Whether a trait the player knows about settles it whatever they press, which leaves nothing to choose. */
+export function isForegone(run: Run): boolean {
+  const { ride, encounter } = run;
+  if (!ride || !encounter) return false;
+  const item = told(encounterById(encounter.id), encounter.conditions);
+  const traits = knownTraits(run, ride.driver);
+  const ends = (item.choices ?? []).map((_, i) => (oddsFor(run, i).trait ? turnsOut(ride, item, i, null, traits).outcome : null));
+  return ends.length > 1 && ends.every((outcome) => outcome !== null && outcome === ends[0]);
+}
