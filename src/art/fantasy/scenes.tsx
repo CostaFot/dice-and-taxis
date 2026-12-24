@@ -419,7 +419,7 @@ export const FANTASY_SCENES = {
           <path d="M-15-66c1-16 29-16 30 0-8 4-22 4-30 0z" fill="#2B3E86" />
           <path d="M-15-67q15 6 30 0" stroke="var(--cab)" strokeWidth={3.4} />
           <path d="M0-82v5M-3.5-71l1.5-6h4l1.5 6z" stroke="var(--cab)" fill="var(--cab)" strokeWidth={1.8} />
-          <path d="M-7-57q3.5-4 7 0 3.5-4 7 0-7 4-14 0z" fill="#7A4A32" strokeWidth={1.6} />
+          <path d="M-13.5-65c-4 7-4 14-2 19q4 1 6-2c-2-5-2-10-1-16zM13.5-65c4 7 4 14 2 19q-4 1-6-2c2-5 2-10 1-16z" fill="#7A3B22" strokeWidth={1.8} />
           <Clipboard>
             <path d="M-8-4h4v4h-4zM-8 3h4v4h-4zM-8 10h4v4h-4z" strokeWidth={1.4} />
             <path d="M-1-2h9M-1 5h9M-1 12h9" strokeWidth={1.4} />

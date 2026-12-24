@@ -685,7 +685,7 @@ export const DRIVERS: readonly Driver[] = [
     idle: [
       'I told the wizard not to touch the shiny bit.',
       'I’m a hedge witch on my father’s side. He was a hedge.',
-      'Dennis is asleep in the glovebox. He’s nicer asleep.',
+      'That’s Dennis. He’s asleep. He’s nicer asleep.',
       'Most curses only want somebody to ask how they are.',
     ],
     says: {
@@ -697,6 +697,7 @@ export const DRIVERS: readonly Driver[] = [
       police: 'It’s meant to have leaves on.',
       medical: 'Chew this. If it chews back, stop.',
     },
+    saysAt: { 'free-samples': 'It’s nettles. The magic’s all in the label.' },
     good: ['That’ll hold, as long as nobody clever looks at it.', 'All mended. It only hums if you lean on it.'],
     bad: ['That’s not the spell. That’s the last person’s wiring.', 'It’s put down roots. I only asked it to stop.'],
     cancelReason: 'Called out to an urgent hedge',
@@ -740,6 +741,10 @@ export const DRIVERS: readonly Driver[] = [
       animal: 'A noble beast. Does it know Gladys?',
       mechanical: 'She’s tired, that’s all. Has anybody got a carrot?',
       police: 'I did it, officer. I did one on Monday, too, that nobody saw.',
+    },
+    saysAt: {
+      'the-chosen-one': 'I was chosen, once. They’d got the wrong house.',
+      'not-the-horse': 'Always believe a horse. Gladys hasn’t lied to me yet.',
     },
     good: ['Well fought, everybody. Shake hands with the roundabout.', 'Victory! I’ll tell Gladys. I’ll leave out the middle.'],
     bad: ['I yield! Somebody tell the bollard that it was an honour.', 'We’ll leave that bit out of the song.'],

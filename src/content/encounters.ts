@@ -43,7 +43,7 @@ const list: readonly Encounter[] = [
     variants: [
       { when: 'zombies', setup: 'Blue lights in the mirror. An officer walks over. She’d like to check everybody’s pulse.' },
       { when: 'derby', setup: 'Blue lights in the mirror. The officer’s got a scarf on. It’s a different blue from the lights.' },
-      { when: 'fantasy', setup: 'There’s a blue lantern in the mirror. An officer of the Watch walks over slowly, enjoying it.' },
+      { when: 'fantasy', setup: 'There’s a blue lantern in the mirror. An officer walks over slowly, enjoying it.' },
     ],
     specials: [
       {
@@ -799,6 +799,9 @@ const list: readonly Encounter[] = [
       fine: { text: 'Close enough. He gives you six out of ten and lifts the barrier.', news: 'Troll gives passenger six out of ten' },
       brilliant: { text: 'You ask him one back. He’s still thinking about it. The barrier’s up.', news: 'Troll still thinking', minutes: -4 },
     },
+    variants: [
+      { when: 'trollStrike', setup: 'There’s a troll on the bridge, with a card reader. The rest of them are on strike. He’s come in for the quiet.' },
+    ],
     specials: [
       {
         trait: 'conspiracy',
