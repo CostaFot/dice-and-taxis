@@ -200,6 +200,9 @@ either.
 - **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
+- **The home screen starts with which day it is,** from 24 December 2026, because the days matter now that
+  somebody's counting them. It's the day you're on and not how many you've finished, the same as the number on
+  that evening's papers. It never hints at when the inspector's coming.
 - **On a big screen it sits on plain asphalt grey.** It was maroon for an hour, and that much of any
   colour is too much.
 
@@ -511,11 +514,24 @@ From the design notes on driver dossiers, December 2026.
   “Something” since the first time you got in, and all that changes is that you know what it is. One is
   worth no more than an ordinary trait. There are four of them among fifty drivers, and between them they get
   a new player to the end of the day about one time more in a hundred. Nobody needs one to finish.
+- **“New” is somebody you've never ridden with.** In the list of drivers it's where their folder would be, and it
+  still opens their dossier. Costa's brother asked how you could tell (issue 19), and you couldn't. It isn't there
+  on your first day, because everybody would have one.
+- **Somebody who only drives in one city has its mark by their name,** and their dossier says which. A cone's Normal
+  City, a chip's Future City and a castle's Fantasy City. Whoever drives everywhere hasn't got one.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
-- **Once there's nothing left to find out they get a tick on the home screen,** and a frame, and it says how
-  many of them you know everything about (Costa's brother, 24 December). Anything unread comes first, so the
-  tick's what you get for reading the last of it. It's for looking at: it isn't worth anything.
+- **The list on the home screen shows how well you know everybody** (Costa's brother, 24 December). There are three
+  steps along the bottom of each picture, one for each thing on file. A step's filled in or it's hollow, so it
+  never comes down to telling two colours apart. Everybody's got three. A fourth would give away who's good at
+  something, so somebody with three filled in and no gold is all the hint there is.
+- **Once there's nothing left to find out they turn gold:** the frame, the steps and a tick. It was a thin green
+  frame and he hardly noticed it. Anything unread comes first, so the tick's what you get for reading the last of
+  it. It's for looking at: it isn't worth anything.
+- **How many you've met and how many you know everything about are always there,** even when it's none, because he
+  hadn't seen the second one and didn't know there was one to see.
+- **Tapping a question mark says where they could be,** which is one city or any of them, and it never says who. The
+  ones who only work in one city have got its mark in the corner.
 - **“You and Doris” only has things that happened:** the first journey and the latest, the last thing she
   said about you, and the biggest story you've been in together, in the paper's own words. Progress from
   before this starts at nothing, because nobody had been counting.
@@ -626,6 +642,12 @@ way. Four more do.
   the end of about one more day in ten. Leaving three minutes earlier is still worth twice that. The
   letter hardly helps with finishing. You just lose with more money.
 
+**On the home screen they're in three groups:** permanent bonuses, abilities and special perks. MikeFot asked for
+that, and for it to stay one list with nothing to open and rows no taller than they were. Special perks are the
+ones with names for their ranks and whatever beats the inspector. No shame sits with the abilities, because it's
+no use without one, and hasn't got the label that says there's a button for it. The groups are only for looking
+at: picking a perk and what it does are the same as before.
+
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
 Anybody who'd have a word to say to them has one. Don Meteretti's got one in all five, because he knows them.
@@ -644,6 +666,10 @@ brass man in every city, in a filing cabinet, an office with legs or a dragon wi
   the same whoever you're looking at. How likely they are to lose him goes underneath, in the same three words as
   everything else. It was a small white label on the map before, and Costa's brother didn't notice it
   ([issue 25](https://github.com/CostaFot/dice-and-taxis/issues/25)). The map gives up the room for it, and then the jokes.
+- **He has a tune, and it's the same backwards as forwards.** It's on his clockwork, it's in every city, and it goes under
+  the driver's own music and not instead of it. It starts when you set off and builds as he closes in. When he stops you
+  it's nearly all his, and faster, and once it's settled it fades and the driver's comes back up. Nothing in it jumps out
+  at anybody. It's no louder than the driver's was, because there's a choice to read.
 - **He takes the place of an encounter you'd have had anyway,** so a day with him in it isn't a longer one. He's never on
   the first journey or the last.
 - **It costs about a quarter of an hour when it goes badly,** which is nearly a miss by itself. It never ends the day by

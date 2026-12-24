@@ -1,6 +1,7 @@
 import { pitch } from '../src/sound/band.ts';
 import type { Kit } from '../src/sound/kit.ts';
 import { type InstrumentId, ORCHESTRA, prepare } from '../src/sound/themes/orchestra.ts';
+import { LOUD, shade, wantsFor } from '../src/sound/themes/shade.ts';
 import { type Arrangement, type CityId, perform, wants } from '../src/sound/themes/theme.ts';
 import { filtered, gated, loudest, loudness, SPEAKER, toWav } from './render.ts';
 
@@ -90,6 +91,60 @@ export async function ride(music: Arrangement, city: CityId, seconds: number, sa
     shape,
     ready,
     busy,
+    ...(save ? { wav: toWav(data) } : {}),
+  };
+}
+
+/** Nobody at all, at an ordinary speed. */
+const NOBODY: Arrangement = { step: 0.27, bar: 8, beat: 2, open: [{ by: 'cello', line: 'D3*8', loud: 0 }], body: [{ by: 'cello', line: '.*8', loud: 0 }], close: [] };
+
+/**
+ * Being followed by the inspector: he creeps up for this long, he's got them for this long, and then he's gone. With no
+ * music it's only him. Then `creeps` is him right behind them, at whatever level he'd be at if he was a driver.
+ */
+export async function pursuit(city: CityId, music: Arrangement | null, [creeps, talks, after]: readonly [number, number, number], theirs = 1, save = false): Promise<Heard> {
+  const under = music ?? NOBODY;
+  const began = performance.now();
+  [...wants(under), ...wantsFor(city, under)].forEach(prepare);
+  const ready = performance.now() - began;
+  const total = creeps + talks + after;
+  const ctx = new OfflineAudioContext(2, Math.ceil(RATE * total), RATE);
+  // The same knobs as the desk has, and `scoreFor` turns.
+  const top = ctx.createBiquadFilter();
+  top.type = 'lowpass';
+  top.frequency.automationRate = 'k-rate';
+  top.frequency.value = 18000;
+  const loud = ctx.createGain();
+  loud.gain.value = music ? theirs : 0;
+  top.connect(loud);
+  loud.connect(ctx.destination);
+  const playing = perform(ctx, top, city, under, 0.05);
+  const his = shade(ctx, ctx.destination, city, under, playing);
+  let was = '';
+  const tick = () => {
+    const t = ctx.currentTime;
+    const now = t < creeps ? 'behind' : t < creeps + talks ? 'stopped' : 'gone';
+    if (now !== was && music) {
+      loud.gain.setTargetAtTime(theirs * (now === 'stopped' ? 0.14 : 1), t, now === 'behind' ? 0.3 : 0.6);
+      top.frequency.setTargetAtTime(now === 'stopped' ? 480 : 18000, t, 0.48);
+    }
+    was = now;
+    playing.tick();
+    his.tick(now === 'gone' ? undefined : { close: music ? Math.min(1, t / creeps) : 1, stopped: now === 'stopped', loud: music ? 1 : 1 / LOUD[now] });
+  };
+  tick();
+  for (let t = 0.1; t < total - 0.1; t += 0.1) void ctx.suspend(t).then(() => (tick(), void ctx.resume()));
+  const start = performance.now();
+  const buffer = await ctx.startRendering();
+  const data = mono(buffer);
+  return {
+    whole: gated(data),
+    loudest: loudest(data),
+    phone: gated(filtered(data, SPEAKER)),
+    peak: data.reduce((most, value) => Math.max(most, Math.abs(value)), 0),
+    shape: Array.from({ length: Math.floor(total) }, (_, i) => loudness(data.subarray(i * RATE, (i + 1) * RATE))),
+    ready,
+    busy: (performance.now() - start) / 1000 / total,
     ...(save ? { wav: toWav(data) } : {}),
   };
 }

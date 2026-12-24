@@ -1,7 +1,8 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
-import { Icon } from '../art/icons.tsx';
+import { CityMark, Icon } from '../art/icons.tsx';
 import type { Mood } from '../art/kit.tsx';
 import { Portrait } from '../art/portraits.tsx';
+import { CITIES } from '../content/cities.ts';
 import { DOSSIERS, type Fact } from '../content/dossiers.ts';
 import { driver } from '../content/drivers.ts';
 import { PAPER } from '../content/paper.ts';
@@ -9,7 +10,7 @@ import { TRAITS } from '../content/traits.ts';
 import { hasNews, isOpenBook, outAfter } from '../game/familiar.ts';
 import { formsOf } from '../game/powers.ts';
 import { type History, historyWith, type Trip } from '../game/progress.ts';
-import { REVIEW } from '../game/tuning.ts';
+import { FAMILIAR, REVIEW } from '../game/tuning.ts';
 import type { Driver, DriverId } from '../game/types.ts';
 import { say } from '../sound/desk.ts';
 import { Speech, Stars, TraitLine } from './parts.tsx';
@@ -24,24 +25,31 @@ interface OpensProps {
   id: DriverId;
   /** Something else that tapping their face does. */
   first?: () => void;
+  /** How many of their facts have come out, for a picture that shows it. */
+  out?: number;
   /** There's nothing left to find out, so it's a tick and not a folder. Anything they haven't read yet still comes first. */
   done?: boolean;
+  /** It's a list of people to choose from, so it says who they've never ridden with. */
+  choosing?: boolean;
 }
 
 /** Goes over a driver's picture and makes it something to tap. Purple when there's something new to read. */
-export function Opens({ id, first, done = false }: OpensProps) {
+export function Opens({ id, first, out, done = false, choosing = false }: OpensProps) {
   const { save, run } = useStore();
   const news = hasNews(save, run, id);
-  const { name } = driver(id);
-  const about = news ? ', with something new in it' : done ? ', which has everything in it' : '';
+  // On the first day it'd be everybody.
+  const stranger = choosing && !news && save.days > 0 && run !== null && !run.met.includes(id);
+  const { name, pronouns } = driver(id);
+  const so = done ? ', which has everything in it' : out === undefined ? '' : `, with ${out} of ${FAMILIAR.facts.length} things in it`;
+  const about = `${so}${news ? '. There’s something new' : stranger ? `. You’ve never ridden with ${pronouns.them}` : ''}`;
   const open = () => {
     first?.();
     game.open(id);
   };
   return (
     <button type="button" className="opens" aria-haspopup="dialog" aria-label={`${name}’s dossier${about}`} onClick={open}>
-      <span className={news ? 'opens-tab opens-new' : done ? 'opens-tab opens-done' : 'opens-tab'}>
-        <Icon name={done && !news ? 'check' : 'folder'} size={14} />
+      <span className={news ? 'opens-tab opens-new' : stranger ? 'opens-tab opens-stranger' : done ? 'opens-tab opens-done' : 'opens-tab'}>
+        {stranger ? 'New' : <Icon name={done && !news ? 'check' : 'folder'} size={14} />}
       </span>
     </button>
   );
@@ -188,6 +196,11 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
           <p>
             <Stars n={d.stars} size={15} /> {file?.role}
           </p>
+          {d.city && (
+            <p className="dossier-only">
+              <CityMark id={d.city} /> Only in {CITIES[d.city].name}
+            </p>
+          )}
           <p className="dossier-trips">
             <strong>{trips}</strong> {trips === 1 ? 'journey' : 'journeys'}
           </p>

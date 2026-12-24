@@ -3,9 +3,12 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createServer } from 'vite';
 import { DRIVERS } from '../src/content/drivers.ts';
+import { INSPECTOR } from '../src/content/inspector.ts';
 import { VOLUMES } from '../src/sound/themes/volumes.ts';
 import type { CityId, Theme } from '../src/sound/themes/theme.ts';
 import { readSection } from '../src/sound/themes/theme.ts';
+import { INSPECTOR_THEME, type Shade } from '../src/sound/themes/inspector.ts';
+import { grates, keyFor } from '../src/sound/themes/shade.ts';
 import { browser } from './browser.ts';
 import type { Heard } from './playback.ts';
 import { alike, clashes, hunt, picture, relay, slips } from './score.ts';
@@ -20,6 +23,7 @@ import { alike, clashes, hunt, picture, relay, slips } from './score.ts';
  * npm run themes -- --save=folder         keeps what it played, as WAVs, with a picture of each
  * npm run themes -- --seconds=90          a longer ride. It's 60 usually
  * npm run themes -- --list                only writes `docs/themes.md`, which says what each one's about
+ * npm run themes -- inspector             the inspector's, by itself and then under everybody else's
  *
  * Playing them also works out how far to turn each one up or down so that they're all as loud as each
  * other, and writes it in `src/sound/themes/volumes.ts`.
@@ -48,7 +52,9 @@ function written(): string {
   const about = [...all].sort((a, b) => nth(a.id) - nth(b.id)).map(({ id, motif, idea, cities }) =>
     [`## ${nameOf(id)}`, idea, `\`${motif.replace(/\s+/g, ' ')}\``, (Object.entries(cities) as [CityId, { how: string }][]).map(([city, { how }]) => `- **${PLACES[city]}:** ${how}`).join('\n')].join('\n\n'),
   );
-  return `${INTRO}\n\n${about.join('\n\n')}\n`;
+  const { motif, idea, cities } = INSPECTOR_THEME;
+  const his = `## ${INSPECTOR.name}\n\nThis one goes under whatever the driver's playing, in their time and in a key that suits it. ${idea}\n\n\`${motif}\`\n\n${(Object.entries(cities) as [CityId, Shade][]).map(([city, { how }]) => `- **${PLACES[city]}:** ${how}`).join('\n')}`;
+  return `${INTRO}\n\n${[...about, his].join('\n\n')}\n`;
 }
 
 const INTRO = `# Drivers’ themes
@@ -98,6 +104,32 @@ for (const theme of themes) {
     const off = (WANTED - it.whole + Math.max(-9, Math.min(9, PHONE - it.phone))) / 2;
     volumes[`${theme.id}/${city}`] = Number((10 ** (off / 20)).toPrecision(3));
   }
+}
+
+/* The inspector's isn't a theme, because it goes under theirs. By itself it only has to be as loud as one. */
+const chased = !list && (wanted.length === 0 || wanted.includes('inspector'));
+if (chased) {
+  const grating: [string, number][] = [];
+  for (const [city, { behind, closing, stopped }] of Object.entries(INSPECTOR_THEME.cities) as [CityId, Shade][]) {
+    if (only && city !== only) continue;
+    console.log(`\ninspector · ${city}   ${[...new Set([...behind, ...closing, ...stopped].map(({ by }) => by))].join(', ')}`);
+    if (page) {
+      for (const [name, times] of [['inspector-behind', [18, 0, 0]], ['inspector', [0, 24, 0]]] as const) {
+        const it = await page.ask<Heard>(`import('/scripts/playback.ts').then((it) => it.pursuit('${city}', null, ${JSON.stringify(times)}, 1, ${Boolean(folder)}))`);
+        console.log(`  ${name === 'inspector' ? 'stopped' : 'behind '}  whole ${it.whole.toFixed(1)}  loudest ${it.loudest.toFixed(1)}  phone ${it.phone.toFixed(1)}  peak ${it.peak.toFixed(2)}  ready ${it.ready.toFixed(0)}ms  busy ${(it.busy * 100).toFixed(1)}%`);
+        const off = (WANTED - it.whole + Math.max(-9, Math.min(9, PHONE - it.phone))) / 2;
+        const id = `${name}/${city}`;
+        volumes[id] = Number(((volumes[id] ?? 1) * 10 ** (off / 20)).toPrecision(3));
+        if (folder && it.wav) writeFileSync(join(folder, `${name}_${city}.wav`), Buffer.from(it.wav, 'base64'));
+      }
+    }
+    for (const { id, cities } of all) {
+      const music = cities[city]?.band();
+      if (music) grating.push([`${id} in ${city}`, grates(music, behind, [keyFor(music, behind)])[0] ?? 0]);
+    }
+  }
+  grating.sort(([, a], [, b]) => b - a);
+  console.log(`\n  worst fits: ${grating.slice(0, 12).map(([who, much]) => `${who} ${(much * 100).toFixed(0)}%`).join(', ')}`);
 }
 if (page) {
   const lines = Object.entries(volumes).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, value]) => `  '${id}': ${value},`);

@@ -598,3 +598,13 @@ Three happy notes that don’t belong to the key that everything else is in. The
 - **Future City:** The calm music from a very calm lift. It’s been serviced. The three notes aren’t on the diagram, and they aren’t on the invoice.
 - **Fantasy City:** Three good musicians and a pleasant tune in a rose garden. There’s something in the roses with a tin whistle, and it’s having the best day of its life.
 - **Eldritch City:** A perfectly good quartet on the esplanade, in C. There’s something in the water that isn’t, and every so often it comes up to say so.
+
+## Inspector Yesterday
+
+This one goes under whatever the driver's playing, in their time and in a key that suits it. Low, slow and in no doubt at all, because he’s got the form. It’s the same backwards as forwards, and so’s his clockwork. He never hurries. There just gets to be more of him.
+
+`D2*4 A2*2 Bb2*2 G2*8 Bb2*2 A2*2 D2*4`
+
+- **Normal City:** A double bass and an office clock, and then a bassoon that’s been sent to help. When he stops you it’s a tuba, the bassoon’s going twice as fast, and somebody’s typing it all up.
+- **Future City:** Something with a motor in it, walking, a floor below the music. When he stops you, every machine in the building’s been told.
+- **Fantasy City:** A viol that’s being plucked very low down, and a stick on a block, and then a row of men who’ve been told what to hum. When he stops you there’s a sackbut, a war drum, a crumhorn in a hurry and a dragon breathing in time.

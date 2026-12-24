@@ -23,6 +23,46 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.13.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The drivers on the home screen show how well you know them, in three steps along the bottom of their picture.', ticket: 'COS-604', issue: 30 },
+      { says: 'Once there’s nothing left to find out about somebody, they get a gold frame. They haven’t asked for one.', ticket: 'COS-604', issue: 30 },
+      { says: 'Tap a question mark to see where that driver could be. If it’s only one city, that city’s mark is on it.', ticket: 'COS-604', issue: 30 },
+    ],
+  },
+  {
+    version: '0.12.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'What the drivers say about each other is easier to follow. They still mean every word of it.', ticket: 'COS-603', issue: 29 },
+    ],
+  },
+  {
+    version: '0.12.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Drivers you’ve never ridden with say “New” when you’re choosing one. It wears off after one journey.', ticket: 'COS-592', issue: 19 },
+      { says: 'Some drivers only work in one city. They now have a small mark for it by their name, and their dossier says which city it is.', ticket: 'COS-592', issue: 19 },
+    ],
+  },
+  {
+    version: '0.11.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The inspector has a tune now. It gets louder as he gets closer, and it’s the same backwards as forwards.', ticket: 'COS-597', issue: 25 },
+      { says: 'Your driver’s own music carries on until he stops you, and comes back once he’s finished.', ticket: 'COS-597', issue: 25 },
+    ],
+  },
+  {
+    version: '0.10.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The home screen says which day it is, at the top, where you’d look for it.', ticket: 'COS-599', issue: 3 },
+      { says: 'Your perks are sorted into permanent bonuses, abilities and special perks. They all still do what they did.', ticket: 'COS-600', issue: 26 },
+    ],
+  },
+  {
     version: '0.9.0',
     date: '2026-12-24',
     changes: [

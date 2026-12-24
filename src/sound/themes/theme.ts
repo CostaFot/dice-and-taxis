@@ -154,22 +154,29 @@ export interface Playing {
   over(): boolean;
   /** Which bit you're hearing, and how many steps into it. */
   where(): { place: Place; step: number };
+  /** For anybody playing along: when this step is, counting on from the last time round, and how long they are now. */
+  clock(): { began: number; step: number };
+  /** And the walls of the room they're in, to share. */
+  walls: AudioNode;
 }
 
 const AHEAD = 0.32;
 /** How much quicker or slower the last bit can go to land on time. */
 const GIVE = 1.16;
 
-export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, music: Arrangement, start = ctx.currentTime + 0.06): Playing {
-  const bus = ctx.createGain();
-  bus.connect(to);
+/** The echo off the walls, on its way to somewhere. A phone can only just manage one of these at a time. */
+function echoes(ctx: BaseAudioContext, to: AudioNode, city: CityId): AudioNode {
   const walls = ctx.createConvolver();
   walls.buffer = build(city, ctx.sampleRate);
   const back = ctx.createGain();
   back.gain.value = ROOMS[city].loud;
   walls.connect(back);
-  back.connect(bus);
+  back.connect(to);
+  return walls;
+}
 
+/** Some players and a room to play in. Hand it a note, when it starts and how long a step is. `up` is for strumming the other way. */
+export function players(ctx: BaseAudioContext, to: AudioNode, walls: AudioNode): (event: Event, t: number, step: number, up?: boolean) => void {
   const strips = new Map<string, Strip>();
   const stripFor = (part: Part): Strip => {
     const { by, pan = 0, wet = (ORCHESTRA[by] as { wet?: number }).wet ?? 0.15 } = part;
@@ -178,7 +185,7 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
     if (found) return found;
     const side = ctx.createStereoPanner();
     side.pan.value = pan;
-    side.connect(bus);
+    side.connect(to);
     side.connect(level({ ctx, out: walls, hall: walls }, wet, walls));
     const out = ctx.createGain();
     out.gain.value = TRIMS[by] ?? 1;
@@ -189,6 +196,29 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
     strips.set(key, made);
     return made;
   };
+
+  return ({ part, hz, steps, loud, held = 0.94, grace = [], from }, due, step, up = false) => {
+    const player = ORCHESTRA[part.by] as { play: (k: Kit, t: number, hz: number, seconds: number, hard: number, from?: number) => void; strum?: number };
+    const { kit } = stripFor(part);
+    const alive = MACHINES.has(part.by) ? 0 : 1;
+    const t = Math.max(ctx.currentTime, due + alive * (Math.random() - 0.35) * 0.009);
+    const hard = part.loud * loud * (1 + alive * (Math.random() - 0.5) * 0.12);
+    const seconds = Math.max(0.03, steps * step * held);
+    const quick = Math.min(0.055, step * 0.4);
+    grace.forEach((note, i) => player.play(kit, Math.max(ctx.currentTime, t + (i - grace.length) * quick), note, quick * 1.1, hard * 0.75));
+    const strum = hz.length > 1 ? (player.strum ?? 0) : 0;
+    const order = strum && up ? [...hz].reverse() : hz;
+    // A chord's several notes, and isn't meant to be several times as loud.
+    const share = hard * hz.length ** -0.4;
+    order.forEach((note, i) => player.play(kit, t + i * strum, note, seconds, share, hz.length === 1 ? from : undefined));
+  };
+}
+
+export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, music: Arrangement, start = ctx.currentTime + 0.06): Playing {
+  const bus = ctx.createGain();
+  bus.connect(to);
+  const walls = echoes(ctx, bus, city);
+  const played = players(ctx, bus, walls);
 
   const { swing = 0 } = music;
   const [open, body, close] = [readSection(music.open), readSection(music.body), readSection(music.close)];
@@ -206,22 +236,9 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
   let ended = false;
 
   const play = (event: Event) => {
-    const { part, hz, steps, loud, held = 0.94, grace = [], from } = event;
-    const player = ORCHESTRA[part.by] as { play: (k: Kit, t: number, hz: number, seconds: number, hard: number, from?: number) => void; strum?: number };
-    const { kit } = stripFor(part);
-    const alive = MACHINES.has(part.by) ? 0 : 1;
     const late = event.at % 2 ? swing * step : 0;
-    const t = Math.max(ctx.currentTime, began + event.at * step + late + alive * (Math.random() - 0.35) * 0.009);
-    const hard = part.loud * loud * (1 + alive * (Math.random() - 0.5) * 0.12);
-    const seconds = Math.max(0.03, steps * step * held);
-    const quick = Math.min(0.055, step * 0.4);
-    grace.forEach((note, i) => player.play(kit, Math.max(ctx.currentTime, t + (i - grace.length) * quick), note, quick * 1.1, hard * 0.75));
-    const strum = hz.length > 1 ? (player.strum ?? 0) : 0;
     // Down, then up, then down.
-    const order = strum && event.at % music.beat ? [...hz].reverse() : hz;
-    // A chord's several notes, and isn't meant to be several times as loud.
-    const share = hard * hz.length ** -0.4;
-    order.forEach((note, i) => player.play(kit, t + i * strum, note, seconds, share, hz.length === 1 ? from : undefined));
+    played(event, began + event.at * step + late, step, event.at % music.beat !== 0);
   };
 
   /** Where to go into the last bit, so that it lands when you do. */
@@ -289,6 +306,8 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
       const it = [...heard].reverse().find(({ began: at }) => at <= ctx.currentTime) ?? (heard[0] as (typeof heard)[number]);
       return { place: it.place, step: Math.max(0, (ctx.currentTime - it.began) / it.step) };
     },
+    clock: () => ({ began, step }),
+    walls,
   };
 }
 

@@ -1,5 +1,6 @@
 import type { Sample } from './samples.ts';
 import { forget, has, keep, prepare } from './orchestra.ts';
+import { shade, type Shading, wantsFor } from './shade.ts';
 import { build, type CityId, perform, type Playing, type Theme, wants } from './theme.ts';
 import { VOLUMES } from './volumes.ts';
 
@@ -14,6 +15,8 @@ export interface Band {
   loud: number;
   /** From the beginning, which is the bit with the tune in it. */
   play(ctx: BaseAudioContext, to: AudioNode, start?: number): Playing;
+  /** Whoever's behind them, playing along with what they're playing. Only if somebody's meant to be. */
+  shade?(ctx: BaseAudioContext, to: AudioNode, theirs: Playing): Shading;
 }
 
 function hire(): Worker | null {
@@ -65,14 +68,14 @@ function rehearse(names: readonly string[]): void {
 /**
  * Finds somebody's band and gets it ready, for a phone that plays this many samples a second. It's
  * back as soon as it could start, and the rest gets done while it's playing the beginning. Nothing if
- * they haven't got one here.
+ * they haven't got one here. If they're being followed, his music's got ready after theirs, because he isn't close yet.
  */
-export async function seat(who: string, city: CityId, rate: number): Promise<Band | null> {
+export async function seat(who: string, city: CityId, rate: number, followed = false): Promise<Band | null> {
   const file = await FILES[`./drivers/${who}.ts`]?.();
   const music = file?.theme.cities[city]?.band();
   if (!music) return null;
   build(city, rate);
-  const all = wants(music);
+  const all = [...new Set([...wants(music), ...(followed ? wantsFor(city, music) : [])])];
   forget(all);
   const first = wants({ open: music.open, body: [], close: [] }).filter((name) => !has(name));
   const ready = new Promise<void>((done) => {
@@ -81,5 +84,9 @@ export async function seat(who: string, city: CityId, rate: number): Promise<Ban
   });
   rehearse(all.filter((name) => !has(name)));
   await ready;
-  return { loud: VOLUMES[`${who}/${city}`] ?? 1, play: (ctx, to, start) => perform(ctx, to, city, music, start) };
+  return {
+    loud: VOLUMES[`${who}/${city}`] ?? 1,
+    play: (ctx, to, start) => perform(ctx, to, city, music, start),
+    ...(followed && { shade: (ctx: BaseAudioContext, to: AudioNode, theirs: Playing) => shade(ctx, to, city, music, theirs) }),
+  };
 }
