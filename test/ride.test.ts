@@ -49,7 +49,7 @@ describe('encounters', () => {
       if (!roll) throw new Error('No roll');
       const dice = roll.kept.reduce((sum, i) => sum + (roll.dice[i] as number), 0);
       expect(roll.total).toBe(dice + roll.steps.reduce((sum, step) => sum + step.value, 0));
-      expect(roll.steps.map((step) => step.label)).toEqual(['1 star', 'Speed demon', 'Summer Cloudburst']);
+      expect(roll.steps.map((step) => step.label)).toEqual(['Driver skill', 'Speed demon', 'Summer Cloudburst']);
     }
   });
 
