@@ -2,7 +2,7 @@ import { ABILITIES } from '../content/abilities.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { shuffled } from './rng.ts';
 import { levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
-import type { AbilityId, DriverId, Loadout, Perk, PerkId, Run, You } from './types.ts';
+import type { AbilityId, CityId, DriverId, Loadout, Perk, PerkId, Run, You } from './types.ts';
 
 /** What the player keeps between runs. */
 export interface Save {
@@ -18,9 +18,11 @@ export interface Save {
   best: number;
   /** What they look like, once they've said. */
   you: You | null;
+  /** How often each city's two papers have come out. */
+  editions: Partial<Record<CityId, number>>;
 }
 
-export const newSave = (): Save => ({ version: 1, points: 0, perks: {}, known: [], met: [], heard: [], days: 0, best: 0, you: null });
+export const newSave = (): Save => ({ version: 1, points: 0, perks: {}, known: [], met: [], heard: [], days: 0, best: 0, you: null, editions: {} });
 
 export interface Level {
   number: number;
