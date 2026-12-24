@@ -26,10 +26,15 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     version: '0.19.0',
     date: '2026-12-24',
     changes: [
-      { says: 'Three people can play on one phone now. Each of them has their own photo, level, perks, drivers and day. Whatever you had is the first one’s.', ticket: 'COS-618', issue: 35 },
-      { says: '“Start from scratch” has gone. To start again, tap “Switch passenger” next to your photo and pick an empty place.', ticket: 'COS-618', issue: 35 },
+      { says: 'Three people can play on one phone now, and each has their own progress. Yours is the first.', ticket: 'COS-618', issue: 35 },
+      { says: '“Start from scratch” has gone. To start again, tap “Switch passenger” by your photo.', ticket: 'COS-618', issue: 35 },
       { says: 'You can delete a passenger, and undo it until somebody new takes their place.', ticket: 'COS-618', issue: 35 },
     ],
+  },
+  {
+    version: '0.18.3',
+    date: '2026-12-24',
+    changes: [{ says: 'The taxi waits at Grit’s red light until it changes, and so does the clock. His drums are louder in Fantasy City.', ticket: 'COS-616', issue: 20 }],
   },
   {
     version: '0.18.2',

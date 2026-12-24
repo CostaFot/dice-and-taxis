@@ -154,9 +154,8 @@ function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
 /**
  * The red light over the whole city, for somebody who's lost their temper (`redLight` on their form). It `starts` this
  * many seconds after `startsRedLight` says so, and everything else is in seconds from there: when their eyes come and
- * go, when the amber comes on, when it all starts to fade and when that's over. It's over sooner if the run's not in its
- * `ride` phase any more, and it often is, so the amber can't be any later. Half the time there's only three seconds of
- * road left. `RedLight.tsx` draws it.
+ * go, when the amber comes on, when it all starts to fade and when that's over. The taxi and the clock wait for all of it
+ * (`lights.ts`), so any longer and it's in the way. `RedLight.tsx` draws it.
  */
 export const RED_LIGHT = { starts: 0.1, eyes: [0.35, 0.9], amber: 1.45, fades: 2.2, lasts: 3 } as const;
 
