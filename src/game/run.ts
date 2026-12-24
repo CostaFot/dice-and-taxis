@@ -383,6 +383,7 @@ function beginJourney(run: Run, from: NodeId, fromName: string, quiet = false): 
   run.ledger = [];
   run.highlights = [];
   run.rode = [];
+  delete run.partings;
   run.sobStory = false;
   run.paused = 0;
   run.market.refreshes = 0;
@@ -456,6 +457,7 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
     learned,
     moneyAfter: run.money,
     conditions: run.conditions.map(({ id }) => id),
+    ...(run.partings ? { partings: run.partings } : {}),
   });
   run.encounter = null;
   run.phase = 'results';

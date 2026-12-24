@@ -8,6 +8,7 @@ import type { DriverId, Form, FormId, Move, MoveId, Owing, Power } from '../game
  *
  * The buttons say what a move costs by themselves, from the numbers here. `does` is for what the
  * numbers can't say. The cards that explain it all are made in src/ui/explain.ts, from the same numbers.
+ * `report` is for the forms you couldn't miss, and it's what the results say about them.
  */
 
 const forms: Form[] = [
@@ -21,6 +22,7 @@ const forms: Form[] = [
     does: 'Adds 3 to every roll. A good one breaks ƒ10 of something.',
     when: { always: 3 },
     tips: { good: -10, label: 'Collateral damage' },
+    report: { still: 'Grit lost his temper on the way, and he hasn’t got it back.', was: 'Grit was still livid the last time you saw him.' },
   },
   {
     id: 'roadRage',
@@ -30,6 +32,7 @@ const forms: Form[] = [
     when: { always: 6 },
     tips: { good: -20, label: 'Collateral damage' },
     shakes: true,
+    report: { still: 'You’ve arrived, and Grit is still furious.', was: 'Grit was furious when you parted. You could hear him from the next street.' },
   },
 
   // Barry Burst. Runs on success and pasties.
@@ -42,6 +45,7 @@ const forms: Form[] = [
     does: 'Adds 2 to every roll, and a tenth faster. Strawberry at 8.',
     when: { always: 2 },
     drive: 0.9,
+    report: { still: 'Things are going well for Barry, so his hair’s gone mint.', was: 'Barry’s hair goes mint when things go well. They did, for a while.' },
   },
   {
     id: 'megaBarry',
@@ -51,8 +55,17 @@ const forms: Form[] = [
     when: { always: 3 },
     drive: 0.8,
     meter: -1,
+    report: { still: 'Things are going so well for Barry that his hair’s gone pink.', was: 'Barry’s hair goes pink when things go very well. They did, for a while.' },
   },
-  { id: 'beyondReason', trait: 'overcharge', name: 'Extremely Vanilla', does: 'Adds 6 to this roll. Then he’s empty.', drive: 0.7, shakes: true },
+  {
+    id: 'beyondReason',
+    trait: 'overcharge',
+    name: 'Extremely Vanilla',
+    does: 'Adds 6 to this roll. Then he’s empty.',
+    drive: 0.7,
+    shakes: true,
+    report: { still: 'Barry’s hair is still white. Please stand back while he parks.', was: 'Barry’s hair went white for one roll. He did it all sitting down.' },
+  },
 
   // Jiyoon. One bad result and it's gone.
   { id: 'noCombo', trait: 'comboStreak', name: 'No combo', does: 'Every good result adds one.' },
@@ -72,12 +85,20 @@ const forms: Form[] = [
     drive: 0.7,
     stops: { money: -10, label: 'Fuses' },
     meter: -1,
+    report: { still: 'Voltage is still full of electricity. Touch the door with your sleeve.', was: 'Voltage had too much electricity for a while. You can still smell it.' },
   },
 
   // Clementine. It goes by how much you owe her.
   { id: 'smiling', trait: 'contractualObligation', name: 'She’s smiling', does: 'You don’t owe her a thing.' },
   { id: 'strained', trait: 'dreadAccumulation', name: 'She’s still smiling', does: 'Another 1 off every roll in her cab.', when: { always: -1 } },
-  { id: 'dread', trait: 'dreadAccumulation', name: 'Something’s smiling', does: 'Another 2 off every roll in her cab.', when: { always: -2 } },
+  {
+    id: 'dread',
+    trait: 'dreadAccumulation',
+    name: 'Something’s smiling',
+    does: 'Another 2 off every roll in her cab.',
+    when: { always: -2 },
+    report: { still: 'Clementine has stopped smiling. Something else in the car hasn’t.', was: 'Clementine stopped smiling for a while. Something else in the car didn’t.' },
+  },
 
   // Hexa. Ancient, cosmic, and in a mood.
   { id: 'purring', trait: 'cuteDistraction', name: 'Purring', does: 'Sulks at 2, if nobody makes a fuss of it.' },
@@ -92,6 +113,7 @@ const forms: Form[] = [
     does: 'Adds 4 against people and animals. A tenth slower.',
     drive: 1.1,
     mods: { crime: 4, conflict: 4, medical: 4, crowd: 4, animal: 4, police: 4 },
+    report: { still: 'Gearshift turned into a robot and walked here. You were inside.', was: 'Gearshift was a robot for part of the way. You were inside.' },
   },
   {
     id: 'heavyMode',
@@ -101,6 +123,7 @@ const forms: Form[] = [
     drive: 1.25,
     mods: { mechanical: 4, traffic: 4, route: 4 },
     places: { oldToll: -3, muchHonking: -3 },
+    report: { still: 'Gearshift is still too heavy for the road. He’s written to apologise.', was: 'Gearshift was very heavy for part of the way. He’s thanked every bridge.' },
   },
   { id: 'sound', trait: 'mechanicalWear', name: 'Roadworthy', does: 'Worn out at 4.' },
   {
@@ -129,6 +152,7 @@ const forms: Form[] = [
     does: 'Takes 2 off every roll, and ƒ10 a stop for lunch.',
     when: { always: -2 },
     stops: { money: -10, label: 'Dollop’s lunch' },
+    report: { still: 'Dollop is still starving. Please count the seats.', was: 'Dollop was starving for part of the way. All the seats are still there.' },
   },
 ];
 

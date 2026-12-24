@@ -8,6 +8,7 @@ import { driver } from '../content/drivers.ts';
 import { PAPER } from '../content/paper.ts';
 import { TRAITS } from '../content/traits.ts';
 import { hasNews, isOpenBook, outAfter } from '../game/familiar.ts';
+import { formsOf } from '../game/powers.ts';
 import { type History, historyWith, type Trip } from '../game/progress.ts';
 import { REVIEW } from '../game/tuning.ts';
 import type { Driver, DriverId } from '../game/types.ts';
@@ -151,6 +152,9 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
   const out = outAfter(id, trips);
   const known = (run ?? save).known.includes(id);
   const city = run?.city ?? 'normal';
+  // Whoever's driving looks the way they do right now.
+  const { ride } = run ?? {};
+  const forms = run && ride?.driver === id ? formsOf(run, ride).map((form) => form.id) : undefined;
   const [pokes, setPokes] = useState(0);
   const lines = [d.quote, ...d.idle];
   const poke = () => {
@@ -180,7 +184,7 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
             </span>
           </button>
           <button type="button" className="dossier-face" aria-label={`Poke ${d.short}`} onClick={poke}>
-            <Portrait key={pokes} id={id} mood={pokes === 0 ? moodOf(history) : pokes % PATIENCE === 0 ? 'bad' : 'good'} />
+            <Portrait key={pokes} id={id} mood={pokes === 0 ? moodOf(history) : pokes % PATIENCE === 0 ? 'bad' : 'good'} forms={forms} />
           </button>
           <Speech key={pokes}>{lines[pokes % lines.length]}</Speech>
         </header>
