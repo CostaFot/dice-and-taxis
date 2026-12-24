@@ -9,6 +9,12 @@ const SMALL = "A5' . D6' C6' . A5' | . G5' . A5*2' . | A5' . D6' C6' . A5' | F5*
 /** Weather. It comes up, and it goes over. */
 const WEATHER = '{0.3>1} F4+A4*6 E4+G4*6 | {1} F4+Bb4*6 | G4+C5*6 | {1>0.2} F4+A4*6 E4+G4*6 | {1} . . . . . .';
 
+/* Twelve to a bar, for when he's lost his temper. It leans on two threes and then three twos, so it never sits down. */
+const LEANS = 'X . . X . . X . X . X .';
+const HAT = 'X x x X x x X x X x X x';
+const ROLLS = 'x x . x x . x . x . X X';
+const OPEN = '. . . . . . X . . . . .';
+
 /** He was told to hold it. */
 const hold = (note: string, bars: number): string => `${note}*${bars * 6}`;
 
@@ -49,6 +55,17 @@ export const theme: Theme = {
           ],
         };
       },
+      rage: {
+        dark: [
+          { by: 'stomp', line: LEANS, loud: 0.8 },
+          { by: 'thump', line: 'X . . . . . X . . . . .', loud: 0.6 },
+          { by: 'tick', line: HAT, loud: 0.95, pan: 0.3 },
+        ],
+        amber: [
+          { by: 'snare', line: ROLLS, loud: 0.75, pan: -0.1 },
+          { by: 'tss', line: OPEN, loud: 0.7, pan: 0.3 },
+        ],
+      },
     },
     future: {
       how: 'A generator that’s been on since before the lights were. Everything else in the city flickers. It’s load-bearing by now, and nobody’s allowed to ask how it is.',
@@ -82,6 +99,17 @@ export const theme: Theme = {
           ],
         };
       },
+      rage: {
+        dark: [
+          { by: 'punch', line: LEANS, loud: 0.75 },
+          { by: 'boom', line: 'X . . . . . X . . . . .', loud: 0.5 },
+          { by: 'chip', line: HAT, loud: 1.1, pan: 0.3 },
+        ],
+        amber: [
+          { by: 'spark', line: ROLLS, loud: 0.85, pan: -0.1 },
+          { by: 'hush', line: OPEN, loud: 0.9, pan: 0.3 },
+        ],
+      },
     },
     fantasy: {
       how: 'The drone of a hurdy-gurdy and one very low monk, with the gate behind them. A crumhorn says what there is to say. A whistle turns out to be a wren.',
@@ -113,6 +141,17 @@ export const theme: Theme = {
             { by: 'whistle', line: `${rest(18)} | . . . A5*3'`, loud: 0.62, pan: 0.35 },
           ],
         };
+      },
+      rage: {
+        dark: [
+          { by: 'war', line: LEANS, loud: 0.6 },
+          { by: 'frame', line: 'X . . . . . X . . . . .', loud: 0.5 },
+          { by: 'finger', line: HAT, loud: 0.85, pan: 0.3 },
+        ],
+        amber: [
+          { by: 'tabor', line: ROLLS, loud: 0.8, pan: -0.1 },
+          { by: 'zills', line: OPEN, loud: 0.4, pan: 0.3 },
+        ],
       },
     },
     eldritch: {

@@ -16,6 +16,7 @@ import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/
 import { DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Band, Choice as Option, DriverId, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
+import { bounce } from '../sound/desk.ts';
 import { Opens } from './Dossier.tsx';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
@@ -268,6 +269,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           seen={active.dice}
           rolling={active.stage === 'rolling' && shown === null}
           you={you ?? SOMEBODY}
+          onKnock={active.stage === 'rolling' ? undefined : bounce}
         />
         {live.current && active.roll?.band === 'disaster' && shown === active.roll.steps.length && <Jolt />}
         {bursting && <Jolt />}
@@ -283,7 +285,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
             <>
               <h1>{item.title}</h1>
               <p className="lead">{fill(item.setup, d)}</p>
-              <Speech>{active.says}</Speech>
+              <Speech by={d.id} says={active.says} />
               {first && <Tip>The clock’s stopped. You want 8 or more.</Tip>}
             </>
           )}

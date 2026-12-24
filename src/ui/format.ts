@@ -41,3 +41,9 @@ export const count = (n: number, one: string, many = `${one}s`): string => `${n}
 export const lightAt = (journey: number): Light => (journey >= 4 ? 'night' : journey === 3 ? 'dusk' : 'day');
 
 export const lightFor = (run: Run): Light => lightAt(run.index);
+
+/** Whether all of it's in quote marks already, because it's two people talking to each other. */
+export const isDialogue = (says: string): boolean => /^“.*”$/.test(says);
+
+/** Something that's going inside quote marks, with any it's got of its own made into the other kind. */
+export const nested = (says: string): string => says.replaceAll('“', '‘').replaceAll('”', '’');

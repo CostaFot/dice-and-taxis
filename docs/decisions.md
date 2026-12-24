@@ -196,7 +196,13 @@ either.
 - **Flat blocks and a checker strip** do the work that borders, shadows and rounded cards did. The
   strip rolls while a car is moving.
 - **One typeface, Barlow, in two widths.** The condensed one is why a driver's name, stars, traits
-  and price fit on two lines. Drivers still talk in handwriting.
+  and price fit on two lines.
+- **Drivers talk in the same type as everything else, in quote marks.** They all had handwriting until
+  Costa's brother pointed out that three typefaces were fighting over the same card. Big slanted type is for
+  names and headings, the plain one's for reading, and the quote marks say that it's somebody talking.
+- **Handwriting's for Pablo,** because he writes things down. It's his own words and nothing else: what he does and
+  why he took a star off are in plain type. Anybody else would need a reason as good as his. The papers have typefaces
+  of their own, because they're printed.
 - **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
@@ -268,7 +274,10 @@ react. Tap the map and the city does.
 - **Landmarks bounce and the taxi hops and toots.** A sign still opens its card and a landmark still says its line.
 - **A drag isn't a tap,** and a new tap takes over from the last one, so nothing queues up.
 - **The dice under the sign bounce as well** (issue 32). The one you tap hops up its string and knocks the other one
-  away. Only on the home screen: the sign in the front page's advert is a picture of a sign.
+  away. The sign in the front page's advert doesn't, because it's a picture of a sign.
+- **So do the ones hanging from the driver's mirror,** but only while they're hanging there. From the moment you
+  choose until the sum's done they can't be tapped, so nobody thinks a tap changes the roll. The numbers on them never
+  change either way.
 
 ## What flies about
 
@@ -624,6 +633,9 @@ look perfectly calm about it on the results.
   six and a half, and only one in twenty got to the end of it. The way there, the signs, the names and the
   taxi can be read all through it, nothing flashes, and there's none of it for anybody who's asked for less
   movement or has hardly any map.
+- **And drums.** They go over his own tune, in its time, with more of them once the amber's on, and they fade with the
+  light. Costa's brother sent a track he likes. Nothing's taken from it: the rhythm is ours, and so is everything that
+  plays it. No drums for anybody who's asked for less movement, because there's no light either.
 
 ## Perks that change what's worth doing
 
