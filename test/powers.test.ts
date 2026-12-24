@@ -205,6 +205,29 @@ describe('a move', () => {
     expect(movesNow(other).map(({ gains, costs }) => [gains.length, costs.length])).toEqual([[0, 1], [0, 0]]);
   });
 
+  it('takes nobody’s money when the meter can’t go any further', () => {
+    move('roast', { price: 5, meter: 3 });
+    move('earth', { price: 5, meter: -3 });
+    move('bun', { price: 5, meter: 3, boost: { rolls: 1, effects: { when: { always: 1 } } } });
+    give({ meter: METER, moves: ['roast', 'earth', 'bun'] });
+    const run = riding('steve');
+    const ride = rideOf(run);
+    const why = () => movesNow(run).map((offer) => offer.why);
+    expect(why()).toEqual([null, null, null]);
+    // One step's still a step.
+    ride.gauge = 5;
+    expect(why()).toEqual([null, null, null]);
+    ride.gauge = 6;
+    // There's more to a bun than that.
+    expect(why()).toEqual(['Steam’s already full', null, null]);
+    const { money } = run;
+    perform(run, { type: 'move', move: 'roast' });
+    expect([run.money, ride.moves, ride.gauge]).toEqual([money, undefined, 6]);
+    expect(run.notice).toMatchObject({ text: 'Steam’s already full.', tone: 'bad' });
+    ride.gauge = 0;
+    expect(why()).toEqual([null, 'Steam’s already at 0', null]);
+  });
+
   it('isn’t billed for a ride that never got there', () => {
     move('roast', { bill: { money: 10, label: 'Gravy' } });
     give({ moves: ['roast'] });

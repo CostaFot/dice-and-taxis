@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.23.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Tattie and Misty start the day one donation short of the goal. Tattie’s mum sent the first two.', ticket: 'COS-625', issue: 17 },
+      { says: 'The card about their donations no longer says that they help with every roll. It’s one roll.', ticket: 'COS-626', issue: 17 },
+      { says: 'You can’t pay for a sandwich when Barry’s full, or for sea water when the tide’s in. The button says so.', ticket: 'COS-627' },
+    ],
+  },
+  {
     version: '0.23.0',
     date: '2026-12-24',
     changes: [

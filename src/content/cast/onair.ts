@@ -85,8 +85,9 @@ export const ONAIR_POWERS = {
     meter: {
       id: 'donations',
       name: 'Donations',
+      about: 'Her mum always sends the first two.',
       most: 3,
-      start: 0,
+      start: 2,
       better: 'up',
       adds: { good: 1 },
       keeps: true,
@@ -101,8 +102,9 @@ export const ONAIR_POWERS = {
     meter: {
       id: 'sympathy',
       name: 'Donations',
+      about: 'Chat always sends the first one early. They know how this goes.',
       most: 2,
-      start: 0,
+      start: 1,
       better: 'up',
       adds: { bad: 1 },
       keeps: true,

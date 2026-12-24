@@ -9,7 +9,7 @@ import { perform } from '../src/game/engine.ts';
 import { owedFor, owingSays, repay } from '../src/game/powers.ts';
 import { bank, newSave } from '../src/game/progress.ts';
 import type { DriverId, Meter, TraitId } from '../src/game/types.ts';
-import { explain, formSays, meterFor, meterSays, owedSays, owedTable } from '../src/ui/explain.ts';
+import { explain, formSays, meterFor, meterSays, owedSays, owedTable, unsaid } from '../src/ui/explain.ts';
 import { called, meet, newRun, riding, until } from './helpers.ts';
 
 const clementine = driver('madoria');
@@ -147,6 +147,30 @@ describe('a gauge', () => {
       if (!meter.owed) expect(says, id).toMatch(meter.keeps ? /where you left it/ : new RegExp(`starts at ${meter.start} every ride`));
       expect(says.length, id).toBeGreaterThan(20);
       for (const { form } of meter.forms) expect(formSays(form), form).not.toBe('');
+    }
+  });
+
+  it('only promises one roll when it all goes on one', () => {
+    const spent = Object.values(FORMS).filter(({ spends }) => spends);
+    expect(spent.length).toBeGreaterThan(0);
+    for (const { id, does } of spent) expect(formSays(id), id).toBe(does);
+    // And it says so by itself, if the words forget to.
+    const { does } = FORMS.goalReached;
+    try {
+      FORMS.goalReached.does = 'Everybody’s chipped in.';
+      expect(unsaid(FORMS.goalReached, FORMS.goalReached.does).map(({ text }) => text)).toEqual(['Adds 3 to the next roll.']);
+    } finally {
+      FORMS.goalReached.does = does;
+    }
+  });
+
+  it('that’s used up by one roll can get there on the first good stop', () => {
+    for (const [id, { start, forms, about }] of meters) {
+      const big = forms.find(({ form }) => FORMS[form].spends);
+      if (!big) continue;
+      expect(big.from - start, id).toBe(1);
+      // Somebody's got to have sent them.
+      expect(about, id).toBeTruthy();
     }
   });
 

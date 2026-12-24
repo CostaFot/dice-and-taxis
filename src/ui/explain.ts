@@ -8,7 +8,7 @@ import { movesNow, owedFor } from '../game/powers.ts';
 import { fill } from '../game/ride.ts';
 import { cityFor, wayOf } from '../game/run.ts';
 import { SOON } from '../game/time.ts';
-import type { CityId, DistrictId, Driver, FormId, Meter, Moment, Move, Owing, Run, Tag, Trait, TraitId } from '../game/types.ts';
+import type { CityId, DistrictId, Driver, Form, FormId, Meter, Moment, Move, Owing, Run, Tag, Trait, TraitId } from '../game/types.ts';
 import { money, signed } from './format.ts';
 
 /**
@@ -126,12 +126,17 @@ const WHEN: Record<Moment, [string, RegExp]> = {
   chased: ['the roll when an inspector’s caught you', /inspector/i],
 };
 
+/** What “always” comes to, for something that's used up by one roll. */
+const NEXT: [string, RegExp] = ['the next roll', /the next roll/i];
+
 /* Facts */
 
 type Numbers = Omit<Trait, 'id' | 'name' | 'short' | 'blurb' | 'rules'>;
+/** The same, for something that might all go on one roll. */
+type Working = Numbers & Pick<Form, 'spends'>;
 
 /** How to say each of them. Anything new that a trait can do has to be here before it'll compile. */
-const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, all: Numbers) => Fact[] } = {
+const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, all: Working) => Fact[] } = {
   drive: (drive) => [{ text: `Rides take ${longer(drive)}.`, good: drive < 1, said: [new RegExp(`${part(Math.abs(1 - drive))} (of the time|less|longer|faster|slower)`, 'i')] }],
   pace: (pace) =>
     grouped(pace).map(([drive, ids]) => ({
@@ -152,8 +157,11 @@ const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, a
     { text: `${capital(part(chance))} of the time, ${tags.length > 0 ? about(tags) : 'whatever was going to happen'} never gets as far as you.`, good: true, said: [/never/i, ...saidOf(tags)] },
   ],
   mods: (mods) => grouped(mods).map(([by, tags]) => ({ text: roll(by, `rolls about ${about(tags)}`), good: by > 0, said: [number(by), ...saidOf(tags)] })),
-  when: (when) =>
-    (Object.entries(when) as [Moment, number][]).map(([moment, by]) => ({ text: roll(by, WHEN[moment][0]), good: by > 0, said: [number(by), WHEN[moment][1]] })),
+  when: (when, { spends }) =>
+    (Object.entries(when) as [Moment, number][]).map(([moment, by]) => {
+      const [which, said] = spends && moment === 'always' ? NEXT : WHEN[moment];
+      return { text: roll(by, which), good: by > 0, said: [number(by), said] };
+    }),
   places: (places) =>
     grouped(places).map(([by, ids]) => ({ text: roll(by, `every roll in ${placed(ids)}`), good: by > 0, said: [number(by), ...ids.map((id) => new RegExp(DISTRICTS[id].name, 'i'))] })),
   laterRolls: (by) => [{ text: roll(by, 'every roll after the first one of a ride'), good: by > 0, said: [number(by), /after the first/i] }],
@@ -204,15 +212,15 @@ const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, a
   nightsOnly: () => [{ text: 'Only turns up after dark.', said: [/dusk|dark/i] }],
 };
 
-const factsOf = (all: Numbers): Fact[] =>
+const factsOf = (all: Working): Fact[] =>
   (Object.keys(SAYS) as (keyof Numbers)[]).flatMap((key) => {
     const value = all[key];
     // Each of them only ever gets its own kind of value, which is more than TypeScript can follow here.
-    return value === undefined || value === false ? [] : (SAYS[key] as (value: unknown, all: Numbers) => Fact[])(value, all);
+    return value === undefined || value === false ? [] : (SAYS[key] as (value: unknown, all: Working) => Fact[])(value, all);
   });
 
 /** Whatever these do that the words about them don't say, or don't say exactly. */
-export const unsaid = (all: Numbers, words: string): Line[] =>
+export const unsaid = (all: Working, words: string): Line[] =>
   factsOf(all).flatMap(({ said, ...line }) => (said.length > 0 && said.every((what) => what.test(words)) ? [] : [line]));
 
 /* Moves */
