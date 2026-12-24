@@ -108,6 +108,8 @@ interface ChangeProps {
   money?: Amount;
   /** The way the rules count them: above zero is time lost, and below it's time saved. */
   minutes?: Amount;
+  /** The other end of the one before it, which has already said whether it's money or time. */
+  again?: boolean;
   /** What it's for, in a word or two. */
   children?: ReactNode;
 }
@@ -116,7 +118,7 @@ interface ChangeProps {
  * What something does to your money or your time: a coin or a clock, an arrow for whether it leaves
  * you with more of it or less, and how much. It looks like this wherever it turns up.
  */
-export function Change({ money: florins, minutes = 0, children }: ChangeProps) {
+export function Change({ money: florins, minutes = 0, again = false, children }: ChangeProps) {
   const ends = [florins ?? minutes].flat();
   const sizes = ends.map((end) => Math.ceil(Math.abs(end)));
   const [least, most] = [Math.min(...sizes), Math.max(...sizes)];
@@ -126,7 +128,7 @@ export function Change({ money: florins, minutes = 0, children }: ChangeProps) {
   const up = florins === undefined ? !added : added;
   return (
     <span className={`change ${most === 0 ? '' : up ? 'change-up' : 'change-down'}`}>
-      <Picture name={florins === undefined ? 'watch' : 'coin'} />
+      {!again && <Picture name={florins === undefined ? 'watch' : 'coin'} />}
       {most > 0 && <Icon name={up ? 'up' : 'down'} />}
       <span>
         {upTo}

@@ -291,6 +291,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'knowsTheTruth',
     name: 'Knows the truth',
+    short: 'The truth',
     blurb: 'Adds 3 to conversations, and 4 to everything when the city turns strange.',
     mods: { conversation: 3 },
   },
@@ -402,7 +403,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'safetyFirst',
     name: 'Safety first',
-    blurb: 'Nothing on the road is ever a disaster. Adds 2 to all of it.',
+    blurb: 'Adds 2 on the road. No disasters.',
     softens: ['traffic', 'route', 'mechanical', 'animal'],
     mods: { traffic: 2, route: 2, mechanical: 2, animal: 2 },
   },

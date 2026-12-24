@@ -86,11 +86,11 @@ function Track({ roll, shown, extreme, live }: TrackProps) {
 function Swing({ minutes, money: florins = [0, 0] }: { minutes?: Range; money?: Range }) {
   const [least, most] = minutes ?? florins;
   if (least === 0 && most === 0) return null;
-  const say = (amount: number | Range) => (minutes ? <Change minutes={amount} /> : <Change money={amount} />);
+  const say = (amount: number | Range, again = false) => (minutes ? <Change minutes={amount} again={again} /> : <Change money={amount} again={again} />);
   if (least >= 0 || most <= 0) return say([least, most]);
   return (
     <span>
-      {say(minutes ? least : most)} to {say(minutes ? most : least)}
+      {say(minutes ? least : most)} to {say(minutes ? most : least, true)}
     </span>
   );
 }

@@ -846,7 +846,7 @@ strong {
   margin-block: -0.1em;
 }
 
-.change .picture + svg {
+.change > svg:not(.picture) {
   flex: none;
   width: 0.78em;
   height: 0.78em;
@@ -1561,6 +1561,11 @@ strong {
   white-space: nowrap;
 }
 
+/* Magnificent, and next to what he's charging. */
+.driving-who .name-long {
+  font-size: 19px;
+}
+
 /* The stars and the traits run on as one line, and as two once you know what they're hiding. */
 .driving-traits {
   display: flex;
@@ -1613,7 +1618,7 @@ strong {
 
 /* On the shortest phones the dashboard goes, and a bit of roof, because the words can't. */
 .view {
-  --room: max(142px - var(--tip) - var(--says), 100cqh - var(--strip) - var(--words));
+  --room: max(140px - var(--tip) - var(--says), 100cqh - var(--strip) - var(--words));
   /* How far the drawing goes up under the roof. */
   --up: min(0px, (var(--room) - 65.6cqw) / 4);
 
