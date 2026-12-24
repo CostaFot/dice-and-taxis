@@ -12,6 +12,29 @@ never lets on that it's funny. It doesn't swear. It's only the sign outside that
 **The drivers** are people. Everything in a bubble or in quotes is one of them talking. No two of them are
 funny in the same way, and most of them don't know they're funny at all.
 
+## Clear the first time
+
+This goes for everything anybody reads, whoever's saying it. Costa's brother asked for it, first about the papers
+(issue 13) and then about all the rest (issue 29). Write for somebody who's half paying attention, on a bus, and whose
+first language might not be English.
+
+- **They get it on the first go.** The joke can take a second. What happened can't. If you have to go back to the
+  start of a sentence, so does everybody, so read it out loud.
+- **Nothing's left out for the reader to put back.** If a step's missing, they stop to look for it. “He hasn't had a
+  hot breakfast in four years” needs to say first that he films it.
+- **Every sentence is a whole one,** with somebody in it doing something. Short is good. “No soul. Good shoes.” is
+  fine as well, because it's how people talk and nobody has to guess the rest. “Rang his nan. Spanner.” isn't.
+- **“It”, “that”, “one” and “they” have something to point at,** and it's in the same piece of text. A line gets read
+  by itself, so it can't lean on the heading above it or on the line that came before it last time.
+- **Everyday words, and one meaning at a time.** A pun's fine if the plain meaning works without it. An idiom that
+  only makes sense in Britain has to be clear from what's round it.
+- **A clear line isn't a flat one.** Keep the voice and the odd detail, and fix the sentence round them. If it's
+  already clear, leave it alone.
+
+| It was | It is |
+| --- | --- |
+| He hasn’t had a hot breakfast in four years. By the time it’s been filmed, it’s lunch. | He films his breakfast before he eats it, and that takes all morning. He hasn’t had a hot one in four years. |
+
 ## Writing a driver
 
 Start with the person and not with the joke. What would they notice here? What would they get wrong? What
@@ -80,11 +103,10 @@ means and never about what happened. If two of them could have written it, it ne
 These go for all of them, and for any paper that comes later. Costa's brother found the first lot clunky (issue 13),
 and each of these is a reason why.
 
-- **It's clear the first time.** Somebody who didn't see it happen knows who did what by the end of the first
+- **It's clear the first time,** as above. Somebody who didn't see it happen knows who did what by the end of the first
   sentence. The headline's in much bigger type and might be read last, so the story can't lean on it: “It was a
   wardrobe” has to say what was.
-- **Every sentence is a whole one,** with somebody in it doing something. Nothing's left out for the reader to put
-  back: “Kev Pickett telephoned his” has lost a grandmother. Short is fine, and so is a question.
+- **Whole sentences, short ones included.** “Kev Pickett telephoned his” has lost a grandmother. A question's fine.
 - **First the news, then what this paper makes of it, then stop.** If the last sentence says why the one before it
   was funny, it goes. “The flask was for afterwards. That is planning.” was finished after “afterwards”.
 - **The personality's in what they say.** Nobody types a word in capitals, unless that's its name. There's one
@@ -96,7 +118,6 @@ and each of these is a reason why.
   day.
 - **They don't all end the same way.** Not every story in the Gazette needs a “one” in it, and not every one of
   Rex's ends with a question. Read ten in a row.
-- **Read it out loud.** If you have to go back to the start of a sentence, so does everybody.
 
 The same thing in both of Normal City's papers, before and after:
 
