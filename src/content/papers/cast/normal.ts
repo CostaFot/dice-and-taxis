@@ -676,7 +676,7 @@ export const NORMAL_CAST: Covers = {
     ['A photograph goes without its frame', 'Barry Burst had won it for finishing his soup, and has eaten the frame. One does think that the picture looks better for it.'],
   ],
   'Soup lifts taxi off ground': [
-    ['What’s in that soup? The taxi’s floating!', 'BARRY’S glowing! The SPOON’S glowing! The CAR’S a foot in the AIR! Is it LEEK? LEEK doesn’t DO that! TWO BOWLS, please! To GO!'],
+    ['What’s in that soup? The taxi’s floating!', 'BARRY BURST is GLOWING! So’s the SPOON! The CAR’S a foot in the AIR! Is it LEEK? LEEK doesn’t DO that! TWO BOWLS, please! To GO!'],
     ['The soup agrees with him', 'Barry Burst is glowing, as is the spoon, and the car has left the ground. One is generally satisfied if a soup is hot.'],
   ],
 
@@ -939,7 +939,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Taxi trouble solved with hairgrip': [
     ['Hairgrip fixes everything! And a ladder!', 'It took Priya a HAIRGRIP, two PHONE CALLS and somebody’s LADDER! WHOSE ladder? Do they KNOW? Are they still UP there?'],
-    ['A hairgrip saves the day', 'Priya also made two telephone calls, and borrowed a ladder. One does like to see the smallest person thanked first.'],
+    ['A hairgrip saves the day', 'Priya also made two telephone calls, and borrowed a ladder. One does like to see the smallest of the three thanked first.'],
   ],
   'Taxi ride sponsored by mattress': [
     ['This ride was brought to us by a mattress!', 'The passenger held it UP! TWICE! They got PAID! We’d NEVER take money from a MATTRESS! We asked! It said NO!'],
