@@ -28,7 +28,12 @@ export const TOWN: readonly Driver[] = [
       'I’ve had an offer for this car. The council said they’d collect it for nothing.',
     ],
     says: {
-      default: 'Don’t worry about the smoke. That’s the air conditioning.',
+      default: [
+        'Don’t worry about the smoke. That’s the air conditioning.',
+        'Nobody lean on anything while I think.',
+        'I can do you something for that. It won’t be new.',
+        'If anything’s come off, keep it. I’ll want it back.',
+      ],
       mechanical: 'I’ve got tape for that. I’ve got tape for the tape.',
       police: 'It’s got a certificate. I drew it myself.',
       opportunity: 'Free? What’s wrong with it? Never mind, put it in.',
@@ -69,7 +74,12 @@ export const TOWN: readonly Driver[] = [
       'My mother raised me to be polite, and to sit facing the door.',
     ],
     says: {
-      default: 'Allow me. I’ll be very reasonable.',
+      default: [
+        'Allow me. I’ll be very reasonable.',
+        'This is disrespectful to the upholstery.',
+        'Somebody will explain this to me. Take your time.',
+        'I don’t get upset. I get names.',
+      ],
       police: 'I know this officer. I know her whole family. Lovely family.',
       crime: 'Amateurs. Not one tie between them.',
       conflict: 'Nobody has to raise their voice. Nobody’s ever had to.',
@@ -111,7 +121,12 @@ export const TOWN: readonly Driver[] = [
       'I had a boat once. It’s a long story. It was a short boat.',
     ],
     says: {
-      default: 'Five minutes! Greek five minutes, not your five minutes.',
+      default: [
+        'Five minutes! Greek five minutes, not your five minutes.',
+        'Don’t worry! I know somebody for this. I’ll remember who.',
+        'First we eat something. Then we have a problem.',
+        'This? My cousin does this for a living.',
+      ],
       police: 'Is that Linda? Linda! How’s the knee?',
       conflict: 'Why are we shouting? Fine. I can also shout.',
       opportunity: 'Of course I know him. I know his dentist.',
@@ -153,7 +168,12 @@ export const TOWN: readonly Driver[] = [
       'I did quiet once. In rehearsal. By mistake.',
     ],
     says: {
-      default: 'Is that my light? That’s my light.',
+      default: [
+        'Is that my light? That’s my light.',
+        'Nobody told me there’d be a support act.',
+        'Wait for the laugh. Wait. There we are.',
+        'Darling, I’ve followed worse. I’ve followed a dog act.',
+      ],
       crowd: 'Oh, they came. Look at them all. How do I look?',
       police: 'Officer! Love the outfit. Who did the hat?',
       conflict: 'Sweetheart, I’ve been heckled by professionals.',
@@ -191,7 +211,12 @@ export const TOWN: readonly Driver[] = [
       'I went left because it’s a left sort of song.',
     ],
     says: {
-      default: 'Yeah. This feels like track four.',
+      default: [
+        'Yeah. This feels like track four.',
+        'I’ll turn it down a bit. Out of respect.',
+        'It’s fine. It’s just a weird bit in the middle.',
+        'I could care about this. Give me a second.',
+      ],
       route: 'That route is giving me bad energy.',
       conversation: 'Go on, then. I like a weird one.',
       police: 'She’s only here because she’s lonely.',
@@ -234,7 +259,12 @@ export const TOWN: readonly Driver[] = [
       'No rush. Well, there is. But we won’t let it in the car.',
     ],
     says: {
-      default: 'We don’t need to shout. We have a horn.',
+      default: [
+        'We don’t need to shout. We have a horn.',
+        'Right, petal. Blanket first, then we’ll look at it.',
+        'It’s all right to be a bit wobbly. I am.',
+        'Nobody’s in trouble. We’ll just see who needs what.',
+      ],
       conflict: 'Somebody needs a hug. He’s going to get one, too.',
       animal: 'Oh, look at your little face.',
       medical: 'You’re all right. I’ve got a flask and a first-aid badge.',
@@ -276,7 +306,12 @@ export const TOWN: readonly Driver[] = [
       'There’s wipes in the glovebox. There’s always wipes.',
     ],
     says: {
-      default: 'I said NO REQUESTS. This is my playlist.',
+      default: [
+        'I said NO REQUESTS. This is my playlist.',
+        'Right. Who started it?',
+        'I’ve raised three kids. This doesn’t even count as noise.',
+        'Bloody hell. Has everybody been to the toilet?',
+      ],
       conflict: 'Hold my earrings.',
       police: 'Oi, officer. Is that how your mother taught you to park?',
       crowd: 'Smaller than our last gig. Louder, though.',
@@ -320,7 +355,12 @@ export const TOWN: readonly Driver[] = [
       'I ironed the seat belts.',
     ],
     says: {
-      default: 'This was booked in for half past. It’s early.',
+      default: [
+        'This was booked in for half past. It’s early.',
+        'I’ve moved lunch by four minutes. Lunch isn’t happy.',
+        'Item one: this. Item two: whose idea was it?',
+        'You have thirty seconds to be surprised.',
+      ],
       traffic: 'I have calculated seventeen ways to avoid this traffic.',
       police: 'I have the paperwork. I have your paperwork, too.',
       conversation: 'I’ve allowed this conversation forty seconds.',
@@ -359,7 +399,12 @@ export const TOWN: readonly Driver[] = [
       'I mend radios. This one only gets last week.',
     ],
     says: {
-      default: 'I have a plan. I also have a backup plan.',
+      default: [
+        'I have a plan. I also have a backup plan.',
+        'Keep smiling. The audience thinks it’s meant to happen.',
+        'Empty your pockets. Something in there will do it.',
+        'Stand by. That’s you. You’re standing by.',
+      ],
       mechanical: 'Hairgrip. Chewing gum. Give me a minute.',
       opportunity: 'I’ll have that. I don’t know what for yet.',
       crowd: 'House lights down. Everybody to the left. Thank you.',
@@ -397,7 +442,12 @@ export const TOWN: readonly Driver[] = [
       'Hold the tea. If it spills, that was you.',
     ],
     says: {
-      default: 'Watch the wall. Everybody always watches the road.',
+      default: [
+        'Watch the wall. Everybody always watches the road.',
+        'I could go round this sideways. I’m only mentioning it.',
+        'My hands know what to do. I’m as interested as you are.',
+        'My wife said something like this would happen.',
+      ],
       traffic: 'Plenty of room. I’ll show you. Hold that handle.',
       mechanical: 'I know that noise. That’s third gear clearing its throat.',
       route: 'Is it twisty? Please say it’s twisty.',
@@ -435,7 +485,12 @@ export const TOWN: readonly Driver[] = [
       'Ballroom on Wednesdays. My wife leads. I go where the music’s going.',
     ],
     says: {
-      default: 'Don’t ask why. Ask if it’s on the way.',
+      default: [
+        'Don’t ask why. Ask if it’s on the way.',
+        'Observe. Don’t judge. All right, judge a little.',
+        'I used to set this as homework.',
+        'Every delay is a teacher. This one’s a substitute teacher.',
+      ],
       traffic: 'Every traffic jam is an opportunity to think.',
       conflict: 'He isn’t angry with us. He’s angry with a Tuesday.',
       conversation: 'Now that is a good question. It’ll take about three miles.',
@@ -477,7 +532,12 @@ export const TOWN: readonly Driver[] = [
       'If this was a game I’d have a better car by now.',
     ],
     says: {
-      default: 'Combo! Combo! COMBO!',
+      default: [
+        'Combo! Combo! COMBO!',
+        'Wait. Is this a cutscene? Can I skip it?',
+        'I know this level. Don’t touch anything shiny.',
+        'I’ve watched somebody play this bit. They fell off.',
+      ],
       animal: 'Is that a boss? That’s got to be a boss.',
       police: 'Stay calm. They always walk the same route.',
       mechanical: 'Have we tried turning it off? It’s done that by itself.',
@@ -518,7 +578,12 @@ export const TOWN: readonly Driver[] = [
       'I’ve never actually seen this road. Only the comments.',
     ],
     says: {
-      default: 'Smash that five-star rating!',
+      default: [
+        'Smash that five-star rating!',
+        'Guys, something’s happening! Something’s actually HAPPENING!',
+        'Can everybody do that again? I was on the wrong camera.',
+        'This is so real. I’m putting a filter on it.',
+      ],
       crowd: 'Guys. GUYS. They’re all here for me.',
       police: 'Officer, hi. Do you consent to being iconic?',
       medical: 'Are you OK? Could you be OK over there, by the light?',
@@ -556,7 +621,12 @@ export const TOWN: readonly Driver[] = [
       'I’m not paranoid, dear. I’m early.',
     ],
     says: {
-      default: 'That’s not a cloud. That’s a surveillance device.',
+      default: [
+        'That’s not a cloud. That’s a surveillance device.',
+        'I’ve got a page on this. Two, if you count the map.',
+        'Ask yourself who gains from this, dear. Then ask a pigeon.',
+        'Act natural, dear. I’ve brought two hats.',
+      ],
       police: 'Don’t tell them your name. Don’t tell me, either.',
       animal: 'Look at its eyes. Lenses.',
       crowd: 'That’s all one man. Count the hats.',
@@ -595,7 +665,13 @@ export const TOWN: readonly Driver[] = [
       'That seat’s six foot two. I don’t know why I told you that.',
     ],
     says: {
-      default: 'I know a shortcut. It’s a little grave.',
+      default: [
+        'I know a shortcut. It’s a little grave.',
+        'I’m not in a hurry. Nobody I drive ever is.',
+        'Do stay calm. If you can’t, stay still.',
+        'How sad. How very sad. Has anybody booked me?',
+        'I’ve got flowers in the back. I always have. One never knows.',
+      ],
       medical: 'Do say if anything changes. I’ve brought a tape measure.',
       conflict: 'No need to shout, sir. I’ll be seeing you eventually.',
       mechanical: 'It’s gone. Shall we say a few words?',
@@ -632,7 +708,12 @@ export const TOWN: readonly Driver[] = [
       'Thirty years up there. Nobody ever pulled out in front of me.',
     ],
     says: {
-      default: 'We’re experiencing some minor road turbulence.',
+      default: [
+        'We’re experiencing some minor road turbulence.',
+        'Nothing to worry about. I’ve put the seat-belt sign on.',
+        'This is your captain speaking. I can see it too.',
+        'Please put your tray table away. You haven’t got one. Good.',
+      ],
       animal: 'Bird strike! No. Just a bird. As you were.',
       mechanical: 'We’ve lost number two engine. How many did we have?',
       police: 'Stay off the intercom. I’ll talk to the tower.',
@@ -672,7 +753,12 @@ export const TOWN: readonly Driver[] = [
       'It’s not being late that worries you. It’s getting there. Zzz.',
     ],
     says: {
-      default: 'Did I pick you up? That’s good.',
+      default: [
+        'Did I pick you up? That’s good.',
+        'It’s all right. This is the bit where we can fly.',
+        'Is it real? Poke it. No, don’t poke it.',
+        'Mm. Tell it I’m in the bath.',
+      ],
       animal: 'Four hundred and six. Four hundred and seven.',
       traffic: 'Why’s everybody standing on the ceiling?',
       conversation: 'No, Mother, I’ve got trousers on.',
@@ -710,7 +796,12 @@ export const TOWN: readonly Driver[] = [
       'When I tap the dashboard, I’d like you to think about your life.',
     ],
     says: {
-      default: 'And what should they have done? Take your time.',
+      default: [
+        'And what should they have done? Take your time.',
+        'I’ll be looking for calm, observation and both hands.',
+        'Interesting. I say that before I write something down.',
+        'You may ask one question. That wasn’t it.',
+      ],
       police: 'At last. A colleague.',
       traffic: 'Leave a two-second gap. That gap’s the size of a hat.',
       mechanical: 'I checked it this morning. And at lunch. And just now.',
@@ -753,7 +844,12 @@ export const TOWN: readonly Driver[] = [
       'The wipers part, and meet, and part. It isn’t even raining.',
     ],
     says: {
-      default: 'Hush. There’s a line in this. Two, if it rhymes.',
+      default: [
+        'Hush. There’s a line in this. Two, if it rhymes.',
+        'O, cruel afternoon! What time is it? O, cruel evening!',
+        'Let me feel this. Don’t help.',
+        'I’ve waited all week for something to happen to me.',
+      ],
       animal: 'O noble beast! It’s looking at me. It hates me.',
       conflict: 'Such fury! Don’t stop. How are you spelling that?',
       crowd: 'An audience. Please, everybody, remain standing.',

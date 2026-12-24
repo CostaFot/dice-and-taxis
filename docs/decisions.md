@@ -89,6 +89,19 @@ From MikeFot's brief in issue 8, 24 December 2026.
 - **It has dice of its own,** like gossip. A day goes exactly the way it would have without.
 - **Nothing about what you're wearing.** The rules don't know what you look like, and it isn't worth telling them.
 
+## What they say at a stop
+
+Chosen by Claude, 24 December 2026. More than half of the rides with two stops or more had the driver say the same
+thing twice, because everybody had one line for anything they'd nothing in particular to say about.
+
+- **Nobody says the same thing twice on one ride,** until they've said everything they've got. Then it's the oldest first.
+- **What fits best still comes first:** a line for this encounter, then one for this kind of thing, then one for anything.
+  If they've said it already on this ride it's the next one down.
+- **Everybody has four for anything, or more.** Out of those it's one you've never heard, or else the one you heard
+  longest ago, and it's remembered from day to day in the same list as the gossip.
+- **What they say afterwards isn't repeated either,** for as long as there's another.
+- **It has dice of its own,** like gossip. A day goes exactly the way it would have without.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It
