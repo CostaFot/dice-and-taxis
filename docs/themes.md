@@ -153,6 +153,38 @@ Two cheerful tunes, one in each hand. Neither of them gets to the end, because t
 
 - **Normal City:** A marimba in one ear and a xylophone in the other, in different keys. The bass and drums go along with whoever spoke last. Once, he puts one down, and it’s for his mum.
 
+## Unit 404
+
+A march for one, very smart and exactly in time. Halfway through it stops to let something past, and then it goes back to the beginning, because those are the rules.
+
+`C5' . G4' C5' E5*2 C5' G4' | A4' . F4' A4' D5*2' . .`
+
+- **Future City:** One small, polished square wave with a snare drum the size of a coin. When it stops, you can hear how big the road is.
+
+## Nyx-9
+
+A cool line that stays underneath, where nobody’s looking, and gets there before the tune does. It creeps a little higher each time round, until it stops dead and starts again where it should have been.
+
+`E2' . G2' E2' . A2' Bb2' A2' | . G2' . E2' D2' . B1' D2'`
+
+- **Future City:** Service tunnels: a bass with the lights off, a dry little drum, and glass a long way overhead that hasn’t noticed her. That noise was the knee.
+
+## Hester Bramblewick
+
+Three blunt chops and a look, in five, over and over. It’s a practical tune and it works. Every so often something grows out of the end of it, and it isn’t sorry.
+
+`D4'! D4'! F4'! G4 D4 | A4'! G4'! F4*2`
+
+- **Fantasy City:** Fiddle, hurdy-gurdy and a pot being hit with a spoon. No choir, no bells, no fuss. Then a harp and a whistle come up through the floorboards, in the wrong key, smelling faintly of turnips.
+
+## Sir Pouncealot
+
+A gallant fanfare that trips over the kerb, gets up, dusts itself off and does it again properly. He always finishes. It’s sometimes on the second go.
+
+`C5'! C5'! E5'! G5*3! E5'! C5'! | F5'! E5' Eb5' D5' Db5' C5' . .`
+
+- **Fantasy City:** Shawms, a side drum and one very proud trumpet, all in armour that doesn’t match. When it goes down you can hear the pans. The quiet part’s for the horse.
+
 ## Uncle Cardboard
 
 Three notes, used for everything, because they still work. The last one’s been put back slightly wrong and there are seven beats to a bar, so the whole thing leans.
@@ -502,35 +534,3 @@ Three happy notes that don’t belong to the key that everything else is in. The
 - **Normal City:** A bandstand, on a Sunday, playing something nobody could mind. And a whistle, from inside the picnic.
 - **Future City:** The calm music from a very calm lift. It’s been serviced. The three notes aren’t on the diagram, and they aren’t on the invoice.
 - **Fantasy City:** Three good musicians and a pleasant tune in a rose garden. There’s something in the roses with a tin whistle, and it’s having the best day of its life.
-
-## hester (not in the game yet)
-
-Three blunt chops and a look, in five, over and over. It’s a practical tune and it works. Every so often something grows out of the end of it, and it isn’t sorry.
-
-`D4'! D4'! F4'! G4 D4 | A4'! G4'! F4*2`
-
-- **Fantasy City:** Fiddle, hurdy-gurdy and a pot being hit with a spoon. No choir, no bells, no fuss. Then a harp and a whistle come up through the floorboards, in the wrong key, smelling faintly of turnips.
-
-## nyx (not in the game yet)
-
-A cool line that stays underneath, where nobody’s looking, and gets there before the tune does. It creeps a little higher each time round, until it stops dead and starts again where it should have been.
-
-`E2' . G2' E2' . A2' Bb2' A2' | . G2' . E2' D2' . B1' D2'`
-
-- **Future City:** Service tunnels: a bass with the lights off, a dry little drum, and glass a long way overhead that hasn’t noticed her. That noise was the knee.
-
-## pouncealot (not in the game yet)
-
-A gallant fanfare that trips over the kerb, gets up, dusts itself off and does it again properly. He always finishes. It’s sometimes on the second go.
-
-`C5'! C5'! E5'! G5*3! E5'! C5'! | F5'! E5' Eb5' D5' Db5' C5' . .`
-
-- **Fantasy City:** Shawms, a side drum and one very proud trumpet, all in armour that doesn’t match. When it goes down you can hear the pans. The quiet part’s for the horse.
-
-## unit404 (not in the game yet)
-
-A march for one, very smart and exactly in time. Halfway through it stops to let something past, and then it goes back to the beginning, because those are the rules.
-
-`C5' . G4' C5' E5*2 C5' G4' | A4' . F4' A4' D5*2' . .`
-
-- **Future City:** One small, polished square wave with a snare drum the size of a coin. When it stops, you can hear how big the road is.
