@@ -726,6 +726,16 @@
   font: 400 13px/1.08 Alice, Georgia, serif;
 }
 
+/* Her whole name goes on one line, or she'd be taller than the picture. */
+.rival-drownedHerald:is([data-squeeze='2'], [data-squeeze='3']) .rival-by {
+  gap: 6px;
+  font-size: 12px;
+}
+
+.rival-drownedHerald:is([data-squeeze='2'], [data-squeeze='3']) .rival-by strong {
+  font-size: 12.5px;
+}
+
 .rival-drownedHerald .rival-face {
   overflow: hidden;
   border: 3px solid var(--print);
