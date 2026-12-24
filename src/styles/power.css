@@ -287,11 +287,6 @@
   height: 16px;
 }
 
-/* On a card already, so these are the colour of what's behind it. */
-.rules-card .choice {
-  background: var(--shade);
-}
-
 .rungs {
   display: grid;
   gap: 1px;
@@ -430,9 +425,13 @@
 .button-pay {
   min-height: 44px;
   padding: 4px 13px 6px;
-  background: var(--shade);
+  background: var(--card);
   color: var(--ink);
   font-size: 20px;
+}
+
+.button-pay:active:not([aria-disabled='true']) {
+  background: var(--shade);
 }
 
 .button-pay[aria-disabled='true'] {

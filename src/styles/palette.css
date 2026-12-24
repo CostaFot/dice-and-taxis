@@ -41,8 +41,9 @@
 
    field   the sheet itself: one flat colour, and only `ink` goes straight on it
    card    people, choices and anything else worth picking up
-   shade   the field, a step darker: quiet buttons, empty places
+   shade   the field, a step darker: empty places, and buttons that can't be pressed or are going down
    press   the one thing to press, always the other colour of the pair
+   lip     the edge round anything that can be pressed, in buttons.css. Nothing else gets it
    good, warn, bad, secret   words on a card. The -soft ones go behind them */
 
 .app-day,
@@ -60,6 +61,7 @@
   --secret-soft: #e5daff;
   --star: var(--pink-deep);
   --check: var(--outline);
+  --lip: var(--outline);
 }
 
 .app-day {
@@ -98,6 +100,7 @@
   --secret-soft: #40276f;
   --star: var(--cab);
   --check: var(--cab);
+  --lip: #f0267a;
   --press: var(--cab);
   --press-down: var(--cab-deep);
   --on-press: var(--outline);
@@ -124,6 +127,7 @@
   --secret: #cdb2ff;
   --secret-soft: #40276f;
   --star: var(--cab);
+  --lip: #9b7f86;
   --press: var(--cab);
   --press-down: var(--cab-deep);
   --on-press: var(--outline);
@@ -165,6 +169,7 @@
   --secret: #5b21c7;
   --secret-soft: #e5daff;
   --star: var(--pink-deep);
+  --lip: var(--outline);
 }
 
 /* The map, which follows the sky and not the theme. */

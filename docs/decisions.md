@@ -286,6 +286,24 @@ sweat, like the portrait in Doom's status bar.
 - **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin,
   freckles and hair colour don't, and the headscarf and the turban get kind ones.
 
+## What you can press
+
+Issue 37, from Costa's brother, who'd watched somebody new get lost in 13 places. They read everything and still missed
+the three buttons under the drivers, because those were the same flat yellow as the empty places in the list. What a
+driver said, a hint and a choice were all the same white card.
+
+- **Everything you can press has an edge all the way round, thicker along the bottom, and it goes down when you press
+  it.** It's the same dark line the drawings have, and hot pink at night. Nothing else gets one, so there's one thing to learn.
+- **One you can't use lies flat,** and so does one that's already in. It can still be pressed, and says why not.
+- **There are two colours of button:** the one in `--press`, which there's one of, and the colour of a card, which is
+  all the others. The dark one and the quiet yellow one are gone.
+- **A picture isn't a button.** The drivers, you, the map, the dice and the villains stay as they were, and tapping them
+  is a bonus. A driver's picture has a folder in the corner, and that has the edge. The question marks on the
+  home screen are pictures that aren't there yet: 64 buttons would have hidden the one that starts the day.
+- **Whatever isn't a button got flatter in return.** The booking screen has more lines on it than it did, and he asked
+  what we'd do about that. So a place with nobody in it is two marks on the field and no box, and a hint is only words.
+  The drivers are a bit further apart, so that the edges don't touch, and that came out of the map.
+
 ## Tapping you, and tapping the map
 
 Issue 16, from Costa's brother, who'd watched people tap both and get nothing back. Tap the portrait and you

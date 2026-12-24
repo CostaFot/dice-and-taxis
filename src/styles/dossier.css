@@ -34,7 +34,6 @@
   width: auto;
   padding: 0 5px 1px;
   background: var(--cab);
-  box-shadow: 0 0 0 1.5px var(--outline);
   font: italic 800 14px/1 var(--display);
   color: var(--outline);
 }
