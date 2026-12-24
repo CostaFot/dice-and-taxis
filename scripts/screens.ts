@@ -139,7 +139,9 @@ async function cast(page: Page): Promise<void> {
   const refusals = Math.max(...DRIVERS.map(({ reject }) => reject.length));
   for (const slots of [3, 4]) {
     for (const city of new Set(DRIVERS.map((d) => d.city ?? 'normal'))) {
-      const people = DRIVERS.filter((d) => (d.city ?? 'normal') === city);
+      const locals = DRIVERS.filter((d) => (d.city ?? 'normal') === city);
+      // A list with nobody else on it would be shorter than it ever is.
+      const people = [...locals, ...DRIVERS.filter((d) => !locals.includes(d)).slice(0, Math.max(0, slots - locals.length))];
       const day = startRun({ seed: 1, city, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
       perform(day, { type: 'start' });
       for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);

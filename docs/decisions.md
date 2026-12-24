@@ -251,7 +251,7 @@ isn't on the list yet.
   a tunnel half. At full length nobody was ever sent up or down one, and two of Future City's events are
   about being unable to. Now three in ten of the ways across the city use a skyway.
 - **They're about as hard as each other.** Over 400 days somebody new finishes 37% of them in Normal City
-  and 45% in Future City. It was 54% before the storms there were as slow as the ones here.
+  and 46% in Future City. It was 54% before the storms there were as slow as the ones here.
 - **Where the note says a fare's slightly higher, it's a minus,** because it's the player who pays it.
 - **What was there already stayed.** The festival, the derby, the strike, the dead, the ships and the
   harbour are all Normal City's, so it has more going on than the other two.
