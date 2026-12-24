@@ -3,22 +3,28 @@
 .pursuit {
   position: absolute;
   z-index: 1;
-  top: calc(var(--strip) + 5px);
-  left: 7px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 34px;
-  padding: 3px 9px 4px 5px;
-  border-radius: var(--round);
-  background: var(--card);
+  top: var(--strip);
+  left: 2px;
+  /* Bigger to press than it looks. */
+  padding: 5px;
   color: var(--ink);
   font-size: 14.5px;
   line-height: 1.05;
   text-align: left;
 }
 
-.pursuit span,
+.pursuit > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 2px 9px 3px 5px;
+  border-radius: var(--round);
+  background: var(--card);
+}
+
+.pursuit b,
+.pursuit .chance,
 .pursuit small {
   display: block;
 }

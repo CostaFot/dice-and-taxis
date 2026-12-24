@@ -45,19 +45,12 @@ export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
   return (
     <>
       <button type="button" className="pursuit" popoverTarget="about-inspector">
-        <Notice size={26} />
         <span>
-          {id ? (
-            <>
-              <Chance of={losing(run, ride ?? { driver: id, ...atFirst(run, id) }, false)} />
-              <small>of losing him</small>
-            </>
-          ) : (
-            <>
-              <b>He’s coming</b>
-              <small>Pick a driver</small>
-            </>
-          )}
+          <Notice size={26} />
+          <span>
+            {id ? <Chance of={losing(run, ride ?? { driver: id, ...atFirst(run, id) }, false)} /> : <b>He’s coming</b>}
+            <small>{id ? 'of losing him' : 'Pick a driver'}</small>
+          </span>
         </span>
       </button>
       <div id="about-inspector" className="about" popover="auto">

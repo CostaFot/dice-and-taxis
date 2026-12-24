@@ -94,6 +94,7 @@ than starting a new one.
 | Nine decimal places | CABBY told Brenda the time. She had to look away | Both of them |
 | Tuesday | Steve asks people where they were. Keith and Marge were lost, and Brenda brought a chart | Keith & Marge, Brenda |
 | Linda | She's a police officer. Steve's never seen her before, and Stavros asks after her knee | Both of them |
+| Inspector Yesterday | He's after the passenger about a permit. He's brass, and there's a key in his head. Steve's never seen him before, and Stavros asks after his spring | Steve, Don Vito, Stavros, Alex, Nyx |
 | The wrong number | Doris gave Gary hers with a digit missing. He's met nine lovely people | Both of them |
 | “Speak” | It's how Mr Vesper answers the phone. It was Gary | Both of them |
 | The way | Keith and Marge ask Gary, who asks Dave, who asks Keith and Marge | Both of them |

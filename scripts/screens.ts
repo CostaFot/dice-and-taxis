@@ -27,7 +27,7 @@ import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -440,6 +440,53 @@ async function choices(page: Page): Promise<void> {
   }
 }
 
+/** The inspector, everywhere he is that isn't his encounter, and that as well for somebody he's met. */
+async function inspector(page: Page): Promise<void> {
+  const touching = (a: string, b: string) => `(() => {
+    const [one, other] = [${JSON.stringify(a)}, ${JSON.stringify(b)}].map((which) => document.querySelector(which)?.getBoundingClientRect());
+    return Boolean(one && other && one.right > other.left && one.left < other.right && one.bottom > other.top && one.top < other.bottom);
+  })()`;
+  const known = Object.fromEntries(OPEN.map((city) => [city, 1]));
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const city of OPEN) {
+      const day = { city, firstDay: false, conditions: CONDITION_LIST.filter((item) => item.city === city && item.rarity === 'common').slice(0, 2).map(({ id }) => id) };
+      const where = `${width}×${height}, the inspector in ${city}`;
+      for (const again of [false, true]) {
+        const chase = { on: 0, again };
+        await open(page, newRun({ ...day, chase }));
+        await check(page, `${where}, brief`);
+        const market = newRun({ ...day, chase });
+        perform(market, { type: 'start' });
+        perform(market, { type: 'select', key: market.market.slots.find((offer) => offer)?.key ?? 0 });
+        const driving = riding('norman', { ...day, chase });
+        for (const [run, screen] of [[market, 'booking'], [driving, 'ride']] as const) {
+          await open(page, run);
+          await check(page, `${where}, ${screen}`);
+          for (const other of ['.me', '.badges', '.toast', '.going']) if (await page.ask<boolean>(touching('.pursuit', other))) report(`${other} is on top of the inspector`, `${where}, ${screen}`);
+        }
+        driving.chase = { ...chase, ended: 'caught' };
+        meet(driving, 'inspector');
+        driving.seen = ['inspector'];
+        if (driving.encounter) driving.encounter.says = 'Say nothing. Don’t even say “nothing”.';
+        await open(page, driving);
+        await check(page, `${where}, caught`);
+        if (await page.ask<boolean>(`(() => { const words = document.querySelector('.sheet .scroll'); return words.scrollHeight > words.clientHeight + 1; })()`)) report('has to scroll: inspector', where);
+      }
+    }
+    for (const seen of [{}, known]) {
+      await start(page, { ...newSave(), days: 12, inspector: seen });
+      await check(page, `${width}×${height}, villains`);
+      for (const city of Object.keys(seen)) {
+        await page.ask(`document.getElementById('villain-${city}').showPopover()`);
+        await sleep(250);
+        const fits = await page.ask<boolean>(`(() => { const card = document.getElementById('villain-${city}'); const box = card.getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight && card.scrollHeight <= card.clientHeight + 1 && card.scrollWidth <= card.clientWidth + 1; })()`);
+        if (!fits) report('a villain doesn’t fit on their card', `${width}×${height}, ${city}`);
+      }
+    }
+  }
+}
+
 /** Every page of the photo, on every size of phone. */
 async function photo(page: Page): Promise<void> {
   // A clean start, which the app would undo by saving on its way out.
@@ -658,7 +705,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, powers, dossiers, papers, editions, gossip, photo, home, where })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, choices, cast, powers, dossiers, papers, editions, gossip, photo, home, where })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

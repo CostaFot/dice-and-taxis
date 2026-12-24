@@ -4,6 +4,7 @@ import { APPOINTMENTS, appointment } from '../src/content/appointments.ts';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { INSPECTOR } from '../src/content/inspector.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
 import { MOVES } from '../src/content/powers.ts';
 import { TRAITS } from '../src/content/traits.ts';
@@ -26,6 +27,7 @@ const headlines = new Set([
   ...DRIVERS.map(({ cancelNews }) => cancelNews),
   ...Object.values(TRAITS).flatMap(({ saves, bonus, shrugs }) => [saves, bonus, shrugs].flatMap((each) => (each ? [each.news] : []))),
   ...Object.values(MOVES).flatMap(({ rescues }) => (rescues?.outcome?.news ? [rescues.outcome.news] : [])),
+  ...Object.values(INSPECTOR.cities).map(({ away }) => away.news),
   'Lottery winner just likes the company',
 ]);
 

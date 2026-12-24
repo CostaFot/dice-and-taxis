@@ -76,9 +76,9 @@ export const INSPECTOR = {
 
 /** What he says when it isn't the first time, wherever that was. It takes the place of the setup. */
 export const AGAIN: Record<CityId, string> = {
-  normal: 'It’s the filing cabinet. The brass man in the top drawer lifts his bowler hat. “Further to our last,” he says. It’s still the permit.',
-  future: 'The office steps over you and sits down in the road. “Welcome back,” says the brass man at the desk. You’ve still got the same number.',
-  fantasy: 'The dragon lands in front of you. The brass man on top has brought your file. It’s got a ribbon on it now. “Where were we,” he says.',
+  normal: '“Further to our last,” says the man in the filing cabinet. It’s still the permit.',
+  future: 'The office sits down in front of you. “Welcome back.” You’ve got the same number.',
+  fantasy: 'The dragon’s back, with your file. It’s got a ribbon on it now. “Where were we?”',
 };
 
 const MISTAKE = 'His mistake';
@@ -88,11 +88,11 @@ export const INSPECTIONS: readonly Encounter[] = [
     id: INSPECTOR.id,
     title: INSPECTOR.name,
     tags: ['police', 'conversation'],
-    saysAs: [],
+    saysAs: ['police'],
     scene: INSPECTOR.cities.normal.scene,
     press: { section: 'Politics', shows: 'The inspector' },
     chases: true,
-    setup: 'A filing cabinet pulls you over. The brass man in the top drawer lifts his bowler hat. It’s your permit. He turned it down before you asked.',
+    setup: 'A filing cabinet pulls you over. Your permit was turned down before you asked for it.',
     choices: [
       { label: 'Let {driver} explain' },
       { label: 'Pay to have it looked into', cost: 30, costLabel: 'Handling fee', mod: 2 },
@@ -122,7 +122,7 @@ export const INSPECTIONS: readonly Encounter[] = [
       {
         when: 'future',
         scene: INSPECTOR.cities.future.scene,
-        setup: 'The office steps over you and sits down in the road. The brass man at the desk is very sorry. Your permit’s here. It’s from next year.',
+        setup: 'An office sits down in front of you. Your permit’s here. It’s from next year.',
         outcomes: {
           disaster: { text: 'You take a number. It’s a very long number. They’re starting from the other end.', news: 'Passenger given very long number', minutes: 16 },
           rough: {
@@ -148,7 +148,7 @@ export const INSPECTIONS: readonly Encounter[] = [
       {
         when: 'fantasy',
         scene: INSPECTOR.cities.fantasy.scene,
-        setup: 'A brass dragon lands in front of you. The brass man on top has a plume, and a form. The office for your permit isn’t built yet. He’ll wait.',
+        setup: 'A dragon lands. It’s about your permit. The office for it isn’t built yet. They’ll wait.',
         outcomes: {
           disaster: { text: 'The dragon breathes on you. It’s forms. You sign the ones that you can reach. It breathes in again.', news: 'Dragon breathes forms on taxi', minutes: 16 },
           rough: { text: 'You wait for the office with him. They lay the first stone. There’s a speech, and then there’s a second stone.', news: 'First stone laid for permit office', minutes: 14 },

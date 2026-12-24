@@ -77,6 +77,7 @@ export const TOWN: readonly Driver[] = [
     saysAt: {
       'speed-camera': 'That camera saw nothing. It’s a very smart camera.',
       'horses-head': 'Papier-mâché. Somebody has taken great care over that.',
+      inspector: 'I know this man. I know the key in his head. Lovely key.',
     },
     good: ['That wasn’t a shortcut. That was a business arrangement.', 'You see? Manners.'],
     bad: ['I’m not angry. I’m taking notes.', 'Somebody should expect flowers.'],
@@ -118,6 +119,7 @@ export const TOWN: readonly Driver[] = [
     saysAt: {
       'speed-camera': 'My cousin put that one up. Wave! He’ll be so happy.',
       briefcase: 'I know whose that is. We’ll take it back. He’ll feed us.',
+      inspector: 'Is that Yesterday? Yesterday! How’s the spring?',
     },
     good: ['What did I say? Friends.', 'He’s like a brother to me. I forget his name.'],
     bad: ['One day we’ll laugh about this. I’m laughing now.', 'I’ve never seen that man before. That’s very strange.'],
@@ -198,6 +200,7 @@ export const TOWN: readonly Driver[] = [
     saysAt: {
       'speed-camera': 'That’ll be the album cover.',
       phone: 'Don’t mention the hair. She’ll mention the hair.',
+      inspector: 'The form’s just so he’s got something to hold.',
     },
     good: ['That was nice. I wasn’t ready for nice.', 'Told you. Vibes.'],
     bad: ['Bit of a B-side, that.', 'Yeah, that happens. Around me, mostly.'],

@@ -24,7 +24,7 @@ const parp = (k: Kit, t: number, loud: number) => {
 
 /** He's behind you. For the front door, and for the mirror. */
 export const pursued: Sound = (k, t) => {
-  const at = clockwork(k, t);
+  const at = clockwork(k, t, 0.7);
   parp(k, t + at + 0.05, 0.6);
   return at + 0.7;
 };
