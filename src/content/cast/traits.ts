@@ -270,9 +270,10 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'attentionSeeker',
     name: 'Attention seeker',
     short: 'Attention',
-    blurb: 'Rides take a tenth longer, and crowds turn up twice as often.',
+    blurb: 'Rides take a tenth longer. Crowds turn up twice as often, and add 3.',
     drive: 1.1,
     weights: { crowd: 2 },
+    mods: { crowd: 3 },
   },
   {
     id: 'sponsoredRide',
@@ -413,7 +414,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     blurb: 'Adds 3 to conversations, crowds and luck.',
     mods: { conversation: 3, crowd: 3, opportunity: 3 },
   },
-  { id: 'distraction', name: 'Distraction', blurb: 'A seventh longer. There was a puddle.', drive: 1.15 },
+  { id: 'distraction', name: 'Distraction', blurb: 'A tenth longer. There was a puddle.', drive: 1.1 },
   {
     id: 'poetry',
     name: 'Poetry',

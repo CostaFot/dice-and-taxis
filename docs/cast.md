@@ -92,7 +92,7 @@ than starting a new one.
 | The wrong number | Doris gave Gary hers with a digit missing. He's met nine lovely people | Both of them |
 | “Speak” | It's how Mr Vesper answers the phone. It was Gary | Both of them |
 | The way | Keith and Marge ask Gary, who asks his cousin, who asks Keith and Marge | Both of them |
-| The group | Gary's. Kev can't lose it, Steve reads every word, nobody's typed one since Don Vito joined, and the phones have got one without Gary | Kev, Steve, Don Vito, Gary |
+| The group | Gary's. Kev can't lose it, Steve reads every word, nobody's typed since Don Vito joined, and the phones have got one without Gary | Kev, Steve, Don Vito, Gary |
 | The voice notes | Tiny saves Gary's for bedtime. It's like having somebody in | Both of them |
 | Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Pompom ate Sunday | Stavros, Ms Tanaka, Grit, Pompom |
 | The loaf | Momentum Bird wouldn't stop and eat, so Stavros threw her one. She caught it | Both of them |
@@ -115,7 +115,7 @@ than starting a new one.
 | The haggling | Hexa wanted Sister Bernadette's soul. She got it down to a biscuit | Both of them |
 | The box | Mr Mortimer measured Mr Vesper, who's already got one. He admired the hinges | Both of them |
 | “Man, lost” | The Influencer gets in all of Gloria's pictures, and that's what she sells them as | Both of them |
-| The same second | Brenda and Ms Tanaka arrived in it. They nodded, and Brenda's kept it | Both of them |
+| The same second | Brenda and Ms Tanaka arrived in it. Brenda's kept it | Both of them |
 | The timetable | Ms Tanaka sent Keith and Marge one, with their row on it, at twenty past. They're never late for it | Both of them |
 | The pigeon | Auntie Cassandra asked Captain Altitude if he'd ever hit one, and if it beeped | Both of them |
 | The entrance | Old Man Flashstep taught Miss Behave to make one that nobody sees. She thinks it's a waste | Both of them |

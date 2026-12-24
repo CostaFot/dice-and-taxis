@@ -310,7 +310,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'brenda-handbrake', category: 'shared_history', segments: say`${'handbrake'} goes on at ten, it says. I’ve stood there at ten.` },
     { id: 'brenda-kev', category: 'opinion', segments: say`I timed ${'kev'} across town once. Time had to have a sit-down.` },
     { id: 'brenda-gary', category: 'shared_history', segments: say`${'gary'} said two minutes, in March. I’m still counting.` },
-    { id: 'brenda-tanaka', category: 'shared_history', segments: say`${'tanaka'} and I arrived at the same second. We nodded. I’ve kept it.` },
+    { id: 'brenda-tanaka', category: 'shared_history', segments: say`${'tanaka'} and I arrived in the same second. I’ve kept it.` },
   ]),
 
   // They're all his mates. Every one of them has told him otherwise, and he thinks that's lovely of them.
@@ -327,7 +327,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'gary-bernadette', category: 'shared_history', segments: say`Put ${'bernadette'} on to my mum Sunday. Still engaged.` },
     { id: 'gary-tiny', category: 'respect', segments: say`${'tiny'} saves my voice notes for bedtime. She’s never got to the end.` },
     { id: 'gary-brenda', category: 'rivalry', segments: say`${'brenda'} gives me sixty seconds a call. I’ve never got to goodbye.` },
-    { id: 'gary-vito', category: 'reputation', segments: say`Put ${'vito'} in the group. Nobody’s typed a word since. Lovely manners.` },
+    { id: 'gary-vito', category: 'reputation', segments: say`Put ${'vito'} in the group. Nobody’s typed since. Lovely manners.` },
   ]),
 
   // Sees them all as customers, suppliers or parts. Doesn't know why they're laughing.
