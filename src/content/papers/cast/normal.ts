@@ -162,8 +162,8 @@ export const NORMAL_CAST: Covers = {
     ['The passenger is asked to reflect', 'They had wanted the music lower, and were left to think about what they had done. One’s parents paid a school a great deal for that.'],
   ],
   'Guitar solo outlasts green light': [
-    ['Nine minutes! Four greens! Nobody dared move!', 'It was a GUITAR SOLO. Nobody HONKED. Nobody BREATHED! It’s the best behaved those lights have ever SEEN us! Play ANOTHER!'],
-    ['The lights change, and nobody does', 'The solo went on for nine minutes, and four greens were allowed to pass. It is the only time that one has seen traffic listen.'],
+    ['Seven minutes! Four greens! Nobody dared move!', 'It was a GUITAR SOLO. Nobody HONKED. Nobody BREATHED! It’s the best behaved those lights have ever SEEN us! Play ANOTHER!'],
+    ['The lights change, and nobody does', 'The solo went on for seven minutes, and four greens were allowed to pass. It is the only time that one has seen traffic listen.'],
   ],
   'Drivers get out to dance': [
     ['Everybody out! Everybody dancing!', 'The WHOLE ROAD got out to dance to Roxie, and ONE of them left the HANDBRAKE off! It’s rolling AWAY! It’s the best MOVER out there!'],
@@ -548,8 +548,8 @@ export const NORMAL_CAST: Covers = {
     ['A pigeon is placed at the first corner', 'It was second to Rex Rocket, and may only have been going that way. Several people whom one knows have done very well like that.'],
   ],
   'Man loses hat, doesn’t mind': [
-    ['Nine seconds! And there goes his hat!', 'Lights to LIGHTS, in NINE! Rex Rocket had a man’s HAT off, and the man says he doesn’t MIND! WE mind! WE’LL MIND FOR HIM!'],
-    ['A hat is lost, with good grace', 'Rex Rocket went by in nine seconds, and a gentleman’s hat went too. He does not mind. One seldom sees a head so well brought up.'],
+    ['Six seconds! And there goes his hat!', 'Lights to LIGHTS, in SIX! Rex Rocket had a man’s HAT off, and the man says he doesn’t MIND! WE mind! WE’LL MIND FOR HIM!'],
+    ['A hat is lost, with good grace', 'Rex Rocket went by in six seconds, and a gentleman’s hat went too. He does not mind. One seldom sees a head so well brought up.'],
   ],
 
   /* The Blur, and a photograph she isn’t in */

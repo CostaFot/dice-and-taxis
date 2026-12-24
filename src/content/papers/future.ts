@@ -423,7 +423,7 @@ const ABOUT: About = {
   },
   'new-border': {
     good: [
-      ['City to enjoy a choice of managements', '{news}. Residents will not have to do anything, as is our custom.'],
+      ['City placed under new management', '{news}. Residents will not have to do anything, as is our custom.'],
       ['they had a map. who printed the map?', '“{news}.” Whoever prints it decides where the fold goes. Now look what’s [under the fold].'],
     ],
     bad: [
