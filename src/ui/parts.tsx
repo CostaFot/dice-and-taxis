@@ -14,7 +14,7 @@ import { wayOf } from '../game/run.ts';
 import { timeLeft } from '../game/time.ts';
 import { told, troubleOf } from '../game/trouble.ts';
 import { JOURNEYS } from '../game/tuning.ts';
-import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId, Way } from '../game/types.ts';
+import type { ActiveCondition, Driver, DriverId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { money, time } from './format.ts';
 import { game, useStore } from './store.ts';
@@ -130,6 +130,25 @@ export function Change({ money: florins, minutes = 0, children }: ChangeProps) {
   );
 }
 
+interface ChoiceProps {
+  label: string;
+  /** What to compare it by, at the end of the line. */
+  aside?: string;
+  /** It can still be pressed, for anybody who wants telling why not. */
+  disabled?: boolean;
+  onPick: () => void;
+  children?: ReactNode;
+}
+
+/** One thing the player can do. Tapping it is doing it: nothing ever asks them to confirm. */
+export const Choice = ({ label, aside, disabled = false, onPick, children }: ChoiceProps) => (
+  <button type="button" className={aside ? 'choice choice-beside' : 'choice'} aria-disabled={disabled} onClick={onPick}>
+    <span className="choice-label">{label}</span>
+    {children}
+    {aside && <span className="choice-aside">{aside}</span>}
+  </button>
+);
+
 /** One thing worth knowing, said once, at the moment it matters. */
 export const Tip = ({ children }: { children: ReactNode }) => <p className="tip">{children}</p>;
 
@@ -152,7 +171,7 @@ export function Conditions({ run }: { run: Run }) {
             </span>
           </button>
           <div id={`about-${item.id}`} className="about" popover="auto">
-            <ConditionCard item={item} way={way} news />
+            <ConditionCard item={item} here={way?.meets.includes(item.id) === true} avoided={run.journey.avoided === item.id} news />
           </div>
         </li>
       ))}
@@ -336,11 +355,19 @@ export function SecretCard({ who, name, children, wait = 0.15, once }: SecretPro
   );
 }
 
+interface ConditionProps {
+  item: ActiveCondition;
+  here: boolean;
+  /** The app's going round it without having to ask. */
+  avoided: boolean;
+  news: boolean;
+  children?: ReactNode;
+}
+
 /** What's going on in the city and what it does to you. Shorter once the player has read it. */
-export function ConditionCard({ item, way, news, children }: { item: ActiveCondition; way: Way | undefined; news: boolean; children?: ReactNode }) {
+export function ConditionCard({ item, here, avoided, news, children }: ConditionProps) {
   const { id } = item;
   const condition = CONDITIONS[id];
-  const round = way?.round?.includes(id) === true;
   const place = troubleOf(item)?.site.place;
   return (
     <article className={`condition condition-${condition.rarity}`}>
@@ -351,7 +378,7 @@ export function ConditionCard({ item, way, news, children }: { item: ActiveCondi
           {!news && <small>still going</small>}
         </h3>
         {news && <p>{condition.headline}</p>}
-        {round || way?.meets.includes(id) ? (
+        {here ? (
           <ul>
             {condition.effects.map((effect) => (
               <li key={effect.text} className={effect.good ? 'effect-good' : 'effect-bad'}>
@@ -361,9 +388,11 @@ export function ConditionCard({ item, way, news, children }: { item: ActiveCondi
             ))}
           </ul>
         ) : (
-          <p className="condition-away">{place ? `That’s ${place}. You don’t go near it on this one.` : 'You don’t go through it on this one.'}</p>
+          <p className="condition-away">
+            {place && `That’s ${place}. `}
+            {avoided ? 'We’re taking you round it this time.' : place ? 'You don’t go near it on this one.' : 'You don’t go through it on this one.'}
+          </p>
         )}
-        {round && <p className="condition-away">It’s on your way, so this ride goes round it.</p>}
       </div>
       {children}
     </article>

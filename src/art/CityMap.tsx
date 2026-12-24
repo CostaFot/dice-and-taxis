@@ -431,7 +431,7 @@ export function YouMarker({ x, y, k }: Point & { k: number }) {
   );
 }
 
-export function Route({ route, k, kind, done }: { route: readonly NodeId[]; k: number; kind: 'main' | 'other' | 'pickup'; /** Share already driven. */ done?: number }) {
+export function Route({ route, k, kind, done }: { route: readonly NodeId[]; k: number; kind: 'main' | 'pickup'; /** Share already driven. */ done?: number }) {
   const d = routeLine(route);
   return (
     <g className={`route route-${kind}`} fill="none" strokeLinecap="round" strokeLinejoin="round">

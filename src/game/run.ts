@@ -3,18 +3,19 @@ import { APPOINTMENTS, appointment, HOME } from '../content/appointments.ts';
 import { CONDITION_LIST, CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
+import { ENCOUNTERS } from '../content/encounters.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
-import { type City, cityOf, cityWith, findRoute, nodeAt, roadId, routeLength, stretches } from './city.ts';
+import { type City, cityOf, cityWith, findRoute, nodeAt, routeLength, spotOn, stretches } from './city.ts';
 import { toFive } from './money.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
-import { conditionsAt, delayOn, spotIn, steps, streetsNow, troubleOf } from './trouble.ts';
+import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, troubleOf } from './trouble.ts';
 import {
   CHEAPEST_RIDE,
   CONDITION_ODDS,
+  DETOUR,
   IN_THE_WAY,
   JOURNEYS,
-  LONGEST_DETOUR,
   LONGEST_DIVERSION,
   MOST_CONDITIONS,
   PACE,
@@ -84,15 +85,18 @@ function fair(item: Pick<ActiveCondition, 'id' | 'site'>, { from, to }: Trip): b
   return minutesFor(findRoute(from, to, streets), []) - minutesFor(usual, []) <= LONGEST_DIVERSION;
 }
 
-/** Puts a condition somewhere, if it's the kind that has to be somewhere. In your way, given the choice. */
+/**
+ * Puts a condition somewhere, if it's the kind that has to be somewhere. Given the choice, that's where it leaves
+ * the player something to decide, or at least where they'll see it.
+ */
 function placed(run: Run, item: ActiveCondition, trip: Trip): ActiveCondition | null {
   const { sites } = CONDITIONS[item.id];
   if (!sites) return item;
-  const usual = steps(findRoute(trip.from, trip.to));
   const site = pickWeighted(run, [...sites.keys()], (option) => {
-    const trouble = troubleOf({ id: item.id, site: option });
-    if (!trouble || !fair({ id: item.id, site: option }, trip)) return 0;
-    return usual.some((road) => trouble.shut.has(road) || trouble.slow.has(road) || trouble.quick.has(road)) ? IN_THE_WAY : 1;
+    const there = { ...item, site: option };
+    if (!fair(there, trip)) return 0;
+    const { ways, event } = waysBetween(trip.from, trip.to, [there], run.seen);
+    return event ? IN_THE_WAY.choice : ways[0]?.meets.includes(item.id) ? IN_THE_WAY.met : 1;
   });
   return site === null ? null : { ...item, site };
 }
@@ -145,39 +149,93 @@ export const minutesFor = (
 ): number =>
   stretches(route).reduce((sum, stretch) => sum + (stretch.road.length / 100) * PACE * Math.min(most, delayOn(active, stretch)) * pace(stretch.district), 0);
 
-function wayAlong(route: NodeId[], usual: readonly NodeId[], active: readonly ActiveCondition[]): Way {
+function wayAlong(route: NodeId[], active: readonly ActiveCondition[]): Way {
   const meets = new Set<ConditionId>();
   for (const stretch of stretches(route)) {
     for (const condition of conditionsAt(active, spotIn(stretch))) meets.add(condition.id);
   }
-  const caught = (item: ActiveCondition, along: readonly NodeId[]) => {
-    const trouble = troubleOf(item);
-    return trouble !== null && steps(along).some((road) => trouble.shut.has(road) || trouble.slow.has(road));
-  };
-  const round = active.filter((item) => caught(item, usual) && !caught(item, route)).map(({ id }) => id);
-  return { route, minutes: minutesFor(route, active), meets: [...meets], round };
+  return { route, minutes: minutesFor(route, active), meets: [...meets] };
+}
+
+/** Whether there's anything to meet by going through this. Each encounter only happens once a day. */
+const waiting = (event: ConditionId, active: readonly ActiveCondition[], seen: readonly string[]): boolean =>
+  ENCOUNTERS.some(({ id, needs }) => needs?.includes(event) && !seen.includes(id) && needs.every((need) => active.some((item) => item.id === need)));
+
+/**
+ * How to get there. There are two ways only when something's going on in between and it's a real choice:
+ * something's waiting for anybody who goes through, and going round is quieter but takes longer (see
+ * `placeStops`). When one of them is simply better, that's the way, and nobody's asked. Nobody's asked about
+ * a road that's shut either.
+ */
+export function waysBetween(
+  from: NodeId,
+  to: NodeId,
+  active: readonly ActiveCondition[],
+  seen: readonly string[] = [],
+): Pick<Journey, 'ways' | 'event' | 'avoided'> {
+  const streets = streetsNow(active);
+  const through = wayAlong(findRoute(from, to, streets), active);
+  /** Units of road that are in the thick of any of these. */
+  const caught = (items: readonly ActiveCondition[], route: readonly NodeId[]) =>
+    stretches(route)
+      .filter((stretch) => items.some((item) => isIn(item, stretch)))
+      .reduce((sum, { road }) => sum + road.length, 0);
+  const usual = findRoute(from, to);
+  const shut = active.find((item) => caught([item], usual) > 0 && caught([item], through.route) === 0);
+  const straight = { ways: [through], ...(shut && { avoided: shut.id }) };
+
+  const local = active.filter((item) => caught([item], through.route) > 0);
+  const [first] = local;
+  if (!first) return straight;
+
+  const avoid = new Set(local.flatMap(({ id }) => CONDITIONS[id].districts ?? []));
+  const slow = new Set(local.flatMap((item) => [...(troubleOf(item)?.slow ?? [])]));
+  const round = wayAlong(findRoute(from, to, { ...streets, avoid, slow }), active);
+  const longer = Math.round(round.minutes) - Math.round(through.minutes);
+  if (caught(local, round.route) > caught(local, through.route) * (1 - DETOUR.misses) || longer > DETOUR.most) return straight;
+
+  if (longer < DETOUR.least) return { ways: [round], avoided: first.id };
+  const event = local.find(({ id }) => CONDITIONS[id].ways && waiting(id, active, seen));
+  return event ? { ways: [through, round], event: event.id } : straight;
 }
 
 /**
- * The direct way, and a detour if something local is in the way and going round it is sane. When
- * the detour's quicker as well there's nothing to decide, so that's the way.
+ * What a ride drives right up to: whatever the player chose to go through, or something with a place of its own
+ * that's in the road they're on. Nobody gets through what's shut, but they do get as far as the barrier.
  */
-export function waysBetween(from: NodeId, to: NodeId, active: readonly ActiveCondition[]): Way[] {
-  const usual = findRoute(from, to);
-  const streets = streetsNow(active);
-  const direct = wayAlong(findRoute(from, to, streets), usual, active);
-  const avoid = new Set(direct.meets.flatMap((id) => CONDITIONS[id].districts ?? []));
-  const slow = new Set(active.flatMap((item) => [...(troubleOf(item)?.slow ?? [])]));
-  /** Units of road with trouble on it. */
-  const caught = (route: readonly NodeId[]) =>
-    stretches(route)
-      .filter(({ district, from: a, to: b }) => avoid.has(district) || slow.has(roadId(a.id, b.id)))
-      .reduce((sum, { road }) => sum + road.length, 0);
-  if (caught(direct.route) === 0) return [direct];
+export function facing({ event, avoided, way, ways }: Journey, active: readonly ActiveCondition[]): ActiveCondition | null {
+  const route = ways[way]?.route ?? [];
+  const isAhead = (item: ActiveCondition) => {
+    if (event) return item.id === event && way === 0;
+    const trouble = troubleOf(item);
+    return trouble !== null && (item.id === avoided ? trouble.shut.size > 0 : stretches(route).some((stretch) => isIn(item, stretch)));
+  };
+  return active.find(isAhead) ?? null;
+}
 
-  const detour = wayAlong(findRoute(from, to, { ...streets, avoid, slow }), usual, active);
-  if (caught(detour.route) >= caught(direct.route) * 0.55 || detour.minutes >= direct.minutes * LONGEST_DETOUR) return [direct];
-  return detour.minutes <= direct.minutes ? [detour] : [direct, detour];
+/**
+ * Makes the choice of way mean something, by moving a ride's stops about. Going through, one of them is
+ * where it's all going on. Going round there's one stop fewer, and none of them is.
+ */
+export function placeStops(journey: Journey, active: readonly ActiveCondition[], stops: readonly number[]): number[] {
+  const { event, way, ways } = journey;
+  const route = ways[way]?.route;
+  const ahead = facing(journey, active);
+  const item = ahead ?? active.find(({ id }) => id === event);
+  if (!item || !route) return [...stops];
+  // Shares of the way there. Nothing ever happens at either end.
+  const shares = Array.from({ length: 41 }, (_, i) => 0.12 + i * 0.02);
+  const isThere = (share: number) => reaches(item, spotOn(route, share));
+  if (ahead) {
+    const there = shares.filter(isThere);
+    const middle = there[Math.floor(there.length / 2)];
+    if (middle === undefined || stops.some(isThere)) return [...stops];
+    const nearest = stops.reduce((a, b) => (Math.abs(b - middle) < Math.abs(a - middle) ? b : a));
+    return stops.map((stop) => (stop === nearest ? middle : stop)).sort((a, b) => a - b);
+  }
+  const clear = shares.filter((share) => !isThere(share));
+  const fewer = stops.slice(0, Math.max(1, stops.length - 1));
+  return fewer.map((stop) => clear[Math.floor(((stop - 0.12) / 0.8) * clear.length)] ?? stop);
 }
 
 export const wayOf = (journey: Journey): Way => journey.ways[journey.way] ?? (journey.ways[0] as Way);
@@ -204,7 +262,6 @@ function nextAppointment(run: Run, from: NodeId): Appointment {
 
 function planJourney(run: Run, { id }: Appointment, { from, to }: Trip, fromName: string): Journey {
   const tier = tierOf(run);
-  const ways = waysBetween(from, to, run.conditions);
   // The deadline is set as if it were an ordinary day. What's going on is your problem.
   const plain = minutesFor(findRoute(from, to), []);
   const window = Math.round(plain + tier.slack + run.loadout.extraMinutes);
@@ -213,7 +270,7 @@ function planJourney(run: Run, { id }: Appointment, { from, to }: Trip, fromName
     from,
     to,
     fromName,
-    ways,
+    ...waysBetween(from, to, run.conditions, run.seen),
     way: 0,
     startsAt: tier.due - window,
     deadline: tier.due,
@@ -404,7 +461,10 @@ export function strand(run: Run, at: NodeId): void {
   const { journey } = run;
   journey.from = at;
   journey.fromName = DISTRICTS[nodeAt(at).district].name;
-  journey.ways = waysBetween(at, journey.to, run.conditions);
+  // Nobody gets asked which way from the side of the road. The first one's the quicker.
+  journey.ways = waysBetween(at, journey.to, run.conditions).ways.slice(0, 1);
   journey.way = 0;
+  delete journey.event;
+  delete journey.avoided;
   run.ride = null;
 }

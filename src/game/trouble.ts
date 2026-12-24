@@ -107,7 +107,7 @@ export function streetsNow(active: readonly ActiveCondition[]): How {
 }
 
 /** Whether a condition can be felt somewhere. */
-function reaches(item: ActiveCondition, spot: Spot): boolean {
+export function reaches(item: ActiveCondition, spot: Spot): boolean {
   const { districts, outdoors } = CONDITIONS[item.id];
   if (outdoors && spot.level < 0) return false;
   const trouble = troubleOf(item);
@@ -122,6 +122,14 @@ export const conditionsAt = (active: readonly ActiveCondition[], spot: Spot): Co
 export function told(item: Pick<ActiveCondition, 'id' | 'site'>, text: string): string {
   const place = troubleOf(item)?.site.place ?? '';
   return text.replaceAll('{place}', place).replaceAll('{Place}', place.charAt(0).toUpperCase() + place.slice(1));
+}
+
+/** Whether a stretch of road is one of those a condition's in, and not just near it. Weather isn't in any of them. */
+export function isIn(item: ActiveCondition, { from, to, district }: Stretch): boolean {
+  const trouble = troubleOf(item);
+  if (!trouble) return CONDITIONS[item.id].districts?.includes(district) === true;
+  const id = roadId(from.id, to.id);
+  return trouble.shut.has(id) || trouble.slow.has(id);
 }
 
 /** The middle of a stretch of road. */

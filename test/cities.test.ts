@@ -115,7 +115,7 @@ describe.each(sites)('%s', (_, { condition, site, item, trouble }) => {
         const long = routeLength(usual);
         if (long < 300 || long > 1300 || !steps(usual).some((road) => shut.has(road) || slow.has(road))) continue;
         met += 1;
-        const ways = waysBetween(from, to, [item]);
+        const { ways } = waysBetween(from, to, [item]);
         for (const way of ways) for (const road of steps(way.route)) expect(shut).not.toContain(road);
         const best = Math.min(...ways.map((way) => way.minutes));
         // Anything longer than this and the day puts it somewhere else instead.

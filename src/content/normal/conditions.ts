@@ -75,13 +75,17 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     headline: 'Delegates have arrived. They refuse to use the designated seating.',
     news: 'Pigeons refuse designated seating',
     effects: [
-      { good: false, text: 'Roads round {place} take twice as long.' },
+      { good: false, text: 'Roads round {place} take half as long again.' },
       { good: true, text: 'Anyone who’s good with animals adds 2 to every roll there.' },
     ],
     lasts: [1, 2],
-    traffic: 2,
+    traffic: 1.5,
     weights: { animal: 2.5 },
     traitMods: goodAt('animals', 2),
+    ways: {
+      through: { label: 'Go through the pigeons', text: 'They may hold you up, or clear the road.' },
+      round: { label: 'Go round them', text: 'No pigeons, and less to go wrong.' },
+    },
     sites: [
       { place: 'Pigeon Square', at: [646, 800], slow: [{ around: [640, 800, 118] }] },
       { place: 'the Clocktower', at: [574, 486], slow: [{ around: [556, 480, 116] }] },
@@ -99,12 +103,16 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     headline: 'Every parent has selected the same shortcut.',
     news: 'Every parent finds same shortcut',
     effects: [
-      { good: false, text: 'Roads round {place} take twice as long.' },
+      { good: false, text: 'Roads round {place} take half as long again.' },
       { good: true, text: 'The police are all helping people cross. They won’t stop you.' },
     ],
     lasts: [1, 1],
-    traffic: 2,
+    traffic: 1.5,
     weights: { errand: 1.6, crowd: 1.6, police: 0.1 },
+    ways: {
+      through: { label: 'Join the school run', text: 'You may get a wave. You may get a child.' },
+      round: { label: 'Go round the school', text: 'No children, and less to go wrong.' },
+    },
     sites: [
       { place: 'School Lane', at: [560, 60], slow: [{ around: [560, 70, 125] }] },
       { place: 'St Swerve’s Primary', at: [700, 180], slow: [{ around: [706, 170, 120] }] },
@@ -122,15 +130,19 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     headline: 'The road has developed a basement.',
     news: 'Road develops basement',
     effects: [
-      { good: false, text: '{Place} takes three times as long, one car at a time.' },
+      { good: false, text: '{Place} takes half as long again, one car at a time.' },
       { good: false, text: 'It’s bad for the car. Take 1 off rolls about engines.' },
       { good: true, text: 'Anyone who’s good with engines adds 2 to every roll there.' },
     ],
     lasts: [1, 3],
-    traffic: 3,
+    traffic: 1.5,
     weights: { mechanical: 2 },
     mods: { mechanical: -1 },
     traitMods: goodAt('engines', 2),
+    ways: {
+      through: { label: 'Go past the pothole', text: 'You may squeeze past. You may end up in it.' },
+      round: { label: 'Take another road', text: 'No basement, and less to go wrong.' },
+    },
     sites: [
       { place: 'Toll Street', at: [593, 320], slow: [{ along: [[600, 236], [588, 402]] }] },
       { place: 'Honking Parade', at: [430, 722], slow: [{ along: [[354, 702], [514, 754]] }] },
@@ -175,13 +187,17 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     headline: 'Fresh vegetables. Unfresh tempers.',
     news: 'Vegetables fresh, tempers aren’t',
     effects: [
-      { good: false, text: 'Roads round {place} take twice as long. There are stalls in them.' },
+      { good: false, text: 'Roads round {place} take half as long again. There are stalls in them.' },
       { good: true, text: 'Everything’s for sale. Add 2 to rolls about making some money.' },
     ],
     lasts: [1, 2],
-    traffic: 2,
+    traffic: 1.5,
     weights: { opportunity: 2, crowd: 1.6 },
     mods: { opportunity: 2 },
+    ways: {
+      through: { label: 'Go through the market', text: 'You may make some money, or get a stall.' },
+      round: { label: 'Go round the stalls', text: 'No vegetables, and less to go wrong.' },
+    },
     sites: [
       { place: 'Market Street', at: [764, 738], slow: [{ around: [760, 744, 112] }] },
       { place: 'Button Lane', at: [694, 500], slow: [{ around: [690, 484, 112] }] },
@@ -217,13 +233,17 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     headline: 'The ducks are enjoying it.',
     news: 'Ducks enjoying flood',
     effects: [
-      { good: false, text: '{Place} is shut, because it’s under water. Roads next to it take twice as long.' },
+      { good: false, text: '{Place} is shut, because it’s under water. Roads next to it take half as long again.' },
       { good: true, text: 'Everybody wants to be indoors. Drivers are likelier to say yes.' },
     ],
     lasts: [1, 1],
-    traffic: 2,
+    traffic: 1.5,
     willing: 0.1,
     weights: { mechanical: 1.6, animal: 1.6 },
+    ways: {
+      through: { label: 'Go along the edge of it', text: 'The ducks may help. They may not mean to.' },
+      round: { label: 'Stay on dry land', text: 'No ducks, and less to go wrong.' },
+    },
     sites: [
       { place: 'the Damp Tunnel', at: [840, 620], shut: [{ street: 'the Damp Tunnel' }], slow: [{ around: [850, 690, 100] }] },
       { place: 'Toll Bridge', at: [699, 600], shut: [{ along: [[706, 500], [692, 690]] }], slow: [{ around: [650, 690, 105] }] },

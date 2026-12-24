@@ -99,6 +99,12 @@ export const useStore = (): State => useSyncExternalStore(subscribe, now);
 
 const keep = () => write(RUN_KEY, state.run);
 
+/** Milliseconds a new screen ignores you for, so a second tap meant for the last one doesn't press something on it. */
+const SETTLES = 350;
+let changed = -SETTLES;
+
+const screenOf = ({ phase, encounter }: Run): string => `${phase} ${encounter?.stage ?? ''}`;
+
 function update(change: (run: Run) => void): void {
   if (!state.run) return;
   const run = structuredClone(state.run);
@@ -118,6 +124,7 @@ function update(change: (run: Run) => void): void {
     keep();
     return;
   }
+  if (screenOf(run) !== screenOf(state.run)) changed = performance.now();
   set({ run });
   if (run.phase !== phase) keep();
 }
@@ -156,6 +163,7 @@ export const game = {
     keep();
   },
   act: (action: Action): void => {
+    if (performance.now() - changed < SETTLES) return;
     update((run) => perform(run, action));
     keep();
   },
