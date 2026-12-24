@@ -762,6 +762,8 @@ async function home(page: Page): Promise<void> {
     'home, the first day': newSave(),
     'home, after a lot of them': { ...newSave(), days: 99, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
   };
+  // Somebody earlier on might have left it on.
+  await page.ask(`localStorage.removeItem('dice-and-taxis:sound')`);
   for (const [width, height] of PHONES) {
     await page.size(width, height);
     for (const [name, save] of Object.entries(saves)) {
@@ -994,8 +996,8 @@ async function play(page: Page, days: number): Promise<void> {
       await sleep(60);
       // The two papers come in from the sides. If they don't come at all it's the Detour, which is a screen of its own.
       if (screen === 'edition') await landed(page, '.edition-lands, .paper');
-      // A disaster shakes the car, and whatever's at the edge of it goes over.
-      if (screen === 'encounter-result') await settle(page);
+      // A disaster shakes the car, and whatever's at the edge of it goes over. On a slow machine it's still rolling then.
+      if (screen === 'encounter-result' || screen === 'encounter-rolling') await settle(page);
       await check(page, screen);
       if (screen === 'over' && !last.startsWith('perks')) over += 1;
       last = screen;

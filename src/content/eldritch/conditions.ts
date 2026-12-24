@@ -212,7 +212,7 @@ export const ELDRITCH_CONDITIONS: readonly Condition[] = [
     weights: { crowd: 1.8 },
     mods: { crowd: 2 },
     ways: {
-      through: { label: 'Go along the water', text: 'You may get a good view. You may get a wardrobe.' },
+      through: { label: 'Go along the water', text: 'You may get a view, or a wardrobe.' },
       round: { label: 'Keep away from the water', text: 'No wardrobes, and less to go wrong.' },
     },
     sites: [
@@ -239,7 +239,7 @@ export const ELDRITCH_CONDITIONS: readonly Condition[] = [
     weights: { conversation: 1.8 },
     mods: { conflict: 2 },
     ways: {
-      through: { label: 'Go past the librarians', text: 'They may wave you on. They may check your bag.' },
+      through: { label: 'Go past the librarians', text: 'They may wave you on, or check your bag.' },
       round: { label: 'Go round the librarians', text: 'No fines, and less to go wrong.' },
     },
     sites: [

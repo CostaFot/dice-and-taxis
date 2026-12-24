@@ -142,7 +142,7 @@ const list: readonly Encounter[] = [
     variants: [
       { when: 'aliens', setup: 'The sign says they started in 1987. There’s one man and one cone. They’re both hovering.' },
       { when: 'fantasy', setup: 'The sign says they started in 1342 and will finish “soon”. There’s one man and one cone.' },
-      { when: 'eldritch', setup: 'The sign says they started tomorrow and will finish “again”. There’s one man and one cone.' },
+      { when: 'eldritch', setup: 'The sign says that work started tomorrow, and will finish “again”. There’s one man and one cone.' },
     ],
     specials: [
       {
@@ -357,8 +357,8 @@ const list: readonly Encounter[] = [
         when: 'eldritch',
         setup: '{driver} knows a quicker way. The map doesn’t show it. The map’s folded its arms.',
         outcomes: {
-          disaster: { text: 'It’s so quick that you’re there yesterday. You’ve got to wait for today to turn up.', news: 'Taxi arrives yesterday, has to wait', minutes: 10 },
-          fine: { text: 'It’s exactly as long as the normal way, but on the inside.', news: 'Shortcut same length, on inside' },
+          disaster: { text: 'The quicker way’s so quick that you get there yesterday. You’ve got to wait for today to turn up.', news: 'Taxi arrives yesterday, has to wait', minutes: 10 },
+          fine: { text: 'The quicker way goes through the inside of the city. It’s exactly as long as the outside.', news: 'Shortcut same length, on inside' },
         },
       },
     ],
@@ -452,7 +452,7 @@ const list: readonly Encounter[] = [
       },
       {
         when: 'eldritch',
-        setup: 'At the lights a man opens your door, sits down next to you and says “Station, please.” He’s come up from the station. It’s where it always was.',
+        setup: 'At the lights a man gets in, sits down next to you and says “Station, please.” The station’s under the sea. He says that he’ll hold his breath.',
       },
     ],
     specials: [
