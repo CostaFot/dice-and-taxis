@@ -46,7 +46,7 @@ const list: readonly Encounter[] = [
       {
         when: 'fantasy',
         scene: 'lantern',
-        setup: 'There’s a blue lantern in the mirror, and somebody saying “nee-naw”. An officer walks over slowly, enjoying it.',
+        setup: 'A blue lantern in the mirror. Somebody’s saying “nee-naw”. An officer walks over, enjoying it.',
       },
     ],
     specials: [
