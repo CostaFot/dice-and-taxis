@@ -152,13 +152,13 @@ type Went = Pick<ActiveEncounter, 'good' | 'went' | 'outcome'> & { rolled: boole
 export function meterMove(run: Run, ride: Ride, { good, went, outcome, rolled }: Went): number | null {
   const meter = POWERS[ride.driver]?.meter;
   if (!meter || meter.owed) return null;
-  const { adds = {}, most } = meter;
+  const { adds = {}, most, undiced } = meter;
   const gauge = gaugeOf(run, ride) ?? 0;
   if (rolled && formsOf(run, ride).some(({ spends }) => spends)) return -gauge;
   // Strawbarry burns it, and so on. That's for the stop they've just had, so it goes by what they were in it.
   let by = (adds.stop ?? 0) + (outcome?.meter ?? 0) + formsOf(run, ride).reduce((sum, form) => sum + (form.meter ?? 0), 0);
+  if (rolled || undiced) by += (good ? adds.good : adds.bad) ?? 0;
   if (rolled) {
-    by += (good ? adds.good : adds.bad) ?? 0;
     if (went === 'brilliant' && good) by += adds.brilliant ?? 0;
     if (went === 'disaster' && !good) by += adds.disaster ?? 0;
   }

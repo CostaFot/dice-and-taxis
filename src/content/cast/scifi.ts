@@ -231,6 +231,8 @@ export const SCIFI: readonly Driver[] = [
       'Everyone seems to be going somewhere.',
       'The sunglasses serve a purpose. I would rather not discuss it.',
       'I do not dream. I still remember them.',
+      'I wonder what awaits us at the end.',
+      'I sometimes wonder what I was like before.',
     ],
     says: {
       default: [

@@ -710,13 +710,17 @@ look perfectly calm about it on the results.
 Costa's brother asked for them on 24 December 2026 (issue 17): Tattie Jackett, Misty Overcast, Lyra Limelight and Viola
 Tantrum. They drive taxis in every city like anybody else, and he settled which of them does what.
 
-- **A donation's a gauge.** Good rolls bring Tattie donations, and at 3 her next roll gets 3 added. Bad ones bring Misty
+- **A donation's a gauge.** Good rolls bring Tattie donations, and at 3 her next roll gets 3 added. Bad stops bring Misty
   hers, and at 2 her next roll gets 2 added and can't be a disaster. The good end uses up all of it, which no other
   gauge does (`Form.spends`). Neither of them has any buttons, because nobody can make Chat do anything. They keep what
   they've got until the end of the day.
 - **They start the day one short.** Tattie's mum sends the first two, and Chat sends Misty's first one early. They
   started with nothing in 0.22.0, and most rides were over before it came to anything: one in eight with Tattie, and one
-  in ten with Misty.
+  in ten with Misty. Now it's used on about half of them or more. That still leaves drivers with as many stars who get
+  you there on time more often than either of them.
+- **Misty's go by the stop and not by the dice** (`Meter.undiced`). Anybody careful takes the safe way out with her,
+  because she hasn't got many stars. That often goes badly and never had any dice in it, so nobody sent her anything.
+  Tattie's still go by the roll. People do roll with her.
 - **What Chat says comes from them.** There's never a message, a name or a number of viewers on the screen that could be
   taken for a real one.
 - **The singers sing after two good stops on a ride,** and then the count starts again. It's five seconds with no words

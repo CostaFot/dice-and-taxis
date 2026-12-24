@@ -167,6 +167,18 @@ describe('Hexa’s sulk', () => {
   });
 });
 
+describe('a stop without any dice in it', () => {
+  it('only moves the meters that say so', () => {
+    for (const undiced of [undefined, true] as const) {
+      give({ meter: { ...METER, adds: { good: 1, bad: 2, disaster: 1 }, undiced } });
+      const run = riding('steve');
+      const how = (good: boolean, rolled: boolean) => meterMove(run, rideOf(run), { good, went: 'fine', outcome: null, rolled });
+      expect([how(true, true), how(false, true)]).toEqual([1, 2]);
+      expect([how(true, false), how(false, false)]).toEqual(undiced ? [1, 2] : [0, 0]);
+    }
+  });
+});
+
 describe('a move', () => {
   it('says what it costs, and costs that', () => {
     move('roast', { price: 5, minutes: 2, meter: 3, bill: { money: 10, label: 'Gravy' } });

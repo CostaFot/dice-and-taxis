@@ -265,14 +265,15 @@ function exactly(id: FormId): string {
 }
 
 /** What moves the meter by itself. */
-function movesByItself({ adds = {} }: Meter): string {
+function movesByItself({ adds = {}, undiced }: Meter): string {
   const { good = 0, brilliant = 0, bad = 0, disaster = 0, stop = 0 } = adds;
   const more = stop ? ' more' : '';
+  const what = undiced ? 'a stop' : 'a roll';
   const says = [
     stop && `${signed(stop)} at every stop`,
-    good && `${signed(good)} when a roll goes well`,
+    good && `${signed(good)} when ${what} goes well`,
     brilliant && `${signed(good + brilliant)} when it goes brilliantly`,
-    bad && `${signed(bad)}${more} when ${good ? 'it' : 'a roll'} goes badly`,
+    bad && `${signed(bad)}${more} when ${good ? 'it' : what} goes badly`,
     disaster && `${signed(bad + disaster)}${more} for a disaster`,
   ].filter(Boolean);
   return says.length > 0 ? `${says.join(', ')}.` : '';
