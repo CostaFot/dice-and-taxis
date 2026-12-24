@@ -10,6 +10,7 @@ import { TRAITS } from '../content/traits.ts';
 import { CHANCES } from '../content/words.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
+import { isUnusual } from '../game/chase.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { likely } from '../game/likely.ts';
 import { timeLeft } from '../game/time.ts';
@@ -159,7 +160,7 @@ export const Speech = ({ className = '', ...spoken }: SpokenProps & { className?
 
 /** Reminders on the map of what's going on. Tapping one says what it does, for anyone who's forgotten. */
 export function Conditions({ run, children }: { run: Run; children?: ReactNode }) {
-  if (run.conditions.length === 0 && !run.debts?.length) return null;
+  if (run.conditions.length === 0 && !run.debts?.length && !isUnusual(run)) return null;
   const way = run.journey.ways[run.journey.way];
   return (
     <ul className="badges" aria-label="Going on in the city">

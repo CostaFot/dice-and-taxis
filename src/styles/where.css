@@ -70,3 +70,19 @@
   border: 3px solid var(--outline);
   border-radius: 8px;
 }
+
+/* Somebody might be there. It's over the sky, where there's nothing on the map to read. */
+.where-unusual {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 5px;
+  border: 2px solid var(--outline);
+  border-radius: var(--round);
+  background: var(--flame-deep);
+  color: #fff;
+  font: italic 800 16px/1.1 var(--display);
+}

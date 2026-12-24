@@ -23,13 +23,21 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.21.0',
+    version: '0.22.0',
     date: '2026-12-24',
     changes: [
       { says: 'Two new drivers stream their rides. Tattie Jackett’s pleased to see you. Misty Overcast thinks that it’ll rain.', ticket: 'COS-586', issue: 17 },
       { says: 'The people watching send donations: to Tattie when it goes well, and to Misty when it doesn’t. Enough of them help the next roll.', ticket: 'COS-586', issue: 17 },
       { says: 'Two more sing. Lyra Limelight and Viola Tantrum do a bit of a song after two good stops, and now and then it’s a duet.', ticket: 'COS-587', issue: 17 },
       { says: 'The edge of the screen glows while they sing. To turn it off, tap the button next to the one for the music.', ticket: 'COS-588', issue: 17 },
+    ],
+  },
+  {
+    version: '0.21.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Some days, one city on “Which city?” is marked “Unusual activity detected”. It may be nothing.', ticket: 'COS-606', issue: 31 },
+      { says: 'Inspector Yesterday only works in one city at a time now. You can go to a different one.', ticket: 'COS-606', issue: 31 },
     ],
   },
   {
