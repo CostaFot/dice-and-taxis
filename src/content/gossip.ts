@@ -265,7 +265,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'voss-burst', category: 'shared_history', segments: say`${'burst'} said it was his aura. It was wind. I billed for aura.` },
   ]),
 
-  // Keith thinks well of everybody. Marge was there.
+  // Keith thinks well of everybody. Marge was there. Anybody who comes between them finds out there's only one side.
   ...by('dunmores', [
     { id: 'dunmores-doris', category: 'opinion', segments: say`“${'doris'} let us out.” “There were sirens.” “Lovely manners.”` },
     { id: 'dunmores-kev', category: 'rivalry', segments: say`“${'kev'} went through us.” “Past us.” “I know what I said, Marge.”` },
@@ -289,6 +289,16 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'dunmores-momentum', category: 'rumour', segments: say`“${'momentum'} asked the way.” “She asked a wall, Keith.”` },
     { id: 'dunmores-chronos', category: 'rumour', segments: say`“${'chronos'} says we’ll get there.” “Ask her WHEN, Keith.”` },
     { id: 'dunmores-pouncealot', category: 'opinion', segments: say`“${'pouncealot'} bowed to me.” “He bowed to the gate, Marge.”` },
+    { id: 'dunmores-stavros', category: 'shared_history', segments: say`“${'stavros'} came to our wedding.” “He was waiting, Keith.” “With cake.”` },
+    { id: 'dunmores-priya', category: 'opinion', segments: say`“${'priya'}’s waiting for our interval.” “There isn’t one, Keith.”` },
+    { id: 'dunmores-altitude', category: 'opinion', segments: say`“${'altitude'} says we’re circling.” “We like it here, Keith.”` },
+    { id: 'dunmores-teddy', category: 'shared_history', segments: say`“${'teddy'} gave us a blanket.” “It’s to share, Keith.” “I’ve got a corner.”` },
+    { id: 'dunmores-roxie', category: 'shared_history', segments: say`“${'roxie'} made us say sorry.” “We both said it.” “I said it first.”` },
+    { id: 'dunmores-examiner', category: 'reputation', segments: say`“${'examiner'} failed us.” “Both of us.” “It was nice to do it together.”` },
+    { id: 'dunmores-influencer', category: 'shared_history', segments: say`“${'influencer'} said act natural.” “So we did.” “He switched it off.”` },
+    { id: 'dunmores-mortimer', category: 'personal_revelation', segments: say`“${'mortimer'} does a double. I’m on the left.” “It’s right, Keith.”` },
+    { id: 'dunmores-hexa', category: 'rumour', segments: say`“${'hexa'} says we’ve one soul between us.” “It’s mine, Keith.”` },
+    { id: 'dunmores-hester', category: 'shared_history', segments: say`“${'hester'} gave us a quiet charm.” “I’ve got it.” “I’ve got it, Marge.”` },
   ]),
 
   // Would like to be liked, and keeps a record. Doris is at the top of it. Kev isn't on it, because of the leaf.
@@ -438,6 +448,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'teddy-alex', category: 'shared_history', segments: say`${'alex'} drove past three times, so I kept waving. It’s only polite.` },
     { id: 'teddy-alex-thanks', category: 'personal_revelation', segments: say`${'alex'} said ‘thanks’. I rang my husband.` },
     { id: 'teddy-madoria', category: 'opinion', segments: say`${'madoria'} won’t wish for tea. I just make it.` },
+    { id: 'teddy-dunmores', category: 'respect', segments: say`${full('dunmores')} had one biscuit left. ‘You.’ ‘No, YOU.’ Ever so loud.` },
   ]),
 
   // Treats them all like somebody's kids, which most of them need.

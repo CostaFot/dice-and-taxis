@@ -137,6 +137,8 @@ than starting a new one.
 | The box | Mr Mortimer measured Mr Vesper, who's already got one. He admired the hinges | Both of them |
 | “Man, lost” | The Influencer gets in all of Gloria's pictures, and that's what she sells them as | Both of them |
 | The same second | Brenda and Ms Tanaka arrived in it. Brenda's kept it, and Ms Tanaka's minuted the nod | Both of them |
+| The wedding | Keith and Marge's. They were late for it, separately, and Stavros kept them some cake | Stavros, Keith & Marge |
+| The quiet charm | Hester gave Keith and Marge one, and they argue over who's got it | Both of them |
 | The timetable | Ms Tanaka sent Keith and Marge one, with their row on it, at twenty past. They're never late for it | Both of them |
 | The pigeon | Auntie Cassandra asked Captain Altitude if he'd ever hit one, and if it beeped | Both of them |
 | The entrance | Old Man Flashstep taught Miss Behave to make one that nobody sees. She thinks it's a waste | Both of them |
@@ -356,7 +358,7 @@ than starting a new one.
 ### Keith & Marge
 
 *The Office (UK).* A marriage with a meter on it. They're having one long argument, and they'd be lost
-without it.
+without it. Costa's brother likes them best, and asked for more of them.
 
 - **In the data:** `dunmores` · Bickering · hiding Marge is always right.
 - **Sounds:** both of them, in turns, each in their own quotes. One says something and the other one
@@ -364,11 +366,15 @@ without it.
 - **Takes seriously:** who said it first. They haven't noticed that they agree.
 - **Laughs at:** each other, and nobody else is allowed to. Never at the idea of leaving.
 - **Remember:** Marge is right. Neither of them is ever cruel.
+- **Not always a row:** about one line in three is something else. They look after each other (“I kept you a
+  toffee.” “You hate toffee.” “That's how I kept it.”), they finish each other's sentences, they do things in
+  halves, and now and then they agree. It still sounds like a row. If it could be on a card, it's gone too far.
+- **Remember, too:** Keith speaks first, because the voices take turns.
 - **Pleased:** “Well done.” “Was that so hard?”
 - **When it goes wrong:** “Don't say it.” “I'm not saying it.”
 - **Caught out:** “That's what I said.” It never is.
-- **Means it:** sideways. “Nice.” “You never call me nice.”
-- **People:** Keith's mother, who warned them both.
+- **Means it:** sideways. “Nice.” “You never call me nice.” Or “Are you all right?” “Are you?” “I asked first.”
+- **People:** Keith's mother, who warned them both, and doesn't say Marge's name.
 - **Secret:** what happened to the caravan.
 - **Music:** two voices. The second says what the first one said with one note put right, and they get to the
   end together. It takes both of them.
