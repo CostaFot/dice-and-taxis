@@ -13,6 +13,7 @@ import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
 import { Opens } from './Dossier.tsx';
 import { mins, money } from './format.ts';
+import { Pursuit } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Conditions, Sheet, Speech, Stars, Toast, TopBar, Traits } from './parts.tsx';
 import { DebtBadges, Gauge, MoveChoices, MoveRow } from './Power.tsx';
@@ -49,6 +50,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
         <Conditions run={run}>
           <DebtBadges run={run} />
         </Conditions>
+        <Pursuit run={run} id={ride.driver} />
         <p className="going">
           <Icon name="pin" size={15} /> {ride.asking ? 'Not on the way to you yet' : waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
         </p>

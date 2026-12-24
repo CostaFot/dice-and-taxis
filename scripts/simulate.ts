@@ -1,9 +1,10 @@
 import { OPEN } from '../src/content/cities.ts';
 import { CONDITIONS } from '../src/content/conditions.ts';
+import { INSPECTOR } from '../src/content/inspector.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
-import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
+import { bank, chaseFor, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
-import { JOURNEYS } from '../src/game/tuning.ts';
+import { CHASE, JOURNEYS } from '../src/game/tuning.ts';
 import type { Run } from '../src/game/types.ts';
 import { play, STYLES, type Style, type Trace } from './bot.ts';
 
@@ -25,7 +26,9 @@ function report(label: string, save: Save, style: Style) {
   const runs: Run[] = [];
   const traces: Trace[] = [];
   for (let seed = 1; seed <= DAYS; seed++) {
-    const run = startRun({ seed: seed * 7907, city: CITY, loadout: loadoutFor(save), known: save.known });
+    // The inspector's about as often as he would be for one person playing every day.
+    const chase = seed % CHASE.every[0] === 0 ? { chase: { again: seed % 2 === 0 } } : {};
+    const run = startRun({ seed: seed * 7907, city: CITY, loadout: loadoutFor(save), known: save.known, ...chase });
     traces.push(play(run, style));
     runs.push(run);
   }
@@ -75,6 +78,11 @@ const tally = (key: 'encounters' | 'bands') => {
 console.log('\ndice:', tally('bands'));
 console.log('encounters:', tally('encounters'));
 
+const chased = runs.filter((run) => run.chase);
+const [away = [], caught = []] = (['away', 'caught'] as const).map((how) => chased.filter((run) => run.chase?.ended === how));
+const visits = caught.flatMap((run) => run.results.flatMap(({ highlights }) => highlights.filter(({ encounter }) => encounter?.id === INSPECTOR.id)));
+console.log(`the inspector: on ${percent(chased.length / runs.length).trim()} of days, lost on ${percent(away.length / chased.length).trim()} of those and caught them on ${percent(caught.length / chased.length).trim()}, which went well ${percent(mean(visits.map(({ good }) => (good ? 1 : 0)))).trim()} of the time, for ƒ${mean(visits.map(({ money }) => money)).toFixed(0)} and ${mean(visits.map(({ minutes }) => minutes)).toFixed(1)} minutes`);
+
 /** How long it takes to get good, for somebody who plays the same way every time. */
 const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   let save = newSave();
@@ -83,7 +91,7 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   const repeats: number[] = [];
   for (let day = 1; day <= 20; day++) {
     const { known, met, heard } = save;
-    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1 });
+    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1, ...chaseFor(save) });
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
     save = bank(save, run);

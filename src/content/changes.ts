@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.3.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'An inspector would like a word about your permit. He’s different in each city, and a fast taxi might lose him.', ticket: 'COS-571', issue: 6 },
+      { says: 'The home screen has a place for villains. It’s empty until you’ve met one.', ticket: 'COS-571', issue: 6 },
+      { says: 'Three new perks, for anybody he’s already met.', ticket: 'COS-571', issue: 6 },
+    ],
+  },
+  {
     version: '0.2.5',
     date: '2026-12-24',
     changes: [

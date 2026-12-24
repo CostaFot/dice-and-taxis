@@ -1,6 +1,7 @@
 import type { About, Press, Title } from '../../game/edition.ts';
 import { FANTASY_CAST, FANTASY_EXCUSES } from './cast/fantasy.ts';
 import { FANTASY_LOCAL } from './local/fantasy.ts';
+import { FANTASY_INSPECTIONS } from './inspector.ts';
 
 /** Marnie went to see for herself, and came back with a different question. */
 const BENT_QUILL: Title = {
@@ -457,4 +458,4 @@ const ABOUT: About = {
   },
 };
 
-export const FANTASY: Press = { city: 'Fantasy City', titles: [BENT_QUILL, ROYAL_CHRONICLE], covers: { ...FANTASY_EXCUSES, ...FANTASY_LOCAL }, about: { ...ABOUT, ...FANTASY_CAST } };
+export const FANTASY: Press = { city: 'Fantasy City', titles: [BENT_QUILL, ROYAL_CHRONICLE], covers: { ...FANTASY_EXCUSES, ...FANTASY_LOCAL, ...FANTASY_INSPECTIONS }, about: { ...ABOUT, ...FANTASY_CAST } };

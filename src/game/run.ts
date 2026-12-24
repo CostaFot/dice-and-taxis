@@ -6,6 +6,7 @@ import { driver } from '../content/drivers.ts';
 import { ENCOUNTERS } from '../content/encounters.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
+import { journeyFor } from './chase.ts';
 import { type City, cityOf, cityWith, findRoute, nodeAt, routeLength, spotOn, stretches } from './city.ts';
 import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
@@ -311,11 +312,13 @@ export interface StartOptions {
   shown?: Run['market']['recent'];
   /** The very first day starts quietly. */
   firstDay?: boolean;
+  /** On a day the inspector's due. `again` is whether they've met, and `on` forces him onto a journey, counting from 0. */
+  chase?: { again: boolean; on?: number };
   /** Forces conditions for the whole day, for testing. */
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], firstDay = false, conditions }: StartOptions): Run {
+export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], firstDay = false, chase, conditions }: StartOptions): Run {
   const run: Run = {
     version: 2,
     city,
@@ -358,6 +361,7 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
     notice: null,
     ending: null,
   };
+  if (chase) run.chase = { on: chase.on ?? journeyFor(seed), again: chase.again };
   beginJourney(run, cityOf(city).near(...cityOf(city).plan.home), HOME, firstDay || conditions !== undefined);
   return run;
 }

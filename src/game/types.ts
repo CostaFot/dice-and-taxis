@@ -438,8 +438,8 @@ export type TraitId =
   | 'unexplainedPotential';
 
 /** What can be true when the dice go, for anyone who drives differently because of it. */
-/** `happening` is anything going on around the car, and `event` is when that's what they've run into. */
-export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'event' | 'night';
+/** `happening` is anything going on around the car, `event` is when that's what they've run into, and `chased` is when it's the inspector. */
+export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'event' | 'night' | 'chased';
 
 /**
  * What a trait does. What a driver has turned into, a deal they've struck and a debt they've left
@@ -890,7 +890,10 @@ export type SceneId =
   | 'personality'
   | 'loading'
   | 'wall'
-  | 'crossing';
+  | 'crossing'
+  | 'inspectorCabinet'
+  | 'inspectorOffice'
+  | 'inspectorDragon';
 
 /** The same encounter, told differently because of what's going on in the city, or which city it is. */
 export interface Variant {
@@ -927,6 +930,8 @@ export interface Encounter {
   not?: readonly DriverId[];
   /** Happens before anything else when the player owes this driver from an earlier journey, and settles it. */
   settles?: DriverId;
+  /** Never happens by chance: it's whoever's been following the car, once he's caught up. See `chase.ts`. */
+  chases?: true;
   /** How common it is. 1 when left out. */
   weight?: number;
 }
@@ -978,7 +983,10 @@ export type PerkId =
   | 'godfather'
   | 'earlyBird'
   | 'letter'
-  | 'interest';
+  | 'interest'
+  | 'unofficialPen'
+  | 'filingDevice'
+  | 'rubberStamp';
 
 export interface Perk {
   id: PerkId;
@@ -988,6 +996,8 @@ export interface Perk {
   ranks: number;
   /** Not offered before this loyalty level. */
   fromLevel: number;
+  /** Nor before the player's seen the inspector in this city, because it's no use to anybody else. */
+  after?: CityId;
   unlocks?: AbilityId;
   /** For one that's at work on every ride, what each rank makes the player. */
   titles?: readonly Title[];
@@ -1250,6 +1260,8 @@ export interface Ride {
   bills?: Due[];
   /** They won't set off until they've had an answer. */
   asking?: boolean;
+  /** Which of the stops is where the inspector gets to them, while he's behind this car. */
+  catches?: number;
 }
 
 /** What a line on the receipt is for, which is also the order they're printed in. */
@@ -1325,6 +1337,16 @@ export type Phase =
   | 'results'
   | 'over';
 
+/** Inspector Yesterday, on a day that's got him in it. */
+export interface Chase {
+  /** The journey he turns up on. */
+  on: number;
+  /** Whether he's met the player before today, wherever it was. */
+  again: boolean;
+  /** How it ended, once it has. If the journey's over first, he never caught sight of them. */
+  ended?: 'away' | 'caught';
+}
+
 export interface Run {
   /** 1 was from before everything went in fives, when a florin bought twice as much. */
   version: 2;
@@ -1369,6 +1391,8 @@ export interface Run {
   debts?: Debt[];
   /** Where today's meters were left. */
   gauges?: Partial<Record<DriverId, number>>;
+  /** Only on the rare day that somebody's after them. */
+  chase?: Chase;
 }
 
 export type Action =

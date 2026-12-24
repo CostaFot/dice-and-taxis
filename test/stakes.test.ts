@@ -275,14 +275,15 @@ describe('a gamble', () => {
   });
 
   it('is never up against one that’s better whatever happens', () => {
-    for (const { id, outcomes, choices = [] } of ENCOUNTERS) {
+    for (const { id, outcomes, chases, choices = [] } of ENCOUNTERS) {
       const [a, b] = choices;
       if (!a || !b || a.certain || b.certain) continue;
       const up = [a, b].map((option) => ({ mod: option.mod ?? 0, price: badness({ minutes: option.minutes ?? 0, money: -(option.cost ?? 0) }) }));
       const [first, second] = up as [(typeof up)[0], (typeof up)[0]];
       if (second.mod !== first.mod) {
-        // Better dice are paid for, at a bit more than a minute and a half for each one added.
-        expect(second.price - first.price, id).toBeCloseTo((second.mod - first.mod) * (5 / 3), 0);
+        // Better dice are paid for, at a bit more than a minute and a half for each one added. There's a lot more
+        // riding on the inspector's: a quarter of an hour or a good day's pay, so each is worth over twice that.
+        expect(second.price - first.price, id).toBeCloseTo((second.mod - first.mod) * (chases ? 15 / 4 : 5 / 3), 0);
         continue;
       }
       const gaps = (Object.keys(outcomes) as Band[]).map((band) => badness((a.outcomes ?? outcomes)[band]) - badness((b.outcomes ?? outcomes)[band]));

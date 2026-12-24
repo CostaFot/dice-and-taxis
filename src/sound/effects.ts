@@ -1,4 +1,5 @@
 import { brass, chip, cymbal, flute, harp, kazoo, keys, kick, musicBox, pitch, playLine, snare, strings, timpani, tom, tuba } from './band.ts';
+import { pursued } from './inspector.ts';
 import { about, crunch, hiss, judder, knocks, level, mouth, type Points, type Sound, struck, through, tone, up, volume } from './kit.ts';
 import { applause, bubbles, clang, coins, crowd, ding, door, engine, glass, hoot, hubcap, raspberry, settling, shutter, skid, thud } from './props.ts';
 
@@ -501,7 +502,7 @@ export const EFFECTS = {
   tap, pip, photo, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, engineStart, cardoor, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, gulp,
   rattle, drumroll, clack, good, bad,
   airhorn, tada, heavens, rimshot, polite, deskBell, slide, boing, whoopee, trombone, pipe, boom, crash,
-  stamp, star, level: level_, levelUp, power, fanfare, flatFanfare, funeral, crickets, cough, broken,
+  stamp, star, level: level_, levelUp, power, fanfare, flatFanfare, funeral, crickets, cough, broken, pursued,
 } satisfies Record<string, Sound>;
 
 export type EffectId = keyof typeof EFFECTS;

@@ -11,20 +11,22 @@ import { between, chance, pick, pickWeighted } from './rng.ts';
 import { cityFor, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
 import { conditionsAt, streetsNow } from './trouble.ts';
 import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
-import type { AbilityId, DistrictId, Driver, DriverId, NodeId, Offer, Run, Trait } from './types.ts';
+import type { AbilityId, DistrictId, Driver, DriverId, Effects, NodeId, Offer, Run, Trait } from './types.ts';
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
 /** Every trait a driver has, whether or not anybody's found out about it. The rules always know. */
 export const traitsOf = (d: Driver): Trait[] => traitIdsOf(d).map((id) => TRAITS[id]);
 
-/** Minutes this driver takes over a route, if nothing happens on it. */
-function minutesWith(run: Run, id: DriverId, route: readonly NodeId[]): number {
-  const work = [...traitsOf(driver(id)), ...formsAtFirst(run, id)];
+/** Minutes a route takes with all of this at work, if nothing happens on it. */
+export function minutesBy(run: Run, work: readonly Effects[], route: readonly NodeId[]): number {
   const pace = (district: DistrictId) => work.reduce((all, source) => all * (forDistrict(source.pace, district) ?? 1), 1);
   const most = work.some(({ unbothered }) => unbothered) ? 1 : Infinity;
   return minutesFor(route, run.conditions, pace, most) * work.reduce((all, { drive }) => all * (drive ?? 1), 1);
 }
+
+/** Minutes this driver takes over a route, if nothing happens on it. */
+const minutesWith = (run: Run, id: DriverId, route: readonly NodeId[]): number => minutesBy(run, [...traitsOf(driver(id)), ...formsAtFirst(run, id)], route);
 
 const wanderOf = (id: DriverId): readonly [number, number] => traitsOf(driver(id)).find(({ wander }) => wander)?.wander ?? [1, 1];
 

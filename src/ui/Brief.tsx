@@ -9,6 +9,7 @@ import { timeLeft } from '../game/time.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Journey, Run } from '../game/types.ts';
 import { money, time } from './format.ts';
+import { Warning } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Choice, ConditionCard, Sheet, Tip, Toast, TopBar } from './parts.tsx';
 import { Debts } from './Power.tsx';
@@ -94,6 +95,7 @@ export function Brief({ run, first }: { run: Run; first: boolean }) {
               {item.since === run.index && CONDITIONS[item.id].rarity !== 'common' && <Burst of="strange" wait={0.3} once={`${run.seed} ${item.id}`} />}
             </ConditionCard>
           ))}
+          <Warning run={run} />
           <Debts run={run} />
           {first && <Tip>You only get paid for being on time. Miss two appointments and the day’s over.</Tip>}
           {journey.surgeReason && (

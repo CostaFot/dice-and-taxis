@@ -134,6 +134,31 @@ const list: Perk[] = [
     ranks: 1,
     fromLevel: 3,
   },
+  // One from each city he's been met in, and that's all there is for him.
+  {
+    id: 'unofficialPen',
+    name: 'Officially Unofficial Pen',
+    ranks: 1,
+    fromLevel: 1,
+    after: 'normal',
+    titles: [{ name: 'Officially Unofficial Pen', blurb: 'Adds 1 to rolls against Inspector Yesterday. It only writes in the margin.', when: { chased: 1 } }],
+  },
+  {
+    id: 'filingDevice',
+    name: 'Temporal Filing Device',
+    ranks: 1,
+    fromLevel: 1,
+    after: 'future',
+    titles: [{ name: 'Temporal Filing Device', blurb: 'Adds 1 to rolls against Inspector Yesterday. It finds things before you’ve lost them.', when: { chased: 1 } }],
+  },
+  {
+    id: 'rubberStamp',
+    name: 'Enchanted Rubber Stamp',
+    ranks: 1,
+    fromLevel: 1,
+    after: 'fantasy',
+    titles: [{ name: 'Enchanted Rubber Stamp', blurb: 'Adds 1 to rolls against Inspector Yesterday. It says “yes”, out loud.', when: { chased: 1 } }],
+  },
   {
     id: 'excuse',
     name: 'A really good excuse',
@@ -144,9 +169,10 @@ const list: Perk[] = [
 ];
 
 /** What somebody with this much of a perk is called, if it goes to their head, and what it does for them. */
-export function perkAt({ blurb = '', titles }: Perk, rank: number): { title: string | null; blurb: string } {
+export function perkAt({ name, blurb = '', titles }: Perk, rank: number): { title: string | null; blurb: string } {
   const title = titles?.[rank - 1];
-  return title ? { title: title.name, blurb: title.blurb } : { title: null, blurb };
+  // Some of them are only a thing you've got, and it's called what it's called.
+  return title ? { title: title.name === name ? null : title.name, blurb: title.blurb } : { title: null, blurb };
 }
 
 export const PERKS = Object.fromEntries(list.map((perk) => [perk.id, perk])) as Record<PerkId, Perk>;

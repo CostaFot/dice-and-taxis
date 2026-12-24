@@ -37,7 +37,8 @@ has the commands. Follow-ups become issues there before the session ends.
 For looking at rare things while developing:
 
 - `/?stage=future` starts days in that city without asking, `/?city=aliens,rain` with those conditions,
-  and `/?seed=7` repeats a day. They apply when a day starts, so finish or forget the current one first.
+  and `/?seed=7` repeats a day. `/?chase=1` sends the inspector after the first journey, and `&again` is for
+  somebody he's met. They apply when a day starts, so finish or forget the current one first.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
@@ -100,6 +101,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     Both change the run they're given.
   - `run.ts` is the day and its journeys, `booking.ts` the drivers on offer, `ride.ts` the drive
     and its encounters, `progress.ts` what's kept between days.
+  - `chase.ts` is when the inspector turns up and whether you lose him. Once he's caught up he's an
+    encounter like any other, so the rest of him is in `src/content/inspector.ts`.
   - `city.ts` is the three cities and the way from one place to another in them. `streets.ts` turns
     a list of named streets into junctions and roads. `trouble.ts` is what an event has done to them:
     what's shut, what's slow and what's near enough to notice. Junctions have numbers, and each city
@@ -260,6 +263,9 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   voice, which is at the top of its file. No new facts and no amounts.
 - **A city's papers:** a file in `papers/`, two ids in `TitleId`, two journalists, two mastheads, and what
   each of them looks like in `edition.css`.
+- **A city** needs its own inspector: an entry in `INSPECTOR` and one in `AGAIN` (`inspector.ts`), a variant of his
+  encounter, a scene, him from above in `src/art/inspector.tsx`, a perk with `after`, and a few lines in
+  `papers/inspector.ts`. `ONLY=inspector npm run screens` looks at every screen he's on.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
   encounter that `needs` it, a headline in `news`, a sound in `NEWS_SOUNDS`, and something to see on
   the map, in `OUTSIDE` (`outside.ts`). Give it an upside. Look at the map with the whole city in view

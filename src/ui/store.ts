@@ -7,7 +7,7 @@ import { encounter } from '../content/encounters.ts';
 import { drivable } from '../game/city.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
-import { bank, loadoutFor, newSave, type Save, takePerk, tripsIn } from '../game/progress.ts';
+import { bank, chaseFor, loadoutFor, newSave, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
 import { STEP } from '../game/tuning.ts';
 import type { Action, CityId, ConditionId, DriverId, PerkId, Run, You } from '../game/types.ts';
@@ -134,13 +134,14 @@ function update(change: (run: Run) => void): void {
   if (run.phase !== phase) keep();
 }
 
-/** `?stage=future` picks the city, `?city=aliens,rain` forces conditions and `?seed=7` repeats a day. For looking at rare things. */
-function asked(): { seed?: number; city?: CityId; conditions?: ConditionId[] } {
+/** `?stage=future` picks the city, `?city=aliens,rain` forces conditions, `?chase=1` sends the inspector after the first journey (`&again` if you've met) and `?seed=7` repeats a day. For looking at rare things. */
+function asked(): { seed?: number; city?: CityId; conditions?: ConditionId[]; chase?: { again: boolean; on: number } } {
   const query = new URLSearchParams(location.search);
   const seed = Number(query.get('seed'));
+  const chase = Number(query.get('chase'));
   const conditions = (query.get('city') ?? '').split(',').filter((id): id is ConditionId => id in CONDITIONS);
   const city = OPEN.find((id) => id === query.get('stage')) ?? conditions.map((id) => CONDITIONS[id].city)[0];
-  return { ...(seed ? { seed } : {}), ...(city ? { city } : {}), ...(conditions.length > 0 ? { conditions } : {}) };
+  return { ...(seed ? { seed } : {}), ...(city ? { city } : {}), ...(conditions.length > 0 ? { conditions } : {}), ...(chase ? { chase: { again: query.has('again'), on: chase - 1 } } : {}) };
 }
 
 export const game = {
@@ -161,6 +162,7 @@ export const game = {
       trips: tripsIn(save),
       shown: save.shown,
       firstDay: save.days === 0,
+      ...chaseFor(save),
       city,
       ...asked(),
     });

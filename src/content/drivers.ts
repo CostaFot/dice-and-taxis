@@ -297,6 +297,7 @@ export const DRIVERS: readonly Driver[] = [
     saysAt: {
       'speed-camera': 'That’ll go straight to my desk. To a desk. Somewhere.',
       'third-person': 'It called me Detective. It must do that to everybody.',
+      inspector: 'I’ve never seen him before. He takes two sugars.',
     },
     good: ['Good result for the taxi community.', 'As you were.'],
     bad: ['I’ll need you to forget that.', 'That’s coming out of the budget. My budget. At home.'],
@@ -710,7 +711,7 @@ export const DRIVERS: readonly Driver[] = [
       opportunity: 'There’ll be a catch. I’ve delivered a few.',
       mechanical: 'Give me a second. Give the knee two.',
     },
-    saysAt: { briefcase: 'Is it sealed? Then I haven’t seen it.' },
+    saysAt: { briefcase: 'Is it sealed? Then I haven’t seen it.', inspector: 'Paperwork. You’re a parcel. Act signed for.' },
     good: ['Still sealed. Good.', 'I’ll allow it. The knee’s very pleased.'],
     bad: ['That was the knee. I’ll have a word with it.', 'One corner’s a bit squashed. It happens.'],
     cancelReason: 'You’d already been signed for',

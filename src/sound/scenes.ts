@@ -3,6 +3,7 @@ import { clap, harp, kazoo, kick, organ, pitch, pizzicato, playLine, snare, tuba
 import { about, crunch, hiss, judder, type Kit, knocks, mouth, type Points, type Sound, struck, through, tone, up, volume, type Wave } from './kit.ts';
 import { FANTASY_SOUNDS } from './fantasy.ts';
 import { FUTURE_SOUNDS } from './future.ts';
+import { INSPECTOR_SOUNDS } from './inspector.ts';
 import { NORMAL_SOUNDS } from './normal.ts';
 import { bell, bubbles, clang, coins, crowd, door, engine, hoot, shutter, siren, skid, slurp, splash, thud, whoosh } from './props.ts';
 
@@ -420,4 +421,5 @@ export const SCENE_SOUNDS: Partial<Record<SceneId, Sound>> = {
   ...NORMAL_SOUNDS,
   ...FUTURE_SOUNDS,
   ...FANTASY_SOUNDS,
+  ...INSPECTOR_SOUNDS,
 };
