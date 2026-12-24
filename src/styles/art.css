@@ -80,6 +80,17 @@
   }
 }
 
+/* It isn't in as much of a hurry. It's got further to go. */
+.rain-up {
+  animation: rain-up 0.8s linear infinite;
+}
+
+@keyframes rain-up {
+  to {
+    transform: translateY(-200px);
+  }
+}
+
 .flutter {
   animation: flutter 5s linear infinite;
 }

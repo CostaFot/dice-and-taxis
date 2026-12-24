@@ -285,7 +285,7 @@ export const ELDRITCH_SCENES = {
             <Lines x={-10} y={-7} w={20} n={4} gap={5} />
             <path d="M-15 23l5-4 5 4 5-4 5 4 5-4 5 4" strokeWidth={2} fill="#FFF" />
           </Paper>
-          <Words x={171} y={68} size={9} fill="var(--flame-deep)" lines={['RECEIPT']} />
+          <Words x={171} y={68} size={7.5} fill="var(--flame-deep)" lines={['RECEIPT']} />
         </g>
       </g>
     ),

@@ -45,6 +45,8 @@ interface Sky {
   /** What comes down on the car, and the colour of it if it's rain. */
   falls?: ReactNode;
   drops?: string;
+  /** It's going back. */
+  rises?: boolean;
 }
 
 /** What the weather does to the view. */
@@ -183,15 +185,73 @@ const SKY: Partial<Record<ConditionId, Sky>> = {
       </g>
     ),
   },
+  visitingFog: {
+    far: ['#EAF1E6', 0.6],
+    near: ['#EAF1E6', 0.18],
+    // Some of it's on its way to a meeting.
+    up: (
+      <g className="hover">
+        {[[70, 74, 0.8], [182, 62, 0.62]].map(([x = 0, y = 0, s = 1]) => (
+          <At key={x} x={x} y={y} s={s}>
+            <Puff width={2.8} fill="#E6EEE6" dots={[[-26, 8, 13], [-8, 0, 17], [14, 2, 16], [30, 10, 11], [2, 12, 16]]} />
+            <Ink width={2.6}>
+              <path d="M-9-14c0-17 24-17 24 0z" fill="#22355C" />
+              <path d="M-17-14h40" strokeWidth={5} />
+              <path d="M-3 1v.1M10 1v.1" strokeWidth={5} />
+            </Ink>
+          </At>
+        ))}
+      </g>
+    ),
+  },
+  secondMoon: {
+    up: (
+      <g className="hover">
+        <circle className="glow" cx={78} cy={44} r={48} fill="#FFE98A" opacity={0.4} />
+        <Ink width={2.8}>
+          <circle cx={78} cy={44} r={32} fill="#FFF6D4" />
+          <path d="M66 42v.1M88 42v.1" strokeWidth={7} />
+          <path d="M70 54q8 7 16 0" />
+        </Ink>
+      </g>
+    ),
+    near: ['#FFE98A', 0.09],
+  },
+  risingRain: { far: ['#2F6C88', 0.38], drops: '#D6F6FF', rises: true },
+  starsRight: {
+    far: ['#1B1650', 0.46],
+    up: (
+      <>
+        <path d="M22 78l26-34 34 12 30-30 40 22 30-26" fill="none" stroke="#FFE98A" strokeWidth={2} strokeDasharray="3 6" strokeLinecap="round" opacity={0.8} />
+        <g fill="#FFE98A" stroke={INK} strokeWidth={1.8} strokeLinejoin="round">
+          {[[22, 78], [48, 44], [82, 56], [112, 26], [152, 48], [182, 22]].map(([x = 0, y = 0]) => (
+            <path key={x} className="twinkle" d={`M${x} ${y - 9}l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z`} />
+          ))}
+        </g>
+      </>
+    ),
+  },
+  greenSun: {
+    up: (
+      <>
+        <g className="glow" stroke="#B4FF3F" strokeWidth={6} strokeLinecap="round">
+          <path d="M100-4V-14M58 14l-9-9M142 14l9-9M52 50H38M148 50h14M66 82l-9 9M134 82l9 9" />
+        </g>
+        <circle cx={100} cy={48} r={34} fill="#A9F548" stroke={INK} strokeWidth={2.8} />
+      </>
+    ),
+    near: ['#9BE82F', 0.16],
+  },
 };
 
 const veil = ([color, opacity]: Veil) => <rect x={-60} y={-60} width={480} height={320} fill={color} opacity={opacity} />;
 
-const Rain = ({ color }: { color: string }) => (
-  <g className="rain" stroke={color} strokeWidth={2} strokeLinecap="round" opacity={0.75}>
+const Rain = ({ color, rises }: { color: string; rises?: boolean }) => (
+  <g className={rises ? 'rain-up' : 'rain'} stroke={color} strokeWidth={2} strokeLinecap="round" opacity={0.75}>
     {Array.from({ length: 34 }, (_, i) => {
       const x = (i * 67) % 380;
       const y = (i * 41) % 200;
+      if (rises) return <path key={i} d={`M${x} ${y - 10}v17M${x} ${y + 190}v17`} />;
       return <path key={i} d={`M${x} ${y - 30}l-5 17M${x} ${y - 230}l-5 17`} />;
     })}
   </g>
@@ -202,12 +262,12 @@ function Weather({ conditions }: { conditions: readonly ConditionId[] }) {
   return (
     <>
       {conditions.map((id) => {
-        const { near, falls, drops } = SKY[id] ?? {};
+        const { near, falls, drops, rises } = SKY[id] ?? {};
         return (
           <g key={id}>
             {near && veil(near)}
             {falls}
-            {drops && <Rain color={drops} />}
+            {drops && <Rain color={drops} rises={rises} />}
           </g>
         );
       })}
