@@ -85,7 +85,7 @@ const cityOfScene = (id: SceneId): CityId => {
 /** Every view of every city with nothing in the way. `?only=views&stage=future`. */
 function Views() {
   const views: BackdropId[] = ['street', 'old', 'field', 'harbour', 'bridge', 'underpass', 'roundabout'];
-  return ((query.get('stage')?.split(',') ?? ['normal', 'future', 'fantasy']) as CityId[]).map((city) => (
+  return ((query.get('stage')?.split(',') ?? ['normal', 'future', 'fantasy', 'eldritch']) as CityId[]).map((city) => (
     <div key={city} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 360px)', gap: 8, marginBottom: 24 }}>
       {views.flatMap((id) =>
         (['day', 'dusk', 'night'] as const).map((time) => {
@@ -106,12 +106,13 @@ const TRIPS: Record<CityId, readonly [from: readonly [number, number], to: reado
   normal: [[420, 420], [740, 850], [300, 300]],
   future: [[125, 610], [790, 420], [30, 800]],
   fantasy: [[420, 600], [846, 740], [310, 452]],
+  eldritch: [[352, 600], [700, 1000], [205, 180]],
 };
 
 function Maps() {
   const shape = { width: 390, height: 420 };
   const whole = { x: 600, y: 600, width: 1330 };
-  const cities = (query.get('stage')?.split(',') ?? ['normal', 'future', 'fantasy']) as CityId[];
+  const cities = (query.get('stage')?.split(',') ?? ['normal', 'future', 'fantasy', 'eldritch']) as CityId[];
   return cities.map((id) => {
     const [from, to, taxi] = TRIPS[id].map(([x, y]) => cityOf(id).near(x, y)) as [number, number, number];
     const route = findRoute(from, to, streetsNow(active));

@@ -3,7 +3,7 @@ import { type Junction, type Level, type Island, type Point, type Road, type Str
 import type { DistrictId, LandmarkId, NodeId, CityId } from './types.ts';
 
 /**
- * The three cities. Each is drawn as a list of named streets in its own `map.ts`, and turned into
+ * The four cities. Each is drawn as a list of named streets in its own `map.ts`, and turned into
  * junctions and roads the first time anybody looks at it. Rides are routed over those, which keeps
  * the map honest: a longer line takes longer.
  *
@@ -74,7 +74,7 @@ const SHUT_COST = 60;
 const THROUGH = 8;
 
 /** Junctions are numbered from here, a thousand to each city. */
-const FIRST: Record<CityId, NodeId> = { normal: 1000, future: 2000, fantasy: 3000 };
+const FIRST: Record<CityId, NodeId> = { normal: 1000, future: 2000, fantasy: 3000, eldritch: 4000 };
 
 export type RoadId = string;
 

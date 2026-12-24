@@ -26,35 +26,42 @@
 /* Pale on purpose: the city and the time of day decide how much of them shows. */
 .map-muchHonking,
 .map-upsell,
-.map-theShuffle {
+.map-theShuffle,
+.map-oldMarket {
   --tint: #ffb35c;
 }
 .map-contraflow,
 .map-synergyHeights,
-.map-underbridge {
+.map-underbridge,
+.map-unusualAffairs {
   --tint: #92dcff;
 }
 .map-oldToll,
 .map-output,
-.map-quibbleHill {
+.map-quibbleHill,
+.map-folded {
   --tint: #ff9a80;
 }
 .map-extraTime,
-.map-edgewise {
+.map-edgewise,
+.map-sunkenCathedral {
   --tint: #8fe08a;
 }
 .map-laybyOnSea,
-.map-dryDock {
+.map-dryDock,
+.map-drownedHarbour {
   --tint: #86ecdc;
 }
 .map-upperIdling,
 .map-underneath,
-.map-misspell {
+.map-misspell,
+.map-university {
   --tint: #c9a2ff;
 }
 .map-hardShoulder,
 .map-outOfScope,
-.map-lastOrders {
+.map-lastOrders,
+.map-lowTide {
   --tint: #f3cd84;
 }
 .map-culDeSac,
@@ -67,6 +74,11 @@
 }
 .map-standardLiving {
   --tint: #d6dde0;
+}
+
+/* It's been told that this is the colour of a normal place. */
+.map-ordinary {
+  --tint: #f7ead0;
 }
 
 /* The desert starts where the planning permission stops. */

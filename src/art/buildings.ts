@@ -67,6 +67,7 @@ export const WIDTHS: Record<CityId, Record<RoadKind, number>> = {
   normal: { main: 27, side: 17, lane: 12, ferry: 5 },
   future: { main: 34, side: 21, lane: 13, ferry: 5 },
   fantasy: { main: 23, side: 15, lane: 11, ferry: 5 },
+  eldritch: { main: 24, side: 15, lane: 11, ferry: 5 },
 };
 
 /** How far past the streets there's still a city. */
@@ -362,6 +363,131 @@ const fir: Build = ({ x, y, w, h, put }) => {
   put('tree2', poly(x, y + h, x + w / 2, y, x + w * 0.42, y + h));
 };
 
+/* Eldritch City: from the front, and a bit wider at the top than anybody would build it. */
+
+const gambrel: Build = (plot) => {
+  const { x, y, w, h, put, r, one } = plot;
+  const roof = h * (0.44 + r() * 0.08);
+  const [mid, lean] = [x + w / 2, (r() - 0.5) * 2.4];
+  put('shadow', box(x + 1.8, y + h * 0.5, w - 1, h * 0.5 + 2));
+  put(r() < 0.6 ? 'wall' : 'wall2', poly(x, y + roof - 1, x + w, y + roof - 1, x + w - 2, y + h, x + 2, y + h));
+  put(one(ROOFS.slice(0, 4)), poly(x - 1, y + roof, x + w * 0.14, y + roof * 0.42, mid + lean, y, x + w * 0.86, y + roof * 0.42, x + w + 1, y + roof));
+  put('light', poly(x - 1, y + roof, x + w * 0.14, y + roof * 0.42, mid + lean, y, mid, y + roof));
+  put(r() < 0.24 ? 'glow1' : 'glass', disc(mid, y + roof * 0.7, Math.min(3, w * 0.13)));
+  windows(plot, x + 2, y + roof + 1.5, w - 4, (h - roof) * 0.5, w > 22 ? 3 : 2, 1);
+  put('shade', box(mid - 2, y + h - (h - roof) * 0.44, 4, (h - roof) * 0.44));
+};
+
+/** Three sides of a box, and it's up to you which way up. */
+const folded: Build = ({ x, y, w, h, put, r, one }) => {
+  const [mid, dip] = [x + w / 2, Math.min(w * 0.27, h * 0.24)];
+  const tint = one(ROOFS.slice(0, 4));
+  put('shadow', poly(x + 2, y + h - dip + 3, mid + 2, y + h - dip * 2 + 3, x + w + 2, y + h - dip + 3, mid + 2, y + h + 3));
+  if (r() < 0.55) {
+    put('wall', poly(x, y + dip, mid, y + dip * 2, mid, y + h, x, y + h - dip));
+    put('wall2', poly(x + w, y + dip, mid, y + dip * 2, mid, y + h, x + w, y + h - dip));
+    put(tint, poly(x, y + dip, mid, y, x + w, y + dip, mid, y + dip * 2));
+  } else {
+    put('wall', poly(x, y + dip, mid, y, mid, y + h - dip * 2, x, y + h - dip));
+    put('wall2', poly(x + w, y + dip, mid, y, mid, y + h - dip * 2, x + w, y + h - dip));
+    put(tint, poly(x, y + h - dip, mid, y + h - dip * 2, x + w, y + h - dip, mid, y + h));
+  }
+  // Stairs up one side, whichever side that is.
+  const [step, rise] = [w * 0.1, h * 0.09];
+  let d = '';
+  for (let i = 0; i < 4; i++) d += box(x + 2 + step * i, y + h * 0.66 - rise * i, step, rise * 0.55);
+  put('shade', d);
+  put(r() < 0.3 ? 'glow1' : 'glass', box(x + w * 0.64, y + h * 0.42, w * 0.16, h * 0.15));
+};
+
+const bureau: Build = (plot) => {
+  const { x, y, w, h, put, r, one } = plot;
+  const [top, foot] = [h * 0.2, 5];
+  put('shadow', box(x + 2, y + h * 0.4, w, h * 0.6 + 3));
+  put(r() < 0.5 ? 'wall' : 'wall2', box(x + 1, y + top - 1, w - 2, h - top + 1));
+  put(one(['roof1', 'roof2', 'roof5'] as const), poly(x + w * 0.12, y, x + w * 0.88, y, x + w + 1, y + top, x - 1, y + top));
+  put('light', box(x, y + top, w, 2.4));
+  const many = Math.max(2, Math.round(w / 9));
+  let d = '';
+  for (let i = 0; i <= many; i++) d += box(x + 1.6 + ((w - 5.4) / many) * i, y + top + 3, 2.2, h - top - foot - 3);
+  put('light', d);
+  windows(plot, x + 2, y + top + 4, w - 4, h - top - foot - 5, many, Math.max(2, Math.round(h / 13)));
+  // Somebody's working late on the one you asked about.
+  if (r() < 0.3) put('glow1', box(x + w * 0.5 - 2, y + top * 0.36, 4, top * 0.5));
+  put('shade', box(x, y + h - foot, w, foot));
+};
+
+/** Every one of them's the same. They were asked to be. */
+const same: Build = ({ x, y, h, put }) => {
+  const [w, roof] = [16, 10];
+  const foot = y + h;
+  const top = foot - 22;
+  put('shadow', box(x + 1.6, top + 11, w, 13));
+  put('wall', box(x + 1, top + roof - 1, w - 2, 22 - roof + 1));
+  put('roof5', poly(x - 1, top + roof, x + w / 2, top, x + w + 1, top + roof));
+  put('light', poly(x - 1, top + roof, x + w / 2, top, x + w / 2, top + roof));
+  put('glass', `${box(x + 2.6, foot - 9.4, 3.6, 3.6)}${box(x + 9.8, foot - 9.4, 3.6, 3.6)}`);
+  put('shade', box(x + 6.7, foot - 6.4, 2.6, 6.4));
+};
+
+const stilts: Build = (plot) => {
+  const { x, y, w, h, put, r, one } = plot;
+  const [roof, legs] = [h * 0.36, h * 0.24];
+  const floor = y + h - legs;
+  put('ground', box(x - 1, y + h - 4, w + 2, 5));
+  let d = '';
+  for (const at of [0.1, 0.46, 0.82]) d += box(x + w * at, floor - 1, 2.2, legs);
+  put('shade', d);
+  put(r() < 0.5 ? 'wall' : 'wall2', box(x + 1, y + roof - 1, w - 2, h - roof - legs + 1));
+  put(one(['roof2', 'roof3', 'roof4'] as const), poly(x - 1.4, y + roof, x + w * 0.2, y + 1, x + w * 0.8, y, x + w + 1.4, y + roof));
+  put('light', poly(x - 1.4, y + roof, x + w * 0.2, y + 1, x + w * 0.5, y + 0.6, x + w * 0.44, y + roof));
+  windows(plot, x + 2, y + roof + 1.4, w - 4, h - roof - legs - 3, w > 22 ? 3 : 2, 1, r() < 0.2 ? 'glow2' : 'glass');
+};
+
+const shell: Build = ({ x, y, w, h, put, r, one }) => {
+  const [mid, half] = [x + w / 2, w / 2];
+  const base = y + h;
+  const spring = base - Math.max(5, h - half);
+  const dome = (a: number, b: number) => `M${n(a)} ${n(spring)}a${n((b - a) / 2)} ${n(half)} 0 0 1 ${n(b - a)} 0z`;
+  put('shadow', box(x + 1.6, spring + 2, w, base - spring));
+  put('wall', box(x + 1, spring - 1, w - 2, base - spring + 1));
+  put(one(['roof1', 'roof2', 'roof3'] as const), dome(x, x + w));
+  put('light', dome(x + w * 0.1, mid));
+  put('shade', `${box(mid - 0.7, spring - half * 0.96, 1.4, half * 0.9)}${box(mid - 2.4, base - 6, 4.8, 6)}`);
+  put(r() < 0.34 ? 'glow1' : 'glass', `${disc(x + w * 0.24, spring + 3.4, 1.9)}${disc(x + w * 0.76, spring + 3.4, 1.9)}`);
+};
+
+const nave: Build = ({ x, y, w, h, put, r, one }) => {
+  const [mid, roof] = [x + w / 2, h * 0.48];
+  put('shadow', box(x + 1.8, y + h * 0.5, w, h * 0.5 + 2));
+  put('wall2', box(x + 1, y + roof - 1, w - 2, h - roof + 1));
+  put(one(['roof1', 'roof2'] as const), poly(x - 1, y + roof, mid, y, x + w + 1, y + roof));
+  put('light', poly(x - 1, y + roof, mid, y, mid, y + roof));
+  put(r() < 0.5 ? 'glow3' : 'glass', disc(mid, y + roof * 0.74, w * 0.13));
+  put('shade', poly(mid - w * 0.14, y + h, mid - w * 0.14, y + h - 7, mid, y + h - 11, mid + w * 0.14, y + h - 7, mid + w * 0.14, y + h));
+};
+
+/** A boat, upside down, with somebody's washing machine in it. */
+const hull: Build = ({ x, y, w, h, put, r, one }) => {
+  const keel = y + h * 0.1;
+  const rim = y + h * 0.66;
+  put('shadow', box(x + 2.4, rim, w, h * 0.34 + 3));
+  put('wall2', box(x + 3, rim - 1, w - 6, y + h - rim + 1));
+  put(one(['roof1', 'roof2', 'roof3', 'roof4'] as const), poly(x - 1, rim, x + w * 0.1, y + h * 0.3, x + w * 0.3, keel, x + w * 0.8, keel, x + w * 0.96, y + h * 0.28, x + w + 1, rim));
+  put('light', `${poly(x, rim - h * 0.12, x + w * 0.05, y + h * 0.42, x + w * 0.97, y + h * 0.42, x + w, rim - h * 0.12)}${box(x + w * 0.3, keel - 1.4, w * 0.5, 2.4)}`);
+  put('shade', box(x + w * (0.2 + r() * 0.4), rim + 1, w * 0.18, y + h - rim - 1));
+  put('glass', box(x + w * 0.78, rim + 2.4, 4, 4));
+};
+
+/** Kelp, going by the look of it. It's a long way up from the sea. */
+const kelp: Build = ({ x, y, w, h, put, r }) => {
+  const foot = y + h;
+  const lean = (r() - 0.5) * 5;
+  put('shadow', box(x + 1, foot - 1.4, w, 2.6));
+  put('tree', poly(x + w * 0.32, foot, x + w * 0.02, y + h * 0.5, x + w * 0.3 + lean, y + h * 0.06, x + w * 0.36, y + h * 0.5, x + w * 0.56, foot));
+  put('tree2', poly(x + w * 0.44, foot, x + w * 0.58, y + h * 0.56, x + w * 0.86 - lean, y + h * 0.2, x + w * 0.94, y + h * 0.62, x + w * 0.66, foot));
+};
+
 /* Who gets what. */
 
 const TOWN: Style = { gap: 3, empty: 0.06, trees: 0.5, sizes: [[[15, 24], [20, 27], house, 3], [[20, 34], [24, 34], flat, 3]] };
@@ -393,10 +519,19 @@ const STYLES: Partial<Record<DistrictId, Style>> = {
   edgewise: { gap: 5, empty: 0.24, trees: 1, sizes: [[[14, 20], [22, 30], cottage, 2], [[12, 18], [22, 32], fir, 3]] },
   theShuffle: { gap: 3, empty: 0.06, trees: 0.2, sizes: [[[16, 22], [16, 21], stall, 3], [[14, 20], [23, 30], cottage, 5], [[26, 36], [28, 36], hall, 1]] },
   lastOrders: { gap: 2, empty: 0.05, trees: 0.5, sizes: [[[14, 21], [24, 32], cottage, 5], [[28, 42], [28, 38], hall, 2]] },
+
+  oldMarket: { gap: 2, empty: 0.03, trees: 0.4, sizes: [[[13, 19], [24, 33], gambrel, 6], [[16, 22], [16, 21], stall, 1], [[18, 24], [22, 28], shell, 1]] },
+  unusualAffairs: { big: 0.3, gap: 5, empty: 0.05, trees: 0.4, sizes: [[[30, 46], [38, 58], bureau, 4], [[20, 28], [32, 44], bureau, 3], [[15, 20], [26, 34], gambrel, 1]] },
+  folded: { gap: 4, empty: 0.05, trees: 0.4, sizes: [[[20, 28], [30, 42], folded, 5], [[15, 20], [24, 32], folded, 3], [[14, 19], [26, 34], gambrel, 1]] },
+  university: { gap: 4, empty: 0.14, trees: 0.9, sizes: [[[26, 38], [32, 42], gambrel, 3], [[15, 21], [26, 34], gambrel, 3], [[20, 28], [24, 32], shell, 1]] },
+  ordinary: { gap: 7, empty: 0.1, trees: 0.4, sizes: [[[16, 16], [22, 22], same, 1]] },
+  drownedHarbour: { gap: 4, empty: 0.12, trees: 0.3, sizes: [[[30, 48], [24, 32], hull, 3], [[20, 28], [22, 28], hull, 2], [[14, 20], [26, 34], gambrel, 2]] },
+  lowTide: { gap: 5, empty: 0.12, trees: 0.6, sizes: [[[16, 23], [24, 31], stilts, 5], [[28, 38], [26, 32], stilts, 2], [[17, 24], [22, 28], shell, 2]] },
+  sunkenCathedral: { gap: 3, empty: 0.12, trees: 0.6, sizes: [[[16, 23], [28, 38], nave, 4], [[17, 24], [22, 28], shell, 2]] },
 };
 
 /** What grows where nothing's built. */
-const WILD: Record<CityId, Build> = { normal: tree, future: pod, fantasy: tree };
+const WILD: Record<CityId, Build> = { normal: tree, future: pod, fantasy: tree, eldritch: kelp };
 
 /** Rooms for the landmarks, as a share of the size they're drawn at. */
 export const LANDMARK_ROOM = { half: 46, above: 82, below: 9 };

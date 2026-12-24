@@ -20,8 +20,8 @@ export type Tag =
   | 'animal'
   | 'conflict';
 
-/** The three places a day can happen in. */
-export type CityId = 'normal' | 'future' | 'fantasy';
+/** The four places a day can happen in. */
+export type CityId = 'normal' | 'future' | 'fantasy' | 'eldritch';
 
 export type DistrictId =
   | 'muchHonking'
@@ -47,7 +47,15 @@ export type DistrictId =
   | 'gravely'
   | 'edgewise'
   | 'theShuffle'
-  | 'lastOrders';
+  | 'lastOrders'
+  | 'folded'
+  | 'unusualAffairs'
+  | 'university'
+  | 'ordinary'
+  | 'oldMarket'
+  | 'drownedHarbour'
+  | 'lowTide'
+  | 'sunkenCathedral';
 
 export type LandmarkId =
   | 'clocktower'
@@ -79,7 +87,17 @@ export type LandmarkId =
   | 'taxOffice'
   | 'market'
   | 'cemetery'
-  | 'forestGate';
+  | 'forestGate'
+  | 'foldedHouse'
+  | 'department'
+  | 'library'
+  | 'quietTower'
+  | 'lighthouse'
+  | 'exchange'
+  | 'duckPond'
+  | 'baths'
+  | 'cathedral'
+  | 'pier';
 
 export interface District {
   id: DistrictId;
