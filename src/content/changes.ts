@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.2.4',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The map moves more smoothly during a ride, most of all in Firefox.', ticket: 'COS-568', issue: 1 },
+    ],
+  },
+  {
     version: '0.2.3',
     date: '2026-12-24',
     changes: [

@@ -21,6 +21,9 @@ const BESIDE = { bottom: 80, half: 58 };
 /** Map units across the screen while following a car. */
 const CLOSE_UP = 470;
 
+/** Near enough to the right zoom that nobody would see the rest, which would otherwise take it another ten seconds. */
+const THERE = 0.005;
+
 /** Follows a moving target smoothly. Still views are left to CSS. */
 function useCamera(target: View, following: boolean): View {
   const camera = useRef<View>(target);
@@ -34,7 +37,7 @@ function useCamera(target: View, following: boolean): View {
     camera.current = {
       x: from.x + (target.x - from.x) * ease,
       y: from.y + (target.y - from.y) * ease,
-      width: from.width + (target.width - from.width) * ease,
+      width: Math.abs(target.width - from.width) < target.width * THERE ? target.width : from.width + (target.width - from.width) * ease,
     };
   }
   then.current = now;
@@ -56,10 +59,11 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   const riding = (phase === 'ride' || phase === 'encounter') && ride !== null;
   const car = riding ? alongRoute(ride.route, ride.done) : null;
 
+  // In the middle of what the top bar leaves.
+  const closeUp = ({ x, y }: { x: number; y: number }): View => ({ x, y: y - (CLOSE_UP / shape.width) * (inset.top / 2), width: CLOSE_UP });
   let target: View;
   if (car) {
-    // In the middle of what the top bar leaves.
-    target = { x: car.x, y: car.y - (CLOSE_UP / shape.width) * (inset.top / 2), width: CLOSE_UP };
+    target = closeUp(car);
   } else if (phase === 'pickup' && ride) {
     target = viewOf([...ride.pickup.route.map(nodeAt), here].map((p) => ({ ...p, above: 16, beside: 16 })), shape, inset);
   } else if (phase === 'booking' && tight) {
@@ -127,6 +131,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
         place={there}
         focus={car ?? pickup ?? (arrived ? there : here)}
         smooth={!riding}
+        close={riding ? { ...view, width: CLOSE_UP } : phase === 'pickup' ? closeUp(here) : undefined}
         routes={routes}
       >
         {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}

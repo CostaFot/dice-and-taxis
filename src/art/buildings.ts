@@ -33,8 +33,20 @@ const ORDER: readonly Pot[] = ['ground', 'shadow', 'wall', 'wall2', 'roof1', 'ro
 /** Too small to see from far away. */
 const FINE: ReadonlySet<Pot> = new Set(['glass', 'shade', 'light']);
 
+/** Part of a city, in map units. */
+export interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+export const touches = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
 export interface Tile {
   key: string;
+  /** Everything in it's in here, shadows and all. */
+  box: Box;
   shapes: readonly { pot: Pot; d: string; fine: boolean }[];
 }
 
@@ -51,6 +63,8 @@ const TO = 1560;
 const CELL = 4;
 const ACROSS = (TO - FROM) / CELL;
 const TILE = 320;
+/** The furthest any building sticks out of the plot it's on. */
+const EAVES = 10;
 
 const n = (value: number) => Math.round(value * 10) / 10;
 const box = (x: number, y: number, w: number, h: number) => `M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}z`;
@@ -433,6 +447,7 @@ function build(city: City): Tile[] {
   const between = ([low, high]: readonly [number, number]) => low + (high - low) * r();
   const one = <T>(of: readonly T[]): T => of[Math.floor(r() * of.length)] as T;
   const tiles = new Map<string, Map<Pot, string>>();
+  const boxes = new Map<string, Box>();
 
   const free = (col: number, row: number, wide: number, tall: number): boolean => {
     if (col + wide > ACROSS || row + tall > ACROSS) return false;
@@ -446,6 +461,13 @@ function build(city: City): Tile[] {
     const key = `${Math.floor((x - FROM) / TILE)} ${Math.floor((y - FROM) / TILE)}`;
     const tile = tiles.get(key) ?? new Map<Pot, string>();
     tiles.set(key, tile);
+    const box = boxes.get(key) ?? { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
+    boxes.set(key, {
+      left: Math.min(box.left, x - EAVES),
+      right: Math.max(box.right, x + w + EAVES),
+      top: Math.min(box.top, y - EAVES),
+      bottom: Math.max(box.bottom, y + h + EAVES),
+    });
     how({ x, y, w, h, r, one, put: (pot, d) => tile.set(pot, (tile.get(pot) ?? '') + d) });
   };
 
@@ -503,6 +525,7 @@ function build(city: City): Tile[] {
 
   return [...tiles].map(([key, pots]) => ({
     key,
+    box: boxes.get(key) as Box,
     shapes: ORDER.filter((pot) => pots.has(pot)).map((pot) => ({ pot, d: pots.get(pot) as string, fine: FINE.has(pot) })),
   }));
 }
