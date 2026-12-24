@@ -73,3 +73,27 @@ export const FANTASY_INSPECTIONS: Covers = {
     ['A permit is granted, beneath a dragon', 'The beast had parked upon the office. The road was then cleared for a taxi, as it last was for a queen, in 1702.'],
   ],
 };
+
+/** Cordelia first, then Leonard. */
+export const ELDRITCH_INSPECTIONS: Covers = {
+  'Puddle asked how deep it is': [
+    ['An inspector tells a puddle far too much', 'An inspector in a diving bell stopped to ask a puddle how deep it was, and lost a taxi. The puddles all talk to each other.'],
+    ['Depth of puddle is looked into, at last', 'An inspector stopped his diving bell to measure a puddle, and a taxi got away. It is the blocked drain by the bank. We rang.'],
+  ],
+  'Taxi looked at under pressure': [
+    ['An inspector lowers a taxi a long way down', 'An inspector in a diving bell lowered a taxi, to look at it under pressure. Something down there will have looked at it too.'],
+    ['Taxi is lowered into the sea, for a safety check', 'An inspector lowered a taxi into deep water, to look at it under pressure. They do that with watches, and nobody complains.'],
+  ],
+  'Ink runs off waterproof form': [
+    ['A form does not want to be written on', 'An inspector tried all his pens on a waterproof form, and the ink ran off. Some things will not let anybody write them down.'],
+    ['Waterproof form works better than it should', 'An inspector tried all his pens, and the ink ran off his waterproof form. He should have used a pencil. We keep one on a string.'],
+  ],
+  'Signature on permit older than paper': [
+    ['Somebody very old has said no to a taxi', 'An inspector cannot read the name on a taxi’s permit, because it is older than paper. We could read it. We have shut the book.'],
+    ['Signature is not ancient, only untidy', 'An inspector could not read who had signed a taxi’s permit. He says that it is older than paper. So are most people at the council.'],
+  ],
+  'Permit found where nobody had looked': [
+    ['A lost permit was in the place nobody can find', 'An inspector looked where nobody has ever looked, and a taxi’s permit was there. We ask what else was, and if it saw him.'],
+    ['Lost permit turns up, as they always do', 'An inspector found a taxi’s permit where nobody had looked, so he had to pay. It will have been behind the radiator.'],
+  ],
+};

@@ -9,4 +9,5 @@ export const PRESSES: Record<CityId, () => Promise<Press>> = {
   normal: () => import('./normal.ts').then(({ NORMAL }) => NORMAL),
   future: () => import('./future.ts').then(({ FUTURE }) => FUTURE),
   fantasy: () => import('./fantasy.ts').then(({ FANTASY }) => FANTASY),
+  eldritch: () => import('./eldritch.ts').then(({ ELDRITCH }) => ELDRITCH),
 };
