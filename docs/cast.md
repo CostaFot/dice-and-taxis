@@ -970,7 +970,9 @@ He's got two eyes and a bow tie, and he's never wet, sticky or full of anything.
 
 - **In the data:** `zip` · Ridiculously fast · Impatient · hiding Object collector.
 - **Sounds:** in bits. He's asked you twice, and answered.
-- **Notices:** shiny things, and anything that's taking a while, which is anything.
+- **Notices:** shiny things, shoes, and anything that's taking a while, which is anything.
+- **Shoes:** he doesn't collect them. He rescues them. Any size, any state, and never a pair. The ones he's
+  wearing are eleven sizes too big, and that's never come up.
 - **Laughs at:** anybody who says they won't be long. Never at anybody who can't keep up.
 - **Remember:** he's a tenrec. He'd like people to stop saying hedgehog.
 - **Pleased:** “Done! What's next? Was there a next?”

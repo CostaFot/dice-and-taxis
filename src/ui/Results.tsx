@@ -2,21 +2,18 @@ import { useEffect } from 'react';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
-import { nearestTo } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
 import { PERKS } from '../content/perks.ts';
 import { canWait, couldWait } from '../game/booking.ts';
-import { droppedBy } from '../game/run.ts';
-import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
-import { slipIn } from '../game/familiar.ts';
 import { cityOf } from '../game/progress.ts';
 import { JOURNEYS, MARKET } from '../game/tuning.ts';
 import type { JourneyResult, LedgerKind, Run } from '../game/types.ts';
-import { Discovery, Opens } from './Dossier.tsx';
-import { count, money, signed } from './format.ts';
+import { Opens } from './Dossier.tsx';
+import { count, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Change, Pips, Purse, SecretCard, Sheet, SoundButton, Speech, Stars, YourPhoto } from './parts.tsx';
+import { Change, Pips, Purse, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
+import { DriverReport } from './Report.tsx';
 import { sendFor } from './rivals.ts';
 import { game } from './store.ts';
 
@@ -117,9 +114,6 @@ export function Results({ run }: { run: Run }) {
   const went = appointment(result.appointment);
   const strikes = run.loadout.lives - run.misses;
   const once = `${run.seed} ${run.index}`;
-  const dropped = droppedBy(result);
-  const slip = slipIn(run);
-  const cameOut = slip && <Discovery slip={slip} wait={1.6} />;
   return (
     <>
       <MapStage run={run}>
@@ -146,42 +140,8 @@ export function Results({ run }: { run: Run }) {
             </p>
           </div>
           <p className="lead">{result.onTime ? went.onTime : went.late}</p>
-          {dropped?.farewell && (
-            <div className="farewell">
-              <Portrait id={dropped.id} mood={result.onTime ? 'good' : 'calm'} />
-              <Opens id={dropped.id} />
-              <Speech>{dropped.farewell}</Speech>
-            </div>
-          )}
-          {result.review && (
-            <section className="review">
-              <Portrait id={result.review.driver} mood={result.review.stars >= 4 ? 'good' : 'bad'} />
-              <Opens id={result.review.driver} />
-              <div>
-                <h2>{driver(result.review.driver).short} rated you</h2>
-                <Stars n={result.review.stars} of={5} size={18} />
-                {result.review.why && result.review.why.length > 0 && (
-                  <ul className="review-why">
-                    {result.review.why.map(({ label, stars }, i) => (
-                      <li key={i}>
-                        {label} {signed(stars)}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <p className="speech speech-plain">{result.review.text}</p>
-              </div>
-            </section>
-          )}
-
+          <DriverReport run={run} result={result} once={once} />
           <Waiting run={run} />
-
-          {result.learned && (
-            <SecretCard who={driver(result.learned.driver).short} name={TRAITS[result.learned.trait].name} wait={1.6} once={`${once} secret`}>
-              {nearestTo(TRAITS[result.learned.trait].blurb, cityOf(run))}
-            </SecretCard>
-          )}
-          {cameOut}
 
           <Receipt result={result} />
 

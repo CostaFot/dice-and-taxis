@@ -416,9 +416,20 @@ const crossing: Sound = (k, t) => {
   return at + 0.7;
 };
 
+/** Somebody tap dancing, with only the one shoe. The other foot's in a sock. */
+const shoe: Sound = (k, t) => {
+  const steps = [0, 0.16, 0.24, 0.4, 0.56, 0.72, 0.8, 0.96, 1.2, 1.44];
+  steps.forEach((at, i) => {
+    if (i % 2 === 1) return thud(k, t + at, 0.5, 120);
+    struck(k, t + at, about(2150, 0.04), [[1, 0.6, 0.05], [1.7, 0.4, 0.035], [2.9, 0.3, 0.02]], 0.9);
+    hiss(k, t + at, { vol: [[0.001, 0.8], [0.035, 0]], pass: [['bandpass', 3200, 0.9]] });
+  });
+  return 1.6;
+};
+
 export const SCENE_SOUNDS: Partial<Record<SceneId, Sound>> = {
   police, camera, roadworks, geese, parcel, celebrity, engine: noise, field, parade, stranger, loot, suits, getaway, horse, border, notes, van, toll, briefcase, phone, roundabout, hearse,
-  arrow, update, soup, argument, race, flood, fog, fans, busStop, drum, zombie, ufo, tentacle, baggage, oneWay, gull, crossing,
+  arrow, update, soup, argument, race, flood, fog, fans, busStop, drum, zombie, ufo, tentacle, baggage, oneWay, gull, crossing, shoe,
   ...NORMAL_SOUNDS,
   ...FUTURE_SOUNDS,
   ...FANTASY_SOUNDS,

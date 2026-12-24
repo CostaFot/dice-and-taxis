@@ -878,6 +878,7 @@ export type SceneId =
   | 'basement'
   | 'diversion'
   | 'marrow'
+  | 'shoe'
   | 'motorcade'
   | 'duck'
   | 'runners'

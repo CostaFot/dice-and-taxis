@@ -395,6 +395,27 @@ export function alongRoute(route: readonly NodeId[], share: number): Point & { a
   return { x, y, angle: 0, level };
 }
 
+/**
+ * The part of a route that's been driven, up to where `alongRoute` puts the car. Some roads are quicker than they
+ * look, so it can't go by how far that is on the map. It's in more than one piece if there was a portal.
+ */
+export function driven(route: readonly NodeId[], share: number): Point[][] {
+  const pieces: Point[][] = [];
+  let left = Math.max(0, Math.min(1, share)) * routeLength(route);
+  let through = true;
+  for (const { from, to, road } of stretches(route)) {
+    if (left <= 0) break;
+    if (!road.portal) {
+      if (through) pieces.push([from]);
+      const t = Math.min(1, left / road.length);
+      pieces[pieces.length - 1]?.push({ x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t });
+    }
+    through = road.portal === true;
+    left -= road.length;
+  }
+  return pieces;
+}
+
 /** Somewhere, with enough about it to say what's going on there. */
 export interface Spot extends Point {
   district: DistrictId;

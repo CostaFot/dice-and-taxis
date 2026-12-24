@@ -662,6 +662,8 @@ export const CHAT: readonly Chat[] = [
     onTheWay('marathon', 'Twenty-six MILES? Then what?', { needs: ['marathon'] }),
     onTheWay('glitter', 'SHINY. FROM UP. Focus. SHINY.', { needs: ['glitterhail'] }),
     justThem('book', 'I’ve got a book. I’ve read the end.'),
+    justThem('rescue', 'I don’t COLLECT shoes. I RESCUE them. It’s different!'),
+    justThem('left-shoes', 'Forty left shoes. No right ones. Where do they GO?'),
   ]),
 
   ...by('xandria', [

@@ -182,10 +182,12 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it.
+  `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
+  `report.css` the driver report,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
