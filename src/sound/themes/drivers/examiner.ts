@@ -124,5 +124,41 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A drip into a bucket, very even, until it stops. Everybody looks at the ceiling. Then there’s a bell, out past the harbour wall, and it doesn’t say who for.',
+      band: () => {
+        const by = (line: string) => shift(line, -3);
+        const marks = (line: (mark: string) => string) => PAGES.map(([ticks, wait, mark]) => `${rest(ticks * 2 + wait)} ${line(mark)}`).join(' ');
+        const low = (mark: string) => mark.split(' ').map((note) => note.replace(/^(\S+)\*/, (_, name: string) => `${shift(name, -12)}+${shift(name, -5)}*`)).join(' ');
+        return {
+          step: 0.28,
+          bar: 1,
+          beat: 2,
+          open: [
+            { by: 'kalimba', line: by(paper(7, 9, rest(8))), loud: 1.05 },
+            { by: 'drip', line: `${'x . '.repeat(7)}${rest(17)}`, loud: 0.5, pan: 0.2 },
+            { by: 'viol', line: by(`D3*14, ${rest(17)}`), loud: 0.42, pan: -0.25 },
+            { by: 'buoy', line: by(`${rest(23)} G4*8`), loud: 1.05, pan: 0.1 },
+            { by: 'harmonium', line: by(`${rest(23)} G3+D4*8,`), loud: 0.42 },
+          ],
+          body: [
+            { by: 'kalimba', line: by(PAGES.map(([ticks, wait, mark]) => paper(ticks, wait, mark.replace(/[A-G]\d/g, '.'))).join(' ')), loud: 0.88 },
+            { by: 'drip', line: under((ticks) => 'x . '.repeat(ticks).trim()), loud: 0.38, pan: 0.2 },
+            { by: 'viol', line: by(under(long(['D3', 'C3', 'Bb2', 'G2', 'A2']))), loud: 0.4, pan: -0.25 },
+            // From the second page on there's somebody reading over your shoulder.
+            { by: 'glassy', line: by(under((ticks, i) => (i < 1 ? rest(ticks * 2) : long(['A4', 'G4', 'F4', 'Bb4', 'E4'])(ticks, i)))), loud: 0.3, pan: 0.35 },
+            { by: 'buoy', line: by(marks((mark) => mark)), loud: 0.85, pan: 0.1 },
+            { by: 'harmonium', line: by(marks(low)), loud: 0.34 },
+          ],
+          close: [
+            { by: 'kalimba', line: by(paper(5, 9, rest(10))), loud: 1.05 },
+            { by: 'drip', line: `${'x . '.repeat(5)}${rest(19)}`, loud: 0.5, pan: 0.2 },
+            { by: 'viol', line: by(`D3*10, ${rest(19)}`), loud: 0.42, pan: -0.25 },
+            { by: 'buoy', line: by(`${rest(19)} E4*10`), loud: 1.05, pan: 0.1 },
+            { by: 'harmonium', line: by(`${rest(19)} E3+B3*10,`), loud: 0.42 },
+          ],
+        };
+      },
+    },
   },
 };

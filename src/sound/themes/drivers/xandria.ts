@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { andThen, again, comp, rest, shift } from '../write.ts';
+import { again, andThen, comp, rest, shift } from '../write.ts';
 
 /** Every leap's off the same rock. */
 const CHARGE = 'D4! A4*5! | D4! B4*5! | D4! D5*3! E5*2! | A4*6!';
@@ -137,6 +137,48 @@ export const theme: Theme = {
             { by: 'women', line: by(VICTORY), loud: 0.6, pan: 0.2 },
             { by: 'men', line: wall('D5 G A D'), loud: 0.62 },
             { by: 'war', line: `${drums} | ${drums} | X x x X x x | X . . . . .`, loud: 0.85 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'It was booked for a sea battle, and somebody read the tide table upside down. So it’s her, an organ, two drums and a mile of mud. She calls across it, and it’s very sorry.',
+      band: () => {
+        const by = (line: string) => shift(line, -5);
+        const wall = (chords: string) => by(comp(chords, 'x*5! . |', { mid: 'A3', size: 3 })).replace(/ \|$/, '');
+        const roots = (chords: string) => by(comp(chords, 'b*5 . |', { low: 'D2' })).replace(/ \|$/, '');
+        const drums = 'X . . X x x';
+        return {
+          step: 0.246,
+          bar: 6,
+          beat: 2,
+          open: [
+            { by: 'horn', line: by(CHARGE), loud: 1.05, pan: -0.2 },
+            { by: 'organ', line: wall('D5 G D A'), loud: 0.6 },
+            { by: 'tuba', line: roots('D G D A'), loud: 0.6, pan: 0.2 },
+            { by: 'timpani', line: again(`${drums} |`, 4).replace(/ \|$/, ''), loud: 0.7 },
+          ],
+          body: andThen([
+            { by: 'horn', line: by(`${CHARGE} | ${BANNER} | ${rest(48)} | ${CHARGE} | ${VICTORY}`), loud: 0.76, pan: -0.2 },
+            { by: 'oboe', line: by(`${rest(24)} | ${BANNER} | ${PLAIN} | ${rest(24)} | ${VICTORY}`), loud: 0.58, pan: 0.2 },
+            { by: 'organ', line: `${wall('D5 G D A D G Bm A')} | ${rest(48)} | ${wall('D5 G D A D G A D')}`, loud: 0.48 },
+            { by: 'sunk', line: `${rest(48)} | ${by(comp('G Bm Em D G G D A', 'b 1 2 3 2 1 |', { mid: 'D4', low: 'D2', size: 3 }))} ${rest(48)}`, loud: 0.55, pan: 0.35 },
+            { by: 'tuba', line: `${roots('D G D A D G Bm A')} | ${rest(48)} | ${roots('D G D A D G A D')}`, loud: 0.48, pan: 0.2 },
+            { by: 'timpani', line: `${again(`${drums} |`, 8)} ${rest(48)} | ${again(`${drums} |`, 8)}`.replace(/ \|$/, ''), loud: 0.5 },
+            { by: 'frame', line: `${rest(48)} | ${again('. . x . x x |', 8)} ${rest(48)}`, loud: 0.38, pan: -0.35 },
+          ], [
+            { by: 'horn', line: by(CALLS), loud: 0.76, pan: -0.2 },
+            // The far side.
+            { by: 'saw', line: by(ECHO), loud: 0.5, pan: 0.5, wet: 1 },
+            { by: 'tide', line: `x ${rest(23)} | x ${rest(23)}`, loud: 0.42 },
+            { by: 'timpani', line: ROLL, loud: 0.5 },
+          ]),
+          close: [
+            { by: 'horn', line: by(VICTORY), loud: 1.05, pan: -0.2 },
+            { by: 'oboe', line: by(VICTORY), loud: 0.62, pan: 0.2 },
+            { by: 'organ', line: wall('D5 G A D'), loud: 0.6 },
+            { by: 'tuba', line: roots('D G A D'), loud: 0.6, pan: 0.2 },
+            { by: 'timpani', line: `${drums} | ${drums} | X x x X x x | X . . . . .`, loud: 0.7 },
           ],
         };
       },

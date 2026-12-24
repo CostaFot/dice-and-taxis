@@ -122,5 +122,40 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A perfectly good quartet on the esplanade, in C. There’s something in the water that isn’t, and every so often it comes up to say so.',
+      band: () => {
+        const front = (chords: string) => comp(chords, 'b*2 2 3 f*2 3 2 |', { mid: 'E4', low: 'G2', size: 3 }).replace(/ \|$/, '');
+        const held = (notes: string) => notes.split(' ').map((note) => `${note}*7, .`).join(' | ');
+        return {
+          step: 0.212,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'xylo', line: OPEN, loud: 1.3, pan: 0.1 },
+            { by: 'drip', line: OPEN.replace(/F#5' A#5' C#6'/g, '. . X'), loud: 0.5, pan: 0.2 },
+            { by: 'clarinet', line: STROLL, loud: 0.72, pan: -0.2 },
+            { by: 'sunk', line: front('C F C G'), loud: 0.6, pan: 0.3 },
+            { by: 'cello', line: held('C3 F2 C3 G2'), loud: 0.42, pan: -0.05 },
+          ],
+          body: [
+            { by: 'xylo', line: BODY, loud: 1, pan: 0.1 },
+            { by: 'drip', line: BODY.replace(/F#5' A#5' C#6'/g, '. . X'), loud: 0.4, pan: 0.2 },
+            { by: 'clarinet', line: `${BACK} | ${ROUND} | ${rest(32)} | ${STROLL} | ${STROLL} | ${BACK}`, loud: 0.68, pan: -0.2 },
+            { by: 'saw', line: `${rest(64)} | ${BENCH} | ${rest(96)}`, loud: 0.5, pan: 0.05 },
+            { by: 'harmonium', line: `${rest(96)} | ${comp('C F C G C F C G C F G C', 'x*7, . |', { mid: 'E4', size: 3 }).replace(/ \|$/, '')}`, loud: 0.32, pan: 0.05 },
+            { by: 'sunk', line: front('C F G C F C Dm C Am Em F G C F C G C F C G C F G C'), loud: 0.48, pan: 0.3 },
+            { by: 'cello', line: held('C3 F2 G2 C3 F2 C3 D3 C3 A2 E2 F2 G2 C3 F2 C3 G2 C3 F2 C3 G2 C3 F2 G2 C3'), loud: 0.36, pan: -0.05 },
+          ],
+          close: [
+            { by: 'xylo', line: CLOSE, loud: 1.15, pan: 0.1 },
+            { by: 'drip', line: CLOSE.replace(/F#5' A#5' C#6'/g, '. . X'), loud: 0.5, pan: 0.2 },
+            { by: 'clarinet', line: `G4*2 E4*2 F4*2 D4*2 | C4*7 . | ${rest(8)}`, loud: 0.85, pan: -0.2 },
+            { by: 'sunk', line: `C3*2 E4 G4 G2*2 F4 B3 | C3+G3+C4+E4*7, . | ${rest(8)}`, loud: 0.62, pan: 0.3 },
+            { by: 'cello', line: `C3*4, G2*4, | C3*7, . | ${rest(8)}`, loud: 0.42, pan: -0.05 },
+          ],
+        };
+      },
+    },
   },
 };

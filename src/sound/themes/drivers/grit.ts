@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { again, rest } from '../write.ts';
+import { again, rest, shift } from '../write.ts';
 
 /** What gets said while it's being held. It isn't much. */
 const WORDS = 'A4*4 C5*2 | G4*6 | F4*4 G4*2 | D4*6';
@@ -111,6 +111,41 @@ export const theme: Theme = {
             { by: 'men', line: hold('D3', 4), loud: 0.45, pan: 0.15 },
             { by: 'crumhorn', line: `A4*4 C5*2 | G4*6 | F4*4 G4*2 | ${rest(6)}`, loud: 0.8, pan: 0.05 },
             { by: 'whistle', line: `${rest(18)} | . . . A5*3'`, loud: 0.62, pan: 0.35 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'He was told to hold the sea wall, so he’s holding it. The sea’s come round the other side to see if he’d like a hand.',
+      band: () => {
+        const by = (line: string) => shift(line, -2);
+        const tread = 'X . . x . .';
+        return {
+          step: 0.28,
+          bar: 6,
+          beat: 3,
+          open: [
+            { by: 'organ', line: by(hold('D3', 4)), loud: 0.62, pan: -0.15 },
+            { by: 'harmonium', line: by(hold('D3', 4)), loud: 0.4, pan: 0.2 },
+            { by: 'horn', line: by(WORDS), loud: 0.95, pan: 0.05 },
+            { by: 'frame', line: tread, loud: 0.45 },
+            { by: 'tide', line: `x ${rest(23)}`, loud: 0.5, pan: -0.35 },
+          ],
+          body: [
+            { by: 'organ', line: by(hold('D3', 26)), loud: 0.5, pan: -0.15 },
+            { by: 'harmonium', line: by(`${rest(48)} | ${hold('D3', 18)}`), loud: 0.32, pan: 0.2 },
+            { by: 'clarinet', line: by(`${rest(12)} | ${SMALL} | ${rest(96)}`), loud: 0.55, pan: 0.35 },
+            { by: 'women', line: by(`${rest(60)} | ${WEATHER} | ${rest(54)}`), loud: 0.58 },
+            { by: 'horn', line: by(`${rest(96)} | ${MORE} | ${rest(12)}`), loud: 0.72, pan: 0.05 },
+            { by: 'sunk', line: by(`${rest(96)} | D3*3, A3*3, | F3*3, A3*3, | Bb2*3, F3*3, | G2*3, D3*3, | D3*3, A3*3, | C3*3, G3*3, | Bb2*3, F3*3, | D3*6, | ${rest(12)}`), loud: 0.66, pan: -0.35 },
+            { by: 'frame', line: `${rest(60)} | ${again(`${tread} |`, 14)} ${rest(12)}`, loud: 0.34 },
+            { by: 'tide', line: `${again(`x ${rest(25)}`, 6)}`, loud: 0.36, pan: -0.35 },
+          ],
+          close: [
+            { by: 'organ', line: by(hold('D3', 4)), loud: 0.62, pan: -0.15 },
+            { by: 'harmonium', line: by(hold('D3', 4)), loud: 0.4, pan: 0.2 },
+            { by: 'horn', line: by(`A4*4 C5*2 | G4*6 | F4*4 G4*2 | ${rest(6)}`), loud: 0.9, pan: 0.05 },
+            { by: 'tide', line: `${rest(12)} x ${rest(11)}`, loud: 0.55, pan: 0.35 },
           ],
         };
       },

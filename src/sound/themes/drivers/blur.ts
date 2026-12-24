@@ -133,5 +133,35 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'You hear it go round the corner, and then go round the corner, and then go round the corner. It only went once. The street’s been folded.',
+      band: () => {
+        const by = (line: string) => shift(line, -3);
+        const up = (list: readonly (number | null)[]) => list.map((it) => (it === null ? null : it - 3));
+        const air = (chords: string) => by(comp(chords, 'x*36, . . . . |', { mid: 'C4', size: 3 })).replace(/ \|$/, '');
+        return {
+          step: 0.15,
+          bar: 8,
+          beat: 4,
+          open: [
+            ...gone('celesta', 1.05, up([0])),
+            { by: 'viol', line: by('A2*36, . . . .'), loud: 0.5, pan: 0.1 },
+            { by: 'drip', line: `x ${rest(23)} x ${rest(15)}`, loud: 0.4, pan: 0.3 },
+          ],
+          body: [
+            ...gone('celesta', 0.85, up([0, 5, null, null, 3, 0, -4])),
+            { by: 'saw', line: by(`${rest(80)} | ${SLOWLY} | ${rest(120)}`), loud: 0.6, pan: -0.05 },
+            { by: 'sunk', line: `${rest(80)} | ${by(comp('Am F C E', 'b . . . 2 . . . 3 . . . 2 . . . 1 . . .', { mid: 'A3', low: 'A2' }))} | ${rest(120)}`, loud: 0.55, pan: 0.3 },
+            { by: 'harmonium', line: `${rest(160)} | ${air('C Am F')}`, loud: 0.36 },
+            { by: 'viol', line: by('A2*36, . . . . | D3*36, . . . . | A2*18, . . F2*18, . . | C3*18, . . E2*18, . . | C3*36, . . . . | A2*36, . . . . | F2*36, . . . .'), loud: 0.42, pan: 0.1 },
+            { by: 'drip', line: `x ${rest(23)} x ${rest(15)}`, loud: 0.32, pan: 0.3 },
+          ],
+          close: [
+            ...gone('celesta', 1.05, up([0])),
+            { by: 'viol', line: by('A2*40,'), loud: 0.5, pan: 0.1 },
+          ],
+        };
+      },
+    },
   },
 };
