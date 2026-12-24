@@ -1503,12 +1503,12 @@ They're meant to be as different as the drivers are, and not all of them are tun
 
 | | |
 | --- | --- |
-| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh |
-| Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep |
+| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh, Commander Flockhart |
+| Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep, Una Ware |
 | One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick, Mr Gloopkins |
-| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot |
+| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Ruts, Misty |
-| Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird |
+| Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird, DriverGuy |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift, Evelyn Tide |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie, Viola |
 | Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Smudge, Voltage, Clementine, Dollop |
