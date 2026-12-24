@@ -22,6 +22,8 @@ const LINES = {
   mute: <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" />,
   noMusic: <path d="M9 13v4.5M9 8V5.5l10-2v8M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM4 4l16 16" />,
   music: <path d="M9 17.5V5.5l10-2v12M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />,
+  up: <path d="M12 20V5M5.5 11L12 4.5l6.5 6.5" strokeWidth={3.4} />,
+  down: <path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5" strokeWidth={3.4} />,
   pencil: <path d="M4 20l1.2-4.6L16.4 4.2l3.4 3.4L8.6 18.8zM13.6 7l3.4 3.4" />,
 } satisfies Record<string, ReactNode>;
 
@@ -57,7 +59,20 @@ export function Star({ on = true, size = 14 }: { on?: boolean; size?: number }) 
 const cloud = (fill: string) => <path d="M9 19c-7 0-7-9-1-9 1-7 11-8 13-2 7-1 8 11 1 11z" fill={fill} />;
 
 /** 32 × 32, same ink as the drawings. */
-const PICTURES: Record<ConditionId | AbilityId | PerkId, ReactNode> = {
+const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch', ReactNode> = {
+  // These two sit next to an amount, at about half the size of everything else.
+  coin: (
+    <>
+      <circle cx={16} cy={16} r={13.5} fill="var(--cab)" />
+      <path d="M20.5 9.5c-3-2-5 0-5.5 3l-1.4 7.5c-.6 3-2 4-4.2 3M10.8 14.8h8.4" strokeWidth={3} />
+    </>
+  ),
+  watch: (
+    <>
+      <circle cx={16} cy={16} r={13.5} fill="#FFF" />
+      <path d="M16 9v7.5l5 3" strokeWidth={3.4} />
+    </>
+  ),
   rain: (
     <>
       {cloud('#C4D8F5')}

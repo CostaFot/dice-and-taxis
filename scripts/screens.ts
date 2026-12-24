@@ -1,6 +1,7 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
+import { PERK_LIST } from '../src/content/perks.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
@@ -13,7 +14,7 @@ import { browser, type Page, sleep } from './browser.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, every driver, the photo and the front page on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, every driver, the biggest sums, the photo and the front page on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199.
@@ -47,6 +48,7 @@ function look(): string[] {
     if (element.matches('.row-line') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
     if (element.matches('button:not(.pill-home, .link)') && !scrolls && box.height < 43.5) say('too small to press', element);
   }
+  for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
   // The paper hides whatever's off the bottom of it, and the photo gives way before that. It might still
   // be on its way in, so these go by the size it's going to be.
   const paper = document.querySelector('.paper');
@@ -64,10 +66,10 @@ function look(): string[] {
 
 const problems = new Map<string, Set<string>>();
 
+const report = (problem: string, where: string) => problems.set(problem, (problems.get(problem) ?? new Set()).add(where));
+
 async function check(page: Page, where: string): Promise<void> {
-  for (const problem of [...(await page.ask<string[]>(`(${look.toString()})()`)), ...page.errors().map((error) => `error: ${error}`)]) {
-    problems.set(problem, (problems.get(problem) ?? new Set()).add(where));
-  }
+  for (const problem of [...(await page.ask<string[]>(`(${look.toString()})()`)), ...page.errors().map((error) => `error: ${error}`)]) report(problem, where);
 }
 
 /** Opens the app in the middle of this day. */
@@ -82,6 +84,8 @@ async function open(page: Page, run: Run): Promise<void> {
   await sleep(80);
 }
 
+const SHEET_TOP = `document.querySelector('.sheet').getBoundingClientRect().top`;
+
 /** Everybody takes a turn at the top of the list, as a stranger, as a friend and saying no. */
 async function cast(page: Page): Promise<void> {
   for (const slots of [3, 4]) {
@@ -90,6 +94,9 @@ async function cast(page: Page): Promise<void> {
     for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
     for (const [width, height] of PHONES) {
       await page.size(width, height);
+      // Where everything is before anybody's been tapped, which is where it has to stay.
+      await open(page, day);
+      const still = await page.ask<number>(SHEET_TOP);
       for (const d of DRIVERS) {
         const others = DRIVERS.filter((other) => other !== d).map((other) => other.id);
         for (const says of [null, 'known', ...d.reject]) {
@@ -101,11 +108,57 @@ async function cast(page: Page): Promise<void> {
           });
           const [first] = run.market.slots;
           if (first && says !== null && says !== 'known') Object.assign(first, { says, saysFor: 9 });
-          run.market.selected = first?.key ?? null;
+          if (first) perform(run, { type: 'select', key: first.key });
           await open(page, run);
           await check(page, `${width}×${height}, ${slots} drivers`);
+          if (Math.abs((await page.ask<number>(SHEET_TOP)) - still) > 0.5) report(`moves when you tap: ${d.name}`, `${width}×${height}, ${slots} drivers`);
         }
       }
+    }
+  }
+}
+
+/** More money than anybody's going to have, with every button there is: on offer, haggled over, being thought about, and with nobody chosen. */
+async function sums(page: Page): Promise<void> {
+  const perks = Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks]));
+  const day = startRun({ seed: 1, loadout: loadoutFor({ ...newSave(), perks }) });
+  perform(day, { type: 'start' });
+  Object.assign(day, { money: 995 });
+  Object.assign(day.journey, { pay: 235 });
+  day.market.wave = 99;
+  const longest = DRIVERS.reduce((a, b) => (b.short.length > a.short.length ? b : a)).id;
+  const [offer] = day.market.slots;
+  if (!offer) throw new Error('Nobody about');
+  Object.assign(offer, { driver: longest, ask: 240, left: 60, stay: 60 });
+  const states: Record<string, (run: Run) => void> = {
+    'nobody chosen': () => {},
+    'everything used': (run) => {
+      perform(run, { type: 'select', key: offer.key });
+      for (const ability of ['check', 'voucher', 'sobStory', 'airplane'] as const) perform(run, { type: 'ability', ability });
+      run.market.selected = null;
+    },
+    haggling: (run) => {
+      perform(run, { type: 'select', key: offer.key });
+      perform(run, { type: 'ability', ability: 'voucher' });
+      perform(run, { type: 'bid', amount: 235 });
+    },
+    'far too late': (run) => {
+      run.clock += timeLeft(run).spare + 12;
+      perform(run, { type: 'select', key: offer.key });
+    },
+    asking: (run) => {
+      perform(run, { type: 'select', key: offer.key });
+      perform(run, { type: 'offer' });
+      if (run.market.bid) run.market.bid.left = 60;
+    },
+  };
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const [name, change] of Object.entries(states)) {
+      const run = structuredClone(day);
+      change(run);
+      await open(page, run);
+      await check(page, `${width}×${height}, ${name}`);
     }
   }
 }
@@ -121,7 +174,8 @@ async function nerves(page: Page): Promise<void> {
       for (const spare of [14, 4, 2, -28]) {
         const run = structuredClone(day);
         run.market.wave = 99;
-        if (chosen) run.market.selected = run.market.slots.find((offer) => offer !== null)?.key ?? null;
+        const somebody = run.market.slots.find((offer) => offer !== null);
+        if (chosen && somebody) perform(run, { type: 'select', key: somebody.key });
         run.clock += timeLeft(run).spare - spare;
         await open(page, run);
         await check(page, `${width}×${height}, ${spare} minutes to spare`);
@@ -217,6 +271,7 @@ try {
   await page.size(390, 844);
   await page.go(HOME);
   await nerves(page);
+  await sums(page);
   await cast(page);
   await papers(page);
   await photo(page);

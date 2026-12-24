@@ -25,7 +25,7 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
-| `npm run screens` | Every driver and the wordiest front pages on five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps or gets cut short. Needs Chromium and about five minutes |
+| `npm run screens` | Every driver, the biggest sums and the wordiest front pages on five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about five minutes |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and about ten seconds |
 | `npm run build` | Typecheck, then build to `dist/` |
 
@@ -74,6 +74,10 @@ pull request (Costa, 23 December 2026).
   - `paper.ts` reads a finished day the way the local paper would: which story leads, who's in the
     photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
   - `likely.ts` turns a chance into High, Even or Low. That's all a player is ever told about one.
+  - `outlook.ts` is when a driver would get you there and what you'd have then, if nothing happens.
+    Whatever guesses about a booking asks it.
+  - `money.ts` has the one way to round money. `pay` in `run.ts` uses it, and is the only thing that
+    moves any.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
   looks for the player. Data only. `powers.ts` is the drivers who change, make deals or need feeding.
@@ -119,7 +123,9 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A trait:** its id in `TraitId`, an entry in `traits.ts` and somebody who has it. What it does is a
   mixture of `Effects` (`types.ts`), and the comments there say what each of them is. Something that
   isn't in there needs a rule in `ride.ts` or `booking.ts` and a test in `effects.test.ts`, but look
-  twice first. Anything that costs the player goes on a trait they can see, not on a hidden one.
+  twice first. Anything that costs the player goes on a trait they can see, not on a hidden one. If it's
+  sure to change when you'd arrive or what you'd have then, `outlook.ts` has to know, or the offer panel
+  guesses wrong.
 - **A driver who changes, makes deals or needs feeding:** an entry in `POWERS` (`powers.ts`), with a
   meter, some moves, or both. What they turn into is a `Form` and what the player can ask for is a
   `Move`, and those are made of `Effects` too. The buttons work out what a move costs from its numbers.
@@ -152,7 +158,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   can't read `var(--pink)`.
 
 `npm test` catches the usual slips: text too long for a phone, a blank left in a sentence, a
-condition with no encounter, a trait nobody has, a headline that doesn't fit.
+condition with no encounter, a trait nobody has, a headline that doesn't fit, money that isn't in fives.
 
 Changing the shape of `Run` or `Save` in a way old ones can't survive needs a new `version`. A
 day that can't be played is dropped. A save that can't be read loses somebody their progress,
@@ -163,6 +169,13 @@ so convert those.
 - **Nobody sees a percentage.** `<Chance of={…} />` draws the label, wherever a chance turns up. It has
   to be the real chance, going by what the player knows. When something's certain, say what happens
   instead of calling it high.
+- **Every amount is a multiple of ƒ5.** Write them that way in `src/content/`. Anything worked out goes
+  through `toFive` once, at the end, before it's shown or charged.
+- **`<Change money={…} />` or `<Change minutes={…} />` says what something does to you,** wherever it
+  turns up. Give it two numbers when it could be anything between them. Minutes are counted the way the
+  rules count them, so above zero is time lost.
+- **A button that can't be used says why.** Make it `aria-disabled` and not `disabled`, so it can still
+  be pressed, and have the rules `notify`.
 
 ## Colour
 

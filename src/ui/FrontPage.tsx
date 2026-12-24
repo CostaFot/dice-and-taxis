@@ -61,7 +61,7 @@ export function FrontPage({ run, you, number }: FrontPageProps) {
         <p className="paper-date">
           <span>No. {number}, late edition</span>
           <span>{MOTTO}</span>
-          <span>ƒ1</span>
+          <span>ƒ5</span>
         </p>
       </header>
       <h1 style={{ gap: across * GAP }}>
