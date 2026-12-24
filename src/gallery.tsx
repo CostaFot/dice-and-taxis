@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { type BitId, BITS, draw, STAMP_ROOM } from './art/bits.ts';
-import { Portrait } from './art/portraits.tsx';
+import { Face, Portrait } from './art/portraits.tsx';
 import { Journalist } from './art/journalists.tsx';
 import { Missed, PRESS } from './art/press.tsx';
 import { SCENES } from './art/scenes.tsx';
@@ -15,13 +15,14 @@ import { ABILITIES } from './content/abilities.ts';
 import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
 import type { Press, TitleId } from './game/edition.ts';
 import { PERKS } from './content/perks.ts';
+import { FORMS, MOVES, POWERS } from './content/powers.ts';
 import { DRIVERS } from './content/drivers.ts';
 import { ENCOUNTERS } from './content/encounters.ts';
 import { GOSSIP } from './content/gossip.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
-import type { CityId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
+import type { CityId, DriverId, Expression, Feeling, FormId, SceneId, You } from './game/types.ts';
 import { LOOKS } from './content/looks.ts';
 import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
@@ -66,7 +67,7 @@ const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('sce
 const TITLES: TitleId[] = ['redLight', 'gildedGazette', 'optimisedTimes', 'nullSignal', 'bentQuill', 'royalChronicle'];
 
 /** Scenes that only happen with one driver. */
-const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx' };
+const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', crossing: 'madoria', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx' };
 
 /** Where it happens. The ones that can happen anywhere go by `stage`. */
 const cityOfScene = (id: SceneId): CityId => {
@@ -339,6 +340,38 @@ function Papers() {
   );
 }
 
+/** Everything a driver can turn into. */
+const formsFor = (id: DriverId): FormId[] => {
+  const { meter, moves } = POWERS[id] ?? { moves: [] };
+  const asked = moves.flatMap((move) => MOVES[move].form ?? MOVES[move].boost?.form ?? []);
+  return [...(meter?.forms.map(({ form }) => form) ?? []), ...asked];
+};
+
+/** The ones who change, in everything they change into: on a card, in a list and in the mirror. `?only=forms`. */
+function Changes() {
+  return (
+    <div className="row">
+      {DRIVERS.flatMap(({ id }) =>
+        formsFor(id).map((form) => (
+          <div key={`${id} ${form}`} style={{ width: 268 }}>
+            <div className="row big" style={{ gap: 4, flexWrap: 'nowrap' }}>
+              <Portrait id={id} forms={[form]} />
+              <Portrait id={id} forms={[form]} mood="good" />
+            </div>
+            <div className="row small" style={{ gap: 4, alignItems: 'center', flexWrap: 'nowrap' }}>
+              <Portrait id={id} forms={[form]} />
+              <svg viewBox="-5 22 134 64" width={150} style={{ background: DRIVERS.find((d) => d.id === id)?.car, borderRadius: 18 }}>
+                <Face id={id} mood="bad" forms={[form]} />
+              </svg>
+              {FORMS[form].name}
+            </div>
+          </div>
+        )),
+      )}
+    </div>
+  );
+}
+
 /** Everything the drivers say about each other, as it looks on the way. `?only=gossip&who=doris,kev&size=360x640&light=night`. */
 function Overheard() {
   const width = parseInt(query.get('size') ?? '390', 10);
@@ -432,6 +465,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
           </div>
         </>
       )}
+      {(!only || only === 'forms') && <Changes />}
       {(!only || only === 'sounds') && <Soundboard />}
       {(!only || only === 'you') && <Player />}
       {(!only || only === 'icons') && <Icons />}

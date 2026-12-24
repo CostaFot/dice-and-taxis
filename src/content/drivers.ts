@@ -1,8 +1,8 @@
 import type { Driver, DriverId } from '../game/types.ts';
-
-const she = { they: 'she', them: 'her', their: 'her' };
-const he = { they: 'he', them: 'him', their: 'his' };
-const it = { they: 'it', them: 'it', their: 'its' };
+import { LEGENDS } from './cast/legends.ts';
+import { he, it, she } from './cast/pronouns.ts';
+import { TOWN } from './cast/town.ts';
+import { WONDERS } from './cast/wonders.ts';
 
 /** The cast. Fixed, so players get to know them: who's worth it, who's cheap, and who's lying. */
 export const DRIVERS: readonly Driver[] = [
@@ -591,7 +591,7 @@ export const DRIVERS: readonly Driver[] = [
     cancels: 0.03,
     car: '#3F74E8',
     dice: '#FFB02E',
-    quote: 'Do not tap the glass. I am technically the driver.',
+    quote: 'Please do not tap the glass. I am technically the driver.',
     accept: ['Approved. Somebody will be with you shortly. It’s me.', 'Yes. You have the right to remain on the pavement.'],
     reject: ['Too low for a fare. Too low for a bribe, as well.', 'By law you’d owe me a hen on top. I was letting that go.'],
     leave: 'Unit 404 has gone to arrest a wheelie bin. It came quietly.',
@@ -634,7 +634,7 @@ export const DRIVERS: readonly Driver[] = [
     cancels: 0.04,
     car: '#231B54',
     dice: '#35E6FF',
-    quote: 'I’ll do it in record time. Please ignore the smoke.',
+    quote: 'I can get you there in record time. Please ignore the smoke.',
     accept: ['Fine. Which way up do you go?', 'Yes. Are you fragile? I have to ask.'],
     reject: ['That’s what a letter costs.', 'No. I’d need twice that, and a signature.'],
     leave: 'Nyx-9 has gone through a wall. She says there’s a door in it.',
@@ -661,6 +661,9 @@ export const DRIVERS: readonly Driver[] = [
     farewell: 'Do I leave you here, or with a neighbour?',
     review: { good: 'Arrived undamaged. Didn’t rattle.', bad: 'Badly packed. Came loose at the lights.' },
   },
+  ...TOWN,
+  ...LEGENDS,
+  ...WONDERS,
 ];
 
 const byId = new Map<DriverId, Driver>(DRIVERS.map((driver) => [driver.id, driver]));

@@ -540,7 +540,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     id: 'the-crossing',
     title: 'The crossing',
     tags: ['traffic', 'route'],
-    scene: 'crossing',
+    scene: 'levelCrossing',
     press: { section: 'Travel', shows: 'The barrier' },
     cities: ['future'],
     weight: 1.5,

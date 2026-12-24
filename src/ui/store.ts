@@ -228,6 +228,7 @@ const live = ({ screen, run, dossier }: State): boolean =>
   screen === 'day' &&
   dossier === null &&
   run !== null &&
+  !run.ride?.asking &&
   (run.phase === 'booking' || run.phase === 'pickup' || run.phase === 'ride' || (run.phase === 'encounter' && (run.encounter?.timer ?? 0) > 0));
 
 function frame(now: number): void {

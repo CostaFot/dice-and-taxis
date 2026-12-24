@@ -1,4 +1,5 @@
 import type { Trait, TraitId } from '../game/types.ts';
+import { CAST_TRAITS } from './cast/traits.ts';
 
 /**
  * Traits do the interesting work: some change the dice, some change which encounters turn up,
@@ -264,6 +265,7 @@ const list: Trait[] = [
     blurb: 'Adds 3 to any roll about a conversation.',
     mods: { conversation: 3 },
   },
+  ...CAST_TRAITS,
 ];
 
 export const TRAITS = Object.fromEntries(list.map((trait) => [trait.id, trait])) as Record<TraitId, Trait>;

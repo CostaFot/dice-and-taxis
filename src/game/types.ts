@@ -236,7 +236,42 @@ export type DriverId =
   | 'brenda'
   | 'gary'
   | 'unit404'
-  | 'nyx';
+  | 'nyx'
+  | 'cardboard'
+  | 'vito'
+  | 'stavros'
+  | 'missBehave'
+  | 'alex'
+  | 'teddy'
+  | 'roxie'
+  | 'tanaka'
+  | 'priya'
+  | 'kenji'
+  | 'singh'
+  | 'jiyoon'
+  | 'influencer'
+  | 'cassandra'
+  | 'mortimer'
+  | 'altitude'
+  | 'snooze'
+  | 'examiner'
+  | 'pablo'
+  | 'zip'
+  | 'xandria'
+  | 'maximus'
+  | 'chronos'
+  | 'rex'
+  | 'blur'
+  | 'momentum'
+  | 'voltage'
+  | 'flashstep'
+  | 'grit'
+  | 'burst'
+  | 'madoria'
+  | 'hexa'
+  | 'gearshift'
+  | 'overdrive'
+  | 'pompom';
 
 export type TraitId =
   | 'grandma'
@@ -448,7 +483,9 @@ export interface Effects {
 export interface Trait extends Effects {
   id: TraitId;
   name: string;
-  /** What it does to you, in the player's terms. */
+  /** For the list of drivers, where two of these and a question mark go on one line. */
+  short?: string;
+  /** What it does to you, in the player's terms. All of a driver's have to fit on four lines. */
   blurb: string;
   /** Turns the first disaster of a ride into something merely fine. */
   saves?: { text: string; news: string };
@@ -517,6 +554,8 @@ export interface Form extends Effects {
   trait: TraitId;
   /** Added to the meter at every stop while they're in it. */
   meter?: number;
+  /** The whole car can feel it. */
+  shakes?: boolean;
 }
 
 /** Something about a driver that goes up and down, in plain sight. */
@@ -605,8 +644,10 @@ export interface Power {
   /** What they set off as, for anyone who can be told. */
   form?: FormId;
   moves: readonly MoveId[];
-  /** Won't set off until the player's picked one. The clock waits. */
-  asks?: string;
+  /** The question to answer before they'll set off. The clock waits. */
+  asks?: { question: string; small: string };
+  /** What asking them for something is called, in two words or so. */
+  verb?: string;
 }
 
 /** What it's like to owe somebody. It follows the player into other people's cars. */
@@ -617,7 +658,7 @@ export interface Owing extends Effects {
   first: number;
   more: number;
   most: number;
-  /** What it does until it's settled. */
+  /** What it does until it's settled. `{n}` is how many times over. */
   does: string;
 }
 
@@ -678,8 +719,8 @@ export interface Driver {
   /** The same, as the paper has it. */
   cancelNews: string;
   /**
-   * What they say when they drop you off. With `quote`, on their card, and `says.default`, when
-   * something happens, that's their three catchphrases.
+   * What they say when they drop you off. The newer drivers have three catchphrases: `quote` on their
+   * card, one for when something happens, and this.
    */
   farewell?: string;
   review: { good: string; bad: string };
@@ -699,6 +740,8 @@ export interface Outcome {
   refund?: number;
   /** The ride ends here and the player has to book again. */
   stranded?: boolean;
+  /** Added to the driver's meter, for one who has one. */
+  meter?: number;
 }
 
 export interface Choice {
@@ -799,11 +842,12 @@ export type SceneId =
   | 'blink'
   | 'billboard'
   | 'washer'
-  | 'crossing'
+  | 'levelCrossing'
   | 'permit'
   | 'personality'
   | 'loading'
-  | 'wall';
+  | 'wall'
+  | 'crossing';
 
 /** The same encounter, told differently because of what's going on in the city, or which city it is. */
 export interface Variant {

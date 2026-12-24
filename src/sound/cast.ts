@@ -1,18 +1,13 @@
 import type { DriverId } from '../game/types.ts';
 import { pitch } from './band.ts';
+import { CAST_HORNS } from './cast/horns.ts';
+import { CAST_VOICES, echo } from './cast/voices.ts';
 import { EFFECTS } from './effects.ts';
 import { crunch, hiss, judder, type Kit, level, mouth, type Points, type Sound, struck, through, tone } from './kit.ts';
 import { bell, crowd, ding, hoot, raspberry, shutter, slurp } from './props.ts';
 import { speak, type Voice } from './speech.ts';
 
 /** What each driver sounds like: how they talk, and what they've got instead of a horn. */
-
-/** In a church, mostly. */
-const echo = (k: Kit) => {
-  const both = level(k, 0.75);
-  both.connect(level(k, 0.4, k.hall));
-  return both;
-};
 
 /** Two of them in one car. Keith goes first, and Marge has the last word. */
 const MARGE: Voice = { hz: 218, range: 6, speed: 1.25, size: 0.87, breath: 0.25 };
@@ -90,6 +85,7 @@ export const VOICES: Record<DriverId, Voice> = {
       return both;
     },
   },
+  ...CAST_VOICES,
 };
 
 /** Reads out a line the way this driver would. Quotes take turns when there are two of them. */
@@ -286,4 +282,5 @@ export const HORNS: Record<DriverId, Sound> = {
   gary: phones,
   unit404: announcement,
   nyx: reboot,
+  ...CAST_HORNS,
 };

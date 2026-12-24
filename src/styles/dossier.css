@@ -85,12 +85,11 @@
 }
 
 /* Too small to say it on, so only when there's news. */
-:is(.met, .highlight-face) .opens-tab:not(.opens-new) {
+:is(.met, .highlight-face, .debt) .opens-tab:not(.opens-new) {
   display: none;
 }
 
-.met .opens-tab,
-.highlight-face .opens-tab {
+:is(.met, .highlight-face, .debt) .opens-tab {
   top: -3px;
   left: -3px;
 }
@@ -106,12 +105,11 @@
   grid-area: 1 / 1 / span 3 / auto;
 }
 
-.review > .portrait,
-.review > .opens {
+:is(.review, .farewell, .debt) > :is(.portrait, .opens) {
   grid-area: 1 / 1;
 }
 
-.review > .opens {
+:is(.review, .farewell) > .opens {
   align-self: stretch;
 }
 

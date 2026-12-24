@@ -6,6 +6,7 @@ import { driver } from '../content/drivers.ts';
 import { acceptChance, cooldownOf, highestBid, inUse, offerBy, priceOf, refreshCost } from '../game/booking.ts';
 import { COIN } from '../game/money.ts';
 import { outlookFor } from '../game/outlook.ts';
+import { formsAtFirst, leftAs } from '../game/powers.ts';
 import { hurryFor } from '../game/time.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
@@ -14,6 +15,7 @@ import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { MapStage } from './MapStage.tsx';
 import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Traits } from './parts.tsx';
+import { DebtBadges } from './Power.tsx';
 import { game } from './store.ts';
 
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
@@ -21,7 +23,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
   const known = run.known.includes(d.id);
   const pending = run.market.bid?.key === offer.key;
   const price = priceOf(offer);
-  const { arrival, spare } = outlookFor(run, offer, price);
+  const { arrival, spare, roughly } = outlookFor(run, offer, price);
   return (
     <button
       type="button"
@@ -30,7 +32,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
       disabled={run.market.bid !== null && !pending}
       onClick={() => game.act({ type: 'select', key: offer.key })}
     >
-      <Ring id={d.id} share={pending ? 1 : offer.left / offer.stay} mood={offer.says ? 'bad' : 'calm'}>
+      <Ring id={d.id} share={pending ? 1 : offer.left / offer.stay} mood={offer.says ? 'bad' : 'calm'} forms={formsAtFirst(run, d.id).map(({ id }) => id)}>
         {selected && (
           <span className="face-picked">
             <Icon name="check" size={15} />
@@ -38,7 +40,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
         )}
       </Ring>
       <span className="row-who">
-        <span className="row-name">
+        <span className={d.name.length > 20 ? 'row-name row-name-long' : 'row-name'}>
           {d.name}
           <span className="row-stars" role="img" aria-label={`${d.stars} ${d.stars === 1 ? 'star' : 'stars'}`}>
             {Array.from({ length: d.stars }, (_, i) => (
@@ -62,7 +64,9 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
           <strong className={price > run.money ? 'price price-over' : offer.voucher ? 'price price-cut' : 'price'}>{money(price)}</strong>
         </span>
         <span className={`margin margin-${hurryFor(spare)}`}>{margin(spare)}</span>
-        <span className="row-there">arriving {arriving(arrival)}</span>
+        <span className="row-there">
+          {roughly ? 'about' : 'arriving'} {arriving(arrival)}
+        </span>
       </span>
     </button>
   );
@@ -174,11 +178,12 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
   const chance = acceptChance(run, offer, amount);
   const waiting = bid?.key === offer.key;
   const gone = offer.patience <= 0;
+  const state = leftAs(run, d.id);
   return (
     <div className="panel">
       <div className="panel-traits">
         {d.traits.map((id) => (
-          <TraitLine key={id} id={id} />
+          <TraitLine key={id} id={id} now={state?.trait === id ? state : undefined} />
         ))}
         {run.known.includes(d.id) ? (
           <TraitLine id={d.hidden} hidden />
@@ -244,7 +249,8 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
 /** What this offer does to your money, starting from what it says you've got at the top of the screen. */
 function Sums({ run, offer }: { run: Run; offer: Offer }) {
   const { amount } = run.market;
-  const { spare, back, early, change, money: after } = outlookFor(run, offer, amount);
+  const { spare, back, early, bonus, change, money: after } = outlookFor(run, offer, amount);
+  const comes = back + (bonus?.money ?? 0);
   return (
     <dl className="facts wallet meter">
       <div>
@@ -252,8 +258,11 @@ function Sums({ run, offer }: { run: Run; offer: Offer }) {
         <dd>{money(-amount)}</dd>
       </div>
       <div>
-        <dt>{early > 0 ? 'If this early' : spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : 'No pay if late'}</dt>
-        <dd>{back > 0 ? `+${money(back)}` : money(back)}</dd>
+        <dt>
+          {early > 0 ? 'If this early' : spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : bonus ? 'If late' : 'No pay if late'}
+          {bonus && ' + bonus'}
+        </dt>
+        <dd>{comes > 0 ? `+${money(comes)}` : money(comes)}</dd>
       </div>
       <div>
         <dt>You’d have, if nothing happens</dt>
@@ -286,8 +295,8 @@ function Nobody({ run, first }: { run: Run; first: boolean }) {
 
 /** The same guess as on their card, said again where the bar is. */
 function notesFor(run: Run, offer: Offer) {
-  const { arrival, spare } = outlookFor(run, offer, run.market.amount);
-  const there = `arriving ${arriving(arrival)}`;
+  const { arrival, spare, roughly } = outlookFor(run, offer, run.market.amount);
+  const there = `arriving ${roughly ? 'about ' : ''}${arriving(arrival)}`;
   const note = hurryFor(spare) === 'last' ? `on the limit, ${there}` : `${there}, if nothing happens`;
   return { spare: note, late: note, sure: true };
 }
@@ -299,7 +308,9 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
     <>
       <MapStage run={run} selected={selected}>
         <TopBar run={run} onHome={game.home} />
-        <Conditions run={run} />
+        <Conditions run={run}>
+          <DebtBadges run={run} />
+        </Conditions>
         <Toast notice={run.notice} />
       </MapStage>
       <Sheet name="booking">

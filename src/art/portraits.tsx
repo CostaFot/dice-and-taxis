@@ -1,10 +1,10 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import { driver } from '../content/drivers.ts';
-import type { DriverId } from '../game/types.ts';
-import { Cheeks, Eyes, INK, Ink, type Mood, Mouth, Puff } from './kit.tsx';
-
-/** Every driver, on a 120 × 120 board, in three moods. */
-type Drawing = (props: { mood: Mood }) => ReactNode;
+import type { DriverId, FormId } from '../game/types.ts';
+import { LEGENDS_ART } from './cast/legends.tsx';
+import { TOWN_ART } from './cast/town.tsx';
+import { WONDERS_ART } from './cast/wonders.tsx';
+import { Cheeks, type Drawing, Eyes, INK, Ink, type Mood, Mouth, Puff } from './kit.tsx';
 
 const Doris: Drawing = ({ mood }) => (
   <Ink>
@@ -652,20 +652,25 @@ const DRAWINGS: Record<DriverId, Drawing> = {
   gary: Gary,
   unit404: Unit404,
   nyx: Nyx,
+  ...TOWN_ART,
+  ...LEGENDS_ART,
+  ...WONDERS_ART,
 };
 
+const AS_THEY_COME: readonly FormId[] = [];
+
 /** The drawing alone, for putting inside another picture. */
-export function Face({ id, mood = 'calm' }: { id: DriverId; mood?: Mood }) {
+export function Face({ id, mood = 'calm', forms = AS_THEY_COME }: { id: DriverId; mood?: Mood; forms?: readonly FormId[] }) {
   const Drawing = DRAWINGS[id];
-  return <Drawing mood={mood} />;
+  return <Drawing mood={mood} forms={forms} />;
 }
 
-/** A portrait on the driver's own colour. */
-export function Portrait({ id, mood = 'calm', className = '' }: { id: DriverId; mood?: Mood; className?: string }) {
+/** A portrait on the driver's own colour. `forms` is what they've turned into, for the ones who do. */
+export function Portrait({ id, mood = 'calm', forms, className = '' }: { id: DriverId; mood?: Mood; forms?: readonly FormId[]; className?: string }) {
   return (
     <span className={`portrait ${className}`} style={{ '--car': driver(id).car } as CSSProperties}>
       <svg viewBox="0 0 120 120" aria-hidden="true">
-        <Face id={id} mood={mood} />
+        <Face id={id} mood={mood} forms={forms} />
       </svg>
     </span>
   );

@@ -4,19 +4,22 @@ import { Icon, Picture } from '../art/icons.tsx';
 import { Windscreen } from '../art/Windscreen.tsx';
 import { driver } from '../content/drivers.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
+import { POWERS } from '../content/powers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
 import { cooldownOf, ready } from '../game/booking.ts';
 import { refundOf, taken } from '../game/money.ts';
+import { formsOf, meterMove, movesNow, pleads } from '../game/powers.ts';
 import { allOrNothing, canChoose, costOf, fill, oddsFor, refusalOf, rollSeconds, tale } from '../game/ride.ts';
 import { cityFor } from '../game/run.ts';
 import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, Choice as Option, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
+import type { ActiveEncounter, Band, Choice as Option, DriverId, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { Opens } from './Dossier.tsx';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
+import { Gauge, MoveChoices, Moves } from './Power.tsx';
 import { Chance, Change, Choice, SecretCard, Sheet, Speech, Tip, Toast, TopBar } from './parts.tsx';
 import { game, useStore } from './store.ts';
 
@@ -85,21 +88,23 @@ function Track({ roll, shown, extreme, live }: TrackProps) {
 function Swing({ minutes, money: florins = [0, 0] }: { minutes?: Range; money?: Range }) {
   const [least, most] = minutes ?? florins;
   if (least === 0 && most === 0) return null;
-  const say = (amount: number | Range) => (minutes ? <Change minutes={amount} /> : <Change money={amount} />);
+  const say = (amount: number | Range, again = false) => (minutes ? <Change minutes={amount} again={again} /> : <Change money={amount} again={again} />);
   if (least >= 0 || most <= 0) return say([least, most]);
   return (
     <span>
-      {say(minutes ? least : most)} to {say(minutes ? most : least)}
+      {say(minutes ? least : most)} to {say(minutes ? most : least, true)}
     </span>
   );
 }
 
-/** What comes of something, in the same order every time: the clock, the purse, then whether you're still in the car. */
-function What({ is: { minutes, money: change, onFoot } }: { is: Stake }) {
-  const changes = [...minutes, ...change].some((amount) => amount !== 0) && (
+/** What comes of something, in the same order every time: the clock, the purse, the driver's meter, then whether you're still in the car. */
+function What({ is: { minutes, money: change, meter: by = [0, 0], onFoot }, driver: id }: { is: Stake; driver: DriverId }) {
+  const meter = POWERS[id]?.meter;
+  const changes = [...minutes, ...change, ...by].some((amount) => amount !== 0) && (
     <>
       <Swing minutes={minutes} />
       <Swing money={change} />
+      {meter && by.some((amount) => amount !== 0) && <Moves meter={meter} by={by} />}
     </>
   );
   if (onFoot === 'never') return changes || 'No harm done';
@@ -139,6 +144,7 @@ function Prospects({ run, option, choice }: { run: Run; option: Option; choice: 
   }
   if (!stakes || !canChoose(run, option)) return <span className="choice-odds">You haven’t got ƒ{costOf(run, option)}</span>;
   const { first, well, badly } = stakes;
+  const id = (run.ride as Ride).driver;
   const before = (first.minutes !== 0 || first.money !== 0) && (
     <>
       {first.money !== 0 && <Change money={first.money} />}
@@ -151,12 +157,12 @@ function Prospects({ run, option, choice }: { run: Run; option: Option; choice: 
       <span className="choice-odds">
         {odds.trait && <Because of={odds.trait} helps={odds.helps} />}
         {before}
-        <What is={only} />
+        <What is={only} driver={id} />
       </span>
     );
   }
   // Nothing's certain with somebody who's still hiding something, unless they've seen how it ends.
-  const certain = (odds.seen !== null || run.known.includes((run.ride as Ride).driver)) && (!well || !badly);
+  const certain = (odds.seen !== null || run.known.includes(id)) && (!well || !badly);
   return (
     <>
       <span className="choice-odds">
@@ -170,7 +176,7 @@ function Prospects({ run, option, choice }: { run: Run; option: Option; choice: 
               <span key={i} className={certain ? 'choice-odds' : 'choice-goes'}>
                 {!certain && <span>{i === 0 ? 'Goes well' : 'Goes badly'}</span>}
                 <span className="choice-odds">
-                  <What is={stake} />
+                  <What is={stake} driver={id} />
                 </span>
               </span>
             ),
@@ -208,6 +214,9 @@ function Effects({ run, ride, active, outcome }: { run: Run; ride: Ride; active:
   for (const [i, { label: what, amount }] of sums.entries()) {
     if (amount !== 0) list.push({ what: <Change money={changes[i] ?? 0}>{what}</Change>, good: amount > 0 });
   }
+  const meter = POWERS[ride.driver]?.meter;
+  const by = meterMove(run, ride, { ...active, rolled: active.roll !== null });
+  if (meter && by) list.push({ what: <Moves meter={meter} by={by} />, good: by > 0 === (meter.better === 'up') });
   if (outcome.stranded) list.push({ what: 'You’re on foot', good: false });
   if (list.length === 0) list.push({ what: 'No harm done', good: true });
   return (
@@ -233,26 +242,35 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   const live = useRef(active.stage !== 'result');
   const cause = active.because ? TRAITS[active.because] : null;
   const busy = item.choices?.some((option) => option.certain) === false;
+  // Somebody who can put it right has more to say when it's gone wrong, and nothing may jump when it does.
+  const more = useRef(pleads(run, ride)).current;
+  const wordy = useRef(active.says.length > 62).current;
+  const forms = formsOf(run, ride);
+  const bursting = forms.some(({ shakes }) => shakes);
 
   return (
     <>
       <MapStage run={run}>
         <TopBar run={run} onHome={game.home} />
       </MapStage>
-      <div className={`view ${busy ? 'view-busy' : ''} ${first ? 'view-first' : ''}`}>
+      <div className={`view ${busy ? 'view-busy' : ''} ${first ? 'view-first' : ''} ${more ? 'view-more' : ''} ${wordy ? 'view-wordy' : ''} ${bursting ? 'view-bursting' : ''}`}>
         <Windscreen
           scene={item.scene}
           city={cityFor(run).id}
           id={d.id}
           mood={mood}
+          forms={forms.map(({ id }) => id)}
           light={lightFor(run)}
           conditions={active.conditions}
           meter={money(ride.fare)}
           roll={active.roll}
+          seen={active.dice}
           rolling={active.stage === 'rolling' && shown === null}
           you={you ?? SOMEBODY}
         />
         {live.current && active.roll?.band === 'disaster' && shown === active.roll.steps.length && <Jolt />}
+        {bursting && <Jolt />}
+        <Gauge run={run} ride={ride} small />
         {/* Their face is in the mirror. Not while the dice are going, when everybody's tapping. */}
         {active.stage !== 'rolling' && <Opens id={d.id} />}
         <Toast notice={run.notice} />
@@ -296,7 +314,13 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           </footer>
         )}
         {result && (
-          <footer className="actions actions-row">
+          <footer className="actions">
+            {movesNow(run).length > 0 && (
+              <div className="choices">
+                <MoveChoices run={run} ride={ride} />
+              </div>
+            )}
+            <div className="actions actions-row">
             {active.roll && !active.rerolled && !active.good && ready(run, 'backseat') && (
               <button type="button" className="button button-quiet" onClick={() => game.act({ type: 'ability', ability: 'backseat' })}>
                 <Picture name="backseat" size={21} /> Shout, roll again
@@ -306,6 +330,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
             <button type="button" className="button" onClick={() => game.act({ type: 'continue' })}>
               {active.outcome?.stranded ? 'Get out' : 'Carry on'}
             </button>
+            </div>
           </footer>
         )}
       </Sheet>

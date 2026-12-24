@@ -3,6 +3,7 @@ import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
+import { droppedBy } from '../game/run.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { slipIn } from '../game/familiar.ts';
@@ -12,7 +13,7 @@ import type { JourneyResult, LedgerKind, Run } from '../game/types.ts';
 import { Discovery, Opens } from './Dossier.tsx';
 import { count, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Change, Pips, Purse, SecretCard, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
+import { Change, Pips, Purse, SecretCard, Sheet, SoundButton, Speech, Stars, YourPhoto } from './parts.tsx';
 import { sendFor } from './rivals.ts';
 import { game } from './store.ts';
 
@@ -85,6 +86,7 @@ export function Results({ run }: { run: Run }) {
   const went = appointment(result.appointment);
   const strikes = run.loadout.lives - run.misses;
   const once = `${run.seed} ${run.index}`;
+  const dropped = droppedBy(result);
   const slip = slipIn(run);
   const cameOut = slip && <Discovery slip={slip} wait={1.6} />;
   return (
@@ -113,6 +115,13 @@ export function Results({ run }: { run: Run }) {
             </p>
           </div>
           <p className="lead">{result.onTime ? went.onTime : went.late}</p>
+          {dropped?.farewell && (
+            <div className="farewell">
+              <Portrait id={dropped.id} mood={result.onTime ? 'good' : 'calm'} />
+              <Opens id={dropped.id} />
+              <Speech>{dropped.farewell}</Speech>
+            </div>
+          )}
           {/* Takes seven journeys and happens once, so it isn't waiting underneath the receipt. */}
           {slip?.talent && cameOut}
 

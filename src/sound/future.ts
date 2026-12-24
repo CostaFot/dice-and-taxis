@@ -265,7 +265,7 @@ const washer: Sound = (k, t) => {
 };
 
 /** Ding ding ding ding. It can't be. */
-const crossing: Sound = (k, t) => {
+const levelCrossing: Sound = (k, t) => {
   for (let i = 0; i < 10; i++) struck(k, t + i * 0.19, i % 2 ? 1046 : 1175, [[1, 0.5, 0.22], [2.76, 0.3, 0.12], [5.4, 0.12, 0.06]], 0.8);
   for (const to of [k.out, k.hall]) for (const hz of [311, 370, 466]) tone(k, t + 0.7, { wave: [1, 0.6, 0.45, 0.3, 0.2, 0.1], hz: [[0, hz * 0.97], [0.12, hz], [0.9, hz], [1.2, hz * 0.94]], vol: [[0.2, to === k.out ? 0.08 : 0.3], [0.9, to === k.out ? 0.1 : 0.34], [1.25, 0]], to });
   return 2.2;
@@ -310,7 +310,7 @@ const wall: Sound = (k, t) => {
 
 /** For the ones that stop a car. */
 export const FUTURE_SOUNDS = {
-  skyAd, survey, purple, dune, freeTrial, machine, acquired, gate, lift, fountain, drones, lobby, smallCloud, bollard, reboot, thursday, blink, billboard, washer, crossing, permit, personality, loading, wall,
+  skyAd, survey, purple, dune, freeTrial, machine, acquired, gate, lift, fountain, drones, lobby, smallCloud, bollard, reboot, thursday, blink, billboard, washer, levelCrossing, permit, personality, loading, wall,
 };
 
 /* What's on the news */

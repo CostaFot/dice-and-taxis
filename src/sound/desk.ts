@@ -2,6 +2,7 @@ import type { DriverId } from '../game/types.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
 import { BOOT, opening } from './boot.ts';
 import { HORNS, hums, says } from './cast.ts';
+import { FORM_SOUNDS, MOVE_SOUNDS } from './changes.ts';
 import { type Cue, cuesFor, isSmall, type Score, scoreFor } from './cues.ts';
 import { type EffectId, EFFECTS } from './effects.ts';
 import { type Kit, level, place, type Sound } from './kit.ts';
@@ -103,6 +104,8 @@ const ofCue = (cue: Exclude<Cue, { buzz: unknown }>): { id: string; sound: Sound
   if ('scene' in cue) return SCENE_SOUNDS[cue.scene] ? { id: `scene/${cue.scene}`, sound: SCENE_SOUNDS[cue.scene] as Sound } : { id: 'scene/surprise', sound: surprise };
   if ('news' in cue) return { id: `news/${cue.news}`, sound: NEWS_SOUNDS[cue.news] };
   if ('horn' in cue) return { id: `horn/${cue.horn}`, sound: HORNS[cue.horn] };
+  if ('form' in cue) return { id: `form/${cue.form}`, sound: FORM_SOUNDS[cue.form] };
+  if ('move' in cue) return { id: `move/${cue.move}`, sound: MOVE_SOUNDS[cue.move] as Sound };
   if ('hums' in cue) return { id: `voice/${cue.who}`, sound: (k, t) => hums(k, t, cue.who, cue.hums) };
   return { id: `voice/${cue.who}`, sound: (k, t) => says(k, t, cue.who, cue.says) };
 };

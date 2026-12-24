@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FORMS, MOVES, OWING, POWERS } from '../src/content/powers.ts';
 import { rideMinutes } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import { atWork, gaugeOf, lookOf, movesNow, stateOf } from '../src/game/powers.ts';
+import { atWork, gaugeOf, leftAs, lookOf, meterMove, movesNow, pleads, stateOf } from '../src/game/powers.ts';
 import { oddsFor } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import type { ActiveEncounter, Form, Meter, Move, MoveId, Power, Ride, Run } from '../src/game/types.ts';
@@ -117,7 +117,27 @@ describe('a meter', () => {
       const { minutes } = wayOf(run.journey);
       // Somebody who's still worked up gets there faster, and the marketplace knows.
       expect(rideMinutes(run, 'steve') / minutes).toBeCloseTo(keeps ? 0.5 : 1);
+      // The list says so too, unless they're as they'd have been anyway.
+      expect(leftAs(run, 'steve')?.id).toBe(keeps ? 'irritated' : undefined);
+      if (run.gauges?.steve) run.gauges.steve = 2;
+      expect(leftAs(run, 'steve')).toBeNull();
     }
+  });
+
+  it('is said to have moved by as much as it’s going to', () => {
+    form('irritated', { meter: -1 });
+    give({ meter: { ...METER, adds: { stop: 1, good: 1, brilliant: 9, bad: -9 } } });
+    for (const dice of [GOOD, BEST, BAD]) {
+      const run = riding('steve');
+      const ride = rideOf(run);
+      ride.gauge = 4;
+      stop(run, dice);
+      const by = meterMove(run, ride, { ...active(run), rolled: true });
+      perform(run, { type: 'continue' });
+      expect((gaugeOf(run, ride) ?? 0) - 4).toBe(by);
+    }
+    const run = riding('gloria');
+    expect(meterMove(run, rideOf(run), { good: true, went: 'fine', outcome: null, rolled: true })).toBeNull();
   });
 });
 
@@ -180,8 +200,10 @@ describe('a move', () => {
     expect(offered(run)).toEqual(['roast']);
     run.money = 0;
     expect(movesNow(run)[0]?.why).toBe('You haven’t got ƒ5');
+    // The button still takes a press, and says why not.
     perform(run, { type: 'move', move: 'roast' });
     expect(ride.moves).toBeUndefined();
+    expect(run.notice).toMatchObject({ text: 'That’s ƒ5. You’ve got ƒ0.', tone: 'bad' });
     ride.gauge = 2;
     perform(run, { type: 'move', move: 'beyond' });
     expect(ride.moves).toBeUndefined();
@@ -277,7 +299,7 @@ describe('changing shape', () => {
     move('mobility', { at: ['start', 'road'], form: 'mobility', also: true, meter: -1, late: { meter: -2, from: 3 } });
     move('defence', { at: ['start', 'road'], form: 'berserker', also: true, meter: -1, late: { meter: -2, from: 2 } });
     form('berserker');
-    give({ meter: { ...METER, start: 3 }, moves: ['mobility', 'defence'], asks: 'Which?' });
+    give({ meter: { ...METER, start: 3 }, moves: ['mobility', 'defence'], asks: { question: 'Which?', small: '' } });
     const run = called('steve');
     const ride = rideOf(run);
     expect(run.phase).toBe('pickup');
@@ -318,6 +340,11 @@ describe('a bad result', () => {
     move('quietWord', { at: ['bad'], rescues: { tags: ['police'], outcome: { text: '{driver} has a word.', news: 'Word had' } } });
     give({ moves: ['quietWord'] });
     const run = riding('steve');
+    // Whoever's waiting to hear it from them is told before the dice, and not when it's not their sort of thing.
+    meet(run, 'geese');
+    expect(pleads(run, rideOf(run))).toBe(false);
+    meet(run, 'speed-camera');
+    expect(pleads(run, rideOf(run))).toBe(true);
     stop(run, BAD);
     expect(offered(run)).toEqual([]);
     perform(run, { type: 'continue' });
@@ -395,6 +422,7 @@ describe('owing somebody', () => {
     run.money = 5;
     perform(run, { type: 'repay', to: 'steve' });
     expect(run.debts).toHaveLength(1);
+    expect(run.notice).toMatchObject({ text: 'That’s ƒ10. You’ve got ƒ5.', tone: 'bad' });
     run.money = 30;
     perform(run, { type: 'repay', to: 'steve' });
     expect(run).toMatchObject({ money: 20, debts: [], ledger: [{ kind: 'cost', label: 'Steve’s favour', amount: -10 }] });

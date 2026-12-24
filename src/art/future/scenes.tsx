@@ -617,7 +617,7 @@ export const FUTURE_SCENES = {
       </>
     ),
   },
-  crossing: {
+  levelCrossing: {
     outside: () => (
       <>
         <g fill="none" stroke="#5E8A4C" strokeWidth={4} strokeLinecap="round">
