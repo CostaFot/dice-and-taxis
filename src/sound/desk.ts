@@ -1,4 +1,4 @@
-import type { DriverId } from '../game/types.ts';
+import type { DriverId, SongId } from '../game/types.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
 import { BOOT, opening } from './boot.ts';
 import { HORNS, hums, says } from './cast.ts';
@@ -11,6 +11,7 @@ import { GOT_THERE, WON } from './march.ts';
 import { play as startTune } from './music.ts';
 import { NEWS_SOUNDS } from './news.ts';
 import { SCENE_SOUNDS, surprise } from './scenes.ts';
+import { SONG_SOUNDS } from './singing.ts';
 import type { Band as Theirs } from './themes/pit.ts';
 import type { Drumming } from './themes/rage.ts';
 import type { Shading } from './themes/shade.ts';
@@ -75,9 +76,24 @@ interface Turn {
   ends: number;
 }
 
+/** Somebody singing. It has nothing to do with whoever's got the floor, so that the end of a ride doesn't cut it short. */
+interface Encore extends Turn {
+  by: DriverId;
+  shown: Singing;
+}
+
+/** For anything that keeps time with it: which one it is, and when it starts and ends, going by `performance.now()`. */
+export interface Singing {
+  song: SongId;
+  starts: number;
+  ends: number;
+}
+
 let desk: Desk | null = null;
 let band: Band | null = null;
 let turn: Turn | null = null;
+let encore: Encore | null = null;
+const audience = new Set<() => void>();
 /** Whether another tune's waiting for this one to get to the end of its bar. */
 let waiting = false;
 let seat: Seat | null = null;
@@ -127,6 +143,7 @@ function wake(): void {
     desk = null;
     band = null;
     turn = null;
+    bow();
     stuck = 0;
   }
   if (typeof AudioContext === 'undefined') return;
@@ -151,12 +168,18 @@ const ofCue = (cue: Exclude<Cue, { buzz: unknown }>): { id: string; sound: Sound
   if ('horn' in cue) return { id: `horn/${cue.horn}`, sound: HORNS[cue.horn] };
   if ('form' in cue) return { id: `form/${cue.form}`, sound: FORM_SOUNDS[cue.form] };
   if ('move' in cue) return { id: `move/${cue.move}`, sound: MOVE_SOUNDS[cue.move] as Sound };
+  if ('sings' in cue) return { id: `song/${cue.sings}`, sound: SONG_SOUNDS[cue.sings] };
   if ('hums' in cue) return { id: `voice/${cue.who}`, sound: (k, t) => hums(k, t, cue.who, cue.hums) };
   return { id: `voice/${cue.who}`, sound: (k, t) => says(k, t, cue.who, cue.says) };
 };
 
 /** Turns the music down from one time until another. Not so far that it sounds like it's stopped, because there's a horn every time you look at somebody. */
 function makeWay({ duck, under }: Desk, from: number, until: number, [radio, theirs]: readonly [radio: number, theirs: number] = [0.42, 0.55]): void {
+  // Nobody's band plays over a song. It's got one of its own, and it's in another key.
+  if (encore && encore.ends > from) {
+    radio = theirs = 0;
+    until = Math.max(until, encore.ends);
+  }
   duck.gain.setTargetAtTime(radio, from, 0.09);
   duck.gain.setTargetAtTime(1, until, 0.45);
   under.gain.setTargetAtTime(theirs, from, 0.12);
@@ -170,16 +193,64 @@ export function hush(seconds = 0.07): void {
   if (!desk || !turn) return;
   const t = desk.ctx.currentTime;
   const { outs } = turn;
+  silence(outs, t, seconds);
+  turn = null;
+  comeBack(desk);
+}
+
+function silence(outs: readonly GainNode[], t: number, seconds: number): void {
   for (const { gain } of outs) {
     gain.cancelScheduledValues(t);
     gain.setTargetAtTime(0, t, seconds / 3);
   }
   setTimeout(() => outs.forEach((node) => node.disconnect()), seconds * 1000 + 400);
-  for (const { gain } of [desk.duck, desk.under]) {
-    gain.cancelScheduledValues(t);
-    gain.setTargetAtTime(1, t, 0.2);
+}
+
+/** The music comes back up, once there's nobody left to make way for. */
+function comeBack(on: Desk): void {
+  const t = on.ctx.currentTime;
+  for (const { gain } of [on.duck, on.under]) gain.cancelScheduledValues(t);
+  if (encore && encore.ends > t) makeWay(on, t, encore.ends);
+  else for (const { gain } of [on.duck, on.under]) gain.setTargetAtTime(1, t, 0.2);
+}
+
+/* Singing */
+
+const tellEverybody = (): void => audience.forEach((tell) => tell());
+
+/** Whether somebody's singing, for whatever wants to join in without making a noise. */
+export const singing = (): Singing | null => encore?.shown ?? null;
+export function whenSinging(tell: () => void): () => void {
+  audience.add(tell);
+  return () => audience.delete(tell);
+}
+
+/** They stop, whether or not they'd finished. */
+function bow(seconds = 0.12): void {
+  if (!encore) return;
+  const { outs } = encore;
+  encore = null;
+  clear = Math.min(clear, performance.now() + seconds * 1000);
+  if (desk) {
+    silence(outs, desk.ctx.currentTime, seconds);
+    if (!turn) comeBack(desk);
   }
-  turn = null;
+  tellEverybody();
+}
+
+function strikeUp({ ctx }: Desk, by: DriverId, song: SongId, outs: GainNode[], t: number, ends: number): void {
+  // When it's heard, and not when it's worked out. Some speakers are a long way behind.
+  const ms = (at: number) => performance.now() + (at - ctx.currentTime + (ctx.outputLatency || 0)) * 1000;
+  const mine: Encore = { by, outs, ends, shown: { song, starts: ms(t), ends: ms(ends) } };
+  encore = mine;
+  // Nobody else comes on until it's over.
+  clear = Math.max(clear, mine.shown.ends);
+  setTimeout(() => {
+    if (encore !== mine) return;
+    encore = null;
+    tellEverybody();
+  }, mine.shown.ends - performance.now());
+  tellEverybody();
 }
 
 function perform(on: Desk, cues: readonly Cue[]): void {
@@ -193,9 +264,18 @@ function perform(on: Desk, cues: readonly Cue[]): void {
   let last = start;
   for (const cue of cues) {
     if ('buzz' in cue) continue;
-    const t = Math.max(start, cue.then === undefined ? start + (cue.at ?? 0) : end + cue.then);
+    let t = Math.max(start, cue.then === undefined ? start + (cue.at ?? 0) : end + cue.then);
     const { id, sound } = ofCue(cue);
     const loud = LEVELS[id] ?? 0.4;
+    if ('sings' in cue) {
+      const outs = [level(room, loud, room.out), level(room, loud, room.hall)] as const;
+      const [to, walls] = outs;
+      end = t + sound({ ctx, out: to, hall: walls }, t);
+      strikeUp(on, cue.by, cue.sings, [...outs], t, end);
+      continue;
+    }
+    // Nobody can talk and sing.
+    if ('who' in cue && encore?.by === cue.who) t = Math.max(t, encore.ends);
     end = t + sound({ ctx, out: level(room, loud, out), hall: level(room, loud, hall) }, t);
     last = Math.max(last, end);
   }
@@ -224,7 +304,9 @@ export function play(cues: readonly Cue[]): void {
 }
 
 /** Somebody's been poked, and has something to say about it. */
-export const say = (who: DriverId, says: string): void => play([{ who, says }]);
+export const say = (who: DriverId, says: string): void => {
+  if (encore?.by !== who) play([{ who, says }]);
+};
 
 /** Somebody's tapped some fuzzy dice. */
 export const bounce = (): void => play([{ play: 'bounce' }]);
@@ -306,7 +388,7 @@ function start({ ctx, under, master }: Desk, what: Tune | Theirs, to: AudioNode,
       leave() {
         drums?.stop();
         const [rings, fades] = playing.over() ? [0.8, 0.4] : [0, 0.3];
-        clear = performance.now() + (rings + fades) * 1000;
+        clear = Math.max(clear, performance.now() + (rings + fades) * 1000);
         own.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
         setTimeout(() => own.disconnect(), 2000);
         return { rings, fades };
@@ -407,6 +489,7 @@ function changed(before: State, after: State): void {
       if (before.sound.on === false) play([{ play: 'deskBell' }]);
     } else if (desk) {
       hush();
+      bow();
       strike();
       const { ctx, master } = desk;
       master.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
@@ -419,6 +502,8 @@ function changed(before: State, after: State): void {
   if (after.screen === 'day' && before.screen !== 'day' && wanted() && after.sound.music) void pit().catch(() => {});
   // Walking out on somebody mid-sentence, or on a brass band.
   if ((before.screen === 'day' && after.screen === 'home') || (before.screen === 'over' && after.screen !== 'over')) hush();
+  // There's something in the road, or somebody's turned the music off, or it's stopped being any of their business.
+  if (encore && (after.screen !== 'day' || !after.sound.music || !after.run || !['ride', 'results'].includes(after.run.phase))) bow();
   play(cuesFor(before, after));
   conduct(scoreFor(after));
   if (before.run && after.run && startsRedLight(before.run, after.run)) {
@@ -453,8 +538,11 @@ export function listen(): void {
   );
   document.addEventListener('visibilitychange', () => {
     if (!desk) return;
-    if (document.hidden) void desk.ctx.suspend().catch(() => {});
-    else if (wanted()) void desk.ctx.resume().catch(() => {});
+    if (document.hidden) {
+      // It'd be out of time with itself by the time they came back.
+      bow();
+      void desk.ctx.suspend().catch(() => {});
+    } else if (wanted()) void desk.ctx.resume().catch(() => {});
   });
   setInterval(() => {
     if (!awake()) return;

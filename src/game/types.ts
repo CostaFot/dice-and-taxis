@@ -1415,7 +1415,13 @@ export interface Ride {
   been?: FormId[];
   /** Which of the stops is where the inspector gets to them, while he's behind this car. */
   catches?: number;
+  /** Only for drivers who sing. Stops that have gone well since the last time, and what they're singing now. */
+  cheers?: number;
+  sings?: SongId;
 }
+
+/** What the singers sing: by themselves, or with the other one on the radio. */
+export type SongId = 'lyraAlone' | 'lyraDuet' | 'violaAlone' | 'violaDuet';
 
 /** What a line on the receipt is for, which is also the order they're printed in. */
 export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay' | 'early';

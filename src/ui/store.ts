@@ -36,6 +36,8 @@ export interface SoundChoice {
   /** Nobody's asked yet when it's null, and that's as good as no. */
   on: boolean | null;
   music: boolean;
+  /** The glow round the screen while somebody's singing. It's on until somebody turns it off, and it wasn't always here to ask about. */
+  glow?: boolean;
 }
 
 // The game's old name. Changing these would lose everybody's progress.

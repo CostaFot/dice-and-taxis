@@ -18,6 +18,7 @@ import { Boot } from './Boot.tsx';
 import { CityStage } from './CityStage.tsx';
 import { LevelCard } from './DayOver.tsx';
 import { Opens } from './Dossier.tsx';
+import { GlowButton, GlowCard } from './Encore.tsx';
 import { day, money, time } from './format.ts';
 import { Villains } from './Inspector.tsx';
 import { Corner, Sheet } from './parts.tsx';
@@ -246,7 +247,10 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
     <>
       <CityStage city={run?.city}>
         <Logo className="logo" onKnock={bounce} />
-        <Corner />
+        <Corner>
+          <GlowButton />
+        </Corner>
+        <GlowCard />
         <ChangeLog />
       </CityStage>
       <Sheet name="home">

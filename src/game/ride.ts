@@ -13,6 +13,7 @@ import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, 
 import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
 import { cityFor, facing, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
+import { sing } from './singing.ts';
 import { timeLeft } from './time.ts';
 import { conditionsAt } from './trouble.ts';
 import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD } from './tuning.ts';
@@ -748,6 +749,6 @@ export function closeEncounter(run: Run): void {
   ride.says = pick(run, active.good ? d.good : d.bad);
   // Something that's just happened to them comes before anything they'd have had to say about the player.
   if (now?.says && now !== before) ride.says = now.says;
-  else chatAfter(run, ride, active);
+  else if (!sing(run, ride, active.good)) chatAfter(run, ride, active);
   run.phase = 'ride';
 }

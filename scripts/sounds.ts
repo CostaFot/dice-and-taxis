@@ -15,7 +15,7 @@ import type { Measured } from './render.ts';
 const LEVELS = 'src/sound/levels.ts';
 
 /** How loud each kind of sound should be, in LUFS over its loudest 0.4 seconds. */
-const FOLDERS: Record<string, number> = { app: -17, boot: -20, scene: -17, news: -18, horn: -18, form: -18, move: -19, voice: -19, music: -22 };
+const FOLDERS: Record<string, number> = { app: -17, boot: -20, scene: -17, news: -18, horn: -18, form: -18, move: -19, voice: -19, song: -17, music: -22 };
 const LOUDNESS: Record<string, number> = {
   ...Object.fromEntries(['airhorn', 'tada', 'heavens', 'rimshot', 'slide', 'boing', 'whoopee', 'trombone', 'pipe', 'boom', 'crash', 'levelUp', 'fanfare', 'flatFanfare', 'drama'].map((id) => [`app/${id}`, -15])),
   'boot/opening': -14,

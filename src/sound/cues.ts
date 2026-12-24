@@ -10,7 +10,7 @@ import { tale } from '../game/ride.ts';
 import { cityFor, droppedBy } from '../game/run.ts';
 import { clockLeft, LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, Form, FormId, JourneyResult, MoveId, Ride, Run, SceneId } from '../game/types.ts';
+import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, Form, FormId, JourneyResult, MoveId, Ride, Run, SceneId, SongId } from '../game/types.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
@@ -39,6 +39,7 @@ export type Cue = {
   | { move: MoveId }
   | { who: DriverId; says: string }
   | { who: DriverId; hums: number }
+  | { by: DriverId; sings: SongId }
   /** For phones that can. iPhones can't. */
   | { buzz: number | number[] }
 );
@@ -323,6 +324,9 @@ function overCues({ finished }: State): Cue[] {
   return [...(endings[run.ending ?? ''] ?? [{ play: 'funeral' }]), { at: THUD, play: 'stamp' }];
 }
 
+/** Whatever they've got to say, unless they'd sooner sing it. Anybody who's turned the music off has turned that off too. */
+const spoken = ({ driver: id, says, sings }: Ride, music: boolean): Cue => (sings && music ? { by: id, sings } : { who: id, says });
+
 export function cuesFor(before: State, after: State): Cue[] {
   if (after.screen === 'broken') return before.screen === 'broken' ? [] : [{ play: 'broken' }];
   if (after.screen === 'over' && before.screen !== 'over') return overCues(after);
@@ -357,7 +361,7 @@ export function cuesFor(before: State, after: State): Cue[] {
       return run.ride ? [{ play: 'hangUp' }, { then: 0.05, who: run.ride.driver, says: driver(run.ride.driver).cancelReason }] : [];
     case 'ride':
       if (!run.ride) return [];
-      if (was.phase === 'encounter') return [...moneyCues(was, run), ...minuteCues(was, run), ...turnCues(was, run), { then: -0.2, who: run.ride.driver, says: run.ride.says }];
+      if (was.phase === 'encounter') return [...moneyCues(was, run), ...minuteCues(was, run), ...turnCues(was, run), { then: -0.2, ...spoken(run.ride, after.sound.music) }];
       return [{ play: 'cardoor' }, { at: 0, buzz: 40 }, { then: 0.05, play: 'engineStart' }, ...(isChased(run) ? [{ then: -0.3, play: 'pursued' } satisfies Cue] : []), { then: -0.4, who: run.ride.driver, says: run.ride.says }];
     case 'encounter':
       return run.encounter ? encounterCues(was, run, run.encounter) : [];

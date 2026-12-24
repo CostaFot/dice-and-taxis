@@ -8,6 +8,7 @@ import { GOT_THERE, WON } from './march.ts';
 import { taster } from './music.ts';
 import { NEWS_SOUNDS } from './news.ts';
 import { SCENE_SOUNDS, surprise } from './scenes.ts';
+import { SONG_SOUNDS } from './singing.ts';
 import { LATE, LOUNGE, RADIO, type Tune } from './tunes.ts';
 
 const under = (folder: string, sounds: Record<string, Sound>): Record<string, Sound> =>
@@ -24,6 +25,7 @@ export const SOUNDS: Record<string, Sound> = {
   ...under('horn', HORNS),
   ...under('form', FORM_SOUNDS),
   ...under('move', MOVE_SOUNDS),
+  ...under('song', SONG_SOUNDS),
   ...under('voice', Object.fromEntries(DRIVERS.map((driver) => [driver.id, (k, t) => says(k, t, driver.id, driver.quote)]))),
   ...under('music', { lounge: taster(LOUNGE, 20), late: taster(LATE, 12, 1.4), won: taster(WON, 20), gotThere: taster(GOT_THERE, 20), ...each(RADIO, (tune: Tune) => taster(tune, 16)) }),
 };

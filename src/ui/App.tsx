@@ -4,6 +4,7 @@ import { Brief } from './Brief.tsx';
 import { Boundary, Broken } from './Broken.tsx';
 import { DayOver } from './DayOver.tsx';
 import { Dossier } from './Dossier.tsx';
+import { Encore } from './Encore.tsx';
 import { Encounter } from './Encounter.tsx';
 import { lightFor } from './format.ts';
 import { Home } from './Home.tsx';
@@ -53,6 +54,7 @@ export function App() {
           {dossier && <Dossier key={dossier.id} {...dossier} />}
         </Boundary>
         <Air />
+        <Encore />
       </main>
       {turned && <Sideways />}
     </div>

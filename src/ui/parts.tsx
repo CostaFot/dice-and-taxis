@@ -208,10 +208,11 @@ export function SoundButton() {
 }
 
 /** The same, for screens with no strip to put it on. Music's a separate matter: some people have their own. */
-export function Corner() {
+export function Corner({ children }: { children?: ReactNode }) {
   const { on, music } = useStore().sound;
   return (
     <div className="corner meter">
+      {children}
       {on && (
         <button type="button" className="mute" aria-label="Music" aria-pressed={music} onClick={() => game.sound({ music: !music })}>
           <Icon name={music ? 'music' : 'noMusic'} size={22} />
