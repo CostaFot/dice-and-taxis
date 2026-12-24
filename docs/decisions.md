@@ -623,8 +623,11 @@ brass man in every city, in a filing cabinet, an office with legs or a dragon wi
 - **He comes every 9 to 11 days.** A new gap's picked after each visit, so you can't set a watch by him. The first
   gap starts after your first day. If a day ends before he gets there, he's still due.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
-  to lose him. It's never certain and never hopeless, and losing him pays nothing. The booking screen says how likely
-  it is with whoever you're looking at, in the same three words as everything else.
+  to lose him. It's never certain and never hopeless, and losing him pays nothing.
+- **“Inspector activity detected” is about the journey.** It's a red warning between the map and the drivers, and it says
+  the same whoever you're looking at. How likely they are to lose him goes underneath, in the same three words as
+  everything else. It was a small white label on the map before, and Costa's brother didn't notice it
+  ([issue 25](https://github.com/CostaFot/dice-and-taxis/issues/25)). The map gives up the room for it, and then the jokes.
 - **He takes the place of an encounter you'd have had anyway,** so a day with him in it isn't a longer one. He's never on
   the first journey or the last.
 - **It costs about a quarter of an hour when it goes badly,** which is nearly a miss by itself. It never ends the day by
