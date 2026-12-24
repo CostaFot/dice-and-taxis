@@ -6,7 +6,7 @@ import { stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { tale } from '../game/ride.ts';
 import { cityFor, droppedBy } from '../game/run.ts';
-import { LAST, timeLeft } from '../game/time.ts';
+import { clockLeft, LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, FormId, JourneyResult, MoveId, Run, SceneId } from '../game/types.ts';
 import type { State } from '../ui/store.ts';
@@ -365,20 +365,28 @@ export interface Score {
 
 const LOBBY: Score = { tune: LOUNGE, id: 'music/lounge', rate: 1, loud: 1, top: 9000, bottom: 60 };
 
+/**
+ * On hold. Which tune it is goes by the clock, so that looking at one driver after another doesn't keep
+ * starting and stopping them. How it's played goes by whoever you're looking at, which nobody has to stop for.
+ */
+function holding(run: Run): Score {
+  const { spare, full, hurry } = timeLeft(run);
+  const panic = clockLeft(run).hurry === 'last';
+  const on: Score = panic ? { ...LOBBY, tune: LATE, id: 'music/late', rate: 1.9 - 0.9 * clamp(spare / LAST, 0, 1) } : LOBBY;
+  // No signal. You can still hear it through the wall.
+  if (run.paused > 0) return { ...on, rate: 0.62, loud: 1.5, top: 380 };
+  if (panic) return on;
+  // Nothing left to hurry for.
+  if (hurry === 'late') return { ...on, rate: 0.82, top: 2400 };
+  return { ...on, rate: 1.4 - 0.4 * clamp(spare / full, 0, 1) };
+}
+
 /** What should be playing right now, if anything. */
 export function scoreFor({ screen, run }: State): Score | null {
   if (screen === 'broken') return null;
   if (screen !== 'day' || !run) return LOBBY;
-  if (run.phase === 'booking') {
-    const { spare, full, hurry } = timeLeft(run);
-    // No signal. You can still hear it through the wall.
-    if (run.paused > 0) return { ...LOBBY, rate: 0.62, loud: 1.5, top: 380 };
-    if (hurry === 'last') return { ...LOBBY, tune: LATE, id: 'music/late', rate: 1.9 - 0.9 * (spare / LAST) };
-    // Nothing left to hurry for.
-    if (hurry === 'late') return { ...LOBBY, rate: 0.82, top: 2400 };
-    return { ...LOBBY, rate: 1.4 - 0.4 * clamp(spare / full, 0, 1) };
-  }
-  if (run.phase === 'cancelled') return null;
+  // Somebody who's cancelled has put you back on hold.
+  if (run.phase === 'booking' || run.phase === 'cancelled') return holding(run);
   if ((run.phase === 'pickup' || run.phase === 'ride' || run.phase === 'encounter') && run.ride) {
     const { driver: id, pickup, stops, left } = run.ride;
     const waits = run.phase === 'pickup';

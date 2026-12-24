@@ -169,18 +169,17 @@ function Prospects({ run, option, choice }: { run: Run; option: Option; choice: 
         {certain ? `Sure to go ${well ? 'well' : 'badly'}` : <Chance of={odds.good} />}
         {before && <>{before} first</>}
       </span>
-      {choice !== null &&
-        [well, badly].map(
-          (stake, i) =>
-            stake && (
-              <span key={i} className={certain ? 'choice-odds' : 'choice-goes'}>
-                {!certain && <span>{i === 0 ? 'Goes well' : 'Goes badly'}</span>}
-                <span className="choice-odds">
-                  <What is={stake} driver={id} />
-                </span>
+      {[well, badly].map(
+        (stake, i) =>
+          stake && (
+            <span key={i} className={certain ? 'choice-odds' : 'choice-goes'}>
+              {!certain && <span>{i === 0 ? 'Goes well' : 'Goes badly'}</span>}
+              <span className="choice-odds">
+                <What is={stake} driver={id} />
               </span>
-            ),
-        )}
+            </span>
+          ),
+      )}
     </>
   );
 }

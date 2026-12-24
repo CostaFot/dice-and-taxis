@@ -153,6 +153,14 @@ export function takeStock(run: Run, ride: Ride): void {
   if (by) turn(run, ride, by);
 }
 
+/** The ride as it'll be when they carry on. While they're reading what happened, nothing's moved yet. */
+export function afterwards(run: Run, ride: Ride): Ride {
+  if (run.encounter?.stage !== 'result') return ride;
+  const after = { ...ride };
+  takeStock(run, after);
+  return after;
+}
+
 /** The ride's over, and the meter's left where it is. Bills are for arriving, so nobody pays one from a hard shoulder. */
 export function partWays(run: Run, ride: Ride, arrived: boolean): void {
   if (arrived) for (const { label, amount } of ride.bills ?? []) pay(run, label, amount);

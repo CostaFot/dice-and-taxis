@@ -38,3 +38,6 @@ export function timeLeft(run: Run): TimeLeft {
   const spare = journey.deadline - run.clock - needed;
   return { spare, full: tierOf(run).slack + run.loadout.extraMinutes - PICKUP, hurry: hurryFor(spare) };
 }
+
+/** The same, whoever you're looking at. It only goes down while you're finding a car, so it's for whatever shouldn't change its mind with every tap. */
+export const clockLeft = (run: Run): TimeLeft => timeLeft({ ...run, market: { ...run.market, selected: null } });

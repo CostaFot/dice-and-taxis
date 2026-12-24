@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FORMS, MOVES, OWING, POWERS } from '../src/content/powers.ts';
 import { rideMinutes } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import { atWork, gaugeOf, leftAs, lookOf, meterMove, movesNow, pleads, stateOf } from '../src/game/powers.ts';
+import { afterwards, atWork, gaugeOf, leftAs, lookOf, meterMove, movesNow, pleads, stateOf } from '../src/game/powers.ts';
 import { oddsFor } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import type { ActiveEncounter, Form, Meter, Move, MoveId, Power, Ride, Run } from '../src/game/types.ts';
@@ -133,8 +133,12 @@ describe('a meter', () => {
       ride.gauge = 4;
       stop(run, dice);
       const by = meterMove(run, ride, { ...active(run), rolled: true });
+      // What the gauge shows while they're reading about it, which mustn't move it early.
+      const shown = gaugeOf(run, afterwards(run, ride));
+      expect(gaugeOf(run, ride)).toBe(4);
       perform(run, { type: 'continue' });
       expect((gaugeOf(run, ride) ?? 0) - 4).toBe(by);
+      expect(gaugeOf(run, ride)).toBe(shown);
     }
     const run = riding('gloria');
     expect(meterMove(run, rideOf(run), { good: true, went: 'fine', outcome: null, rolled: true })).toBeNull();

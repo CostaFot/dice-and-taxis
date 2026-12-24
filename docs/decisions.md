@@ -95,6 +95,9 @@ From Costa's notes on the choices, 23 December 2026.
   They're the least and the most that can happen with this driver, going by what you know about them, and never
   more money than you've got. Something certain says one thing, and so does a driver you know will manage it. If
   they'd manage it whichever you pressed there's one button, because two that do the same thing aren't a choice.
+- **That goes for “Hope for the best” as well,** since 24 December 2026. It only said how likely, because there was
+  nothing to choose, and Costa's brother took it for a mistake. He was right: you still want to know what you're
+  hoping for.
 - **A gamble that goes wrong costs more than playing safe.** Before this a bad roll often cost less than the
   safe option, so gambling was nearly free and the safe button was a trap. Now a rough roll costs at least two
   minutes more than playing safe, a disaster at least two more than that, and a good one is clearly worth
@@ -103,6 +106,7 @@ From Costa's notes on the choices, 23 December 2026.
 - **When both are gambles, one asks for something up front** and has better dice for it. Barry's soup and the
   Dunmores' argument are the exceptions. There, one side pays in money and the other in time.
 - **The dice show their working:** what was rolled, what each thing added or took off, and what it came to.
+  What a driver's stars do is called “Driver skill”, because “−1 1 star” looked like a rating.
 - **One tap picks and does it.** Nothing asks you to confirm, so a new screen ignores you for a third of a
   second, in case the last tap was a double one.
 - **A choice of way is only offered when it is one.** Going through the parade is quicker, but the parade is
@@ -301,6 +305,16 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   empties, and the last three minutes are In the Hall of the Mountain King, getting faster. Then a
   cuckoo clock, and the hold music comes back as if nothing had happened. Every driver has their own
   radio, which you hear coming. With the music off there's a clock ticking.
+- **The music's about 7 dB under the sound effects,** which is 4 closer than it was, because Costa's brother
+  found it too quiet. Only the music was turned up, all of it by the same amount. There's no slider: there's one button
+  for the music and one for everything, and a third thing to set wouldn't help anybody who never looks for it.
+- **The music only changes when something has.** He found it cut out too often. Near the deadline it was
+  going by whichever driver you were looking at, so comparing three of them started the Mountain King three
+  times. Now which tune it is goes by the clock (`clockLeft`), and how fast it goes is still about the driver
+  you've picked. The hold music and the Mountain King take over from each other at the end of a bar, a radio fades out
+  while it's still playing, and somebody cancelling puts you back on hold instead of leaving you in silence.
+  It still ducks under a horn or a voice, but not so far that it sounds like it's stopped, because there's a
+  horn every time you look at somebody.
 - **Every driver has a theme of their own,** from the music brief, December 2026. It's one short tune, or a
   rhythm, or a gap in the right place, and it's the same in all three cities. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
@@ -434,6 +448,11 @@ thirteen who were there first. Booking, the road and the money work the way they
 - **Ten of them have more to them than traits.** They change, make deals or need feeding. Whatever they've got
   too much or too little of is a gauge on the map. It says what it's doing to you now, and tapping it says
   what it could turn into.
+- **A gauge has its number on it, and so does the bad end.** Costa's brother couldn't tell what Pompom's bars
+  meant or how close it was to starving. Now it's “Hunger 2/5”, with “Starving at 4” underneath and a
+  warning on every step from there. He suggested 2/4, but there are five steps, and it can be hungrier than
+  starving. It's the same for anybody whose gauge is better empty. The gauge also used to wait for “Carry on”
+  before it moved, so for a moment it disagreed with the “+1 Hunger” underneath it. Now it moves with it.
 - **You know what it costs before you ask.** The button has the money, the minutes and what it does to the
   gauge, now and later. One you can't use says why.
 - **Some gauges are how you left them** when you get in again later the same day. Barry Burst stays fed,
