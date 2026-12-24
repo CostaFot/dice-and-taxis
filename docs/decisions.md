@@ -519,11 +519,24 @@ From the design notes on driver dossiers, December 2026.
   “Something” since the first time you got in, and all that changes is that you know what it is. One is
   worth no more than an ordinary trait. There are four of them among fifty drivers, and between them they get
   a new player to the end of the day about one time more in a hundred. Nobody needs one to finish.
+- **“New” is somebody you've never ridden with.** In the list of drivers it's where their folder would be, and it
+  still opens their dossier. Costa's brother asked how you could tell (issue 19), and you couldn't. It isn't there
+  on your first day, because everybody would have one.
+- **Somebody who only drives in one city has its mark by their name,** and their dossier says which. A cone's Normal
+  City, a chip's Future City and a castle's Fantasy City. Whoever drives everywhere hasn't got one.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
-- **Once there's nothing left to find out they get a tick on the home screen,** and a frame, and it says how
-  many of them you know everything about (Costa's brother, 24 December). Anything unread comes first, so the
-  tick's what you get for reading the last of it. It's for looking at: it isn't worth anything.
+- **The list on the home screen shows how well you know everybody** (Costa's brother, 24 December). There are three
+  steps along the bottom of each picture, one for each thing on file. A step's filled in or it's hollow, so it
+  never comes down to telling two colours apart. Everybody's got three. A fourth would give away who's good at
+  something, so somebody with three filled in and no gold is all the hint there is.
+- **Once there's nothing left to find out they turn gold:** the frame, the steps and a tick. It was a thin green
+  frame and he hardly noticed it. Anything unread comes first, so the tick's what you get for reading the last of
+  it. It's for looking at: it isn't worth anything.
+- **How many you've met and how many you know everything about are always there,** even when it's none, because he
+  hadn't seen the second one and didn't know there was one to see.
+- **Tapping a question mark says where they could be,** which is one city or any of them, and it never says who. The
+  ones who only work in one city have got its mark in the corner.
 - **“You and Doris” only has things that happened:** the first journey and the latest, the last thing she
   said about you, and the biggest story you've been in together, in the paper's own words. Progress from
   before this starts at nothing, because nobody had been counting.

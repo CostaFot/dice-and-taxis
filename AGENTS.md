@@ -286,7 +286,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   voice, which is at the top of its file. No new facts and no amounts.
 - **A city's papers:** a file in `papers/`, two ids in `TitleId`, two journalists, two mastheads, and what
   each of them looks like in `edition.css`.
-- **A city** needs its own inspector: an entry in `INSPECTOR` and one in `AGAIN` (`inspector.ts`), a variant of his
+- **A city** needs a mark in `MARKS` (`icons.tsx`), for whoever only drives there. It's one solid shape that works at 14px.
+  It also needs its own inspector: an entry in `INSPECTOR` and one in `AGAIN` (`inspector.ts`), a variant of his
   encounter, a scene, him from above in `src/art/inspector.tsx`, a perk with `after`, and a few lines in
   `papers/inspector.ts`. `ONLY=inspector npm run screens` looks at every screen he's on. It needs a band for him as
   well, in `INSPECTOR_THEME` (`sound/themes/inspector.ts`): the same tune on whatever they play there, written in D minor.

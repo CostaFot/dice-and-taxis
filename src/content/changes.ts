@@ -23,11 +23,35 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.12.0',
+    version: '0.14.0',
     date: '2026-12-24',
     changes: [
       { says: 'Finish a day and there’s a fanfare, and then a march to read the paper to. It’s the hold music, but it’s won something.', ticket: 'COS-605', issue: 27 },
       { says: 'If you missed one or two, it’s the same band and they’re tired.', ticket: 'COS-605', issue: 27 },
+    ],
+  },
+  {
+    version: '0.13.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The drivers on the home screen show how well you know them, in three steps along the bottom of their picture.', ticket: 'COS-604', issue: 30 },
+      { says: 'Once there’s nothing left to find out about somebody, they get a gold frame. They haven’t asked for one.', ticket: 'COS-604', issue: 30 },
+      { says: 'Tap a question mark to see where that driver could be. If it’s only one city, that city’s mark is on it.', ticket: 'COS-604', issue: 30 },
+    ],
+  },
+  {
+    version: '0.12.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'What the drivers say about each other is easier to follow. They still mean every word of it.', ticket: 'COS-603', issue: 29 },
+    ],
+  },
+  {
+    version: '0.12.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Drivers you’ve never ridden with say “New” when you’re choosing one. It wears off after one journey.', ticket: 'COS-592', issue: 19 },
+      { says: 'Some drivers only work in one city. They now have a small mark for it by their name, and their dossier says which city it is.', ticket: 'COS-592', issue: 19 },
     ],
   },
   {

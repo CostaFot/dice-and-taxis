@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { AbilityId, ConditionId, PerkId } from '../game/types.ts';
+import type { AbilityId, CityId, ConditionId, PerkId } from '../game/types.ts';
 import { HAPPENING } from './happenings.tsx';
 import { INK, Ink } from './kit.tsx';
 
@@ -49,6 +49,20 @@ export function Icon({ name, size = 20, className }: { name: LineIcon; size?: nu
     </svg>
   );
 }
+
+/** What a city goes by when there's only room for a full stop: a traffic cone, a chip and a castle. One solid shape each, because it has to work at 14px. */
+const MARKS: Record<CityId, string> = {
+  normal: 'M10 2h4l1.4 5H8.6zM7.9 9.5h8.2l1.3 4.5H6.6zM5.9 16.5h12.2l.7 2.5H22v3H2v-3h3.2z',
+  future: 'M8 1.5h2.5V5h3V1.5H16V5h3v3h3.5v2.5H19v3h3.5V16H19v3h-3v3.5h-2.5V19h-3v3.5H8V19H5v-3H1.5v-2.5H5v-3H1.5V8H5V5h3zM9 9v6h6V9z',
+  fantasy: 'M2.5 3h4v3H9V3h6v3h2.5V3h4v8l-2.5 2v9h-4.5v-4.5a2.5 2.5 0 0 0-5 0V22H5v-9l-2.5-2z',
+};
+
+/** Next to somebody who only works there. */
+export const CityMark = ({ id, size = 14 }: { id: CityId; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+    <path d={MARKS[id]} fill="currentColor" fillRule="evenodd" />
+  </svg>
+);
 
 /** Filled in, or only the outline of one. */
 export function Star({ on = true, size = 14 }: { on?: boolean; size?: number }) {
