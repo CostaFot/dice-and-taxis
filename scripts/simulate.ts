@@ -1,6 +1,6 @@
 import { CONDITIONS } from '../src/content/conditions.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
-import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk } from '../src/game/progress.ts';
+import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { JOURNEYS } from '../src/game/tuning.ts';
 import type { Run } from '../src/game/types.ts';
@@ -79,7 +79,7 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   const repeats: number[] = [];
   for (let day = 1; day <= 20; day++) {
     const { known, met, heard } = save;
-    const run = startRun({ seed: career * 1000 + day, loadout: loadoutFor(save), known, met, heard, firstDay: day === 1 });
+    const run = startRun({ seed: career * 1000 + day, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), firstDay: day === 1 });
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
     save = bank(save, run);

@@ -15,15 +15,17 @@ A new driver gets an entry first and their lines second.
 - **Quotes are lines that are in the game.** Everything else is how we read them. “Not seen yet” means that no
   line's ever shown it, so the first one that does had better be good.
 - **Laughs at, and never at,** is a rule for writers. The game's never said it.
-- **People** is everybody they've mentioned.
+- **People** is everybody they've mentioned, and any driver who's in their dossier.
+- **Secret** is what only a dossier gets to tell. Some of them are only half told: the other half's in somebody
+  else's, with no name on it, and nobody in the game ever puts the two together. That's for the player to do.
+  Don't do it for them in a line, a headline or any gossip. This page doesn't say who goes with who either.
 - **Music** is a way in for whoever writes their motif, and not a tune. It's who they are, and it stays theirs
   in every city. What's on their radio is only what they like, so the two shouldn't sound the same. Nobody's
   comes from where they're from: there's nothing Greek about Stavros's, or Japanese about Kenji's.
 - **Not settled** is what nobody's decided. Don't decide it in a joke.
 
-Two more things are on their way, and they count as much as this does. `dossiers.ts` is what comes out about
-somebody once you've ridden with them enough, and nobody else gets to give it away. `gossip.ts` is what the
-drivers think of each other.
+Two more files count as much as this one. `dossiers.ts` is what comes out about somebody once you've ridden with
+them enough. `gossip.ts`, which is on its way, is what the drivers think of each other.
 
 | The show | What to take from it |
 | --- | --- |
@@ -74,7 +76,10 @@ drivers think of each other.
 - **When it goes wrong:** “Oh, bother.” The worse it is, the calmer she gets.
 - **Caught out:** butter wouldn't melt. “Leave this to me. I've got a face for it.”
 - **Means it:** she doesn't say it. She turns up with a spanner and a flask.
-- **People:** Kev's her grandson. She taught him to drive, and won't tell him where she learned.
+- **People:** Kev's her grandson. She taught him to drive, and won't tell him where she learned. Steve tells
+  her how his case is going.
+- **Secret:** where the money is. She's also in somebody else's dossier, with no name on her, so don't give
+  her a new hobby.
 - **Music:** a comfortable tune that's always on its way to the obvious last note, and always leaves by a
   different one. It never hurries.
 - **Not settled:** who she drove for.
@@ -92,6 +97,7 @@ drivers think of each other.
 - **Caught out:** all the noise goes out of him. “Don't tell my nan.”
 - **Means it:** “I'm telling my nan about that one.” There isn't anything higher.
 - **People:** Doris is his nan. If he rings, she comes.
+- **Secret:** how he passed his driving test. It's half told.
 - **Music:** loud, cocky and all over the place, until two small polite notes at the end, as if somebody's
   walked in. It's showing off, which isn't the same as going fast. The polite ones could be the start of
   Doris's.
@@ -110,6 +116,8 @@ drivers think of each other.
 - **Caught out:** not seen yet. He's never noticed being wrong.
 - **Means it:** all of it, all the time.
 - **People:** he's met the man who drew the map, and he knows who told you to ask.
+- **Secret:** who drew the map, and who rings him on a Friday. He's also in somebody else's dossier, with no
+  name on him.
 - **Music:** low, close together, and going round and round one note without ever playing it. It stops when
   anything else comes in. The rhythm's perfect, because he does know the way.
 - **Not settled:** who “they” are.
@@ -128,7 +136,9 @@ drivers think of each other.
 - **When it goes wrong:** “Well. That's a test.” And then, “I'll be having words. Upwards.”
 - **Caught out:** she gets the apology in first. “Forgive me, Father, for what I'm about to say.”
 - **Means it:** “Bless you. Seatbelt.” Both halves of it.
-- **People:** a choir, who she says she gambles for, and a bingo hall that's asked her not to come.
+- **People:** a choir, who she says she gambles for, and a bingo hall that's asked her not to come. Mr Vesper,
+  on Thursdays, for cards. DJ Handbrake was her organist, once.
+- **Secret:** what she and Mr Vesper are playing for.
 - **Music:** a calm, even phrase that's ten beats long, because she's counting to ten. Some days she gets
   there, and some days she gets to seven.
 - **Not settled:** which order she's in.
@@ -147,7 +157,8 @@ drivers think of each other.
 - **Caught out:** only ever about money, and he gets out of it by sounding wise. “Money's not everything.
   Trust me.”
 - **Means it:** he likes the company. He'd do this for nothing, and he's very nearly said so.
-- **People:** he's never mentioned anybody.
+- **People:** he's never mentioned anybody. Dr Voss once took a spoon out of him.
+- **Secret:** what he spent the money on.
 - **Music:** an easy, friendly phrase that stops halfway for as long as it likes, and then finishes what it
   was saying. The last chord's far more expensive than the others.
 
@@ -164,7 +175,9 @@ drivers think of each other.
 - **When it goes wrong:** “I'll crop that out.”
 - **Caught out:** “Nobody saw. I checked.”
 - **Means it:** not seen yet.
-- **People:** a duke who once ate a normal sandwich, and a duck. “Quite a famous one.”
+- **People:** a duke who once ate a normal sandwich, and a duck. “Quite a famous one.” Mr Vesper, who won't
+  keep still.
+- **Secret:** what's hanging in the gallery.
 - **Music:** one bright chord that stops everything dead, like a flash. Then a scramble to get to the next
   one, from a better angle.
 - **Not settled:** who buys the photos.
@@ -181,7 +194,9 @@ drivers think of each other.
 - **When it goes wrong:** “Technical difficulties.”
 - **Caught out:** “That was the remix.”
 - **Means it:** “That's a crowd. That's MY crowd.”
-- **People:** some residents, and four weddings that he's banned from. “One was mine.”
+- **People:** some residents, and four weddings that he's banned from. “One was mine.” He played the organ for
+  Sister Bernadette, once.
+- **Secret:** how the fourth wedding turned out.
 - **Music:** he plays a phrase and leaves a gap for the crowd to answer. Nobody does, so after a moment he
   answers it himself, a bit quieter. Don't play it for pity. He's having a lovely time.
 
@@ -199,7 +214,9 @@ drivers think of each other.
 - **When it goes wrong:** “That's coming out of the budget. My budget. At home.”
 - **Caught out:** he corrects himself, which is worse. “Affirmative. I mean yes, mate.”
 - **Means it:** not seen yet. He might have to clear it with somebody.
-- **People:** Linda, who's an officer, and who he's never seen before. A wife, “who exists”.
+- **People:** Linda, who's an officer, and who he's never seen before. A wife, “who exists”. Doris, who's been
+  a great support.
+- **Secret:** what's happened to the case. He's never worked out who he's after, and nobody tells him.
 - **Music:** the most ordinary tune that anybody could write, square and tidy, with the stress on the wrong
   beat. He keeps that up the whole way through. Nothing else about it is wrong.
 - **Not settled:** whether there's a wife.
@@ -218,6 +235,7 @@ drivers think of each other.
 - **Caught out:** “I'm not crying. It's sweat, from my eyes.”
 - **Means it:** nearly always. “I was world champion twice. It's very lonely.”
 - **People:** nobody by name. There was a small dog, and she needed a minute.
+- **Secret:** how she lost her last fight.
 - **Music:** very low and very soft: something big, being careful. A few notes a long way apart, and each
   one's put down as if it might break.
 
@@ -234,7 +252,10 @@ drivers think of each other.
 - **When it goes wrong:** “We did everything we could.”
 - **Caught out:** “Nobody write that down.”
 - **Means it:** “What day is it? Don't tell me. I'll only worry.” It's the nearest she's come.
-- **People:** whoever's open, and whoever woke up.
+- **People:** whoever's open, and whoever woke up. Barry Crumb, and his spoon. Mr Vesper, who she wrote a
+  reference for.
+- **Secret:** she's a vet. Her dossier says so last of all, so everywhere else she's a surgeon. She's also in
+  somebody else's dossier, with no name on her.
 - **Music:** a short, cool, exact line, and each time it comes round there's another beat missing. The join's
   perfect. She hasn't noticed.
 
@@ -254,6 +275,7 @@ without it.
 - **Caught out:** “That's what I said.” It never is.
 - **Means it:** sideways. “Nice.” “You never call me nice.”
 - **People:** Keith's mother, who warned them both.
+- **Secret:** what happened to the caravan.
 - **Music:** two voices. The second says what the first one said with one note put right, and they get to the
   end together. It takes both of them.
 - **Not settled:** their surname. It's only in the id.
@@ -270,7 +292,8 @@ without it.
 - **When it goes wrong:** “Recalculating. Everything.”
 - **Caught out:** “That was a feature.”
 - **Means it:** by accident, in passing. “I can see in every direction. I'd rather not.”
-- **People:** nobody. It's only read about them.
+- **People:** it's mostly only read about them. There's Norman, who it records.
+- **Secret:** why it records Norman.
 - **Music:** every note's exactly as long and as loud as the last, except for one that comes out warm. Next
   time round it's been corrected, and it's happened to a different one.
 - **Not settled:** who put it in a car.
@@ -287,7 +310,9 @@ without it.
 - **When it goes wrong:** “We'll laugh about this in a century.”
 - **Caught out:** he answers before anybody's asked. “Is that garlic? No. Good. No reason.”
 - **Means it:** “I felt almost alive.” Everybody can see what he is. He's never said the word himself.
-- **People:** nobody who's still about.
+- **People:** Sister Bernadette, on Thursdays, for cards. Dr Voss, who wrote him a reference. Nobody else he's
+  mentioned is still about.
+- **Secret:** why he drives a taxi.
 - **Music:** an old-fashioned, courteous phrase that takes the long way round between two notes right next to
   each other. He isn't sinister, and nor is it.
 
@@ -379,6 +404,7 @@ without it.
 - **Caught out:** “I made this playlist for somebody. It's fine. It's still a good playlist.”
 - **Means it:** “Yeah, that happens. Around me, mostly.”
 - **People:** a band. “We were all in a band.” Whoever the playlist was for.
+- **Secret:** who else goes up to the car park that they sit in. It's half told.
 - **Music:** a few notes that wander off before the end, as if they'd lost interest. Once in a while it does
   finish, and it's lovely, and nothing's said about it.
 - **Not settled:** who the playlist was for, and what happened to the band.
@@ -507,6 +533,7 @@ audience is never going to know.
 - **Caught out:** “I'm muting everybody.”
 - **Means it:** “Good support player. Held the map.” There's no higher praise.
 - **People:** whoever she was in the final with.
+- **Secret:** who keeps beating her. It's half told.
 - **Music:** a pattern that she's learning. Each time round it gets one note further. One slip, and it's back
   to the first with no warning. It needn't sound like a games machine.
 - **Not settled:** whether she ever wins.
@@ -542,6 +569,7 @@ audience is never going to know.
 - **Caught out:** “I'm not paranoid, dear. I'm early.”
 - **Means it:** “At last. Somebody who's ready to hear it.”
 - **People:** “they”. A gull, and the gull's supervisor.
+- **Secret:** what she used to do, and who for. It's half told.
 - **Music:** it goes up like a question, wanders off to look into it, and comes back with the answer to a
   different one. (Costa's idea.)
 - **Not settled:** whose auntie she is. Who “they” are, and whether it's the same lot as Norman's.
@@ -576,6 +604,7 @@ audience is never going to know.
 - **Caught out:** “We've lost number two engine. How many did we have?”
 - **Means it:** “They used to clap for that.”
 - **People:** a cabin crew and a tower, and neither of them's there.
+- **Secret:** where he goes to be near the sky, and who nods to him there. It's half told.
 - **Music:** a long, level line, high up, that comes down as gently as it can and stops one step above the
   ground.
 - **Not settled:** why he stopped flying.
@@ -611,6 +640,7 @@ audience is never going to know.
 - **Caught out:** she fails herself, and cancels.
 - **Means it:** “That man's indicating. I could cry.”
 - **People:** the police, who she thinks of as colleagues.
+- **Secret:** who got the only full marks she's ever given. It's half told.
 - **Music:** one note, ticking along evenly, until it stops. The pause is slightly too long. Then there's one
   more note, and you can't tell from it if you've passed.
 - **Not settled:** her name.
@@ -652,6 +682,7 @@ three lines each, and those stay as they are.
 - **Caught out:** she can't be. There's a laminated card for it.
 - **Means it:** she's given you a few of her own seconds. “Four seconds up. Don't spend them.”
 - **People:** her mother, and a sister. They were both early for the wedding, and had a lovely hour.
+- **Secret:** what's the matter with her stopwatch.
 - **Music:** a tune running against a stopwatch. It drops behind, hurries, and lands on the last tick exactly,
   every time, a little out of breath.
 - **Not settled:** what time did.
@@ -671,6 +702,7 @@ three lines each, and those stay as they are.
 - **Means it:** he puts one of them down. It's only happened for his mum.
 - **People:** Lee, who says that they've never met. Dave, who's on the line. A cousin with a shortcut. The
   group, and somebody in it who only ever sends a horse.
+- **Secret:** what Lee gets up to at ten at night.
 - **Music:** two cheerful tunes, one in each hand. Neither of them gets to the end, because the other one rings.
 - **Not settled:** what's on the group, and what the horse means.
 
@@ -904,6 +936,7 @@ three lines each, and those stay as they are.
 - **Caught out:** “The stars tried to warn me. I was being brushed.”
 - **Means it:** “Left a bit. I have watched stars die. Left a bit more.”
 - **People:** a solicitor, who's in a briefcase.
+- **Secret:** who does its jabs. It's half told.
 - **Music:** harmony the size of a cathedral, played by something the size of a teapot. It's always both at
   once, so it's never only grand and never only sweet.
 - **Not settled:** what it wants with all the signatures.
@@ -940,9 +973,10 @@ three lines each, and those stay as they are.
 - **Caught out:** “Tell the insurers. Tell them heroically.”
 - **Means it:** “I used to step over that sort of thing.”
 - **People:** the last machine, who she calls “she”. Traffic wardens, who never salute back.
+- **Secret:** what happened to the machine. It wasn't scrapped, so nobody says that it was.
 - **Music:** it starts where something nine storeys tall would start, so low that a taxi can only hint at it.
   Something small has to finish it, a long way up, and does it with great dignity.
-- **Not settled:** who she was fighting, and what happened to the machine.
+- **Not settled:** who she was fighting.
 
 ### Pompom
 

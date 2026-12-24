@@ -4,6 +4,7 @@ import { DRIVERS, driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
 import { findRoute, junctionsWithin, nodeAt } from './city.ts';
+import { traitIdsOf } from './familiar.ts';
 import { COIN, toFive } from './money.ts';
 import { atFirst, formsAtFirst } from './powers.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
@@ -14,8 +15,8 @@ import type { AbilityId, DistrictId, Driver, DriverId, NodeId, Offer, Run, Trait
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
-/** Every trait a driver has, hidden one included. The rules always know. */
-export const traitsOf = (d: Driver): Trait[] => [...d.traits, d.hidden].map((id) => TRAITS[id]);
+/** Every trait a driver has, whether or not anybody's found out about it. The rules always know. */
+export const traitsOf = (d: Driver): Trait[] => traitIdsOf(d).map((id) => TRAITS[id]);
 
 /** Minutes this driver takes over a route, if nothing happens on it. */
 function minutesWith(run: Run, id: DriverId, route: readonly NodeId[]): number {

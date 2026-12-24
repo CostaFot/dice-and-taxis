@@ -256,6 +256,10 @@ export type TraitId =
   | 'contingency'
   | 'connected'
   | 'otherPhone'
+  | 'readsLips'
+  | 'perfectPitch'
+  | 'everyTurning'
+  | 'smallTalk'
   | 'almostFree'
   | 'questionableVehicle'
   | 'surpriseDetours'
@@ -625,6 +629,8 @@ export interface Driver {
   traits: readonly TraitId[];
   /** Learned by riding with them, or with a background check. */
   hidden: TraitId;
+  /** One more that a few of them have. It's always at work, and only comes out once you've ridden with them a lot. See `familiar.ts`. */
+  talent?: TraitId;
   /** Multiplies the going rate. */
   price: number;
   /** Chance of saying yes to the asking price. */
@@ -1187,6 +1193,8 @@ export interface Run {
   paused: number;
   known: DriverId[];
   met: DriverId[];
+  /** Journeys each driver had finished with the player before today. A day that started before anybody counted hasn't got any. */
+  trips?: Partial<Record<DriverId, number>>;
   conditions: ActiveCondition[];
   /** Encounters that have already happened today. */
   seen: string[];
