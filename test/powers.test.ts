@@ -20,7 +20,7 @@ const form = (id: Form['id'], effects: Partial<Form> = {}): void => {
 const move = (id: MoveId, details: Partial<Move> = {}): void => {
   MOVES[id] = { id, label: `Move ${id}`, does: '', says: 'Right.', trait: 'normal', at: ['road', 'setup'], ...details };
 };
-const METER: Meter = { name: 'Steam', most: 6, start: 1, better: 'up', forms: [{ from: 0, form: 'calm' }, { from: 3, form: 'irritated' }] };
+const METER: Meter = { id: 'power', name: 'Steam', most: 6, start: 1, better: 'up', forms: [{ from: 0, form: 'calm' }, { from: 3, form: 'irritated' }] };
 const give = (power: Partial<Power>): void => {
   POWERS.steve = { moves: [], ...power };
 };
