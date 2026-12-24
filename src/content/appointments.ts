@@ -66,7 +66,7 @@ const list: readonly Appointment[] = [
     at: [410, 90],
     blurb: 'You were pet-sitting. The replacement is in your coat.',
     onTime: 'They’ll never know. The new one’s better on the wheel.',
-    late: 'The children got home first. You used the word “farm”.',
+    late: 'The children got home first. You told them the hamster’s gone to live on a farm.',
     press: { section: 'Pets', onTime: 'Hamster suddenly better at wheel', late: 'Hamster has gone to “farm”', shows: 'The “farm”' },
   },
   {

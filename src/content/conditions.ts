@@ -99,7 +99,7 @@ const list: readonly Condition[] = [
     rarity: 'uncommon',
     group: 'economy',
     headline: 'No buses or trains. The bus drivers want what the taxi drivers have.',
-    news: 'Drivers want what drivers have',
+    news: 'Bus drivers want what cabbies have',
     effects: [
       { good: false, text: 'Fares are a fifth higher and cabs are harder to find.' },
       { good: true, text: 'Strangers will pay to share yours.' },

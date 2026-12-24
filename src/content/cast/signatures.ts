@@ -361,7 +361,7 @@ export const SIGNATURES: readonly Encounter[] = [
     press: { section: 'Deaths', shows: 'Nobody in particular' },
     onlyTrait: 'noFear',
     weight: 3,
-    setup: 'People keep taking their hats off. Four cars have put their lights on and joined the back. Mr Mortimer nods to each of them.',
+    setup: 'People keep taking their hats off. Four cars have put their lights on and lined up behind you. Mr Mortimer nods to each of them.',
     choices: [
       { label: 'Look sad, and carry on' },
       {
@@ -439,7 +439,7 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'It was a trick question. It’s up to the windows now, and she’s still writing.', news: 'Trick question leaves taxi underwater', minutes: 10 },
+      disaster: { text: 'It was a trick question. The water’s up to the windows now, and she’s still writing.', news: 'Trick question leaves taxi underwater', minutes: 10 },
       rough: { text: 'Half a mark. The man in the boat gets three.', news: 'Man in boat gets better marks', minutes: 7 },
       fine: { text: 'He waves you through. She’d have liked a clearer wave.', news: 'Rowing boat lets taxi go first', minutes: 1 },
       brilliant: { text: 'Ninety-nine out of a hundred. She pulls a lever that you’ve never noticed, and the car floats.', news: 'Taxi floats, examiner unmoved', minutes: -7 },

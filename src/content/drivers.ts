@@ -550,7 +550,7 @@ export const DRIVERS: readonly Driver[] = [
       default: [
         'This was not in the training data.',
         'I have asked the other cars. They are laughing.',
-        'I have found three options. Please do not look at the second.',
+        'I have three options. Please ignore the second.',
         'I would hold your hand. I have looked into it.',
       ],
       police: 'I welcome this. I have footage.',

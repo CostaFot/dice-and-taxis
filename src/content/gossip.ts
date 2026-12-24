@@ -305,7 +305,7 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('cabby', [
     { id: 'cabby-doris-hat', category: 'shared_history', segments: say`${'doris'} knitted me a hat. It covers my cameras. Hold on.` },
     { id: 'cabby-sandwiches', category: 'shared_history', segments: say`${'norman'} stocks my boot. ${'barry'} empties it. I am a shop.` },
-    { id: 'cabby-kev', category: 'rivalry', segments: say`${'kev'} says he beat me. Nobody ever asks about the leaf.` },
+    { id: 'cabby-kev', category: 'rivalry', segments: say`${'kev'} says he beat me. I had stopped for a leaf.` },
     { id: 'cabby-steve', category: 'opinion', segments: say`${'steve'} and I are both trying to find out what people do at weekends.` },
     { id: 'cabby-dunmores', category: 'shared_history', segments: say`I learned from ${full('dunmores')}. I now know one roundabout.` },
     { id: 'cabby-tiny', category: 'respect', segments: say`${'tiny'} patted my roof and said ‘well done’. I now have a sunroof.` },
@@ -526,7 +526,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'cassandra-norman', category: 'rivalry', segments: say`${'norman'} blames lamp posts, dear. And who sits on them? Pigeons.` },
     { id: 'cassandra-altitude', category: 'rumour', segments: say`${'altitude'} still thinks those were birds up there.` },
     { id: 'cassandra-cabby', category: 'opinion', segments: say`I asked ${'cabby'} if it was listening. ‘Always,’ it said. Lovely manners.` },
-    { id: 'cassandra-chronos', category: 'personal_revelation', segments: say`${'chronos'} knows which one I’m right about. ONE, dear?` },
+    { id: 'cassandra-chronos', category: 'personal_revelation', segments: say`${'chronos'} knows which theory I’m right about. ONE, dear?` },
     { id: 'cassandra-pompom', category: 'rumour', segments: say`${'pompom'} says the moon’s a cake. I’ve started a new folder.` },
     { id: 'cassandra-jiyoon', category: 'respect', segments: say`${'jiyoon'} says outside isn’t real. At last.` },
     { id: 'cassandra-influencer', category: 'rumour', segments: say`${'influencer'}’s got followers. I warned him.` },
@@ -623,7 +623,7 @@ export const GOSSIP: readonly Gossip[] = [
   // Knows how it ends for all of them, and drops hints.
   ...by('chronos', [
     { id: 'chronos-kev', category: 'rumour', segments: say`I’ve seen ${'kev'} at eighty. Miles an hour, and then years old.` },
-    { id: 'chronos-cassandra', category: 'rumour', segments: say`${'cassandra'}’s right about one of them. Don’t tell her.` },
+    { id: 'chronos-cassandra', category: 'rumour', segments: say`${'cassandra'}’s right about one of her theories. Don’t tell her.` },
     { id: 'chronos-rex', category: 'shared_history', segments: say`${'rex'} won in 1974. I was there next week.` },
     { id: 'chronos-blur', category: 'rivalry', segments: say`${'blur'} thinks she’s a second ahead. Sweet.` },
     { id: 'chronos-mortimer', category: 'shared_history', segments: say`${'mortimer'} asked when. I said Thursday. He’d only meant lunch.` },

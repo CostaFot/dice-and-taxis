@@ -781,7 +781,7 @@ export const FUTURE_LOCAL: Covers = {
     ['Sky now lit for everybody’s enjoyment', 'The picture in the sky is not an advert. It is a very large picture of something that happens to be for sale.'],
     ['who’s renting the sky?', 'They say that the thing in the sky isn’t an advert. I’ve never seen a sunset with a [phone number] on it.'],
   ],
-  'Rain within limits, say what’s left': [
+  'Rain is safe, says what’s left of sign': [
     ['Rain passes its own test', 'The rain is within the limits, which were moved this morning. Umbrellas are welcome, and are being replaced as they dissolve.'],
     ['who tested the rain?', 'They say that the rain’s within limits. I asked to see the lab. There’s a [hole] where the lab was.'],
   ],
