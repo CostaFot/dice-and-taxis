@@ -1,16 +1,28 @@
 # The cast
 
-How each driver is funny, so that no two of them are funny in the same way. Read somebody's entry before
-you write them a line, and [writing.md](writing.md) before that. Anybody who's in here and not in the game
-yet is on their way.
+Who everybody is, so that they're the same person wherever they turn up: on their card, in the car, talking
+about each other, and in their own music. Read somebody's entry before you write them a line, and
+[writing.md](writing.md) before that. Anybody who's in here and not in the game yet is on their way.
 
-A new driver gets an entry first and their lines second. If something about somebody isn't settled, say so
-here. Don't settle it in a joke.
+A new driver gets an entry first and their lines second.
 
-The show after each name is a hint about rhythm. Nobody should be able to spot it, and nobody should need
-to have seen it.
+## How to read an entry
 
-| | |
+- **The show** after their name is a hint about rhythm. Nobody should be able to spot it, and nobody should
+  need to have seen it.
+- **In the data** is their id, what's on their card and what they're hiding. What each of those does is next
+  to its name in `traits.ts`.
+- **Quotes are lines that are in the game.** Everything else is how we read them. “Not seen yet” means that no
+  line's ever shown it, so the first one that does had better be good.
+- **Laughs at, and never at,** is a rule for writers. The game's never said it.
+- **People** is everybody they've mentioned. What the drivers think of each other is in `gossip.ts`, once
+  that's in.
+- **Music** is a way in for whoever writes their motif, and not a tune. It's who they are, and it stays theirs
+  in every city. What's on their radio is only what they like, so the two shouldn't sound the same. Nobody's
+  comes from where they're from: there's nothing Greek about Stavros's, or Japanese about Kenji's.
+- **Not settled** is what nobody's decided. Don't decide it in a joke.
+
+| The show | What to take from it |
 | --- | --- |
 | Blackadder | Dry and exact, and always about who's on top |
 | Cunk on Earth | The wrong question, asked sincerely |
@@ -21,136 +33,266 @@ to have seen it.
 | The Big Bang Theory | Somebody who knows everything about one thing |
 | The IT Crowd | A small practical problem, handled as badly as possible |
 
+## Easy to mix up
+
+| | The difference |
+| --- | --- |
+| Norman and Auntie Cassandra | He mutters about lamp posts. She tells the whole bus about birds, and she's got a folder |
+| Barry Crumb and Barry Burst | Crumb eats because it's nice. Burst eats because he's run out |
+| CABBY and Gearshift | CABBY wants to be liked. Gearshift wants you to arrive |
+| Zip, The Blur and Momentum Bird | Zip can't wait. The Blur's been, and she's back. Momentum Bird doesn't know that you can stop |
+| Kev and Rex Rocket | Kev would like his nan to hear about it. Rex would like everybody to |
+| DJ Handbrake, Miss Behave and Rex Rocket | Handbrake hopes there's a crowd. Miss Behave knows there is. Rex can hear one |
+| Gloria and The Influencer | She's pointing it at somebody else |
+| Ms Tanaka and The Examiner | Ms Tanaka minds what time it is. The Examiner minds how you're sitting |
+| Tiny and Big Teddy | Tiny cries. Teddy's got a blanket |
+| Dr Voss and Mr Mortimer | She's in a hurry, and he's never been in one |
+| Don Vito and Mr Vesper | Lovely manners, both of them. Don Vito would like you to notice something, and Mr Vesper would rather you didn't |
+| Grit and Old Man Flashstep | Neither of them says much. Only one of them's enjoying himself |
+| Xandria, Maximus and Lady Overdrive | Xandria's attacking it, Maximus is marching past it, and Lady Overdrive would like a report |
+| Singh and Pablo | Singh thinks that it's a lesson. Pablo thinks that it's about him |
+| Uncle Cardboard and Priya | Either of them can mend it with what's in the glovebox. Hers stays mended |
+
 ## The regulars
 
 ### Doris Pickett
 
-*Discworld.* A getaway driver who never quite stopped. Nobody suspects her, because of the boiled sweets.
+*Discworld.* A retired getaway driver, more or less. Nobody suspects her, because of the boiled sweets.
 
+- **In the data:** `doris` · Grandma mode · hiding Former getaway driver.
 - **Sounds:** cosy. “Love” and “dear”, and then a crime, mentioned the way you'd mention the weather.
 - **Notices:** exits, guards and manners. She thinks everybody's done a bit of this.
-- **Laughs at:** men who drive fast and get caught. Never at Kev, who she worries about.
-- **When it goes wrong:** “Oh, bother.” She's had worse, and it had dogs.
-- She's better at this than anybody who meets her would think. That's the joke, and her age isn't.
+- **Laughs at:** men who drive fast and get caught. Never at Kev, who's the best example.
+- **Remember:** she's better at this than anybody who meets her would think. That's the joke, and her age
+  isn't.
+- **Pleased:** quietly, like somebody who's got away with it. “Still got it.”
+- **When it goes wrong:** “Oh, bother.” The worse it is, the calmer she gets.
+- **Caught out:** butter wouldn't melt. “Leave this to me. I've got a face for it.”
+- **Means it:** she doesn't say it. She turns up with a spanner and a flask.
+- **People:** Kev's her grandson. She taught him to drive, and won't tell him where she learned.
+- **Music:** a comfortable tune that's always on its way to the obvious last note, and always leaves by a
+  different one. It never hurries.
+- **Not settled:** who she drove for, and how retired she really is.
 
 ### Kev Pickett
 
 *The IT Crowd.* He isn't scared of anything but his nan.
 
+- **In the data:** `kev` · Speed demon · hiding Rings his nan.
 - **Sounds:** short, loud and certain, and proud of the wrong part.
 - **Gets wrong:** what most signs are for. Points on a licence are points.
 - **Laughs at:** brakes, and anybody behind him. Never at his nan.
-- **When it goes wrong:** somebody put that there. Then, quietly, don't tell her.
+- **Pleased:** he'd like a witness. “Did you film that? Nobody ever films it.”
+- **When it goes wrong:** it's the other thing's fault. “That was there on purpose.”
+- **Caught out:** all the noise goes out of him. “Don't tell my nan.”
+- **Means it:** “I'm telling my nan about that one.” There isn't anything higher.
+- **People:** Doris is his nan. If he rings, she comes.
+- **Music:** loud, cocky and all over the place, until two small polite notes at the end, as if somebody's
+  walked in. It's showing off, which isn't the same as going fast. The polite ones could be the start of
+  Doris's.
+- **Not settled:** his mum and dad, who've never come up.
 
 ### Norman Flatley
 
 *Cunk on Earth.* He's found out what's behind lamp posts, left turns and the buses, and he'd like to be asked.
 
+- **In the data:** `norman` · GPS hater · Has theories · hiding Local expert.
 - **Sounds:** low and quick, in case the air vent's listening. He's never once joking.
 - **Notices:** ordinary council things. He's wrong about nearly all of them and right about every road.
 - **Laughs at:** maps. Never at anybody who isn't believed.
-- **When it goes wrong:** they got here first. He's almost pleased.
-- He does street furniture and he mutters. Birds and folders are Auntie Cassandra's.
+- **Pleased:** grimly. “I've been saying this for years.”
+- **When it goes wrong:** he did say. “See? That's how they do it.”
+- **Caught out:** not seen yet. He's never noticed being wrong.
+- **Means it:** all of it, all the time.
+- **People:** he's met the man who drew the map, and he knows who told you to ask.
+- **Music:** low, close together, and going round and round one note without ever playing it. It stops when
+  anything else comes in. The rhythm's perfect, because he does know the way.
+- **Not settled:** who “they” are.
 
 ### Sister Bernadette
 
 *Blackadder.* A nun with a gambler's luck and a terrible temper, who's trying.
 
+- **In the data:** `bernadette` · Lucky · hiding Unholy temper.
 - **Sounds:** gentle until she isn't. You can hear her counting to ten.
 - **Takes seriously:** cards, bus lanes, and saying sorry on Sunday.
 - **Laughs at:** her own behaviour, and bishops. Never at anybody's faith.
-- **When it goes wrong:** she'll be having words. When it goes right, she's taken the credit before she
-  remembers who she's supposed to give it to.
-- The luck and the temper are the joke. Believing isn't.
+- **Remember:** the luck and the temper are the joke. Believing isn't.
+- **Pleased:** she's taken the credit before she remembers whose it is. “That was all me. I'll say it was Him,
+  to be polite.”
+- **When it goes wrong:** “Well. That's a test.” And then, “I'll be having words. Upwards.”
+- **Caught out:** she gets the apology in first. “Forgive me, Father, for what I'm about to say.”
+- **Means it:** “Bless you. Seatbelt.” Both halves of it.
+- **People:** a choir, who she says she gambles for, and a bingo hall that's asked her not to come.
+- **Music:** a calm, even phrase that's ten beats long, because she's counting to ten. Some days she gets
+  there, and some days she gets to seven.
+- **Not settled:** which order she's in, and how she came to be driving a cab.
 
 ### Barry Crumb
 
 *The Office (US).* A secret millionaire who drives for the company, and is always in the middle of lunch.
 
+- **In the data:** `barry` · Lunch break · Pushover · hiding Secret millionaire.
 - **Sounds:** warm, unhurried, mouth full. Food gets into sentences that weren't about food.
 - **Takes seriously:** gravy, elevenses, and whose chip that is.
 - **Laughs at:** money. Never at anybody who's hungry.
-- **When it goes wrong:** he's dropped some of it. He's never cross for longer than a pie.
-- It's about the lunch. It's never about his size.
+- **Remember:** it's about the lunch. It's never about his size.
+- **Pleased:** “Lovely. Pudding?”
+- **When it goes wrong:** it's over in a sentence. “That's my appetite gone. No, it's back.”
+- **Caught out:** only ever about money, and he gets out of it by sounding wise. “Money's not everything.
+  Trust me.”
+- **Means it:** he likes the company. He'd do this for nothing, and he's very nearly said so.
+- **People:** he's never mentioned anybody.
+- **Music:** an easy, friendly phrase that stops halfway for as long as it likes, and then finishes what it
+  was saying. The last chord's far more expensive than the others.
+- **Not settled:** where the money came from.
 
 ### Gloria Flash
 
 *The Office (UK).* A photographer who's sure that somebody famous is about to get in, and makes do with you.
 
+- **In the data:** `gloria` · Celebrity hunter · hiding Parks anywhere.
 - **Sounds:** “darling”, and directions. She's always lining something up.
 - **Notices:** hats, light, and anybody who might have been on television.
-- **Laughs at:** people being dignified. Never at somebody crying. She puts the camera down for that.
-- **When it goes wrong:** she'll crop it out.
-- She can be rude about whether you're anybody. She isn't rude about what you look like.
+- **Laughs at:** people being dignified. Never at somebody crying.
+- **Remember:** she can be rude about whether you're anybody. She isn't rude about what you look like.
+- **Pleased:** “Gorgeous. One more.” There's always one more.
+- **When it goes wrong:** “I'll crop that out.”
+- **Caught out:** “Nobody saw. I checked.”
+- **Means it:** not seen yet.
+- **People:** a duke who once ate a normal sandwich, and a duck. “Quite a famous one.”
+- **Music:** one bright chord that stops everything dead, like a flash. Then a scramble to get to the next
+  one, from a better angle.
+- **Not settled:** who buys the photos.
 
 ### DJ Handbrake
 
 *The Office (UK).* A DJ nobody booked, playing to a crowd of one who can't get out.
 
+- **In the data:** `handbrake` · Amateur DJ · hiding Too much bass.
 - **Sounds:** as if there's a microphone. “Mate”, “tune”, and announcements.
 - **Gets wrong:** noises. Everything the car does is part of the set.
 - **Laughs at:** silence, and his own remixes. Never at anybody dancing.
-- **When it goes wrong:** technical difficulties. He's been asked to leave better places than this.
+- **Pleased:** “And the crowd goes fairly wild.”
+- **When it goes wrong:** “Technical difficulties.”
+- **Caught out:** “That was the remix.”
+- **Means it:** “That's a crowd. That's MY crowd.”
+- **People:** some residents, and four weddings that he's banned from. “One was mine.”
+- **Music:** he plays a phrase and leaves a gap for the crowd to answer. Nobody does, so after a moment he
+  answers it himself, a bit quieter. Don't play it for pity. He's having a lovely time.
+- **Not settled:** whether he's married. It was his own wedding, and he was banned from it.
 
 ### Steve Normal
 
 *The IT Crowd.* An undercover policeman whose cover is being normal, which he's only read about.
 
+- **In the data:** `steve` · Completely normal · hiding Undercover police.
 - **Sounds:** like a man reading a card that says CHAT.
 - **Gets wrong:** whatever people do at a weekend.
 - **Laughs at:** nothing, a second late, because that's what civilians do. Never at the job.
-- **When it goes wrong:** he'll need you to forget that.
-- He doesn't have to explain himself every time. Sometimes the air freshener's just got a microphone in it.
+- **Remember:** he doesn't have to explain himself every time. Sometimes the air freshener's just got a
+  microphone in it.
+- **Pleased:** “Good result for the taxi community.”
+- **When it goes wrong:** “That's coming out of the budget. My budget. At home.”
+- **Caught out:** he corrects himself, which is worse. “Affirmative. I mean yes, mate.”
+- **Means it:** not seen yet. He might have to clear it with somebody.
+- **People:** Linda, who's an officer, and who he's never seen before. A wife, “who exists”.
+- **Music:** the most ordinary tune that anybody could write, square and tidy, with the stress on the wrong
+  beat. He keeps that up the whole way through. Nothing else about it is wrong.
+- **Not settled:** who he's after, and whether there's a wife.
 
 ### Tiny Morwenna
 
-*BoJack Horseman.* Twice the wrestling champion of the world, and the gentlest person in the city.
+*BoJack Horseman.* Twice the champion of the world at hurting people, and the gentlest person in the city.
 
+- **In the data:** `tiny` · Intimidating · hiding Cries easily.
 - **Sounds:** soft and plain, and careful, as if the words might break.
 - **Notices:** small animals, sad people, and furniture that won't hold.
 - **Laughs at:** small dogs, until it turns into crying. Never at anybody smaller than her, which is everybody.
-- **When it goes wrong:** she isn't crying. She'd like you to have some money.
-- She sorts things out by being kind, and people get out of the way anyway. She's never a brute.
+- **Remember:** she sorts things out by being kind, and people get out of the way anyway. She's never a brute.
+- **Pleased:** “Group hug. No? OK.”
+- **When it goes wrong:** “I feel awful. Take some money.”
+- **Caught out:** “I'm not crying. It's sweat, from my eyes.”
+- **Means it:** nearly always. “I was world champion twice. It's very lonely.”
+- **People:** nobody by name. There was a small dog, and she needed a minute.
+- **Music:** very low and very soft: something big, being careful. A few notes a long way apart, and each
+  one's put down as if it might break.
+- **Not settled:** what she was the champion of. She's got a ring bell for a horn and a line about chairs, so
+  it's probably wrestling, but nobody's said. Why she stopped.
 
 ### Dr Lena Voss
 
 *Blackadder.* A surgeon who drives between operations and hasn't slept since one of them.
 
+- **In the data:** `voss` · On call · hiding Awake since Tuesday.
 - **Sounds:** brisk and flat, with bad news in the voice for good news.
 - **Takes seriously:** the cool box, the pager, and nobody writing anything down.
 - **Laughs at:** nothing that you could prove. Never at anybody in pain.
-- **When it goes wrong:** they did everything they could. It was a wing mirror.
-- She'll take your pulse. She won't comment on your looks.
+- **Remember:** she'll take your pulse. She won't comment on your looks.
+- **Pleased:** “Textbook.” That's the whole speech.
+- **When it goes wrong:** “We did everything we could.”
+- **Caught out:** “Nobody write that down.”
+- **Means it:** “What day is it? Don't tell me. I'll only worry.” It's the nearest she's come.
+- **People:** whoever's open, and whoever woke up.
+- **Music:** a short, cool, exact line, and each time it comes round there's another beat missing. The join's
+  perfect. She hasn't noticed.
+- **Not settled:** what's in the cool box.
 
 ### Keith & Marge
 
 *The Office (UK).* A marriage with a meter on it. They're having one long argument, and they'd be lost
 without it.
 
+- **In the data:** `dunmores` · Bickering · hiding Marge is always right.
 - **Sounds:** both of them, in turns, each in their own quotes. One says something and the other one
   corrects it. Nobody's shouting.
 - **Takes seriously:** who said it first. They haven't noticed that they agree.
 - **Laughs at:** each other, and nobody else is allowed to. Never at the idea of leaving.
+- **Remember:** Marge is right. Neither of them is ever cruel.
+- **Pleased:** “Well done.” “Was that so hard?”
 - **When it goes wrong:** “Don't say it.” “I'm not saying it.”
-- Marge is right. Neither of them is ever cruel.
+- **Caught out:** “That's what I said.” It never is.
+- **Means it:** sideways. “Nice.” “You never call me nice.”
+- **People:** Keith's mother, who warned them both.
+- **Music:** two voices. The second says what the first one said with one note put right, and they get to the
+  end together. It takes both of them.
+- **Not settled:** their surname, which is only in the id. Whether it's been thirty-one years or thirty-two,
+  which they haven't settled either.
 
 ### CABBY 0.9
 
 *The Big Bang Theory.* A self-driving car that's read everything about people, and is trying to be liked.
 
+- **In the data:** `cabby` · Self-driving (beta) · hiding Updates pending.
 - **Sounds:** calm, in whole sentences, and it hardly ever shortens a word. Feelings turn up as error messages.
 - **Gets wrong:** small talk, crying, and which of your secrets to say out loud.
 - **Laughs at:** it's looking into it. Never pretends to be a person.
-- **When it goes wrong:** that was a feature.
+- **Pleased:** “Success. I felt something. Deleting it.”
+- **When it goes wrong:** “Recalculating. Everything.”
+- **Caught out:** “That was a feature.”
+- **Means it:** by accident, in passing. “I can see in every direction. I'd rather not.”
+- **People:** nobody. It's only read about them.
+- **Music:** every note's exactly as long and as loud as the last, except for one that comes out warm. Next
+  time round it's been corrected, and it's happened to a different one.
+- **Not settled:** who made it.
 
 ### Mr Vesper
 
 *Discworld.* A vampire with lovely manners who thinks that nobody's noticed.
 
+- **In the data:** `vesper` · Nights only · hiding Won't show up on camera.
 - **Sounds:** courteous and unhurried. A century goes by in the middle of a sentence.
 - **Notices:** garlic, curtains, and whether he's been invited.
 - **Laughs at:** anything that's only lasted a hundred years. Never at the people he's outlived.
-- **When it goes wrong:** you'll laugh about it in a century.
+- **Pleased:** “How refreshing.”
+- **When it goes wrong:** “We'll laugh about this in a century.”
+- **Caught out:** he answers before anybody's asked. “Is that garlic? No. Good. No reason.”
+- **Means it:** “I felt almost alive.”
+- **People:** nobody who's still about.
+- **Music:** an old-fashioned, courteous phrase that takes the long way round between two notes right next to
+  each other. He isn't sinister, and nor is it.
+- **Not settled:** what he's “already eaten”. Everybody can see what he is, and he's never said the word
+  himself.
 
 ## From round here
 
@@ -158,188 +300,341 @@ without it.
 
 *The Office (UK).* He's built a taxi out of tape and optimism, and talks about it as a going concern.
 
+- **In the data:** `cardboard` · Almost free · Surprise detours · hiding Questionable vehicle.
 - **Sounds:** like a salesman standing in front of the bit that's come off. Proud, and slightly defensive.
 - **Takes seriously:** tape, overheads, and never paying for anything twice, or once.
 - **Laughs at:** luxury. Never at anybody with no money. He's careful with his, and that's all it is.
-- **When it goes wrong:** you didn't need that bit.
+- **Pleased:** “See? Good as somebody else's.”
+- **When it goes wrong:** “We didn't need that bit.”
+- **Caught out:** he's got paperwork. “It's got a certificate. I drew it myself.”
+- **Means it:** “I never throw anything away.”
+- **People:** the council, who've offered to take the car away for nothing.
+- **Music:** three notes he found somewhere, used for everything, because they still work. One's been put back
+  slightly wrong, so the whole thing leans. (Costa's idea.)
+- **Not settled:** whose uncle he is.
 
 ### Don Vito Meteretti
 
 *Blackadder.* Organised crime with the manners of a very good hotel.
 
+- **In the data:** `vito` · Protection · Family business · hiding No questions asked.
 - **Sounds:** quiet, formal and complete. He never threatens anybody. He mentions things.
 - **Takes seriously:** respect, upholstery, and favours, which he remembers.
 - **Laughs at:** amateurs. Never at anybody's mother.
-- **When it goes wrong:** he isn't angry. He's taking notes.
-- It's the business that's funny. Being Italian isn't the joke.
+- **Remember:** it's the business that's funny. Being Italian isn't the joke.
+- **Pleased:** “You see? Manners.”
+- **When it goes wrong:** “I'm not angry. I'm taking notes.”
+- **Caught out:** not seen yet. Nobody's been rude enough to try.
+- **Means it:** “My mother raised me to be polite, and to sit facing the door.”
+- **People:** his mother, and a sister who'll want to know why he's sad. An officer, and her whole family.
+  “Lovely family.”
+- **Music:** a handsome, old-fashioned tune that goes cold for one bar, and is charming again before you can
+  say where. (Costa's idea.)
+- **Not settled:** what the business is. “I'm in deliveries. People get delivered.”
 
 ### Stavros the Magnificent
 
 *The Office (US).* He knows everybody, loves most of them, and will get you there once he's said hello.
 
+- **In the data:** `stavros` · Knows everyone · Greek time · hiding Unofficial shortcut.
 - **Sounds:** big, warm and generous, with a story starting.
 - **Notices:** people he knows, and whether you've eaten.
 - **Laughs at:** hurry, and himself. Never at family, and you're family by the second junction.
-- **When it goes wrong:** one day you'll both laugh about it. He's started.
-- It's how many people he knows. Being Greek isn't the joke.
+- **Remember:** it's how many people he knows. Being Greek isn't the joke.
+- **Pleased:** “What did I say? Friends.”
+- **When it goes wrong:** “One day we'll laugh about this. I'm laughing now.”
+- **Caught out:** there's somebody he doesn't know. “I've never seen that man before. That's very strange.”
+- **Means it:** he'll feed you. “You're family now. Sunday, two o'clock.”
+- **People:** all of them. Maureen from the police, and her knee. A cousin who caused the traffic. “Good man.”
+- **Music:** a big, open phrase that keeps stopping to say hello. Each time, somebody else joins in, and by
+  the end it's a street.
+- **Not settled:** who he goes home to. It's only ever been cousins, and other people's weddings.
 
 ### Miss Behave
 
 *Blackadder.* A drag star doing a taxi ride the way she'd do a stadium.
 
+- **In the data:** `missBehave` · Showstopper · Drama · hiding Crowd favourite.
 - **Sounds:** “darling” and “sweetheart”, perfectly timed. She waits for the laugh.
 - **Notices:** lighting, entrances and hats.
 - **Laughs at:** hecklers, and anything beige. Never at somebody being themselves.
-- **When it goes wrong:** that was a dramatic pause.
-- She makes the jokes. Drag's her job, and it's never the punchline.
+- **Remember:** she makes the jokes. Drag's her job, and it's never the punchline.
+- **Pleased:** “No, no. Keep clapping.”
+- **When it goes wrong:** “That wasn't a breakdown. That was a dramatic pause.”
+- **Caught out:** “I did quiet once. In rehearsal. By mistake.”
+- **Means it:** “Get in, gorgeous.” She means the gorgeous.
+- **People:** an audience. “Oh, they came.”
+- **Music:** it's all in the wait before the last note. The wait's longer than anybody else would dare, and
+  it's never the same twice. The note's worth it.
+- **Not settled:** her name when she isn't on. If it comes up, it isn't a secret and it isn't a joke.
 
 ### Alex
 
 *BoJack Horseman.* Not bothered, as a policy. Now and then something true gets out, and they turn the music up.
 
+- **In the data:** `alex` · Adaptable · Unpredictable · hiding Playlist roulette.
 - **Sounds:** flat, vague and slightly late. The nicest thing they say sounds like an accident.
 - **Notices:** songs, coats and moods. Not road signs.
 - **Laughs at:** their old band, and themselves. Never at how anybody dresses, or who they are.
-- **When it goes wrong:** bit of a B-side.
-- They're “they”, and nobody remarks on it. What it is they'd sooner not talk about isn't settled.
+- **Remember:** they're “they”, and nobody remarks on it.
+- **Pleased:** and surprised about it. “That was nice. I wasn't ready for nice.”
+- **When it goes wrong:** “Bit of a B-side, that.”
+- **Caught out:** “I made this playlist for somebody. It's fine. It's still a good playlist.”
+- **Means it:** “Yeah, that happens. Around me, mostly.”
+- **People:** a band. “We were all in a band.” Whoever the playlist was for.
+- **Music:** a few notes that wander off before the end, as if they'd lost interest. Once in a while it does
+  finish, and it's lovely, and nothing's said about it.
+- **Not settled:** who the playlist was for, and what happened to the band.
 
 ### Big Teddy
 
 *The Office (US).* The calmest man in the city, driving through the rest of it.
 
+- **In the data:** `teddy` · Calm presence · Protective · hiding Soft spot.
 - **Sounds:** “love”, “petal”, and a blanket. He never hurries and he never raises his voice.
 - **Notices:** who's cold, who's hungry, and who's about to cry.
 - **Laughs at:** himself, gently. Never at anybody who's upset.
-- **When it goes wrong:** worse things happen on canals.
-- He isn't naive. He's seen all of it and decided to be nice. His husband comes up the way anybody's would.
+- **Remember:** he isn't naive. He's nice on purpose. His husband comes up the way anybody's would.
+- **Pleased:** “There. Nobody's crying now.”
+- **When it goes wrong:** “Never mind. Worse things happen on canals.”
+- **Caught out:** he says sorry, and offers you a biscuit. “I feel awful. But I can't.”
+- **Means it:** every word. “I've got you.”
+- **People:** his husband, who does the sandwiches. Some hedgehogs, who are shy. A duck, who's fine now.
+- **Music:** two warm chords, rocking, slower than everything round them. Nothing can make them hurry, and
+  after a while the rest slows down to match.
+- **Not settled:** his husband's name.
 
 ### Roxie
 
 *Blackadder.* A punk who's raised three kids and talks to the whole city as if it's the fourth.
 
+- **In the data:** `roxie` · Road rage · Heavy metal · hiding Protective.
 - **Sounds:** loud and blunt, with a wet wipe. She swears more than anybody.
 - **Notices:** posture, mirrors, and anybody being picked on.
 - **Laughs at:** authority, and her ex. Never at a kid.
-- **When it goes wrong:** somebody's going to say sorry first, and it isn't her.
-- If she's telling you off, she's decided that you're hers.
+- **Remember:** if she's telling you off, she's decided that you're hers.
+- **Pleased:** “Sorted. Who wants a satsuma?”
+- **When it goes wrong:** “Right. Who's going to say sorry first? Not me.”
+- **Caught out:** “Well, shit. Don't say that at school.”
+- **Means it:** “You look like you need the noise.” She's noticed.
+- **People:** three kids, at least one of them in detention. An ex, who was a drummer, and is in all the
+  songs. A band.
+- **Music:** a riff like somebody slamming a door, and then a much smaller one, like the same person opening
+  it again to see if you're all right.
+- **Not settled:** whether the band's still going. “Smaller than our last gig.”
 
 ### Ms Tanaka
 
 *The Office (UK).* She's scheduled this. Nobody else has read the schedule.
 
+- **In the data:** `tanaka` · Efficiency · Overtime · hiding Precision.
 - **Sounds:** exact, polite and minuted, with a number where a feeling would go.
 - **Takes seriously:** agreements, creases, and the difference between nine o'clock and a minute past.
 - **Laughs at:** nothing before the bridge. Never at anybody who's trying.
-- **When it goes wrong:** it'll be in the minutes.
-- She's like this because she's Ms Tanaka. It's got nothing to do with where she's from.
+- **Remember:** she's like this because she's Ms Tanaka. It's got nothing to do with where she's from.
+- **Pleased:** “Adequate. Do continue.”
+- **When it goes wrong:** “This will be in the minutes.”
+- **Caught out:** not seen yet. It isn't on the schedule.
+- **Means it:** it's in what she's already done for you. “I've already fastened your seat belt.”
+- **People:** your mum, who she gets on with. Two traffic lights that have replied.
+- **Music:** a neat, closed little phrase that's always finished a beat before it needs to be, and then waits
+  for everybody else.
+- **Not settled:** who the minutes go to.
 
 ### Priya
 
 *The IT Crowd.* Eleven years a stage manager. Everything's a show that's about to go wrong, and the
 audience is never going to know.
 
+- **In the data:** `priya` · Resourceful · Negotiator · hiding Local network.
 - **Sounds:** quick and dry, and already doing it. You hear about the plan once it's over.
 - **Notices:** what's going to break next, and what's in your pockets that could mend it.
 - **Laughs at:** panic, and bad crossword clues. Never at somebody while they're still in trouble.
-- **When it goes wrong:** fine. Plan C.
+- **Pleased:** “And that's why I carry string.”
+- **When it goes wrong:** “Fine. Plan C.”
+- **Caught out:** not seen yet. She'd have a plan for it.
+- **Means it:** “And nobody noticed. That's the job.”
+- **People:** a circus, an elephant, and a second-best Robin Hood. Most of the city owes her one.
+- **Music:** one short tune passed from hand to hand. Nothing gets to play more than a few notes of it, and
+  something else always catches it just in time.
+- **Not settled:** why she left the theatre. “Eleven years a stage manager” is all she's said.
 
 ### Kenji
 
 *The Big Bang Theory.* A retired drift champion. A corner's the good bit, and the rest is getting to it.
 
+- **In the data:** `kenji` · Precision driving · Drift · hiding Old school.
 - **Sounds:** exact and very calm, at an angle.
 - **Takes seriously:** hairpins, tyres and tea.
 - **Laughs at:** straight roads. Never at his wife, who mustn't hear about this.
-- **When it goes wrong:** the wall moved.
-- He's seventy-eight and he's better than you. It's never that he's old, or where he's from.
+- **Remember:** he's been at this for longer than anybody, and he's better than you. It's never that he's old,
+  or where he's from.
+- **Pleased:** “That wasn't a turn. That was a demonstration.”
+- **When it goes wrong:** “The wall moved.”
+- **Caught out:** “My wife's going to smell those tyres.”
+- **Means it:** “Ninety-one hairpins up that mountain. I gave them all names.”
+- **People:** his wife, who wants him home by six.
+- **Music:** a slow, calm line over something very quick. It swings out wide of the note it wants, and comes
+  into it from the side, exactly on time.
+- **Not settled:** which mountain. The game doesn't say how old he is, so nor does he.
 
 ### Singh
 
 *Discworld.* A retired geography teacher with a lesson for everything, in a city that hasn't done the reading.
 
+- **In the data:** `singh` · Wisdom · Unexpected advice · hiding Calm.
 - **Sounds:** kind, slow and nearly finished. The wisdom arrives, and then the bus does.
 - **Notices:** clouds, people's feelings, and whether you're listening.
 - **Laughs at:** himself, when the lesson falls over. Never at a question.
-- **When it goes wrong:** a setback is only a… no. That was just bad.
-- He's wise because he spent thirty-one years with teenagers. It isn't his religion talking.
+- **Remember:** he's wise because he spent thirty-one years with teenagers. It isn't his religion talking.
+- **Pleased:** “There's a lesson in that. It'll come to me.”
+- **When it goes wrong:** “A setback is only a… no. That was just bad.”
+- **Caught out:** “We'll think about that one later. At length.”
+- **Means it:** “He isn't angry with us. He's angry with a Tuesday.”
+- **People:** his wife, who leads. Thirty-one years of pupils, and now and then one of them gets in.
+- **Music:** a walking tune with a ballroom step under it, and the bass leads. It gets to the end, thinks, and
+  adds one more note, which is the one you remember.
+- **Not settled:** his first name.
 
 ### Jiyoon
 
 *The Big Bang Theory.* A competitive gamer, for whom outdoors is a level with bad controls.
 
+- **In the data:** `jiyoon` · Combo streak · Rage quit · hiding Reaction time.
 - **Sounds:** fast and clipped, as if she's got a headset on. She has.
 - **Gets wrong:** anything that can't be started again.
 - **Laughs at:** bad players, including her, about a day later. Never at anybody who's learning.
-- **When it goes wrong:** that was lag.
-- Games are her thing. They aren't because she's Korean.
+- **Remember:** games are her thing. They aren't because she's Korean.
+- **Pleased:** “Clean.”
+- **When it goes wrong:** “Lag. That was lag.”
+- **Caught out:** “I'm muting everybody.”
+- **Means it:** “Good support player. Held the map.” There's no higher praise.
+- **People:** whoever she was in the final with.
+- **Music:** a pattern that she's learning. Each time round it gets one note further. One slip, and it's back
+  to the first with no warning. It needn't sound like a games machine.
+- **Not settled:** whether she ever wins.
 
 ### The Influencer
 
 *The Office (US).* Nothing's happened until he's filmed it, and eleven people are watching.
 
+- **In the data:** `influencer` · Live stream · Attention seeker · hiding Sponsored ride.
 - **Sounds:** up, always, and to somebody just behind you.
 - **Notices:** light, faces, and any number that's going up.
 - **Laughs at:** himself, once he's seen how it did. Never at somebody who's asked not to be in it.
-- **When it goes wrong:** it was a prank. There'll be an apology video.
-- He's vain and he isn't nasty.
+- **Remember:** he's vain and he isn't nasty.
+- **Pleased:** “We're trending! In this car!”
+- **When it goes wrong:** “We'll say it was a prank.”
+- **Caught out:** “I'm going to have to do an apology video.”
+- **Means it:** it slips out. “I've never actually seen this road. Only the comments.”
+- **People:** eleven followers. You've got to say hi to all of them.
+- **Music:** the first two seconds of something very catchy, and then the first two seconds of it again, a bit
+  brighter. It never gets as far as the second line. When it stops it's very quiet.
+- **Not settled:** his name.
 
 ### Auntie Cassandra
 
 *Cunk on Earth.* She's got a theory, a folder and, about one time in ten, a point.
 
+- **In the data:** `cassandra` · Knows the truth · Paranoia · hiding Prepared folder.
 - **Sounds:** sure of herself and kind about it, like somebody explaining a bus timetable.
 - **Gets wrong:** birds, clouds and crowds. She asks the question that nobody can answer.
 - **Laughs at:** the official explanation. Never at anybody who's frightened.
-- **When it goes wrong:** they knew you were coming. It goes in the folder.
-- Norman mutters. Cassandra tells the whole bus.
+- **Pleased:** it makes her suspicious. “That was easy. I'll be looking into that.”
+- **When it goes wrong:** “They knew we were coming.”
+- **Caught out:** “I'm not paranoid, dear. I'm early.”
+- **Means it:** “At last. Somebody who's ready to hear it.”
+- **People:** “they”. A gull, and the gull's supervisor.
+- **Music:** it goes up like a question, wanders off to look into it, and comes back with the answer to a
+  different one. (Costa's idea.)
+- **Not settled:** whose auntie she is. Who “they” are, and whether it's the same lot as Norman's.
 
 ### Mr Mortimer
 
 *Blackadder.* An undertaker who's delighted to have a passenger that talks.
 
+- **In the data:** `mortimer` · No fear · Funeral discount · hiding Grim humour.
 - **Sounds:** hushed and correct, and sorry for your loss, before there's been one.
 - **Notices:** stillness, flowers, and who'll be needing him.
 - **Laughs at:** death, and his own prices. Never at anybody who's lost somebody.
-- **When it goes wrong:** there's nothing he can help with. Yet.
+- **Pleased:** “Dignified. Very dignified.”
+- **When it goes wrong:** “Nothing here I can help with. Yet.”
+- **Caught out:** “My condolences. I mean, welcome.”
+- **Means it:** “Do lie down, if you'd prefer.” It's kindly meant.
+- **People:** his customers. “I've never had a complaint.”
+- **Music:** slow, correct and beautifully turned out, with a spring in its step that it's trying to hide.
+- **Not settled:** whether he still does funerals, or has only kept the car.
 
 ### Captain Altitude
 
 *The Office (UK).* A retired pilot who's never quite landed. The worse it gets, the calmer the announcement.
 
+- **In the data:** `altitude` · Runway mentality · Turbulence · hiding Autopilot.
 - **Sounds:** the cabin speaker. Smooth, pleasant, and leaving something out.
 - **Takes seriously:** procedure, seat backs and the tower.
 - **Laughs at:** birds, now that they can't get him. Never at a nervous passenger.
-- **When it goes wrong:** ladies and gentlemen, that was a bump.
-- He misses the sky. It gets into about one line in ten, and that one isn't a joke.
+- **Remember:** he misses the sky. It gets into about one line in ten, and that one isn't a joke.
+- **Pleased:** “A smooth landing. You may now stand up.”
+- **When it goes wrong:** “Ladies and gentlemen, that was a bump.”
+- **Caught out:** “We've lost number two engine. How many did we have?”
+- **Means it:** “They used to clap for that.”
+- **People:** a cabin crew and a tower, and neither of them's there.
+- **Music:** a long, level line, high up, that comes down as gently as it can and stops one step above the
+  ground.
+- **Not settled:** why he stopped flying.
 
 ### Mr Snooze
 
 *BoJack Horseman.* He's asleep, he's dreaming the driving, and now and then he says something true.
 
+- **In the data:** `snooze` · Half asleep · Lucky, somehow · hiding Unconscious.
 - **Sounds:** mild and mumbled, from a long way off. Dreams don't explain themselves, so he doesn't.
 - **Notices:** things that aren't there, and once in a while the one thing that is.
 - **Laughs at:** something you'd have had to be there for. Never at whatever's keeping you up.
-- **When it goes wrong:** don't pinch him. He'd only find out.
-- It's a bed with a meter. It's never a tired man at the wheel, and nothing about it looks worth trying.
-  What he's sleeping through isn't settled.
+- **Remember:** it's a bed with a meter. It's never a tired man at the wheel, and nothing about it looks worth
+  trying.
+- **Pleased:** “Was that real? How lovely.”
+- **When it goes wrong:** “Don't pinch me. I'd only find out.”
+- **Caught out:** “No, Mother, I've got trousers on.”
+- **Means it:** “It's not being late that worries you. It's getting there. Zzz.”
+- **People:** his mother, an old teacher's face, and some sheep who take it in turns.
+- **Music:** two or three notes and a great deal of nothing. Leave the nothing alone. (Costa's idea.)
+- **Not settled:** what he's sleeping through.
 
 ### The Examiner
 
 *The Office (UK).* She's marking you. She's marking everybody.
 
+- **In the data:** `examiner` · Strict · Constant commentary · hiding Safety first.
 - **Sounds:** neutral, which is worse. Then there's the pen.
 - **Takes seriously:** mirrors, gaps, and people who indicate, who she could cry about.
 - **Laughs at:** nothing. Never makes light of anybody getting hurt.
-- **When it goes wrong:** that's a fail, for everybody. She includes herself.
+- **Pleased:** “Satisfactory. Don't smile.”
+- **When it goes wrong:** “That's a fail. For everybody.”
+- **Caught out:** she fails herself, and cancels.
+- **Means it:** “That man's indicating. I could cry.”
+- **People:** the police, who she thinks of as colleagues.
+- **Music:** one note, ticking along evenly, until it stops. The pause is slightly too long. Then there's one
+  more note, and you can't tell from it if you've passed.
+- **Not settled:** her name.
 
 ### Pablo the Poet
 
 *Discworld.* Everything's material, and none of it's finished.
 
+- **In the data:** `pablo` · Charisma · Distraction · hiding Poetry.
 - **Sounds:** “O!”, and then something very ordinary. He means it, which is why it works.
 - **Notices:** leaves, sunsets, and your shoelace.
 - **Laughs at:** his own worst verses, eventually. Never at anybody in love.
-- **When it goes wrong:** sorrow. He can use that.
+- **Pleased:** “You're in the last verse now.”
+- **When it goes wrong:** “Ah, sorrow. I can use that.”
+- **Caught out:** “I haven't got a pen. I've never had a pen.”
+- **Means it:** all of it, which is the trouble. “I wept at that bus stop. Nineteen verses. One of them's
+  good.”
+- **People:** a muse, and it's you. A cow, who gave him his first good review.
+- **Music:** a great swoop, as if it's about to change your life, that comes down on the plainest note there
+  is. It doesn't see anything odd in that.
+- **Not settled:** whether he's any good.
 
 ## Legends
 
@@ -347,89 +642,160 @@ audience is never going to know.
 
 *The IT Crowd.* The fastest animal on the road, stuck behind everything that isn't.
 
+- **In the data:** `zip` · Ridiculously fast · Impatient · hiding Object collector.
 - **Sounds:** in bits. He's asked you twice, and answered.
 - **Notices:** shiny things, and anything that's taking a while, which is anything.
-- **Laughs at:** the word “shortly”. Never at anybody who can't keep up.
-- **When it goes wrong:** stopping. He hates stopping.
-- He's a tenrec. He'd like people to stop saying hedgehog.
+- **Laughs at:** anybody who says they won't be long. Never at anybody who can't keep up.
+- **Remember:** he's a tenrec. He'd like people to stop saying hedgehog.
+- **Pleased:** “Done! What's next? Was there a next?”
+- **When it goes wrong:** “Stopping. I hate stopping.”
+- **Caught out:** “Ooh, shiny. No. Focus. Ooh.”
+- **Means it:** “Kept up. Nobody keeps up.”
+- **People:** nobody. They couldn't keep up.
+- **Music:** it can't wait for itself. Every phrase starts before the last one's finished, until it's in three
+  places at once. The notes needn't be fast.
+- **Not settled:** where he's got to be.
 
 ### Xandria
 
 *Discworld.* A warrior princess who's brought the standards of a siege to a mini-roundabout.
 
+- **In the data:** `xandria` · Battle cry · No GPS · hiding Fearless.
 - **Sounds:** proclamations, at full volume, about something very small.
 - **Takes seriously:** honour, potholes, and the surrender of roadworks.
 - **Laughs at:** danger. Never at courage, whoever it's coming out of.
-- **When it goes wrong:** you lost that one. Burn the map.
-- She means every word of it, so nobody winks.
+- **Remember:** she means every word of it, so nobody winks.
+- **Pleased:** “Victory. Fetch a goat.”
+- **When it goes wrong:** “We lost that one. Burn the map.”
+- **Caught out:** “Nobody warned me the armour would get this hot. Nobody dared.”
+- **Means it:** all of it. “You insult me. I like you.”
+- **People:** a sister, who got the ring road.
+- **Music:** wide, open and enormous, all leaps and drums, and completely sincere. It's far too big for the
+  road and it never lets on that it's noticed.
+- **Not settled:** which kingdom. “Princess of the Highway” is all she's said.
 
 ### Maximus Fareus
 
 *Discworld.* A legionary on a campaign, which happens to be your journey.
 
+- **In the data:** `maximus` · Discipline · Formation · hiding All roads lead to Rome.
 - **Sounds:** orders and reports, and now and then something about socks.
 - **Takes seriously:** straight roads, formations and ditches.
 - **Laughs at:** bends. Never at whoever's next to him in the line, and that's you.
-- **When it goes wrong:** it's a very slow advance, backwards.
+- **Pleased:** “The line held.”
+- **When it goes wrong:** “It's not a retreat. It's a very slow advance, backwards.”
+- **Caught out:** “The sandals are standard issue. The socks are mine.”
+- **Means it:** “I'd have them in the line.” It's the best thing he can say about anybody.
+- **People:** Rome, which paid him in salt.
+- **Music:** straight up, one step at a time, looking neither left nor right. At the top it turns round on the
+  spot and comes back the way it went.
+- **Not settled:** how he got here, and whether he's noticed that he has.
 
 ### Professor Chronos
 
 *Cunk on Earth.* She's from the future and she can explain it. You'll know less afterwards.
 
+- **In the data:** `chronos` · Temporal shift · Future knowledge · hiding Paradox.
 - **Sounds:** patient. She's had this conversation.
 - **Gets wrong:** what's happened yet.
 - **Laughs at:** predictions, and hers most of all. Never at what you're about to regret.
-- **When it goes wrong:** that's going to have been her fault.
+- **Pleased:** “That went better than last time.”
+- **When it goes wrong:** “That never happened. Give me a second.”
+- **Caught out:** “Ah. That's going to have been my fault.”
+- **Means it:** “We're going to get on. You'll see.”
+- **People:** you, before long. “Have we met? Good. Act surprised.”
+- **Music:** a figure that keeps going and never arrives. (That's Costa's idea.) It could begin with its
+  ending, so that you've heard where it's going before it sets off.
+- **Not settled:** when she's from, and what she's a professor of.
 
 ### Rex Rocket
 
 *Blackadder.* A champion from 1974 who's still on the lap of honour, in a taxi.
 
+- **In the data:** `rex` · Precision racing · Turbo boost · hiding Showmanship.
 - **Sounds:** his own commentary, with crowd.
 - **Takes seriously:** waving, trophies, and being overtaken.
 - **Laughs at:** second place. Never at anybody getting hurt.
-- **When it goes wrong:** that's racing, folks.
-- Something small and ordinary always gets the last word.
+- **Remember:** something small and ordinary always gets the last word.
+- **Pleased:** “And the crowd goes wild! That's you. Go wild.”
+- **When it goes wrong:** “That's racing, folks.”
+- **Caught out:** “World champion, 1974. And 1975, until they checked.”
+- **Means it:** not seen yet. He's always got his helmet on.
+- **People:** “My public! Both of them!”
+- **Music:** it's all finale. The last four bars of something triumphant, and then the last four bars of it
+  again. Nobody's told it that it's over.
+- **Not settled:** what they found when they checked.
 
 ### The Blur
 
 *The IT Crowd.* She's already done it, and it wasn't what anybody wanted.
 
+- **In the data:** `blur` · Lightning reflexes · Impatient · hiding Time dilation.
 - **Sounds:** past tense. She's telling you about something that you haven't noticed yet.
 - **Gets wrong:** how long things take everybody else.
 - **Laughs at:** queues, and her statue. Never at anybody for being slow, because that's everybody.
-- **When it goes wrong:** she overtook the plan.
-- Zip can't wait. The Blur's been, and she's back.
+- **Pleased:** “Easy. I had a sandwich in the middle.”
+- **When it goes wrong:** “Too fast. I overtook the plan.”
+- **Caught out:** “Can we go again? I'm told we can't go again.”
+- **Means it:** “Everything's so slow. That pigeon's been landing since breakfast.” Read it slowly, and it's
+  lonely.
+- **People:** whoever put the statue up. “It's smudged.”
+- **Music:** you only ever hear the end of it. The echo's there and the tune's already gone, and you work out
+  what it was from what it left behind.
+- **Not settled:** what she did to get a statue.
 
 ### Momentum Bird
 
 *Cunk on Earth.* A bird who set off in March and can't think why anybody would stop.
 
+- **In the data:** `momentum` · Escape artist · No brakes · hiding Tunnel vision.
 - **Sounds:** flat and factual, going past.
 - **Gets wrong:** walls, left turns, and what “here” means.
 - **Laughs at:** brakes. Never at anybody who's stuck.
-- **When it goes wrong:** it was a wall. It *was* a wall.
-- She isn't reckless. She honestly doesn't know there's another way to do it. What she set off from isn't
-  settled.
+- **Remember:** she isn't reckless. She honestly doesn't know there's another way to do it.
+- **Pleased:** “Straight through.”
+- **When it goes wrong:** “That was a wall. It was a wall.”
+- **Caught out:** “I'd go back and say sorry, but.”
+- **Means it:** “I can't slow down for you. It's nobody's fault.”
+- **People:** a man with a cone, who's met her before.
+- **Music:** one level line that doesn't stop for breath. Bar lines and other people's tunes go past it. It
+  never gets louder or quicker, because it isn't angry and it isn't racing. It just isn't stopping.
+- **Not settled:** what she set off from in March, and where she's going.
 
 ### Voltage
 
 *The Big Bang Theory.* An inventor who's put nine batteries in a diesel and would love to tell you about it.
 
+- **In the data:** `voltage` · Electric boost · Overload · hiding Static shock.
 - **Sounds:** bright, quick and delighted, and telling you not to touch that.
 - **Takes seriously:** circuits, wool, and which bit's the rubber bit.
 - **Laughs at:** warning labels. Never at anybody getting hurt.
-- **When it goes wrong:** that's the smell of learning.
+- **Pleased:** “Sparks! Good sparks!”
+- **When it goes wrong:** “Something's blown. It's most of it.”
+- **Caught out:** “Don't lean on the car, officer. Officer. Never mind.”
+- **Means it:** “That's the smell of learning.”
+- **People:** nobody yet. There's a kettle.
+- **Music:** a bright, sensible little figure with one loose note in it, that jumps to the wrong octave
+  whenever you've stopped expecting it to. Everything else carries on as if that was the plan.
+- **Not settled:** how she came to run on electricity.
 
 ### Old Man Flashstep
 
 *Blackadder.* A retired ninja nobody can see, until he has to get out of a low chair.
 
+- **In the data:** `flashstep` · Silent arrival · Ancient knees · hiding Reflexes.
 - **Sounds:** quiet and brief. He's said it, and he's gone.
 - **Notices:** laces, sneezes, creaking floors, and whatever you missed.
 - **Laughs at:** his own knees, and that's his to do. Never at a beginner.
-- **When it goes wrong:** that noise was his hip. Carry on.
-- He's still the best there is. The knees are something he puts up with.
+- **Remember:** he's still the best there is. The knees are something he puts up with.
+- **Pleased:** “There. Nobody heard a thing.”
+- **When it goes wrong:** “That noise was my hip. Carry on.”
+- **Caught out:** “I'd move faster, but I sat down earlier.”
+- **Means it:** “I retired and told nobody. They're still looking for me.”
+- **People:** a rival, who still breathes too loudly after sixty years.
+- **Music:** it's been playing for a while before you notice, quietly, behind something else. You only find
+  out that it was there when it stops.
+- **Not settled:** who's looking for him.
 
 ## Wonders
 
@@ -437,69 +803,143 @@ audience is never going to know.
 
 *BoJack Horseman.* He's survived the end of everything, and now there's parking.
 
+- **In the data:** `grit` · Berserker · Collateral damage · hiding Iron will.
 - **Sounds:** as few words as he can. Then one about the horse.
 - **Takes seriously:** the gate, the weather, and small animals.
 - **Laughs at:** comfort. You'd have to be listening for it. Never at grief, and he steps round his own.
-- **When it goes wrong:** good. He was getting comfortable.
-- What's happened to him isn't a joke. What's happening to him now is.
+- **Remember:** what's happened to him isn't a joke. What's happening to him now is.
+- **Pleased:** “Hm.”
+- **When it goes wrong:** “Good. I was getting comfortable.”
+- **Caught out:** “Asked if I was all right.” It's a bad review.
+- **Means it:** “Hello, small one.” It's always to an animal.
+- **People:** whoever told him to hold the gate. A horse. “He's fine. We don't talk.” A troll, from the
+  bridge.
+- **Music:** one low note that never lets go, whatever comes and goes on top of it. He was told to hold it.
+- **Not settled:** who told him to, and what was on the other side. Don't let a joke decide.
 
 ### Barry Burst
 
 *The Big Bang Theory.* An ordinary bloke with the power to flatten a mountain, and he's peckish.
 
+- **In the data:** `burst` · Power surge · Hungry · hiding Overcharge.
 - **Sounds:** cheerful, shouty and amazed. Big words for the power and small ones for everything else.
 - **Takes seriously:** power levels and lunch. There are rules, and he'll explain them.
 - **Laughs at:** himself, loudly. Never at somebody he's beaten.
-- **When it goes wrong:** that was only half his power. The half that works.
-- Barry Crumb eats because it's nice. Barry Burst eats because he's run out.
+- **Pleased:** “I'm getting stronger! Or it's lunchtime!”
+- **When it goes wrong:** “That was only half my power. The half that works.”
+- **Caught out:** “I was holding back. By accident.”
+- **Means it:** “Oh, brilliant. Is that for me?”
+- **People:** he's never mentioned anybody.
+- **Music:** the same three notes, a step higher and a size bigger each time, until it's ridiculous. Then the
+  same three notes, small, because he's hungry.
+- **Not settled:** the other two rules. “There's eleven rules for going Super. Nine of them are lunch.”
 
 ### Madoria
 
 *BoJack Horseman.* She grants wishes and she knows who pays for them. She's smiling as hard as she can.
 
+- **In the data:** `madoria` · Wish granted · Contractual obligation · hiding Dread accumulation.
 - **Sounds:** bright and polite, and then a second sentence you wish she hadn't said.
 - **Notices:** shadows, mirrors, and the word “wish”.
 - **Laughs at:** hardly anything, and too quickly. Never at what's owed.
-- **When it goes wrong:** she could make it stop. Please don't ask her.
-- She's frightened, and we're on her side. She's unsettling, and never a villain. When something's nice by
-  accident, let it be nice.
+- **Remember:** she's frightened, and we're on her side. She's unsettling, and never a villain. When
+  something's nice by accident, let it be nice.
+- **Pleased:** surprised that it's allowed. “Oh! That was just luck. Real luck. Thank you.”
+- **When it goes wrong:** “It's fine. The stars always do that.”
+- **Caught out:** “I'm fine! I'm always fine. It's in writing.”
+- **Means it:** “Please… don't make me wish again.”
+- **People:** a girl with her face, who never got in. Whoever it is that you'd be paying.
+- **Music:** a bright phrase that a child could sing, and its shadow: the same phrase, very quiet, a moment
+  behind and not quite in tune with it. When she stops, the shadow's got a little left to go.
+- **Not settled:** who she signed with, and who the girl is.
 
 ### Hexa
 
 *Blackadder.* An ancient cosmic horror the size of a teapot, that would like its ears rubbed.
 
+- **In the data:** `hexa` · Tempting offer · Tiny print · hiding Cute distraction.
 - **Sounds:** grand and legal, until there's a biscuit.
 - **Takes seriously:** contracts, grooming and sunbeams.
 - **Laughs at:** mortals, and the sun. Never at its own cuteness, which is a professional matter.
-- **When it goes wrong:** that isn't covered.
+- **Pleased:** “I did that with my mind. And the indicator.”
+- **When it goes wrong:** “I'm afraid that isn't covered.”
+- **Caught out:** “The stars tried to warn me. I was being brushed.”
+- **Means it:** “Left a bit. I have watched stars die. Left a bit more.”
+- **People:** a solicitor, who's in a briefcase.
+- **Music:** harmony the size of a cathedral, played by something the size of a teapot. It's always both at
+  once, so it's never only grand and never only sweet.
+- **Not settled:** what it wants with all the signatures.
 
 ### Gearshift
 
-*Discworld.* A robot who could have been a battleship, and chose the airport run because it helps people.
+*Discworld.* A robot who could have been a battleship, and chose the airport run.
 
+- **In the data:** `gearshift` · Alternate mode · Mechanical wear · hiding Passenger safety directive.
 - **Sounds:** earnest, formal, and proud of the paperwork.
 - **Takes seriously:** regulations, seat belts and complimentary snacks, in that order.
 - **Laughs at:** very little, and he fills in a form afterwards. Never at safety.
-- **When it goes wrong:** minor damage. Major embarrassment.
-- CABBY wants to be liked. Gearshift wants you to arrive. He's good and he isn't a fool, so it's the city
-  that ends up looking silly.
+- **Remember:** he's good and he isn't a fool, so it's the city that ends up looking silly.
+- **Pleased:** “Passenger intact. Morale high.”
+- **When it goes wrong:** “Minor damage. Major embarrassment.”
+- **Caught out:** “Excuse me. I need to have a word with my own knee.”
+- **Means it:** “I could have been a battleship. I chose the airport run.”
+- **People:** nobody yet.
+- **Music:** separate parts that don't seem to go together. One after another they click into place, until
+  there's one upright, honest chord. Then he checks them all again.
+- **Not settled:** who built him, and what for.
 
 ### Lady Overdrive
 
 *The Office (UK).* She used to command a machine nine storeys tall. Now it's a taxi, and it's still the bridge.
 
+- **In the data:** `overdrive` · Combat protocols · Power budget · hiding Command presence.
 - **Sounds:** orders and reports, and a short silence whenever she remembers the size of the car.
 - **Takes seriously:** budgets, salutes, and the red button.
 - **Laughs at:** very little that's under four storeys. Never at anybody under her command, and that's you.
-- **When it goes wrong:** damage report. Thank you. She can see that it's on fire.
-- She's very good at this. It's the car that's letting her down.
+- **Remember:** she's very good at this. It's the car that's letting her down.
+- **Pleased:** “Mission accomplished. Somebody tell accounts.”
+- **When it goes wrong:** “Damage report. Thank you. I can see that it's on fire.”
+- **Caught out:** “Tell the insurers. Tell them heroically.”
+- **Means it:** “I used to step over that sort of thing.”
+- **People:** the last machine, who she calls “she”. Traffic wardens, who never salute back.
+- **Music:** it starts where something nine storeys tall would start, so low that a taxi can only hint at it.
+  Something small has to finish it, a long way up, and does it with great dignity.
+- **Not settled:** who she was fighting, and what happened to the machine.
 
 ### Pompom
 
 *Cunk on Earth.* Nobody knows what it is. It doesn't either, and it's more interested in your bag.
 
+- **In the data:** `pompom` · Snack power · Bottomless appetite · hiding Unexplained potential.
 - **Sounds:** a few words at a time, all of them thrilled. It calls itself Pompom.
 - **Gets wrong:** whose that is, how much is enough, and the moon.
 - **Laughs at:** everything. Never at anybody who's sad. They need a bun.
-- **When it goes wrong:** oh no. Is there pudding?
-- What it is and how it does things stay a mystery. Nobody explains.
+- **Remember:** what it is and how it does things stay a mystery. Nobody explains.
+- **Pleased:** “Pompom did that! How did Pompom do that?”
+- **When it goes wrong:** “Oh no. Oh no. Is there pudding?”
+- **Caught out:** “Pompom was looking at a bun.”
+- **Means it:** all of it. “Friend! Or lunch! No. Friend.”
+- **People:** everybody who isn't lunch.
+- **Music:** three happy notes that don't belong to the key that everything else is in. They're always exactly
+  the same three, and nothing ever explains them.
+- **Not settled:** what it is. Leave it like that.
+
+## All the music at once
+
+They're meant to be as different as the drivers are, and not all of them are tunes.
+
+| | |
+| --- | --- |
+| A proper tune | Doris, Steve, Mr Vesper, Don Vito, Mr Mortimer, Singh |
+| Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep |
+| One small thing, again and again | Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst |
+| Too big for a taxi | Miss Behave, Pablo, Xandria, Rex Rocket, Hexa, Lady Overdrive |
+| In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit |
+| Goes one way and won't be told | Ms Tanaka, Kenji, Maximus, Momentum Bird |
+| More than one voice | DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
+| Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie |
+| Something isn't right | Norman, Auntie Cassandra, The Blur, Voltage, Madoria, Pompom |
+
+The ones to check against each other by ear are Keith & Marge, Madoria, Zip and The Blur, who've all got an
+echo in them, Priya and Gearshift, who both share a line out, and Miss Behave and The Examiner, who both keep
+you waiting for the last note.

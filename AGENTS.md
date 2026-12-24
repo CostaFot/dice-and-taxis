@@ -10,8 +10,9 @@ Leave the keys alone, because changing them loses everybody's progress.
 - [docs/brief.md](docs/brief.md) is the concept, including the city state edition.
 - [docs/decisions.md](docs/decisions.md) is what was settled since, and where the game departs
   from the brief. Read it before changing a rule. Update it when you do.
-- [docs/writing.md](docs/writing.md) is how the words are written, and [docs/cast.md](docs/cast.md) is how
-  every driver talks and what's funny about them. Read both before you change anything a player reads.
+- [docs/writing.md](docs/writing.md) is how the words are written, and [docs/cast.md](docs/cast.md) is who
+  every driver is: how they talk, what's funny about them, who they know, and which way their music goes.
+  Read both before you change anything a player reads, and the second one before you give anybody a tune.
 
 ## Board
 
@@ -116,7 +117,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 
 ## Adding things
 
-- **A driver:** who they are and how they talk, in [docs/cast.md](docs/cast.md), before any of their lines.
+- **A driver:** who they are, in [docs/cast.md](docs/cast.md), before any of their lines.
   Then an id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
   `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
   a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
