@@ -143,8 +143,6 @@
 }
 
 .wanted-quote {
-  font-family: var(--hand);
   font-size: 18px;
-  font-weight: 550;
   line-height: 1.2;
 }

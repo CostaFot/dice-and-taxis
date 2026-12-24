@@ -12,7 +12,7 @@ import { formsOf } from '../game/powers.ts';
 import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
 import { Opens } from './Dossier.tsx';
-import { mins, money } from './format.ts';
+import { isDialogue, mins, money, nested } from './format.ts';
 import { Pursuit } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Conditions, Sheet, Speech, Stars, Toast, TopBar } from './parts.tsx';
@@ -22,14 +22,14 @@ import { Traits } from './Traits.tsx';
 import { Turning, useTurn } from './Turn.tsx';
 
 /** What they're saying. When it's about another driver, the name's in the colour of that driver's car. */
-export function Says({ says, gossip }: Pick<RideState, 'says' | 'gossip'>) {
+export function Says({ driver: id, says, gossip }: Pick<RideState, 'driver' | 'says' | 'gossip'>) {
   const line = gossipBy(gossip);
   // They might have said something else since.
-  if (!line || plain(line) !== says) return says;
+  if (!line || plain(line) !== says) return <Speech by={id} says={says} />;
   return (
-    <span>
+    <Speech by={id} says={says}>
       {line.segments.map((segment, i) => {
-        if (segment.type === 'text') return segment.text;
+        if (segment.type === 'text') return isDialogue(says) ? segment.text : nested(segment.text);
         const { car } = driver(segment.driver);
         return (
           <b key={i} className={`mention ${isDark(car) ? 'mention-dark' : ''}`} style={{ '--car': car } as CSSProperties}>
@@ -37,7 +37,7 @@ export function Says({ says, gossip }: Pick<RideState, 'says' | 'gossip'>) {
           </b>
         );
       })}
-    </span>
+    </Speech>
   );
 }
 
@@ -72,9 +72,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
             <Stars n={d.stars} size={15} />
             <Traits run={run} driver={d} known={run.known.includes(d.id)} />
           </div>
-          <Speech key={ride.says}>
-            <Says says={ride.says} gossip={ride.gossip} />
-          </Speech>
+          <Says key={ride.says} driver={d.id} says={ride.says} gossip={ride.gossip} />
         </div>
         <Gauge run={run} ride={ride} />
         {ride.asking ? (
@@ -118,7 +116,7 @@ export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
           </div>
           <h1>{d.short} cancelled</h1>
           <p className="small">Reason given</p>
-          <Speech className="speech-plain">{d.cancelReason}</Speech>
+          <Speech by={d.id} says={d.cancelReason} className="speech-plain" />
           <p className="lead">
             You’ve got your {money(ride.fare)} back, {sorry > 0 && `${money(sorry)} compensation `}and {mins(left)} left.
           </p>

@@ -36,7 +36,7 @@ import { PRESSES } from './content/papers/index.ts';
 import { Edition } from './ui/Edition.tsx';
 import { FrontPage } from './ui/FrontPage.tsx';
 import { Says } from './ui/Ride.tsx';
-import { SoundButton, Speech } from './ui/parts.tsx';
+import { SoundButton } from './ui/parts.tsx';
 import { game } from './ui/store.ts';
 import { play, STYLES } from '../scripts/bot.ts';
 import { plain } from './game/gossip.ts';
@@ -397,9 +397,7 @@ function Overheard() {
                 <div className="driving-who">
                   <h1>{d.name}</h1>
                 </div>
-                <Speech>
-                  <Says says={says} gossip={gossip} />
-                </Speech>
+                <Says driver={d.id} says={says} gossip={gossip} />
               </div>
             ))}
           </section>
