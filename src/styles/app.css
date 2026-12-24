@@ -293,7 +293,6 @@ q > .mention:first-child {
 
 .button:active:not(:disabled) {
   background: var(--press-down);
-  transform: scale(0.985);
 }
 
 .button:disabled {
@@ -302,12 +301,12 @@ q > .mention:first-child {
 }
 
 .button-quiet {
-  background: var(--ink);
-  color: var(--field);
+  background: var(--card);
+  color: var(--ink);
 }
 
 .button-quiet:active:not(:disabled) {
-  background: var(--ink-2);
+  background: var(--shade);
 }
 
 .link {
@@ -873,9 +872,6 @@ q > .mention:first-child {
 }
 
 .tip {
-  padding: 7px 12px 8px;
-  border-radius: var(--round);
-  background: var(--card);
   font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
@@ -959,12 +955,14 @@ q > .mention:first-child {
   /* Tall enough for a joke first, then some map, then a bit more air. */
   grid-auto-rows: clamp(
     58px,
-    max(min(73px, (100cqh - 409px - var(--warning, 0px)) / var(--slots) - 4px), (100cqh - 424px - var(--warning, 0px)) / var(--slots) - 4px),
+    max(min(73px, (100cqh - 407px - var(--warning, 0px)) / var(--slots) - 6px), (100cqh - 422px - var(--warning, 0px)) / var(--slots) - 6px),
     58px + 72px / var(--slots)
   );
-  gap: 4px;
-  /* Only the very shortest phones ever need to scroll this. */
+  gap: 6px;
+  /* Only the very shortest phones ever need to scroll this, and the last one's edge would be cut off. */
   min-height: 0;
+  margin-bottom: -3px;
+  padding-bottom: 3px;
   overflow: hidden auto;
   scrollbar-width: none;
 }
@@ -1240,7 +1238,7 @@ q > .mention:first-child {
     font-size: 12px;
   }
   .trait-unknown {
-    padding-inline: 1px;
+    padding-inline: 2px;
     font-size: 11.5px;
   }
   .traits-known .badge-trait:not(:has(.trait-secret)) {
@@ -1258,6 +1256,17 @@ q > .mention:first-child {
 @container row (max-width: 340px) {
   .row-name:not(.row-name-long) {
     font-size: 20px;
+  }
+}
+
+/* Just enough for a joke doesn't leave much for the edge. */
+@container row (min-height: 70px) and (max-height: 77px) {
+  .row-who {
+    row-gap: 1px;
+    padding-bottom: 1px;
+  }
+  .row-line:not(.row-line-says) {
+    line-height: 1.07;
   }
 }
 
@@ -1328,8 +1337,24 @@ q > .mention:first-child {
   }
 }
 
+/* The last line of it keeps clear of the edge. */
+@container row (max-height: 64px) {
+  .row-price {
+    gap: 0;
+    padding-bottom: 3px;
+  }
+  .row-price .price {
+    font-size: 23px;
+    line-height: 0.92;
+  }
+  .row-there {
+    line-height: 1;
+  }
+}
+
+/* Nobody there, so there's nothing to press and no box to press it on. */
 .row-empty {
-  background: var(--shade);
+  background: none;
   animation: none;
 }
 
@@ -1362,15 +1387,16 @@ q > .mention:first-child {
   align-content: center;
   height: 46px;
   border-radius: var(--round);
-  background: var(--shade);
+  background: var(--card);
   font-size: 13.5px;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
 }
 
-.ability:active:not([aria-disabled='true']) {
-  background: var(--card);
+.ability:active:not([aria-disabled='true']),
+.ability[aria-disabled='true'] {
+  background: var(--shade);
 }
 
 .ability-icon {
@@ -1496,8 +1522,6 @@ q > .mention:first-child {
   grid-template-columns: 44px 60px 44px;
   align-items: center;
   height: 48px;
-  border-radius: var(--round);
-  background: var(--card);
 }
 
 .stepper button {
@@ -1505,10 +1529,11 @@ q > .mention:first-child {
   place-items: center;
   height: 48px;
   border-radius: var(--round);
+  background: var(--card);
 }
 
 .stepper button:active:not(:disabled) {
-  background: var(--line);
+  background: var(--shade);
 }
 
 .stepper button:disabled {
@@ -2529,12 +2554,12 @@ q > .mention:first-child {
 
 .where-to-quiet {
   min-height: 52px;
-  background: var(--shade);
+  background: var(--card);
   color: var(--ink);
 }
 
 .where-to-quiet:active:not(:disabled) {
-  background: var(--card);
+  background: var(--shade);
 }
 
 .where-to-quiet strong {
@@ -2686,6 +2711,12 @@ q > .mention:first-child {
   .sheet-encounter > .scroll,
   .outcome {
     gap: 6px;
+  }
+}
+
+@container phone (max-height: 650px) {
+  .rows {
+    gap: 4px;
   }
 }
 

@@ -286,6 +286,24 @@ sweat, like the portrait in Doom's status bar.
 - **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin,
   freckles and hair colour don't, and the headscarf and the turban get kind ones.
 
+## What you can press
+
+Issue 37, from Costa's brother, who'd watched somebody new get lost in 13 places. They read everything and still missed
+the three buttons under the drivers, because those were the same flat yellow as the empty places in the list. What a
+driver said, a hint and a choice were all the same white card.
+
+- **Everything you can press has an edge all the way round, thicker along the bottom, and it goes down when you press
+  it.** It's the same dark line the drawings have, and hot pink at night. Nothing else gets one, so there's one thing to learn.
+- **One you can't use lies flat,** and so does one that's already in. It can still be pressed, and says why not.
+- **There are two colours of button:** the one in `--press`, which there's one of, and the colour of a card, which is
+  all the others. The dark one and the quiet yellow one are gone.
+- **A picture isn't a button.** The drivers, you, the map, the dice and the villains stay as they were, and tapping them
+  is a bonus. A driver's picture has a folder in the corner, and that has the edge. The question marks on the
+  home screen are pictures that aren't there yet: 64 buttons would have hidden the one that starts the day.
+- **Whatever isn't a button got flatter in return.** The booking screen has more lines on it than it did, and he asked
+  what we'd do about that. So a place with nobody in it is two marks on the field and no box, and a hint is only words.
+  The drivers are a bit further apart, so that the edges don't touch, and that came out of the map.
+
 ## Tapping you, and tapping the map
 
 Issue 16, from Costa's brother, who'd watched people tap both and get nothing back. Tap the portrait and you
@@ -641,7 +659,9 @@ thirteen who were there first. Booking, the road and the money work the way they
   counted as read until it's been closed, so a phone that rings in the middle doesn't use it up. Everybody
   who'd played already gets each of them once as well.
 - **You know what it costs before you ask.** The button has the money, the minutes and what it does to the
-  gauge, now and later. One you can't use says why.
+  gauge, now and later. One you can't use says why. If all it does is move the gauge, and the gauge can't go any
+  further, you can't use it, so nobody pays for a sandwich that does nothing. A bun does more than that, so Dollop
+  can always have one.
 - **Some gauges are how you left them** when you get in again later the same day. Barry Burst stays fed,
   Gearshift stays worn out, Dollop stays hungry and Jiyoon keeps her streak. The next day it's forgotten.
 - **What you owe follows you.** A wish from Clementine takes 1 off every roll, whoever's driving, until it's
@@ -708,10 +728,17 @@ look perfectly calm about it on the results.
 Costa's brother asked for them on 24 December 2026 (issue 17): Tattie Jackett, Misty Overcast, Lyra Limelight and Viola
 Tantrum. They drive taxis in every city like anybody else, and he settled which of them does what.
 
-- **A donation's a gauge.** Good rolls bring Tattie donations, and at 3 her next roll gets 3 added. Bad ones bring Misty
+- **A donation's a gauge.** Good rolls bring Tattie donations, and at 3 her next roll gets 3 added. Bad stops bring Misty
   hers, and at 2 her next roll gets 2 added and can't be a disaster. The good end uses up all of it, which no other
   gauge does (`Form.spends`). Neither of them has any buttons, because nobody can make Chat do anything. They keep what
   they've got until the end of the day.
+- **They start the day one short.** Tattie's mum sends the first two, and Chat sends Misty's first one early. They
+  started with nothing in 0.22.0, and most rides were over before it came to anything: one in eight with Tattie, and one
+  in ten with Misty. Now it's used on about half of them or more. That still leaves drivers with as many stars who get
+  you there on time more often than either of them.
+- **Misty's go by the stop and not by the dice** (`Meter.undiced`). Anybody careful takes the safe way out with her,
+  because she hasn't got many stars. That often goes badly and never had any dice in it, so nobody sent her anything.
+  Tattie's still go by the roll. People do roll with her.
 - **What Chat says comes from them.** There's never a message, a name or a number of viewers on the screen that could be
   taken for a real one.
 - **The singers sing after two good stops on a ride,** and then the count starts again. It's five seconds with no words

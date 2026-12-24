@@ -6,7 +6,7 @@ import { knownTraits, knowsTalent, traitIdsOf } from './familiar.ts';
 import { titlesOf } from './perks.ts';
 import { pick } from './rng.ts';
 import { notify, passMinutes, pay } from './run.ts';
-import type { ActiveEncounter, Debt, DriverId, Effects, Form, FormId, JourneyResult, Move, MoveId, MoveTime, Owing, Parting, Ride, Run, Tag, TraitId } from './types.ts';
+import type { ActiveEncounter, Debt, DriverId, Effects, Form, FormId, JourneyResult, Meter, Move, MoveId, MoveTime, Owing, Parting, Ride, Run, Tag, TraitId } from './types.ts';
 
 /**
  * What a driver's doing besides driving. Traits, whatever they've turned into, deals, debts and what
@@ -152,13 +152,13 @@ type Went = Pick<ActiveEncounter, 'good' | 'went' | 'outcome'> & { rolled: boole
 export function meterMove(run: Run, ride: Ride, { good, went, outcome, rolled }: Went): number | null {
   const meter = POWERS[ride.driver]?.meter;
   if (!meter || meter.owed) return null;
-  const { adds = {}, most } = meter;
+  const { adds = {}, most, undiced } = meter;
   const gauge = gaugeOf(run, ride) ?? 0;
   if (rolled && formsOf(run, ride).some(({ spends }) => spends)) return -gauge;
   // Strawbarry burns it, and so on. That's for the stop they've just had, so it goes by what they were in it.
   let by = (adds.stop ?? 0) + (outcome?.meter ?? 0) + formsOf(run, ride).reduce((sum, form) => sum + (form.meter ?? 0), 0);
+  if (rolled || undiced) by += (good ? adds.good : adds.bad) ?? 0;
   if (rolled) {
-    by += (good ? adds.good : adds.bad) ?? 0;
     if (went === 'brilliant' && good) by += adds.brilliant ?? 0;
     if (went === 'disaster' && !good) by += adds.disaster ?? 0;
   }
@@ -247,6 +247,14 @@ export function owingSays(owing: Owing, count: number): string {
 /** What the next one of these would add to the debt. */
 const nextOwed = ({ first, more }: Owing, count: number): number => first + more * count;
 
+/** Whether all it does is move the meter, when the meter's gone as far that way as it can. Nobody should pay for that. */
+function pointless(move: Move, meter: Meter, gauge: number, late: boolean): boolean {
+  const { form, boost, surprises, rescues, again, owes } = move;
+  const by = meterChange(move, late);
+  if (by === 0 || form || boost || surprises || rescues || again || owes) return false;
+  return gauge === (by > 0 ? meter.most : 0);
+}
+
 const meterChange = (move: Move, late: boolean): number => (late ? move.late?.meter : undefined) ?? move.meter ?? 0;
 
 /** What the player can ask of this driver, with what it costs. */
@@ -285,7 +293,8 @@ export function movesNow(run: Run): Offered[] {
       const welcome = amount > 0 === (meter.better === 'up');
       if (amount !== 0) (welcome ? gains : costs).push({ of: 'meter', amount, name: meter.name });
     }
-    const why = (move.price ?? 0) > run.money ? `You haven’t got ƒ${move.price}` : null;
+    const broke = (move.price ?? 0) > run.money ? `You haven’t got ƒ${move.price}` : null;
+    const why = broke ?? (meter && pointless(move, meter, gauge, late) ? `${meter.name}’s already ${gauge === meter.most ? 'full' : 'at 0'}` : null);
     return [{ move, gains, costs, smallPrint: move.owes && owing ? owingSays(owing, owed + 1) : null, why }];
   });
 }

@@ -680,6 +680,8 @@ export interface Meter {
   better: 'up' | 'down';
   /** What an encounter adds to it: any at all, one where the dice go well or badly, and then more for the best and the worst. */
   adds?: { stop?: number; good?: number; brilliant?: number; bad?: number; disaster?: number };
+  /** A stop can go well or badly without any dice, and that counts as well. */
+  undiced?: true;
   /** They're the same as you left them if you get them again today. Otherwise it starts again with every ride. */
   keeps?: boolean;
   /** It says how many times over the player owes them, and nothing else moves it. */

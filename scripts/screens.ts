@@ -71,6 +71,13 @@ function look(): string[] {
     const least = element.matches('.badge-trait') ? 26 : 43.5;
     if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait')) && box.height < least) say('too small to press', element);
   }
+  // Whatever can be pressed has an edge, which could be on something inside it. Pictures and underlined words are neither here nor there.
+  const shadow = (element: Element, part?: string) => getComputedStyle(element, part).boxShadow;
+  for (const button of document.querySelectorAll<HTMLElement>('.app button:not(.link, .opens, .me, .photo-top .me, .profile .photo, .stranger, .villain > button, .dossier-face, .switch)')) {
+    if (button.getClientRects().length === 0) continue;
+    if ([button, ...button.querySelectorAll('span')].every((part) => shadow(part) === 'none') && shadow(button, '::before') === 'none') say('doesn’t look like a button', button);
+  }
+  for (const element of document.querySelectorAll<HTMLElement>('.app :not(svg *, button, button *)')) if (/inset/.test(shadow(element)) && /0px [23]px 0px 0px/.test(shadow(element))) say('looks like a button and isn’t one', element);
   // A browser lets people select what's in a dialog, whatever the app says about the rest.
   for (const box of document.querySelectorAll('dialog[open], [popover]')) if (![...box.querySelectorAll('*'), box].every((part) => getComputedStyle(part).userSelect === 'none')) say('can be selected', box);
   for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
@@ -199,6 +206,15 @@ async function cast(page: Page): Promise<void> {
         }
       }
     }
+  }
+  // Once you're in, their name's next to what they're charging, and at the end of a bad day that's three figures.
+  const [narrowest] = PHONES;
+  await page.size(...narrowest);
+  for (const d of DRIVERS) {
+    const run = riding(d.id, d.city ? { city: d.city } : {});
+    (run.ride as Ride).fare = 125;
+    await open(page, run);
+    await check(page, `${narrowest.join('×')}, on the way with ${d.id}`);
   }
 }
 

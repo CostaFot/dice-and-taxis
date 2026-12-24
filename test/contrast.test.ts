@@ -60,6 +60,11 @@ describe('the colours', () => {
     }
   });
 
+  // What makes a button out of something, so it doesn't have to be as clear as a word does.
+  it.each(Object.entries(SURFACES))('of the edge round a button can be seen on %s', (_, colours) => {
+    for (const on of ['field', 'card']) expect(contrast(hex(colours, 'lip'), hex(colours, on)), `--lip on --${on}`).toBeGreaterThanOrEqual(3);
+  });
+
   it.each(Object.entries(SURFACES))('of money, minutes and news can be read on a card on %s', (_, colours) => {
     for (const ink of ['good', 'bad', 'secret']) expect(contrast(hex(colours, ink), hex(colours, 'card')), `--${ink}`).toBeGreaterThanOrEqual(READABLE);
     expect(contrast(hex(colours, 'secret'), hex(colours, 'secret-soft'))).toBeGreaterThanOrEqual(READABLE);
