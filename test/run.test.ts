@@ -6,7 +6,8 @@ import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, scoreRun, 
 import { minutesFor, nextConditions, startRun, waysBetween } from '../src/game/run.ts';
 import { DETOUR, JOURNEYS, levelCost } from '../src/game/tuning.ts';
 import { play, STYLES, type Style } from '../scripts/bot.ts';
-import { booking, fork, newRun, until } from './helpers.ts';
+import type { Band, DriverId, Highlight, Ride, Run } from '../src/game/types.ts';
+import { booking, fork, newRun, riding, until } from './helpers.ts';
 
 const human = STYLES[0] as Style;
 
@@ -59,6 +60,68 @@ describe('a day', () => {
       const ledger = run.results.flatMap((result) => result.ledger).reduce((sum, line) => sum + line.amount, 0);
       expect(run.loadout.money + ledger).toBe(run.money);
     }
+  });
+});
+
+describe('what the driver thinks of you', () => {
+  const thing = (driver: DriverId, band: Band | null, good = false): Highlight => ({
+    driver,
+    title: 'Road rage',
+    text: '',
+    minutes: 0,
+    money: 0,
+    good,
+    news: '',
+    encounter: { id: 'road-rage', band, because: null, conditions: [] },
+  });
+
+  /** Gets there with Kev, with nothing else happening on the way. */
+  const reviewAfter = (change: (run: Run, ride: Ride) => void) => {
+    const run = riding('kev');
+    const { ride } = run;
+    if (!ride) throw new Error('No ride');
+    ride.stops = [];
+    ride.asked = ride.fare;
+    change(run, ride);
+    until(run, () => run.phase === 'results');
+    return run.results[0]?.review;
+  };
+
+  it('is five stars when nothing went wrong, and there’s nothing to explain', () => {
+    expect(reviewAfter((run) => run.highlights.push(thing('kev', 'fine', true)))).toMatchObject({ stars: 5, why: [], text: 'Didn’t scream until the bridge.' });
+  });
+
+  it('takes stars off for what went badly, and more for a disaster', () => {
+    const review = reviewAfter((run) => run.highlights.push(thing('kev', 'rough'), thing('kev', 'disaster')));
+    expect(review).toMatchObject({ stars: 2, text: 'Kept saying “slow down”. Rude.' });
+    expect(review?.why?.map(({ stars }) => stars)).toEqual([-1, -2]);
+  });
+
+  it('doesn’t hold somebody else’s ride against you, or the long way round', () => {
+    expect(reviewAfter((run) => run.highlights.push(thing('doris', 'disaster'), thing('kev', null)))).toMatchObject({ stars: 5, why: [] });
+  });
+
+  it('minds about haggling and shouting, and can be paid not to', () => {
+    expect(reviewAfter((_, ride) => (ride.asked = ride.fare * 1.5))).toMatchObject({ stars: 4, why: [{ label: 'Haggling', stars: -1 }] });
+    const paid = reviewAfter((_, ride) => {
+      ride.shouted = true;
+      ride.asked = ride.fare / 1.5;
+    });
+    expect(paid).toMatchObject({ stars: 5, why: [{ label: 'Shouting', stars: -1 }, { label: 'Paid extra', stars: 1 }] });
+  });
+
+  it('always adds up', () => {
+    let seen = 0;
+    for (let seed = 1; seed <= 60; seed++) {
+      const run = startRun({ seed, loadout: loadoutFor(newSave()) });
+      play(run, STYLES[seed % STYLES.length] as Style);
+      for (const { review } of run.results) {
+        if (!review) continue;
+        seen++;
+        expect(review.stars).toBe(Math.max(1, Math.min(5, (review.why ?? []).reduce((sum, { stars }) => sum + stars, 5))));
+      }
+    }
+    expect(seen).toBeGreaterThan(100);
   });
 });
 

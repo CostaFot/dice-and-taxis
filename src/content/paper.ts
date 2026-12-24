@@ -29,6 +29,21 @@ export const DUE: Record<MissReason | 'onTime', string> = {
   onTime: 'Due at {place} at {time}. Was there. Nobody can explain it.',
 };
 
+/** After that, when everything went wrong on the way to one of them. {Count} is a word, up to nine. */
+export const SHAMBLES = '{Count} things went wrong on the way.';
+
+/** For a driver who kept causing trouble. {count} is how much of it, and the first will do for any amount. */
+export const TROUBLE: readonly string[] = ['Trouble follows {driver}', '{Count} incidents, all {driver}', 'Same driver, {count} incidents'];
+
+/** For going home with a lot more than they left with, which looks bad whatever they did. */
+export const PROFIT = {
+  section: 'Business',
+  news: ['Money found on passenger', 'Passenger comes home richer', 'Passenger’s wallet closes with effort'],
+  says: 'Left home with ƒ{start}. Came back with ƒ{end}. The sums have been checked twice.',
+} as const;
+
+export const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'] as const;
+
 /** How the day finished, in the way of a football result. */
 export const FINAL_SCORE: Record<Ending, string> = {
   complete: 'Full time',

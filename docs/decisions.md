@@ -185,8 +185,17 @@ thing that happened is the headline. It's called the Daily Detour.
 - **It goes round in the distance, then comes straight at you.** Turning at full size came to two and a
   half flashes a second, which is close to the limit above. This way it's under one.
 - **What leads.** Aliens, the dead or whatever's in the harbour, if you had anything to do with them.
-  Then a disaster. Then something a driver's trait did, an appointment that went ahead without you or
-  a brilliant roll, which take turns. An ordinary ride only leads when there's nothing else.
+  Then the shape of the whole day, if it had one (below). Then a disaster. Then something a driver's
+  trait did, an appointment that went ahead without you or a brilliant roll, which take turns. An
+  ordinary ride only leads when there's nothing else.
+- **Three stories come from the day as a whole,** and take turns: a driver who kept causing trouble,
+  the appointment where the most went wrong, and coming home with a lot more money than you left with,
+  which looks suspicious whatever you did. For the first two that's three things going wrong, or two
+  disasters. For money it's two and a half times what you started with. They lead on about one day in
+  seven for a careful player and two in five for a careless one. From the design notes on synergy,
+  December 2026.
+- **It only counts what really went wrong.** Going the long way round costs time, but it was your idea,
+  so it's nobody's incident.
 - **Every way an encounter can go has its own headline,** so it's always about what happened and not
   only where. The paper calls you the passenger, and never “you”.
 - **If you missed it, the photo is of what they used instead.** The bin in goal, the chair that got the
@@ -197,6 +206,18 @@ thing that happened is the headline. It's called the Daily Detour.
   which is the logo, so a new name gets there by itself.
 - **It's the same colours at any hour,** because it's printed. On a short phone the advert makes way for
   the photo.
+
+## What the driver thinks of you
+
+- **The rating says why.** It used to be partly luck, and could look wrong next to a ride that went well.
+  Now it starts at five stars and everything that moves it is listed underneath: one off for each thing
+  that went badly, two for a disaster, one for haggling, one for shouting at them to roll again, and one
+  back for paying extra. The numbers are `REVIEW` in `tuning.ts`.
+- **It has nothing to do with being on time,** which has stars of its own at the top of the same screen.
+  A driver can love you on the day you miss a wedding.
+- **You're only marked on their ride.** Somebody else's breakdown isn't your fault as far as they know,
+  and neither is the long way round, because they were asked to.
+- **It's for laughs.** It isn't worth points and no rule looks at it.
 
 ## How hard it is
 
