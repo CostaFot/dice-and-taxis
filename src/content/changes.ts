@@ -23,6 +23,18 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.16.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'You can now see the empty squares on a driver’s gauge. There were always that many.', ticket: 'COS-609', issue: 33 },
+    ],
+  },
+  {
+    version: '0.16.0',
+    date: '2026-12-24',
+    changes: [{ says: 'Tap the dice under the sign and they bounce. It isn’t a roll, so don’t read anything into it.', ticket: 'COS-607', issue: 32 }],
+  },
+  {
     version: '0.15.0',
     date: '2026-12-24',
     changes: [

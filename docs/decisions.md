@@ -560,6 +560,8 @@ thirteen who were there first. Booking, the road and the money work the way they
   warning on every step from there. He suggested 2/4, but there are five steps, and it can be hungrier than
   starving. It's the same for anybody whose gauge is better empty. The gauge also used to wait for “Carry on”
   before it moved, so for a moment it disagreed with the “+1 Hunger” underneath it. Now it moves with it.
+- **An empty square has an outline.** It used to be filled in with nearly the same colour as the panel, so Hexa's
+  gauge looked as if it had two squares, and then a third one turned up (Costa's brother, issue 33).
 - **A gauge explains itself once.** The first time you're waiting for somebody with one, or in the car with them,
   its card opens by itself. After that it's there when you tap the gauge, and it's the same card. It isn't
   counted as read until it's been closed, so a phone that rings in the middle doesn't use it up. Everybody
