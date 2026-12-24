@@ -20,6 +20,7 @@ import { PERKS } from './content/perks.ts';
 import { FORMS, MOVES, POWERS } from './content/powers.ts';
 import { DRIVERS } from './content/drivers.ts';
 import { ENCOUNTERS } from './content/encounters.ts';
+import { CHAT } from './content/chat.ts';
 import { GOSSIP } from './content/gossip.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
@@ -376,23 +377,27 @@ function Changes() {
   );
 }
 
-/** Everything the drivers say about each other, as it looks on the way. `?only=gossip&who=doris,kev&size=360x640&light=night`. */
+/** Everything the drivers say about each other, or to the player, as it looks on the way. `?only=gossip&who=doris,kev&size=360x640&light=night`, or `?only=chat`. */
 function Overheard() {
   const width = parseInt(query.get('size') ?? '390', 10);
   const who = query.get('who')?.split(',');
+  const lines =
+    only === 'chat'
+      ? CHAT.map(({ id, speaker, kind, says }) => ({ id, speaker, kind, says, gossip: undefined }))
+      : GOSSIP.map((line) => ({ id: line.id, speaker: line.speaker, kind: line.category, says: plain(line), gossip: line.id }));
   return (
     <div className="row">
       {DRIVERS.filter(({ id }) => !who || who.includes(id)).map((d) => (
         <div key={d.id} className={`app app-${light}`} style={{ flexShrink: 0, width, height: 'auto' }}>
           <section className="sheet" style={{ gap: 10, maxHeight: 'none' }}>
-            {GOSSIP.filter(({ speaker }) => speaker === d.id).map((line) => (
-              <div key={line.id} className="driving" title={`${line.id}, ${line.category}`}>
+            {lines.filter(({ speaker }) => speaker === d.id).map(({ id, kind, says, gossip }) => (
+              <div key={id} className="driving" title={`${id}, ${kind}`}>
                 <Portrait id={d.id} className="portrait-big" />
                 <div className="driving-who">
                   <h1>{d.name}</h1>
                 </div>
                 <Speech>
-                  <Says says={plain(line)} gossip={line.id} />
+                  <Says says={says} gossip={gossip} />
                 </Speech>
               </div>
             ))}
@@ -488,7 +493,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
       {only === 'views' && <Views />}
       {(!only || only === 'bursts') && <Bursts />}
       {only === 'paper' && <Papers />}
-      {only === 'gossip' && <Overheard />}
+      {(only === 'gossip' || only === 'chat') && <Overheard />}
       {only === 'editions' && <Editions presses={presses} />}
       {(!only || only === 'press') && (
         <div className="row">
@@ -520,8 +525,8 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
 }
 
 // The rest of the app's styles would only get in the way of the drawings.
-if (only === 'paper' || only === 'editions' || only === 'gossip') await import('./styles/app.css');
-if (only === 'gossip') await import('./styles/dossier.css');
+if (only === 'paper' || only === 'editions' || only === 'gossip' || only === 'chat') await import('./styles/app.css');
+if (only === 'gossip' || only === 'chat') await import('./styles/dossier.css');
 const stages = (query.get('stage')?.split(',') ?? ['normal']) as CityId[];
 const presses = only === 'editions' ? await Promise.all(stages.map(async (city) => [city, await PRESSES[city]()] as const)) : [];
 createRoot(document.getElementById('root') as HTMLElement).render(<Gallery presses={presses} />);

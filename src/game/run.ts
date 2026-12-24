@@ -7,6 +7,7 @@ import { ENCOUNTERS } from '../content/encounters.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { journeyFor } from './chase.ts';
+import { chatBy } from './chat.ts';
 import { type City, cityOf, cityWith, findRoute, nodeAt, routeLength, spotOn, stretches } from './city.ts';
 import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
@@ -296,6 +297,9 @@ function planJourney(run: Run, { id }: Appointment, { from, to }: Trip, fromName
   };
 }
 
+/** Something a driver told them, and not an encounter. */
+const wasSaid = (id: string): boolean => Boolean(gossipBy(id) ?? chatBy(id));
+
 /** Journeys left for something that's been told to last all day. */
 const ALL_DAY = 99;
 
@@ -305,7 +309,7 @@ export interface StartOptions {
   loadout: Loadout;
   known?: Run['known'];
   met?: Run['met'];
-  /** Encounters and gossip together, the way they're saved. */
+  /** Encounters and everything the drivers have said, together, the way they're saved. */
   heard?: Run['heard'];
   trips?: Run['trips'];
   /** Drivers who've been on offer lately, latest last. */
@@ -352,8 +356,8 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
     trips: { ...trips },
     conditions: conditions ? conditions.map((id) => ({ id, left: ALL_DAY, since: 0 })) : [],
     seen: [],
-    heard: heard.filter((id) => !gossipBy(id)),
-    overheard: heard.filter((id) => gossipBy(id)),
+    heard: heard.filter((id) => !wasSaid(id)),
+    overheard: heard.filter(wasSaid),
     ledger: [],
     highlights: [],
     rode: [],

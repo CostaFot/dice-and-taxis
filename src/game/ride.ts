@@ -5,6 +5,7 @@ import { AGAIN, INSPECTOR } from '../content/inspector.ts';
 import { TRAITS } from '../content/traits.ts';
 import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
 import { inspectorIn, isChased, losing, whereHeCatches } from './chase.ts';
+import { chat, chatAfter } from './chat.ts';
 import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { gossip } from './gossip.ts';
 import { refundOf, toFive } from './money.ts';
@@ -100,6 +101,7 @@ export function advancePickup(run: Run, seconds: number): void {
     ride.stops = placeStops(run.journey, run.conditions, planStops(run, Math.min(count, run.journey.encounters)));
     ride.says = pick(run, driver(ride.driver).idle);
     gossip(run, ride);
+    chat(run, ride);
     if (isChased(run)) {
       ride.catches = whereHeCatches(run, ride.stops, facing(run.journey, run.conditions));
       notify(run, inspectorIn(run).behind, 'bad');
@@ -742,5 +744,6 @@ export function closeEncounter(run: Run): void {
   }
   ride.mood = active.good ? 'good' : 'bad';
   ride.says = pick(run, active.good ? d.good : d.bad);
+  chatAfter(run, ride, active);
   run.phase = 'ride';
 }
