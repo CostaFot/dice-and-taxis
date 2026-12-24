@@ -142,6 +142,19 @@ export const RATING = {
   nearly: 5,
 };
 
+/** What a driver makes of a passenger. They start at five stars, and it's all down to how the ride went. */
+export const REVIEW = {
+  /** Stars off for each thing that went badly, and for each disaster. */
+  bad: 1,
+  disaster: 2,
+  /** One off for paying less than this much of what they wanted, and one back for more than that. */
+  haggled: 0.9,
+  tipped: 1.1,
+  shouted: 1,
+  /** Fewer stars than this and they say the other thing. */
+  happy: 4,
+};
+
 export const SCORE = {
   onTime: 100,
   star: 25,

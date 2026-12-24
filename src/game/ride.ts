@@ -536,6 +536,8 @@ export function reroll(run: Run): void {
   const { ride, encounter: active } = run;
   if (!ride || !active || active.stage !== 'result' || !active.roll || active.rerolled || !ready(run, 'backseat')) return;
   startCooldown(run, 'backseat');
+  // Some of them will roll again if you ask nicely. This isn't that.
+  ride.shouted = true;
   again(run, ride, active);
 }
 

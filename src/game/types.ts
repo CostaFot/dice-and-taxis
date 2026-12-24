@@ -888,6 +888,9 @@ export interface ActiveEncounter {
 export interface Ride {
   driver: DriverId;
   fare: number;
+  /** What they wanted for it, and whether they were shouted at on the way. Both are for the review. */
+  asked?: number;
+  shouted?: boolean;
   refunded: number;
   route: NodeId[];
   /** Minutes left, and how far along the route that is, 0 to 1. */
@@ -935,6 +938,15 @@ export interface Highlight {
 
 export type MissReason = 'late' | 'noRide' | 'skipped' | 'broke';
 
+/** What the driver thought of you. */
+export interface Review {
+  driver: DriverId;
+  stars: number;
+  text: string;
+  /** What each star went on, or came back for. A day that started before anybody said hasn't got any. */
+  why?: { label: string; stars: number }[];
+}
+
 export interface JourneyResult {
   appointment: string;
   onTime: boolean;
@@ -947,7 +959,7 @@ export interface JourneyResult {
   ledger: LedgerLine[];
   highlights: Highlight[];
   drivers: DriverId[];
-  review: { driver: DriverId; stars: number; text: string } | null;
+  review: Review | null;
   learned: { driver: DriverId; trait: TraitId } | null;
   moneyAfter: number;
   /** What was going on in the city. Missing from days that started before there was a paper to put it in. */

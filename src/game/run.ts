@@ -15,6 +15,7 @@ import {
   MOST_CONDITIONS,
   PACE,
   RATING,
+  REVIEW,
   TIERS,
   type Tier,
 } from './tuning.ts';
@@ -24,6 +25,7 @@ import type {
   ConditionId,
   DistrictId,
   Ending,
+  Highlight,
   Journey,
   JourneyResult,
   LedgerLine,
@@ -31,6 +33,8 @@ import type {
   MissReason,
   NodeId,
   Notice,
+  Review,
+  Ride,
   Run,
   Way,
 } from './types.ts';
@@ -243,6 +247,22 @@ export function passMinutes(run: Run, minutes: number): void {
   }
 }
 
+/** Not the same as costing time: taking the long way round on purpose isn't anything going wrong. */
+export const wentWrong = ({ good, encounter }: Highlight): boolean => !good && (!encounter || encounter.band !== null || encounter.because !== null);
+
+/** What the driver thought of you, and why. Only their own ride counts: nobody marks you down for somebody else's breakdown. */
+function reviewOf(run: Run, ride: Ride): Review {
+  const why = run.highlights
+    .filter((item) => item.driver === ride.driver && item.encounter && wentWrong(item))
+    .map(({ title, encounter }) => ({ label: title, stars: -(encounter?.band === 'disaster' ? REVIEW.disaster : REVIEW.bad) }));
+  const { asked = ride.fare } = ride;
+  if (ride.shouted) why.push({ label: 'Shouting', stars: -REVIEW.shouted });
+  if (ride.fare < asked * REVIEW.haggled) why.push({ label: 'Haggling', stars: -1 });
+  else if (ride.fare > asked * REVIEW.tipped && why.length > 0) why.push({ label: 'Paid extra', stars: 1 });
+  const stars = Math.max(1, Math.min(5, why.reduce((sum, item) => sum + item.stars, 5)));
+  return { driver: ride.driver, stars, text: driver(ride.driver).review[stars >= REVIEW.happy ? 'good' : 'bad'], why };
+}
+
 /** Closes the journey, one way or the other, and writes it up. */
 export function finishJourney(run: Run, missed: MissReason | null): void {
   const { journey, ride } = run;
@@ -271,7 +291,6 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
 
   if (run.index >= JOURNEYS - 1 || run.misses >= run.loadout.lives) collectDebts(run);
 
-  const wentWell = run.highlights.every((highlight) => highlight.good);
   run.results.push({
     appointment: journey.appointment,
     onTime,
@@ -283,14 +302,7 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
     ledger: run.ledger,
     highlights: run.highlights,
     drivers: run.rode,
-    review:
-      ride && arrived
-        ? {
-            driver: ride.driver,
-            stars: wentWell ? whole(run, 4, 5) : whole(run, 1, 3),
-            text: driver(ride.driver).review[wentWell ? 'good' : 'bad'],
-          }
-        : null,
+    review: ride && arrived ? reviewOf(run, ride) : null,
     learned,
     moneyAfter: run.money,
     conditions: run.conditions.map(({ id }) => id),

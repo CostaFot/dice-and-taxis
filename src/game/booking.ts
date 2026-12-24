@@ -210,6 +210,7 @@ function book(run: Run, offer: Offer, amount: number): void {
   run.ride = {
     driver: d.id,
     fare: amount,
+    asked: priceOf(offer),
     refunded: 0,
     route: wayOf(run.journey).route,
     left: rideMinutes(run, d.id) * wandering,

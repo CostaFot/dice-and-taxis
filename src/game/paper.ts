@@ -2,11 +2,13 @@ import { appointment } from '../content/appointments.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import { driver } from '../content/drivers.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
-import { ADS, DUE, ELSEWHERE, FILLERS, NO_TAXI } from '../content/paper.ts';
+import { ADS, DUE, ELSEWHERE, FILLERS, NO_TAXI, NUMBERS, PROFIT, SHAMBLES, TROUBLE } from '../content/paper.ts';
 import { TRAITS } from '../content/traits.ts';
 import { feelingOf } from './feeling.ts';
+import { fill } from './ride.ts';
 import { pick, type Rng, shuffled } from './rng.ts';
-import type { ConditionId, Expression, Feeling, Highlight, JourneyResult, Run, SceneId } from './types.ts';
+import { wentWrong } from './run.ts';
+import type { ConditionId, DriverId, Expression, Feeling, Highlight, JourneyResult, Run, SceneId } from './types.ts';
 
 /**
  * Reads a finished day the way the local paper would: what leads, who's in the photo, and what else
@@ -48,8 +50,14 @@ export interface FrontPage {
 const ROOM = 8;
 
 /** What sells papers. Whatever's in the first of these that has anything in it is on the front. */
-const SELLS = [['strange'], ['disaster'], ['trait', 'missed', 'brilliant'], ['ordinary', 'kept']] as const;
+const SELLS = [['strange'], ['trouble', 'shambles', 'profit'], ['disaster'], ['trait', 'missed', 'brilliant'], ['ordinary', 'kept']] as const;
 type Kind = (typeof SELLS)[number][number];
+
+/** How much has to go wrong with one driver, or on the way to one appointment, to be a story of its own. */
+const TOO_MUCH = { things: 3, disasters: 2 };
+
+/** Coming home with this many times what they left with is suspicious. */
+const RICH = 2.5;
 
 interface Item extends Story {
   kind: Kind;
@@ -57,7 +65,22 @@ interface Item extends Story {
   result: JourneyResult;
   /** What it's about. An appointment hasn't got one. */
   highlight?: Highlight;
+  /** What it says under the photo, when nobody's quoted. */
+  says?: string;
 }
+
+const isDisaster = ({ encounter }: Highlight): boolean => encounter?.band === 'disaster';
+
+/** Everything that went wrong, apart from on days that started before the paper did. */
+const wrongs = (highlights: readonly Highlight[]): Highlight[] => highlights.filter((item) => item.news && wentWrong(item));
+
+const tooMuch = (wrong: readonly Highlight[]): boolean => wrong.length >= TOO_MUCH.things || wrong.filter(isDisaster).length >= TOO_MUCH.disasters;
+
+/** Fills in how many, as a word. */
+export const counted = (text: string, n: number): string => {
+  const word = NUMBERS[n] ?? String(n);
+  return text.replace('{count}', word).replace('{Count}', word.charAt(0).toUpperCase() + word.slice(1));
+};
 
 const isStrange = (id: ConditionId): boolean => ['rare', 'legendary'].includes(CONDITIONS[id].rarity);
 
@@ -79,13 +102,46 @@ const itemsOf = (result: JourneyResult, journey: number): Item[] => {
     if (!news) return [];
     return [{ kind: kindOf(highlight), journey, result, highlight, news, section: encounter ? encounterById(encounter.id).press.section : 'Taxis' }];
   });
-  return [...rides, { kind: result.onTime ? 'kept' : 'missed', journey, result, section: press.section, news: result.onTime ? press.onTime : press.late }];
+  if (result.onTime) return [...rides, { kind: 'kept', journey, result, section: press.section, news: press.onTime }];
+  const wrong = wrongs(result.highlights);
+  const story = { journey, result, section: press.section, news: press.late, says: dueAt(result) };
+  // The day's humiliation. It's the same headline, and it says what it took.
+  if (tooMuch(wrong)) return [...rides, { ...story, kind: 'shambles', says: `${story.says} ${counted(SHAMBLES, wrong.length)}` }];
+  return [...rides, { ...story, kind: 'missed' }];
 };
+
+/** What only shows once you look at the whole day. */
+function overall(run: Run, dice: Rng): Item[] {
+  const items: Item[] = [];
+  const by = new Map<DriverId, { wrong: Highlight; journey: number; result: JourneyResult }[]>();
+  run.results.forEach((result, journey) => {
+    for (const wrong of wrongs(result.highlights)) by.set(wrong.driver, [...(by.get(wrong.driver) ?? []), { wrong, journey, result }]);
+  });
+  const [worst] = [...by].map(([id, all]) => ({ id, all })).filter(({ all }) => tooMuch(all.map(({ wrong }) => wrong))).sort((a, b) => b.all.length - a.all.length);
+  if (worst) {
+    // Whichever makes the best picture.
+    const { wrong, ...when } = (worst.all.findLast((item) => isDisaster(item.wrong)) ?? worst.all.findLast((item) => item.wrong.encounter) ?? worst.all.at(-1)) as (typeof worst.all)[number];
+    // Two of anything isn't worth counting.
+    const news = pick(dice, worst.all.length > 2 ? TROUBLE : TROUBLE.slice(0, 1));
+    items.push({ ...when, kind: 'trouble', section: 'Taxis', highlight: wrong, news: fill(counted(news, worst.all.length), driver(worst.id)) });
+  }
+  const start = run.loadout.money;
+  const journey = run.results.findLastIndex((result) => result.onTime);
+  const result = run.results[journey];
+  if (result && run.money >= start * RICH) {
+    const says = PROFIT.says.replace('{start}', String(start)).replace('{end}', String(run.money));
+    items.push({ kind: 'profit', journey, result, section: PROFIT.section, news: pick(dice, PROFIT.news), says });
+  }
+  return items;
+}
 
 /* The photo */
 
 const FACES: Record<Kind, readonly [good: Expression, bad: Expression]> = {
   strange: ['gasp', 'panic'],
+  trouble: ['ouch', 'ouch'],
+  shambles: ['out', 'out'],
+  profit: ['grin', 'grin'],
   disaster: ['panic', 'panic'],
   trait: ['grin', 'ouch'],
   missed: ['out', 'out'],
@@ -105,7 +161,7 @@ function feelingIn(run: Run, { kind, journey, highlight }: Item): Feeling {
 function photoOf(run: Run, item: Item): Photo {
   const { journey, result } = item;
   const shared = { journey, feeling: feelingIn(run, item) };
-  if (item.kind === 'missed') {
+  if (!item.highlight && result.missed) {
     const { id, press } = appointment(result.appointment);
     const caption = `${press.shows}, left. The passenger, inset, ${ELSEWHERE[result.missed ?? 'late']}.`;
     return { ...shared, of: { missed: id }, caption, conditions: result.conditions ?? [] };
@@ -120,28 +176,32 @@ function photoOf(run: Run, item: Item): Photo {
 
 const clock = (minutes: number): string => [Math.floor(minutes / 60) % 24, Math.floor(minutes) % 60].map((part) => String(part).padStart(2, '0')).join(':');
 
-function quoteFor(dice: Rng, { highlight, result }: Item): Pick<Lead, 'says' | 'by'> {
+/** For people who read past the photo. */
+const dueAt = (result: JourneyResult): string =>
+  DUE[result.missed ?? 'onTime']
+    .replace('{place}', appointment(result.appointment).place)
+    .replace('{time}', clock(result.deadline))
+    .replace('{arrived}', clock(result.arrivedAt ?? 0));
+
+function quoteFor(dice: Rng, { highlight, result, says }: Item): Pick<Lead, 'says' | 'by'> {
   if (highlight) {
     const d = driver(highlight.driver);
     const came = highlight.encounter || highlight.good;
     return { says: came ? pick(dice, highlight.good ? d.good : d.bad) : d.cancelReason, by: `${d.name}, ${came ? '' : 'not '}driving` };
   }
-  const says = DUE[result.missed ?? 'onTime']
-    .replace('{place}', appointment(result.appointment).place)
-    .replace('{time}', clock(result.deadline))
-    .replace('{arrived}', clock(result.arrivedAt ?? 0));
-  return { says, by: null };
+  return { says: says ?? dueAt(result), by: null };
 }
 
 export function frontPage(run: Run): FrontPage {
   const dice: Rng = { rng: run.seed };
-  const items = shuffled(dice, run.results.flatMap(itemsOf));
+  const items = shuffled(dice, [...run.results.flatMap(itemsOf), ...overall(run, dice)]);
   const ranked = SELLS.flatMap((kinds) => items.filter(({ kind }) => (kinds as readonly Kind[]).includes(kind)));
   const lead = ranked[0] as Item;
 
   const rest = ranked.filter((item) => item.news !== lead.news);
-  const missed = rest.filter(({ kind }) => kind === 'missed');
-  const others = rest.filter(({ kind }) => kind !== 'missed');
+  const isMissed = ({ kind }: Item) => kind === 'missed' || kind === 'shambles';
+  const missed = rest.filter(isMissed);
+  const others = rest.filter((item) => !isMissed(item));
   const city = [...new Set(run.results.flatMap((result) => result.conditions ?? []))].map((id) => ({ section: 'City', news: CONDITIONS[id].news }));
   const quiet = shuffled(dice, FILLERS);
   // A bit of everything, so that whatever there's room for has some of each in it.

@@ -6,7 +6,7 @@ import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { JourneyResult, Run } from '../game/types.ts';
-import { count, money } from './format.ts';
+import { count, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Pips, Purse, SecretCard, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
 import { game } from './store.ts';
@@ -113,6 +113,15 @@ export function Results({ run }: { run: Run }) {
               <div>
                 <h2>{driver(result.review.driver).short} rated you</h2>
                 <Stars n={result.review.stars} of={5} size={18} />
+                {result.review.why && result.review.why.length > 0 && (
+                  <ul className="review-why">
+                    {result.review.why.map(({ label, stars }, i) => (
+                      <li key={i}>
+                        {label} {signed(stars)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <p className="speech speech-plain">{result.review.text}</p>
               </div>
             </section>

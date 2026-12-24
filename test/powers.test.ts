@@ -336,6 +336,8 @@ describe('a bad result', () => {
     until(run, () => active(run).stage === 'result', 60);
     active(run).good = false;
     expect(offered(run)).toEqual([]);
+    // They offered. Nobody was shouted at.
+    expect(run.ride?.shouted).toBeUndefined();
   });
 });
 

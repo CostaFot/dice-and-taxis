@@ -1793,6 +1793,21 @@ strong {
   padding: 6px 10px 7px 0;
 }
 
+/* What each star went on. */
+.review-why {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin: 1px 0 2px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.review-why li {
+  white-space: nowrap;
+}
+
 .review .portrait {
   width: 84px;
   height: 100%;
