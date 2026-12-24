@@ -108,7 +108,7 @@ to have seen it.
 
 - **Sounds:** soft and plain, and careful, as if the words might break.
 - **Notices:** small animals, sad people, and furniture that won't hold.
-- **Laughs at:** her own poems. Never at anybody smaller than her, which is everybody.
+- **Laughs at:** small dogs, until it turns into crying. Never at anybody smaller than her, which is everybody.
 - **When it goes wrong:** she isn't crying. She'd like you to have some money.
 - She sorts things out by being kind, and people get out of the way anyway. She's never a brute.
 
@@ -171,7 +171,7 @@ without it.
 - **Takes seriously:** respect, upholstery, and favours, which he remembers.
 - **Laughs at:** amateurs. Never at anybody's mother.
 - **When it goes wrong:** he isn't angry. He's taking notes.
-- It's the business that's funny. It's never that he's Italian.
+- It's the business that's funny. Being Italian isn't the joke.
 
 ### Stavros the Magnificent
 
@@ -181,7 +181,7 @@ without it.
 - **Notices:** people he knows, and whether you've eaten.
 - **Laughs at:** hurry, and himself. Never at family, and you're family by the second junction.
 - **When it goes wrong:** one day you'll both laugh about it. He's started.
-- It's how many people he knows. It's never that he's Greek.
+- It's how many people he knows. Being Greek isn't the joke.
 
 ### Miss Behave
 
@@ -265,7 +265,7 @@ audience is never going to know.
 
 ### Jiyoon
 
-*The Big Bang Theory.* She plays games for a living, and outdoors is a level with bad controls.
+*The Big Bang Theory.* A competitive gamer, for whom outdoors is a level with bad controls.
 
 - **Sounds:** fast and clipped, as if she's got a headset on. She has.
 - **Gets wrong:** anything that can't be started again.
@@ -361,7 +361,7 @@ audience is never going to know.
 - **Takes seriously:** honour, potholes, and the surrender of roadworks.
 - **Laughs at:** danger. Never at courage, whoever it's coming out of.
 - **When it goes wrong:** you lost that one. Burn the map.
-- She never winks. She's got a sister with the ring road, and it's a sore point.
+- She means every word of it, so nobody winks.
 
 ### Maximus Fareus
 
