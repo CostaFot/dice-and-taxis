@@ -222,9 +222,12 @@ q > .mention:first-child {
   margin-left: 4px;
 }
 
+/* The same size wherever it is, and a bit bigger than what's said about them. */
 .speech-plain {
   padding: 0;
   background: none;
+  font-size: 16px;
+  line-height: 1.25;
   animation: none;
 }
 
@@ -1137,21 +1140,22 @@ q > .mention:first-child {
   white-space: nowrap;
 }
 
-.trait-secret {
+/* Whatever a driver's been hiding, and anything new about them. It's the same wherever it says so. */
+.trait-secret,
+.trait-unknown,
+.trait-line .secret,
+.entry h3 small {
+  padding-inline: 6px;
+  border-radius: 5px;
   background: var(--secret-soft);
   color: var(--secret);
+  font-family: var(--text);
+  font-style: normal;
+  font-weight: 700;
 }
 
-/* Only a word, because there's nothing to be told about it yet. */
 .badge-trait:has(.trait-unknown) {
   flex: none;
-}
-
-.trait-unknown {
-  padding-inline: 2px;
-  background: none;
-  color: var(--secret);
-  font-style: italic;
 }
 
 /* What today does for them. */
@@ -1395,16 +1399,12 @@ q > .mention:first-child {
   line-height: 1.16;
 }
 
-/* Has a background of its own because it turns up on every colour there is. It's no taller than the line, or
-   it covers the bottoms of the letters above it. */
+/* It's no taller than the line, or it covers the bottoms of the letters above it. */
 .trait-line .secret {
   display: inline-block;
-  padding: 0 4px 2px;
-  margin: 0 0 -1px -4px;
+  padding-bottom: 2px;
+  margin: 0 0 -1px -6px;
   line-height: 1;
-  border-radius: 4px;
-  background: var(--secret-soft);
-  color: var(--secret);
 }
 
 /* What the offer does to your money. */
@@ -1663,12 +1663,6 @@ q > .mention:first-child {
 
 .driving-traits > .traits {
   display: contents;
-}
-
-/* It can only be read on a card, and here it isn't on one. */
-.driving-traits .trait-unknown {
-  padding-inline: 6px;
-  background: var(--secret-soft);
 }
 
 .fare {

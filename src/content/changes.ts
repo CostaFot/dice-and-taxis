@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.14.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Drivers talk in plain type now, in quote marks. They used to all have the same handwriting, which was suspicious.', ticket: 'COS-593', issue: 21 },
+      { says: 'Pablo still does everything by hand.', ticket: 'COS-593', issue: 21 },
+      { says: 'Whatever a driver’s been hiding has the same purple label everywhere.', ticket: 'COS-593', issue: 21 },
+    ],
+  },
+  {
     version: '0.13.0',
     date: '2026-12-24',
     changes: [

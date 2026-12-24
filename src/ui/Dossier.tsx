@@ -58,7 +58,7 @@ function Entry({ id, fact, out, fresh }: { id: DriverId; fact: Fact; out: boolea
     <li className="entry">
       <h3>
         {fact.title}
-        {fresh && <small>new</small>}
+        {fresh && <small>New</small>}
       </h3>
       {out ? (
         <>
