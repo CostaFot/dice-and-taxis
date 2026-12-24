@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.8.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Drivers you’ve never ridden with say “New” when you’re choosing one. It wears off after one journey.', ticket: 'COS-592', issue: 19 },
+      { says: 'Drivers who only work in one city have its mark by their name, and it says which in their dossier.', ticket: 'COS-592', issue: 19 },
+    ],
+  },
+  {
     version: '0.7.0',
     date: '2026-12-24',
     changes: [

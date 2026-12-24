@@ -493,6 +493,11 @@ From the design notes on driver dossiers, December 2026.
   “Something” since the first time you got in, and all that changes is that you know what it is. One is
   worth no more than an ordinary trait. There are four of them among fifty drivers, and between them they get
   a new player to the end of the day about one time more in a hundred. Nobody needs one to finish.
+- **“New” is somebody you've never ridden with.** In the list of drivers it's where their folder would be, and it
+  still opens their dossier. Costa's brother asked how you could tell (issue 19), and you couldn't. It isn't there
+  on your first day, because everybody would have one.
+- **Somebody who only drives in one city has its mark by their name,** and their dossier says which. A cone's Normal
+  City, a chip's Future City and a castle's Fantasy City. Whoever drives everywhere hasn't got one.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **Once there's nothing left to find out they get a tick on the home screen,** and a frame, and it says how

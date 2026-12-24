@@ -1039,6 +1039,16 @@ strong {
   font-size: 18px;
 }
 
+/* Somebody who only works in this one. */
+.row-only {
+  margin-left: 5px;
+  color: var(--ink-2);
+}
+
+.row-only svg {
+  vertical-align: -1px;
+}
+
 .row-stars {
   display: inline-flex;
   margin-left: 5px;

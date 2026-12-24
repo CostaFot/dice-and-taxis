@@ -167,12 +167,16 @@ async function cast(page: Page): Promise<void> {
         const crowd = async (known: boolean, refusal: number | null) => {
           const run = structuredClone(day);
           run.known = known ? people.map(({ id }) => id) : [];
+          run.met = run.known;
           run.market.slots = people.map((d, i) => ({ ...offer, key: 1000 + i, driver: d.id, left: 600, stay: 600 }));
           if (refusal !== null) for (const [i, d] of people.entries()) Object.assign(run.market.slots[i] as object, { says: d.reject[refusal % d.reject.length], saysFor: 600 });
           await open(page, run);
           await page.ask(`(() => { const rows = document.querySelector('.rows'); rows.style.setProperty('--slots', ${slots}); rows.style.maxHeight = '${tall}px'; })()`);
           await sleep(400);
           await check(page, `${where}${known ? ', known' : refusal === null ? '' : ', saying no'}`);
+          const count = (what: string) => page.ask<number>(`document.querySelectorAll('.rows ${what}').length`);
+          if ((await count('.opens-stranger')) !== (known ? 0 : people.length)) report('the wrong people are new', where);
+          if ((await count('.row-only')) !== people.filter((d) => d.city).length) report('the wrong people only work here', where);
         };
         for (let i = 0; i < refusals; i++) await crowd(false, i);
         for (const known of [false, true]) {
