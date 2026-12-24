@@ -134,8 +134,7 @@
   opacity: 0;
 }
 
-.route-main .route-edge,
-.route-other .route-edge {
+.route-main .route-edge {
   stroke: var(--route-edge);
 }
 .route-main .route-line {
@@ -150,12 +149,6 @@
 }
 .route-done {
   stroke: var(--route-done);
-}
-.route-other .route-edge {
-  opacity: 0.7;
-}
-.route-other .route-line {
-  stroke: var(--route-other);
 }
 
 .you-pulse {

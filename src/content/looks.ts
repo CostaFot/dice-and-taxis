@@ -28,7 +28,7 @@ export const LOOKS: { readonly [Part in keyof You]: Readonly<Record<You[Part], L
     bun: { name: 'Bun', remark: 'There’s a pencil in there somewhere.' },
     bunches: { name: 'Bunches', remark: 'One’s always higher.' },
     mohawk: { name: 'Mohawk', remark: 'Please check the headroom.' },
-    combover: { name: 'Combover', remark: 'Best to keep the windows shut.' },
+    combover: { name: 'Combover', remark: 'Held in place by confidence.' },
     bald: { name: 'Bald', remark: 'One less thing to be late for.' },
     scarf: { name: 'Headscarf', remark: 'Goes with the outfit. So far, so good.' },
     turban: { name: 'Turban', remark: 'Perfect first time.' },
@@ -58,7 +58,7 @@ export const LOOKS: { readonly [Part in keyof You]: Readonly<Record<You[Part], L
     square: { name: 'Square glasses', remark: 'People will ask you about printers.' },
     monocle: { name: 'Monocle', remark: 'Glasses were twice the price.' },
     hoops: { name: 'Hoop earrings', remark: 'You can hear the corners.' },
-    freckles: { name: 'Freckles', remark: 'We’ve counted them. It’s a condition of travel.' },
+    freckles: { name: 'Freckles' },
   },
   clothes: {
     suit: { name: 'Suit', remark: 'For the interview. And the court. And the duel.' },

@@ -224,7 +224,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'vesper-norman', category: 'rivalry', segments: say`I’ve been called a monster. ${'norman'} called me ‘council’.` },
     { id: 'vesper-cabby', category: 'shared_history', segments: say`${'cabby'} asked me what dying is like. I said I’d be the last to know.` },
     { id: 'vesper-dunmores', category: 'opinion', segments: say`${full('dunmores')} say thirty-odd years is a long time. One nods.` },
-    { id: 'vesper-doris', category: 'reputation', segments: say`${'doris'}’s sweets are from before the war. They were stale then.` },
+    { id: 'vesper-doris', category: 'respect', segments: say`${'doris'} saves me the red sweets. We’ve never discussed it.` },
     { id: 'vesper-steve', category: 'shared_history', segments: say`${'steve'} wanted my life story. He’s only brought the one pen.` },
     { id: 'vesper-handbrake', category: 'rivalry', segments: say`${'handbrake'} put a ‘drop’ in a minuet. I knew the composer.` },
   ]),

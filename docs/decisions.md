@@ -31,6 +31,39 @@ It was Dice & Taxis until then. The brief for it was irreverent, and not mediocr
 - **Under the icon on a phone it's “Fkin Taxi”,** because phones cut the whole name short.
 - **The sign is two lines tall.** The dice used to hang from the ampersand, and now they hang from the strip.
 
+## What's funny
+
+From Costa's notes on the comedy, 24 December 2026. How it's done is in [writing.md](writing.md), and who
+everybody is is in [cast.md](cast.md).
+
+- **The person comes first and the joke second.** Every driver has a way of being funny that's theirs. They
+  aren't all sarcastic, and not every line has to be a joke.
+- **It goes for all of it:** what drivers say to you, about each other, about what's just happened, and in
+  their reviews.
+- **Nobody's body, face, age or skin is a joke,** and neither is where they're from, what they believe or who
+  they love. What you've chosen to wear can get a kind word.
+- **Dark is fine** when it's about vanity, hypocrisy, forms and terrible ideas. It isn't when it's about
+  somebody having a hard time.
+- **A good line stays.** Fewer and better beats more.
+
+## What they say about each other
+
+From Costa's brief on gossip, 24 December 2026.
+
+- **It's in the bubble they already talk in,** on about one ride in three, in place of what they'd have said
+  as they set off. It waits for a stretch of road that's long enough to read it on.
+- **It never changes anything.** Nobody's fare, dice or stars depend on it, there's nothing to answer and
+  nothing keeps score. A day goes the same way with it as it would have without.
+- **Names are in the colour of that driver's car,** in heavier type with a line round them, so they stand out
+  without the colour as well.
+- **Everybody has an opinion and sticks to it.** Two of them can tell the same story differently. Nobody's
+  everybody's favourite, and nobody's the one they all pick on.
+- **It's never about the passenger,** and it can't say that something's happened today when it might not have.
+  The weather's the exception, because it asks first.
+- **It can hint at what somebody's hiding.** It can't say it.
+- **You hear all of somebody's lines before any of them comes round again.** They're remembered in the same
+  list as the encounters.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It
@@ -58,6 +91,25 @@ From Costa's notes on the choices, 23 December 2026.
   three, and two dice never land near either edge. It's the same for a driver saying yes.
 - **It's the real chance, as far as you know.** What a driver's hiding is left out until you've found
   out, because a label that knew would give it away.
+- **Every button says what it could do to you:** the time and money if it goes well, and if it goes badly.
+  They're the least and the most that can happen with this driver, going by what you know about them, and never
+  more money than you've got. Something certain says one thing, and so does a driver you know will manage it. If
+  they'd manage it whichever you pressed there's one button, because two that do the same thing aren't a choice.
+- **A gamble that goes wrong costs more than playing safe.** Before this a bad roll often cost less than the
+  safe option, so gambling was nearly free and the safe button was a trap. Now a rough roll costs at least two
+  minutes more than playing safe, a disaster at least two more than that, and a good one is clearly worth
+  having. Trusting a one-star driver costs you on average, a two-star one breaks about even, and a three-star
+  one is what you paid for. The game came out as hard as it was before.
+- **When both are gambles, one asks for something up front** and has better dice for it. Barry's soup and the
+  Dunmores' argument are the exceptions. There, one side pays in money and the other in time.
+- **The dice show their working:** what was rolled, what each thing added or took off, and what it came to.
+- **One tap picks and does it.** Nothing asks you to confirm, so a new screen ignores you for a third of a
+  second, in case the last tap was a double one.
+- **A choice of way is only offered when it is one.** Going through the parade is quicker, but the parade is
+  waiting for you there. The detour is one to six minutes longer, with no parade and one thing fewer to go
+  wrong. When a way round is as quick, the app takes it and says so. When it's miles out of the way, or
+  you've already met the parade today, it goes through and doesn't ask. That leaves about half the journeys
+  that cross the festival, and none past the football or the harbour, where there's never a sensible detour.
 
 ## Who to book
 
@@ -138,8 +190,8 @@ sweat, like the portrait in Doom's status bar.
 - **Sweat follows the countdown**, up and down, so the face and the clock never disagree. Tapping a
   driver who's too slow is enough to bring it on.
 - **It changes nothing.** No rule reads it, and it isn't kept with the day.
-- **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin
-  and hair colour don't, and the headscarf and the turban get kind ones.
+- **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin,
+  freckles and hair colour don't, and the headscarf and the turban get kind ones.
 
 ## What flies about
 
@@ -252,7 +304,7 @@ Measured with `npm run simulate`, which plays thousands of days with bots that o
 a player sees. The "human" one is the one to balance for.
 
 - A new player gets to the end of about one day in three, and keeps all five appointments on
-  about one in eight. Losing is the normal result, and still earns points.
+  about one in nine. Losing is the normal result, and still earns points.
 - The first two appointments are gentle, and the last one is the hardest. The usual first
   finished day is the second.
 - With every perk, nearly every day is finished and four in ten are perfect. Perks make the
@@ -268,8 +320,8 @@ Nobody has played it for real yet, so expect these to move.
   stretch of road inside an affected district is slower, and an encounter uses the
   conditions of the district the car is in when it happens. Prices and driver supply
   follow the district you're standing in.
-- **Route choice** is one tap. When a district condition is in the way and there's a
-  sensible detour, the player picks "through it" or "round it" before booking.
+- **Route choice** is one tap, before booking, and only when both ways have something going for them.
+  See Choosing.
 - **Odds** are one draw per journey, not one per condition, so events can't pile up. At
   most two ordinary conditions run at once. A rare or legendary one pushes the others out
   for as long as it lasts.

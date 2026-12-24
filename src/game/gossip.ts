@@ -5,7 +5,7 @@ import { CLOCK } from './tuning.ts';
 import type { DriverId, Gossip, Ride, Run, Segment } from './types.ts';
 
 /** How often they've got something to say about somebody, as long as there's time to say it. */
-const CHANCE = 0.7;
+const CHANCE = 0.5;
 /** Seconds to notice that somebody's talking, and how many letters get read in one. */
 const READING = { notice: 0.5, letters: 18 };
 /** How many other lines go by before one can come round again, and before anybody's brought up twice. */

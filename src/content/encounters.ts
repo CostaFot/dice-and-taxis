@@ -5,7 +5,8 @@ import type { Encounter } from '../game/types.ts';
  * is driving ({They} for the start of a sentence).
  *
  * Most encounters offer a gamble first and a known cost second, so the question is always how
- * much you trust the person you hired. `specials` are where a trait takes over from the dice.
+ * much you trust the person you hired. A gamble that goes wrong costs more than the known cost.
+ * `specials` are where a trait takes over from the dice.
  *
  * `needs` ties an encounter to city conditions (all of them at once), `districts` to a place,
  * and `variants` retell an ordinary encounter because of what's going on outside.
@@ -20,7 +21,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
     setup: 'Blue lights in the mirror. An officer walks over slowly, enjoying it.',
     choices: [
       { label: 'Let {driver} do the talking' },
-      { label: 'Offer her something for “petrol”', cost: 15, costLabel: 'Bribe', mod: 3 },
+      { label: 'Offer her something for “petrol”', cost: 20, costLabel: 'Bribe', mod: 3 },
     ],
     outcomes: {
       disaster: {
@@ -30,8 +31,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
         money: -15,
         label: 'Police fine',
       },
-      rough: { text: 'A breath test, an eye test and, for some reason, a spelling test.', news: 'Taxi given spelling test', minutes: 5 },
-      fine: { text: 'You get off with a warning. It was mostly about your hair.', news: 'Passenger warned about hair', minutes: 1 },
+      rough: { text: 'A breath test, an eye test and, for some reason, a spelling test.', news: 'Taxi given spelling test', minutes: 6 },
+      fine: { text: 'You get off with a warning. The warning’s about geese.', news: 'Passenger warned about geese' },
       brilliant: { text: 'She’s going your way. You get a police escort.', news: 'Police escort for late passenger', minutes: -5 },
     },
     variants: [
@@ -117,8 +118,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
       { label: 'Wait your turn', certain: { text: 'It’s a long time to look at a cone. You notice things about it.', news: 'Passenger looks at cone', minutes: 4 } },
     ],
     outcomes: {
-      disaster: { text: 'It was wet cement. You’re part of the city now.', news: 'Passenger now part of city', minutes: 10 },
-      rough: { text: 'The man picks up his cone and gives chase. He’s surprisingly quick.', news: 'Man chases taxi with cone', minutes: 5 },
+      disaster: { text: 'It was wet cement. You’re part of the city now.', news: 'Passenger now part of city', minutes: 11 },
+      rough: { text: 'The man picks up his cone and gives chase. He’s surprisingly quick.', news: 'Man chases taxi with cone', minutes: 7 },
       fine: { text: 'You nudge it. Everybody agrees not to mention it.', news: 'Cone moved slightly' },
       brilliant: { text: 'Behind the cone is a finished, empty road. He’d been keeping it for himself.', news: 'Man kept finished road for himself', minutes: -6 },
     },
@@ -190,7 +191,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'It’s a wardrobe. You get the heavy end. Fourth floor.', news: 'Passenger given heavy end of wardrobe', minutes: 10 },
       rough: { text: 'The quick thing was a haircut.', news: 'Taxi stops for haircut', minutes: 6 },
-      fine: { text: 'In and out. The parcel had nearly stopped ticking. You get a bit off the fare.', news: 'Parcel had nearly stopped ticking', minutes: 2, refund: 0.25 },
+      fine: { text: 'In and out. The parcel had nearly stopped ticking. You get a bit off the fare.', news: 'Parcel had nearly stopped ticking', refund: 0.25 },
       brilliant: { text: 'They tip you as well, because you looked official.', news: 'Passenger tipped for looking official', money: 25, label: 'Tip' },
     },
     specials: [
@@ -240,7 +241,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'He does the courtroom scene. Then he does it as the dog.', news: 'Film star performs as dog in taxi', minutes: 9 },
       rough: { text: 'He’s left his hat at the studio. You all go back for the hat.', news: 'Taxi goes back for star’s hat', minutes: 6 },
-      fine: { text: 'He signs the headrest, gives you some change and gets out at the lights.', news: 'Headrest now worth something', minutes: 1, money: 15, label: 'Chip Vanderloin' },
+      fine: { text: 'He signs the headrest, gives you some change and gets out at the lights.', news: 'Headrest now worth something', money: 20, label: 'Chip Vanderloin' },
       brilliant: { text: 'He pays for everybody and asks you not to say he cried.', news: 'Film star did not cry', refund: 1 },
     },
     specials: [
@@ -266,11 +267,11 @@ export const ENCOUNTERS: readonly Encounter[] = [
     setup: 'The car’s making a noise like a duck being lied to.',
     choices: [
       { label: 'Turn the radio up' },
-      { label: 'Stop and look', minutes: 3, mod: 3 },
+      { label: 'Stop and look', minutes: 5, mod: 3 },
     ],
     outcomes: {
       disaster: { text: 'The engine falls out. It looks relieved.', news: 'Engine leaves taxi, looks relieved', stranded: true, refund: 1 },
-      rough: { text: '{driver} fixes it with a shoe. It’s your shoe.', news: 'Taxi runs on passenger’s shoe', minutes: 5, refund: 0.2 },
+      rough: { text: '{driver} fixes it with a shoe. It’s your shoe.', news: 'Taxi runs on passenger’s shoe', minutes: 6 },
       fine: { text: 'It stops by itself. Nobody mentions it again.', news: 'Noise stops, nobody asks why' },
       brilliant: { text: 'It was a duck. The car’s much quicker without it.', news: 'Engine noise was a duck', minutes: -5 },
     },
@@ -308,7 +309,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'It was a field. It’s still a field. You’re in it.', news: 'Field still a field', minutes: 10 },
-      rough: { text: 'You’ve now driven through the same wedding twice.', news: 'Taxi drives through wedding, twice', minutes: 5 },
+      rough: { text: 'You’ve now driven through the same wedding twice.', news: 'Taxi drives through wedding, twice', minutes: 6 },
       fine: { text: 'It’s exactly as long as the normal way, but with cows.', news: 'Shortcut same length, has cows' },
       brilliant: { text: 'You come out two streets from the door, through a carpet shop.', news: 'Taxi uses carpet shop as road', minutes: -7 },
     },
@@ -338,13 +339,13 @@ export const ENCOUNTERS: readonly Encounter[] = [
     setup: 'The parade’s coming straight at you. Everybody’s holding up a lid. They’d like to see yours.',
     choices: [
       { label: 'Join in' },
-      { label: 'Go round', certain: { text: 'You go round. It takes a while. You can still hear the lids.', news: 'Lids heard for miles', minutes: 5 } },
+      { label: 'Go round', certain: { text: 'You go round. It takes a while. You can still hear the lids.', news: 'Lids heard for miles', minutes: 4 } },
     ],
     outcomes: {
-      disaster: { text: 'You’ve been crowned Grand Lid. There’s a speech. It’s yours.', news: 'Passenger crowned Grand Lid', minutes: 10 },
-      rough: { text: 'You’re stuck behind the float about queuing.', news: 'Queue forms behind queuing float', minutes: 6 },
-      fine: { text: 'You hold up a lid. They let you through.', news: 'Passenger has lid', minutes: 1 },
-      brilliant: { text: 'They think you’re the guest of honour. The whole road opens.', news: 'Wrong passenger is guest of honour', minutes: -6 },
+      disaster: { text: 'You’ve been crowned Grand Lid. There’s a speech. It’s yours.', news: 'Passenger crowned Grand Lid', minutes: 12 },
+      rough: { text: 'You’re stuck behind the float about queuing.', news: 'Queue forms behind queuing float', minutes: 9 },
+      fine: { text: 'You hold up a lid. They let you through.', news: 'Passenger has lid' },
+      brilliant: { text: 'They think you’re the guest of honour. The whole road opens.', news: 'Wrong passenger is guest of honour', minutes: -5 },
     },
     variants: [
       {
@@ -369,7 +370,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         trait: 'intimidating',
         choice: 0,
         good: true,
-        outcome: { text: 'Tiny gets out to help and is mistaken for a float. She wins.', news: 'Woman wins best float', minutes: 2, money: 25, label: 'Best float' },
+        outcome: { text: 'A float’s broken down, so Tiny carries it. It wins. She gives you the prize.', news: 'Woman wins best float', minutes: 2, money: 25, label: 'Best float' },
       },
     ],
   },
@@ -386,8 +387,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'He’s with his brother. His brother’s with a cello.', news: 'Taxi now mostly cello', minutes: 8 },
-      rough: { text: 'He falls asleep on you. He’s heavier than he looks.', news: 'Stranger asleep on passenger', minutes: 5 },
-      fine: { text: 'He gets out at the station and pays his half.', news: 'Stranger pays his half', minutes: 2, refund: 0.5 },
+      rough: { text: 'He falls asleep on you. You don’t like to move.', news: 'Stranger asleep on passenger', minutes: 5 },
+      fine: { text: 'He gets out at the station and pays his half.', news: 'Stranger pays his half', refund: 0.5 },
       brilliant: { text: 'He pays for the whole thing and leaves you half a cake.', news: 'Stranger leaves half a cake', refund: 1 },
     },
     variants: [
@@ -442,7 +443,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         label: 'Legal costs',
       },
       rough: { text: 'He only wanted a lift to the next bank.', news: 'Robber asks for next bank', minutes: 5 },
-      fine: { text: 'He leaves you a handful of change and a firm handshake.', news: 'Robber has firm handshake', minutes: 1, money: 20, label: 'Best not to ask' },
+      fine: { text: 'He leaves you a handful of change and a firm handshake.', news: 'Robber has firm handshake', money: 20, label: 'Best not to ask' },
       brilliant: { text: 'He gets out. The sack doesn’t.', news: 'Robber forgets sack', money: 45, label: 'Best not to ask' },
     },
     specials: [
@@ -480,9 +481,9 @@ export const ENCOUNTERS: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'He reads out the whole list. There’s a test.', news: 'Road rage ends in written test', minutes: 9 },
-      rough: { text: 'Everybody shouts for five minutes. Nobody learns anything.', news: 'Nobody learns anything', minutes: 5 },
-      fine: { text: 'He loses his place at item three and goes home.', news: 'Angry man loses his place', minutes: 1 },
+      disaster: { text: 'He reads out the whole list. There’s a test.', news: 'Road rage ends in written test', minutes: 10 },
+      rough: { text: 'Everybody shouts for seven minutes. Nobody learns anything.', news: 'Nobody learns anything', minutes: 7 },
+      fine: { text: 'He loses his place at item three and goes home.', news: 'Angry man loses his place' },
       brilliant: { text: 'He bursts into tears, hugs {driver} and lets you go first.', news: 'Angry man needed a hug', minutes: -4 },
     },
     specials: [
@@ -490,7 +491,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         trait: 'intimidating',
         choice: 0,
         good: true,
-        outcome: { text: 'Tiny gets out. She keeps getting out. The van leaves backwards.', news: 'Van meets {driver}, leaves backwards', minutes: -4 },
+        outcome: { text: 'Tiny gets out and asks him what’s wrong. She means it. The van leaves backwards.', news: 'Van meets {driver}, leaves backwards', minutes: -4 },
       },
       {
         trait: 'temper',
@@ -529,7 +530,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         text: 'The answer was “a towel”. It’s always “a towel”. You pay double.',
         news: 'It was a towel, says troll',
         minutes: 3,
-        money: -25,
+        money: -20,
         label: 'Troll, double',
       },
       rough: { text: 'Wrong. He explains why, with a whiteboard.', news: 'Troll brings out whiteboard', minutes: 6 },
@@ -564,7 +565,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
       disaster: { text: 'Bees.', news: 'Bees', minutes: 8 },
       rough: { text: 'It’s a wig. It’s warm, and it seems to like you.', news: 'Warm wig takes to passenger', minutes: 4 },
       fine: { text: 'Sandwiches, and an envelope of money marked “sandwiches”.', news: 'Sandwich money found with sandwiches', money: 20, label: 'Sandwiches' },
-      brilliant: { text: 'Unmarked notes, and a card that says “Sorry about Dad”.', news: 'Someone is sorry about Dad', money: 40, label: 'Sorry about Dad' },
+      brilliant: { text: 'Unmarked notes, and a card that says “Sorry about the boat”.', news: 'Someone is sorry about boat', money: 40, label: 'Sorry about the boat' },
     },
     specials: [
       {
@@ -612,9 +613,9 @@ export const ENCOUNTERS: readonly Encounter[] = [
       { label: 'Pretend to be asleep', certain: { text: 'She can hear you pretending.', news: 'Mother hears passenger pretending', minutes: 2 } },
     ],
     outcomes: {
-      disaster: { text: 'She wants a word with you alone. {driver} pulls over and gets out.', news: 'Driver’s mother wants a word', minutes: 8 },
-      rough: { text: 'You’re going for lunch on Sunday. It took a while to find a time.', news: 'Passenger going to lunch on Sunday', minutes: 5 },
-      fine: { text: 'She says you sound thin. {driver} takes something off the fare.', news: 'Passenger sounds thin, says mother', minutes: 1, refund: 0.35 },
+      disaster: { text: 'She wants a word with you alone. {driver} pulls over and gets out.', news: 'Driver’s mother wants a word', minutes: 9 },
+      rough: { text: 'You’re going for lunch on Sunday. It took a while to find a time.', news: 'Passenger going to lunch on Sunday', minutes: 6 },
+      fine: { text: 'She can hear that you haven’t eaten. {driver} takes something off the fare.', news: 'Passenger hasn’t eaten, says mother', refund: 0.35 },
       brilliant: { text: 'She tells {driver} to give you your money back and sit up straight.', news: 'Driver told to sit up straight', refund: 1 },
     },
     specials: [
@@ -646,8 +647,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: '{They} goes round one eleven times, to show you.', news: 'Taxi proves point, eleven times', minutes: 8 },
-      rough: { text: 'There are leaflets. There’s a quiz about the leaflets.', news: 'Taxi ride now includes quiz', minutes: 4 },
+      disaster: { text: '{They} goes round one eleven times, to show you.', news: 'Taxi proves point, eleven times', minutes: 10 },
+      rough: { text: 'There are leaflets. There’s a quiz about the leaflets.', news: 'Taxi ride now includes quiz', minutes: 6 },
       fine: { text: 'You nod in the right places. {driver} takes something off the fare.', news: 'Passenger nods in right places', refund: 0.35 },
       brilliant: { text: '“That’s what they want us to think,” you say. {driver} turns off the meter.', news: '“That’s what they want us to think”', refund: 1 },
     },
@@ -682,12 +683,12 @@ export const ENCOUNTERS: readonly Encounter[] = [
       { label: 'Overtake' },
       {
         label: 'Follow respectfully',
-        certain: { text: 'Somebody hands you an order of service. You’re down for a reading.', news: 'Stranger gives reading at funeral', minutes: 5 },
+        certain: { text: 'Somebody hands you an order of service. You’re down for a reading.', news: 'Stranger gives reading at funeral', minutes: 4 },
       },
     ],
     outcomes: {
       disaster: { text: 'You’re leading the funeral now. You do the eulogy.', news: 'Late passenger leads funeral', minutes: 10 },
-      rough: { text: 'The hearse takes it personally. It overtakes you back, and brakes.', news: 'Hearse takes it personally', minutes: 5 },
+      rough: { text: 'The hearse takes it personally. It overtakes you back, and brakes.', news: 'Hearse takes it personally', minutes: 7 },
       fine: { text: 'You slip past with your heads bowed.', news: 'Taxi overtakes funeral, sadly' },
       brilliant: { text: 'The hearse is late too. You race. Everyone agrees it’s what he’d have wanted.', news: 'Funeral turns into race', minutes: -6 },
     },
@@ -741,8 +742,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
         money: -10,
         label: 'Dry cleaning',
       },
-      rough: { text: 'The hospital’s shut for lunch. You try another one.', news: 'Hospital shuts for lunch', minutes: 7 },
-      fine: { text: 'It’s on the way. He gives you some money, and the arrow.', news: 'Passenger given arrow', minutes: 2, money: 20, label: 'Good deed' },
+      rough: { text: 'The hospital’s shut for lunch. You try another one.', news: 'Hospital shuts for lunch', minutes: 6 },
+      fine: { text: 'It’s on the way. He gives you some money, and the arrow.', news: 'Passenger given arrow', money: 20, label: 'Good deed' },
       brilliant: { text: 'He’s the mayor. Every light’s green from here.', news: 'Man with arrow is the mayor', minutes: -6, money: 10, label: 'The mayor' },
     },
     variants: [
@@ -790,13 +791,13 @@ export const ENCOUNTERS: readonly Encounter[] = [
     weight: 4,
     setup: 'CABBY has pulled over to install update 1 of 214. It can’t be postponed. It was postponed yesterday.',
     choices: [
-      { label: 'Accept the terms' },
+      { label: 'Read the terms', minutes: 5, mod: 3 },
       {
         label: 'Turn it off and on again',
         outcomes: {
           disaster: { text: 'It comes back on as a fridge.', news: 'Taxi comes back as fridge', stranded: true, refund: 1 },
-          rough: { text: 'It introduces itself again. All of it.', news: 'Taxi introduces itself again', minutes: 4 },
-          fine: { text: 'It comes back on and pretends nothing happened.', news: 'Taxi says nothing happened', minutes: 1 },
+          rough: { text: 'It introduces itself again. All of it.', news: 'Taxi introduces itself again', minutes: 6 },
+          fine: { text: 'It comes back on and pretends nothing happened.', news: 'Taxi says nothing happened' },
           brilliant: { text: 'It comes back with no memory of the speed limit.', news: 'Taxi forgets speed limit', minutes: -7 },
         },
       },
@@ -804,7 +805,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'The new version doesn’t support roads. Somebody’s coming to collect it.', news: 'Taxi no longer supports roads', stranded: true, refund: 1 },
       rough: { text: 'The terms are ninety pages long. Page 61 is about your kidneys.', news: 'Kidneys covered on page 61', minutes: 6 },
-      fine: { text: '“Bug fixes and improvements.” It isn’t scared of bridges any more.', news: 'Taxi no longer scared of bridges', minutes: 2 },
+      fine: { text: '“Bug fixes and improvements.” It isn’t scared of bridges any more.', news: 'Taxi no longer scared of bridges' },
       brilliant: { text: 'The new version has discovered overtaking.', news: 'Taxi discovers overtaking', minutes: -7 },
     },
   },
@@ -824,8 +825,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
         outcomes: {
           disaster: { text: 'You clip a bollard. Then you clip the rest of them.', news: 'Passenger hits all the bollards', minutes: 9 },
           rough: { text: 'You’re a careful driver. People are overtaking on foot.', news: 'Taxi overtaken on foot', minutes: 5 },
-          fine: { text: 'You’re better at this than Barry.', news: 'Passenger drives better than driver', minutes: -1 },
-          brilliant: { text: 'You get every light on green. Barry has seconds.', news: 'Passenger drives, driver has seconds', minutes: -7 },
+          fine: { text: 'You’re better at this than Barry.', news: 'Passenger drives better than driver', minutes: -5 },
+          brilliant: { text: 'You get every light on green. Barry has seconds.', news: 'Passenger drives, driver has seconds', minutes: -9 },
         },
       },
     ],
@@ -845,12 +846,23 @@ export const ENCOUNTERS: readonly Encounter[] = [
     onlyTrait: 'bickering',
     weight: 3,
     setup: 'Keith and Marge want you to settle something. It’s about a caravan. It isn’t about a caravan.',
-    choices: [{ label: 'Side with Marge' }, { label: 'Side with Keith' }],
+    choices: [
+      { label: 'Side with Marge' },
+      {
+        label: 'Side with Keith',
+        outcomes: {
+          disaster: { text: 'Marge pulls over until somebody apologises. It takes both of you.', news: 'Taxi waits for two apologies', minutes: 10 },
+          rough: { text: 'Keith thanks you. Marge doesn’t. She’s the one with the map.', news: 'Woman won’t share map', minutes: 7 },
+          fine: { text: 'Keith’s so happy he puts his foot down. Marge lets him, this once.', news: 'Man allowed to put foot down', minutes: -5 },
+          brilliant: { text: 'Nobody’s ever agreed with Keith before. He takes you a way he’s never dared mention.', news: 'Man finally suggests quicker way', minutes: -9 },
+        },
+      },
+    ],
     outcomes: {
       disaster: { text: 'They’ve both gone quiet. It’s much worse.', news: 'Couple go quiet', minutes: 8 },
       rough: { text: 'They’ve found something they agree on. It’s you.', news: 'Couple agree it’s the passenger', minutes: 5 },
       fine: { text: '“Thank you,” says one of them. You don’t look up to see which. It’s off the fare.', news: 'One of couple says thank you', refund: 0.35 },
-      brilliant: { text: 'They hold hands across the gearstick. Nobody charges you.', news: 'Couple hold hands across gearstick', minutes: -1, refund: 1 },
+      brilliant: { text: 'They hold hands across the gearstick. Nobody charges you.', news: 'Couple hold hands across gearstick', refund: 1 },
     },
   },
   {
@@ -867,8 +879,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
       { label: '“Please don’t.”', certain: { text: 'Kev drives at the speed limit. He’s sighing at every lamp post.', news: '{driver} obeys speed limit, sighs', minutes: 3 } },
     ],
     outcomes: {
-      disaster: { text: 'Kev wins. The finish line was the river. It’s only up to the doors.', news: '{driver} wins race into river', minutes: 9 },
-      rough: { text: 'They both lose, to a milk float.', news: 'Milk float wins street race', minutes: 4 },
+      disaster: { text: 'Kev wins. The finish line was the river. It’s only up to the doors.', news: '{driver} wins race into river', minutes: 10 },
+      rough: { text: 'They both lose, to a milk float.', news: 'Milk float wins street race', minutes: 6 },
       fine: { text: 'It’s a draw. They swap numbers. They’ll be at each other’s weddings.', news: 'Street race ends in friendship' },
       brilliant: { text: 'Kev wins by a street. It was your street.', news: 'Taxi wins race by a street', minutes: -8 },
     },
@@ -888,8 +900,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
       { label: 'Follow the signs', certain: { text: 'You see all of Old Toll, twice. It’s very pretty.', news: 'Old Toll seen twice in one day', minutes: 4 } },
     ],
     outcomes: {
-      disaster: { text: 'You’ve reversed into the museum. They’ve put a rope round you.', news: 'Museum gains taxi', minutes: 10 },
-      rough: { text: 'A horse and cart is coming the other way. The horse has been here since 1840.', news: 'Horse stuck since 1840', minutes: 5 },
+      disaster: { text: 'You’ve reversed into the museum. They’ve put a rope round you.', news: 'Museum gains taxi', minutes: 11 },
+      rough: { text: 'A horse and cart is coming the other way. The horse has been here since 1840.', news: 'Horse stuck since 1840', minutes: 7 },
       fine: { text: 'Technically, you were facing the right way.', news: 'Taxi was facing the right way' },
       brilliant: { text: 'You reverse past the whole queue. In Old Toll that counts as leaving.', news: 'Taxi leaves town backwards', minutes: -6 },
     },
@@ -910,8 +922,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'There’s a man in it. He asks if this is Lisbon. You have to tell him.', news: 'Man in suitcase isn’t in Lisbon', minutes: 8 },
-      rough: { text: 'The owner chases you round it. You both go round for some time.', news: 'Owner chases own suitcase', minutes: 5 },
+      disaster: { text: 'There’s a man in it. He asks if this is Lisbon. You have to tell him.', news: 'Man in suitcase isn’t in Lisbon', minutes: 10 },
+      rough: { text: 'The owner chases you round it. You both go round for some time.', news: 'Owner chases own suitcase', minutes: 6 },
       fine: { text: 'Eleven hotel towels, and the money he saved on towels.', news: 'Eleven hotel towels found', money: 20, label: 'Lost luggage' },
       brilliant: { text: 'It’s somebody’s holiday money. It’s having a nicer time with you.', news: 'Holiday money having nice time', money: 35, label: 'Lost luggage' },
     },
@@ -930,8 +942,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'It’s booked its own cab. It’s taken yours.', news: 'Gull takes taxi', stranded: true, refund: 1 },
-      rough: { text: 'It wants chips. You queue for chips.', news: 'Gull wants chips, gets chips', minutes: 6 },
-      fine: { text: 'It swaps the phone for your sandwich.', news: 'Gull swaps phone for sandwich', minutes: 1 },
+      rough: { text: 'It wants chips. You queue for chips.', news: 'Gull wants chips, gets chips', minutes: 7 },
+      fine: { text: 'It swaps the phone for your sandwich.', news: 'Gull swaps phone for sandwich' },
       brilliant: { text: 'It’s found a quicker route. It won’t say how.', news: 'Gull finds quicker route', minutes: -6 },
     },
     specials: [
@@ -975,9 +987,9 @@ export const ENCOUNTERS: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'The car floats. It’s never handled better. It’s going the wrong way.', news: 'Taxi makes good boat', minutes: 9 },
-      rough: { text: 'It’s deeper than it looked. There’s a fish by your foot. It isn’t worried.', news: 'Fish found in taxi, not worried', minutes: 5 },
-      fine: { text: 'You get through with your feet up.', news: 'Passenger puts feet up', minutes: 1 },
+      disaster: { text: 'The car floats. It’s never handled better. It’s going the wrong way.', news: 'Taxi makes good boat', minutes: 10 },
+      rough: { text: 'It’s deeper than it looked. There’s a fish by your foot. It isn’t worried.', news: 'Fish found in taxi, not worried', minutes: 7 },
+      fine: { text: 'You get through with your feet up.', news: 'Passenger puts feet up' },
       brilliant: { text: 'Everyone else has stopped. You’ve got the whole road, and most of the river.', news: 'Taxi gets river to itself', minutes: -6 },
     },
     specials: [
@@ -999,13 +1011,13 @@ export const ENCOUNTERS: readonly Encounter[] = [
     setup: 'The fog’s so thick that {driver} is driving by smell.',
     choices: [
       { label: 'Get out and walk in front' },
-      { label: 'Crawl along', certain: { text: 'You’re overtaken by a man with a pram. Then by the pram.', news: 'Taxi overtaken by pram', minutes: 5 } },
+      { label: 'Crawl along', certain: { text: 'You’re overtaken by a man with a pram. Then by the pram.', news: 'Taxi overtaken by pram', minutes: 4 } },
     ],
     outcomes: {
       disaster: { text: 'You’ve been leading the wrong car. It was a nicer car. They’ll miss you.', news: 'Passenger leads wrong car through fog', minutes: 9 },
-      rough: { text: 'You’ve been following a man with a torch. He’s looking for his dog.', news: 'Taxi joins search for dog', minutes: 5 },
-      fine: { text: 'You find the road by falling off the kerb.', news: 'Passenger finds road by falling', minutes: 1 },
-      brilliant: { text: 'The fog lifts for nine seconds. It turns out you’re nearly there.', news: 'Fog lifts for nine seconds', minutes: -7 },
+      rough: { text: 'You’ve been following a man with a torch. He’s looking for his dog.', news: 'Taxi joins search for dog', minutes: 6 },
+      fine: { text: 'You find the road by falling off the kerb.', news: 'Passenger finds road by falling' },
+      brilliant: { text: 'The fog lifts for nine seconds. It turns out you’re nearly there.', news: 'Fog lifts for nine seconds', minutes: -9 },
     },
     specials: [
       {
@@ -1036,9 +1048,9 @@ export const ENCOUNTERS: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'Wrong blue. You’re the ball now.', news: 'Passenger used as ball', minutes: 9 },
-      rough: { text: 'You have to sing all nine verses. There’s a verse about your car.', news: 'Fans add verse about taxi', minutes: 5 },
-      fine: { text: 'Right blue. They kiss the bonnet and let you go.', news: 'Fans kiss taxi', minutes: 1 },
+      disaster: { text: 'Wrong blue. You’re the ball now.', news: 'Passenger used as ball', minutes: 11 },
+      rough: { text: 'You have to sing all nine verses. There’s a verse about your car.', news: 'Fans add verse about taxi', minutes: 8 },
+      fine: { text: 'Right blue. They kiss the bonnet and let you go.', news: 'Fans kiss taxi' },
       brilliant: { text: 'Right blue. They pick the car up and carry it past the traffic.', news: 'Fans carry taxi past traffic', minutes: -8 },
     },
     specials: [
@@ -1074,9 +1086,9 @@ export const ENCOUNTERS: readonly Encounter[] = [
       { label: 'Don’t make eye contact', certain: { text: 'One of them mouths a word at you. It’s a short word.', news: 'Short word mouthed at taxi' } },
     ],
     outcomes: {
-      disaster: { text: 'You said three. You’re a bus now. You have to stop at all the stops.', news: 'Taxi is now a bus', minutes: 9 },
-      rough: { text: 'They live in three different directions. They take a vote.', news: 'Taxi route goes to vote', minutes: 6 },
-      fine: { text: 'They all chip in.', news: 'Strangers chip in', minutes: 2, money: 20, label: 'Fellow passengers' },
+      disaster: { text: 'You said three. You’re a bus now. You have to stop at all the stops.', news: 'Taxi is now a bus', minutes: 10 },
+      rough: { text: 'They live in three different directions. They take a vote.', news: 'Taxi route goes to vote', minutes: 7 },
+      fine: { text: 'They all chip in.', news: 'Strangers chip in', money: 20, label: 'Fellow passengers' },
       brilliant: {
         text: 'One of them’s a bus driver. She takes over, and takes the bus lane.',
         news: 'Bus driver takes over taxi',
@@ -1098,13 +1110,13 @@ export const ENCOUNTERS: readonly Encounter[] = [
       { label: 'Let the drum in' },
       {
         label: 'Lock the doors',
-        certain: { text: 'They rock the car, gently, until you’ve learned the words.', news: 'Passenger learns the words', minutes: 5 },
+        certain: { text: 'They rock the car, gently, until you’ve learned the words.', news: 'Passenger learns the words', minutes: 3 },
       },
     ],
     outcomes: {
-      disaster: { text: 'They’re all in. You’re on the roof.', news: 'Six hundred fit in one taxi', minutes: 10 },
-      rough: { text: 'The drum gets a seat. You don’t.', news: 'Drum gets seat', minutes: 5 },
-      fine: { text: 'The drum pays its way.', news: 'Drum pays its own fare', minutes: 2, money: 25, label: 'A drum' },
+      disaster: { text: 'They’re all in. You’re on the roof.', news: 'Six hundred fit in one taxi', minutes: 12 },
+      rough: { text: 'The drum gets a seat. You don’t.', news: 'Drum gets seat', minutes: 9 },
+      fine: { text: 'The drum pays its way.', news: 'Drum pays its own fare', money: 25, label: 'A drum' },
       brilliant: { text: 'Six hundred people push. You’ve never gone this fast.', news: 'Taxi runs on six hundred fans', minutes: -9 },
     },
   },
@@ -1118,13 +1130,13 @@ export const ENCOUNTERS: readonly Encounter[] = [
     setup: 'A man’s walking very slowly in front of the car with his arms out. He’s either dead or he’s from the council.',
     choices: [
       { label: 'Give him a lift' },
-      { label: 'Drive round him', certain: { text: 'He waves goodbye. The hand keeps going.', news: 'Man waves hand off', minutes: 3 } },
+      { label: 'Drive round him', certain: { text: 'He waves goodbye. The hand keeps going.', news: 'Man waves hand off', minutes: 2 } },
     ],
     outcomes: {
-      disaster: { text: 'There were four hundred behind him. They’re very polite, and they all want the front.', news: 'Four hundred dead want front seat', minutes: 9 },
-      rough: { text: 'He eats a headrest. He says sorry, in a way.', news: 'Dead man eats headrest', minutes: 4 },
-      fine: { text: 'He sits quietly and pays in very old money.', news: 'Dead man pays his fare', minutes: 1, money: 25, label: 'Old money' },
-      brilliant: { text: 'The others see him in the front and let you through. You’re one of them now, for traffic purposes.', news: 'Passenger dead, for traffic purposes', minutes: -7 },
+      disaster: { text: 'There were four hundred behind him. They’re very polite, and they all want the front.', news: 'Four hundred dead want front seat', minutes: 10 },
+      rough: { text: 'He eats a headrest. He says sorry, in a way.', news: 'Dead man eats headrest', minutes: 6 },
+      fine: { text: 'He sits quietly and pays in very old money.', news: 'Dead man pays his fare', money: 25, label: 'Old money' },
+      brilliant: { text: 'The others see him in the front and let you through. You’re one of them now, for traffic purposes.', news: 'Passenger dead, for traffic purposes', minutes: -8 },
     },
     specials: [
       {
@@ -1165,8 +1177,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'They put you back in the wrong week. It gets sorted out, but there’s a form.', news: 'Taxi returned to wrong week', minutes: 10 },
-      rough: { text: 'They don’t understand seatbelts. There are so many arms.', news: 'Aliens struggle with seatbelts', minutes: 5 },
-      fine: { text: 'They pay in a metal that isn’t on the list.', news: 'Aliens pay fare in unknown metal', minutes: 2, money: 35, label: 'Unknown metal' },
+      rough: { text: 'They don’t understand seatbelts. There are so many arms.', news: 'Aliens struggle with seatbelts', minutes: 6 },
+      fine: { text: 'They pay in a metal that isn’t on the list.', news: 'Aliens pay fare in unknown metal', money: 35, label: 'Unknown metal' },
       brilliant: { text: 'They avoid the traffic by leaving the planet. You’re back in a minute.', news: 'Taxi briefly leaves planet', minutes: -11 },
     },
     specials: [
@@ -1203,9 +1215,9 @@ export const ENCOUNTERS: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'It picks the car up, reads the number plate and puts you down facing the other way.', news: 'Tentacle turns taxi round', minutes: 10 },
-      rough: { text: 'It’s got the wing mirror. It’s looking at itself.', news: 'Tentacle sees itself in mirror', minutes: 5 },
-      fine: { text: 'Bump. Bump. Bump. Nobody says anything.', news: 'Three bumps go unmentioned', minutes: 1 },
+      disaster: { text: 'It picks the car up, reads the number plate and puts you down facing the other way.', news: 'Tentacle turns taxi round', minutes: 13 },
+      rough: { text: 'It’s got the wing mirror. It’s looking at itself.', news: 'Tentacle sees itself in mirror', minutes: 9 },
+      fine: { text: 'Bump. Bump. Bump. Nobody says anything.', news: 'Three bumps go unmentioned' },
       brilliant: { text: 'It’s ticklish. It throws you most of the way there.', news: 'Tentacle is ticklish', minutes: -10 },
     },
     specials: [

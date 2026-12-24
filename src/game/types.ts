@@ -77,6 +77,18 @@ export interface Condition {
   mods?: Partial<Record<Tag, number>>;
   /** Added to every roll a driver with this trait makes in it. */
   traitMods?: Partial<Record<TraitId, number>>;
+  /**
+   * The two buttons, for a local one it can be worth going round. It needs an encounter of its own to be
+   * waiting for whoever goes through. Without these the app takes the better way and doesn't ask.
+   */
+  ways?: { through: Road; round: Road };
+}
+
+/** One of two ways to go, as it says on the button. */
+export interface Road {
+  label: string;
+  /** What's good or bad about it. The time's already there, so this is about everything else. */
+  text: string;
 }
 
 export interface ActiveCondition {
@@ -792,9 +804,13 @@ export interface Journey {
   from: NodeId;
   to: NodeId;
   fromName: string;
-  /** The direct way, then a detour when there's something worth going round. */
+  /** Usually there's one. When there's a choice, it's through `event` first and round it second. */
   ways: Way[];
   way: number;
+  /** What's in the way, when there's a real choice about it. */
+  event?: ConditionId;
+  /** What the app's gone round without asking, because it's quicker and nobody would say no. */
+  avoided?: ConditionId;
   /** Minutes since midnight. */
   startsAt: number;
   deadline: number;
@@ -1056,8 +1072,8 @@ export interface Run {
 }
 
 export type Action =
-  | { type: 'way'; way: number }
-  | { type: 'start' }
+  /** Which way, when there are two. */
+  | { type: 'start'; way?: number }
   | { type: 'select'; key: number }
   | { type: 'bid'; amount: number }
   | { type: 'offer' }

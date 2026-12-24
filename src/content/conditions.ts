@@ -59,6 +59,10 @@ const list: Condition[] = [
     traffic: 1.5,
     weights: { crowd: 3 },
     mods: { crowd: 1 },
+    ways: {
+      through: { label: 'Go through the parade', text: 'The crowd may stop you, or carry you.' },
+      round: { label: 'Take the detour', text: 'No crowd, and less to go wrong.' },
+    },
   },
   {
     id: 'derby',
