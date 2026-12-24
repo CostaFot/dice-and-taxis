@@ -28,7 +28,7 @@ import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other and to the player, the photo, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every choice, every driver, everything they can turn into, the cards that explain it, their dossier and everything they say about each other and to the player, the photo, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -65,7 +65,9 @@ function look(): string[] {
     if (!scrolls && box.bottom > phone.bottom + 1) say('off the bottom', element);
     if (element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0 && getComputedStyle(element).overflowX === 'hidden') say('cut short', element);
     if (element.matches('.row-line, .gauge, .move, .choice') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
-    if (element.matches('button:not(.pill-home, .link)') && !scrolls && box.height < 43.5) say('too small to press', element);
+    // A badge can't be any taller without covering something else.
+    const least = element.matches('.badge-trait') ? 26 : 43.5;
+    if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait')) && box.height < least) say('too small to press', element);
   }
   for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
   // The paper hides whatever's off the bottom of it, and the photo gives way before that. It might still
@@ -119,9 +121,12 @@ async function start(page: Page, save: Save, run?: Run): Promise<void> {
   await page.go(HOME);
 }
 
+/** Every gauge there is, for somebody who's been told about them all. Otherwise they'd open while something else was being looked at. */
+const TOLD = Object.values(POWERS).flatMap(({ meter }) => meter?.id ?? []);
+
 /** The same, for somebody who's had this many days already. */
 async function open(page: Page, run: Run, days = 1, rest: Partial<Save> = {}): Promise<void> {
-  await start(page, { ...newSave(), days, ...rest }, run);
+  await start(page, { ...newSave(), days, explained: TOLD, ...rest }, run);
   await page.ask(`document.querySelector('.where-to').click()`);
   await sleep(80);
 }
@@ -173,7 +178,7 @@ async function cast(page: Page): Promise<void> {
           await crowd(known, null);
           // The panel's the same however long the list is.
           if (slots === 3) for (const [i, d] of people.entries()) {
-            await page.ask(`document.querySelectorAll('.row')[${i}].click()`);
+            await page.ask(`document.querySelectorAll('.row-pick')[${i}].click()`);
             await sleep(20);
             for (const problem of await page.ask<string[]>(`(${look.toString()})()`)) if (!/runs into|too tall/.test(problem)) report(problem, `${where}, ${d.id}`);
             if (Math.abs((await page.ask<number>(SHEET_TOP)) - still) > 0.5) report(`moves when you tap: ${d.name}`, where);
@@ -282,7 +287,7 @@ async function powers(page: Page): Promise<void> {
       // Everything there is to know about it opens over the top.
       if (!(await page.ask<boolean>(`(() => { const gauge = document.querySelector('.gauge'); gauge?.click(); return gauge !== null; })()`))) continue;
       await sleep(30);
-      const spills = await page.ask<boolean | null>(`(() => { const card = document.querySelector(':popover-open .gauge-card'); return card && card.scrollHeight > card.clientHeight + 1; })()`);
+      const spills = await page.ask<boolean | null>(`(() => { const card = document.querySelector(':popover-open .rules-card'); return card && card.scrollHeight > card.clientHeight + 1; })()`);
       if (spills === null) report('nothing opens from the gauge', where);
       else if (spills) report('has to scroll the card about the gauge', where);
     }
@@ -291,6 +296,110 @@ async function powers(page: Page): Promise<void> {
       await check(page, `${width}×${height}, ${name}`);
     }
   }
+}
+
+const CARD = `document.querySelector(':popover-open')`;
+const isOpen = (page: Page) => page.ask<boolean>(`${CARD} !== null`);
+/** The middle of something, for a finger. */
+const middle = (page: Page, selector: string) =>
+  page.ask<[number, number]>(`(() => { const { x, y, width, height } = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [x + width / 2, y + height / 2]; })()`);
+
+/**
+ * The cards that explain things. Everybody's badges, and whether what's on them fits. Then the clock, which has to
+ * stop for a card however it's opened and start again however it's closed, and a gauge, which opens its own once.
+ */
+async function cards(page: Page): Promise<void> {
+  const day = newRun();
+  perform(day, { type: 'start' });
+  until(day, () => day.market.slots.every(Boolean));
+  const [offer] = day.market.slots;
+  if (!offer) throw new Error('Nobody about');
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const known of [false, true]) {
+      const run = structuredClone(day);
+      run.known = known ? DRIVERS.map(({ id }) => id) : [];
+      run.market.wave = 99;
+      run.market.slots = DRIVERS.map((d, i) => ({ ...offer, key: 1000 + i, driver: d.id, left: 600, stay: 600 }));
+      await open(page, run);
+      const spills = await page.ask<string[]>(`[...document.querySelectorAll('.badge-trait')].flatMap((badge) => {
+        badge.click();
+        const card = document.querySelector(':popover-open .rules-card');
+        const wrong = !card ? 'nothing opens from it' : card.scrollHeight > card.clientHeight + 1 ? 'has to scroll its card' : card.scrollWidth > card.clientWidth + 1 ? 'wider than its card' : null;
+        card?.parentElement.hidePopover();
+        return wrong ? [badge.closest('.row').querySelector('.row-name').textContent + ', ' + badge.textContent + ': ' + wrong] : [];
+      })`);
+      for (const spill of spills) report(spill, `${width}×${height}${known ? ', known' : ''}`);
+      if (await page.ask<boolean>(`document.querySelector('.row.picked') !== null`)) report('a badge picks the driver it’s on', `${width}×${height}`);
+    }
+  }
+
+  await page.size(390, 844);
+  const clock = `document.querySelector('.pill-clock').textContent + document.querySelector('.countdown-track + circle')?.getAttribute('stroke-dashoffset')`;
+  /** Whether anything changes in a second and a half. A driver's patience runs out a good deal quicker than the day. */
+  const ticks = async () => {
+    const was = await page.ask<string>(clock);
+    await sleep(1500);
+    return (await page.ask<string>(clock)) !== was;
+  };
+  await open(page, day);
+  await sleep(500);
+  if (!(await ticks())) report('the clock isn’t going', 'before any card');
+  // The last one, which isn't underneath its own card.
+  const badge = await middle(page, '.row-slot:last-child .badge-trait');
+  const close: Record<string, () => Promise<unknown>> = {
+    'its button': async () => page.tap(...(await middle(page, ':popover-open footer .button'))),
+    'a tap on somebody else': async () => page.tap(...(await middle(page, '.row-slot:last-child .price'))),
+    'a tap on its badge': () => page.tap(...badge),
+    'the back button': () => page.escape(),
+    'turning the page into something else': () => page.ask(`${CARD}.remove()`),
+  };
+  for (const [how, shut] of Object.entries(close)) {
+    await page.tap(...badge);
+    await sleep(300);
+    if (!(await isOpen(page))) report('a tap on a badge doesn’t open its card', how);
+    if (await ticks()) report('the clock goes on behind a card', how);
+    await shut();
+    await sleep(200);
+    if (await isOpen(page)) report(`the card won’t close`, `${how}, on ${await page.ask<string>(`document.elementFromPoint(${badge}).className`)}`);
+    if (await page.ask<boolean>(`document.querySelector('.row.picked') !== null`)) report('closing a card presses what’s behind it', how);
+    if (!(await ticks())) report('the clock never starts again', how);
+  }
+
+  // Everybody with a gauge, for somebody who's never seen one, and then again for somebody who has.
+  for (const [id, { meter }] of Object.entries(POWERS) as [DriverId, NonNullable<(typeof POWERS)[DriverId]>][]) {
+    if (!meter) continue;
+    const run = called(id);
+    await open(page, run, 1, { explained: TOLD.filter((each) => each !== meter.id) });
+    await sleep(1000);
+    if ((await page.ask<string | undefined>(`${CARD}?.id`)) !== 'about-gauge') {
+      report('doesn’t explain itself the first time', id);
+      continue;
+    }
+    if ((await page.ask<number>(`document.querySelectorAll(':popover-open').length`)) !== 1) report('more than one card at once', id);
+    const itself = await page.ask<string>(`${CARD}.textContent`);
+    await page.tap(...(await middle(page, ':popover-open footer .button')));
+    await sleep(1200);
+    if (await isOpen(page)) report('explains itself twice', id);
+    await page.ask(`document.querySelector('.gauge').click()`);
+    if ((await page.ask<string>(`${CARD}.textContent`)) !== itself) report('says something else when it’s asked', id);
+  }
+
+  // On its side, nothing opens until it's the right way up, and a card that was open still is.
+  await open(page, called('grit'), 1, { explained: [] });
+  await page.size(844, 390);
+  await sleep(1200);
+  if (await isOpen(page)) report('opens a card on a phone that’s on its side', 'grit');
+  await page.size(390, 844);
+  await sleep(1200);
+  if (!(await isOpen(page))) report('never opens the card once it’s been turned back', 'grit');
+  await page.size(844, 390);
+  await sleep(200);
+  if (await page.ask<boolean>(`(() => { const seen = ${CARD}; return seen !== null && getComputedStyle(seen).visibility !== 'hidden'; })()`)) report('a card on top of being asked to turn it round', 'grit');
+  await page.size(390, 844);
+  await sleep(200);
+  if (!(await isOpen(page))) report('turning it round and back loses the card', 'grit');
+  if (await ticks()) report('the clock goes on behind a card', 'after being on its side');
 }
 
 /** The end of a ride with somebody who could be paid to wait: before, after, and when there isn't the money. */
@@ -745,7 +854,10 @@ async function play(page: Page, days: number): Promise<void> {
     }
     // Somebody's dossier is on top of whatever that was, and nothing happens until it's shut.
     if (await press(page, '.dossier-shut')) await sleep(40);
+    // A card's in front of everything as well, and the clock's waiting for it.
+    else if (await press(page, ':popover-open [popovertargetaction="hide"]')) await sleep(40);
     else if (Math.random() < 0.04) await press(page, '.opens');
+    else if (Math.random() < 0.04) await press(page, '.badge-trait, .gauge');
     else if (screen === 'home') await press(page, '.where-to');
     else if (screen === 'where') await press(page, '.where-city');
     else if (screen === 'photo') await press(page, Math.random() < 0.8 ? '.photo-tabs button, .photo-options button, .photo-top button:last-child' : '.actions .button');
@@ -754,7 +866,7 @@ async function play(page: Page, days: number): Promise<void> {
     // The middle of it is a light show, which a tap anywhere skips.
     else if (screen.startsWith('boot')) await press(page, '.boot-skip, .actions .button');
     else if (screen === 'brief') await press(page, '.actions .button, .choice');
-    else if (screen === 'booking') await press(page, Math.random() < 0.5 ? '.row:not(.row-empty)' : Math.random() < 0.85 ? '.button-offer' : '.ability');
+    else if (screen === 'booking') await press(page, Math.random() < 0.5 ? '.row-pick' : Math.random() < 0.85 ? '.button-offer' : '.ability');
     // Somebody who wants to know something before they'll set off.
     else if (screen === 'pickup') await press(page, '.choice');
     else if (screen === 'ride') await press(page, Math.random() < 0.02 ? '.move' : '.nothing');
@@ -772,7 +884,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, choices, cast, powers, dossiers, papers, editions, gossip, chat, photo, home, where, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, choices, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, where, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

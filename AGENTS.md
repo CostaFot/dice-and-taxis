@@ -181,6 +181,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
+  `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
+  from the numbers, so it can't be wrong about them. `cards.ts` stops the clock for anything with `popover` on it
+  and makes sure that a tap to close one doesn't press what's behind.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
@@ -243,10 +246,12 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   isn't in there needs a rule in `ride.ts` or `booking.ts` and a test in `effects.test.ts`, but look
   twice first. Anything that costs the player goes on a trait they can see, not on a hidden one. If it's
   sure to change when you'd arrive or what you'd have then, `outlook.ts` has to know, or the offer panel
-  guesses wrong.
+  guesses wrong. Its card says what the blurb leaves out by itself, and a new kind of `Effects` won't compile
+  until `SAYS` (`explain.ts`) knows how to put it. `rules` is only for something that isn't a number.
 - **A driver who changes, makes deals or needs feeding:** an entry in `POWERS` (`powers.ts`), with a
   meter, some moves, or both. What they turn into is a `Form` and what the player can ask for is a
   `Move`, and those are made of `Effects` too. The buttons work out what a move costs from its numbers.
+  A meter needs an id in `MeterId`, because its card opens by itself once and a save remembers which have.
   A debt goes in `OWING`, and follows the player from cab to cab until it's paid. Their portrait gets `forms`,
   so somebody who turns into something can look like it. Every form and move has a sound in `changes.ts`.
   A form that `shakes` the screen should be one that costs something to get to.

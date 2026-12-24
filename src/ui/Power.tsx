@@ -1,14 +1,19 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
+import { driver } from '../content/drivers.ts';
 import { FORMS, OWING, POWERS } from '../content/powers.ts';
-import { afterwards, formsOf, gaugeOf, movesNow, type Offered, stateOf } from '../game/powers.ts';
+import { afterwards, formsOf, gaugeOf, movesNow, type Offered, owingSays, stateOf } from '../game/powers.ts';
 import type { Range } from '../game/stakes.ts';
-import type { Debt, Form, Meter, Ride, Run } from '../game/types.ts';
+import type { Debt, Driver, Form, FormId, Meter, Owing, Ride, Run } from '../game/types.ts';
+import { Card } from './Card.tsx';
+import { useReading } from './cards.ts';
 import { Opens } from './Dossier.tsx';
+import { formSays, meterSays, owedSays, owedTable } from './explain.ts';
 import { money, signed } from './format.ts';
+import { useSideways } from './hooks.ts';
 import { Change } from './parts.tsx';
-import { game } from './store.ts';
+import { game, useStore } from './store.ts';
 
 /**
  * Drivers with more to them: a gauge for whatever they've got too much or too little of, buttons for what you
@@ -120,51 +125,127 @@ export function MoveRow({ run, ride }: { run: Run; ride: Ride }) {
 
 const CARD = 'about-gauge';
 
-/** What moves the meter, going by the rules. */
-function rulesOf({ adds = {} }: Meter): string {
-  const { good = 0, brilliant = 0, bad = 0, disaster = 0, stop = 0 } = adds;
-  const says = [
-    stop && `${signed(stop)} at every stop`,
-    good && `${signed(good)} when a roll goes well`,
-    brilliant && `${signed(good + brilliant)} when it goes brilliantly`,
-    bad && `${signed(bad)}${stop ? ' more' : ''} when it goes badly`,
-    disaster && `${signed(bad + disaster)}${stop ? ' more' : ''} for a disaster`,
-  ].filter(Boolean);
-  return says.length > 0 ? `${says.join(', ')}.` : '';
+/** What each of these comes to, for somebody who counts in favours. */
+function Owed({ owing, driver, count }: { owing: Owing; driver: Driver; count: number }) {
+  return (
+    <>
+      <table className="owed">
+        <thead>
+          <tr>
+            <th rowSpan={2}>Owed</th>
+            <th rowSpan={2}>To pay</th>
+            <th colSpan={2}>Off every roll</th>
+          </tr>
+          <tr>
+            <th>in {driver.pronouns.their} cab</th>
+            <th>in any other</th>
+          </tr>
+        </thead>
+        <tbody>
+          {owedTable(owing).map((row) => (
+            <tr key={row.count} className={row.count === count ? 'owed-now' : undefined}>
+              <th scope="row">{row.count}</th>
+              <td>{money(row.pay)}</td>
+              <td>{signed(-row.theirs)}</td>
+              <td>{signed(-row.others)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {owedSays(owing, driver).map((text) => (
+        <p key={text}>{text}</p>
+      ))}
+    </>
+  );
 }
 
-/** All there is to know about a meter: what they turn into and when, and what moves it. */
-function Card({ run, ride, meter, children }: { run: Run; ride: Ride; meter: Meter; children?: ReactNode }) {
-  const after = afterwards(run, ride);
-  const gauge = gaugeOf(run, after) ?? 0;
-  const state = stateOf(run, after);
-  const rules = rulesOf(meter);
+interface MeterRulesProps {
+  run: Run;
+  driver: Driver;
+  meter: Meter;
+  /** Where it is, for somebody who's in the car with it. */
+  gauge?: number;
+  /** What it's made of them. Some moves take over from it while they last. */
+  state?: FormId;
+  /** What you can do about it is on the same card already. */
+  offered?: boolean;
+  /** With its name on, for a card that's about something else. */
+  named?: boolean;
+}
+
+/** All there is to know about a meter: what they turn into and when, and what moves it. It's the same wherever it's asked. */
+export function MeterRules({ run, driver, meter, gauge, state, offered, named }: MeterRulesProps) {
+  const owing = meter.owed ? OWING[driver.id] : undefined;
   return (
-    <div id={CARD} className="about" popover="auto">
-      <article className="gauge-card">
-        <h3>
-          {meter.name}
-          <small>
-            {gauge} of {meter.most}
-          </small>
-        </h3>
-        <div className="meter">
-          <Pegs meter={meter} gauge={gauge} />
-        </div>
-        {children && <div className="choices">{children}</div>}
+    <section className="meter-rules">
+      {named && <h4>{meter.name}</h4>}
+      {meter.about && <p>{meter.about}</p>}
+      {owing ? (
+        <Owed owing={owing} driver={driver} count={gauge ?? 0} />
+      ) : (
         <ol className="rungs">
           {meter.forms.map(({ from, form }) => (
-            <li key={form} className={state?.id === form ? 'rung rung-on' : 'rung'}>
+            <li key={form} className={state === form ? 'rung rung-on' : 'rung'}>
               <b>{from}</b>
               <span>
-                <strong>{FORMS[form].name}.</strong> {FORMS[form].does}
+                <strong>{FORMS[form].name}.</strong> {formSays(form)}
               </span>
             </li>
           ))}
         </ol>
-        {rules && <p className="small">{rules}</p>}
-      </article>
-    </div>
+      )}
+      {meterSays(run, driver, meter, offered).map((text) => (
+        <p key={text} className="small">
+          {text}
+        </p>
+      ))}
+    </section>
+  );
+}
+
+/** Seconds on the screen before a card opens by itself, so they've seen what it's about. */
+const NOTICE = 0.7;
+
+interface GaugeCardProps {
+  run: Run;
+  ride: Ride;
+  meter: Meter;
+  /** Opens by itself for anybody who's never read it. */
+  first: boolean;
+  children?: ReactNode;
+}
+
+function GaugeCard({ run, ride, meter, first, children }: GaugeCardProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { save, dossier } = useStore();
+  const [onItsSide, elsewhere] = [useSideways(), useReading()];
+  const due = first && !save.explained.includes(meter.id) && dossier === null && !onItsSide && !elsewhere;
+  useEffect(() => {
+    if (!due) return;
+    const wait = setTimeout(() => {
+      ref.current?.showPopover();
+      ref.current?.focus({ preventScroll: true });
+    }, NOTICE * 1000);
+    return () => clearTimeout(wait);
+  }, [due]);
+
+  const after = afterwards(run, ride);
+  const gauge = gaugeOf(run, after) ?? 0;
+  return (
+    <Card
+      ref={ref}
+      id={CARD}
+      name={meter.name}
+      aside={`${gauge} of ${meter.most}`}
+      // Not until it's closed. If the phone rings before that, they haven't read it.
+      onBeforeToggle={({ newState }) => newState === 'closed' && game.explain(meter.id)}
+    >
+      <div className="meter">
+        <Pegs meter={meter} gauge={gauge} />
+      </div>
+      {children && <div className="choices">{children}</div>}
+      <MeterRules run={run} driver={driver(ride.driver)} meter={meter} gauge={gauge} state={stateOf(run, after)?.id} offered={children !== undefined} />
+    </Card>
   );
 }
 
@@ -209,6 +290,7 @@ export function Gauge({ run, ride, small }: GaugeProps) {
   const moves = small ? movesNow(run) : [];
   const setup = run.encounter?.stage === 'setup';
   const worst = worstOf(meter);
+  const owing = meter.owed ? OWING[ride.driver] : undefined;
   // What they've been told to be comes first, and how they are after it, unless that's nothing to speak of.
   const names = [...others, ...(state && (others.length === 0 || matters(state)) ? [state] : [])].map(({ name }) => name);
   return (
@@ -243,7 +325,7 @@ export function Gauge({ run, ride, small }: GaugeProps) {
                 (form !== state || others.length === 0 || matters(form)) && (
                   <span key={form.id}>
                     {names.length > 1 && <strong>{form.name}. </strong>}
-                    {form.does}
+                    {owing && gauge > 0 ? owingSays(owing, gauge) : form.does}
                   </span>
                 ),
             )}
@@ -251,9 +333,9 @@ export function Gauge({ run, ride, small }: GaugeProps) {
           </span>
         )}
       </button>
-      <Card run={run} ride={ride} meter={meter}>
-        {setup && moves.length > 0 && <MoveChoices run={run} ride={ride} />}
-      </Card>
+      <GaugeCard run={run} ride={ride} meter={meter} first={!small}>
+        {setup && moves.length > 0 ? <MoveChoices run={run} ride={ride} /> : undefined}
+      </GaugeCard>
     </>
   );
 }
@@ -274,7 +356,7 @@ function DebtCard({ run, debt: { to, amount, count }, pays }: { run: Run; debt: 
           {count > 1 && ` ×${count}`}
           {!pays && <small>{money(amount)} owed</small>}
         </h3>
-        <p>{owing.does.replace('{n}', `${count}`)}</p>
+        <p>{owingSays(owing, count)}</p>
       </div>
       {pays ? (
         <button type="button" className="button button-pay" aria-disabled={amount > run.money} onClick={() => game.act({ type: 'repay', to })}>

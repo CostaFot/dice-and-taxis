@@ -508,7 +508,7 @@ export const CAST_TRAITS: readonly Trait[] = [
 
   /* Grit */
   { id: 'berserker', name: 'Livid', blurb: 'Every stop makes him angrier, and bad ones twice as much. Angrier is better.' },
-  { id: 'collateralDamage', name: 'Collateral damage', short: 'Collateral', blurb: 'Livid, he breaks things. You pay.' },
+  { id: 'collateralDamage', name: 'Collateral damage', short: 'Collateral', blurb: 'Livid, he breaks things. You pay.', rules: 'It’s ƒ10 for every good roll from 2 Rage, and ƒ20 from 4.' },
   {
     id: 'ironWill',
     name: 'Iron will',
@@ -528,13 +528,13 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'contractualObligation',
     name: 'Contractual obligation',
     short: 'Obligation',
-    blurb: 'A wish is ƒ20, and more if you already owe her. Until it’s paid, 1 off every roll in any cab.',
+    blurb: 'Wishes are ƒ20, then ƒ30, then ƒ40. Each takes 1 off every roll, in any cab, until it’s paid.',
   },
   { id: 'dreadAccumulation', name: 'Dread accumulation', blurb: 'The more you owe, the worse it gets.' },
 
   /* Hexa */
   { id: 'temptingOffer', name: 'Tempting offer', blurb: 'Sells better dice, safer dice or another go.' },
-  { id: 'tinyPrint', name: 'Tiny print', blurb: 'It’s all in there. Some of it’s due on arrival.' },
+  { id: 'tinyPrint', name: 'Tiny print', blurb: 'It’s all in there. Some of it’s due on arrival.', rules: 'The button says how much before you press it.' },
   {
     id: 'cuteDistraction',
     name: 'Cute distraction',
