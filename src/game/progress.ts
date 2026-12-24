@@ -1,7 +1,7 @@
 import { ABILITIES } from '../content/abilities.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { shuffled } from './rng.ts';
-import { levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
+import { JOURNEYS, levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
 import type { AbilityId, CityId, DriverId, Loadout, Perk, PerkId, Run, You } from './types.ts';
 
 /** What the player keeps between runs. */
@@ -110,9 +110,28 @@ export function scoreRun(run: Run): Score {
   return { lines, total: lines.reduce((sum, line) => sum + line.points, 0) };
 }
 
+/** Which city the day was in. */
+export const cityOf = (run: Run): CityId => run.city ?? 'normal';
+
+/** What makes a day worth remembering. */
+export type Milestone = 'perfect' | 'first' | 'best' | 'none';
+
+/**
+ * Whether a finished day gets both of the city's papers, and why. It's about one in three: the first in
+ * each city, five out of five, the best one yet, and the ones where nobody got anywhere.
+ */
+export function milestoneOf(run: Run, before: Save): Milestone | null {
+  const kept = run.results.filter(({ onTime }) => onTime).length;
+  if (kept === JOURNEYS) return 'perfect';
+  if (!before.editions[cityOf(run)]) return 'first';
+  if (kept === 0) return 'none';
+  return scoreRun(run).total > before.best ? 'best' : null;
+}
+
 /** Banks a finished run. Even a terrible day is worth something. */
 export function bank(save: Save, run: Run): Save {
   const { total } = scoreRun(run);
+  const city = cityOf(run);
   return {
     ...save,
     points: save.points + total,
@@ -121,5 +140,6 @@ export function bank(save: Save, run: Run): Save {
     heard: [...save.heard.filter((id) => !run.seen.includes(id)), ...run.seen],
     days: save.days + 1,
     best: Math.max(save.best, total),
+    editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
   };
 }

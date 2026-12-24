@@ -1,14 +1,17 @@
+import { useEffect } from 'react';
 import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
+import { cityOf } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { JourneyResult, LedgerKind, Run } from '../game/types.ts';
 import { count, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Change, Pips, Purse, SecretCard, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
+import { sendFor } from './rivals.ts';
 import { game } from './store.ts';
 
 function verdict(result: JourneyResult): string {
@@ -69,9 +72,14 @@ function Receipt({ result }: { result: JourneyResult }) {
 /** How it went, and what it cost. */
 export function Results({ run }: { run: Run }) {
   const result = run.results[run.results.length - 1];
+  const over = run.misses >= run.loadout.lives || run.index >= JOURNEYS - 1;
+  const city = cityOf(run);
+  // The papers are next, so they'd better be here. If they aren't, the end of the day asks again.
+  useEffect(() => {
+    if (over) sendFor(city).catch(() => {});
+  }, [over, city]);
   if (!result) return null;
   const went = appointment(result.appointment);
-  const over = run.misses >= run.loadout.lives || run.index >= JOURNEYS - 1;
   const strikes = run.loadout.lives - run.misses;
   const once = `${run.seed} ${run.index}`;
   return (

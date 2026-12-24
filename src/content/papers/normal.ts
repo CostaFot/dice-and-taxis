@@ -23,7 +23,7 @@ const RED_LIGHT: Title = {
   cancelled: [
     ['{news}! Passenger left at kerb!', '{driver} CANCELLED. Is that a reason? Is that even a SENTENCE?'],
     ['Cancelled! “{news}”!', 'A passenger stood there WAITING for {driver}. They might as well have waited for a BUS.'],
-    ['{news}! So now we WALK?', '{driver} set OFF and then turned ROUND. That’s not a cabbie. That’s a BOOMERANG!'],
+    ['{news}! So now we WALK?', '{driver} set OFF and then turned ROUND. Even a BOOMERANG gets there FIRST!'],
     ['{news}! Excuse of the week!', 'It came from {driver}. It beat LAST week’s, which was ALSO a taxi. Ban EXCUSES!'],
   ],
   kept: [
@@ -226,7 +226,7 @@ const COVERS: Covers = {
     ['A goose takes the front seat', 'Nobody had the courage to mention it. One has given entire dinners under similar conditions.'],
   ],
   'Nineteen geese hiss, in turn': [
-    ['Hissed at by nineteen geese! In a queue!', 'They took TURNS. That’s not a flock. That’s an ORGANISATION. Who’s FUNDING these geese?'],
+    ['Hissed at by nineteen geese! In a queue!', 'They took TURNS. Geese don’t take TURNS. Who’s TRAINING them? Who’s FUNDING them?'],
     ['Geese hiss, and wait their turn', 'All nineteen queued politely to be rude. The theatre could learn something.'],
   ],
   'Geese reach decision': [
@@ -406,7 +406,7 @@ const COVERS: Covers = {
     ['An apology overstays', 'A man had got into the wrong taxi, and was sorry at some length. It would have been quicker to keep him.'],
   ],
   'Taxi now mostly cello': [
-    ['Cello takes over taxi!', 'A man got IN. Then his BROTHER. Then his brother’s CELLO. That’s not a taxi! That’s an ORCHESTRA!'],
+    ['Cello takes over taxi!', 'A man got IN. Then his BROTHER. Then his brother’s CELLO. What’s NEXT? A PIANO? There’s no ROOM for a PIANO!'],
     ['A cello is given a lift', 'It got in at the lights, with two brothers. It is the most culture that seat has ever held.'],
   ],
   'Stranger asleep on passenger': [
@@ -590,7 +590,7 @@ const COVERS: Covers = {
 
   /* A theory */
   'Taxi slows down to make point': [
-    ['One-cab go-slow over roundabouts!', 'The passenger said NO THANK YOU to a theory. The driver SLOWED DOWN. That’s not a point! That’s a TRAFFIC JAM!'],
+    ['One-cab go-slow over roundabouts!', 'The passenger said NO THANK YOU to a theory. The driver SLOWED DOWN. Tell US the theory! We’ll take ANY theory! Just DRIVE!'],
     ['Taxi slows down, for emphasis', 'The passenger had not cared to discuss roundabouts. They were given time to reconsider.'],
   ],
   'Taxi proves point, eleven times': [
@@ -980,7 +980,7 @@ const COVERS: Covers = {
     ['A word is mouthed at a taxi', 'It was a short one, and it came from the bus stop. One did not need the sound.'],
   ],
   'Taxi is now a bus': [
-    ['That’s not a taxi! It’s a bus now!', 'They said THREE could get in. Now it stops at ALL the stops. At LAST, a taxi that does as it’s TOLD!'],
+    ['It was a taxi! Now it’s a BUS!', 'They said THREE could get in. Now it stops at ALL the stops. At LAST, a taxi that does as it’s TOLD!'],
     ['Taxi becomes public transport', 'It began with three guests, and now calls at every stop. That is what comes of being nice.'],
   ],
   'Taxi route goes to vote': [
@@ -998,7 +998,7 @@ const COVERS: Covers = {
 
   /* The away end */
   'Passenger learns the words': [
-    ['Fans rock taxi till passenger sings!', 'SIX HUNDRED of them! GENTLY! Nobody got out till they knew the WORDS. That’s not a mob. That’s a SCHOOL!'],
+    ['Fans rock taxi till passenger sings!', 'SIX HUNDRED of them! GENTLY! Nobody got out till they knew the WORDS. SCHOOLS should try it!'],
     ['Passenger is taught a song', 'Six hundred supporters rocked the taxi, gently, until it was learned. One’s piano teacher was less patient.'],
   ],
   'Six hundred fit in one taxi': [
@@ -1286,7 +1286,7 @@ const COVERS: Covers = {
     ['Visitor chooses a family with a pool', 'Nobody was there to meet him, and so he looked about. One may choose one’s relations after all.'],
   ],
   'Passenger screams at own party': [
-    ['Screams from flat! It was a party!', 'They’d known for WEEKS. They still SCREAMED. Then everybody gave them MONEY. That’s not a party! That’s a RACKET!'],
+    ['Screams from flat! It was a party!', 'They’d known for WEEKS. They still SCREAMED. Then everybody gave them MONEY. Where do WE sign? Where do WE scream?'],
     ['Passenger does surprise very well', 'They had known about the party for weeks, and the scream was thought sincere. There was money in the card, which one overlooks.'],
   ],
   'Party guest still behind sofa': [

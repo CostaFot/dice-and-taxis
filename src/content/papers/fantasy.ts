@@ -167,8 +167,8 @@ const ABOUT: About = {
       ['A likeness is attempted from the roadside', '{news}. Portraits in this city were once sat for, and took a month.'],
     ],
     bad: [
-      ['Roadside box paints passenger very quickly', '{news}. It used to take an artist weeks to make somebody look like that.', 'Where does a flash go, when it has finished?'],
-      ['A portrait is taken, without oils or permission', '{news}. The sixth Duke sat eleven weeks for his, and it was also unkind.'],
+      ['Roadside box paints passenger very quickly', '{news}. It used to take an artist weeks to do that, and everybody had to bring lunch.', 'Where does a flash go, when it has finished?'],
+      ['A portrait is taken, without oils or permission', '{news}. The sixth Duke sat eleven weeks for his, and had to be told when it was over.'],
     ],
   },
   roadworks: {

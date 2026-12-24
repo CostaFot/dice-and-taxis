@@ -116,12 +116,12 @@ const NULL_SIGNAL: Title = {
     ['this happened last time, as well', '“{news}.” Last time, everybody got a leaflet. I’ve still got mine. It’s [blank].'],
   ],
   trouble: [
-    ['{driver}. remember the name', '{Count} things went wrong in one taxi. That’s not a driver. That’s a [department].'],
+    ['{driver}. remember the name', '{Count} things went wrong in one taxi. Nobody does that alone. Not without a [department].'],
     ['{count} incidents, one driver, no questions', 'It was {driver} every time. Somebody’s being set up, or somebody’s being [paid].'],
   ],
   profit: [
     ['follow the money. it’s in their coat', 'Out with {start}. Home with {end}. Nobody pays a passenger. So what were they [carrying]?'],
-    ['the passenger got paid. ask what for', 'It was {start} this morning and {end} tonight. That’s not luck. That’s a [rate].'],
+    ['the passenger got paid. ask what for', 'It was {start} this morning and {end} tonight. Somebody’s paying by the [hour].'],
   ],
   perfect: [
     ['five out of five. check for batteries', 'Nobody’s that punctual. Somebody look at the back of their neck for a [serial number].'],
@@ -373,7 +373,7 @@ const ABOUT: About = {
   baggage: {
     good: [
       ['Luggage redistribution scheme rewards passenger', '{news}. Ownership is such a heavy way to travel.'],
-      ['whose suitcase was it? they won’t say', '“{news}.” Round and round, till the right person picks it up. That’s not luggage. That’s [a drop].'],
+      ['whose suitcase was it? they won’t say', '“{news}.” Round and round, till the right person picks it up. I’ve seen [a drop] before.'],
     ],
     bad: [
       ['Roundabout relaunched as luggage destination', '{news}. Every wait now comes with a view of other people’s belongings.'],

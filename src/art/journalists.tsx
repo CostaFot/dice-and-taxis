@@ -32,9 +32,9 @@ const Rex = (
     <circle cx={48} cy={63.6} r={1.7} fill={INK} stroke="none" />
     <circle cx={72} cy={63.6} r={1.7} fill={INK} stroke="none" />
     <path d="M57 66c-4 5 0 8 6 6" strokeWidth={2.8} />
-    <path d="M41 78c6-4 32-4 38 0 1 10-7 16-19 16s-20-6-19-16z" fill={INK} strokeWidth={3} />
+    <path d="M41 78c6-4 32-4 38 0 1 10-7 16-19 16s-20-6-19-16z" fill={SPOT} strokeWidth={3} />
     <path d="M44 78.500c8-2.5 24-2.5 32 0l-1.5 4.500h-29z" fill="#fff" stroke="none" />
-    <path d="M52 91c3-5 13-5 16 0-4 3-12 3-16 0z" fill={SPOT} stroke="none" />
+    <path d="M51 91c3-6 15-6 18 0-4 2-14 2-18 0z" fill={TINT} stroke="none" />
     <path d="M91 47l15-13 4 5-16 13z" fill="#fff" strokeWidth={2.8} />
     <path d="M106 34l6-2-2 7z" fill={INK} strokeWidth={2} />
   </Ink>

@@ -3,11 +3,10 @@ import { CONDITIONS } from '../content/conditions.ts';
 import { driver } from '../content/drivers.ts';
 import { NUMBERS } from '../content/paper.ts';
 import { gotRich, isStrange, type Kind, kindOf, troubleOf } from './paper.ts';
-import { type Save, scoreRun } from './progress.ts';
+import { cityOf, type Milestone, milestoneOf, type Save } from './progress.ts';
 import { fill } from './ride.ts';
 import { chance, random, type Rng } from './rng.ts';
-import { JOURNEYS } from './tuning.ts';
-import type { CityId, DriverId, Highlight, JourneyResult, Run } from './types.ts';
+import type { DriverId, Highlight, JourneyResult, Run } from './types.ts';
 
 /**
  * The two papers that can’t stand each other. On a day worth remembering they come out instead of
@@ -52,13 +51,12 @@ export interface Press {
   about: About;
 }
 
-/** What makes a day worth remembering. */
-export type Milestone = 'perfect' | 'first' | 'best' | 'none';
-
 export interface Piece {
   headline: string;
-  /** With *what happened* picked out where it’s given in so many words, and [whatever’s] been blacked out. */
+  /** With *what happened* picked out where it’s given in so many words, and [whatever] might be blacked out. */
   story: string;
+  /** Whether it has been. */
+  cut: boolean;
   /** Stamped, scribbled on, or added underneath. Most of the time there’s nothing. */
   mark: string | null;
   /** The Daily Detour’s word for it, which is what really happened. */
@@ -71,21 +69,6 @@ export interface Edition {
   leads: readonly [Piece, Piece];
   /** The small one, and whose it is. */
   extra: Piece & { by: 0 | 1 };
-}
-
-/** Which city the day was in. */
-export const cityOf = (run: Run): CityId => run.city ?? 'normal';
-
-/**
- * Whether today gets both papers, and why. It’s about one day in three: the first in each city, five
- * out of five, the best one yet, and the ones where nobody got anywhere.
- */
-export function milestoneOf(run: Run, before: Save): Milestone | null {
-  const kept = run.results.filter(({ onTime }) => onTime).length;
-  if (kept === JOURNEYS) return 'perfect';
-  if (!before.editions[cityOf(run)]) return 'first';
-  if (kept === 0) return 'none';
-  return scoreRun(run).total > before.best ? 'best' : null;
 }
 
 /** Something that happened, before anybody’s had a go at it. */
@@ -151,8 +134,9 @@ const WRITTEN = 1.5;
 /** For the small story, if it’s from a journey nobody’s mentioned. */
 const ELSEWHERE = 1.5;
 
-/** How often each paper adds something of its own. */
+/** How often each paper adds something of its own, and how often somebody’s been at Null Signal with a black pen. */
 const MARKED = 0.45;
+const CUT = 0.5;
 
 /** The first sentence, with whatever closes it. */
 export const opening = (story: string): string => /^.*?[.!?…]+[’”\]*]*(?= |$)/.exec(story)?.[0] ?? story;
@@ -213,7 +197,7 @@ export function edition(run: Run, before: Save, press: Press): Edition {
 
   /** Lines that would do for anything take turns, so that two editions running never use the same one. */
   const used = new Set<Take>();
-  const pieceBy = (paper: 0 | 1, item: Item): Omit<Piece, 'mark'> & { question?: string } => {
+  const pieceBy = (paper: 0 | 1, item: Item): Omit<Piece, 'mark' | 'cut'> & { question?: string } => {
     const lines = press.titles[paper][item.voice];
     const turn = [...lines.slice(number % lines.length), ...lines.slice(0, number % lines.length)];
     const take = written(press, item, paper) ?? turn.find((line) => !used.has(line)) ?? (turn[0] as Take);
@@ -225,9 +209,9 @@ export function edition(run: Run, before: Save, press: Press): Edition {
     const { question, ...piece } = pieceBy(paper, chosen[paper]);
     const { stamp, marks } = press.titles[paper];
     const add = question ?? stamp ?? marks[number % marks.length] ?? null;
-    return { ...piece, mark: chance(dice, MARKED) ? add : null };
+    return { ...piece, mark: chance(dice, MARKED) ? add : null, cut: /\[/.test(piece.story) && chance(dice, CUT) };
   };
   const leads = [leadBy(0), leadBy(1)] as const;
   const { question: _, ...extra } = pieceBy(by, small);
-  return { milestone, leads, extra: { ...extra, story: opening(extra.story), mark: null, by } };
+  return { milestone, leads, extra: { ...extra, story: opening(extra.story), mark: null, cut: false, by } };
 }
