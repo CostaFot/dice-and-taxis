@@ -1605,8 +1605,8 @@ const COVERS: Covers = {
 
   /* A pigeon with a lot to get through */
   'Man asks pigeons one question': [
-    ['Where are the baby ones? Norman asked!', 'Norman Flatley put it to a whole SQUARE of pigeons. In nine seconds they’d GONE. ALL of them! What are they HIDING?'],
-    ['A question clears the square', 'Norman Flatley had asked the pigeons where they keep the young ones. It is not a thing one asks at a conference.'],
+    ['Who’s paying for this? Norman asked!', 'Norman Flatley put it to a whole SQUARE of pigeons. In ten seconds they’d GONE. ALL of them! What are they HIDING?'],
+    ['A question clears the square', 'Norman Flatley had asked the pigeons who was paying. It is not a thing one asks at a conference.'],
   ],
   'Woman asks pigeon question': [
     ['Tiny picks up pigeon! Asks it a question!', 'Tiny Morwenna CARRIED him to the pavement in BOTH HANDS. Then she put her hand UP. So what was the ANSWER? We’re HOOKED!'],
@@ -1628,9 +1628,9 @@ const COVERS: Covers = {
     ['He finished on time! A pigeon managed it!', 'It was a SPEECH and it ENDED. They CLAPPED and they WENT. When did the COUNCIL last do that? MAKE him do the BUDGET!'],
     ['Warm applause, and then nobody', 'The pigeons clapped, and were gone. With pigeons it comes to the same thing. One has often suspected it of the theatre.'],
   ],
-  'Pigeons clear road': [
-    ['Pigeons clear road! It took one second!', 'They flew down it and EVERYTHING got out of the way. We’ve got a whole DEPARTMENT for that! SACK it! Buy SEED!'],
-    ['A taxi is given an escort', 'The pigeons went ahead of it, all together, and the road was cleared. One has enquired what they charge for weddings.'],
+  'Pigeon talk moves to bigger venue': [
+    ['Sold out! Pigeon needs a bigger room!', 'Four THOUSAND went with him! To hear about BREAD! We gave a talk once! It was us and the CARETAKER! Who does this pigeon’s POSTERS?'],
+    ['A speaker outgrows the square', 'Four thousand pigeons followed him out of it, and a taxi drove through at its leisure. One has never been followed out.'],
   ],
 
   /* The school gates */
@@ -1793,8 +1793,8 @@ const COVERS: Covers = {
     ['A duck goes home, with a taxi', 'It is a nice pond, and the car is at the deep end. One should ask what people live in before one follows them home.'],
   ],
   'Taxi struggling, says duck': [
-    ['Duck teaches class! Taxi comes last!', 'NINE ducklings and one CAB! The ducklings are FINE! What’s its EXCUSE? It’s got WHEELS! Keep it IN at PLAYTIME!'],
-    ['A taxi joins a class of ten', 'The other nine are ducklings, and further on. The taxi is trying. One had a governess who used to sigh that word.'],
+    ['Duck teaches class! Taxi comes last!', 'SEVEN ducklings and one CAB! The ducklings are FINE! What’s its EXCUSE? It’s got WHEELS! Keep it IN at PLAYTIME!'],
+    ['A taxi joins a class of eight', 'The other seven are ducklings, and further on. The taxi is trying. One had a governess who used to sigh that word.'],
   ],
   'Duck finds road': [
     ['Duck goes left! There’s a road there!', 'Under all that WATER! And it KNEW! How does a DUCK know where the ROADS are? What’s it been DRIVING?'],
@@ -1836,9 +1836,9 @@ const COVERS: Covers = {
   ],
 
   /* Brenda's eleven seconds */
-  'Passenger sorry eleven times': [
-    ['Sorry! Sorry! Sorry! And that’s only three!', 'Brenda Stopwatch wanted ELEVEN. One for every SECOND! She ticked them OFF! And how long did all THAT take? WELL?'],
-    ['Eleven apologies, in order', 'Brenda Stopwatch was missing eleven seconds, and the passenger was sorry for each. One so seldom sees it done by hand.'],
+  'Passenger says “only” about seconds': [
+    ['“Only” eleven seconds! They said “only”!', 'To Brenda STOPWATCH! She’s been EXPLAINING ever since! Has anybody taken them any WATER? Do they know what DAY it is?'],
+    ['A remark about some seconds', 'The passenger called eleven of them “only”, and Brenda Stopwatch took it up. One knew a man who said it of a duchess.'],
   ],
   'Taxi waits until it isn’t early': [
     ['Taxi’s early! So it just sits there!', 'Brenda Stopwatch won’t HAVE it! They sat at the KERB till they were ON TIME! She’s RIGHT! She’s TERRIFYING! She’s HIRED!'],
@@ -1866,9 +1866,9 @@ const COVERS: Covers = {
   ],
 
   /* Gary's other phone */
-  'Phone rings for nine streets': [
-    ['Answer it! Nine streets! Answer it!', 'Gary Two Phones handed one over and it just RANG. The passenger knows the TUNE now. So do WE! It won’t STOP! Dum dum DUM!'],
-    ['A telephone is allowed to ring', 'It did so for nine streets, and the passenger will always have the tune. One was at school with somebody like that.'],
+  'Phone rings for six streets': [
+    ['Answer it! Six streets! Answer it!', 'Gary Two Phones handed one over and it just RANG. The passenger knows the TUNE now. So do WE! It won’t STOP! Dum dum DUM!'],
+    ['A telephone is allowed to ring', 'It did so for six streets, and the passenger will always have the tune. One was at school with somebody like that.'],
   ],
   'Taxi collects corner sofa': [
     ['Passenger answers phone! Gets a sofa!', 'It wasn’t even THEIR phone! They said YES! It’s a CORNER one! It’s in a TAXI! Has a taxi GOT a corner?'],
@@ -1883,8 +1883,8 @@ const COVERS: Covers = {
     ['A message, largely wind', 'Gary Two Phones and the passenger heard it through to the end. One has sat through a christening that said less.'],
   ],
   'Shortcut goes through garage': [
-    ['Taxi goes through a garage! And out again!', 'It’s Gary Two Phones’ COUSIN’S! It’s a SHORTCUT! So where does he keep his LAWNMOWER? Did anybody SEE a lawnmower?'],
-    ['By way of a cousin’s garage', 'Gary Two Phones was sent the route by the cousin himself. One does so like to be shown round.'],
+    ['Taxi goes through a garage! And out again!', 'It’s DAVE’S! He told Gary Two Phones it’s a SHORTCUT! So where does he keep his LAWNMOWER? Did anybody SEE a lawnmower?'],
+    ['By way of somebody’s garage', 'He is called Dave, and he had sent Gary Two Phones the route himself. One does so like to be shown round.'],
   ],
   'Driver takes other call, goes there': [
     ['He had two phones! He answered the wrong one!', 'Gary Two Phones was on his WAY. Then the OTHER one rang and he went to THAT! Get him ONE phone! Get him NO phones!'],

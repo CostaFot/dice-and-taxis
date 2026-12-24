@@ -65,6 +65,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     id: 'snowman',
     title: 'The snowman',
     tags: ['traffic', 'conflict'],
+    saysAs: ['traffic'],
     scene: 'snowman',
     press: { section: 'Weather', shows: 'The snowman' },
     needs: ['snow'],
@@ -110,14 +111,14 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
       disaster: { text: 'He hasn’t noticed. All four thousand delegates come with you. You’re the afternoon session.', news: 'Four thousand pigeons join taxi', minutes: 11 },
       rough: { text: 'He goes back to the beginning, for the ones who’ve just landed.', news: 'Pigeon starts again from beginning', minutes: 7 },
       fine: { text: 'He’s out of time. Everybody claps, which is how pigeons leave.', news: 'Pigeons clap, leave' },
-      brilliant: { text: 'They all take off at once and go down the road ahead of you. Everything else gets out of the way.', news: 'Pigeons clear road', minutes: -6 },
+      brilliant: { text: 'He’s moved to a bigger room. All four thousand go with him, and the square’s yours.', news: 'Pigeon talk moves to bigger venue', minutes: -6 },
     },
     specials: [
       {
         trait: 'conspiracy',
         choice: 0,
         good: true,
-        outcome: { text: 'Norman leans out and asks where the baby ones are. Nobody answers. In nine seconds the square’s empty.', news: 'Man asks pigeons one question', minutes: -5 },
+        outcome: { text: 'Norman leans out and asks who’s paying for all this. Nobody answers. In ten seconds the square’s empty.', news: 'Man asks pigeons one question', minutes: -5 },
       },
       {
         trait: 'intimidating',
@@ -161,6 +162,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     id: 'basement',
     title: 'Viewing today',
     tags: ['mechanical', 'conversation'],
+    saysAs: ['conversation'],
     scene: 'basement',
     press: { section: 'Property', shows: 'The pothole' },
     needs: ['pothole'],
@@ -294,7 +296,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'It was going to a pond. It’s a nice pond. You’re in the deep end.', news: 'Duck leads taxi to pond', minutes: 11 },
-      rough: { text: 'It’s teaching its children. There are nine of them. You’re the tenth, and you’re behind.', news: 'Taxi struggling, says duck', minutes: 7 },
+      rough: { text: 'It’s teaching its children. There are seven of them. You’re the eighth, and you’re behind.', news: 'Taxi struggling, says duck', minutes: 7 },
       fine: { text: 'The duck goes left. You go left. There’s a road there.', news: 'Duck finds road' },
       brilliant: { text: 'It knows about the current. You arrive sideways, a street ahead of everybody.', news: 'Duck beats traffic', minutes: -7 },
     },
@@ -350,7 +352,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     setup: 'You’re eleven seconds behind. Brenda has written them down, and she’d like them back.',
     choices: [
       { label: 'Make them up on the corners' },
-      { label: 'Apologise for each of them', certain: { text: 'You go through them one at a time. She ticks them off.', news: 'Passenger sorry eleven times', minutes: 3 } },
+      { label: 'Say it’s only eleven seconds', certain: { text: 'She explains what’s wrong with “only”. It takes a good deal longer than eleven seconds.', news: 'Passenger says “only” about seconds', minutes: 3 } },
     ],
     outcomes: {
       disaster: { text: 'You’re early now. Brenda can’t be doing with early. You sit at the kerb until you’re not.', news: 'Taxi waits until it isn’t early', minutes: 10 },
@@ -370,13 +372,13 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     setup: 'Both of Gary’s phones are ringing. He answers one of them and hands you the other.',
     choices: [
       { label: '“Gary speaking.”' },
-      { label: 'Let it ring', certain: { text: 'It rings for nine streets. You learn the tune. You’ll have it for good now.', news: 'Phone rings for nine streets', minutes: 3 } },
+      { label: 'Let it ring', certain: { text: 'It rings for six streets. You learn the tune. You’ll have it for good now.', news: 'Phone rings for six streets', minutes: 3 } },
     ],
     outcomes: {
       disaster: { text: 'You’ve said yes to a sofa. It’s ready to collect. It’s a corner one.', news: 'Taxi collects corner sofa', minutes: 10 },
       rough: { text: 'It’s his mum. She knows you’re not Gary. She isn’t hanging up.', news: 'Mother not fooled', minutes: 6 },
       fine: { text: 'It’s a voice note. You both listen to it. It’s mostly wind.', news: 'Voice note is mostly wind' },
-      brilliant: { text: 'It’s his cousin. He’s sent a shortcut. It goes through his cousin’s garage.', news: 'Shortcut goes through garage', minutes: -6 },
+      brilliant: { text: 'It’s Dave. He’s sent a shortcut. It goes through his garage.', news: 'Shortcut goes through garage', minutes: -6 },
     },
   },
 ];
