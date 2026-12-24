@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.2.2',
+    date: '2026-12-24',
+    changes: [
+      { says: 'A driver who’s hiding something says “Hidden” next to their traits. The question mark looked like something to press.', ticket: 'COS-557', issue: 1 },
+    ],
+  },
+  {
     version: '0.2.1',
     date: '2026-12-24',
     changes: [
