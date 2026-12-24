@@ -35,6 +35,7 @@ export const LEGENDS: readonly Driver[] = [
       police: 'They want me to stop? What, all the way?',
       mechanical: 'Leave it. I’ll carry it. It’s slowing me down.',
     },
+    saysAt: { 'one-shoe': 'That’s a perfectly good SHOE! Who’s LEFT it? Where’s its FRIEND?' },
     good: ['Done! What’s next? Was there a next?', 'That was slow. I got bored in the middle.'],
     bad: ['Stopping. I hate stopping.', 'I’ve skidded on better things than that.'],
     cancelReason: 'Finished the ride already. You weren’t in it.',

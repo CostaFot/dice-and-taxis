@@ -23,7 +23,7 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.6.0',
+    version: '0.7.0',
     date: '2026-12-24',
     changes: [
       { says: 'Tap a badge under a driver’s name to see exactly what it does. It doesn’t book them.', ticket: 'COS-582', issue: 14 },
@@ -31,6 +31,22 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'A driver’s gauge explains itself the first time you meet it, and then never brings it up again.', ticket: 'COS-582', issue: 14 },
       { says: 'Clementine’s card now has a table of what one, two and three wishes cost you. It doesn’t get better.', ticket: 'COS-582', issue: 14 },
       { says: 'Tapping outside a card closes it, and no longer presses whatever was behind it.', ticket: 'COS-582', issue: 14 },
+    ],
+  },
+  {
+    version: '0.6.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'What a driver made of you is all in one driver report, with one picture of them and anything new about them.', ticket: 'COS-583', issue: 12 },
+      { says: 'Stars can be counted at any time of day. The ones you didn’t get are hollow.', ticket: 'COS-583', issue: 12 },
+      { says: 'Zip now stops for shoes. He’d like it known that he isn’t collecting them. He’s rescuing them.', ticket: 'COS-583', issue: 12 },
+    ],
+  },
+  {
+    version: '0.5.3',
+    date: '2026-12-24',
+    changes: [
+      { says: 'In Future City, the part of your route that’s behind you now ends at the taxi.', ticket: 'COS-590', issue: 18 },
     ],
   },
   {

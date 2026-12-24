@@ -5,7 +5,7 @@ import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DISTRICTS, forDistrict, nearestTo } from '../src/content/districts.ts';
 import { FORMS } from '../src/content/powers.ts';
 import { TRAITS } from '../src/content/traits.ts';
-import { cityOf, findRoute, routeLength, roadId, type RoadId } from '../src/game/city.ts';
+import { alongRoute, cityOf, driven, findRoute, routeLength, roadId, type RoadId } from '../src/game/city.ts';
 import { minutesFor, waysBetween } from '../src/game/run.ts';
 import { keyOf, steps, streetsNow, told, type Trouble, troubleOf, wayInto } from '../src/game/trouble.ts';
 import { LONGEST_DIVERSION, TIERS } from '../src/game/tuning.ts';
@@ -28,6 +28,23 @@ describe.each(cities.map((city) => [city.id, city] as const))('the streets of %s
       const there = findRoute(home, node.id);
       expect(there.at(-1)).toBe(node.id);
       expect(routeLength(there)).toBeCloseTo(routeLength(findRoute(node.id, home)));
+    }
+  });
+
+  it('have been driven as far as the car’s got, and no further', () => {
+    for (const from of placesIn(id)) {
+      for (const to of placesIn(id)) {
+        if (from === to) continue;
+        const route = findRoute(from, to);
+        expect(driven(route, 0)).toEqual([]);
+        for (const share of [0.07, 0.31, 0.5, 0.78, 1]) {
+          const [line, ...rest] = driven(route, share);
+          const car = alongRoute(route, share);
+          expect(rest).toEqual([]);
+          expect(line?.[0]).toEqual(city.node(from));
+          expect(Math.hypot((line?.at(-1)?.x ?? Infinity) - car.x, (line?.at(-1)?.y ?? Infinity) - car.y)).toBeLessThan(0.001);
+        }
+      }
     }
   });
 
@@ -190,5 +207,9 @@ describe.each(portals)('the portal at %s', (_, { condition, item, trouble }) => 
     expect(wayInto(item, route)).toBeDefined();
     expect(city.joins(route)).toBe(true);
     expect(new Set(route).size).toBe(route.length);
+    // Nobody drives the bit in between, so the line behind the car's in two pieces.
+    const pieces = driven(route, 1);
+    expect(pieces).toHaveLength(2);
+    expect(pieces.flat().map(({ x, y }) => [Math.round(x), Math.round(y)])).toEqual(route.map((node) => [Math.round(city.node(node).x), Math.round(city.node(node).y)]));
   });
 });

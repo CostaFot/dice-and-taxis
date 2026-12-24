@@ -222,13 +222,15 @@ strong {
   vertical-align: -0.1em;
 }
 
+/* Whatever they're on, what's written on it can be read, so they're the same colour as that. */
 .star {
-  color: var(--star);
+  color: var(--ink);
   flex: none;
 }
 
+/* Hollow, so that nobody needs the colour to count them. */
 .star-off {
-  color: var(--line);
+  color: var(--ink-2);
 }
 
 /* Buttons */
@@ -2084,7 +2086,6 @@ strong {
 }
 
 .results-stars {
-  --star: var(--ink);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2176,59 +2177,6 @@ strong {
 .highlight .change {
   margin-right: 4px;
   font-weight: 700;
-}
-
-/* The last thing they say, on their way back to the car. */
-.farewell {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: end;
-  gap: 8px;
-}
-
-.farewell .portrait {
-  width: 58px;
-  height: 58px;
-  border-radius: var(--round);
-}
-
-.farewell .speech {
-  border-bottom-left-radius: 0;
-}
-
-.review {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 11px;
-  overflow: hidden;
-  border-radius: var(--round);
-  background: var(--card);
-}
-
-.review > div {
-  padding: 6px 10px 7px 0;
-}
-
-/* What each star went on. */
-.review-why {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 10px;
-  margin: 1px 0 2px;
-  color: var(--ink-2);
-  font-size: 14px;
-  line-height: 1.25;
-}
-
-.review-why li {
-  white-space: nowrap;
-}
-
-.review .portrait {
-  width: 84px;
-  height: 100%;
-  min-height: 84px;
 }
 
 .warning {

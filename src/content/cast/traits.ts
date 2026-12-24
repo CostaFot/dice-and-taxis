@@ -61,7 +61,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'objectCollector',
     name: 'Object collector',
-    blurb: 'Stops for anything shiny. There’s ƒ10 in it when that goes well.',
+    blurb: 'Stops for anything shiny, and for any shoe. There’s ƒ10 in it when that goes well.',
     weights: { opportunity: 3 },
     tips: { good: 10, tags: ['opportunity'], label: 'Something shiny' },
   },

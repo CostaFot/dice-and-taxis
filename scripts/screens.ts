@@ -14,6 +14,7 @@ import { edition } from '../src/game/edition.ts';
 import { nameIn, plain } from '../src/game/gossip.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { movesNow, owe } from '../src/game/powers.ts';
+import { slipIn } from '../src/game/familiar.ts';
 import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
 import { remark } from '../src/game/ride.ts';
 import { startRun } from '../src/game/run.ts';
@@ -28,7 +29,7 @@ import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every choice, every driver, everything they can turn into, the cards that explain it, their dossier and everything they say about each other and to the player, the photo, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier and everything they say about each other and to the player, the photo, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -421,6 +422,49 @@ async function waiting(page: Page): Promise<void> {
       await open(page, run);
       if (!(await page.ask<boolean>(`document.querySelector('.waiting') !== null`))) report('nobody’s asked to wait', name);
       await check(page, `${width}×${height}, having somebody wait, ${name}`);
+    }
+  }
+}
+
+/**
+ * How every driver's end of a journey looks with the most there is to say: what each star went on, the wordier of their
+ * two reviews, and then each kind of thing that can come out about them. It's allowed to scroll, and nothing else.
+ */
+async function reports(page: Page): Promise<void> {
+  const why = [
+    { label: 'Paid extra', stars: 1 },
+    { label: 'You haggled', stars: -1 },
+    { label: 'You shouted', stars: -1 },
+    { label: 'Two disasters', stars: -4 },
+  ];
+  const words = (run: Run) => Object.values(slipIn(run) ?? {}).join('').length;
+  const states = Object.fromEntries(
+    DRIVERS.flatMap(({ id, short, review, hidden, city = 'normal' }) => {
+      const after = (trips: number, set: (run: Run) => void = () => {}): Run => {
+        const run = riding(id, { city, trips: { [id]: trips - 1 } });
+        if (run.ride) run.ride.stops = [];
+        until(run, () => run.phase === 'results');
+        const [result] = run.results;
+        if (!result?.review) throw new Error(`${short} never got there`);
+        Object.assign(result.review, { stars: 1, why, text: review.good.length > review.bad.length ? review.good : review.bad });
+        set(run);
+        return run;
+      };
+      const learned = (run: Run) => Object.assign(run.results[0] ?? {}, { learned: { driver: id, trait: hidden } });
+      // Whichever of their facts has the most to it, and then what they turn out to be good at, for the few who are.
+      const facts = FAMILIAR.facts.map((trips) => after(trips)).sort((a, b) => words(b) - words(a));
+      const talent = after(FAMILIAR.talent);
+      return [[`${short}’s secret`, after(1, learned)], [`something about ${short}`, facts[0]], ...(slipIn(talent) ? [[`${short}’s talent`, talent]] : [])];
+    }),
+  ) as Record<string, Run>;
+  for (const [width, height] of THREE) {
+    await page.size(width, height);
+    for (const [name, run] of Object.entries(states)) {
+      await open(page, run);
+      if ((await page.ask<number>(`document.querySelectorAll('.report > .portrait').length`)) !== 1) report('not one picture of the driver', name);
+      await check(page, `${width}×${height}, the report from ${name}`);
+      await page.ask(`document.querySelector('.sheet .scroll').scrollTop = 9999`);
+      await check(page, `${width}×${height}, the end of the report from ${name}`);
     }
   }
 }
@@ -884,7 +928,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, choices, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, where, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, reports, choices, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, where, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
