@@ -1865,6 +1865,7 @@ q > .mention:first-child {
   align-self: end;
   margin-bottom: 9px;
   min-width: 36%;
+  color: var(--ink);
 }
 
 /* From the middle of the mirror's bottom edge, over the dashboard and the stripe, to the bubble. */
