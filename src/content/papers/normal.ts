@@ -1576,7 +1576,7 @@ const COVERS: Covers = {
     ['The conference moves to a taxi', 'All four thousand pigeons went along with it, and the speaker never noticed. One has had a luncheon get away from one like that.'],
   ],
   'Pigeon starts again from beginning': [
-    ['He’s starting again! From the top!', 'Some pigeons landed LATE. So he went BACK to the BEGINNING! With a TAXI waiting! Shut the DOORS! Where are the DOORS?'],
+    ['Pigeon starts his speech again! From the top!', 'Some of the others landed LATE. So he went BACK to the BEGINNING! With a TAXI waiting! Shut the DOORS! Where are the DOORS?'],
     ['The speaker kindly begins again', 'He is a pigeon, and it was for those who had only just landed. One had never been so glad of a hat.'],
   ],
   'Pigeons clap, leave': [
@@ -1688,11 +1688,11 @@ const COVERS: Covers = {
     ['A marrow travels properly', 'The passenger saw to its seatbelt. One can tell a great deal about people from how they are with a vegetable.'],
   ],
   'Passenger now runs vegetable stall': [
-    ['Got in a taxi! Got out with a stall!', 'He had ONE marrow left. Now the PASSENGER’S got the whole BUSINESS! People want CARROTS! So do WE! Hurry UP!'],
+    ['Got in a taxi! Got out with a stall!', 'A man had ONE marrow left. Now the PASSENGER’S got his whole BUSINESS! People want CARROTS! So do WE! Hurry UP!'],
     ['The passenger goes into trade', 'A man has talked them into his vegetable stall, and people are asking for carrots. One sent somebody round.'],
   ],
   'Crowd holds marrow': [
-    ['Whole street has a go of marrow!', 'He said the passenger was ROBBING him. A CROWD came. Then they all took TURNS with it! How HEAVY is it? When’s OUR go?'],
+    ['Whole street has a go of marrow!', 'The SELLER said the passenger was ROBBING him. A CROWD came. Then they all took TURNS with it! How HEAVY is it? When’s OUR go?'],
     ['A marrow is passed round', 'There had been an accusation, and then a crowd, and everybody held it in turn. It is how one’s family reads a will.'],
   ],
   'Man pays to be rid of marrow': [
@@ -1730,7 +1730,7 @@ const COVERS: Covers = {
     ['A taxi is wept over', 'It had been taken for somebody, and left at the lights without a word. That is exactly how it ought to be done.'],
   ],
   'Passenger promises bridge': [
-    ['We were promised a bridge! Where is it?', 'They shouted it out of a CAR at SIXTY! It’s more than the MAYOR ever said! When does it OPEN? Can we keep TAXIS off it?'],
+    ['We were promised a bridge! Where is it?', 'The PASSENGER shouted it out of a CAR at SIXTY! It’s more than the MAYOR ever said! When does it OPEN? Can we keep TAXIS off it?'],
     ['The passenger promises a bridge', 'It was from a moving car, with every light green. One has been promised a great deal at that speed.'],
   ],
 
