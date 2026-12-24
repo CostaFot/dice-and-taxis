@@ -3,8 +3,10 @@ import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
+import { MOVES, POWERS } from '../src/content/powers.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { frontPage } from '../src/game/paper.ts';
+import { movesNow, owe } from '../src/game/powers.ts';
 import { type History, historyWith, loadoutFor, newSave, type Save } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
@@ -12,12 +14,12 @@ import { FAMILIAR } from '../src/game/tuning.ts';
 import type { Driver, DriverId, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
-import { fork, meet, riding } from '../test/helpers.ts';
+import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, the biggest sums, every choice, every driver and their dossier, the photo and the front page on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, the biggest sums, every choice, every driver, what they can turn into and their dossier, the photo and the front page on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199.
@@ -48,7 +50,7 @@ function look(): string[] {
     if (!element.closest('.row') && (box.right > phone.right + 1 || box.left < phone.left - 1)) say('off the side', element);
     if (!scrolls && box.bottom > phone.bottom + 1) say('off the bottom', element);
     if (element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0 && getComputedStyle(element).overflowX === 'hidden') say('cut short', element);
-    if (element.matches('.row-line') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
+    if (element.matches('.row-line, .gauge, .move, .choice') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
     if (element.matches('button:not(.pill-home, .link)') && !scrolls && box.height < 43.5) say('too small to press', element);
   }
   for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
@@ -132,7 +134,8 @@ async function cast(page: Page): Promise<void> {
       for (let i = 0; i < refusals; i++) await crowd(false, i);
       for (const known of [false, true]) {
         await crowd(known, null);
-        for (const [i, d] of DRIVERS.entries()) {
+        // The panel's the same however long the list is.
+        if (slots === 3) for (const [i, d] of DRIVERS.entries()) {
           await page.ask(`document.querySelectorAll('.row')[${i}].click()`);
           await sleep(20);
           for (const problem of await page.ask<string[]>(`(${look.toString()})()`)) if (!/runs into|too tall/.test(problem)) report(problem, `${where}, ${d.id}`);
@@ -174,6 +177,80 @@ async function dossiers(page: Page): Promise<void> {
         await sleep(20);
         if (await page.ask<boolean>(`document.querySelector('.dossier') !== null`)) throw new Error(`Can’t shut ${d.name}’s dossier`);
       }
+    }
+  }
+}
+
+/**
+ * Drivers with more to them: everything they can turn into, everything you can ask of them, and what you owe
+ * anybody afterwards. Nothing on the road scrolls, and nobody should have to scroll to a way out of a disaster.
+ */
+async function powers(page: Page): Promise<void> {
+  const has = Object.entries(POWERS) as [DriverId, NonNullable<(typeof POWERS)[DriverId]>][];
+  const road: Record<string, Run> = {};
+  for (const [id, { meter, moves, asks }] of has) {
+    if (asks) road[`${id}, asking`] = called(id);
+    for (const from of meter?.forms.map((form) => form.from) ?? [0]) {
+      // As they are, and then once they've been asked for each thing, which is on screen until it's used up.
+      for (const move of [null, ...moves.filter((each) => MOVES[each].at.includes('road'))]) {
+        const run = riding(id);
+        run.money = 995;
+        if (run.ride && meter) run.ride.gauge = from;
+        if (meter?.owed) for (let i = 0; i < from; i++) owe(run, id);
+        if (move) perform(run, { type: 'move', move });
+        road[`${id}, ${from}${move ? `, ${move}` : ''}`] = run;
+      }
+    }
+  }
+
+  // The most there ever is to read when it's gone badly and there's a way out of it.
+  const pleas: Record<string, Run> = {};
+  for (const [id, { moves }] of has) {
+    if (!moves.some((move) => MOVES[move].at.includes('bad'))) continue;
+    const found: { run: Run; name: string; words: number }[] = [];
+    for (const item of ENCOUNTERS) {
+      if (item.onlyTrait || item.not?.includes(id)) continue;
+      for (let seed = 0; seed < 12; seed++) {
+        const run = riding(id, { seed });
+        run.money = 995;
+        run.seen = [item.id];
+        meet(run, item.id, item.needs?.slice());
+        perform(run, item.choices ? { type: 'choose', choice: seed % 2 } : { type: 'continue' });
+        until(run, () => run.encounter?.stage !== 'rolling');
+        const { outcome, stage } = run.encounter ?? {};
+        if (stage === 'result' && outcome && movesNow(run).length > 0) found.push({ run, name: item.id, words: outcome.text.length + (outcome.minutes ? 20 : 0) + (outcome.money ? 20 : 0) });
+      }
+    }
+    for (const { run, name } of found.sort((a, b) => b.words - a.words).slice(0, 3)) pleas[`${id} making up for ${name}`] = run;
+  }
+
+  const owing = (seed: number, money: number): Run => {
+    const run = newRun({ seed });
+    for (const to of ['madoria', 'vito', 'madoria'] as const) owe(run, to);
+    run.money = money;
+    return run;
+  };
+  const booking = owing(1, 995);
+  perform(booking, { type: 'start' });
+
+  const scrolls = `(() => { const words = document.querySelector('.sheet .scroll'); return words !== null && words.scrollHeight > words.clientHeight + 1; })()`;
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const [name, run] of Object.entries({ ...road, ...pleas })) {
+      await open(page, run);
+      const where = `${width}×${height}, ${name}`;
+      await check(page, where);
+      if (await page.ask<boolean>(scrolls)) report('has to scroll', where);
+      // Everything there is to know about it opens over the top.
+      if (!(await page.ask<boolean>(`(() => { const gauge = document.querySelector('.gauge'); gauge?.click(); return gauge !== null; })()`))) continue;
+      await sleep(30);
+      const spills = await page.ask<boolean | null>(`(() => { const card = document.querySelector(':popover-open .gauge-card'); return card && card.scrollHeight > card.clientHeight + 1; })()`);
+      if (spills === null) report('nothing opens from the gauge', where);
+      else if (spills) report('has to scroll the card about the gauge', where);
+    }
+    for (const [name, run] of Object.entries({ 'owing two people': owing(1, 995), 'owing two people and broke': owing(1, 5), 'owing two people, booking': booking })) {
+      await open(page, run);
+      await check(page, `${width}×${height}, ${name}`);
     }
   }
 }
@@ -385,6 +462,7 @@ try {
   await sums(page);
   await choices(page);
   await cast(page);
+  await powers(page);
   await dossiers(page);
   await papers(page);
   await photo(page);

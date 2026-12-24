@@ -29,6 +29,7 @@
 .flame,
 .thump,
 .sway,
+.shine,
 .dice-die {
   transform-box: fill-box;
 }
@@ -345,6 +346,30 @@
   }
   100% {
     transform: rotate(360deg) scale(1.12);
+  }
+}
+
+/* Whatever's coming off a driver who's had enough. It jumps, the way it would if somebody had drawn it twice. */
+.shine {
+  transform-origin: center;
+  animation: shine 0.7s steps(1) infinite;
+}
+
+@keyframes shine {
+  50% {
+    transform: rotate(12deg) scale(1.05);
+  }
+}
+
+/* It only rains on him. */
+.rain-own {
+  animation: rain-own 0.8s steps(4) infinite;
+}
+
+@keyframes rain-own {
+  to {
+    transform: translate(-3px, 11px);
+    opacity: 0;
   }
 }
 

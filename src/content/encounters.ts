@@ -837,7 +837,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
     tags: ['conversation'],
     scene: 'phone',
     press: { section: 'Family', shows: 'The driver’s mother' },
-    not: ['cabby', 'vesper'],
+    not: ['cabby', 'vesper', 'flashstep', 'gearshift', 'hexa', 'maximus', 'momentum', 'mortimer', 'pompom', 'zip'],
     setup: '{driver}’s mum is on speakerphone. She knows you’re there.',
     choices: [
       { label: 'Say hello' },
