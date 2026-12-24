@@ -1619,6 +1619,12 @@ strong {
   display: contents;
 }
 
+/* It can only be read on a card, and here it isn't on one. */
+.driving-traits .trait-unknown {
+  padding-inline: 6px;
+  background: var(--secret-soft);
+}
+
 .fare {
   font-size: 25px;
   line-height: 1;

@@ -191,6 +191,7 @@
 }
 
 .rules-card h4 {
+  margin: 2px 0 0;
   font: italic 800 19px/1 var(--display);
 }
 
