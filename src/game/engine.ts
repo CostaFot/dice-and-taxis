@@ -1,4 +1,4 @@
-import { advanceBooking, makeOffer, openMarket, refresh, select, setBid, useBookingAbility } from './booking.ts';
+import { advanceBooking, haveWait, makeOffer, openMarket, refresh, select, setBid, useBookingAbility } from './booking.ts';
 import { repay } from './powers.ts';
 import { advanceEncounter, advancePickup, advanceRide, choose, closeEncounter, makeMove, reroll } from './ride.ts';
 import { finishJourney, moveOn } from './run.ts';
@@ -59,6 +59,7 @@ export function perform(run: Run, action: Action): void {
       if (action.type === 'continue') closeEncounter(run);
       return;
     case 'results':
+      if (action.type === 'wait') haveWait(run);
       if (action.type === 'continue') moveOn(run);
       return;
     default:

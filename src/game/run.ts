@@ -473,13 +473,16 @@ function collectDebts(run: Run): void {
   if (run.debts) run.debts = [];
 }
 
+/** Why the day's over, once a journey is, or nothing if there's another one. */
+export function endingOf(run: Run): Ending | null {
+  if (run.misses >= run.loadout.lives) return 'late';
+  if (run.index >= JOURNEYS - 1) return 'complete';
+  return run.money < CHEAPEST_RIDE ? 'broke' : null;
+}
+
 /** What comes after the results screen: the next appointment, or the end of the day. */
 export function moveOn(run: Run): void {
-  let ending: Ending | null = null;
-  if (run.misses >= run.loadout.lives) ending = 'late';
-  else if (run.index >= JOURNEYS - 1) ending = 'complete';
-  else if (run.money < CHEAPEST_RIDE) ending = 'broke';
-
+  const ending = endingOf(run);
   if (ending) {
     run.ending = ending;
     run.phase = 'over';

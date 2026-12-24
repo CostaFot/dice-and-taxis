@@ -77,6 +77,8 @@ export const MARKET = {
   refreshCost: 5,
   /** Each refresh in the same trip costs this much more. */
   refreshStep: 5,
+  /** What it costs to have somebody wait for you. */
+  waitCost: 10,
   /** Others who have to turn up before anybody can come back. */
   memory: 4,
   /** And before they're as likely as anybody. It goes up evenly in between, and carries on from one day to the next. */
