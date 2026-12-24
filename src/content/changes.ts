@@ -34,6 +34,14 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.6.2',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Both papers in every city have been rewritten, so a story makes sense the first time.', ticket: 'COS-581', issue: 13 },
+      { says: 'Nobody in the papers is shouting. The Red Light is still allowed one exclamation mark at a time.', ticket: 'COS-581', issue: 13 },
+    ],
+  },
+  {
     version: '0.6.1',
     date: '2026-12-24',
     changes: [
