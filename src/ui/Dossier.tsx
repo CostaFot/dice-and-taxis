@@ -1,12 +1,14 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
-import { Icon } from '../art/icons.tsx';
+import { CityMark, Icon } from '../art/icons.tsx';
 import type { Mood } from '../art/kit.tsx';
 import { Portrait } from '../art/portraits.tsx';
+import { CITIES } from '../content/cities.ts';
 import { DOSSIERS, type Fact } from '../content/dossiers.ts';
 import { driver } from '../content/drivers.ts';
 import { PAPER } from '../content/paper.ts';
 import { TRAITS } from '../content/traits.ts';
 import { hasNews, isOpenBook, outAfter } from '../game/familiar.ts';
+import { formsOf } from '../game/powers.ts';
 import { type History, historyWith, type Trip } from '../game/progress.ts';
 import { REVIEW } from '../game/tuning.ts';
 import type { Driver, DriverId } from '../game/types.ts';
@@ -25,22 +27,26 @@ interface OpensProps {
   first?: () => void;
   /** There's nothing left to find out, so it's a tick and not a folder. Anything they haven't read yet still comes first. */
   done?: boolean;
+  /** It's a list of people to choose from, so it says who they've never ridden with. */
+  choosing?: boolean;
 }
 
 /** Goes over a driver's picture and makes it something to tap. Purple when there's something new to read. */
-export function Opens({ id, first, done = false }: OpensProps) {
+export function Opens({ id, first, done = false, choosing = false }: OpensProps) {
   const { save, run } = useStore();
   const news = hasNews(save, run, id);
-  const { name } = driver(id);
-  const about = news ? ', with something new in it' : done ? ', which has everything in it' : '';
+  // On the first day it'd be everybody.
+  const stranger = choosing && !news && save.days > 0 && run !== null && !run.met.includes(id);
+  const { name, pronouns } = driver(id);
+  const about = news ? ', with something new in it' : stranger ? `. You’ve never ridden with ${pronouns.them}` : done ? ', which has everything in it' : '';
   const open = () => {
     first?.();
     game.open(id);
   };
   return (
     <button type="button" className="opens" aria-haspopup="dialog" aria-label={`${name}’s dossier${about}`} onClick={open}>
-      <span className={news ? 'opens-tab opens-new' : done ? 'opens-tab opens-done' : 'opens-tab'}>
-        <Icon name={done && !news ? 'check' : 'folder'} size={14} />
+      <span className={news ? 'opens-tab opens-new' : stranger ? 'opens-tab opens-stranger' : done ? 'opens-tab opens-done' : 'opens-tab'}>
+        {stranger ? 'New' : <Icon name={done && !news ? 'check' : 'folder'} size={14} />}
       </span>
     </button>
   );
@@ -146,6 +152,9 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
   const out = outAfter(id, trips);
   const known = (run ?? save).known.includes(id);
   const city = run?.city ?? 'normal';
+  // Whoever's driving looks the way they do right now.
+  const { ride } = run ?? {};
+  const forms = run && ride?.driver === id ? formsOf(run, ride).map((form) => form.id) : undefined;
   const [pokes, setPokes] = useState(0);
   const lines = [d.quote, ...d.idle];
   const poke = () => {
@@ -175,7 +184,7 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
             </span>
           </button>
           <button type="button" className="dossier-face" aria-label={`Poke ${d.short}`} onClick={poke}>
-            <Portrait key={pokes} id={id} mood={pokes === 0 ? moodOf(history) : pokes % PATIENCE === 0 ? 'bad' : 'good'} />
+            <Portrait key={pokes} id={id} mood={pokes === 0 ? moodOf(history) : pokes % PATIENCE === 0 ? 'bad' : 'good'} forms={forms} />
           </button>
           <Speech key={pokes}>{lines[pokes % lines.length]}</Speech>
         </header>
@@ -184,6 +193,11 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
           <p>
             <Stars n={d.stars} size={15} /> {file?.role}
           </p>
+          {d.city && (
+            <p className="dossier-only">
+              <CityMark id={d.city} /> Only in {CITIES[d.city].name}
+            </p>
+          )}
           <p className="dossier-trips">
             <strong>{trips}</strong> {trips === 1 ? 'journey' : 'journeys'}
           </p>

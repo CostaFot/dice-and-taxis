@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { PERK_GROUPS, PERK_LIST } from '../src/content/perks.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { traitIdsOf } from '../src/game/familiar.ts';
 import { fill, remark } from '../src/game/ride.ts';
@@ -104,5 +105,19 @@ describe('the city', () => {
       const groups = (item.needs ?? []).map((id) => CONDITIONS[id].group);
       expect(new Set(groups).size, item.id).toBe(groups.length);
     }
+  });
+});
+
+describe('the perks on the home screen', () => {
+  const [bonuses, abilities, special] = PERK_GROUPS.map(({ perks }) => perks.map(({ id }) => id));
+
+  it('are all in one group', () => {
+    expect(PERK_GROUPS.flatMap(({ perks }) => perks).sort((a, b) => PERK_LIST.indexOf(a) - PERK_LIST.indexOf(b))).toEqual(PERK_LIST);
+  });
+
+  it('are where somebody would look for them', () => {
+    expect(abilities).toEqual(['backseat', 'voucher', 'airplane', 'shameless']);
+    expect(bonuses).toContain('savings');
+    expect(special).toEqual(expect.arrayContaining(['godfather', 'rubberStamp']));
   });
 });

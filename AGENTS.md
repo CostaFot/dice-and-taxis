@@ -186,6 +186,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
+  `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
   `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
   from the numbers, so it can't be wrong about them. `cards.ts` stops the clock for anything with `popover` on it
@@ -210,6 +211,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     works out what their notes sound like, and `write.ts` is shorthand for writing parts. `pit.ts` gets a
     band ready while you wait for the car, and `worker.ts` does the sums out of the way of the screen.
     None of it's fetched until somebody's on their way.
+  - The inspector's music goes under theirs. `themes/inspector.ts` is what he plays, and `shade.ts` fits it to whoever's
+    driving: their speed, their bars, and the key it clashes with least. `scoreFor` says how close he is.
   - What lands on the screen lands in `cues.ts` as well. Move one and move the other.
 - `scripts/`: the bots and the simulator, and the checks that look at the screens and listen to the
   sounds.
@@ -261,7 +264,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   A meter needs an id in `MeterId`, because its card opens by itself once and a save remembers which have.
   A debt goes in `OWING`, and follows the player from cab to cab until it's paid. Their portrait gets `forms`,
   so somebody who turns into something can look like it. Every form and move has a sound in `changes.ts`.
-  A form that `shakes` the screen should be one that costs something to get to.
+  A form that `shakes` the screen should be one that costs something to get to. One with a `report` is one you couldn't
+  miss: `Turn.tsx` makes something of the moment, and the results have a line about it.
 - **A perk:** its id in `PerkId`, an entry in `perks.ts` and a picture in `icons.tsx`. One that's at work
   on a ride has `titles`: for each rank, a name, what it does and the same `Effects` a trait has. Those
   need nothing else. One that changes what you start with goes in `loadoutFor` (`progress.ts`).
@@ -282,9 +286,12 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   voice, which is at the top of its file. No new facts and no amounts.
 - **A city's papers:** a file in `papers/`, two ids in `TitleId`, two journalists, two mastheads, and what
   each of them looks like in `edition.css`.
-- **A city** needs its own inspector: an entry in `INSPECTOR` and one in `AGAIN` (`inspector.ts`), a variant of his
+- **A city** needs a mark in `MARKS` (`icons.tsx`), for whoever only drives there. It's one solid shape that works at 14px.
+  It also needs its own inspector: an entry in `INSPECTOR` and one in `AGAIN` (`inspector.ts`), a variant of his
   encounter, a scene, him from above in `src/art/inspector.tsx`, a perk with `after`, and a few lines in
-  `papers/inspector.ts`. `ONLY=inspector npm run screens` looks at every screen he's on.
+  `papers/inspector.ts`. `ONLY=inspector npm run screens` looks at every screen he's on. It needs a band for him as
+  well, in `INSPECTOR_THEME` (`sound/themes/inspector.ts`): the same tune on whatever they play there, written in D minor.
+  `npm run themes -- inspector` turns it up or down.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
   encounter that `needs` it, a headline in `news`, a sound in `NEWS_SOUNDS`, and something to see on
   the map, in `OUTSIDE` (`outside.ts`). Give it an upside. Look at the map with the whole city in view

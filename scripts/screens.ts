@@ -7,13 +7,13 @@ import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
-import { MOVES, POWERS } from '../src/content/powers.ts';
+import { FORMS, MOVES, POWERS } from '../src/content/powers.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
 import { edition } from '../src/game/edition.ts';
 import { nameIn, plain } from '../src/game/gossip.ts';
 import { frontPage } from '../src/game/paper.ts';
-import { movesNow, owe } from '../src/game/powers.ts';
+import { isTurn, movesNow, owe } from '../src/game/powers.ts';
 import { slipIn } from '../src/game/familiar.ts';
 import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
 import { remark } from '../src/game/ride.ts';
@@ -21,7 +21,7 @@ import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
 import { SOMEBODY } from '../src/game/you.ts';
-import type { CityId, ConditionId, Driver, DriverId, Gossip, Ride, Run } from '../src/game/types.ts';
+import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
@@ -70,6 +70,8 @@ function look(): string[] {
     const least = element.matches('.badge-trait') ? 26 : 43.5;
     if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait')) && box.height < least) say('too small to press', element);
   }
+  // A browser lets people select what's in a dialog, whatever the app says about the rest.
+  for (const box of document.querySelectorAll('dialog[open], [popover]')) if (![...box.querySelectorAll('*'), box].every((part) => getComputedStyle(part).userSelect === 'none')) say('can be selected', box);
   for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
   // The paper hides whatever's off the bottom of it, and the photo gives way before that. It might still
   // be on its way in, so these go by the size it's going to be.
@@ -167,12 +169,16 @@ async function cast(page: Page): Promise<void> {
         const crowd = async (known: boolean, refusal: number | null) => {
           const run = structuredClone(day);
           run.known = known ? people.map(({ id }) => id) : [];
+          run.met = run.known;
           run.market.slots = people.map((d, i) => ({ ...offer, key: 1000 + i, driver: d.id, left: 600, stay: 600 }));
           if (refusal !== null) for (const [i, d] of people.entries()) Object.assign(run.market.slots[i] as object, { says: d.reject[refusal % d.reject.length], saysFor: 600 });
           await open(page, run);
           await page.ask(`(() => { const rows = document.querySelector('.rows'); rows.style.setProperty('--slots', ${slots}); rows.style.maxHeight = '${tall}px'; })()`);
           await sleep(400);
           await check(page, `${where}${known ? ', known' : refusal === null ? '' : ', saying no'}`);
+          const count = (what: string) => page.ask<number>(`document.querySelectorAll('.rows ${what}').length`);
+          if ((await count('.opens-stranger')) !== (known ? 0 : people.length)) report('the wrong people are new', where);
+          if ((await count('.row-only')) !== people.filter((d) => d.city).length) report('the wrong people only work here', where);
         };
         for (let i = 0; i < refusals; i++) await crowd(false, i);
         for (const known of [false, true]) {
@@ -438,6 +444,7 @@ async function reports(page: Page): Promise<void> {
     { label: 'Two disasters', stars: -4 },
   ];
   const words = (run: Run) => Object.values(slipIn(run) ?? {}).join('').length;
+  const OOPS = (id: DriverId): Highlight => ({ driver: id, title: 'That noise', text: 'The engine falls out. It looks relieved.', minutes: 0, money: 35, good: false, news: '' });
   const states = Object.fromEntries(
     DRIVERS.flatMap(({ id, short, review, hidden, city = 'normal' }) => {
       const after = (trips: number, set: (run: Run) => void = () => {}): Run => {
@@ -450,18 +457,24 @@ async function reports(page: Page): Promise<void> {
         set(run);
         return run;
       };
+      // Everything they could have turned into, for whoever brought you and for whoever didn't quite.
+      const forms = [...(POWERS[id]?.meter?.forms.map(({ form }) => form) ?? []), ...(POWERS[id]?.moves.flatMap((move) => MOVES[move].form ?? MOVES[move].boost?.form ?? []) ?? [])];
+      const turned = forms.filter((form) => isTurn(FORMS[form])).flatMap((form) => [
+        [`${short}, still ${form}`, after(1, (run) => Object.assign(run.results[0] ?? {}, { partings: [{ driver: id, forms: [form], turned: form }] }))],
+        [`${short}, ${form} until then`, after(1, (run) => Object.assign(run.results[0] ?? {}, { review: null, partings: [{ driver: id, forms: [form], turned: form }], highlights: [OOPS(id)], drivers: [id, 'doris'] }))],
+      ]);
       const learned = (run: Run) => Object.assign(run.results[0] ?? {}, { learned: { driver: id, trait: hidden } });
       // Whichever of their facts has the most to it, and then what they turn out to be good at, for the few who are.
       const facts = FAMILIAR.facts.map((trips) => after(trips)).sort((a, b) => words(b) - words(a));
       const talent = after(FAMILIAR.talent);
-      return [[`${short}’s secret`, after(1, learned)], [`something about ${short}`, facts[0]], ...(slipIn(talent) ? [[`${short}’s talent`, talent]] : [])];
+      return [[`${short}’s secret`, after(1, learned)], [`something about ${short}`, facts[0]], ...(slipIn(talent) ? [[`${short}’s talent`, talent]] : []), ...turned];
     }),
   ) as Record<string, Run>;
   for (const [width, height] of THREE) {
     await page.size(width, height);
     for (const [name, run] of Object.entries(states)) {
       await open(page, run);
-      if ((await page.ask<number>(`document.querySelectorAll('.report > .portrait').length`)) !== 1) report('not one picture of the driver', name);
+      if (run.results[0]?.review && (await page.ask<number>(`document.querySelectorAll('.report > .portrait').length`)) !== 1) report('not one picture of the driver', name);
       await check(page, `${width}×${height}, the report from ${name}`);
       await page.ask(`document.querySelector('.sheet .scroll').scrollTop = 9999`);
       await check(page, `${width}×${height}, the end of the report from ${name}`);

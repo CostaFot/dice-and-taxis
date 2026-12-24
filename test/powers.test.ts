@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FORMS, MOVES, OWING, POWERS } from '../src/content/powers.ts';
 import { rideMinutes } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import { afterwards, atWork, gaugeOf, leftAs, lookOf, meterMove, movesNow, pleads, stateOf } from '../src/game/powers.ts';
+import { afterwards, atWork, gaugeOf, leftAs, lookOf, meterMove, movesNow, partedFrom, pleads, stateOf } from '../src/game/powers.ts';
 import { oddsFor } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import type { ActiveEncounter, Form, Meter, Move, MoveId, Power, Ride, Run } from '../src/game/types.ts';
@@ -442,6 +442,109 @@ describe('owing somebody', () => {
     until(run, () => run.phase === 'results');
     expect(run.debts).toEqual([]);
     expect(run.results.at(-1)?.ledger).toContainEqual({ kind: 'cost', label: 'Steve’s favour', amount: -10 });
+  });
+});
+
+describe('turning into something you couldn’t miss', () => {
+  const REPORT = { still: 'Still is.', was: 'Was.' };
+  const arrive = (run: Run) => {
+    rideOf(run).stops = [];
+    until(run, () => run.phase === 'results');
+    return run.results.at(-1);
+  };
+  const how = (run: Run) => {
+    const result = arrive(run);
+    return result && partedFrom(result, 'steve');
+  };
+
+  it('is on the results, for as long as they’re like that', () => {
+    form('irritated', { report: REPORT });
+    give({ meter: { ...METER, adds: { good: 2, bad: -2 } } });
+    const run = riding('steve');
+    past(run, GOOD);
+    expect(rideOf(run).been).toEqual(['irritated']);
+    expect(how(run)).toEqual({ driver: 'steve', forms: ['irritated'], turned: 'irritated' });
+  });
+
+  it('is on them as something that’s over, once they’ve changed back', () => {
+    form('irritated', { report: REPORT });
+    give({ meter: { ...METER, adds: { good: 2, bad: -2 } } });
+    const run = riding('steve');
+    past(run, GOOD);
+    past(run, BAD);
+    expect(how(run)).toEqual({ driver: 'steve', forms: ['calm'], turned: 'irritated' });
+  });
+
+  it('is the most of anything they were, if it was more than one thing', () => {
+    form('irritated', { report: REPORT });
+    form('berserker', { report: REPORT });
+    give({ meter: { ...METER, forms: [...METER.forms, { from: 5, form: 'berserker' }], adds: { good: 2, bad: -6 } } });
+    const run = riding('steve');
+    past(run, GOOD);
+    past(run, GOOD);
+    past(run, BAD);
+    expect(rideOf(run).been).toEqual(['irritated', 'berserker']);
+    expect(how(run)).toMatchObject({ forms: ['calm'], turned: 'berserker' });
+  });
+
+  it('isn’t anything small', () => {
+    give({ meter: { ...METER, adds: { good: 2 } } });
+    const run = riding('steve');
+    past(run, GOOD);
+    expect(how(run)).toEqual({ driver: 'steve', forms: ['irritated'] });
+    expect(arrive(riding('doris'))).not.toHaveProperty('partings');
+  });
+
+  it('counts when they turn up like it, are asked to, or are owed it', () => {
+    form('irritated', { report: REPORT });
+    give({ form: 'irritated', moves: [] });
+    expect(how(riding('steve'))).toMatchObject({ turned: 'irritated' });
+
+    move('roast', { boost: { rolls: 1, effects: {}, form: 'irritated' } });
+    give({ moves: ['roast'] });
+    const asked = riding('steve');
+    perform(asked, { type: 'move', move: 'roast' });
+    past(asked, GOOD);
+    expect(how(asked)).toEqual({ driver: 'steve', forms: [], turned: 'irritated' });
+
+    OWING.steve = { to: 'steve', name: 'Steve’s favour', first: 10, more: 5, most: 3, does: '' };
+    move('wish', { at: ['bad'], rescues: {}, owes: true });
+    give({ moves: ['wish'], meter: { ...METER, owed: true, forms: [{ from: 0, form: 'calm' }, { from: 1, form: 'irritated' }] } });
+    const owed = riding('steve');
+    // The last journey, when the debt's gone by the time you're reading about it.
+    owed.index = 4;
+    stop(owed, BAD);
+    perform(owed, { type: 'move', move: 'wish' });
+    perform(owed, { type: 'continue' });
+    expect(how(owed)).toMatchObject({ forms: ['irritated'], turned: 'irritated' });
+    expect(owed.debts).toEqual([]);
+  });
+
+  it('is remembered about somebody who left you on the way, and not on the next journey', () => {
+    form('irritated', { report: REPORT });
+    give({ meter: { ...METER, adds: { good: 2 } } });
+    const run = riding('steve');
+    past(run, GOOD);
+    stop(run, BAD);
+    active(run).outcome = { text: '', news: '', stranded: true };
+    perform(run, { type: 'continue' });
+    expect(run.phase).toBe('booking');
+    perform(run, { type: 'skip' });
+    const [result] = run.results;
+    expect(result && partedFrom(result, 'steve')).toMatchObject({ turned: 'irritated' });
+    perform(run, { type: 'continue' });
+    expect(run).not.toHaveProperty('partings');
+  });
+
+  it('says so in a line', () => {
+    const told = Object.values(kept.forms).filter(({ report }) => report);
+    expect(told.length).toBeGreaterThan(5);
+    for (const { name, report } of told) {
+      for (const line of Object.values(report ?? {})) {
+        expect(line, name).toMatch(/^[A-Z].*[.]$/);
+        expect(line.length, `${name}: ${line}`).toBeLessThanOrEqual(75);
+      }
+    }
   });
 });
 

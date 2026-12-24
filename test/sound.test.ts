@@ -9,7 +9,7 @@ import { startRun, wayOf } from '../src/game/run.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
 import type { Action, Run } from '../src/game/types.ts';
 import { readLine } from '../src/sound/band.ts';
-import { BAR, type Cue, cuesFor, levelCues, scoreFor } from '../src/sound/cues.ts';
+import { BAR, type Cue, cuesFor, levelCues, scoreFor, TURN } from '../src/sound/cues.ts';
 import { SOUNDS } from '../src/sound/all.ts';
 import { LEVELS } from '../src/sound/levels.ts';
 import { lengthOf } from '../src/sound/music.ts';
@@ -119,6 +119,24 @@ describe('cues', () => {
     expect(after(-2)).toEqual(['good', 'good', 'good']);
     expect(after(0)).toEqual([]);
     expect(after(20)).toEqual(['cuckoo']);
+  });
+
+  it('waits for the moment when a driver turns into something, and doesn’t for anything small', () => {
+    const cueFor = (gauge: number) => {
+      const run = riding('grit');
+      Object.assign(run.ride ?? {}, { gauge });
+      meet(run, 'geese');
+      // It goes well, so he's only one stop angrier.
+      Object.assign(run.encounter ?? {}, { dice: [6, 6] });
+      perform(run, { type: 'choose', choice: 0 });
+      until(run, () => run.encounter?.stage === 'result');
+      const before = { ...home, screen: 'day', run } satisfies State;
+      const next = structuredClone(run);
+      perform(next, { type: 'continue' });
+      return cuesFor(before, { ...before, run: next }).find((cue) => 'form' in cue);
+    };
+    expect(cueFor(1)).toEqual({ at: TURN, form: 'berserker' });
+    expect(cueFor(0)).toEqual({ then: -0.1, form: 'irritated' });
   });
 
   it('has a clock ticking for the last few minutes, unless the music’s doing that, and one cuckoo', () => {

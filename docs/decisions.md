@@ -200,6 +200,9 @@ either.
 - **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
+- **The home screen starts with which day it is,** from 24 December 2026, because the days matter now that
+  somebody's counting them. It's the day you're on and not how many you've finished, the same as the number on
+  that evening's papers. It never hints at when the inspector's coming.
 - **On a big screen it sits on plain asphalt grey.** It was maroon for an hour, and that much of any
   colour is too much.
 
@@ -511,6 +514,11 @@ From the design notes on driver dossiers, December 2026.
   “Something” since the first time you got in, and all that changes is that you know what it is. One is
   worth no more than an ordinary trait. There are four of them among fifty drivers, and between them they get
   a new player to the end of the day about one time more in a hundred. Nobody needs one to finish.
+- **“New” is somebody you've never ridden with.** In the list of drivers it's where their folder would be, and it
+  still opens their dossier. Costa's brother asked how you could tell (issue 19), and you couldn't. It isn't there
+  on your first day, because everybody would have one.
+- **Somebody who only drives in one city has its mark by their name,** and their dossier says which. A cone's Normal
+  City, a chip's Future City and a castle's Fantasy City. Whoever drives everywhere hasn't got one.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **Once there's nothing left to find out they get a tick on the home screen,** and a frame, and it says how
@@ -579,6 +587,22 @@ What the ten of them do. The numbers are in `src/content/powers.ts`.
 | Lady Overdrive | Energy | Down with every protocol, and by more once you've set off | A protocol lasts the ride: faster, safer, or knowing how the dice will land. With no energy left her rolls are a bit worse | Every ride |
 | Dollop | Hunger | Up at every stop. Down with a bun or a cake | Full, it rolls better. Starving, it rolls worse and you buy it lunch at every stop. Anything you feed it comes with a surprise | Every day |
 
+### When one of them changes
+
+From Costa's brother's notes of 24 December 2026. Grit could be in an absolute road rage when you got there and
+look perfectly calm about it on the results.
+
+- **You see it happen.** Reading how it went comes first, and the gauge says what's coming. Once you've carried on,
+  the old picture holds on for a second, rattles, and goes. The new one's got its name across it for as long as it
+  takes to read. When you've asked for it yourself it's straight away, in the mirror or on the road.
+- **It stays as long as it's true,** on the results, in “On the way” and in their dossier while they're driving.
+- **If they've changed back they look like themselves,** and there's one line about it in the driver report.
+  Somebody who left you on the way gets theirs after the last thing that happened with them.
+- **Only the ones you couldn't miss:** Grit from Livid up, Barry's three flavours, Voltage overloaded, Clementine
+  after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
+  that's enough. Having a `report` in `content/powers.ts` is what makes it one.
+- **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
+
 ## Perks that change what's worth doing
 
 From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you
@@ -610,6 +634,12 @@ way. Four more do.
   the end of about one more day in ten. Leaving three minutes earlier is still worth twice that. The
   letter hardly helps with finishing. You just lose with more money.
 
+**On the home screen they're in three groups:** permanent bonuses, abilities and special perks. MikeFot asked for
+that, and for it to stay one list with nothing to open and rows no taller than they were. Special perks are the
+ones with names for their ranks and whatever beats the inspector. No shame sits with the abilities, because it's
+no use without one, and hasn't got the label that says there's a button for it. The groups are only for looking
+at: picking a perk and what it does are the same as before.
+
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
 Anybody who'd have a word to say to them has one. Don Meteretti's got one in all five, because he knows them.
@@ -628,6 +658,10 @@ brass man in every city, in a filing cabinet, an office with legs or a dragon wi
   the same whoever you're looking at. How likely they are to lose him goes underneath, in the same three words as
   everything else. It was a small white label on the map before, and Costa's brother didn't notice it
   ([issue 25](https://github.com/CostaFot/dice-and-taxis/issues/25)). The map gives up the room for it, and then the jokes.
+- **He has a tune, and it's the same backwards as forwards.** It's on his clockwork, it's in every city, and it goes under
+  the driver's own music and not instead of it. It starts when you set off and builds as he closes in. When he stops you
+  it's nearly all his, and faster, and once it's settled it fades and the driver's comes back up. Nothing in it jumps out
+  at anybody. It's no louder than the driver's was, because there's a choice to read.
 - **He takes the place of an encounter you'd have had anyway,** so a day with him in it isn't a longer one. He's never on
   the first journey or the last.
 - **It costs about a quarter of an hour when it goes badly,** which is nearly a miss by itself. It never ends the day by
