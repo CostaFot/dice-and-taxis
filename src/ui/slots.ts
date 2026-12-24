@@ -100,10 +100,13 @@ export const isTaken = (slot: number): boolean => inside(slot) !== null;
 
 export const isGone = (slot: number): boolean => inside(slot)?.gone === true;
 
-/** Who's in there, deleted or not. Anything added to a save since it was written starts out empty. */
+/**
+ * Who's in there, deleted or not. Anything added to a save since it was written starts out empty, and nothing that's
+ * been closed to beginners since is closed to them.
+ */
 export function passengerIn(slot: number): Passenger {
   const { save: old, run = null } = inside(slot) ?? {};
-  const save = { ...newSave(), ...old };
+  const save: Save = old ? { ...newSave(), ...old, allOpen: old.allOpen ?? true } : newSave();
   return { save: { ...save, you: recognise(save.you) }, run: playable(run) ? run : null };
 }
 

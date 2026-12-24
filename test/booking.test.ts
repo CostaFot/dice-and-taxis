@@ -5,9 +5,10 @@ import { acceptChance, priceOf, refreshCost } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { toFive } from '../src/game/money.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
+import { POWERS } from '../src/content/powers.ts';
 import { MARKET } from '../src/game/tuning.ts';
 import type { AbilityId, DriverId, Offer, Run } from '../src/game/types.ts';
-import { booking, until } from './helpers.ts';
+import { booking, newRun, until } from './helpers.ts';
 
 const firstOffer = (run: Run): Offer => run.market.slots.find((offer) => offer !== null) as Offer;
 
@@ -41,6 +42,73 @@ describe('the clock', () => {
     perform(run, { type: 'select', key: firstOffer(run).key });
     perform(run, { type: 'offer' });
     advance(run, 0.5);
+    expect(run.clock).toBeGreaterThan(clock);
+  });
+});
+
+describe('the first booking of the day', () => {
+  /** As it is when it opens. */
+  const opened = (options = {}): Run => {
+    const run = newRun(options);
+    perform(run, { type: 'start' });
+    return run;
+  };
+
+  it('waits until somebody’s been tapped, however long that takes', () => {
+    for (const firstDay of [true, false]) {
+      const run = opened({ firstDay });
+      const before = structuredClone(run);
+      for (let i = 0; i < 600; i++) advance(run, 0.1);
+      expect(run).toEqual(before);
+      perform(run, { type: 'select', key: firstOffer(run).key });
+      advance(run, 1);
+      expect(run.clock).toBeCloseTo(before.clock + 0.2);
+      expect(firstOffer(run).left).toBeCloseTo(firstOffer(before).left - 1);
+    }
+  });
+
+  it('is the only one that does', () => {
+    const run = opened();
+    perform(run, { type: 'skip' });
+    perform(run, { type: 'continue' });
+    perform(run, { type: 'start' });
+    expect(run.index).toBe(1);
+    const { clock } = run;
+    advance(run, 1);
+    expect(run.clock).toBeCloseTo(clock + 0.2);
+  });
+
+  it('doesn’t wait again when whoever they booked never turns up', () => {
+    const run = opened();
+    perform(run, { type: 'select', key: firstOffer(run).key });
+    perform(run, { type: 'offer' });
+    if (run.market.bid) run.market.bid.chance = 1;
+    until(run, () => run.phase === 'pickup');
+    if (run.ride) run.ride.pickup.cancelAt = 0;
+    until(run, () => run.phase === 'cancelled');
+    perform(run, { type: 'continue' });
+    expect(run).toMatchObject({ phase: 'booking', index: 0 });
+    const { clock } = run;
+    advance(run, 1);
+    expect(run.clock).toBeGreaterThan(clock);
+  });
+
+  it('lets them have new faces first, and doesn’t wait for anybody who’s spent it all on that', () => {
+    const run = opened();
+    perform(run, { type: 'refresh' });
+    const { clock } = run;
+    advance(run, 5);
+    expect(run.clock).toBe(clock);
+    run.money = 5;
+    advance(run, 1);
+    expect(run.phase).toBe('results');
+  });
+
+  it('carries on as it was on a day that started before it waited for anybody', () => {
+    const run = opened();
+    delete run.market.held;
+    const { clock } = run;
+    advance(run, 1);
     expect(run.clock).toBeGreaterThan(clock);
   });
 });
@@ -126,6 +194,24 @@ describe('the marketplace', () => {
       const average = usual.reduce((sum, times) => sum + times, 0) / usual.length;
       for (const { id } of locals) expect(seen.get(id), id).toBeGreaterThan(average * 0.9);
     }
+  });
+
+  it('keeps anybody with a gauge, favours or debts away from a beginner, and nobody else', () => {
+    const about = (basics: boolean) => {
+      const seen = new Set<DriverId>();
+      for (let seed = 1; seed <= 500; seed++) for (const offer of booking({ seed, basics }).market.slots) if (offer) seen.add(offer.driver);
+      return seen;
+    };
+    const could = DRIVERS.filter(({ id, city = 'normal' }) => city === 'normal' && id !== 'vesper').map(({ id }) => id);
+    expect([...about(false)].sort()).toEqual(could.toSorted());
+    expect([...about(true)].sort()).toEqual(could.filter((id) => !POWERS[id]).sort());
+  });
+
+  it('doesn’t keep anybody away from their own city', () => {
+    const seen = new Set<DriverId>();
+    for (let seed = 1; seed <= 200; seed++) for (const offer of booking({ seed, city: 'eldritch', basics: true }).market.slots) if (offer) seen.add(offer.driver);
+    expect(POWERS.evelyn).toBeTruthy();
+    expect(seen.has('evelyn')).toBe(true);
   });
 
   it('never shows the same driver twice', () => {

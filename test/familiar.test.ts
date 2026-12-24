@@ -71,6 +71,20 @@ describe('knowing a driver', () => {
   });
 });
 
+describe('where they’ve driven you', () => {
+  it('is every city you’ve finished a journey in, once each', () => {
+    let save = newSave();
+    for (const city of ['future', 'normal', 'future'] as const) save = bank(save, arrive(riding('doris', { city })));
+    expect(save.history.doris).toMatchObject({ trips: 3, cities: ['future', 'normal'] });
+  });
+
+  it('starts from now for somebody from before anybody kept track', () => {
+    const save = bank(newSave(), arrive(riding('kev')));
+    delete save.history.kev?.cities;
+    expect(bank(save, arrive(riding('kev', { city: 'fantasy' }))).history.kev).toMatchObject({ trips: 2, cities: ['fantasy'] });
+  });
+});
+
 describe('a talent', () => {
   it('is always at work, whether or not they know about it', () => {
     for (const d of talented) {

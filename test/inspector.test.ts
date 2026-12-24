@@ -64,6 +64,9 @@ function settled(run: Run, dice: number[], choice = 0): Run {
   return run;
 }
 
+/** Somebody who can go anywhere. */
+const anywhere: Save = { ...newSave(), allOpen: true };
+
 /** Plays this many days, in the marked city if there is one, or wherever they'd rather go. */
 const days = (save: Save, many: number, where: (marked: CityId | null, day: number) => CityId = (marked) => marked ?? 'normal', quickly = false) => {
   const seen: number[] = [];
@@ -137,7 +140,7 @@ describe('when he turns up', () => {
   it('is in one city at a time, and a different one each day', () => {
     // Never where he is, so it goes all the way round every time.
     const elsewhere = (marked: CityId | null): CityId => HERE.find((city) => city !== marked) ?? 'normal';
-    const { seen, marks } = days(newSave(), 45, elsewhere, true);
+    const { seen, marks } = days(anywhere, 45, elsewhere, true);
     expect(seen).toEqual([]);
     const window = (from: number) => [9, 10, 11].map((day) => from + day);
     expect(marks.map(([day]) => day)).toEqual([0, 11, 22, 33].flatMap(window));
@@ -146,24 +149,43 @@ describe('when he turns up', () => {
   });
 
   it('is up to them, because they’ve been told where', () => {
-    const often = (where?: Parameters<typeof days>[2]) => days(newSave(), 900, where, true).seen.length;
+    const often = (where?: Parameters<typeof days>[2]) => days(anywhere, 900, where, true).seen.length;
     // As often as he ever came.
     expect(often()).toBeGreaterThanOrEqual(Math.floor(900 / CHASE.every[1]));
     expect(often()).toBeLessThanOrEqual(900 / CHASE.every[0]);
     // About half that, for somebody who isn't looking.
-    const anywhere = often((_, day) => OPEN[(day * 7919) % 101 % OPEN.length] ?? 'normal') / often();
-    expect(anywhere).toBeGreaterThan(0.35);
-    expect(anywhere).toBeLessThan(0.7);
+    const byChance = often((_, day) => OPEN[(day * 7919) % 101 % OPEN.length] ?? 'normal') / often();
+    expect(byChance).toBeGreaterThan(0.35);
+    expect(byChance).toBeLessThan(0.7);
   });
 
   it('carries on from the last city that was marked, once he’s been', () => {
-    const { seen, marks } = days(newSave(), 90, undefined, true);
+    const { seen, marks } = days(anywhere, 90, undefined, true);
     expect(seen.length).toBeGreaterThan(3);
     for (const [i, [day, city]] of marks.entries()) {
       expect(city).toBe(OPEN[i % OPEN.length]);
       const last = seen.filter((it) => it < day).at(-1) ?? 0;
       expect(day - last).toBeGreaterThanOrEqual(CHASE.every[0]);
     }
+  });
+
+  it('is only ever in a city that’s open', () => {
+    /** The three days, for somebody who doesn't earn anything on them. */
+    const marks = (points: number, inspectorNext: CityId = 'normal') => {
+      let save: Save = { ...newSave(), points, days: 8, inspectorSince: 0, inspectorDue: 11, inspectorNext };
+      return [9, 10, 11].map(() => {
+        const marked = markedIn(save);
+        save = { ...bank(save, { ...startRun({ seed: 1, loadout: loadoutFor(save) }), money: 0 }), points };
+        return marked;
+      });
+    };
+    expect(marks(0)).toEqual(['normal', 'normal', 'normal']);
+    // Level 5, then 6, then 7.
+    expect(marks(1960)).toEqual(['normal', 'future', 'normal']);
+    expect(marks(2850)).toEqual(['normal', 'future', 'fantasy']);
+    expect(marks(3900, 'fantasy')).toEqual(['fantasy', 'eldritch', 'normal']);
+    // Nobody's level goes down, but it wouldn't leave him nowhere.
+    expect(marks(0, 'eldritch')).toEqual(['normal', 'normal', 'normal']);
   });
 
   it('doesn’t say he’s there, and stops saying anything once he is', () => {
@@ -386,8 +408,8 @@ describe('what’s remembered about him', () => {
   });
 
   it('is the first of his three days, if all they’d kept was when he’s due', () => {
-    const { inspectorSince: _, inspectorNext: __, ...old } = { ...newSave(), days: 20, points: 900, inspectorDue: 24 };
-    const read = (days: number): Save => ({ ...newSave(), ...(JSON.parse(JSON.stringify({ ...old, days })) as Partial<Save>) });
+    const { inspectorSince: _, inspectorNext: __, ...old } = { ...anywhere, days: 20, points: 900, inspectorDue: 24 };
+    const read = (days: number): Save => ({ ...anywhere, ...(JSON.parse(JSON.stringify({ ...old, days })) as Partial<Save>) });
     expect([20, 21, 22].map((days) => markedIn(read(days)))).toEqual([null, null, null]);
     // There's a day in between that he doesn't come on, and it's still remembered which one it was.
     const { marks, save } = days(read(20), 6, () => 'fantasy');

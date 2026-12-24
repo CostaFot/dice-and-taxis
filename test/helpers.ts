@@ -18,10 +18,11 @@ export const outcomesOf = (item: Encounter): Outcome[] => [
 export const newRun = (options: Partial<StartOptions> = {}): Run =>
   startRun({ seed: 1, loadout: loadoutFor(newSave()), firstDay: true, ...options });
 
-/** A run with the market open. */
+/** A run with the market open, and the clock going. They've had a look round. */
 export function booking(options: Partial<StartOptions> = {}): Run {
   const run = newRun(options);
   perform(run, { type: 'start' });
+  run.market.held = false;
   return run;
 }
 
