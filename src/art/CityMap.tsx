@@ -356,7 +356,7 @@ const whole = (n: number) => {
   const sharp = window.devicePixelRatio || 1;
   return Math.round(n * sharp) / sharp;
 };
-/** CSS pixels along the side of one square of the city, while the map's following a car. */
+/** CSS pixels along the side of one square of the city. */
 const square = () => whole(256);
 /** How far each one goes past its own edges, so there's never a gap between two of them. */
 const LAP = 2;
@@ -397,20 +397,21 @@ const Square = memo(function Square({ at, scale, ...city }: { at: string; scale:
 /**
  * The city going past under a car. Drawing it is a lot of work and some browsers do all of it again
  * whenever it moves, so it's cut into squares that are drawn once each and slid along. There are only
- * ever the ones round the car, and the next ones are got ready one at a time.
+ * ever the ones round the car, and the next ones are got ready one at a time. So are all of them while
+ * they're `hidden` behind the whole city.
  */
-function Squares({ corner, shape, scale, names, ...city }: { corner: Corner; shape: { width: number; height: number }; scale: number } & Omit<CityProps, 'box'>) {
+function Squares({ corner, shape, scale, hidden, ...city }: { corner: Corner; shape: { width: number; height: number }; scale: number; hidden: boolean } & Omit<CityProps, 'box'>) {
   const have = useRef<readonly string[]>([]);
   const last = useRef(0);
   const now = performance.now();
   const close = new Set(squaresNear(corner, shape, GONE));
   const kept = have.current.filter((at) => close.has(at));
   const missing = (room: number) => squaresNear(corner, shape, room).filter((at) => !kept.includes(at));
-  let next = missing(0);
-  if (next.length === 0 && now - last.current > APART) next = missing(READY).slice(0, 1);
+  let next = hidden ? [] : missing(0);
+  if (next.length === 0 && now - last.current > APART) next = [...missing(0), ...missing(READY)].slice(0, 1);
   if (next.length > 0) last.current = now;
   have.current = [...kept, ...next];
-  return have.current.map((at) => <Square key={at} at={at} scale={scale} names={names} {...city} />);
+  return have.current.map((at) => <Square key={at} at={at} scale={scale} {...city} />);
 }
 
 export function CityMap({
@@ -421,7 +422,8 @@ export function CityMap({
   conditions,
   place,
   focus,
-  camera = 'glide',
+  smooth = true,
+  close,
   routes,
   children,
 }: {
@@ -435,40 +437,47 @@ export function CityMap({
   place?: Place;
   /** You, or the car you're watching. Whatever's going on out there goes by this. */
   focus?: Point;
-  /** Glide to a new view, go straight there, or keep up with a car that already moves smoothly. */
-  camera?: 'glide' | 'jump' | 'follow';
+  /** Glide to a new view. Off while following a car, which already moves smoothly. */
+  smooth?: boolean;
+  /** Where the map's about to be following a car, and how close up. From there on it's done with `Squares`. */
+  close?: View;
   /** They go under the signs, and everything else goes on top. */
   routes?: ReactNode;
   children?: ReactNode;
 }) {
   const key = conditions.map(keyOf).join();
   const scale = shape.width / view.width;
-  const following = camera === 'follow';
-  const corner: Corner = [whole(shape.width / 2 - view.x * scale), whole(shape.height / 2 - view.y * scale)];
-  const slide = `translate(${corner[0]}px, ${corner[1]}px)`;
-  const transform = following ? `${slide} scale(${scale})` : `translate(${shape.width / 2}px, ${shape.height / 2}px) scale(${scale}) translate(${-view.x}px, ${-view.y}px)`;
-  const className = `map-camera ${camera === 'glide' ? 'map-camera-smooth' : ''} ${scale < NAMED ? 'map-camera-wide' : ''}`;
-  const sizes = { '--name': `${nameSize(scale) / scale}px`, '--landmark': `${LANDMARK_NAME / scale}px` } as CSSProperties;
+  // They only come in one size, so until the zoom's over it's the whole city, with them behind it.
+  const sliding = close !== undefined && !smooth && view.width === close.width;
+  const cornerOf = (at: View, scale: number): Corner => [whole(shape.width / 2 - at.x * scale), whole(shape.height / 2 - at.y * scale)];
+  const slideTo = ([x, y]: Corner) => `translate(${x}px, ${y}px)`;
+  const transform = sliding
+    ? `${slideTo(cornerOf(view, scale))} scale(${scale})`
+    : `translate(${shape.width / 2}px, ${shape.height / 2}px) scale(${scale}) translate(${-view.x}px, ${-view.y}px)`;
+  const sizesAt = (scale: number) => ({ '--name': `${nameSize(scale) / scale}px`, '--landmark': `${LANDMARK_NAME / scale}px` }) as CSSProperties;
+  const moves = { className: `map-camera ${smooth ? 'map-camera-smooth' : ''} ${scale < NAMED ? 'map-camera-wide' : ''}`, style: { ...sizesAt(scale), transform } };
   const moving = useRef<SVGGElement>(null);
   const { under, over } = useOutside(city, key, light, focus ?? place ?? view, place, moving);
   const paper = { width: '100%', height: '100%', viewBox: `0 0 ${shape.width} ${shape.height}`, preserveAspectRatio: 'xMidYMid slice' };
-  const streets = { city, conditions: key, names: named(city, scale, place) };
+  const streets = { city, conditions: key };
+  const near = close && { scale: shape.width / close.width, corner: cornerOf(close, shape.width / close.width) };
   return (
     <div className={`map map-${city} map-${light}`} aria-hidden="true">
-      {following ? (
-        <div className={`${className} map-squares`} style={{ ...sizes, transform: slide }}>
-          <Squares corner={corner} shape={shape} scale={scale} {...streets} />
+      {near && (
+        <div className="map-camera map-squares" style={{ ...sizesAt(near.scale), transform: slideTo(near.corner) }}>
+          <Squares {...near} {...streets} shape={shape} hidden={!sliding} names={named(city, near.scale, place)} />
         </div>
-      ) : (
+      )}
+      {!sliding && (
         <svg {...paper}>
-          <g className={className} style={{ ...sizes, transform }}>
-            <City {...streets} />
+          <g {...moves}>
+            <City {...streets} names={named(city, scale, place)} />
           </g>
         </svg>
       )}
       <canvas ref={under} />
       <svg {...paper}>
-        <g className={className} style={{ ...sizes, transform }} ref={moving}>
+        <g {...moves} ref={moving}>
           {routes}
           {conditions.flatMap((item) => signsOf(item).map((sign, i) => <Sign key={`${item.id}${i}`} {...sign} k={1 / scale} />))}
           {children}

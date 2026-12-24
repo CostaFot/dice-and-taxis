@@ -25,7 +25,7 @@ function City({ id }: { id: CityId }) {
   return (
     <button type="button" className="where-city" onClick={() => game.go(id)}>
       <span className="where-map" ref={frame}>
-        <CityMap city={id} view={{ x, y, width: shape.width / SCALE }} shape={shape} light="day" conditions={[]} camera="jump" />
+        <CityMap city={id} view={{ x, y, width: shape.width / SCALE }} shape={shape} light="day" conditions={[]} smooth={false} />
         <svg className={`where-skyline map-${id} map-day`} viewBox={`0 0 ${SKYLINE.width} ${SKYLINE.height}`} aria-hidden="true">
           <g filter="url(#shade)">
             {skyline.map(([landmark, at, size = 1]) => {
