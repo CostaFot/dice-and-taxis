@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
-import { districtAt, alongRoute } from '../src/game/city.ts';
+import { spotOn } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { encounterWeight, oddsFor, told } from '../src/game/ride.ts';
@@ -48,7 +48,7 @@ describe('encounters', () => {
       if (!roll) throw new Error('No roll');
       const dice = roll.kept.reduce((sum, i) => sum + (roll.dice[i] as number), 0);
       expect(roll.total).toBe(dice + roll.steps.reduce((sum, step) => sum + step.value, 0));
-      expect(roll.steps.map((step) => step.label)).toEqual(['1 star', 'Speed demon', 'Heavy rain']);
+      expect(roll.steps.map((step) => step.label)).toEqual(['1 star', 'Speed demon', 'Summer Cloudburst']);
     }
   });
 
@@ -147,7 +147,7 @@ describe('where you are', () => {
     const ride = run.ride as Ride;
     for (let done = 0; done <= 1; done += 0.05) {
       ride.done = done;
-      const inOldToll = districtAt(alongRoute(ride.route, done)) === 'oldToll';
+      const inOldToll = spotOn(ride.route, done).district === 'oldToll';
       expect(encounterWeight(run, ride, oneWay) > 0).toBe(inOldToll);
     }
   });

@@ -68,12 +68,12 @@ interface Trip {
 function fair(item: Pick<ActiveCondition, 'id' | 'site'>, { from, to }: Trip): boolean {
   const trouble = troubleOf(item);
   if (!trouble || trouble.shut.size === 0) return true;
-  const { shut } = trouble;
+  const { shut, streets } = trouble;
   const city = cityWith(from);
   if ([from, to].some((id) => city.roadsAt(id).every((road) => shut.has(road)))) return false;
   const usual = findRoute(from, to);
   if (!steps(usual).some((road) => shut.has(road))) return true;
-  return minutesFor(findRoute(from, to, { shut }), []) - minutesFor(usual, []) <= LONGEST_DIVERSION;
+  return minutesFor(findRoute(from, to, streets), []) - minutesFor(usual, []) <= LONGEST_DIVERSION;
 }
 
 /** Puts a condition somewhere, if it's the kind that has to be somewhere. In your way, given the choice. */
@@ -124,7 +124,7 @@ export function nextConditions(run: Run, quiet: boolean, trip: Trip): ActiveCond
 
 /** Minutes for an ordinary driver, with each stretch slowed by whatever is going on there. */
 export const minutesFor = (route: readonly NodeId[], active: readonly ActiveCondition[]): number =>
-  stretches(route).reduce((sum, stretch) => sum + (stretch.length / 100) * PACE * delayOn(active, stretch), 0);
+  stretches(route).reduce((sum, stretch) => sum + (stretch.road.length / 100) * PACE * delayOn(active, stretch), 0);
 
 function wayAlong(route: NodeId[], usual: readonly NodeId[], active: readonly ActiveCondition[]): Way {
   const meets = new Set<ConditionId>();
@@ -153,7 +153,7 @@ export function waysBetween(from: NodeId, to: NodeId, active: readonly ActiveCon
   const caught = (route: readonly NodeId[]) =>
     stretches(route)
       .filter(({ district, from: a, to: b }) => avoid.has(district) || slow.has(roadId(a.id, b.id)))
-      .reduce((sum, stretch) => sum + stretch.length, 0);
+      .reduce((sum, { road }) => sum + road.length, 0);
   if (caught(direct.route) === 0) return [direct];
 
   const detour = wayAlong(findRoute(from, to, { ...streets, avoid, slow }), usual, active);

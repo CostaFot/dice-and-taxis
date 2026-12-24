@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
-import { DISTRICT_CENTRES, districtAt, nodeAt, nodeNear } from '../src/game/city.ts';
 import { fill } from '../src/game/ride.ts';
 import type { TraitId } from '../src/game/types.ts';
 import { outcomesOf } from './helpers.ts';
@@ -77,14 +75,5 @@ describe('the city', () => {
       const groups = (item.needs ?? []).map((id) => CONDITIONS[id].group);
       expect(new Set(groups).size, item.id).toBe(groups.length);
     }
-  });
-
-  it('puts an appointment within reach of every district it names', () => {
-    const used = new Set(APPOINTMENTS.map((item) => nodeAt(nodeNear(...item.at)).district));
-    expect([...used].sort()).toEqual(DISTRICT_CENTRES.map((centre) => centre.id).sort());
-  });
-
-  it('labels each district inside itself', () => {
-    for (const centre of DISTRICT_CENTRES) expect(districtAt(centre)).toBe(centre.id);
   });
 });

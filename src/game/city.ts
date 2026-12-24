@@ -82,6 +82,9 @@ export const roadId = (a: NodeId, b: NodeId): RoadId => (a < b ? `${a} ${b}` : `
 interface Link {
   to: NodeId;
   road: Road;
+  id: RoadId;
+  /** Where the middle of it is. */
+  district: DistrictId;
 }
 
 export class City {
@@ -109,9 +112,12 @@ export class City {
     this.stubs = stubs;
 
     const links = new Map<NodeId, Link[]>(nodes.map(({ id }) => [id, []]));
+    const places = new Map(nodes.map((node) => [node.id, node]));
     for (const road of roads) {
-      links.get(road.a)?.push({ to: road.b, road });
-      links.get(road.b)?.push({ to: road.a, road });
+      const [a, b] = [places.get(road.a) as Junction, places.get(road.b) as Junction];
+      const link = { road, id: roadId(road.a, road.b), district: this.districtAt({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }) };
+      links.get(road.a)?.push({ to: road.b, ...link });
+      links.get(road.b)?.push({ to: road.a, ...link });
     }
     this.links = links;
     this.byId = new Map(nodes.map((node) => [node.id, { ...node, district: this.districtAt(node) }]));
@@ -179,10 +185,10 @@ export class City {
     return node;
   }
 
-  road(a: NodeId, b: NodeId): Road {
+  road(a: NodeId, b: NodeId): Pick<Link, 'road' | 'district'> {
     const link = this.links.get(a)?.find(({ to }) => to === b);
     if (!link) throw new Error(`No road from ${a} to ${b}`);
-    return link.road;
+    return link;
   }
 
   /** Whether every step of a route is a road that's really there. */
@@ -192,7 +198,7 @@ export class City {
 
   /** Every road that meets at a junction. */
   roadsAt(id: NodeId): RoadId[] {
-    return (this.links.get(id) ?? []).map(({ to }) => roadId(id, to));
+    return (this.links.get(id) ?? []).map((link) => link.id);
   }
 
   /** The cheapest way from one junction to every other. Ask with the same `how` and it remembers. */
@@ -214,9 +220,8 @@ export class City {
       const [spent, current] = next;
       if (settled.has(current)) continue;
       settled.add(current);
-      for (const { to, road } of this.links.get(current) ?? []) {
+      for (const { to, road, id } of this.links.get(current) ?? []) {
         let price = road.length * COST[road.kind];
-        const id = roadId(current, to);
         if (avoid?.has(this.byId.get(to)?.district as DistrictId) || slow?.has(id)) price *= AVOID_COST;
         if (shut?.has(id)) price *= SHUT_COST;
         if (quick?.has(id)) price *= QUICK_COST;
@@ -334,9 +339,8 @@ export function findRoute(from: NodeId, to: NodeId, how: How = CLEAR): NodeId[] 
 export interface Stretch {
   from: CityNode;
   to: CityNode;
-  length: number;
-  district: DistrictId;
   road: Road;
+  district: DistrictId;
 }
 
 /** A route as pieces of road, each in one district. */
@@ -347,20 +351,21 @@ export function stretches(route: readonly NodeId[]): Stretch[] {
   return route.slice(1).map((id, i) => {
     const from = city.node(route[i] as NodeId);
     const to = city.node(id);
-    const road = city.road(from.id, id);
-    return { from, to, length: road.length, road, district: city.districtAt({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }) };
+    const { road, district } = city.road(from.id, id);
+    return { from, to, road, district };
   });
 }
 
 export const routeLength = (route: readonly NodeId[]): number =>
-  stretches(route).reduce((sum, stretch) => sum + stretch.length, 0);
+  stretches(route).reduce((sum, { road }) => sum + road.length, 0);
 
 /** The point a share of the way along a route, which way it's heading in degrees, and what level it's on. */
 export function alongRoute(route: readonly NodeId[], share: number): Point & { angle: number; level: Level } {
   const pieces = stretches(route);
-  const total = pieces.reduce((sum, piece) => sum + piece.length, 0);
+  const total = pieces.reduce((sum, piece) => sum + piece.road.length, 0);
   let target = Math.max(0, Math.min(1, share)) * total;
-  for (const [i, { from, to, length, road }] of pieces.entries()) {
+  for (const [i, { from, to, road }] of pieces.entries()) {
+    const { length } = road;
     if (target <= length || i === pieces.length - 1) {
       const t = length === 0 ? 0 : Math.min(1, target / length);
       return {

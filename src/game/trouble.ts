@@ -13,6 +13,8 @@ export interface Trouble {
   shut: ReadonlySet<RoadId>;
   slow: ReadonlySet<RoadId>;
   quick: ReadonlySet<RoadId>;
+  /** For finding the way with only this going on. */
+  streets: How;
   /** The middle of every road in it, and of the thing itself. */
   spots: readonly Point[];
   /** Where you'd have to stop: a little way into everything that's shut, and which way that goes, in radians. */
@@ -83,7 +85,7 @@ export function troubleOf(item: Pick<ActiveCondition, 'id' | 'site'>): Trouble |
   const slow = new Set([...all(site.slow)].filter((id) => !shut.has(id) && !quick.has(id)));
   const [x, y] = site.at;
   const spots = city.roads.filter(({ a, b }) => [shut, slow, quick].some((roads) => roads.has(roadId(a, b)))).map((road) => middle(city, road));
-  const trouble = { site, shut, slow, quick, spots: [...spots, { x, y }], barriers: barriersOn(city, shut) };
+  const trouble = { site, shut, slow, quick, streets: { shut, quick }, spots: [...spots, { x, y }], barriers: barriersOn(city, shut) };
   known.set(key, trouble);
   return trouble;
 }

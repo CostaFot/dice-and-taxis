@@ -1,0 +1,127 @@
+import { describe, expect, it } from 'vitest';
+import { APPOINTMENTS } from '../src/content/appointments.ts';
+import { PLANS } from '../src/content/cities.ts';
+import { CONDITION_LIST } from '../src/content/conditions.ts';
+import { cityOf, findRoute, routeLength, roadId, type RoadId } from '../src/game/city.ts';
+import { minutesFor, waysBetween } from '../src/game/run.ts';
+import { keyOf, steps, streetsNow, told, type Trouble, troubleOf } from '../src/game/trouble.ts';
+import { LONGEST_DIVERSION } from '../src/game/tuning.ts';
+import type { CityId, NodeId } from '../src/game/types.ts';
+
+const cities = (Object.keys(PLANS) as CityId[]).map(cityOf);
+
+/** Everywhere you might be setting off from or trying to get to. */
+const placesIn = (id: CityId): NodeId[] => [
+  cityOf(id).near(...PLANS[id].home),
+  ...APPOINTMENTS.filter((item) => (item.city ?? 'normal') === id).map(({ at }) => cityOf(id).near(...at)),
+];
+
+describe.each(cities.map((city) => [city.id, city] as const))('the streets of %s', (id, city) => {
+  const { plan } = city;
+
+  it('get you from anywhere to anywhere, and back in the same time', () => {
+    const home = city.near(...plan.home);
+    for (const node of city.nodes) {
+      const there = findRoute(home, node.id);
+      expect(there.at(-1)).toBe(node.id);
+      expect(routeLength(there)).toBeCloseTo(routeLength(findRoute(node.id, home)));
+    }
+  });
+
+  it('have all their junctions to themselves', () => {
+    for (const other of cities) if (other !== city) for (const node of city.nodes) expect(other.has(node.id)).toBe(false);
+  });
+
+  it('go through eight districts, each named somewhere inside itself', () => {
+    expect(plan.centres).toHaveLength(8);
+    for (const centre of plan.centres) {
+      expect(city.districtAt(centre)).toBe(centre.id);
+      if (centre.label) expect(city.districtAt({ x: centre.label[0], y: centre.label[1] })).toBe(centre.id);
+      expect(city.corners.some(({ district }) => district === centre.id)).toBe(true);
+    }
+  });
+
+  it('go past ten landmarks, with a line about each', () => {
+    expect(new Set(plan.landmarks.map((landmark) => landmark.id)).size).toBe(10);
+    for (const { name, short, line, at } of plan.landmarks) {
+      expect(short.length, name).toBeLessThanOrEqual(24);
+      expect(line.length, name).toBeLessThanOrEqual(110);
+      const near = city.node(city.near(...at));
+      expect(Math.hypot(near.x - at[0], near.y - at[1]), `${name} is on a street`).toBeLessThan(100);
+    }
+  });
+
+  it('have an appointment in every district, once there are any', () => {
+    const used = new Set(placesIn(id).slice(1).map((node) => city.node(node).district));
+    if (used.size > 0) expect([...used].sort()).toEqual(plan.centres.map((centre) => centre.id).sort());
+  });
+});
+
+const sites = CONDITION_LIST.flatMap((condition) =>
+  (condition.sites ?? []).map((site, i) => {
+    const item = { id: condition.id, site: i, left: 1, since: 0 };
+    return [`${keyOf(item)}, ${site.place}`, { condition, site, item, trouble: troubleOf(item) as Trouble }] as const;
+  }),
+);
+
+/** Everywhere you can get to without going down any of these. */
+function reachable(id: CityId, shut: ReadonlySet<RoadId>): Set<NodeId> {
+  const city = cityOf(id);
+  const next = new Map<NodeId, NodeId[]>(city.nodes.map((node) => [node.id, []]));
+  for (const { a, b } of city.roads) {
+    if (shut.has(roadId(a, b))) continue;
+    next.get(a)?.push(b);
+    next.get(b)?.push(a);
+  }
+  const start = city.near(...city.plan.home);
+  const found = new Set([start]);
+  for (const at of found) for (const to of next.get(at) ?? []) found.add(to);
+  return found;
+}
+
+describe.each(sites)('%s', (_, { condition, site, item, trouble }) => {
+  const id = condition.city;
+  const city = cityOf(id);
+  const { shut, slow, quick } = trouble;
+  const places = placesIn(id);
+
+  it('is on roads that are there, and says where', () => {
+    for (const [patches, roads] of [[site.shut, shut], [site.quick, quick]] as const) for (const _ of patches ?? []) expect(roads.size).toBeGreaterThan(0);
+    if (site.slow) expect(slow.size).toBeGreaterThan(0);
+    expect(shut.size + slow.size + quick.size).toBeGreaterThan(0);
+    const near = trouble.spots.slice(0, -1).map(({ x, y }) => Math.hypot(x - site.at[0], y - site.at[1]));
+    expect(Math.min(...near), 'the sign is by the road').toBeLessThan(110);
+    const text = condition.effects.map((effect) => told(item, effect.text));
+    expect(text.join(' ')).toContain(site.place.slice(1));
+    for (const line of text) {
+      expect(line).not.toMatch(/[{}]/);
+      expect(line.length, line).toBeLessThanOrEqual(110);
+    }
+  });
+
+  it('cuts nobody off', () => {
+    const inside = new Set([...shut].flatMap((road) => road.split(' ').map(Number)));
+    const found = reachable(id, shut);
+    expect(city.nodes.filter((node) => !found.has(node.id) && !inside.has(node.id))).toEqual([]);
+    for (const place of places) expect(found, `${place} is behind the barriers`).toContain(place);
+  });
+
+  it('never sends you down a road that’s shut, or miles out of the way', () => {
+    if (places.length < 2) return;
+    let met = 0;
+    for (const from of places) {
+      for (const to of places) {
+        const usual = findRoute(from, to);
+        const long = routeLength(usual);
+        if (long < 300 || long > 1300 || !steps(usual).some((road) => shut.has(road) || slow.has(road))) continue;
+        met += 1;
+        const ways = waysBetween(from, to, [item]);
+        for (const way of ways) for (const road of steps(way.route)) expect(shut).not.toContain(road);
+        const best = Math.min(...ways.map((way) => way.minutes));
+        // Anything longer than this and the day puts it somewhere else instead.
+        if (minutesFor(findRoute(from, to, streetsNow([item])), []) - minutesFor(usual, []) <= LONGEST_DIVERSION) expect(best - minutesFor(usual, [])).toBeLessThan(LONGEST_DIVERSION + 5);
+      }
+    }
+    expect(met, 'somebody runs into it').toBeGreaterThan(1);
+  });
+});

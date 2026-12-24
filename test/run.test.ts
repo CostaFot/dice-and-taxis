@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
-import { findRoute, NODES, nodeNear, routeLength, stretches } from '../src/game/city.ts';
+import { cityOf, findRoute, stretches } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, scoreRun, takePerk } from '../src/game/progress.ts';
 import { minutesFor, nextConditions, startRun, waysBetween } from '../src/game/run.ts';
@@ -9,6 +9,9 @@ import { play, STYLES, type Style } from '../scripts/bot.ts';
 import { booking, newRun } from './helpers.ts';
 
 const human = STYLES[0] as Style;
+const city = cityOf('normal');
+/** A trip across the middle. */
+const across = { from: city.near(110, 330), to: city.near(740, 850) };
 
 describe('a day', () => {
   it('plays out the same way every time from the same seed', () => {
@@ -62,23 +65,11 @@ describe('a day', () => {
   });
 });
 
-describe('the map', () => {
-  it('can get you from anywhere to anywhere', () => {
-    const home = nodeNear(420, 420);
-    for (const node of NODES) expect(findRoute(home, node.id).at(-1)).toBe(node.id);
-  });
-
-  it('is as long there as it is back', () => {
-    const [a, b] = [nodeNear(110, 330), nodeNear(1087, 765)];
-    expect(routeLength(findRoute(a, b))).toBeCloseTo(routeLength(findRoute(b, a)));
-  });
-});
-
 describe('city conditions', () => {
   it('never pile up', () => {
     const run = newRun({ seed: 3 });
     for (let i = 0; i < 20_000; i++) {
-      run.conditions = nextConditions(run, false);
+      run.conditions = nextConditions(run, false, across);
       expect(run.conditions.length).toBeLessThanOrEqual(2);
       const groups = run.conditions.map((item) => CONDITIONS[item.id].group);
       expect(new Set(groups).size).toBe(groups.length);
@@ -92,7 +83,7 @@ describe('city conditions', () => {
     const journeys = 60_000;
     for (let i = 0; i < journeys; i++) {
       run.conditions = [];
-      for (const item of nextConditions(run, false)) {
+      for (const item of nextConditions(run, false, across)) {
         const { rarity } = CONDITIONS[item.id];
         started[rarity] = (started[rarity] ?? 0) + 1;
       }
@@ -109,10 +100,10 @@ describe('city conditions', () => {
   });
 
   it('only slow the stretch of road they are on', () => {
-    const route = findRoute(nodeNear(110, 330), nodeNear(740, 850));
+    const route = findRoute(across.from, across.to);
     const derby = [{ id: 'derby' as const, left: 1, since: 0 }];
     const inside = stretches(route).filter((s) => CONDITIONS.derby.districts?.includes(s.district));
-    const extra = (inside.reduce((sum, s) => sum + s.length, 0) / 100) * 2.3 * ((CONDITIONS.derby.traffic ?? 1) - 1);
+    const extra = (inside.reduce((sum, { road }) => sum + road.length, 0) / 100) * 2.3 * ((CONDITIONS.derby.traffic ?? 1) - 1);
     expect(inside.length).toBeGreaterThan(0);
     expect(minutesFor(route, derby) - minutesFor(route, [])).toBeCloseTo(extra);
   });
@@ -120,13 +111,13 @@ describe('city conditions', () => {
   it('offer a way round when there is one, and it really goes round', () => {
     let offered = 0;
     for (const condition of CONDITION_LIST.filter((item) => item.districts)) {
-      for (const from of NODES.filter((_, i) => i % 9 === 0)) {
-        for (const to of NODES.filter((_, i) => i % 11 === 0)) {
+      for (const from of city.corners.filter((_, i) => i % 9 === 0)) {
+        for (const to of city.corners.filter((_, i) => i % 11 === 0)) {
           const [direct, detour] = waysBetween(from.id, to.id, [{ id: condition.id, left: 1, since: 0 }]);
           if (!direct || !detour) continue;
           offered += 1;
           const inTrouble = (route: number[]) =>
-            stretches(route).filter((s) => condition.districts?.includes(s.district)).reduce((sum, s) => sum + s.length, 0);
+            stretches(route).filter((s) => condition.districts?.includes(s.district)).reduce((sum, { road }) => sum + road.length, 0);
           expect(inTrouble(detour.route)).toBeLessThan(inTrouble(direct.route));
         }
       }
