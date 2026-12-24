@@ -1,5 +1,5 @@
 import type { Theme } from '../theme.ts';
-import { andThen, again, comp, rest, shift } from '../write.ts';
+import { again, andThen, comp, rest, shift } from '../write.ts';
 
 /** The whole thing, which hardly ever happens. */
 const all = 'A4 C5 B4*2 G4*2 E5*2 | D5*3 B4 C5*4 | A4 C5 B4*2 G4*2 A4*2 | G4*8';
@@ -116,6 +116,36 @@ export const theme: Theme = {
             { by: 'lute', line: 'A4 C5 B4*2 G4*2 E5*2 | D5*3 B4 C5*4', loud: 1.05, pan: -0.1 },
             { by: 'gamba', line: 'F2*8, | G2*4, C2*4,', loud: 0.55, pan: 0.15 },
             { by: 'viols', line: 'A3+C4+E4*8, | G3+B3+F4*4, G3+C4+E4*4,', loud: 0.45 },
+          ],
+        };
+      },
+    },
+    eldritch: {
+      how: 'When it wanders off, something under the floorboards has a go at the end. It’s not bad. Nobody’s going to say so.',
+      band: () => {
+        const under = 'E3*2 D3*2 C3*4';
+        return {
+          step: 0.286,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'nylon', line: `${some} | ${most}`, loud: 1.1, pan: -0.1 },
+            { by: 'cello', line: 'F2*8, | E2*6, . . | D3*8, | G2*6, . .', loud: 0.5, pan: 0.15 },
+            { by: 'sunk', line: `${rest(24)} | B2*2 A2*2 G2*4`, loud: 0.8, pan: 0.3 },
+          ],
+          body: [
+            { by: 'nylon', line: `${hardly} | ${most} | ${some} | ${all} | ${rest(8)} | ${hardly} | ${some}`, loud: 0.9, pan: -0.1 },
+            { by: 'sunk', line: `${rest(8)} | ${under} | ${rest(8)} | B2*2 A2*2 G2*4 | ${rest(8)} | A2*2 B2*2 E3*4 | ${rest(40)} | ${rest(6)} G3*2 | ${under} | ${rest(8)} | B2*2 D3*2 E3*4`, loud: 0.72, pan: 0.3 },
+            { by: 'cello', line: 'F2*8, | C3*8, | D3*8, | G2*8, | A2*8, | E2*8, | F2*8, | G2*8, | F2*8, | C3*8, | C3*6, . . | F2*8, | C3*8, | A2*8, | E2*6, . .', loud: 0.45, pan: 0.15 },
+            // It's got to the end by itself, so everybody very quietly comes and stands behind it.
+            { by: 'harmonium', line: `${rest(48)} | A3+C4+E4*8, | G3+B3+D4*4, G3+C4+E4*4, | A3+C4+F4*8, | G3+C4+E4*8, | ${rest(40)}`, loud: 0.42 },
+            { by: 'glassy', line: `${rest(48)} | E5*8, | G5*8, | F5*8, | E5*8, | ${rest(40)}`, loud: 0.3, pan: -0.35 },
+            { by: 'clock', line: `x . . . x . . .`, loud: 0.26, pan: 0.45 },
+          ],
+          close: [
+            { by: 'nylon', line: 'A4 C5 B4*2 G4*2 E5*2 | D5*3 B4 C5*4', loud: 1.05, pan: -0.1 },
+            { by: 'cello', line: 'F2*8, | G2*4, C3*4,', loud: 0.5, pan: 0.15 },
+            { by: 'sunk', line: `${rest(8)} | . . . . C3+E3*4`, loud: 0.7, pan: 0.3 },
           ],
         };
       },

@@ -124,5 +124,39 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A bassoon and an old piano, walking the length of the pier. The last note’s always one step further along than the pier is.',
+      band: () => {
+        const steps = (chords: string) => comp(chords, "x*3' . x*3' . x' . x' .", { mid: 'D4', size: 3 });
+        const only = (which: string) => `${rest(16)} | ${shift(which, 12)}`;
+        const HOME = "F3+Bb3+D4*3' .";
+        const planks = 'x . . . x . . . x . x . x . . . x . . . . . . .';
+        return {
+          step: 0.248,
+          bar: 8,
+          beat: 2,
+          open: [
+            { by: 'bassoon', line: `${stroll} | ${rest(8)}`, loud: 1.1 },
+            { by: 'sunk', line: `${steps('Bb6')} ${HOME} | . . . Eb3+G3+Bb3+D4*5`, loud: 0.62, pan: 0.3 },
+            { by: 'buoy', line: only(thought), loud: 0.9, pan: -0.25 },
+            { by: 'wood', line: planks, loud: 0.4, pan: 0.15 },
+          ],
+          body: [
+            { by: 'bassoon', line: `${stroll} | ${rest(8)} | ${uphill} | ${rest(8)} | ${downhill} | ${rest(8)} | Bb2*2, D3*2, Eb3*2, G3*2, | F3*2, Eb3*2, D3*2, C3*2, | Bb2*2, A2*2, G2*2, F2*2, | G2*2, Bb2*2, C3*2, D3*2, | Eb3*2, G3*2, F3*2, Eb3*2, | D3*2, C3*2, F2*3, . | ${stroll} | ${rest(8)}`, loud: 0.82 },
+            { by: 'saw', line: `${rest(72)} | D5*4 G5*4~ | F5*6 D5*2~ | Bb4*4 D5*4~ | Bb4*6 G4*2~ | G4*4 Bb4*2 C5*2~ | A4*7 . | ${rest(24)}`, loud: 0.46, pan: -0.35 },
+            { by: 'sunk', line: `${steps('Bb6')} ${HOME} | . . . Eb3+G3+Bb3+D4*5 | ${steps('Cm7')} ${HOME} | . . . Bb3+Db4+Eb4+Ab4*5 | ${steps('Gm7')} ${HOME} | . . . Eb3+G3+C4*5 | ${steps('Bb6 Gm7 Eb6 F7')} | ${steps('Bb6')} ${HOME} | . . . Eb3+G3+Bb3+D4*5`, loud: 0.5, pan: 0.3 },
+            { by: 'buoy', line: `${only(thought)} | ${only(secondThought)} | ${only(lastThought)} | ${rest(48)} | ${only(thought)}`, loud: 0.68, pan: -0.25 },
+            { by: 'wood', line: planks, loud: 0.3, pan: 0.15 },
+            { by: 'tide', line: `x ${rest(23)}`, loud: 0.34, pan: 0.4 },
+          ],
+          close: [
+            { by: 'bassoon', line: `${downhill} | ${rest(8)}`, loud: 1.05 },
+            { by: 'sunk', line: `${steps('Gm7')} ${HOME} | . . . Eb3+G3+Bb3+D4*5`, loud: 0.62, pan: 0.3 },
+            { by: 'buoy', line: only(thought), loud: 0.9, pan: -0.25 },
+            { by: 'wood', line: planks, loud: 0.4, pan: 0.15 },
+          ],
+        };
+      },
+    },
   },
 };

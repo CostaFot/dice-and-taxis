@@ -173,5 +173,46 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'A tune being handed up out of a flooded cellar, and it hasn’t got wet yet. There are six of them on the steps. Somebody’s counted, and there are seven.',
+      band: () => {
+        const hands: Hand[] = [
+          { by: 'oboe', up: 0, loud: 0.95, pan: -0.45 },
+          { by: 'celesta', up: 12, loud: 0.7, pan: 0.4 },
+          { by: 'cello', up: -12, loud: 1.05, pan: -0.65 },
+          { by: 'kalimba', up: 0, loud: 1.05, pan: 0.6 },
+          { by: 'bassClarinet', up: -12, loud: 0.95, pan: 0.15 },
+          { by: 'sunk', up: 0, loud: 0.95, pan: -0.2 },
+          // Nobody's seen this one arrive.
+          { by: 'saw', up: 12, loud: 0.62, pan: 0.75 },
+        ];
+        const stairs = (list: string) => comp(list, 'b*3 . f*3 .', { low: 'G2' });
+        const wet = 'x . . . . x . . . . x . . . x .';
+        return {
+          step: 0.222,
+          bar: 16,
+          beat: 2,
+          open: [
+            ...passed(hands, [[TUNE, ORDERS[0]]], 1.05),
+            { by: 'viol', line: stairs('C G'), loud: 0.6 },
+            { by: 'drip', line: wet, loud: 0.42, pan: 0.3 },
+          ],
+          body: [
+            ...passed(hands, [
+              [TUNE, ORDERS[3]], [FUMBLE, ORDERS[0]], [ANSWER, [2, 3, 6, 4, 1, 0]], [TUNE, ORDERS[1]], [ANSWER, ORDERS[2]],
+              [BUCKETS, [2, 4, 0, 5, 1, 3]], [BUCKETS, [1, 5, 3, 6]],
+              [TUNE, [4, 6, 2, 0, 5, 3]], [ANSWER, ORDERS[0]], [FUMBLE, [5, 0, 4, 1, 6, 3]],
+            ], 0.85),
+            { by: 'viol', line: stairs('C G C G D G C G D G F C F G C G D C C G'), loud: 0.5 },
+            { by: 'drip', line: wet, loud: 0.32, pan: 0.3 },
+            { by: 'frame', line: 'X . . . x . . . X . . x . . x .', loud: 0.36 },
+          ],
+          close: [
+            ...passed(hands, [[[...ANSWER.slice(0, 5), 'C5*3'], [4, 2, 0, 5, 3, 6]]], 1.05),
+            { by: 'viol', line: `${stairs('D')} G2*3 . . C3*3`, loud: 0.6 },
+          ],
+        };
+      },
+    },
   },
 };

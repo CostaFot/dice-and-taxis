@@ -135,5 +135,41 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'He leaves the gap, in front of an empty bay, and for the first time in his life something answers. It’s low, it’s a bit late, and he’s never been so happy.',
+      band: () => {
+        const low = (line: string) => shift(line, -12);
+        const DANCE = "C4' . A3' C4' . D4' C4' . A3*2' . G3' A3*2' . . | C4' . A3' C4' . D4' E4' . D4*3' . G3*2' . . | E4' . D4' C4' . A3' C4' . D4*2' . C4' A3*2' . . | G3' . A3' C4' . A3' D4*2' C4*3' . . . . .";
+        const pump = (chords: string) => comp(chords, "b' . x' . f' . x' .", { mid: 'E4', low: 'C3' });
+        const beat = 'X . . . x . . . X . . x x . . .';
+        return {
+          step: 0.138,
+          bar: 16,
+          beat: 4,
+          open: [
+            { by: 'trombone', line: `${low(call)} | ${rest(16)}`, loud: 1.05, pan: -0.2 },
+            { by: 'harmonium', line: `${pump('C C')} | ${rest(16)}`, loud: 0.5, pan: 0.25 },
+            { by: 'frame', line: `${beat} | ${rest(16)}`, loud: 0.6 },
+            { by: 'men', line: `${rest(16)} | ${low(reply)}`, loud: 0.95, pan: 0.2 },
+            { by: 'tide', line: `${rest(16)} | x ${rest(15)}`, loud: 0.5 },
+          ],
+          body: [
+            { by: 'trombone', line: `${low(call)} | ${rest(16)} | ${low(call)} | ${rest(16)} | ${low(easier)} | ${rest(16)} | ${DANCE} | ${low(call)} | ${rest(48)} | ${low(call)} | ${rest(16)} | ${low(call)} | ${rest(16)}`, loud: 0.78, pan: -0.2 },
+            // It takes a while to come up, and it's got its own idea of when that is.
+            { by: 'men', line: `${rest(16)} | ${low(reply)} | ${rest(16)} | ${low(reply)} | ${rest(16)} | ${low(easierReply)} | F3*14, . . | C3*14, . . | F3*8, G3*6, . . | C3*14, . . | ${rest(16)} | ${low(eventually)} | ${rest(16)} | ${low(reply)} | ${low(call)} | ${low(reply)}`, loud: 0.72, pan: 0.2 },
+            { by: 'harmonium', line: `${pump('C C')} | ${rest(16)} | ${pump('C C')} | ${rest(16)} | ${pump('C C')} | ${rest(16)} | ${pump('F F C G F G C C')} | ${pump('C C')} | ${rest(48)} | ${pump('C C')} | ${rest(16)} | ${pump('C C')} | ${rest(16)}`, loud: 0.42, pan: 0.25 },
+            { by: 'xylo', line: `${rest(96)} | . . . . C6' . A5' . . . . . C6' . A5' . | . . . . C6' . G5' . . . . . D6' . B5' . | . . . . C6' . A5' . . . . . D6' . B5' . | . . . . E6' . C6' . . . . . G5' . C6' . | ${rest(64)} | ${rest(64)}`, loud: 0.42, pan: 0.45 },
+            { by: 'frame', line: `${again(`${beat} | ${rest(16)} |`, 3)} ${again(`${beat} |`, 5)} ${rest(48)} | ${again(`${beat} | ${rest(16)} |`, 2)}`.replace(/ ?\|$/, ''), loud: 0.46 },
+            { by: 'tide', line: `${again(`${rest(16)} | x ${rest(15)} |`, 3)} ${rest(80)} | x ${rest(47)} | ${again(`${rest(16)} | x ${rest(15)} |`, 2)}`.replace(/ ?\|$/, ''), loud: 0.4 },
+          ],
+          close: [
+            { by: 'trombone', line: `${low(call)} | ${rest(16)}`, loud: 1.05, pan: -0.2 },
+            { by: 'harmonium', line: `${pump('C C')} | ${rest(16)}`, loud: 0.5, pan: 0.25 },
+            { by: 'frame', line: `${beat} | ${rest(16)}`, loud: 0.6 },
+            { by: 'men', line: `${rest(16)} | . . . . . . E3' . G3' . E3' . C3*4`, loud: 1, pan: 0.2 },
+          ],
+        };
+      },
+    },
   },
 };

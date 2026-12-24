@@ -113,5 +113,33 @@ export const theme: Theme = {
         };
       },
     },
+    eldritch: {
+      how: 'Two chords and the tide, in and out. Something arrives in a great hurry about a lamp, and after a minute it’s breathing with them. So’s something past the end of the pier.',
+      band: () => ({
+        step: 0.168,
+        bar: 16,
+        beat: 4,
+        open: [
+          { by: 'harmonium', line: slow(breathe, 2), loud: 1.05 },
+          { by: 'tide', line: `x ${rest(31)}`, loud: 0.62, pan: -0.25 },
+          { by: 'clarinet', line: `${rest(24)} D5' F5' G5' F5' D5' F5' Bb5' F5'`, loud: 0.5, pan: 0.3 },
+        ],
+        body: [
+          { by: 'harmonium', line: slow(breathe, 2), loud: 0.8 },
+          { by: 'tide', line: `x ${rest(31)}`, loud: 0.46, pan: -0.25 },
+          { by: 'clarinet', line: `E5' G5' A5' G5' E5' C5' E5' G5' A5' G5' E5' G5' C6' A5' G5' E5' | D5' F5' G5' F5' D5' Bb4' D5' F5' G5' Bb5' A5' G5' F5' D5' F5' D5' | E5' . C5' . E5' . G5' . A5*2, G5*2, E5*2, C5*2, | D5' . Bb4' . D5' . F5' . G5*2, F5*2, D5*4, | E5*4, G5*4, A5*4, E5*4, | F5*4, D5*4, Bb4*8, | C5*8, A4*8, | Bb4*14, . . | ${rest(32)} | ${NICE}`, loud: 0.56, pan: 0.3 },
+          // This one's got a longer way to breathe.
+          { by: 'organ', line: `${rest(96)} | F2+C3*30, . . | F2+C3*30, . . | F2+C3*30, . . | G2+D3*30, . .`, loud: 0.4 },
+          { by: 'buoy', line: `${rest(128)} | C5*16, | D5*16, | C5*16, | D5*16, | C5*16, | D5*16,`, loud: 0.26, pan: 0.45 },
+          { by: 'clock', line: `x . . . x . . . x . . . x . . . | x . . . x . . . x . . . x . . . | x . . . . . x . . . . . x . . . | x . . . . . . x . . . . . . . . | x . . . . . . . . . x . . . . . | ${rest(16)} | ${rest(128)}`, loud: 0.36, pan: 0.3 },
+        ],
+        close: [
+          { by: 'harmonium', line: 'G3+Bb3+D4+F4*16, | F3+A3+C4+E4*16,', loud: 1.05 },
+          { by: 'organ', line: 'C3+G3*15, . | F2+C3*16,', loud: 0.42 },
+          { by: 'clarinet', line: 'D5*16, | C5*16,', loud: 0.42, pan: 0.3 },
+          { by: 'tide', line: `x ${rest(31)}`, loud: 0.62, pan: -0.25 },
+        ],
+      }),
+    },
   },
 };

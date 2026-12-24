@@ -68,6 +68,8 @@ const ROOMS: Record<CityId, Walls> = {
   future: { seconds: 1.5, dull: 0.28, bounces: [[0.006, 0.3], [0.023, 0.3]], loud: 0.8 },
   // Stone, and not a cushion in it.
   fantasy: { seconds: 1.8, dull: 0.5, bounces: [[0.017, 0.5], [0.029, 0.42], [0.043, 0.34], [0.061, 0.26]], loud: 0.85 },
+  // A boathouse, with some of the sea in it.
+  eldritch: { seconds: 2.1, dull: 0.7, bounces: [[0.034, 0.4], [0.058, 0.32], [0.097, 0.24]], loud: 0.88 },
 };
 
 const built = new Map<string, AudioBuffer>();

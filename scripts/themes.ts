@@ -39,7 +39,7 @@ for (const file of readdirSync(FOLDER)) all.push(((await import(pathToFileURL(jo
 const themes = all.filter(({ id }) => !list && (wanted.length === 0 || wanted.includes(id)));
 if (folder) mkdirSync(folder, { recursive: true });
 
-const PLACES: Record<CityId, string> = { normal: 'Normal City', future: 'Future City', fantasy: 'Fantasy City' };
+const PLACES: Record<CityId, string> = { normal: 'Normal City', future: 'Future City', fantasy: 'Fantasy City', eldritch: 'Eldritch City' };
 const nth = (id: string) => DRIVERS.findIndex((it) => it.id === id) + 1 || 999;
 const nameOf = (id: string) => DRIVERS.find((it) => it.id === id)?.name ?? `${id} (not in the game yet)`;
 

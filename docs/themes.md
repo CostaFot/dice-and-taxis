@@ -16,6 +16,7 @@ A comfortable tune that’s always walking down to the obvious last note. She le
 - **Normal City:** A front-room band: clarinet, upright piano, double bass, and an accordion for the middle. Nobody’s in a hurry and everybody knows it.
 - **Future City:** She hums it and everything in the car that’s got a speaker hums along, half a step behind and very pleased to be asked.
 - **Fantasy City:** Somebody humming over a lute with the shopping on their lap. A recorder picks it up from the next cart along.
+- **Eldritch City:** A seaside hotel out of season, with some of the sea in it. The piano’s been under twice and she’s dusted it both times. A musical saw joins in from the landing, and she lets it.
 
 ## Kev Pickett
 
@@ -26,6 +27,7 @@ Loud, cocky and all over the place, until everybody stops dead and there are two
 - **Normal City:** A pub band with the amplifiers turned round to face the door. The polite bit’s a clarinet, because hers is.
 - **Future City:** The biggest speakers anybody’s ever put in a small car. When she turns up it cuts to the car’s own voice, humming, with everything else on mute.
 - **Fantasy City:** He’s hired his own fanfare: two shawms and a war drum, for a cart. The polite notes are somebody humming in a kitchen doorway.
+- **Eldritch City:** He’s found a foghorn and he’s leaning on it. The polite notes are a bell, a long way out, and everything on the water goes quiet to let it past.
 
 ## Norman Flatley
 
@@ -36,6 +38,7 @@ Low, close and quiet, going round and round one note that it never plays. When a
 - **Normal City:** A bass clarinet and a double bass in the dark, exactly together. A flute keeps coming in with something nice about the note they’re avoiding.
 - **Future City:** A hum in the wall that turns out to have a pattern. A door chime keeps going off, and it stops and waits for the door to shut.
 - **Fantasy City:** A viol being plucked behind a curtain, with one finger on a drum. A recorder comes through with a dance in it, and the curtain keeps very still.
+- **Eldritch City:** A piano in a cellar with its lid shut, going round one note. Something bright comes down the stairs with a lamp, and the piano keeps very still until it’s gone back up.
 
 ## Sister Bernadette
 
@@ -46,6 +49,7 @@ A calm, even phrase that’s ten beats long, because she’s counting. Something
 - **Normal City:** A felt piano and a cello being very sensible. A bassoon and a drum are the other thing.
 - **Future City:** A breathing exercise from an app, with a very soft voice. The bass under it’s from something else entirely, and it’s getting closer.
 - **Fantasy City:** Nuns at the back, breathing in the right places. Whatever’s in the crypt has got a shawm.
+- **Eldritch City:** She’s counting fathoms, and there’s a bell on the rope. Something comes up it, has a look round, and goes back down.
 
 ## Barry Crumb
 
@@ -56,6 +60,7 @@ An easy, friendly tune that stops halfway for as long as it likes, then finishes
 - **Normal City:** A steel guitar and a mouth organ on a bench. For the last chord there’s suddenly a string section and a harp, and nobody mentions it.
 - **Future City:** A cheap little keyboard with its own rhythm section. The last chord’s been outsourced to a much better machine.
 - **Fantasy City:** A flute by a hedge with some lunch. The last chord’s a cathedral: choir, organ, the lot, and then back to the hedge.
+- **Eldritch City:** He’s having his lunch on the sea wall. For the last chord the sea stands up. Then it sits down again, and he’s on the crusts.
 
 ## Gloria Flash
 
@@ -66,6 +71,7 @@ One bright chord that stops everything dead, like a flash. Then a scramble over 
 - **Normal City:** A small brass section jumps out from behind a hedge. In between it’s all plucked strings on tiptoe, and a muted trumpet that’s only asking.
 - **Future City:** It goes off in bursts of three now. In between there’s a small machine feeling its way along a wall, and it’s got your best side already.
 - **Fantasy City:** She’s got a man with a harp and two with bells, and they all have to be carried over the hedge as well. A bassoon keeps lookout.
+- **Eldritch City:** It goes off underwater, so it’s slow and green and everything holds still for it. In between she’s wading after it with her shoes in her hand.
 
 ## DJ Handbrake
 
@@ -76,6 +82,7 @@ He plays a phrase and leaves a gap for the crowd. Nobody answers, so after a mom
 - **Normal City:** The best wedding of 1983: trumpets, an organ, a tambourine and a very happy bass. The answer’s just him, off the microphone.
 - **Future City:** Forty thousand watts, pointed at an empty motorway. When nobody shouts back he does it on the little speaker in the door.
 - **Fantasy City:** Bagpipes, a tabor and one man with finger cymbals, on a stage made of two barrels. Bagpipes haven’t got a quiet, so the answer’s on a tin whistle.
+- **Eldritch City:** He leaves the gap, in front of an empty bay, and for the first time in his life something answers. It’s low, it’s a bit late, and he’s never been so happy.
 
 ## Steve Normal
 
@@ -86,6 +93,7 @@ The most ordinary tune that anybody could write, square and tidy, and he leans o
 - **Normal City:** A school hall: piano, one oboe, and somebody on the cymbal who’s been told that it goes on two.
 - **Future City:** What plays while you’re on hold to a very reliable company. The machine that makes it was given one number wrong, on the first day.
 - **Fantasy City:** The village band, who’ve rehearsed. Everybody’s danced to it for four hundred years, and everybody comes down on the wrong foot.
+- **Eldritch City:** A bandstand orchestra that leans on the third beat, then the first, then one that isn’t there. His is the only part you could set a watch by, and by the end they have.
 
 ## Tiny Morwenna
 
@@ -96,6 +104,7 @@ Very low and very soft, because it’s something enormous being careful. A few n
 - **Normal City:** A tuba, played by somebody who’s holding their breath, and a glockenspiel the size of a biscuit. Some strings come and stand nearby.
 - **Future City:** A cargo lift with a very good heart. It sets each thing down, and a little light comes on to say that it’s in one piece.
 - **Fantasy City:** A giant carrying somebody’s chapel to a better view, with everybody still in it. The men sing the steps, and a harp makes sure of the windows.
+- **Eldritch City:** Something enormous crossing the harbour on tiptoe. There’s a bell under the water for every step, and a glass on the bar that hasn’t spilled yet.
 
 ## Dr Lena Voss
 
@@ -106,6 +115,7 @@ A short, cool, exact line. Each time it comes round there’s another beat missi
 - **Normal City:** A marimba and a bass clarinet in very clean shoes. A clarinet holds one long note over the top, and somebody’s counting on a wood block.
 - **Future City:** A very expensive scanner, going down the list. It’s quicker each time, and it’s marked every one of them as done.
 - **Fantasy City:** An apothecary’s spinet, with a recorder reading out the label. The cure’s been getting shorter for years and nobody’s come back to say.
+- **Eldritch City:** An examination by lamplight. There’s one thing fewer on the list each time the lamp comes round, and she’s very pleased with how quick it’s getting.
 
 ## Keith & Marge
 
@@ -116,6 +126,7 @@ Two voices. The second one says what the first one said, with one note put right
 - **Normal City:** A bassoon in the driving seat and a flute with the map. A nylon guitar stays out of it.
 - **Future City:** The satnav, and the satnav’s wife. They’ve been set to different sides of the car, and neither of them’s ever been wrong for longer than a bar.
 - **Fantasy City:** A crumhorn and a recorder, married. The spinet’s heard all of it before and knows exactly where to come in.
+- **Eldritch City:** He’s got the chart and she’s got the tide table. The same street’s in two different places, and they’re both right.
 
 ## CABBY 0.9
 
@@ -126,6 +137,7 @@ Every note’s exactly as long and as loud as the last, except for one that come
 - **Normal City:** Plucked strings doing as they’re told, and a clock. The one that goes wrong is a cello, and some other strings lean in to look.
 - **Future City:** A diagnostic, running. Everything’s nominal, everything’s nominal, somebody’s singing, everything’s nominal.
 - **Fantasy City:** A clockwork coachman. Somebody wound him up, and somebody else, a long time ago, left something else in there.
+- **Eldritch City:** It’s been told to take no notice of the water. Everything’s nominal, everything’s nominal, one of the notes is wet, everything’s nominal.
 
 ## Mr Vesper
 
@@ -136,6 +148,7 @@ An old-fashioned, courteous phrase that takes the long way round between two not
 - **Normal City:** A palm court that closed in 1931: one violin, a piano and a cello, and a waltz that waits for you to go first.
 - **Future City:** A harpsichord in a ballroom on the ninetieth floor, with everything under it turned down very low. It holds the door for you, and it doesn’t appear on the camera.
 - **Fantasy City:** A pavane for some very old friends, in a castle with one lamp lit. The harp shows everybody to the stairs.
+- **Eldritch City:** A waltz in a hotel ballroom with the tide in, up to the ankle. Nobody’s stopped, and he’s turned up one trouser leg.
 
 ## Brenda Stopwatch
 
@@ -194,6 +207,7 @@ Three notes, used for everything, because they still work. The last one’s been
 - **Normal City:** A street band with not enough people in it: a ukulele, a toy piano, a tuba and a box. When it needs another tune, it uses the same three notes slower.
 - **Future City:** The same three notes running at three speeds at once, like gears. A machine’s been told the wrong note is correct, so it’s wrong very precisely.
 - **Fantasy City:** A travelling merchant selling them to somebody. The crumhorn names a price, the recorder names a lower one, and they come down and up until they’re both on the same three notes. Then he moves on to the next village.
+- **Eldritch City:** Something in the harbour plays his three notes back to him with the last one put right. He won’t have it. In the end it moves the harbour instead.
 
 ## Don Meteretti
 
@@ -204,6 +218,7 @@ A handsome, old-fashioned tune with lovely manners. The harmony goes cold under 
 - **Normal City:** A supper club that never hurries: a flugelhorn, a guitar and brushes. On the cold note they all stop playing and look at the table.
 - **Future City:** The same manners in the lobby of a very tall building, polished until there’s nothing to hold on to. On the cold note the polish goes, and it’s one voice in an empty room.
 - **Fantasy City:** A consort of viols at a very polite court, in the time it takes to bow. The cold note’s a chord from somebody else’s kingdom, with one tap on a drum, and the lute covers for it.
+- **Eldritch City:** A supper club below the waterline, with lovely manners. On the cold note they all look round at the porthole, and it’s already looked away.
 
 ## Stavros the Magnificent
 
@@ -214,6 +229,7 @@ A big, open phrase that keeps stopping to say hello. Each time, whoever he’s s
 - **Normal City:** One trombone with the window down. An accordion says hello back, then a fiddle, then a banjo, and by the corner somebody’s brought a tuba.
 - **Future City:** He waves at a lamp post and the lamp post waves back. Doors, bins, crossings: by the end of the road everything that’s got a speaker knows his name.
 - **Fantasy City:** He sings it from the front of the cart. A recorder answers from a window, a bagpipe from a roof, and by the bridge there’s a choir and nobody arranged it.
+- **Eldritch City:** He says hello to the harbour wall, a bollard and somebody’s boat, and they all say it back. By the second time round, one of them’s saying it first.
 
 ## Carrie Mehome
 
@@ -224,6 +240,7 @@ It’s all in the wait before the last note. The wait’s longer than anybody el
 - **Normal City:** The band at a club with one spotlight. A trumpet goes up on its toes, everybody holds their breath, and then the whole lot of them come down the stairs at once.
 - **Future City:** The whole building holds its breath, and it’s got a very large ventilation system. When the note comes, so do the lights.
 - **Fantasy City:** A royal command performance. She stops just before the end and looks at the king. He’s been leaning forward for a while now.
+- **Eldritch City:** She waits so long that the sea goes out to see what’s happening. Then there’s the note, and it all comes back in.
 
 ## Alex
 
@@ -234,6 +251,7 @@ A few notes that wander off before the end, as if they’d lost interest. Once i
 - **Normal City:** An electric guitar in a bedroom with the door shut. The bass carries on for a bit in case there’s more. When there is, a cello’s been in there the whole time.
 - **Future City:** An old electric piano with half a battery left. The end of every phrase gets sucked backwards into the wall, and then once it’s let out again.
 - **Fantasy City:** A lute, on a wall, by somebody who’s meant to be guarding it. When the tune gets to the end there are three viols and a harp, and then he looks at his boots.
+- **Eldritch City:** When it wanders off, something under the floorboards has a go at the end. It’s not bad. Nobody’s going to say so.
 
 ## Big Teddy
 
@@ -244,6 +262,7 @@ Two warm chords, rocking, slower than everything round them. Nothing can make th
 - **Normal City:** An accordion breathing in and out. A piano comes in late with its coat on, and by the end of the road it’s sitting down.
 - **Future City:** The kind of heating that asks how you slept. Everything else on the dashboard’s blinking, and it goes round them one at a time and tucks them in.
 - **Fantasy City:** Four very large men humming on a mountain. A recorder runs up in a panic about something, tells them, and by the time it’s finished it can’t remember.
+- **Eldritch City:** Two chords and the tide, in and out. Something arrives in a great hurry about a lamp, and after a minute it’s breathing with them. So’s something past the end of the pier.
 
 ## Roxie
 
@@ -254,6 +273,7 @@ A riff like somebody slamming a door, and then a much smaller one with the same 
 - **Normal City:** Three people and one amplifier in a room with egg boxes on the walls, and an organ that’s been in a flood. The second one’s a nylon guitar, and she’d rather you didn’t mention it.
 - **Future City:** An alarm with an opinion. After every one there’s a soft little tone, from a much newer part of the building, wondering if that was a bit much.
 - **Fantasy City:** Two crumhorns and a war drum kick the inn door off, and the jig inside doesn’t stop for it. A tin whistle puts it back on, and asks if anybody was behind it.
+- **Eldritch City:** She slams it, and it’s a door that wasn’t there this morning. The little knock afterwards comes from the other side.
 
 ## Ms Tanaka
 
@@ -264,6 +284,7 @@ A neat, closed little phrase that’s always finished a beat before it needs to 
 - **Normal City:** A flute and a glockenspiel at the head of a long table. The brass have got the wrong page, and they get there.
 - **Future City:** A lift that arrives before you’ve pressed anything. The rest of the building’s still finding its shoes.
 - **Fantasy City:** The queen’s household accounts, on a cittern. Six monks on the benches, a page behind, all of them hurrying in a dignified way.
+- **Eldritch City:** She’s at the bottom of the page before the clock’s cleared its throat. The tide’s a bar behind, and it’s brought a note from its mother.
 
 ## Priya
 
@@ -274,6 +295,7 @@ One short tune passed from hand to hand. Nobody gets to play more than three not
 - **Normal City:** Six people backstage in socks. It goes clarinet, marimba, trumpet, bassoon, celesta, trombone, and nobody’s ever where you left them.
 - **Future City:** One tune and six speakers, and only one of them’s working at any moment. She’s holding the fuse box open with her knee.
 - **Fantasy City:** A bucket chain, in the castle kitchen, and it’s going rather well. A lute, a recorder, some bells, a bassoon, a psaltery and whoever’s nearest.
+- **Eldritch City:** A tune being handed up out of a flooded cellar, and it hasn’t got wet yet. There are six of them on the steps. Somebody’s counted, and there are seven.
 
 ## Kenji
 
@@ -284,6 +306,7 @@ A slow, calm line over something very quick. It swings out wide of the note it w
 - **Normal City:** A slide guitar in no hurry at all, on top of a guitar, a bass and a pair of brushes going like a train.
 - **Future City:** Drums at a hundred and seventy, a long way below. Above them there’s one line of light going sideways round a corner.
 - **Fantasy City:** A fiddle leaning back on a cart that’s going downhill sideways. The cittern and the drums can see the edge, and the fiddle’s looking at the view.
+- **Eldritch City:** The road folds over in the middle, and he goes round the fold sideways with one hand. The water underneath’s in a terrible hurry about it.
 
 ## Singh
 
@@ -294,6 +317,7 @@ A walking tune with a ballroom step under it, slow, slow, quick quick, and the b
 - **Normal City:** A double bass out in front and everybody else a step behind with their hand on its shoulder. A flugelhorn has the last word, and it’s only the one.
 - **Future City:** A bass that’s been polishing its shoes since the lights went green. The city dances six against its four, and then waits, because it knows there’s one more.
 - **Fantasy City:** A viol da gamba, walking a lute home across a palace garden. One bell, on a very small tower, has had the same idea every evening for years.
+- **Eldritch City:** A bassoon and an old piano, walking the length of the pier. The last note’s always one step further along than the pier is.
 
 ## Jiyoon
 
@@ -304,6 +328,7 @@ A pattern she’s learning. Each time round it gets one note further. One slip, 
 - **Normal City:** Vibraphone, after hours, over a guitar, a bass and brushes who’ve seen this before. When she slips they all leave a hole, politely, and she’s straight back in.
 - **Future City:** The whole city’s in on it. Every note she gets right turns something on, and one wrong one turns it all off again, right down to the bass.
 - **Fantasy City:** Handbells, in a belfry, on a Tuesday. She’s learning the long one, and a bassoon and a drum keep the others from going home.
+- **Eldritch City:** A long corridor, and the tiles light up when she gets them right. One wrong one and she’s back on the doormat, and somebody’s moved the far end.
 
 ## The Influencer
 
