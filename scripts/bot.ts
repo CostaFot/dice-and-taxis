@@ -4,7 +4,7 @@ import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, offerBy, priceOf, ready } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { type Likely, likely } from '../src/game/likely.ts';
-import { oddsFor } from '../src/game/ride.ts';
+import { canChoose, oddsFor } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import type { Offer, Run, Stars } from '../src/game/types.ts';
 
@@ -155,11 +155,11 @@ export function play(run: Run, style: Style): Trace {
           trace.encounters[active.id] = (trace.encounters[active.id] ?? 0) + 1;
           trace.seconds += 6;
           const first = looks(oddsFor(run, 0).good);
-          const second = encounter(active.id).choices?.[1];
+          const [gamble, second] = encounter(active.id).choices ?? [];
           const safe = second?.certain !== undefined && (second.cost ?? 0) <= run.money;
           const other = looks(oddsFor(run, 1).good);
           const choice = safe ? (first >= style.nerve ? 0 : 1) : other > first && (second?.cost ?? 0) <= run.money ? 1 : 0;
-          perform(run, { type: 'choose', choice });
+          perform(run, { type: 'choose', choice: gamble && !canChoose(run, gamble) ? 1 : choice });
           break;
         }
         if (active.stage === 'result') {

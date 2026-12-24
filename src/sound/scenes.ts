@@ -149,6 +149,58 @@ const loot: Sound = (k, t) => {
   return 1.5;
 };
 
+/** A big one and a small one, on the same three notes, and then they crack their knuckles. */
+const suits: Sound = (k, t) => {
+  playLine(k, t, tuba, 'G2 . Bb2 . F2 . .', 0.13, 0.75);
+  playLine(k, t + 0.26, pizzicato, 'G4 . Bb4 . F4 . .', 0.13, 0.5);
+  for (const [i, at] of [1.12, 1.19, 1.24, 1.32, 1.36].entries()) struck(k, t + at, 2100 + i * 170, [[1, 0.5, 0.014], [2.3, 0.3, 0.01]], 0.8);
+  return 1.5;
+};
+
+/** An alarm nobody's in a hurry about, and hazard lights. */
+const getaway: Sound = (k, t) => {
+  const street = through(k, t, [['bandpass', 2100, 1.2]]);
+  for (let i = 0; i < 9; i++) struck(k, t + i * 0.19, 1720, [[1, 0.4, 0.15], [1.5, 0.3, 0.1], [2.7, 0.2, 0.06]], 0.55, street);
+  for (let i = 0; i < 5; i++) {
+    struck(k, t + 0.1 + i * 0.36, 940, [[1, 0.7, 0.02], [2.6, 0.4, 0.012]]);
+    struck(k, t + 0.28 + i * 0.36, 720, [[1, 0.6, 0.02], [2.6, 0.3, 0.012]]);
+  }
+  return 1.9;
+};
+
+/** Hooves, which on inspection are half a coconut each. It's pleased with itself. */
+const horse: Sound = (k, t) => {
+  for (const [i, at] of [0, 0.13, 0.32, 0.45, 0.64, 0.77].entries()) struck(k, t + at, i % 2 ? 640 : 820, [[1, 0.9, 0.05], [2.4, 0.4, 0.025]]);
+  mouth(k, t + 1, {
+    hz: [[0, 520], [0.12, 880], [0.75, 330]],
+    wobble: [13, 1.7],
+    vol: [[0.05, 0.6], [0.5, 0.5], [0.8, 0]],
+    says: [[0, 'i'], [0.3, 'e'], [0.75, 'er']],
+    size: 0.9,
+    breath: 0.35,
+  });
+  return 1.85;
+};
+
+/** A big sheet of paper, two people who've each got a pen, and one line. */
+const border: Sound = (k, t) => {
+  hiss(k, t, { vol: knocks([[0, 0.7], [0.07, 0.5], [0.15, 0.8], [0.26, 0.5], [0.33, 0.7]], 0.06), pass: [['highpass', 1700], ['peaking', 3200, 1, 6]] });
+  for (const at of [0.62, 0.74]) struck(k, t + at, 2500, [[1, 0.5, 0.02], [1.7, 0.4, 0.014]]);
+  tone(k, t + 0.95, { wave: [1, 0.5, 0.3], hz: [[0, 1500], [0.2, 2050], [0.35, 1700], [0.7, 2400]], vol: [[0.03, 0.12], [0.6, 0.12], [0.72, 0]], to: judder(k, t + 0.95, 0.75, 58, 0.6) });
+  return 1.75;
+};
+
+/** Hot off the press, and into a till that isn't sure. */
+const notes: Sound = (k, t) => {
+  for (let i = 0; i < 4; i++) {
+    thud(k, t + i * 0.24, 0.6, 120);
+    hiss(k, t + 0.09 + i * 0.24, { vol: [[0.02, 0.5], [0.11, 0]], pass: [['bandpass', [[0, 1800], [0.1, 3600]], 1]] });
+  }
+  bell(k, t + 1.06, 1480, 0.5, 0.5);
+  coins(k, t + 1.12, 6, 0.4, 0.4);
+  return 1.75;
+};
+
 const van: Sound = (k, t) => {
   hoot(k, t, [349, 440], 0.16, 0.8);
   hoot(k, t + 0.24, [349, 440], 0.75, 0.9);
@@ -355,7 +407,7 @@ const gull: Sound = (k, t) => {
 };
 
 export const SCENE_SOUNDS: Partial<Record<SceneId, Sound>> = {
-  police, camera, roadworks, geese, parcel, celebrity, engine: noise, field, parade, stranger, loot, van, toll, briefcase, phone, roundabout, hearse,
+  police, camera, roadworks, geese, parcel, celebrity, engine: noise, field, parade, stranger, loot, suits, getaway, horse, border, notes, van, toll, briefcase, phone, roundabout, hearse,
   arrow, update, soup, argument, race, flood, fog, fans, busStop, drum, zombie, ufo, tentacle, baggage, oneWay, gull,
 };
 
