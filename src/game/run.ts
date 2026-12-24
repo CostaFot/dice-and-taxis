@@ -169,13 +169,14 @@ export interface StartOptions {
   known?: Run['known'];
   met?: Run['met'];
   heard?: Run['heard'];
+  trips?: Run['trips'];
   /** The very first day starts quietly. */
   firstDay?: boolean;
   /** Forces conditions for the whole day, for testing. */
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, loadout, known = [], met = [], heard = [], firstDay = false, conditions }: StartOptions): Run {
+export function startRun({ seed, loadout, known = [], met = [], heard = [], trips = {}, firstDay = false, conditions }: StartOptions): Run {
   const run: Run = {
     version: 1,
     seed,
@@ -205,6 +206,7 @@ export function startRun({ seed, loadout, known = [], met = [], heard = [], firs
     paused: 0,
     known: [...known],
     met: [...met],
+    trips: { ...trips },
     conditions: conditions ? conditions.map((id) => ({ id, left: JOURNEYS + 1, since: 0 })) : [],
     seen: [],
     heard: [...heard],

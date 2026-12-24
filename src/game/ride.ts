@@ -2,8 +2,9 @@ import { DISTRICTS } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
 import { ENCOUNTERS, encounter as encounterById } from '../content/encounters.ts';
 import { TRAITS } from '../content/traits.ts';
-import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
+import { openMarket, ready, startCooldown, traitIdsOf, traitsOf } from './booking.ts';
 import { alongRoute, districtAt, junctionAlong, nodeAt } from './city.ts';
+import { knownTraits, knowsTalent } from './familiar.ts';
 import { between, pick, pickWeighted, whole } from './rng.ts';
 import { conditionsAt, finishJourney, notify, passMinutes, pay, strand } from './run.ts';
 import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD } from './tuning.ts';
@@ -198,6 +199,7 @@ export const bandFor = (total: number): Band =>
 
 /** Everything added to the dice, and why. `traits` is what's being taken into account. */
 function rollSteps(
+  run: Run,
   ride: Ride,
   item: Encounter,
   choice: number | null,
@@ -217,7 +219,9 @@ function rollSteps(
     const trait = TRAITS[id];
     const later = ride.rolls > 0 ? (trait.laterRolls ?? 0) : 0;
     const byOption = choice === null ? 0 : (trait.optionMods?.[choice] ?? 0);
-    add(trait.name, strongest(item.tags, trait.mods) + later + byOption);
+    // A talent takes a lot longer to come out than one lucky throw. Until then there's just something about them.
+    const label = id === d.talent && !knowsTalent(run, d.id) ? 'Something' : trait.name;
+    add(label, strongest(item.tags, trait.mods) + later + byOption);
   }
   for (const condition of conditions) {
     const byTrait = traits.reduce((sum, id) => sum + (condition.traitMods?.[id] ?? 0), 0);
@@ -233,7 +237,7 @@ const isExtreme = (item: Encounter, traits: readonly TraitId[]): boolean =>
 export const allOrNothing = (run: Run): boolean =>
   run.ride !== null &&
   run.encounter !== null &&
-  isExtreme(encounterById(run.encounter.id), [...driver(run.ride.driver).traits, driver(run.ride.driver).hidden]);
+  isExtreme(encounterById(run.encounter.id), traitIdsOf(driver(run.ride.driver)));
 
 function bandOf(total: number, extreme: boolean): Band {
   if (!extreme) return bandFor(total);
@@ -246,19 +250,19 @@ const matches = (special: Special, choice: number | null, band: Band | null): bo
 
 /**
  * What the player can work out before choosing: the chance it goes well, and whether a trait
- * they know about takes over. Hidden traits they haven't learned are left out on purpose.
+ * they know about takes over. Whatever they haven't found out yet is left out on purpose.
  */
 export function oddsFor(run: Run, choice: number | null): { good: number; trait: TraitId | null; helps: boolean } {
   const { ride, encounter } = run;
   if (!ride || !encounter) return { good: 0, trait: null, helps: false };
   const d = driver(ride.driver);
   const item = told(encounterById(encounter.id), encounter.conditions);
-  const traits = run.known.includes(d.id) ? [...d.traits, d.hidden] : [...d.traits];
+  const traits = knownTraits(run, d);
   const special = item.specials?.find((s) => traits.includes(s.trait) && !s.bands && matches(s, choice, null));
   if (special) return { good: special.good ? 1 : 0, trait: special.trait, helps: special.good };
 
   const conditions = encounter.conditions.map((id) => CONDITIONS[id]);
-  const extra = rollSteps(ride, item, choice, traits, conditions).reduce((sum, step) => sum + step.value, 0);
+  const extra = rollSteps(run, ride, item, choice, traits, conditions).reduce((sum, step) => sum + step.value, 0);
   const three = traits.some((id) => TRAITS[id].bestOfThree);
   let good = 0;
   let all = 0;
@@ -275,7 +279,7 @@ export function oddsFor(run: Run, choice: number | null): { good: number; trait:
 }
 
 function throwDice(run: Run, ride: Ride, item: Encounter, active: ActiveEncounter): Roll {
-  const traits = [...driver(ride.driver).traits, driver(ride.driver).hidden];
+  const traits = traitIdsOf(driver(ride.driver));
   const three = traits.some((id) => TRAITS[id].bestOfThree);
   const dice = Array.from({ length: three ? 3 : 2 }, () => whole(run, 1, 6));
   const kept = dice
@@ -285,7 +289,7 @@ function throwDice(run: Run, ride: Ride, item: Encounter, active: ActiveEncounte
     .map((die) => die.index)
     .sort((a, b) => a - b);
   const conditions = active.conditions.map((id) => CONDITIONS[id]);
-  const steps = rollSteps(ride, item, active.choice, traits, conditions);
+  const steps = rollSteps(run, ride, item, active.choice, traits, conditions);
   const total = kept.reduce((sum, i) => sum + (dice[i] as number), 0) + steps.reduce((sum, s) => sum + s.value, 0);
   return { dice, kept, steps, total, band: bandOf(total, isExtreme(item, traits)) };
 }

@@ -6,12 +6,13 @@ import { findRoute, junctionsWithin, nodeAt } from './city.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
 import { conditionsAt, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
 import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
-import type { AbilityId, Driver, DriverId, Offer, Run, Trait } from './types.ts';
+import type { AbilityId, Driver, DriverId, Offer, Run, Trait, TraitId } from './types.ts';
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
-/** Every trait a driver has, hidden one included. The rules always know. */
-export const traitsOf = (d: Driver): Trait[] => [...d.traits, d.hidden].map((id) => TRAITS[id]);
+/** Every trait a driver has, whether or not anybody's found out about it. The rules always know. */
+export const traitIdsOf = (d: Driver): TraitId[] => [...d.traits, d.hidden, ...(d.talent ? [d.talent] : [])];
+export const traitsOf = (d: Driver): Trait[] => traitIdsOf(d).map((id) => TRAITS[id]);
 
 export const driveFactor = (id: DriverId): number =>
   traitsOf(driver(id)).reduce((all, trait) => all * (trait.drive ?? 1), 1);

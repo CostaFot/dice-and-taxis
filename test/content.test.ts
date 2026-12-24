@@ -4,12 +4,13 @@ import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
+import { traitIdsOf } from '../src/game/booking.ts';
 import { DISTRICT_CENTRES, districtAt, nodeAt, nodeNear } from '../src/game/city.ts';
 import { fill } from '../src/game/ride.ts';
 import type { TraitId } from '../src/game/types.ts';
 import { outcomesOf } from './helpers.ts';
 
-const held = new Set<TraitId>(DRIVERS.flatMap((driver) => [...driver.traits, driver.hidden]));
+const held = new Set<TraitId>(DRIVERS.flatMap(traitIdsOf));
 
 describe('the cast', () => {
   it('gives everyone a secret they are not already showing', () => {

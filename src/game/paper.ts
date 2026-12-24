@@ -95,6 +95,10 @@ function kindOf({ encounter }: Highlight): Kind {
   return band === 'disaster' || band === 'brilliant' ? band : 'ordinary';
 }
 
+/** How big a story it was, for anybody who keeps cuttings. Nothing beats a strange one. */
+export const sizeOf = (highlight: Highlight): number =>
+  SELLS.length - SELLS.findIndex((kinds) => (kinds as readonly Kind[]).includes(kindOf(highlight)));
+
 const itemsOf = (result: JourneyResult, journey: number): Item[] => {
   const { press } = appointment(result.appointment);
   const rides = result.highlights.flatMap((highlight): Item[] => {

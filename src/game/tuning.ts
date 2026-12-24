@@ -163,3 +163,10 @@ export const SCORE = {
 
 /** Score needed to go from one loyalty level to the next. */
 export const levelCost = (level: number): number => 250 + 160 * (level - 1);
+
+/**
+ * How many journeys a driver has to finish with you before each thing about them comes out, and
+ * then their talent. Four or five journeys get finished in a day, by whoever's about. After five
+ * days you've ridden with about seven of the first thirteen twice, and with three of them three times.
+ */
+export const FAMILIAR = { facts: [2, 3, 5], talent: 7 } as const;
