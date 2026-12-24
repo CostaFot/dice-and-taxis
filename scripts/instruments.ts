@@ -16,7 +16,7 @@ const TRIMS = 'src/sound/themes/trims.ts';
 /** In LUFS. A drum's over before anybody's measured it, so it gets less. */
 const NOTE = -21;
 const DRUM = -25;
-const LOW = ['upright', 'fingers', 'sub', 'reese', 'rubber', 'fmBass', 'tuba', 'gamba', 'cello', 'bassoon', 'bassClarinet', 'trombone', 'viol', 'acid', 'men'];
+const LOW = ['upright', 'fingers', 'sub', 'reese', 'rubber', 'fmBass', 'tuba', 'gamba', 'cello', 'bassoon', 'bassClarinet', 'trombone', 'viol', 'acid', 'men', 'wall', 'chug'];
 const HIGH = ['glock', 'celesta', 'handbell', 'crystal', 'chimes', 'toy', 'recorder', 'whistle', 'saw', 'ocarina', 'flute', 'xylo', 'blip', 'oohs', 'women'];
 
 const flags = process.argv.slice(2);

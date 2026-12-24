@@ -1,6 +1,6 @@
 import { pitch } from '../band.ts';
 import { judder, type Kit, level, through } from '../kit.ts';
-import { type Bump, crowd, crushed, hammered, type Held, held, type Hit, hit, patched, plucked, RATE, reversed, type Sample, struck, wired } from './samples.ts';
+import { amped, type Bump, crowd, crushed, hammered, type Held, held, type Hit, hit, patched, plucked, RATE, reversed, type Sample, struck, wired } from './samples.ts';
 import { shapeOf, type SpectrumId } from './spectra.ts';
 
 /** Everybody who plays on the drivers' themes. The radio has its own band, in `band.ts`. */
@@ -265,6 +265,12 @@ export const ORCHESTRA = {
   upright: sampled((hz) => plucked(hz, { ring: [4.1, 2], shine: [0.33, 0.08], nail: 900, at: 0.276, body: [[70, 0.5, 7], [574, 1.6, 6], [1100, 1, 4]], knock: 0.55 }), { fall: 0.09, wet: 0.08 }),
   fingers: sampled((hz) => plucked(hz, { ring: [9, 2.8], shine: [0.5, 0.2], nail: 1700, at: 0.145, body: [[70, 3, 4], [193, 0.84, 6], [720, 1, 4]] }), { fall: 0.06, soft: 1300, wet: 0.05 }),
   viol: sampled((hz) => plucked(hz, { ring: [1.8, 0.8], shine: [0.3, 0.16], nail: 2400, at: 0.2, body: [[130, 1.4, 4], [260, 2, 5], [520, 2, 4]], knock: 0.7 }), { fall: 0.12, wet: 0.26 }),
+
+  /* Plucked, and then very much turned up */
+  // Two of them, with one in each ear. Every note's got the one above it held down as well.
+  wall: sampled((hz) => amped(hz, { frets: [0, 7, 12], gain: 14, twice: 5 }), { fall: 0.035, wet: 0.08 }),
+  chug: sampled((hz) => amped(hz, { frets: [0, 7], gain: 20, palm: 0.17, seconds: 0.5 }), { fall: 0.03, wet: 0.05 }),
+  scream: sampled((hz) => amped(hz, { frets: [0], gain: 26, ring: [14, 9], seconds: 3 }), { fall: 0.09, glide: 0.1, wet: 0.34, rig: echo(0.33, 0.24, 0.12) }),
 
   /* Struck */
   marimba: sampled((hz) => struck(hz, { rings: [[1, 1, 1.1], [4.06, 0.3, 0.45], [9.62, 0.4, 0.064]], lower: 0.43, stick: [260, 0.09, 0.04] }), { rings: true, wet: 0.24 }),
