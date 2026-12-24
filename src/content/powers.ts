@@ -418,6 +418,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   },
   evelyn: {
     meter: {
+      id: 'tide',
       name: 'Tide',
       most: 4,
       start: 1,

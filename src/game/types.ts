@@ -619,7 +619,7 @@ export interface Form extends Effects {
 }
 
 /** What a meter's remembered by, once somebody's been told how it works. */
-export type MeterId = 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger';
+export type MeterId = 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger' | 'tide';
 
 /** Something about a driver that goes up and down, in plain sight. */
 export interface Meter {
