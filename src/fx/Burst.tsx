@@ -3,7 +3,7 @@ import { stamp } from '../art/bits.ts';
 import { type Bit, type Box, drift, toss } from './air.ts';
 import { type BurstId, BURSTS } from './bursts.ts';
 import { fit, paintAir, sharpness } from './canvas.ts';
-import { paints } from './paint.ts';
+import { type Paint, paints } from './paint.ts';
 
 /** Anyone who's asked their phone for less movement gets none of this. */
 let calm: MediaQueryList | undefined;
@@ -57,13 +57,15 @@ export function getReady(...ids: BurstId[]): void {
   }
 }
 
-/** Sets something off around this. `aim` turns the whole thing, in degrees clockwise. */
-export function setOff(id: BurstId, from: Element | Box, aim = 0): void {
+/** Sets something off around this. `aim` turns the whole thing, in degrees clockwise. Some of them are the colour of a car. */
+export function setOff(id: BurstId, from: Element | Box, aim = 0, car: Paint = 'cab'): void {
   if (!canvas || still()) return;
   const phone = (canvas.parentElement as HTMLElement).getBoundingClientRect();
   const { x, y, width, height } = from instanceof Element ? from.getBoundingClientRect() : from;
   const box = { x: x - phone.x, y: y - phone.y, width, height };
-  for (const thrown of BURSTS[id]) toss(air, aim ? { ...thrown, aim: (thrown.aim ?? 0) + aim } : thrown, box, pace > STRUGGLING ? 0.5 : 1);
+  for (const { colors, ...thrown } of BURSTS[id]) {
+    toss(air, { ...thrown, colors: colors.map((paint) => (paint === 'car' ? car : paint)), aim: (thrown.aim ?? 0) + aim }, box, pace > STRUGGLING ? 0.5 : 1);
+  }
   begin();
 }
 
@@ -116,7 +118,7 @@ function useMoment({ wait = 0, once, beside }: Moment, act: (around: Element) =>
 }
 
 /** Sets something off from whatever it's put in. */
-export const Burst = ({ of, ...moment }: Moment & { of: BurstId }) => <span ref={useMoment(moment, (around) => setOff(of, around))} hidden />;
+export const Burst = ({ of, car, ...moment }: Moment & { of: BurstId; car?: Paint }) => <span ref={useMoment(moment, (around) => setOff(of, around, 0, car))} hidden />;
 
 /** The same, from both bottom corners of the phone. */
 export const Salute = ({ of, ...moment }: Moment & { of: BurstId }) => {

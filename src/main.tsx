@@ -16,6 +16,7 @@ import './styles/power.css';
 import './styles/inspector.css';
 import './styles/you.css';
 import './styles/where.css';
+import './styles/unlocks.css';
 import './styles/fx.css';
 import './styles/paper.css';
 import './styles/dossier.css';

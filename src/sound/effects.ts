@@ -246,11 +246,12 @@ const clack: Sound = (k, t) => {
   return 0.16;
 };
 
-const LADDER = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+/** Semitones up a ladder with five rungs to an octave, so that whatever lands on it sounds right with whatever landed before. */
+const rung = (n: number): number => ([0, 2, 4, 7, 9][n % 5] ?? 0) + 12 * Math.floor(n / 5);
 
 /** `n` is the rung. Each good thing lands one higher. */
 const good: Sound = (k, t, n = 0) => {
-  ding(k, t, up(1046.5, LADDER[Math.min(n, LADDER.length - 1)] ?? 0), 0.5, 0.6);
+  ding(k, t, up(1046.5, rung(Math.min(n, 10))), 0.5, 0.6);
   return 0.5;
 };
 
@@ -417,6 +418,27 @@ const level_: Sound = (k, t, n = 0) => {
   return 0.06;
 };
 
+/** A card turns over: a pop, and a bell. `n` is how many there were before it, and each of them's a rung higher than the last. */
+const unlock: Sound = (k, t, n = 0) => {
+  const hz = up(pitch('C5'), rung(Math.min(n, 14)));
+  tone(k, t, { wave: [1, 0.2], hz: [[0, 260], [0.05, 1000]], vol: [[0.004, 0.5], [0.06, 0]] });
+  ding(k, t + 0.04, hz, 0.7, 0.6);
+  ding(k, t + 0.05, hz * 2, 0.45, 0.25);
+  return 0.75;
+};
+
+/** Seconds between one face and the next, when a lot of them turn up at once. */
+export const ARRIVE = 0.07;
+
+/** The same pop for each of them, going up. `n` is how many there are. */
+const arrivals: Sound = (k, t, n = 12) => {
+  for (let i = 0; i < n; i++) {
+    const hz = up(pitch('G4'), rung(i));
+    tone(k, t + i * ARRIVE, { wave: [1, 0.3, 0.12], hz: [[0, hz * 0.6], [0.025, hz], [0.07, hz * 1.04]], vol: [[0.004, 0.5], [0.075, 0]] });
+  }
+  return n * ARRIVE + 0.05;
+};
+
 /** Ding ding ding! */
 const levelUp: Sound = (k, t) => {
   for (const [at, note, seconds] of [[0, 'G5', 0.4], [0.13, 'C6', 0.4], [0.26, 'E6', 1.2]] as const) {
@@ -521,7 +543,7 @@ export const EFFECTS = {
   rattle, drumroll, clack, good, bad,
   airhorn, tada, heavens, rimshot, polite, deskBell, slide, boing, whoopee, trombone, pipe, boom, crash,
   poke, toot, bounce,
-  stamp, star, level: level_, levelUp, power, fanfare, flatFanfare, funeral, crickets, cough, broken, pursued,
+  stamp, star, level: level_, levelUp, unlock, arrivals, power, fanfare, flatFanfare, funeral, crickets, cough, broken, pursued,
 } satisfies Record<string, Sound>;
 
 export type EffectId = keyof typeof EFFECTS;

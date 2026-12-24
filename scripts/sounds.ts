@@ -20,7 +20,7 @@ const LOUDNESS: Record<string, number> = {
   ...Object.fromEntries(['airhorn', 'tada', 'heavens', 'rimshot', 'slide', 'boing', 'whoopee', 'trombone', 'pipe', 'boom', 'crash', 'levelUp', 'fanfare', 'flatFanfare', 'drama'].map((id) => [`app/${id}`, -15])),
   'boot/opening': -14,
   'app/tap': -34, 'app/pip': -30, 'app/photo': -24, 'app/level': -31, 'app/tick': -32, 'app/good': -24, 'app/bad': -24, 'app/clack': -23, 'app/rattle': -24, 'app/drumroll': -23,
-  'app/cardoor': -21, 'app/engineStart': -21, 'app/drivesOff': -22, 'app/shuffle': -22, 'app/gulp': -24, 'app/crickets': -24, 'app/hangUp': -20, 'app/poke': -25, 'app/toot': -27, 'app/bounce': -26,
+  'app/cardoor': -21, 'app/engineStart': -21, 'app/drivesOff': -22, 'app/shuffle': -22, 'app/gulp': -24, 'app/crickets': -24, 'app/hangUp': -20, 'app/poke': -25, 'app/toot': -27, 'app/bounce': -26, 'app/unlock': -19, 'app/arrivals': -23,
   'music/lounge': -25, 'music/late': -22, 'music/won': -20, 'music/gotThere': -22,
 };
 /** Nothing goes past this, however short it is. The desk has a limiter for the last bit. */

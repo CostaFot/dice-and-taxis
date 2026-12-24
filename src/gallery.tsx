@@ -8,7 +8,7 @@ import { backdropOf } from './art/views.ts';
 import type { BackdropId, Light } from './art/backdrops.tsx';
 import { Windscreen } from './art/Windscreen.tsx';
 import { CarMarker, CityMap, Route, viewOf, YouMarker } from './art/CityMap.tsx';
-import { Picture, type PictureId } from './art/icons.tsx';
+import { Emblem, Picture, type PictureId } from './art/icons.tsx';
 import { Logo } from './art/Logo.tsx';
 import { cityOf, findRoute, nodeAt } from './game/city.ts';
 import { appointment } from './content/appointments.ts';
@@ -190,6 +190,14 @@ function Icons() {
           </div>
         ))}
       </div>
+      {/* The cities, at every size they're used, on anything they could be on. */}
+      {['app-day', 'app-dusk', 'app-night'].flatMap((theme) =>
+        ['card', 'field'].map((on) => (
+          <div key={theme + on} className={`${theme} emblems`} style={{ display: 'inline-flex', gap: 12, alignItems: 'center', padding: 10, background: `var(--${on})` }}>
+            {[14, 19, 24, 44].flatMap((size) => (Object.keys(CITIES) as CityId[]).map((id) => <Emblem key={id + size} id={id} size={size} />))}
+          </div>
+        )),
+      )}
       <div style={{ width: 330, marginTop: 20 }}>
         <Logo />
       </div>
@@ -242,7 +250,7 @@ function Bursts() {
       </div>
       <div className="row" style={{ margin: '120px 40px', gap: 90 }}>
         {(Object.keys(BURSTS) as BurstId[]).map((id) => (
-          <button key={id} type="button" style={{ width: 120, height: 60 }} onClick={(event) => setOff(id, event.currentTarget)}>
+          <button key={id} type="button" style={{ width: 120, height: 60 }} onClick={(event) => setOff(id, event.currentTarget, 0, '#25B7F2')}>
             {id}
           </button>
         ))}

@@ -1,9 +1,12 @@
 import { type CSSProperties, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
+import { Emblem } from '../art/icons.tsx';
+import { CITIES } from '../content/cities.ts';
 import { Burst, Salute, setOff } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
-import { cityOf, type Level, levelFor, milestoneOf, perksOwed, type Save, scoreRun } from '../game/progress.ts';
+import { cityOf, levelFor, milestoneOf, opensNext, perksOwed, type Save, scoreRun } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
+import { unlockedBy } from '../game/unlocked.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { BAR, levelCues } from '../sound/cues.ts';
 import { play } from '../sound/desk.ts';
@@ -14,6 +17,7 @@ import { MapStage } from './MapStage.tsx';
 import { Pips, Sheet, SoundButton, YourPhoto } from './parts.tsx';
 import { useRivals } from './rivals.ts';
 import { game } from './store.ts';
+import { Unlocks } from './Unlocks.tsx';
 
 const WORDS = {
   perfect: { title: `${JOURNEYS} out of ${JOURNEYS}`, text: 'Nobody’s ever done that. They’re checking the tapes.' },
@@ -29,7 +33,8 @@ const RISE = { wait: BAR.waits, takes: BAR.fills };
 const LANDS = 0.9;
 
 /** Fills the bar from where it was, one level at a time. */
-function LevelBar({ from, to }: { from: number; to: number }) {
+function LevelBar({ from, save }: { from: number; save: Save }) {
+  const to = save.points;
   const points = useRise(from, to, RISE);
   const level = levelFor(points);
   const bar = useRef<HTMLDivElement>(null);
@@ -41,7 +46,7 @@ function LevelBar({ from, to }: { from: number; to: number }) {
     setOff('grind', { x: x + (width * level.into) / level.cost, y, width: 0, height });
   }, [step]);
   return (
-    <LevelCard level={level} bar={bar}>
+    <LevelCard save={{ ...save, points }} bar={bar}>
       {level.number > levelFor(from).number && <Burst key={level.number} of="level" />}
     </LevelCard>
   );
@@ -50,7 +55,27 @@ function LevelBar({ from, to }: { from: number; to: number }) {
 /** Points, counting up. */
 const Counted = ({ from, to }: { from: number; to: number }) => useRise(from, to, RISE);
 
-export function LevelCard({ level, bar, children }: { level: Level; bar?: RefObject<HTMLDivElement | null>; children?: ReactNode }) {
+/** What there is to look forward to, for as long as there's anything left that isn't open. */
+function Next({ save }: { save: Save }) {
+  const next = opensNext(save);
+  if (!next) return null;
+  return (
+    <p className="level-next">
+      Next:{' '}
+      {'city' in next ? (
+        <>
+          <Emblem id={next.city} size={18} /> <b>{CITIES[next.city].name}</b>
+        </>
+      ) : (
+        <b>{next.drivers.length} more drivers</b>
+      )}
+      , at level {next.level}
+    </p>
+  );
+}
+
+export function LevelCard({ save, bar, children }: { save: Save; bar?: RefObject<HTMLDivElement | null>; children?: ReactNode }) {
+  const level = levelFor(save.points);
   return (
     <div className="level">
       <p>
@@ -60,10 +85,14 @@ export function LevelCard({ level, bar, children }: { level: Level; bar?: RefObj
         {level.cost - level.into} points to level {level.number + 1}
       </p>
       <div ref={bar} className="level-bar" style={{ '--share': level.into / level.cost } as CSSProperties} />
+      <Next save={save} />
       {children}
     </div>
   );
 }
+
+/** First the paper, then what the day came to, then a perk if there's one to pick, and then whatever's new. */
+type Page = 'paper' | 'points' | 'perks' | 'unlocks';
 
 export function DayOver({ run, before, save }: { run: Run; before: Save; save: Save }) {
   const score = scoreRun(run);
@@ -72,9 +101,10 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   const owed = perksOwed(save);
   // On a day worth remembering both the city's papers come out. On all the others there's the Detour, and if they don't turn up.
   const rivals = useRivals(milestoneOf(run, before) && cityOf(run));
-  const [read, setRead] = useState(false);
-  const [picking, setPicking] = useState(false);
-  if (picking && owed > 0) return <Boot save={save} who={run.results.flatMap((result) => result.drivers).at(-1)} />;
+  const unlocks = unlockedBy(before, save);
+  const [page, setPage] = useState<Page>('paper');
+  if (page === 'perks' && owed > 0) return <Boot save={save} who={run.results.flatMap((result) => result.drivers).at(-1)} />;
+  if (page === 'perks' || page === 'unlocks') return <Unlocks unlocks={unlocks} />;
   const strip = (
     <header className="top results-top">
       <Pips run={run} />
@@ -82,10 +112,10 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
       <SoundButton />
     </header>
   );
-  if (!read) {
+  if (page === 'paper') {
     const turn = () => {
       play([{ play: 'shuffle' }, ...levelCues(before.points, save.points)]);
-      setRead(true);
+      setPage('points');
     };
     const party = (
       <>
@@ -124,6 +154,7 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
       </div>,
     );
   }
+  const [next, onwards] = owed > 0 ? ['Pick a perk', () => setPage('perks')] : unlocks.length > 0 ? ['See what’s new', () => setPage('unlocks')] : ['Another day', game.start];
   return (
     <>
       <MapStage run={run}>{strip}</MapStage>
@@ -149,16 +180,16 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
               <div className="receipt-total">
                 <dt>{score.total > before.best && before.days > 0 ? 'Your best day yet' : 'Points'}</dt>
                 <dd>
-                  <Counted from={picking ? score.total : 0} to={score.total} />
+                  <Counted from={0} to={score.total} />
                 </dd>
               </div>
             </dl>
           </section>
-          <LevelBar from={picking ? save.points : before.points} to={save.points} />
+          <LevelBar from={before.points} save={save} />
         </div>
         <footer className="actions">
-          <button type="button" className="button" onClick={owed > 0 ? () => setPicking(true) : game.start}>
-            {owed > 0 ? 'Pick a perk' : 'Another day'}
+          <button type="button" className="button" onClick={onwards}>
+            {next}
           </button>
           <button type="button" className="link center" onClick={game.home}>
             Home screen

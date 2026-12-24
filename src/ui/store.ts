@@ -3,10 +3,11 @@ import { OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
-import { bank, chaseFor, citiesFor, loadoutFor, markedIn, onBasics, type Save, takePerk, tripsIn } from '../game/progress.ts';
+import { bank, chaseFor, citiesFor, loadoutFor, markedIn, onBasics, perksOwed, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
 import type { Action, CityId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
+import { unlockedBy } from '../game/unlocked.ts';
 import { reading, watchCards } from './cards.ts';
 import { sideways } from './hooks.ts';
 import { atRedLight } from './lights.ts';
@@ -174,6 +175,9 @@ export const game = {
   },
   perk(id: PerkId): void {
     remember(takePerk(state.save, id));
+    const { finished, save } = state;
+    // At the end of a day that's all there was to it, unless something else is new.
+    if (finished && perksOwed(save) === 0 && unlockedBy(finished.before, save).length === 0) game.home();
   },
   sound(change: Partial<SoundChoice>): void {
     const sound = { ...state.sound, ...change };

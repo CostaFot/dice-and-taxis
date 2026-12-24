@@ -2320,6 +2320,16 @@ q > .mention:first-child {
   background: linear-gradient(var(--press) 0 0) 0 / calc(var(--share) * 100%) 100% no-repeat var(--card);
 }
 
+/* What opens next. */
+.level-next {
+  grid-column: 1 / -1;
+  font-size: 15px;
+}
+
+.level-next .emblem {
+  vertical-align: -4px;
+}
+
 .perk {
   display: grid;
   grid-template-columns: auto 1fr;
