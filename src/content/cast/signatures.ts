@@ -440,9 +440,9 @@ export const SIGNATURES: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'It was a trick question. It’s up to the windows now, and she’s still writing.', news: 'Trick question leaves taxi underwater', minutes: 10 },
-      rough: { text: 'Half a mark. The man in the boat gets full marks.', news: 'Man in boat gets full marks', minutes: 7 },
+      rough: { text: 'Half a mark. The man in the boat gets three.', news: 'Man in boat gets better marks', minutes: 7 },
       fine: { text: 'He waves you through. She’d have liked a clearer wave.', news: 'Rowing boat lets taxi go first', minutes: 1 },
-      brilliant: { text: 'Full marks. She pulls a lever that you’ve never noticed, and the car floats.', news: 'Taxi floats, examiner unmoved', minutes: -7 },
+      brilliant: { text: 'Ninety-nine out of a hundred. She pulls a lever that you’ve never noticed, and the car floats.', news: 'Taxi floats, examiner unmoved', minutes: -7 },
     },
   },
   {

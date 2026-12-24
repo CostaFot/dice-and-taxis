@@ -39,8 +39,8 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'knowsEveryone',
     name: 'Knows everyone',
     short: 'Connected',
-    blurb: 'Adds 3 to strokes of luck, and 2 to errands and the police. He was at their wedding.',
-    mods: { opportunity: 3, errand: 2, police: 2 },
+    blurb: 'Adds 3 to strokes of luck, errands and the police. He was at their wedding.',
+    mods: { opportunity: 3, errand: 3, police: 3 },
   },
   { id: 'greekTime', name: 'Greek time', blurb: 'A tenth longer. He’s saying hello.', drive: 1.1 },
   {
@@ -277,9 +277,9 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'sponsoredRide',
     name: 'Sponsored ride',
-    blurb: 'Somebody’s paying. ƒ10 of it is yours.',
+    blurb: 'Somebody’s paying. ƒ20 of it is yours.',
     bonus: {
-      money: 10,
+      money: 20,
       label: 'Sponsored ride',
       text: 'The ride was sponsored by a mattress. You held it up twice, so some of that’s yours.',
       news: 'Taxi ride sponsored by mattress',
@@ -388,8 +388,8 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'strict',
     name: 'Strict',
-    blurb: 'The police, breakdowns and most crime leave her alone. They’ve been told.',
-    weights: { police: 0.3, mechanical: 0.3, crime: 0.5 },
+    blurb: 'Half of the police, breakdowns and crime never happen. They’ve been told.',
+    avoids: { chance: 0.5, tags: ['police', 'mechanical', 'crime'], text: 'Something was about to happen. {driver} has told it not to.' },
   },
   {
     id: 'constantCommentary',
@@ -401,8 +401,9 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'safetyFirst',
     name: 'Safety first',
-    blurb: 'Nothing on the road is ever a disaster.',
+    blurb: 'Nothing on the road is ever a disaster. Adds 2 to all of it.',
     softens: ['traffic', 'route', 'mechanical', 'animal'],
+    mods: { traffic: 2, route: 2, mechanical: 2, animal: 2 },
   },
 
   /* Pablo the Poet */
@@ -489,7 +490,8 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'silentArrival',
     name: 'Silent arrival',
-    blurb: 'Half of the police, crowds and conversations never notice you.',
+    blurb: 'A tenth faster. Half of the police, crowds and conversations never notice you.',
+    drive: 0.9,
     avoids: { chance: 0.5, tags: ['police', 'crowd', 'conversation'], text: 'Nobody saw you go by. {driver} was behind them.' },
   },
   {

@@ -367,7 +367,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
     meter: {
       name: 'Charge',
       most: 5,
-      start: 1,
+      start: 2,
       better: 'up',
       adds: { good: 1, brilliant: 1, bad: -1, disaster: -1 },
       forms: [
