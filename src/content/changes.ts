@@ -23,10 +23,19 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.12.2',
+    version: '0.13.1',
     date: '2026-12-24',
     changes: [
       { says: 'What the drivers say to you is easier to follow. Whether to answer is still up to you.', ticket: 'COS-603', issue: 29 },
+    ],
+  },
+  {
+    version: '0.13.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The drivers on the home screen show how well you know them, in three steps along the bottom of their picture.', ticket: 'COS-604', issue: 30 },
+      { says: 'Once there’s nothing left to find out about somebody, they get a gold frame. They haven’t asked for one.', ticket: 'COS-604', issue: 30 },
+      { says: 'Tap a question mark to see where that driver could be. If it’s only one city, that city’s mark is on it.', ticket: 'COS-604', issue: 30 },
     ],
   },
   {
