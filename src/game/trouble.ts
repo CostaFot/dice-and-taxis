@@ -106,6 +106,20 @@ export function streetsNow(active: readonly ActiveCondition[]): How {
   return how;
 }
 
+/** The same, for somebody who'd sooner keep out of some of it. */
+export function streetsRound(active: readonly ActiveCondition[], some: readonly ActiveCondition[]): How {
+  const key = [active, some].map((items) => items.map(keyOf).join()).join('/');
+  const found = maps.get(key);
+  if (found) return found;
+  const how = {
+    ...streetsNow(active),
+    avoid: new Set(some.flatMap(({ id }) => CONDITIONS[id].districts ?? [])),
+    slow: new Set(some.flatMap((item) => [...(troubleOf(item)?.slow ?? [])])),
+  };
+  maps.set(key, how);
+  return how;
+}
+
 /** Whether a condition can be felt somewhere. */
 export function reaches(item: ActiveCondition, spot: Spot): boolean {
   const { districts, outdoors } = CONDITIONS[item.id];

@@ -230,7 +230,9 @@ streets and landmarks, and wait for something to happen in them.
 - **Slow is half as long again.** Any slower and going round is always quicker, so nobody would ever go
   through, and there'd be nothing to decide.
 - **It's usually in your way,** and best of all where there's a choice about it. The city's big, and news
-  about a road you were never going down isn't news.
+  about a road you were never going down isn't news. So it gets three goes at finding a place, and the
+  best one's kept. Over 400 days there was something in the road on 31% of journeys. It was in the way
+  on six in ten of those, and on nearly a quarter of them the game asked which way to go.
 - **The first time you run into something, you meet it.** Drive up to a flood you've never seen before and
   the duck's there. After that it's up to luck, because the duck's only funny once.
 - **A road that's shut has barriers across it,** one that's slow has a stripe down it, and what's to
