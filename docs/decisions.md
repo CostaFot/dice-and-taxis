@@ -304,6 +304,22 @@ driver said, a hint and a choice were all the same white card.
   what we'd do about that. So a place with nobody in it is two marks on the field and no box, and a hint is only words.
   The drivers are a bit further apart, so that the edges don't touch, and that came out of the map.
 
+## Something's happened, and what to do about it
+
+Issue 37 again. The driver's line, our hint and the choices were three white cards in a row, and nothing said which of
+them was you.
+
+- **What the driver says comes out of the mirror,** in a bubble with a tail that goes all the way up to their face. It's
+  the only thing on the screen that isn't us or you.
+- **The choices are yours,** so your face is next to “What do you do?” right above them. They stay one above the other:
+  side by side, the second one ran off a phone unless both said a lot less.
+- **8 is a place on the dice track,** with a line and the number, every time. Only the first encounter anybody gets
+  says it in words, while the dice are in the air.
+- **The clock's stopped, and that's said under the clock,** also only the first time. The two bars in front of the time
+  say it after that.
+- **A swipe makes the dice swing,** both of them, the way the finger went. It's for show, like a tap, and neither does
+  anything while they're rolling.
+
 ## Tapping you, and tapping the map
 
 Issue 16, from Costa's brother, who'd watched people tap both and get nothing back. Tap the portrait and you

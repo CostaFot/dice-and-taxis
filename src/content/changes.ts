@@ -23,6 +23,16 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.25.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'What a driver says in an encounter comes out of the mirror, where they are.', ticket: 'COS-624', issue: 37 },
+      { says: 'It says “What do you do?” above the choices, next to a picture of who’s being asked. It’s you.', ticket: 'COS-624', issue: 37 },
+      { says: 'The dice track shows where the 8 is. An 8 or more goes well, and always has.', ticket: 'COS-624', issue: 37 },
+      { says: 'The dice on the mirror swing when you swipe them. This doesn’t affect anything.', ticket: 'COS-624', issue: 37 },
+    ],
+  },
+  {
     version: '0.24.0',
     date: '2026-12-24',
     changes: [

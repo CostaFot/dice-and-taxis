@@ -386,6 +386,20 @@ q > .mention:first-child {
   flex: none;
 }
 
+/* Hangs down from the clock, on whatever's under the strip. */
+.clock-note {
+  position: absolute;
+  top: 100%;
+  left: 8px;
+  padding: 1px 9px 4px;
+  border-radius: 0 0 7px 7px;
+  background: var(--field);
+  color: var(--cab);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .pill-last,
 .pill-late {
   background: var(--flame);
@@ -649,7 +663,8 @@ q > .mention:first-child {
   flex-direction: column;
   min-height: 0;
   max-height: calc(100% - 44px - clamp(64px, 16cqh, 130px));
-  padding: 20px var(--edge) max(10px, env(safe-area-inset-bottom));
+  --top: 20px;
+  padding: var(--top) var(--edge) max(10px, env(safe-area-inset-bottom));
   background: var(--field);
 }
 
@@ -1782,10 +1797,6 @@ q > .mention:first-child {
 
 /* On the shortest phones the dashboard goes, and a bit of roof, because the words can't. */
 .view {
-  --room: max(140px - var(--tip) - var(--says), 100cqh - var(--strip) - var(--words));
-  /* How far the drawing goes up under the roof. */
-  --up: min(0px, (var(--room) - 65.6cqw) / 4);
-
   position: relative;
   flex: none;
   max-height: var(--room);
@@ -1810,13 +1821,11 @@ q > .mention:first-child {
 .sheet-encounter {
   --tip: 0px;
   --says: 0px;
-  --words: calc(386px + var(--tip) + var(--says));
-}
-
-/* Two gambles have more to say. */
-.view-busy,
-.view-busy + .sheet-encounter {
-  --words: calc(396px + var(--tip) + var(--says));
+  --words: calc(414px + var(--tip) + var(--says));
+  --least: 140px;
+  --room: max(var(--least) - var(--tip) - var(--says), 100cqh - var(--strip) - var(--words));
+  /* How far the drawing goes up under the roof. */
+  --up: min(0px, (var(--room) - 65.6cqw) / 4);
 }
 
 /* And some people need three lines to say hello. */
@@ -1831,12 +1840,6 @@ q > .mention:first-child {
   --tip: 42px;
 }
 
-/* So has the first one anybody ever gets. */
-.view-first,
-.view-first + .sheet-encounter {
-  --tip: 38px;
-}
-
 .sheet-encounter {
   flex: none;
   min-height: var(--words);
@@ -1847,8 +1850,33 @@ q > .mention:first-child {
   flex: 1 1 auto;
 }
 
-.sheet-encounter .speech {
-  justify-self: start;
+/* It comes out of the mirror, which is where they are. */
+.speech-up {
+  align-self: end;
+  margin-bottom: 9px;
+  min-width: 36%;
+}
+
+/* From the middle of the mirror's bottom edge, over the dashboard and the stripe, to the bubble. */
+.speech-up::before {
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: calc(100% - 1px);
+  width: 34px;
+  height: calc(min(65.6cqw, var(--room)) - var(--up) - 26cqw + var(--top));
+  background: var(--card);
+  clip-path: polygon(0 0, 100% 100%, 30% 100%);
+}
+
+.asks-you {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.asks-you .photo {
+  width: 34px;
 }
 
 .choices {
@@ -2008,6 +2036,23 @@ q > .mention:first-child {
 }
 .zone-brilliant {
   --zone: #2fe08a;
+}
+
+/* From here on it's gone well. */
+.track-goal {
+  position: absolute;
+  inset: -5px auto -4px calc(50% - 1px);
+  padding: 9px 0 0 6px;
+  border-left: 2px solid var(--ink);
+}
+
+.track-hint {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  inset-inline: 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.1;
 }
 
 /* Lights up like a dashboard. */
@@ -2694,7 +2739,7 @@ q > .mention:first-child {
   .sheet-encounter {
     flex: 0 1 100%;
     min-height: 0;
-    padding-top: 17px;
+    --top: 17px;
   }
   .sheet-encounter > .scroll,
   .outcome {
@@ -2713,8 +2758,20 @@ q > .mention:first-child {
     gap: 5px;
     padding-top: 14px;
   }
+  .view,
   .sheet-encounter {
-    padding-top: 14px;
+    --least: 134px;
+    --top: 13px;
+  }
+  .speech-up {
+    margin-bottom: 5px;
+    padding-block: 5px 6px;
+  }
+  .asks-you {
+    font-size: 18px;
+  }
+  .asks-you .photo {
+    width: 23px;
   }
   .outcome {
     gap: 5px;

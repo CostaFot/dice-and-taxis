@@ -390,9 +390,18 @@
   --far: -13deg;
   animation: die-swing 1s calc(var(--away) * 0.07s) ease-out;
 }
+/* Further than a tap, because that's what it feels like. */
+.die-swiped {
+  --far: -24deg;
+  animation: die-swing 1.2s calc(var(--away) * 0.05s) ease-out;
+}
+/* A finger going sideways is for the dice, and not for the page. */
+svg:has(.die-hit) {
+  touch-action: pan-y pinch-zoom;
+}
 
 /* They hang from the top of their strings. */
-:is(.die-tapped, .die-nudged) {
+:is(.die-tapped, .die-nudged, .die-swiped) {
   transform-box: view-box;
   transform-origin: 0 0;
 }

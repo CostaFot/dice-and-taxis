@@ -644,6 +644,38 @@ async function choices(page: Page): Promise<void> {
   }
 }
 
+/** Dice that are only hanging there swing with a finger that goes across them. The ones that matter don't, and nor does anything a finger goes past. */
+async function swipes(page: Page): Promise<void> {
+  const dice = `(() => { const boxes = [...document.querySelectorAll('.dice-die, .logo .die-hop')].map((die) => die.getBoundingClientRect()); return [Math.min(...boxes.map(({ left }) => left)), Math.max(...boxes.map(({ right }) => right)), (boxes[0].top + boxes[0].bottom) / 2]; })()`;
+  const swung = `(() => { const dice = [...document.querySelectorAll('.die-swiped')]; return dice.map((die) => die.style.getPropertyValue('--side')).join(); })()`;
+  const across = async (where: string, by: number, down: number, wanted: string) => {
+    const [left, right, middle] = await page.ask<[number, number, number]>(dice);
+    // The change log's button is right up against the ones at home, and a finger that starts on that is pressing it.
+    const [from, to] = by > 0 ? [left + 16, right + 10] : [right + 10, left + 16];
+    await page.swipe(...[0, 0.25, 0.5, 0.75, 1].map((t): [number, number] => [from + (to - from) * t, middle + down]));
+    await sleep(80);
+    const got = await page.ask<string>(swung);
+    if (got !== wanted) report(`a swipe does ${got || 'nothing'} and not ${wanted || 'nothing'}`, where);
+  };
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    const run = riding('kev');
+    meet(run, 'toll');
+    run.seen = ['toll'];
+    await open(page, run);
+    await sleep(500);
+    await across(`${width}×${height}, under the dice`, 1, 60, '');
+    await across(`${width}×${height}, an encounter`, 1, 0, '1,1');
+    await across(`${width}×${height}, an encounter, back again`, -1, 0, '-1,-1');
+    perform(run, { type: 'choose', choice: 0 });
+    await open(page, run);
+    await across(`${width}×${height}, while they roll`, 1, 0, '');
+    await start(page, { ...newSave(), days: 1, you: SOMEBODY });
+    await sleep(500);
+    await across(`${width}×${height}, home`, 1, 0, '1,1');
+  }
+}
+
 /** The inspector, everywhere he is that isn't his encounter, and that as well for somebody he's met. */
 async function inspector(page: Page): Promise<void> {
   const touching = (a: string, b: string) => `(() => {
@@ -1069,7 +1101,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, reports, choices, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, reports, choices, swipes, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
