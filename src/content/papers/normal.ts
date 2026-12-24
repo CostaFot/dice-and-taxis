@@ -1748,8 +1748,8 @@ const COVERS: Covers = {
     ['A duck goes home, with a taxi', 'It is a nice pond, and the car is at the deep end. One should ask what people live in before one follows them home.'],
   ],
   'Taxi struggling, says duck': [
-    ['Duck teaches class! Taxi comes last!', 'NINE ducklings and one CAB! The ducklings are FINE! What’s its EXCUSE? It’s got WHEELS! Keep it IN at PLAYTIME!'],
-    ['A taxi joins a class of ten', 'The other nine are ducklings, and further on. The taxi is trying. One had a governess who used to sigh that word.'],
+    ['Duck teaches class! Taxi comes last!', 'SEVEN ducklings and one CAB! The ducklings are FINE! What’s its EXCUSE? It’s got WHEELS! Keep it IN at PLAYTIME!'],
+    ['A taxi joins a class of eight', 'The other seven are ducklings, and further on. The taxi is trying. One had a governess who used to sigh that word.'],
   ],
   'Duck finds road': [
     ['Duck goes left! There’s a road there!', 'Under all that WATER! And it KNEW! How does a DUCK know where the ROADS are? What’s it been DRIVING?'],

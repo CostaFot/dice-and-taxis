@@ -128,7 +128,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'barry-steve', category: 'shared_history', segments: say`I took ${'steve'} for a pie once. He asked the man for one food.` },
     { id: 'barry-brenda', category: 'opinion', segments: say`${'brenda'} does lunch in four minutes. That’s just finding the spoon.` },
     { id: 'barry-voss-deep', category: 'shared_history', needs: ['deepOne'], segments: say`I asked ${'voss'} if you can eat the harbour thing. “Which bit?”` },
-    { id: 'barry-burst', category: 'opinion', segments: say`${'burst'} says eight of his rules are lunch. I’ve got the same eight.` },
+    { id: 'barry-burst', category: 'opinion', segments: say`Eight of ${'burst'}’s rules are lunch. I’ve got the same eight.` },
     { id: 'barry-stavros', category: 'respect', segments: say`${'stavros'} asked if I’d eaten. I had. He asked again. I love him.` },
     { id: 'barry-pompom', category: 'personal_revelation', segments: say`I shared a pie with ${'pompom'}. I want that known. I shared.` },
   ]),
@@ -632,7 +632,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'madoria-hexa', category: 'personal_revelation', segments: say`${'hexa'} read my contract. Twice. Then it gave me its biscuit.` },
     { id: 'madoria-influencer', category: 'shared_history', segments: say`${'influencer'} filmed me. There were three of us. I said delete it.` },
     { id: 'madoria-pompom', category: 'rumour', segments: say`${'pompom'} ate my shadow. It’s back now. It says it was warm.` },
-    { id: 'madoria-bernadette', category: 'opinion', segments: say`I’ve asked ${'bernadette'} to pray for me in a whisper.` },
+    { id: 'madoria-bernadette', category: 'shared_history', segments: say`${'bernadette'} lit a candle for me. It leaned away.` },
   ]),
 
   // Mortals, all of them. Teddy may live.

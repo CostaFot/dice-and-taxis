@@ -296,7 +296,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'It was going to a pond. It’s a nice pond. You’re in the deep end.', news: 'Duck leads taxi to pond', minutes: 11 },
-      rough: { text: 'It’s teaching its children. There are nine of them. You’re the tenth, and you’re behind.', news: 'Taxi struggling, says duck', minutes: 7 },
+      rough: { text: 'It’s teaching its children. There are seven of them. You’re the eighth, and you’re behind.', news: 'Taxi struggling, says duck', minutes: 7 },
       fine: { text: 'The duck goes left. You go left. There’s a road there.', news: 'Duck finds road' },
       brilliant: { text: 'It knows about the current. You arrive sideways, a street ahead of everybody.', news: 'Duck beats traffic', minutes: -7 },
     },
