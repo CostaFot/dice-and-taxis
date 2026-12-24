@@ -211,6 +211,46 @@ const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch', Reac
       <path d="M3 5l1 9 8-3zM29 27l-1-9-8 3z" fill="var(--go)" />
     </>
   ),
+  godfather: (
+    <>
+      <path d="M3 29c0-10 3-14 8-16h10c5 2 8 6 8 16z" fill="#4A3F6B" />
+      <path d="M10.5 12.5L16 25l5.5-12.5z" fill="#FFF" strokeWidth={2} />
+      <path d="M16 13l-4.5-2.5v5zM16 13l4.5-2.5v5z" fill="var(--flame)" strokeWidth={2} />
+      <path d="M10 9.5h12M11.5 9c0-7 9-7 9 0z" fill="#3A1F2C" strokeWidth={2.2} />
+      <circle cx={24} cy={21} r={3} fill="var(--flame)" strokeWidth={2} />
+    </>
+  ),
+  earlyBird: (
+    <>
+      <path d="M12.5 25v4.5M17.5 25v4.5" stroke="var(--orange)" strokeWidth={2.6} />
+      <path d="M8 13L1.5 9.5l1 9.5 6 1z" fill="var(--cab-deep)" />
+      <path d="M22.5 8l8 3.5-7.5 3.5z" fill="var(--orange)" strokeWidth={2.2} />
+      <path d="M5 17C5 9 11 3 17.5 3c5 0 8 3.6 8 8.5 0 9-5 14.5-11.5 14.5S5 22 5 17z" fill="var(--cab)" />
+      <path d="M17 15.5c-1 6-7.5 7-10.5 2.5 3.5.5 4.5-3.5 10.5-2.5z" fill="var(--cab-deep)" strokeWidth={2.2} />
+      <circle cx={19.5} cy={9.5} r={1.9} fill={INK} stroke="none" />
+      <path d="M28.5 13.5c-3 3 2.5 4-.5 8" strokeWidth={5.4} />
+      <path d="M28.5 13.5c-3 3 2.5 4-.5 8" stroke="var(--pink)" strokeWidth={2.6} />
+    </>
+  ),
+  letter: (
+    <>
+      <path d="M3 7h26v19H3z" fill="#FFF" />
+      {/* The flap, which is also how it feels. */}
+      <path d="M3 7l13 9.5L29 7" />
+      <circle cx={10} cy={17.5} r={1.7} fill={INK} stroke="none" />
+      <circle cx={22} cy={17.5} r={1.7} fill={INK} stroke="none" />
+      <path d="M12.5 23q3.5-3.5 7 0" />
+    </>
+  ),
+  interest: (
+    <>
+      <path d="M4 3h24v26H4z" fill="#CFF3FF" />
+      <path d="M4.5 8H28M4.5 13H28M4.5 18H28" strokeWidth={1.4} />
+      <path d="M6 29c0-10 20-10 20 0z" fill="var(--orange)" />
+      <circle cx={16} cy={13} r={6.6} fill="#F1BF98" />
+      <path d="M7.5 10h17v4.6h-17z" fill={INK} strokeWidth={1} />
+    </>
+  ),
   excuse: (
     <>
       <path d="M4 5h24v16H15l-7 7v-7H4z" fill="#FFF" />

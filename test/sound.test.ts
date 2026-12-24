@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DOSSIERS } from '../src/content/dossiers.ts';
 import { DRIVERS, driver } from '../src/content/drivers.ts';
-import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun, wayOf } from '../src/game/run.ts';
@@ -42,7 +42,7 @@ function play(seed: number) {
     if (run.phase === 'brief') act({ type: 'start' });
     else if (run.phase === 'booking' && !run.market.bid && run.market.selected === null && offer) act({ type: 'select', key: offer.key });
     else if (run.phase === 'booking' && !run.market.bid && offer?.key === run.market.selected) act({ type: 'offer' });
-    else if (run.phase === 'encounter' && run.encounter?.stage === 'setup') act({ type: 'choose', choice: run.encounter.timer === 0 ? 0 : 1 });
+    else if (run.phase === 'encounter' && run.encounter?.stage === 'setup') act({ type: 'choose', choice: (encounter(run.encounter.id).choices?.[0]?.cost ?? 0) > run.money ? 1 : 0 });
     else if ((run.phase === 'encounter' && run.encounter?.stage === 'result') || run.phase === 'results' || run.phase === 'cancelled') act({ type: 'continue' });
     else change((it) => advance(it, 0.1));
   }

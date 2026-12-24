@@ -30,7 +30,7 @@ function verdict(result: JourneyResult): string {
   }
 }
 
-const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay'];
+const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay', 'early'];
 
 /** Where it came from, for the lines you couldn't tell from their name. */
 const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'for being on time' };
@@ -38,6 +38,7 @@ const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'f
 /** What you paid first and what you were paid last. Then what that comes to, and what's in your pocket, which isn't the same thing. */
 function Receipt({ result }: { result: JourneyResult }) {
   const lines = [...result.ledger].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
+  const why = { ...WHY, early: verdict(result) };
   return (
     <section className="receipt">
       <h2>Receipt</h2>
@@ -46,7 +47,7 @@ function Receipt({ result }: { result: JourneyResult }) {
         {lines.map(({ kind, label, amount }) => (
           <div key={`${kind} ${label}`}>
             <dt>
-              {label} {WHY[kind] && <small>{WHY[kind]}</small>}
+              {label} {why[kind] && <small>{why[kind]}</small>}
             </dt>
             <dd className={amount > 0 ? 'in' : 'out'}>{amount > 0 ? `+${money(amount)}` : money(amount)}</dd>
           </div>

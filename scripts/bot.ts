@@ -229,9 +229,11 @@ export function play(run: Run, style: Style): Trace {
           }
           trace.encounters[active.id] = (trace.encounters[active.id] ?? 0) + 1;
           trace.seconds += 6;
-          const second = encounter(active.id).choices?.[1];
+          const [gamble, second] = encounter(active.id).choices ?? [];
           const can = second !== undefined && canChoose(run, second) && !refusalOf(run, 1);
-          perform(run, { type: 'choose', choice: can && style.reads && looksLike(run, 1) < looksLike(run, 0) ? 1 : 0 });
+          // Nobody can put up money they haven't got.
+          const must = gamble !== undefined && !canChoose(run, gamble);
+          perform(run, { type: 'choose', choice: must || (can && style.reads && looksLike(run, 1) < looksLike(run, 0)) ? 1 : 0 });
           break;
         }
         if (active.stage === 'result') {

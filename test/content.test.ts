@@ -58,6 +58,10 @@ describe('encounters', () => {
       for (const choice of item.choices ?? []) if (choice.cost) expect(choice.costLabel, item.id).toBeTruthy();
     }
   });
+
+  it('always have something to choose when there’s no money', () => {
+    for (const { id, choices } of ENCOUNTERS) if (choices) expect(choices.some(({ cost }) => !cost), id).toBe(true);
+  });
 });
 
 describe('the city', () => {

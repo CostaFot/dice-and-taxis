@@ -120,6 +120,7 @@ export function loadoutFor(save: Save): Loadout {
     extraMinutes: rank(save, 'early'),
     acceptBonus: 0.05 * rank(save, 'handshake'),
     lateRefund: 0.3 * rank(save, 'insurance'),
+    perks: Object.fromEntries(PERK_LIST.filter(({ id, titles }) => titles && rank(save, id) > 0).map(({ id }) => [id, rank(save, id)])),
   };
 }
 

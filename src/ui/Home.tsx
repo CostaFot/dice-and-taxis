@@ -5,7 +5,7 @@ import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
 import { appointment } from '../content/appointments.ts';
 import { DRIVERS } from '../content/drivers.ts';
-import { PERK_LIST } from '../content/perks.ts';
+import { PERK_LIST, perkAt } from '../content/perks.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { levelFor, perksOwed, type Save } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
@@ -64,18 +64,23 @@ function Perks({ save }: { save: Save }) {
     <section>
       <h2>Your perks</h2>
       <ul className="owned">
-        {owned.map((perk) => (
-          <li key={perk.id}>
-            <Picture name={perk.id} size={30} />
-            <span>
-              <strong>
-                {perk.name}
-                {perk.ranks > 1 && ` ×${save.perks[perk.id]}`}
-              </strong>
-              {perk.blurb}
-            </span>
-          </li>
-        ))}
+        {owned.map((perk) => {
+          const rank = save.perks[perk.id] ?? 0;
+          const { title, blurb } = perkAt(perk, rank);
+          return (
+            <li key={perk.id}>
+              <Picture name={perk.id} size={30} />
+              <span>
+                <strong>
+                  {perk.name}
+                  {perk.ranks > 1 && !title && ` ×${rank}`}
+                </strong>
+                {title && <em>{title}</em>}
+                {blurb}
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
