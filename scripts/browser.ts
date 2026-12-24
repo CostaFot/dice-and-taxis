@@ -14,6 +14,10 @@ export interface Page {
   ask<T>(expression: string): Promise<T>;
   /** Runs this ahead of the page's own code, every time it loads. */
   before(source: string): Promise<void>;
+  /** A finger, down and up again, on whatever's there. */
+  tap(x: number, y: number): Promise<void>;
+  /** The key at the top left, which is as near as this gets to a phone's back button. */
+  escape(): Promise<void>;
   shot(path: string): Promise<void>;
   /** Everything the page has complained about since it was last asked. */
   errors(): string[];
@@ -125,6 +129,13 @@ export async function browser(): Promise<Page> {
     },
     async before(source) {
       await call('Page.addScriptToEvaluateOnNewDocument', { source });
+    },
+    async tap(x, y) {
+      await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    },
+    async escape() {
+      for (const type of ['rawKeyDown', 'keyUp']) await call('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
     },
     async shot(path) {
       const { data } = await call<{ data: string }>('Page.captureScreenshot', { format: 'png' });

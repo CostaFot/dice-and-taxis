@@ -164,7 +164,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     frame to the next. Whatever does goes in the second SVG, with the route and the car.
     They come in one size, so while the map zooms it's the whole city, and they're got ready behind it from
     the moment the car's on its way to you. That's why the map's already at the ride's size by then, unless the
-    car's a long way off: with nothing to zoom, the ride starts on squares.
+    car's a long way off: with nothing to zoom, waiting for them and the ride are both squares from the start.
+  - A map isn't drawn until its size is known (`UNMEASURED` in `src/ui/hooks.ts`). Drawn at a guess first, it
+    slides to the right place for a second on every screen, and in Firefox that's the whole city every frame.
   - Names are part of the city, and a route goes over it. `NamesOver` puts the ones it covers back on top, so
     whatever draws a `Route` also says which way it goes, with `along`.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
@@ -187,6 +189,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
   Whatever a driver says goes through `Words` or `Speech` (`parts.tsx`), which puts it in quote marks. `byHand` on a
   driver is for one who writes instead.
+  `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
+  from the numbers, so it can't be wrong about them. `cards.ts` stops the clock for anything with `popover` on it
+  and makes sure that a tap to close one doesn't press what's behind.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
@@ -250,10 +255,12 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   isn't in there needs a rule in `ride.ts` or `booking.ts` and a test in `effects.test.ts`, but look
   twice first. Anything that costs the player goes on a trait they can see, not on a hidden one. If it's
   sure to change when you'd arrive or what you'd have then, `outlook.ts` has to know, or the offer panel
-  guesses wrong.
+  guesses wrong. Its card says what the blurb leaves out by itself, and a new kind of `Effects` won't compile
+  until `SAYS` (`explain.ts`) knows how to put it. `rules` is only for something that isn't a number.
 - **A driver who changes, makes deals or needs feeding:** an entry in `POWERS` (`powers.ts`), with a
   meter, some moves, or both. What they turn into is a `Form` and what the player can ask for is a
   `Move`, and those are made of `Effects` too. The buttons work out what a move costs from its numbers.
+  A meter needs an id in `MeterId`, because its card opens by itself once and a save remembers which have.
   A debt goes in `OWING`, and follows the player from cab to cab until it's paid. Their portrait gets `forms`,
   so somebody who turns into something can look like it. Every form and move has a sound in `changes.ts`.
   A form that `shakes` the screen should be one that costs something to get to. One with a `report` is one you couldn't

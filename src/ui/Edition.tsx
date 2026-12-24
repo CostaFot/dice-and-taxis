@@ -64,7 +64,7 @@ const inCapitals = (headline: string): string =>
 const CAPITALS: ReadonlySet<TitleId> = new Set(['gildedGazette', 'royalChronicle']);
 
 /** Turns `*what happened*` into the start of a story, and `[whatever]` into a black bar if somebody’s been at it. */
-function told(story: string, paper: TitleId, cut = false): ReactNode {
+function told(story: string, cut = false): ReactNode {
   return story.split(/(\*[^*]+\*|\[[^\]]+\])/).map((part, i) => {
     if (part.startsWith('*')) return <b key={i}>{part.slice(1, -1)}</b>;
     if (part.startsWith('[')) {
@@ -78,9 +78,7 @@ function told(story: string, paper: TitleId, cut = false): ReactNode {
         <Fragment key={i}>{word}</Fragment>
       );
     }
-    if (paper !== 'redLight') return <Fragment key={i}>{part}</Fragment>;
-    // He'd have every word like this if there was the ink.
-    return part.split(/(\p{Lu}[\p{Lu}’-]*\p{Lu})/u).map((bit, j) => (j % 2 ? <b key={`${i} ${j}`}>{bit}</b> : <Fragment key={`${i} ${j}`}>{bit}</Fragment>));
+    return <Fragment key={i}>{part}</Fragment>;
   });
 }
 
@@ -113,7 +111,7 @@ function Rival({ title: { id, name, by, stamp }, piece: { headline, story, mark,
           <strong>{by.name}</strong> {by.role}
         </p>
       </div>
-      <p className="rival-story">{told(story, id, cut)}</p>
+      <p className="rival-story">{told(story, cut)}</p>
       {mark && mark !== stamp && <p className="rival-mark">{mark}</p>}
     </article>
   );

@@ -5,7 +5,7 @@ import { gapAfter } from './chase.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import { JOURNEYS, levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
-import type { AbilityId, CityId, DriverId, Highlight, Loadout, Perk, PerkId, Review, Run, You } from './types.ts';
+import type { AbilityId, CityId, DriverId, Highlight, Loadout, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
   /** Which of the player's days it was, counting from 1. */
@@ -54,6 +54,8 @@ export interface Save {
   inspector: Partial<Record<CityId, number>>;
   /** Which of their days he's next due on. Nobody knows until they've had a day. */
   inspectorDue: number | null;
+  /** The gauges they've read the card for. The rest open theirs by themselves. Missing from older saves, which haven't had any opened for them. */
+  explained: MeterId[];
 }
 
 export const newSave = (): Save => ({
@@ -72,6 +74,7 @@ export const newSave = (): Save => ({
   shown: [],
   inspector: {},
   inspectorDue: null,
+  explained: [],
 });
 
 export interface Level {

@@ -16,9 +16,10 @@ import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { Pursuit } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
-import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Traits, Words } from './parts.tsx';
+import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Words } from './parts.tsx';
 import { DebtBadges } from './Power.tsx';
 import { game } from './store.ts';
+import { Traits } from './Traits.tsx';
 
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
   const d = driver(offer.driver);
@@ -27,13 +28,16 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
   const price = priceOf(offer);
   const { arrival, spare, roughly } = outlookFor(run, offer, price);
   return (
-    <button
-      type="button"
-      className={`row ${selected ? 'picked' : ''} ${offer.says ? 'row-says' : ''}`}
-      aria-pressed={selected}
-      disabled={run.market.bid !== null && !pending}
-      onClick={() => game.act({ type: 'select', key: offer.key })}
-    >
+    <div className={`row ${selected ? 'picked' : ''} ${offer.says ? 'row-says' : ''}`}>
+      {/* Over everything but the badges, which have something of their own to say. */}
+      <button
+        type="button"
+        className="row-pick"
+        aria-label={`${d.name}, ${money(price)}, ${margin(spare)}, ${roughly ? 'about' : 'arriving'} ${arriving(arrival)}`}
+        aria-pressed={selected}
+        disabled={run.market.bid !== null && !pending}
+        onClick={() => game.act({ type: 'select', key: offer.key })}
+      />
       <Ring id={d.id} share={pending ? 1 : offer.left / offer.stay} mood={offer.says ? 'bad' : 'calm'} forms={formsAtFirst(run, d.id).map(({ id }) => id)}>
         {selected && (
           <span className="face-picked">
@@ -76,7 +80,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
           {roughly ? 'about' : 'arriving'} {arriving(arrival)}
         </span>
       </span>
-    </button>
+    </div>
   );
 }
 

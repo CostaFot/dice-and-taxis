@@ -23,11 +23,37 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.7.0',
+    version: '0.8.0',
     date: '2026-12-24',
     changes: [
       { says: 'When a driver turns into something, you see it happen. It comes after you’ve read how it went.', ticket: 'COS-584', issue: 15 },
       { says: 'They’re still like that on the results, if they still are. If they’ve changed back, the driver report mentions it.', ticket: 'COS-584', issue: 15 },
+    ],
+  },
+  {
+    version: '0.7.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Tap a badge under a driver’s name to see exactly what it does. It doesn’t book them.', ticket: 'COS-582', issue: 14 },
+      { says: 'The clock stops while you’re reading a card. Take as long as you like.', ticket: 'COS-582', issue: 14 },
+      { says: 'A driver’s gauge explains itself the first time you meet it, and then never brings it up again.', ticket: 'COS-582', issue: 14 },
+      { says: 'Clementine’s card now has a table of what one, two and three wishes cost you. It doesn’t get better.', ticket: 'COS-582', issue: 14 },
+      { says: 'Tapping outside a card closes it, and no longer presses whatever was behind it.', ticket: 'COS-582', issue: 14 },
+    ],
+  },
+  {
+    version: '0.6.2',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Both papers in every city have been rewritten, so a story makes sense the first time.', ticket: 'COS-581', issue: 13 },
+      { says: 'Nobody in the papers is shouting. The Red Light is still allowed one exclamation mark at a time.', ticket: 'COS-581', issue: 13 },
+    ],
+  },
+  {
+    version: '0.6.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The map’s in the right place as soon as a screen opens. It used to slide there, which was hard work for some phones.', ticket: 'COS-578', issue: 1 },
     ],
   },
   {

@@ -7,7 +7,8 @@ import type { DriverId, Form, FormId, Move, MoveId, Owing, Power } from '../game
  * `Effects` in types.ts), so nothing here needs a rule of its own.
  *
  * The buttons say what a move costs by themselves, from the numbers here. `does` is for what the
- * numbers can't say. `report` is for the forms you couldn't miss, and it's what the results say about them.
+ * numbers can't say. The cards that explain it all are made in src/ui/explain.ts, from the same numbers.
+ * `report` is for the forms you couldn't miss, and it's what the results say about them.
  */
 
 const forms: Form[] = [
@@ -74,12 +75,12 @@ const forms: Form[] = [
 
   // Voltage. More is more, up to a point.
   { id: 'idle', trait: 'electricBoost', name: 'Idling', does: 'Charged at 2, overloaded at 4.' },
-  { id: 'charged', trait: 'electricBoost', name: 'Charged', does: 'Adds 1 to every roll, and drives faster.', when: { always: 1 }, drive: 0.85 },
+  { id: 'charged', trait: 'electricBoost', name: 'Charged', does: 'Adds 1 to every roll, and a seventh faster.', when: { always: 1 }, drive: 0.85 },
   {
     id: 'overloaded',
     trait: 'overload',
     name: 'Overloaded',
-    does: 'Adds 3 to every roll, and faster still. ƒ10 of fuses a stop.',
+    does: 'Adds 3 to every roll, and nearly a third faster. Burns 1 Charge and ƒ10 of fuses a stop.',
     when: { always: 3 },
     drive: 0.7,
     stops: { money: -10, label: 'Fuses' },
@@ -88,13 +89,13 @@ const forms: Form[] = [
   },
 
   // Clementine. It goes by how much you owe her.
-  { id: 'smiling', trait: 'contractualObligation', name: 'Nothing owed', does: 'She’s smiling.' },
-  { id: 'strained', trait: 'dreadAccumulation', name: 'One wish owed', does: 'She’s still smiling. Another 1 off her rolls.', when: { always: -1 } },
+  { id: 'smiling', trait: 'contractualObligation', name: 'She’s smiling', does: 'You don’t owe her a thing.' },
+  { id: 'strained', trait: 'dreadAccumulation', name: 'She’s still smiling', does: 'Another 1 off every roll in her cab.', when: { always: -1 } },
   {
     id: 'dread',
     trait: 'dreadAccumulation',
-    name: 'Too many wishes',
-    does: 'Something’s smiling. Another 2 off her rolls.',
+    name: 'Something’s smiling',
+    does: 'Another 2 off every roll in her cab.',
     when: { always: -2 },
     report: { still: 'Clementine isn’t smiling. Something is.', was: 'Clementine wasn’t, for some of that. Something else was smiling.' },
   },
@@ -138,7 +139,7 @@ const forms: Form[] = [
   { id: 'standby', trait: 'powerBudget', name: 'Power available', does: 'Another protocol takes 2 of it.' },
   { id: 'drained', trait: 'powerBudget', name: 'Power gone', does: 'Takes 1 off every roll.', when: { always: -1 } },
   { id: 'mobility', trait: 'combatProtocols', name: 'Mobility', does: 'A quarter faster, and delays are halved.', drive: 0.75, minutes: { lost: 0.5 } },
-  { id: 'defence', trait: 'combatProtocols', name: 'Defence', does: 'Adds 1. No disasters, and half the charges.', softens: true, charges: 0.5, when: { always: 1 } },
+  { id: 'defence', trait: 'combatProtocols', name: 'Defence', does: 'Adds 1 to every roll. No disasters, and half the charges.', softens: true, charges: 0.5, when: { always: 1 } },
   { id: 'analysis', trait: 'combatProtocols', name: 'Target Analysis', does: 'Tells you how the dice will land.', foresight: true },
 
   // Dollop. Do not let it get to 4.
@@ -337,6 +338,7 @@ export const MOVES = Object.fromEntries(moves.map((move) => [move.id, move])) as
 export const POWERS: Partial<Record<DriverId, Power>> = {
   grit: {
     meter: {
+      id: 'rage',
       name: 'Rage',
       most: 5,
       start: 0,
@@ -353,6 +355,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   },
   burst: {
     meter: {
+      id: 'power',
       name: 'Power',
       most: 10,
       start: 3,
@@ -371,6 +374,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   },
   jiyoon: {
     meter: {
+      id: 'combo',
       name: 'Combo',
       most: 3,
       start: 0,
@@ -388,6 +392,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   },
   voltage: {
     meter: {
+      id: 'charge',
       name: 'Charge',
       most: 5,
       start: 2,
@@ -405,7 +410,9 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   vito: { moves: ['quietWord'] },
   madoria: {
     meter: {
+      id: 'wishes',
       name: 'Wishes owed',
+      about: 'When a roll goes badly she can make it go perfectly instead, once a ride. That’s one more wish you owe her.',
       most: 3,
       start: 0,
       better: 'down',
@@ -420,6 +427,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   },
   hexa: {
     meter: {
+      id: 'sulk',
       name: 'Sulk',
       most: 3,
       start: 0,
@@ -435,6 +443,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   },
   gearshift: {
     meter: {
+      id: 'wear',
       name: 'Wear',
       most: 6,
       start: 0,
@@ -451,6 +460,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   },
   overdrive: {
     meter: {
+      id: 'energy',
       name: 'Energy',
       most: 3,
       start: 3,
@@ -466,6 +476,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   },
   pompom: {
     meter: {
+      id: 'hunger',
       name: 'Hunger',
       most: 5,
       start: 2,
@@ -491,7 +502,7 @@ export const OWING: Partial<Record<DriverId, Owing>> = {
     first: 20,
     more: 10,
     most: 3,
-    does: 'Takes {n} off every roll, in anybody’s cab, until it’s paid.',
+    does: 'Takes {n} off every roll until it’s paid, or {theirs} in her cab.',
     when: { always: -1 },
   },
   vito: {

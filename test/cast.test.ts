@@ -261,7 +261,7 @@ function numbersOf({ id }: Driver): number[] {
       const { price = 0, bill, minutes = 0, from = 0, limit = 0, meter: moved = 0, late, boost, form } = MOVES[move];
       return [price, bill?.money ?? 0, minutes, from, limit, moved, late?.meter ?? 0, late?.from ?? 0, ...(boost ? numbersIn(boost.effects) : []), ...(form ? numbersIn(FORMS[form]) : [])];
     }),
-    ...(owing ? [owing.first, owing.more, owing.most, ...numbersIn(owing)] : []),
+    ...(owing ? [...Array.from({ length: owing.most }, (_, i) => owing.first + owing.more * i), owing.more, owing.most, ...numbersIn(owing)] : []),
   ].map(Math.abs);
 }
 
@@ -315,7 +315,7 @@ describe('what they do', () => {
       const { meter, moves = [] } = POWERS[d.id] ?? {};
       const mine = has(d).filter((id) => CAST_TRAITS.some((trait) => trait.id === id));
       const texts = [
-        ...mine.map((id) => ({ text: TRAITS[id].blurb, real: [...numbersIn(TRAITS[id]), TRAITS[id].bonus?.money ?? 0, ...inTheCity(id)] })),
+        ...mine.map((id) => ({ text: `${TRAITS[id].blurb} ${TRAITS[id].rules ?? ''}`, real: [...numbersIn(TRAITS[id]), TRAITS[id].bonus?.money ?? 0, ...inTheCity(id)] })),
         ...(meter?.forms ?? []).map(({ form }) => ({ text: FORMS[form].does, real: numbersIn(FORMS[form]) })),
         ...moves.map((move) => ({ text: MOVES[move].does, real: [] as number[] })),
       ];

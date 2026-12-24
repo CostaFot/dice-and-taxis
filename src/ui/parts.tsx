@@ -12,11 +12,10 @@ import { Burst } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { likely } from '../game/likely.ts';
-import { wayOf } from '../game/run.ts';
 import { timeLeft } from '../game/time.ts';
 import { told, troubleOf } from '../game/trouble.ts';
 import { JOURNEYS } from '../game/tuning.ts';
-import type { ActiveCondition, CityId, Driver, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
+import type { ActiveCondition, CityId, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { isDialogue, money, nested, time } from './format.ts';
 import { game, useStore } from './store.ts';
@@ -46,34 +45,6 @@ export function Stars({ n, of = 3, size = 14, land, once }: StarsProps) {
           </span>
         );
       })}
-    </span>
-  );
-}
-
-/** What today's weather and so on add to this one's rolls on the way, or take off them. */
-function Today({ run, id }: { run: Run; id: TraitId }) {
-  const by = wayOf(run.journey).meets.reduce((sum, condition) => sum + (CONDITIONS[condition].traitMods?.[id] ?? 0), 0);
-  return by === 0 ? null : <b className={by > 0 ? 'today-up' : 'today-down'}>{by > 0 ? `+${by}` : `−${-by}`}</b>;
-}
-
-/** A driver's traits, and a word about there being one they haven't mentioned. */
-export function Traits({ run, driver, known }: { run: Run; driver: Driver; known: boolean }) {
-  return (
-    <span className={known ? 'traits traits-known' : 'traits'}>
-      {driver.traits.map((id) => (
-        <span key={id} className="trait">
-          {TRAITS[id].short ?? TRAITS[id].name}
-          <Today run={run} id={id} />
-        </span>
-      ))}
-      {known ? (
-        <span className="trait trait-secret">
-          {TRAITS[driver.hidden].name}
-          <Today run={run} id={driver.hidden} />
-        </span>
-      ) : (
-        <span className="trait trait-unknown">Hidden</span>
-      )}
     </span>
   );
 }

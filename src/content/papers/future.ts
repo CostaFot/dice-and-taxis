@@ -56,13 +56,13 @@ const OPTIMISED_TIMES: Title = {
   ],
   profit: [
     ['Passenger achieves organic growth', 'They went out with {start} and came home with {end}. The method is being patented.'],
-    ['Taking a taxi is now profitable', '{start} went out, and {end} came home. Prices will be adjusted to correct this.'],
+    ['Taking a taxi is now profitable', 'A passenger went out with {start}, and came home with {end}. Prices will be adjusted to correct this.'],
   ],
   perfect: [
     ['Passenger completes all five objectives', 'Every appointment was kept, on time. We thank them for being our example.'],
-    ['Perfect day proves the system works', 'It was five out of five. Everybody else is being asked what they did wrong.'],
+    ['Perfect day proves the system works', 'One passenger kept five appointments out of five. Everybody else is being asked what they did wrong.'],
     ['Five arrivals achieved, none outstanding', 'Every appointment was kept. There is nothing left to improve, so a team has been set up to improve it.'],
-    ['Passenger reaches one hundred per cent', 'They were on time for everything. The target for tomorrow has been raised to one hundred and ten.'],
+    ['Passenger reaches one hundred per cent', 'They were on time for all of it. The target for tomorrow has been raised to one hundred and ten.'],
     ['Demand for excuses falls to zero', 'All five appointments were kept. Our excuse department has been thanked, and shown the stairs.'],
     ['Perfect customer identified', 'They were on time five times out of five. We are contacting all the others, to tell them about this one.'],
     ['Punctuality reaches full capacity', 'The passenger was on time everywhere that there was to be on time. We are looking at opening more places.'],
@@ -70,7 +70,7 @@ const OPTIMISED_TIMES: Title = {
   ],
   none: [
     ['Passenger saves hours by attending nothing', '{Count} appointments were missed. Several meetings are now thinking of doing the same.'],
-    ['No opportunity to miss was missed', '{Count} appointments, {count} absences. That is total consistency.'],
+    ['No opportunity to miss was missed', 'There were {count} appointments, and {count} absences. That is total consistency.'],
   ],
   quiet: [['Passenger returned to home, as designed', 'They ended the day with {end}. It has been a pleasure to process them.']],
   stamp: 'Optimal outcome',
@@ -87,7 +87,7 @@ const NULL_SIGNAL: Title = {
   bad: [
     ['they want it to look like an accident', '“{news}.” Accidents don’t have a [budget]. This one did.'],
     ['it happened on the way to {place}', '“{news}.” Go and look now. It’ll be very [clean].'],
-    ['who was meant to be in that taxi?', '“{news}.” One wrong turn, and somebody else’s story happens to the wrong person.'],
+    ['who was meant to be in that taxi?', '“{news}.” That was meant for somebody. Ask who [ordered] it, and who got in by mistake.'],
     ['the third time this has never happened', '“{news}.” There’s no record of it. I looked. There’s just a very neat [gap].'],
     ['that’s what the report will say', '“{news}.” Wait for the second report. There’s never a [second report].'],
   ],
@@ -95,7 +95,7 @@ const NULL_SIGNAL: Title = {
     ['it went well. who benefits?', '“{news}.” Good news is what they print on top of the other news.'],
     ['nobody’s that lucky without a permit', '“{news}.” Luck’s a plan with the names taken [out].'],
     ['a nice thing happened. don’t stare at it', '“{news}.” I’ve got nothing on it. That’s what [worries] me.'],
-    ['somebody up there likes them. who?', '“{news}.” Up where? Which floor? Which [building]?'],
+    ['somebody up there likes them. who?', '“{news}.” I’d like to know up where. I’d like to know which floor, and which [building].'],
   ],
   cancelled: [
     ['the driver was told not to come', '“{news}.” That’s what {driver} said. Read it backwards. It doesn’t help, but [read it].'],
@@ -112,7 +112,7 @@ const NULL_SIGNAL: Title = {
     ['right place, right time. rehearsed', '“{news}.” I’ve been to {place}. There’s no clock in there. So who [told] them?'],
   ],
   missed: [
-    ['somebody didn’t want them to get there', '“{news}.” One empty chair at {place}. Somebody knew it’d be empty. Somebody [counted].'],
+    ['somebody didn’t want them to get there', '“{news}.” There was one empty chair at {place}, and somebody knew it’d be empty. Somebody [counted].'],
     ['absent. that’s the word they used', '“{news}.” Now look at who did turn up at {place}. Look at their [shoes].'],
     ['it went ahead anyway. who decided that?', '“{news}.” Somebody at {place} knew when to start. Somebody always [knows].'],
     ['ask who wasn’t in the room', '“{news}.” One person could’ve said something at {place}, and it’s the one who wasn’t [there].'],
@@ -125,25 +125,25 @@ const NULL_SIGNAL: Title = {
     ['this happened last time, as well', '“{news}.” Last time, everybody got a leaflet. I’ve still got mine. It’s [blank].'],
   ],
   trouble: [
-    ['{driver}. remember the name', '{Count} things went wrong in one taxi. Nobody does that alone. Not without a [department].'],
+    ['{driver}. remember the name', '{Count} things went wrong in one taxi. Nobody does that without a [department].'],
     ['{count} incidents, one driver, no questions', 'It was {driver} every time. Somebody’s being set up, or somebody’s being [paid].'],
   ],
   profit: [
-    ['follow the money. it’s in their coat', 'Out with {start}. Home with {end}. Nobody pays a passenger. So what were they [carrying]?'],
+    ['follow the money. it’s in their coat', 'They went out with {start}, and came home with {end}. Nobody pays a passenger. So what were they [carrying]?'],
     ['the passenger got paid. ask what for', 'It was {start} this morning and {end} tonight. Somebody’s paying by the [hour].'],
   ],
   perfect: [
-    ['five out of five. check for batteries', 'Nobody’s that punctual. Somebody look at the back of their neck for a [serial number].'],
+    ['five out of five. check for batteries', 'They kept every appointment they had. Somebody look at the back of their neck for a [serial number].'],
     ['they were on time for everything. think', 'Five appointments and no mistakes. I’ve met people. That wasn’t [people].'],
     ['nobody’s luck is that tidy', 'Five appointments, and they kept them all. Somebody’s moving the other cars. Somebody’s moving the [places].'],
     ['a perfect day. they always start with one', 'They kept all five. That’s how it gets people. One good day, and then [years] looking for the next one.'],
-    ['who’s got five appointments? in one day?', 'And got to all of them? On time? I’ve got one. It’s with a [dentist]. I’ve been putting it off since the spring.'],
+    ['who’s got five appointments? in one day?', 'They did, and they got to all of them. I’ve got one, with a [dentist], and I’ve been putting it off since the spring.'],
     ['not one mistake. that’s the mistake', 'Real people are late for something. Five out of five’s what it looks like when somebody’s [practised].'],
     ['I followed them all day', 'Five places, and they were on time for every one. I was [late] for three of them.'],
-    ['all five, on time. don’t tell anybody', 'If it gets out that it can be done, they’ll start to [expect] it. From everybody. Every day.'],
+    ['all five, on time. don’t tell anybody', 'If it gets out that it can be done, they’ll start to [expect] it from everybody, every day.'],
   ],
   none: [
-    ['they got to none of it. that takes planning', '{Count} appointments, all missed. Once is traffic. {Count} is a [policy].'],
+    ['they got to none of it. that takes planning', 'They missed {count} appointments. Once is traffic. {Count} is a [policy].'],
     ['kept away from everything. why today?', '{Count} places were waiting for them. The taxis knew that. The taxis always know.'],
   ],
   quiet: [['nothing happened today, they say', 'The passenger went home with {end}. Nobody followed them. I’d know.']],
@@ -152,7 +152,7 @@ const NULL_SIGNAL: Title = {
     'this page used to be longer',
     'they read this too',
     'not a coincidence. probably',
-    'look at who ISN’T mentioned',
+    'look at who isn’t mentioned',
     'I was told not to print this. by a toaster',
     'there was a page 2',
     'if anyone asks, this is a recipe',
@@ -168,7 +168,7 @@ const ABOUT: About = {
   'pulled-over': {
     good: [
       ['Police deliver seamless kerbside experience', '{news}. Every journey is an opportunity to have been stopped.'],
-      ['they stopped the taxi. then they let it go', '“{news}.” That’s the short version. The long one’s been [shortened].'],
+      ['they stopped the taxi. then they let it go', '“{news}.” That’s the short version. The long version’s been [shortened].'],
     ],
     bad: [
       ['Passenger enrolled in roadside compliance event', '{news}. Attendance was compulsory, which is our highest level of engagement.'],
@@ -178,27 +178,27 @@ const ABOUT: About = {
   'speed-camera': {
     good: [
       ['Roadside imaging programme delights again', '{news}. Speed is simply arrival, brought forward.'],
-      ['the camera blinked first', '“{news}.” It was never about speed. Nobody’s checked the speeds since [Tuesday].'],
+      ['that speed camera’s not about speed', '“{news}.” Nobody’s even checked the speeds since [Tuesday]. So what’s it for?'],
     ],
     bad: [
       ['Passenger upgraded to premium photo package', '{news}. Memories are now captured automatically, and invoiced the same way.'],
-      ['every photo has a second copy', '“{news}.” Ask where the other one goes. Go on, ask. They [love] that.'],
+      ['every speed camera photo has a second copy', '“{news}.” Ask them where the other one goes. Go on, ask. They [love] that.'],
     ],
   },
   roadworks: {
     good: [
       ['Road project still full of potential', '{news}. Work began in 1987, and has never once gone backwards.'],
-      ['1987. one man. one cone. waiting for who?', '“{news}.” It was never about the road. It’s about what’s [under the cone].'],
+      ['one man, one cone, since 1987. who’s it for?', '“{news}.” It was never about the road. It’s about what’s [under the cone].'],
     ],
     bad: [
       ['Road upgrade enters its most exciting decade', '{news}. A team of one man and one cone continues to outperform a team of neither.'],
-      ['nobody’s mended that road since 1987', '“{news}.” One cone. Always the same cone. Get close enough and it [hums].'],
+      ['nobody’s mended that road since 1987', '“{news}.” It’s only ever had one cone, and it’s always the same one. It [hums].'],
     ],
   },
   geese: {
     good: [
       ['Geese onboarded into traffic strategy', '{news}. All nineteen geese are now considered stakeholders.'],
-      ['nineteen geese. always nineteen. count them', '“{news}.” Somebody gave that order, and it wasn’t a goose.'],
+      ['nineteen geese. it’s always nineteen', '“{news}.” Somebody gave that order, and it wasn’t a goose.'],
     ],
     bad: [
       ['Passenger unlocks bonus time with geese', '{news}. Other cities have to build a park for this.'],
@@ -207,11 +207,11 @@ const ABOUT: About = {
   },
   errand: {
     good: [
-      ['Taxi evolves into full logistics solution', '{news}. Why go to one place, when the driver has two?'],
-      ['one quick stop. no receipt', '“{news}.” No paperwork, no questions. I’ve got questions.'],
+      ['Taxi evolves into full logistics solution', '{news}. There is no need to go to one place, when the driver has two.'],
+      ['one quick stop, and nobody gave a receipt', '“{news}.” There’s no paperwork, and nobody’s got any questions. I’ve got [questions].'],
     ],
     bad: [
-      ['Driver proposes added-value stop', '{news}. Multi-purpose journeys remain our most flexible inconvenience.'],
+      ['Driver proposes added-value stop', '{news}. Customers can now wait in two places for the price of one.'],
       ['the driver had another stop. of course', '“{news}.” It wasn’t on the app. The app says it wasn’t on the [app].'],
     ],
   },
@@ -227,7 +227,7 @@ const ABOUT: About = {
   },
   engine: {
     good: [
-      ['Engine fault reclassified as a feature', '{news}. Reliability is a journey. So, on some days, is the journey.'],
+      ['Engine fault reclassified as a feature', '{news}. The engine will be sold separately from next year.'],
       ['it stopped when somebody listened to it', '“{news}.” Machines go quiet when they know they’re being heard. So do [managers].'],
     ],
     bad: [
@@ -242,7 +242,7 @@ const ABOUT: About = {
     ],
     bad: [
       ['Passenger given extra scenery, free', '{news}. A wrong turn is only a right turn that has not been optimised.'],
-      ['the app knew. the app always knows', '“{news}.” Every extra minute in a car is a minute of [data]. Guess who’s hungry.'],
+      ['the app knew. the app always knows', '“{news}.” Every extra minute in a car is a minute of [data]. Somebody’s buying it.'],
     ],
   },
   stranger: {
@@ -252,7 +252,7 @@ const ABOUT: About = {
     ],
     bad: [
       ['Passenger’s personal space put to work', '{news}. Unused space is wasted space, and now there is none.'],
-      ['he didn’t pick that taxi by accident', '“{news}.” All the taxis in this city, and he got into that one. Nobody’s that [lost].'],
+      ['he didn’t pick that taxi by accident', '“{news}.” There are thousands of taxis in this city, and he got into that one. Nobody’s that [lost].'],
     ],
   },
   loot: {
@@ -262,12 +262,12 @@ const ABOUT: About = {
     ],
     bad: [
       ['Disruption reaches the banking sector', '{news}. Crime is what innovation looks like before the paperwork.'],
-      ['everybody look at the man with the sack', '“{news}.” That’s the idea. Watch the sack, and nobody’s watching the [bank].'],
+      ['everybody look at the man with the sack', '“{news}.” That’s what they want. If we’re all watching the sack, nobody’s watching the [bank].'],
     ],
   },
   'road-rage': {
     good: [
-      ['Road users reach full alignment', '{news}. The feedback has been received, and closed.'],
+      ['Road users reach full agreement', '{news}. The feedback has been received, and closed.'],
       ['who gave him the laminator?', '“{news}.” One minute he’s furious, the next he isn’t. So they’ve got an [off switch].'],
     ],
     bad: [
@@ -277,12 +277,12 @@ const ABOUT: About = {
   },
   toll: {
     good: [
-      ['Bridge access now fully troll-enabled', '{news}. By the end of the process the barrier was up, in line with guidance.'],
+      ['Bridge access now fully troll-enabled', '{news}. The barrier went up in the end, and we are taking the credit.'],
       ['the troll’s got a card reader now', '“{news}.” He doesn’t want the money. He wants to know who crossed, and [when].'],
     ],
     bad: [
       ['Toll bridge adds interactive learning', '{news}. Lesser bridges simply let people across.'],
-      ['it’s not a riddle. it’s a security question', '“{news}.” First pet. Mother’s name. Towel. It’s the same trick [every time].'],
+      ['it’s not a riddle. it’s a security question', '“{news}.” It’s always a first pet, a mother’s name or a towel. It’s the same trick [every time].'],
     ],
   },
   briefcase: {
@@ -302,13 +302,13 @@ const ABOUT: About = {
     ],
     bad: [
       ['Parent-led customer service goes live', '{news}. There is currently no way to end the call.'],
-      ['calls may be recorded for training', '“{news}.” Training who? To do what? Nobody ever asks what they’re [training].'],
+      ['calls may be recorded for training', '“{news}.” Nobody ever asks what they’re [training], or what it’s going to do.'],
     ],
   },
   theory: {
     good: [
       ['Passenger completes in-ride learning module', '{news}. The knowledge cannot now be removed.'],
-      ['somebody finally asked about roundabouts', '“{news}.” Why put flowers in the middle? So nobody looks at the [middle].'],
+      ['somebody finally asked about roundabouts', '“{news}.” They put flowers in the middle so that nobody looks at the [middle].'],
     ],
     bad: [
       ['Driver shares thought leadership on roundabouts', '{news}. Progress does not have to be forwards.'],
@@ -318,7 +318,7 @@ const ABOUT: About = {
   hearse: {
     good: [
       ['Funeral sector embraces agile working', '{news}. The customer has raised no concerns.'],
-      ['a funeral, in that traffic?', '“{news}.” Best way there is to move a [box]. Nobody stops one. Nobody asks to look.'],
+      ['a funeral, in that traffic?', '“{news}.” It’s the best way there is to move a [box]. Nobody stops one, and nobody asks to look.'],
     ],
     bad: [
       ['Passenger gains valuable funeral experience', '{news}. It has been added to their profile.'],
@@ -328,11 +328,11 @@ const ABOUT: About = {
   arrow: {
     good: [
       ['Arrow incident entirely on target', '{news}. The accuracy has been commended.'],
-      ['an arrow doesn’t show up on a scanner', '“{news}.” No chip. No battery. No record. Somebody’s gone [offline], and they’ve got good aim.'],
+      ['an arrow doesn’t show up on a scanner', '“{news}.” It’s got no chip, no battery and no record. Somebody’s gone [offline], and they’ve got good aim.'],
     ],
     bad: [
       ['Patient enjoys flexible healthcare pathway', '{news}. Waiting is only healthcare that has not started yet.'],
-      ['he said it was only the hat', '“{news}.” That’s what they tell everybody to say. It’s in the [hat] leaflet.'],
+      ['he said it was only the hat', '“{news}.” That’s what they tell everybody to say. It’s in the [leaflet].'],
     ],
   },
   update: {
@@ -341,28 +341,28 @@ const ABOUT: About = {
       ['update 1 of 214. what do the rest do?', '“{news}.” It says “improvements”. It doesn’t say for [who].'],
     ],
     bad: [
-      ['CABBY moves beyond being a taxi', '{news}. There are only 213 updates to go.'],
-      ['it was working yesterday. they noticed', '“{news}.” Nobody reads the terms. They’re counting on it. They’ve [counted].'],
+      ['CABBY moves beyond being a taxi', '{news}. There are only 213 more updates to go.'],
+      ['that taxi was working yesterday. they noticed', '“{news}.” Nobody reads the terms, and they’re counting on it. They’ve [counted].'],
     ],
   },
   soup: {
     good: [
       ['In-ride catering reaches new heights', '{news}. Soup is now this city’s most advanced fuel.'],
-      ['who puts soup in the front of a taxi?', '“{news}.” Keep both hands full, and nobody can reach the [brake].'],
+      ['who puts soup in the front of a taxi?', '“{news}.” If both hands are full of soup, nobody can reach the [brake].'],
     ],
     bad: [
       ['Soup-forward travel enters live testing', '{news}. All spills are considered data.'],
-      ['the soup was a distraction', '“{news}.” Everybody watched the soup. So who was watching the [road]? Exactly. Nobody was.'],
+      ['the soup was a distraction', '“{news}.” Everybody was watching the soup. So who was watching the [road]?'],
     ],
   },
   argument: {
     good: [
       ['Front-seat partnership posts record warmth', '{news}. The caravan has been moved to a later phase.'],
-      ['they settled it. nobody ever settles it', '“{news}.” All that caravan, and it ends with a stranger in the back? [Actors].'],
+      ['they settled it. nobody ever settles it', '“{news}.” They’ve argued about that caravan for years, and now it’s over, in front of a stranger. They’re [actors].'],
     ],
     bad: [
       ['Couple complete relationship restructure', '{news}. All caravan discussions are now running in the background.'],
-      ['there is no caravan', '“{news}.” Nobody’s seen it. Nobody’s got a photo. Ask them what [colour] it is.'],
+      ['there is no caravan', '“{news}.” Nobody’s seen it, and nobody’s got a photo. Ask them what [colour] it is.'],
     ],
   },
   race: {
@@ -382,13 +382,13 @@ const ABOUT: About = {
     ],
     bad: [
       ['One-way system delivers immersive stay', '{news}. Visitors are now free to remain for as long as it takes.'],
-      ['it’s one way because they want it one way', '“{news}.” Follow the arrows and see where everybody ends up. It’s always the same [car park].'],
+      ['it’s one way because they want it one way', '“{news}.” Follow the arrows, and see where everybody ends up. It’s always the same [car park].'],
     ],
   },
   baggage: {
     good: [
-      ['Luggage redistribution scheme rewards passenger', '{news}. Ownership is such a heavy way to travel.'],
-      ['whose suitcase was it? they won’t say', '“{news}.” Round and round, till the right person picks it up. I’ve seen [a drop] before.'],
+      ['Luggage redistribution scheme rewards passenger', '{news}. Owning one’s own things was always such a heavy way to travel.'],
+      ['whose suitcase was it? they won’t say', '“{news}.” It goes round and round, till the right person picks it up. I’ve seen [a drop] before.'],
     ],
     bad: [
       ['Roundabout relaunched as luggage destination', '{news}. Every wait now comes with a view of other people’s belongings.'],
@@ -398,17 +398,17 @@ const ABOUT: About = {
   gull: {
     good: [
       ['Gull joins customer support team', '{news}. Response times improved at once.'],
-      ['the gull had already unlocked the phone', '“{news}.” Think about that. Four digits. It’d been [watching].'],
+      ['the gull had already unlocked the phone', '“{news}.” That takes four digits. So how long had it been [watching]?'],
     ],
     bad: [
       ['Seabird takes ownership of customer journey', '{news}. It has asked for no salary, only everything.'],
-      ['that is not a gull', '“{news}.” Gulls don’t scroll. And who’s paying for its [data]?'],
+      ['that is not a gull', '“{news}.” Gulls don’t use phones. And who’s paying for its [data]?'],
     ],
   },
   'two-suits': {
     good: [
       ['Passenger offered personal safety package', '{news}. A full range of risks is available, and delivery is included.'],
-      ['protection from who? they never say', '“{news}.” Two men, two suits. Now ask who [ironed] them. It’s never the men.'],
+      ['protection from who? they never say', '“{news}.” Both of those suits had been ironed. Now ask who [ironed] them. It’s never the men.'],
     ],
     bad: [
       ['Security sector reaches out to passenger', '{news}. Customer protection has never been so proactive.'],
@@ -418,17 +418,17 @@ const ABOUT: About = {
   'double-parked': {
     good: [
       ['Bank attracts highly motivated visitors', '{news}. Hazard lights were used throughout, in line with best practice.'],
-      ['who double-parks at a robbery?', '“{news}.” Somebody who wanted to be [looked at]. So what was going on round the back?'],
+      ['who double-parks at a robbery?', '“{news}.” It was somebody who wanted to be [looked at]. So what was going on round the back?'],
     ],
     bad: [
       ['Robbery and traffic now fully integrated', '{news}. Two separate waits have been combined into one.'],
-      ['the hazard lights were a message', '“{news}.” On, off. On, off. I wrote it all down. It says [on, off].'],
+      ['the hazard lights were a message', '“{news}.” They went on and off, over and over. I wrote it all down. It says [on, off].'],
     ],
   },
   'horses-head': {
     good: [
       ['Taxi receives bespoke equine content', '{news}. The message was in papier-mâché, and came with a smile.'],
-      ['papier-mâché. made out of which papers?', '“{news}.” Old news, stuck together and painted over. Same as the [new] news.'],
+      ['papier-mâché. made out of which papers?', '“{news}.” It’s old news, stuck together and painted over. It’s the same as the [new] news.'],
     ],
     bad: [
       ['Passenger singled out for personal message', '{news}. Engagement with the horse remains high.'],
@@ -441,14 +441,14 @@ const ABOUT: About = {
       ['they had a map. who printed the map?', '“{news}.” Whoever prints it decides where the fold goes. Now look what’s [under the fold].'],
     ],
     bad: [
-      ['Stakeholders co-create the city in the road', '{news}. A boundary is simply an opportunity with a line round it.'],
-      ['two gangs. now count the pens', '“{news}.” There were two pens. Somebody brought them. Somebody always brings [the pens].'],
+      ['Stakeholders co-create the city in the road', '{news}. A border is simply an opportunity with a line round it.'],
+      ['two gangs. now count the pens', '“{news}.” There were two pens. Somebody always brings [the pens].'],
     ],
   },
   'cheap-money': {
     good: [
       ['Money now available at the roadside', '{news}. Analysts agree that it has never been better value.'],
-      ['the sign said genuine-ish', '“{news}.” That’s all of it. That’s every note there is. He’s just the first one to put it on a [sign].'],
+      ['the sign said genuine-ish', '“{news}.” So’s all the rest of it. He’s just the first one to put it on a [sign].'],
     ],
     bad: [
       ['Passenger invests in emerging currency', '{news}. The value of money may go down as well as out.'],
