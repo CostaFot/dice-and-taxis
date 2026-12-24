@@ -4,7 +4,7 @@ import { MOVES } from '../content/powers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
 import { behindBy, CLOSE, FAR, isChased } from '../game/chase.ts';
 import { slipIn } from '../game/familiar.ts';
-import { stateOf } from '../game/powers.ts';
+import { isTurn, stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { tale } from '../game/ride.ts';
 import { cityFor, droppedBy } from '../game/run.ts';
@@ -150,12 +150,17 @@ function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
 
 /* Drivers who turn into things */
 
+/** Seconds until a driver turns into something, once they've carried on. The minutes and the money go first. */
+export const TURN = 1;
+
 /** What the meter's made of them, if it's something else now. */
 function turnCues(was: Run, run: Run): Cue[] {
   const { ride } = run;
   if (!ride || was.ride?.driver !== ride.driver) return [];
-  const form = stateOf(run, ride)?.id;
-  return form && form !== stateOf(was, was.ride)?.id ? [{ then: -0.1, form }] : [];
+  const form = stateOf(run, ride);
+  if (!form || form.id === stateOf(was, was.ride)?.id) return [];
+  // There's something to see for this one, if they've just come from somewhere.
+  return [{ ...(isTurn(form) && was.phase !== run.phase ? { at: TURN } : { then: -0.1 }), form: form.id }];
 }
 
 /** They've been asked to do something. */

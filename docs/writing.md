@@ -25,7 +25,8 @@ first language might not be English.
 - **Every sentence is a whole one,** with somebody in it doing something. Short is good. “No soul. Good shoes.” is
   fine as well, because it's how people talk and nobody has to guess the rest. “Rang his nan. Spanner.” isn't.
 - **“It”, “that”, “one” and “they” have something to point at,** and it's in the same piece of text. A line gets read
-  by itself, so it can't lean on the heading above it or on the line that came before it last time.
+  by itself, so it can't lean on the line that came before it last time. A heading only helps if it's always right there,
+  the way a fact's is in a dossier.
 - **Everyday words, and one meaning at a time.** A pun's fine if the plain meaning works without it. An idiom that
   only makes sense in Britain has to be clear from what's round it.
 - **A clear line isn't a flat one.** Keep the voice and the odd detail, and fix the sentence round them. If it's
@@ -72,6 +73,7 @@ cars. Swearing's fine from a driver who would.
 | `cancelNews` | The headline for it | It's the app again |
 | `farewell` | As they drop you off | It can't say how the day went |
 | `review` | At the end of the ride | It's what they made of you. A driver can love you on the day you miss a wedding |
+| `report` on a form | On the results, for a driver who's turned into something you couldn't miss | It's the app, and it comes straight after the name of whatever they turned into. `still` is for when they are, and `was` for when they aren't, or left you on the way. It doesn't know how the ride went |
 | `chat.ts` | Now and then, in place of what they'd have said as they set off or after something's over | See “Drivers talking to you” |
 | `gossip.ts` | The same, as they set off | See “Drivers on each other” |
 

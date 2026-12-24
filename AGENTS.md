@@ -186,6 +186,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
+  `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
   `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
   from the numbers, so it can't be wrong about them. `cards.ts` stops the clock for anything with `popover` on it
@@ -263,7 +264,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   A meter needs an id in `MeterId`, because its card opens by itself once and a save remembers which have.
   A debt goes in `OWING`, and follows the player from cab to cab until it's paid. Their portrait gets `forms`,
   so somebody who turns into something can look like it. Every form and move has a sound in `changes.ts`.
-  A form that `shakes` the screen should be one that costs something to get to.
+  A form that `shakes` the screen should be one that costs something to get to. One with a `report` is one you couldn't
+  miss: `Turn.tsx` makes something of the moment, and the results have a line about it.
 - **A perk:** its id in `PerkId`, an entry in `perks.ts` and a picture in `icons.tsx`. One that's at work
   on a ride has `titles`: for each rank, a name, what it does and the same `Effects` a trait has. Those
   need nothing else. One that changes what you start with goes in `loadoutFor` (`progress.ts`).

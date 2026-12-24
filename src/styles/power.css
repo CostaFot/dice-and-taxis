@@ -477,3 +477,96 @@
     transform: translate(1.2px, 1px) scale(1.012);
   }
 }
+
+/* Turning into something */
+
+.turn-was,
+.turn-name {
+  grid-area: 1 / 1 / span 3 / auto;
+}
+
+/* As they were, in front of what they've become. It rattles, and then it goes. */
+.turn-was {
+  z-index: 1;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--round);
+  animation:
+    turn-rattle 0.13s calc(var(--turn) - 0.52s) 4,
+    turn-gone 0.01s var(--turn) forwards;
+  pointer-events: none;
+}
+
+.turn-was > .portrait {
+  position: relative;
+  height: 100%;
+}
+
+.turn-was svg {
+  position: absolute;
+  bottom: 0;
+  height: auto;
+  overflow: visible;
+}
+
+@keyframes turn-rattle {
+  25% {
+    transform: translate(2.5px, -2px) rotate(1.6deg) scale(1.03);
+  }
+  50% {
+    transform: translate(-2.5px, 1.5px) rotate(-1.6deg) scale(1.03);
+  }
+  75% {
+    transform: translate(1.5px, 2px) rotate(1deg) scale(1.03);
+  }
+}
+
+@keyframes turn-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* What they've turned into. It gets out of the way by itself. */
+.turn-name {
+  z-index: 2;
+  align-self: end;
+  justify-self: center;
+  max-width: 100%;
+  padding: 3px 9px 6px 8px;
+  margin-bottom: 7px;
+  border-radius: 6px;
+  color: var(--press);
+  font: italic 800 22px/0.92 var(--display);
+  text-align: center;
+  text-wrap: balance;
+  transform: rotate(-4deg);
+  animation:
+    stamp 0.35s var(--turn) cubic-bezier(0.3, 1.6, 0.5, 1) backwards,
+    turn-gone 0.01s calc(var(--turn) + 2.8s) forwards;
+  pointer-events: none;
+}
+
+/* The same, over the mirror. */
+.view > .turn-name {
+  position: absolute;
+  top: calc(var(--up) + 20cqw);
+  right: 27.2%;
+  max-width: none;
+  margin: 0;
+  white-space: nowrap;
+  transform: translateX(50%) rotate(-4deg);
+  animation-name: turn-slap, turn-gone;
+}
+
+@keyframes turn-slap {
+  from {
+    transform: translateX(50%) rotate(8deg) scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* The gauge says it at the same time as they do it. */
+.sheet-turning :is(.gauge-state, .gauge-does) {
+  animation: speak 0.25s 1s backwards;
+}
