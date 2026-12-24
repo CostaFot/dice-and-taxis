@@ -658,8 +658,8 @@ look perfectly calm about it on the results.
 - **If they've changed back they look like themselves,** and there's one line about it in the driver report.
   Somebody who left you on the way gets theirs after the last thing that happened with them.
 - **Only the ones you couldn't miss:** Ruts from Livid up, Barry's three flavours, Voltage overloaded, Clementine
-  after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
-  that's enough. Having a `report` in `content/powers.ts` is what makes it one.
+  after two wishes, Gearshift in Robot or Heavy Mode, Dollop starving, and Evelyn at high water. A combo or a
+  sulk is on the gauge, and that's enough. Having a `report` in `content/powers.ts` is what makes it one.
 - **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
 - **Ruts gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
   and there's an eclipse over the streets. Then the amber comes on underneath it, and it was a traffic light.
