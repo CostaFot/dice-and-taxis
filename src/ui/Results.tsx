@@ -4,8 +4,10 @@ import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
+import { slipIn } from '../game/familiar.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { JourneyResult, Run } from '../game/types.ts';
+import { Discovery, Opens } from './Dossier.tsx';
 import { count, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Pips, Purse, SecretCard, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
@@ -36,6 +38,7 @@ export function Results({ run }: { run: Run }) {
   const over = run.misses >= run.loadout.lives || run.index >= JOURNEYS - 1;
   const strikes = run.loadout.lives - run.misses;
   const once = `${run.seed} ${run.index}`;
+  const slip = slipIn(run);
   return (
     <>
       <MapStage run={run}>
@@ -87,7 +90,12 @@ export function Results({ run }: { run: Run }) {
                 {result.highlights.map((item, i) => (
                   <li key={i} className={item.good ? 'highlight highlight-good' : 'highlight highlight-bad'}>
                     {/* Faces only help when there was more than one. */}
-                    {result.drivers.length > 1 && <Portrait id={item.driver} mood={item.good ? 'good' : 'bad'} />}
+                    {result.drivers.length > 1 && (
+                      <span className="highlight-face">
+                        <Portrait id={item.driver} mood={item.good ? 'good' : 'bad'} />
+                        <Opens id={item.driver} />
+                      </span>
+                    )}
                     <p>
                       <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}{' '}
                       {(item.minutes !== 0 || item.money !== 0) && (
@@ -110,6 +118,7 @@ export function Results({ run }: { run: Run }) {
           {result.review && (
             <section className="review">
               <Portrait id={result.review.driver} mood={result.review.stars >= 4 ? 'good' : 'bad'} />
+              <Opens id={result.review.driver} />
               <div>
                 <h2>{driver(result.review.driver).short} rated you</h2>
                 <Stars n={result.review.stars} of={5} size={18} />
@@ -132,6 +141,7 @@ export function Results({ run }: { run: Run }) {
               {TRAITS[result.learned.trait].blurb}
             </SecretCard>
           )}
+          {slip && <Discovery slip={slip} wait={1.6} />}
 
           {!result.onTime && !over && (
             <p className="warning">

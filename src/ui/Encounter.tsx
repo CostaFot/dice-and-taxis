@@ -10,6 +10,7 @@ import { ready } from '../game/booking.ts';
 import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../game/ride.ts';
 import { DICE } from '../game/tuning.ts';
 import type { Action, ActiveEncounter, Band, Choice, Outcome, Ride, Roll, Run } from '../game/types.ts';
+import { Opens } from './Dossier.tsx';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Chance, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
@@ -169,6 +170,8 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           rolling={active.stage === 'rolling' && shown === null}
         />
         {live.current && active.roll?.band === 'disaster' && shown === active.roll.steps.length && <Jolt />}
+        {/* Their face is in the mirror. Not while the dice are going, when everybody's tapping. */}
+        {active.stage !== 'rolling' && <Opens id={d.id} />}
       </div>
       <Sheet name={`encounter-${active.stage}`} className="sheet-encounter">
         <div className="scroll">

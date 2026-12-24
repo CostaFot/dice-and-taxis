@@ -15,7 +15,7 @@ import { LATE, LOUNGE, RADIO } from '../src/sound/tunes.ts';
 import type { State } from '../src/ui/store.ts';
 import { booking, meet, riding } from './helpers.ts';
 
-const home: State = { save: newSave(), run: null, screen: 'home', finished: null, sound: { on: true, music: true } };
+const home: State = { save: newSave(), run: null, screen: 'home', finished: null, dossier: null, sound: { on: true, music: true } };
 
 /** Plays the way the app does, a copy at a time, and keeps what it would have played. */
 function play(seed: number) {

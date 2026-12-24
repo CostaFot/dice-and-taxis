@@ -1,5 +1,4 @@
 import type { DriverId } from '../game/types.ts';
-import { driver } from '../content/drivers.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
 import { BOOT, opening } from './boot.ts';
 import { HORNS, hums, says } from './cast.ts';
@@ -162,8 +161,8 @@ export function play(cues: readonly Cue[]): void {
   shake(cues);
 }
 
-/** Somebody's face got tapped. */
-export const ring = (id: DriverId): void => play([{ horn: id }, { then: 0.05, who: id, says: driver(id).quote }]);
+/** Somebody's been poked, and has something to say about it. */
+export const say = (who: DriverId, says: string): void => play([{ who, says }]);
 
 /** Plays any one sound. For the soundboard. */
 export function test(id: string, sound: Sound): void {
