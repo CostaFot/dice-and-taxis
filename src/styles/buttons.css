@@ -10,6 +10,8 @@
 .button,
 .where-to,
 .where-city,
+.where-closed,
+.unlock-back,
 .choice,
 .ability,
 .move,
@@ -53,7 +55,7 @@
 }
 
 /* Down. The face has a button of its own on top of the row, and has to go with it. */
-:is(.button, .where-to, .where-city, .choice, .ability, .move, .perk, .gauge):active:not(:disabled, [aria-disabled='true']),
+:is(.button, .where-to, .where-city, .unlock-back, .choice, .ability, .move, .perk, .gauge):active:not(:disabled, [aria-disabled='true']),
 :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
 :is(.row-slot, .passenger):has(> .row-pick:active, > .row > .row-pick:active),
 :is(.log-open, .badge, .dossier-shut, .pursuit):active > span,
@@ -63,7 +65,7 @@
   transform: translateY(var(--deep, 2px));
 }
 
-:is(.button, .where-to, .where-city, .choice, .ability, .move, .perk, .gauge, .row-pick):active:not(:disabled, [aria-disabled='true']),
+:is(.button, .where-to, .where-city, .unlock-back, .choice, .ability, .move, .perk, .gauge, .row-pick):active:not(:disabled, [aria-disabled='true']),
 :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
 :is(.log-open, .badge, .dossier-shut, .pursuit):active > span,
 .badge-trait:active .trait,
@@ -73,7 +75,7 @@
 }
 
 /* One that can't be pressed is flat, and so is one that's in already. */
-:is(.button, .where-to, .ability, .choice, .move):is(:disabled, [aria-disabled='true']),
+:is(.button, .where-to, .where-closed, .ability, .choice, .move):is(:disabled, [aria-disabled='true']),
 .stepper button:disabled,
 .row-pick:disabled {
   box-shadow: inset 0 0 0 var(--rim) var(--line);

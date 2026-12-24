@@ -28,6 +28,9 @@
   align-content: safe center;
   gap: 8px;
   min-height: 0;
+  /* Room for one to wobble in, and for the edge along the bottom of the last. */
+  margin: -5px;
+  padding: 5px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -73,6 +76,10 @@
   font: italic 800 min(72px, 56cqh)/1 var(--display);
 }
 
+.unlock-back:active {
+  background: var(--shade);
+}
+
 .unlock strong {
   font: italic 800 21px/1.05 var(--display);
 }
@@ -108,6 +115,7 @@
 /* A long name gets smaller letters and not another line. */
 .unlock-person strong {
   font-size: min(21px, (100cqw - 8px) / var(--letters) / 0.42);
+  line-height: 22px;
   white-space: nowrap;
 }
 
@@ -157,7 +165,6 @@
 .unlock-place > .unlock-front {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
-  border: 3px solid var(--outline);
 }
 
 .unlock-place .where-locals .portrait {
@@ -174,7 +181,7 @@
   }
 
   /* The next one can't wait. A wide one doesn't have to turn as far for anybody to notice. */
-  .unlock-next > .unlock-back {
+  .unlock-next > .unlock-back:not(:active) {
     --turn: 2.4deg;
     animation: unlock-waits 1.5s infinite;
   }
