@@ -394,8 +394,9 @@ in Fantasy City.
 - **They come out about one day in three, in the Detour's place.** The first day in each city, five out
   of five, none at all, and your best day yet. Every other day still ends on the Detour, so it's never
   two papers' worth of reading in a row. Somebody who was already playing gets theirs after their next day.
-- **Three stories and nothing to press.** One lead each, the same size, and a small one that goes to each
-  paper in turn. They nearly always lead on different things. About one time in four it's the same thing,
+- **Three stories and nothing to press.** One lead each, the same size, and a third that goes to each
+  paper in turn. The third's a headline and the paper's name, with nothing under it (Costa's brother, 24 December),
+  so it's always one that was written about exactly what happened, if there is one. They nearly always lead on different things. About one time in four it's the same thing,
   told two ways.
 - **Different versions of the truth, and the same facts.** Every story is about something that happened
   that day, and starts from the Detour's headline for it. They can be wrong about how much it matters

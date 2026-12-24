@@ -20,7 +20,7 @@ import type { CityId, Run } from '../game/types.ts';
 
 /**
  * Both of a city's papers at once, about the same day. There's nothing to press and nowhere to
- * scroll to: a lead each, one small story between them, and whatever fits.
+ * scroll to: a lead each, one more headline between them, and whatever fits.
  *
  * It arrives in a piece of its own, along with its typefaces, because most days don't need it.
  */
@@ -208,7 +208,7 @@ export function Edition({ run, before, city, press, number, children }: EditionP
   const ref = useRef<HTMLElement>(null);
   const ready = useSetting(ref, city);
   const { titles } = press;
-  const small = titles[extra.by];
+  const third = titles[extra.by];
   return (
     <section ref={ref} className={ready ? 'edition edition-lands' : 'edition'}>
       <header className="edition-top">
@@ -220,11 +220,9 @@ export function Edition({ run, before, city, press, number, children }: EditionP
         <Rival title={titles[0]} piece={leads[0]} />
         <Rival title={titles[1]} piece={leads[1]} />
       </div>
-      <aside className={`rival edition-extra rival-${small.id}`}>
-        <h3>{headlineFor(small.id, extra.headline)}</h3>
-        <p>
-          {told(extra.story, small.id)} <em>Also in {small.name}</em>
-        </p>
+      <aside className={`rival edition-extra rival-${third.id}`}>
+        <h3>{headlineFor(third.id, extra.headline)}</h3>
+        <p>Also in {third.name}</p>
       </aside>
       <footer className="edition-foot">
         {titles.map(({ id, slogan }) => (

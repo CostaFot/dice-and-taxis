@@ -16,7 +16,7 @@ import type { DriverId, Highlight, JourneyResult, Run } from './types.ts';
 
 export type TitleId = 'redLight' | 'gildedGazette' | 'optimisedTimes' | 'nullSignal' | 'bentQuill' | 'royalChronicle';
 
-/** What a paper has to say about something. The first sentence has to do on its own, for the small story. */
+/** What a paper has to say about something. The headline has to do on its own, because it's all the third story gets. */
 export type Take = readonly [headline: string, story: string, question?: string];
 
 /** What sort of a story it is, and so whose it is. The first eleven are what the generic lines go by. */
@@ -67,8 +67,8 @@ export interface Edition {
   milestone: Milestone;
   /** One each, in the order of the city’s papers. */
   leads: readonly [Piece, Piece];
-  /** The small one, and whose it is. */
-  extra: Piece & { by: 0 | 1 };
+  /** The third one's a headline and nothing else, and whose it is. */
+  extra: Pick<Piece, 'headline' | 'news'> & { by: 0 | 1 };
 }
 
 /** Something that happened, before anybody’s had a go at it. */
@@ -131,15 +131,14 @@ const BIG: ReadonlySet<Interest> = new Set(['strange', 'disaster', 'brilliant', 
 const LUCK = 3;
 /** What a piece written for the occasion is worth over a line that would do for anything. */
 const WRITTEN = 1.5;
-/** For the small story, if it’s from a journey nobody’s mentioned. */
+/** For the third story, if it’s from a journey nobody’s mentioned. */
 const ELSEWHERE = 1.5;
+/** And if it was written about exactly that. It’s got nothing under it to say what it means, so nothing else is worth as much. */
+const ALONE = 20;
 
 /** How often each paper adds something of its own, and how often somebody’s been at Null Signal with a black pen. */
 const MARKED = 0.45;
 const CUT = 0.5;
-
-/** The first sentence, with whatever closes it. */
-export const opening = (story: string): string => /^.*?[.!?…]+[’”\]*]*(?= |$)/.exec(story)?.[0] ?? story;
 
 /** Quotes inside quotes are single, and nothing’s quoted twice. */
 const quoted = (news: string): string => (/^“[^“”]*”$/.test(news) ? news.slice(1, -1) : news.replace(/“/g, '‘').replace(/”/g, '’'));
@@ -198,7 +197,7 @@ export function edition(run: Run, before: Save, press: Press): Edition {
   const by = (number % 2) as 0 | 1;
   const told = new Set(chosen.map(({ journey }) => journey));
   const left = items.filter((item) => !chosen.includes(item));
-  const small = best(left, (item) => wants[by](item) + (told.has(item.journey) ? 0 : ELSEWHERE)) ?? QUIET;
+  const third = best(left, (item) => wants[by](item) + (told.has(item.journey) ? 0 : ELSEWHERE) + (written(press, item, by) ? ALONE : 0)) ?? QUIET;
 
   /** Lines that would do for anything take turns, so that two editions running never use the same one. */
   const used = new Set<Take>();
@@ -217,6 +216,6 @@ export function edition(run: Run, before: Save, press: Press): Edition {
     return { ...piece, mark: chance(dice, MARKED) ? add : null, cut: /\[/.test(piece.story) && chance(dice, CUT) };
   };
   const leads = [leadBy(0), leadBy(1)] as const;
-  const { question: _, ...extra } = pieceBy(by, small);
-  return { milestone, leads, extra: { ...extra, story: opening(extra.story), mark: null, cut: false, by } };
+  const { headline, news } = pieceBy(by, third);
+  return { milestone, leads, extra: { headline, news, by } };
 }

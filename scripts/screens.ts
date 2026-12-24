@@ -627,7 +627,7 @@ async function editions(page: Page): Promise<void> {
     const save = { editions: {}, days: 1 };
     const days = played.filter((run) => run.city === city).map((run) => {
       const { leads, extra } = edition(run, { ...newSave(), ...save }, press);
-      return { run, words: leads.map(({ headline, story }) => headline.length * 2 + story.length), small: extra.headline.length + extra.story.length };
+      return { run, words: leads.map(({ headline, story }) => headline.length * 2 + story.length), small: extra.headline.length };
     });
     const most = (by: (day: (typeof days)[number]) => number) => [...days].sort((a, b) => by(b) - by(a)).slice(0, 4);
     const longest = new Set([...most(({ words }) => words[0] ?? 0), ...most(({ words }) => words[1] ?? 0), ...most(({ small }) => small)]);
