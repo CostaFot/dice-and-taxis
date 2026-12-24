@@ -43,6 +43,18 @@ export interface Box {
 
 export const touches = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 
+/** Whether a straight line goes through a box. */
+export function crosses(a: Point, b: Point, { left, right, top, bottom }: Box): boolean {
+  let [from, to] = [0, 1];
+  for (const [start, along, low, high] of [[a.x, b.x - a.x, left, right], [a.y, b.y - a.y, top, bottom]] as const) {
+    if (along === 0 && (start < low || start > high)) return false;
+    if (along === 0) continue;
+    const [near, far] = [(low - start) / along, (high - start) / along].sort((one, other) => one - other) as [number, number];
+    [from, to] = [Math.max(from, near), Math.min(to, far)];
+  }
+  return from <= to;
+}
+
 export interface Tile {
   key: string;
   /** Everything in it's in here, shadows and all. */

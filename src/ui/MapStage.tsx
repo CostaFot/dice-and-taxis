@@ -25,6 +25,7 @@ const CLOSE_UP = 470;
 
 /** Near enough to the right zoom that nobody would see the rest, which would otherwise take it another ten seconds. */
 const THERE = 0.005;
+const nearly = (view: View, width: number) => Math.abs(width - view.width) < width * THERE;
 
 /** Follows a moving target smoothly. Still views are left to CSS. */
 function useCamera(target: View, following: boolean): View {
@@ -39,7 +40,7 @@ function useCamera(target: View, following: boolean): View {
     camera.current = {
       x: from.x + (target.x - from.x) * ease,
       y: from.y + (target.y - from.y) * ease,
-      width: Math.abs(target.width - from.width) < target.width * THERE ? target.width : from.width + (target.width - from.width) * ease,
+      width: nearly(from, target.width) ? target.width : from.width + (target.width - from.width) * ease,
     };
   }
   then.current = now;
@@ -69,7 +70,8 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   if (car) {
     target = closeUp(car);
   } else if (phase === 'pickup' && ride) {
-    target = viewOf([...ride.pickup.route.map(nodeAt), here].map((p) => ({ ...p, above: 16, beside: 16 })), shape, inset);
+    // As close up as the ride's going to be, if they're near enough. Then there's nothing to zoom when it starts, which is slow.
+    target = viewOf([...ride.pickup.route.map(nodeAt), here].map((p) => ({ ...p, above: 16, beside: 16 })), shape, inset, shape.width / CLOSE_UP);
   } else if (phase === 'booking' && tight) {
     // Getting everybody in would park them on top of each other.
     const scale = 0.32;
@@ -114,13 +116,14 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
     if (!sign && near && near.far < Math.max(24, 44 / k)) show(near.landmark);
   };
 
+  // Before you've picked a way they both look the same, so neither looks picked.
+  const others = phase === 'brief' && journey.event ? journey.ways.slice(1).map((way) => way.route) : [];
+  const theirs = phase === 'booking' && selected ? routeToYou(run, selected.node) : phase === 'pickup' && ride ? ride.pickup.route : null;
   const routes = (
     <>
-      {/* Before you've picked a way they both look the same, so neither looks picked. */}
-      {phase === 'brief' && journey.event && journey.ways.slice(1).map((way, i) => <Route key={i} route={way.route} k={k} kind="main" />)}
+      {others.map((other, i) => <Route key={i} route={other} k={k} kind="main" />)}
       <Route route={route} k={k} kind="main" done={riding ? ride.done : undefined} />
-      {phase === 'booking' && selected && <Route route={routeToYou(run, selected.node)} k={k} kind="pickup" />}
-      {phase === 'pickup' && ride && <Route route={ride.pickup.route} k={k} kind="pickup" />}
+      {theirs && <Route route={theirs} k={k} kind="pickup" />}
     </>
   );
 
@@ -135,8 +138,9 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
         place={there}
         focus={car ?? pickup ?? (arrived ? there : here)}
         smooth={!riding}
-        close={riding ? { ...view, width: CLOSE_UP } : phase === 'pickup' ? closeUp(here) : undefined}
+        close={riding || (phase === 'pickup' && nearly(view, CLOSE_UP)) ? { ...view, width: CLOSE_UP } : phase === 'pickup' ? closeUp(here) : undefined}
         routes={routes}
+        along={[...others, route, ...(theirs ? [theirs] : [])]}
       >
         {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
         {phase === 'booking' &&

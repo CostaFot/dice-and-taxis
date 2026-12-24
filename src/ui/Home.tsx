@@ -7,6 +7,7 @@ import { appointment } from '../content/appointments.ts';
 import { RELEASES, VERSION } from '../content/changes.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import { PERK_LIST, perkAt } from '../content/perks.ts';
+import { isOpenBook, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { levelFor, perksOwed, type Save } from '../game/progress.ts';
 import { JOURNEYS } from '../game/tuning.ts';
@@ -34,19 +35,28 @@ function Profile({ save, run, onPhoto }: { save: Save; run: Run | null; onPhoto:
   );
 }
 
-function People({ save }: { save: Save }) {
+function People({ save, run }: { save: Save; run: Run | null }) {
   const met = DRIVERS.filter((d) => save.met.includes(d.id));
+  const known = new Set(met.filter(({ id }) => isOpenBook(id, tripsSoFar(save, run, id))).map(({ id }) => id));
   return (
     <section className="people">
       <h2>
         Drivers you’ve met <span>{met.length} of {DRIVERS.length}</span>
       </h2>
+      {known.size > 0 && (
+        <p className="small known">
+          <span className="opens-tab opens-done">
+            <Icon name="check" size={14} />
+          </span>
+          You know everything about {known.size} of them.
+        </p>
+      )}
       <div className="people-grid">
         {DRIVERS.map((d) =>
           save.met.includes(d.id) ? (
-            <span key={d.id} className="met">
+            <span key={d.id} className={known.has(d.id) ? 'met met-known' : 'met'}>
               <Portrait id={d.id} />
-              <Opens id={d.id} />
+              <Opens id={d.id} done={known.has(d.id)} />
             </span>
           ) : (
             <span key={d.id} className="stranger" aria-hidden="true">
@@ -223,7 +233,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
           )}
           {on === null && (run || owed === 0) && <Quietly onClick={go(run ? game.resume : start, false)} />}
           {(save.you || save.days > 0) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} />}
-          <People save={save} />
+          <People save={save} run={run} />
           <Villains save={save} />
           <Perks save={save} />
           <StartOver save={save} />
