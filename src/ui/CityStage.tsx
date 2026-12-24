@@ -5,7 +5,7 @@ import { Taxi } from '../art/taxis.tsx';
 import { driver } from '../content/drivers.ts';
 import { cityOf, findRoute } from '../game/city.ts';
 import type { CityId, DriverId } from '../game/types.ts';
-import { useShape } from './hooks.ts';
+import { UNMEASURED, useShape } from './hooks.ts';
 
 const VIEW = { x: 560, y: 540, width: 620 };
 
@@ -63,9 +63,11 @@ export function CityStage({ city = 'normal', light = 'day', children }: { city?:
   const shape = useShape(frame);
   return (
     <div className="stage stage-home" ref={frame}>
-      <CityMap city={city} view={VIEW} shape={shape} light={light} conditions={[]}>
-        <Traffic city={city} />
-      </CityMap>
+      {shape !== UNMEASURED && (
+        <CityMap city={city} view={VIEW} shape={shape} light={light} conditions={[]}>
+          <Traffic city={city} />
+        </CityMap>
+      )}
       {children}
     </div>
   );
