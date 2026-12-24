@@ -23,6 +23,50 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.18.4',
+    date: '2026-12-24',
+    changes: [{ says: 'Grit’s called Ruts now. He hasn’t said why, and nobody’s asked twice.', ticket: 'COS-619', issue: 36 }],
+  },
+  {
+    version: '0.18.3',
+    date: '2026-12-24',
+    changes: [{ says: 'The taxi waits at Grit’s red light until it changes, and so does the clock. His drums are louder in Fantasy City.', ticket: 'COS-616', issue: 20 }],
+  },
+  {
+    version: '0.18.2',
+    date: '2026-12-24',
+    changes: [
+      { says: 'What happens on the way makes sense the first time you read it. It’s still not good news.', ticket: 'COS-603', issue: 29 },
+      { says: 'Your drivers’ other lines are easier to follow. The drivers aren’t.', ticket: 'COS-603', issue: 29 },
+      { says: 'So are skills, perks, appointments and what’s going on in the city.', ticket: 'COS-603', issue: 29 },
+    ],
+  },
+  {
+    version: '0.18.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'You can now see the empty squares on a driver’s gauge. There were always that many.', ticket: 'COS-609', issue: 33 },
+      { says: 'Hexa now starts every ride halfway to a sulk, and gets there after one stop. A deal or an ear rub still puts it right.', ticket: 'COS-610', issue: 33 },
+    ],
+  },
+  {
+    version: '0.18.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Drivers talk in plain type now, in quote marks. They used to all have the same handwriting, which was suspicious.', ticket: 'COS-593', issue: 21 },
+      { says: 'Pablo still does everything by hand.', ticket: 'COS-593', issue: 21 },
+      { says: 'Whatever a driver’s been hiding has the same purple label everywhere.', ticket: 'COS-593', issue: 21 },
+    ],
+  },
+  {
+    version: '0.17.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The dice hanging in the taxi bounce when you tap them as well. Not while they’re rolling. They’re concentrating.', ticket: 'COS-611', issue: 32 },
+      { says: 'Tapping the dice no longer flashes a blue box over them on some phones.', ticket: 'COS-611', issue: 32 },
+    ],
+  },
+  {
     version: '0.17.0',
     date: '2026-12-24',
     changes: [{ says: 'Drums join in with Grit’s music while the lights are red. They leave when the lights do.', ticket: 'COS-608', issue: 20 }],

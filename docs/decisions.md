@@ -196,7 +196,13 @@ either.
 - **Flat blocks and a checker strip** do the work that borders, shadows and rounded cards did. The
   strip rolls while a car is moving.
 - **One typeface, Barlow, in two widths.** The condensed one is why a driver's name, stars, traits
-  and price fit on two lines. Drivers still talk in handwriting.
+  and price fit on two lines.
+- **Drivers talk in the same type as everything else, in quote marks.** They all had handwriting until
+  Costa's brother pointed out that three typefaces were fighting over the same card. Big slanted type is for
+  names and headings, the plain one's for reading, and the quote marks say that it's somebody talking.
+- **Handwriting's for Pablo,** because he writes things down. It's his own words and nothing else: what he does and
+  why he took a star off are in plain type. Anybody else would need a reason as good as his. The papers have typefaces
+  of their own, because they're printed.
 - **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
@@ -268,7 +274,10 @@ react. Tap the map and the city does.
 - **Landmarks bounce and the taxi hops and toots.** A sign still opens its card and a landmark still says its line.
 - **A drag isn't a tap,** and a new tap takes over from the last one, so nothing queues up.
 - **The dice under the sign bounce as well** (issue 32). The one you tap hops up its string and knocks the other one
-  away. Only on the home screen: the sign in the front page's advert is a picture of a sign.
+  away. The sign in the front page's advert doesn't, because it's a picture of a sign.
+- **So do the ones hanging from the driver's mirror,** but only while they're hanging there. From the moment you
+  choose until the sum's done they can't be tapped, so nobody thinks a tap changes the roll. The numbers on them never
+  change either way.
 
 ## What flies about
 
@@ -562,6 +571,11 @@ thirteen who were there first. Booking, the road and the money work the way they
   warning on every step from there. He suggested 2/4, but there are five steps, and it can be hungrier than
   starving. It's the same for anybody whose gauge is better empty. The gauge also used to wait for “Carry on”
   before it moved, so for a moment it disagreed with the “+1 Hunger” underneath it. Now it moves with it.
+- **An empty square has an outline.** It used to be filled in with nearly the same colour as the panel, so Hexa's
+  gauge looked as if it had two squares, and then a third one turned up (Costa's brother, issue 33).
+- **Hexa sulks after the first stop, unless you do something about it.** The gauge had three squares and started
+  empty, so on the first two journeys the sulk only came when there was nothing left to roll for, and the third
+  square was no worse than the second. Now there are two, and it starts with one of them full (issue 33).
 - **A gauge explains itself once.** The first time you're waiting for somebody with one, or in the car with them,
   its card opens by itself. After that it's there when you tap the gauge, and it's the same card. It isn't
   counted as read until it's been closed, so a phone that rings in the middle doesn't use it up. Everybody
@@ -591,20 +605,20 @@ What the ten of them do. The numbers are in `src/content/powers.ts`.
 
 | Who | Gauge | What moves it | What that does | When it starts again |
 | --- | --- | --- | --- | --- |
-| Grit | Rage | Every stop, and more when it goes badly | Better and better rolls. From Livid up, a good one breaks something and you pay for it | Every ride |
+| Ruts | Rage | Every stop, and more when it goes badly | Better and better rolls. From Livid up, a good one breaks something and you pay for it | Every ride |
 | Barry Burst | Power | Up when it goes well, down when it goes badly. Food | Mint and strawberry are faster and roll better, and strawberry burns some at every stop. Nearly full, you can ask for Extremely Vanilla: one enormous roll, a bill for the bumper and an empty Barry. Near the bottom he's hungry, and worse at everything until he's fed | Every day |
 | Jiyoon | Combo | Up when it goes well. One bad result and it's gone | Better rolls | Every day |
 | Voltage | Charge | Up when it goes well, down when it goes badly. Earthing it | Faster, with better rolls. Overloaded, she blows a fuse at every stop and you pay for it | Every ride |
 | Clementine | Wishes owed | Up with every wish, down when you pay | A wish turns a bad result into a perfect one. Each one owed makes her rolls worse, and there's something wrong with her smile | When you've paid |
 | Don Meteretti | | | He'll have a word, and a bad result with the police or a criminal never happened. You owe him a favour | When you've paid |
-| Hexa | Sulk | Up at every stop. Down with a deal or an ear rub | Sulking takes something off every roll. Its deals are a better roll, no disasters, or having it all again, each with small print to pay on arrival or in minutes | Every ride |
+| Hexa | Sulk | Starts at 1 of 2, and up at every stop. A deal or an ear rub empties it | Sulking, which is when it's full, takes 1 off every roll. Its deals are a better roll, no disasters, or having it all again, each with small print to pay on arrival or in minutes | Every ride |
 | Gearshift | Wear | Up whenever it changes shape. Down with a service | Taxi's faster, Robot's good with people and animals, Heavy's good with roads and engines and bad in narrow streets. Worn out, it rolls worse and drops parts you pay for | Every day |
 | Lady Overdrive | Energy | Down with every protocol, and by more once you've set off | A protocol lasts the ride: faster, safer, or knowing how the dice will land. With no energy left her rolls are a bit worse | Every ride |
 | Dollop | Hunger | Up at every stop. Down with a bun or a cake | Full, it rolls better. Starving, it rolls worse and you buy it lunch at every stop. Anything you feed it comes with a surprise | Every day |
 
 ### When one of them changes
 
-From Costa's brother's notes of 24 December 2026. Grit could be in an absolute road rage when you got there and
+From Costa's brother's notes of 24 December 2026. Ruts could be in an absolute road rage when you got there and
 look perfectly calm about it on the results.
 
 - **You see it happen.** Reading how it went comes first, and the gauge says what's coming. Once you've carried on,
@@ -613,17 +627,18 @@ look perfectly calm about it on the results.
 - **It stays as long as it's true,** on the results, in “On the way” and in their dossier while they're driving.
 - **If they've changed back they look like themselves,** and there's one line about it in the driver report.
   Somebody who left you on the way gets theirs after the last thing that happened with them.
-- **Only the ones you couldn't miss:** Grit from Livid up, Barry's three flavours, Voltage overloaded, Clementine
+- **Only the ones you couldn't miss:** Ruts from Livid up, Barry's three flavours, Voltage overloaded, Clementine
   after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
   that's enough. Having a `report` in `content/powers.ts` is what makes it one.
 - **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
-- **Grit gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
+- **Ruts gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
   and there's an eclipse over the streets. Then the amber comes on underneath it, and it was a traffic light.
   Costa's brother asked for an eclipse, and a red one over a man in a rage is somebody else's picture, so this
-  is ours. It's over in three seconds, because half the time that's all the road there is. The first go took
-  six and a half, and only one in twenty got to the end of it. The way there, the signs, the names and the
-  taxi can be read all through it, nothing flashes, and there's none of it for anybody who's asked for less
-  movement or has hardly any map.
+  is ours. It's over in three seconds. The way there, the signs, the names and the taxi can be read all through it,
+  nothing flashes, and there's none of it for anybody who's asked for less movement or has hardly any map.
+- **Everybody waits at a red light.** The taxi stops and so does the clock, as they do for an open card, so it costs
+  nothing and you always get to see it change. Costa's brother sent a clip of it being cut off by the next stop, and
+  that was happening six times in ten. Nobody waits if there's no light on their map.
 - **And drums.** They go over his own tune, in its time, with more of them once the amber's on, and they fade with the
   light. Costa's brother sent a track he likes. Nothing's taken from it: the rhythm is ours, and so is everything that
   plays it. No drums for anybody who's asked for less movement, because there's no light either.

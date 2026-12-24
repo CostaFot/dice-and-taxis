@@ -465,7 +465,7 @@ It’s been playing for a while before you notice, quietly, behind something els
 - **Future City:** A long, clean tone, like a lobby. The building’s had something running underneath since before it was built, and nobody’s found the off switch, because it’s got one.
 - **Fantasy City:** Viols, at a banquet, playing something about a swan. The lute isn’t on the list of musicians. It isn’t on any list.
 
-## Grit
+## Ruts
 
 One low note that never lets go, whatever comes and goes on top of it. He was told to hold it.
 

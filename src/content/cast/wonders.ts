@@ -6,8 +6,8 @@ export const WONDERS: readonly Driver[] = [
   {
     // What's on the roof is the gate of a castle. He was asked to hold it.
     id: 'grit',
-    name: 'Grit',
-    short: 'Grit',
+    name: 'Ruts',
+    short: 'Ruts',
     pronouns: he,
     stars: 3,
     traits: ['berserker', 'collateralDamage'],
@@ -22,7 +22,7 @@ export const WONDERS: readonly Driver[] = [
     quote: 'I’ve crossed the battlefield. I can cross this intersection.',
     accept: ['Get in. It’s going to rain.', '…Fine.'],
     reject: ['Put that away. People have suffered enough.', 'No.'],
-    leave: 'Grit has walked off into some weather. He’d brought his own.',
+    leave: 'Ruts has walked off into some weather. He’d brought his own.',
     idle: [
       'That’s a castle gate on the roof. I was told to hold it. Nobody said for how long.',
       'I had a horse. He’s fine. We don’t talk.',
@@ -60,7 +60,7 @@ export const WONDERS: readonly Driver[] = [
     dice: '#2F6BFF',
     quote: 'I could carry you there! But then who’d bring the car?',
     accept: ['Brilliant! Stand back while I start the car. It’s just loud.', 'Yeah, go on! Is that a sandwich? Are you having that?'],
-    reject: ['I can’t go on that. That’s not even a starter.', 'I’ve tried to sense that offer, mate. There’s nothing there.'],
+    reject: ['I can’t drive on that. That’s not even a starter.', 'I’ve tried to sense that offer, mate. There’s nothing there.'],
     leave: 'Barry Burst has gone. You can see where he was standing.',
     idle: [
       'I do a thousand press-ups before breakfast. Then I do breakfast.',
@@ -218,7 +218,7 @@ export const WONDERS: readonly Driver[] = [
     reject: ['Denied. My last vehicle cost four thousand a step.', 'That’s beneath this command. Not much is, these days.'],
     leave: 'Lady Overdrive has moved the bridge.',
     idle: [
-      'She was nine storeys tall. She had cup holders you could swim in.',
+      'My last machine was nine storeys tall. You could swim in the cup holders.',
       'That lever was the main cannon. Now it’s the wipers.',
       'I salute the traffic wardens. They never salute back.',
     ],

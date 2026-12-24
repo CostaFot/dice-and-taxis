@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
 import { INK } from './kit.tsx';
 
 const PIPS: Record<number, readonly (readonly [number, number])[]> = {
@@ -66,6 +66,41 @@ export function useTumble(faces: readonly number[], rolling: boolean): number[] 
   return shown;
 }
 
+/** Which of some dice was tapped last, and how many times any of them have been. */
+export interface Knock {
+  die: number;
+  nth: number;
+}
+
+const NONE: Knock = { die: 0, nth: 0 };
+
+export function useKnock(onKnock?: () => void): [knock: Knock, tap: (die: number) => void] {
+  const [knock, setKnock] = useState(NONE);
+  // It's forgotten once they can't be tapped, or it'd all happen again when they can.
+  if (!onKnock && knock !== NONE) setKnock(NONE);
+  return [
+    knock,
+    (die) => {
+      setKnock(({ nth }) => ({ die, nth: nth + 1 }));
+      onKnock?.();
+    },
+  ];
+}
+
+/** One of them and its string, both hanging from 0, 0. The one that's tapped hops, and the rest get knocked away from it. */
+export function Hanging({ i, knock: { die, nth }, side, delay, string, children }: { i: number; knock: Knock; side: number; delay?: string; string: ReactNode; children: ReactNode }) {
+  const away = Math.abs(i - die);
+  const style = { '--side': away === 0 ? side : Math.sign(i - die), '--away': away } as CSSProperties;
+  return (
+    <g className="dice-string" style={{ animationDelay: delay }}>
+      <g key={nth} className={nth === 0 ? undefined : away === 0 ? 'die-tapped' : 'die-nudged'} style={style}>
+        {string}
+        <g className="die-hop">{children}</g>
+      </g>
+    </g>
+  );
+}
+
 /** The driver's dice, hanging from the mirror. They're the ones that roll. */
 export function HangingDice({
   x,
@@ -74,6 +109,7 @@ export function HangingDice({
   faces,
   kept,
   rolling,
+  onKnock,
 }: {
   x: number;
   y: number;
@@ -81,25 +117,38 @@ export function HangingDice({
   faces: readonly number[];
   kept?: readonly number[];
   rolling: boolean;
+  /** When somebody taps one. Left out while they matter, so that nobody thinks it changes the roll. */
+  onKnock?: () => void;
 }) {
   const shown = useTumble(faces, rolling);
+  const [knock, tap] = useKnock(onKnock);
   const spread = faces.length === 3 ? [-43, 0, 43] : [-22, 22];
+  /** The outside ones have room for a finger that misses. */
+  const edge = 8;
   return (
     <g transform={`translate(${x} ${y})`} className={rolling ? 'dice dice-rolling' : 'dice'}>
       {spread.map((at, i) => {
         const drop = 32 + (i % 2) * 6;
         const out = kept !== undefined && !kept.includes(i) && !rolling;
         return (
-          <g key={at} className="dice-string" style={{ animationDelay: `${i * -0.7}s` }}>
-            <path d={`M0 0Q${at * 0.7} ${drop * 0.3} ${at} ${drop - 14}`} fill="none" stroke={INK} strokeWidth={2.4} />
+          <Hanging
+            key={at}
+            i={i}
+            knock={knock}
+            side={Math.sign(at) || 1}
+            delay={`${i * -0.7}s`}
+            string={<path d={`M0 0Q${at * 0.7} ${drop * 0.3} ${at} ${drop - 14}`} fill="none" stroke={INK} strokeWidth={2.4} />}
+          >
             <g transform={`translate(${at} ${drop + 4})`}>
               <g className="dice-die" style={{ animationDelay: `${i * -0.13}s` }}>
                 <Die value={shown[i] ?? 1} color={color} faded={out} />
               </g>
             </g>
-          </g>
+          </Hanging>
         );
       })}
+      {/* These start a little way down, because the mirror's right above them and it opens the driver's file. */}
+      {onKnock && spread.map((at, die) => <rect key={at} className="die-hit" x={at - 22 - (at < 0 ? edge : 0)} y={10} width={44 + (at === 0 ? 0 : edge)} height={58} onPointerDown={() => tap(die)} />)}
     </g>
   );
 }

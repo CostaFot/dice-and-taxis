@@ -1,4 +1,5 @@
 import type { DriverId } from '../game/types.ts';
+import { redFor } from '../ui/lights.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
 import { BOOT, opening } from './boot.ts';
 import { HORNS, hums, says } from './cast.ts';
@@ -226,6 +227,9 @@ export function play(cues: readonly Cue[]): void {
 /** Somebody's been poked, and has something to say about it. */
 export const say = (who: DriverId, says: string): void => play([{ who, says }]);
 
+/** Somebody's tapped some fuzzy dice. */
+export const bounce = (): void => play([{ play: 'bounce' }]);
+
 /** Plays any one sound. For the soundboard. */
 export function test(id: string, sound: Sound): void {
   wake();
@@ -289,7 +293,8 @@ function start({ ctx, under, master }: Desk, what: Tune | Theirs, to: AudioNode,
     let drums: Drumming | undefined;
     return {
       tick({ theme }) {
-        playing.tick(theme?.left);
+        // The road waits for a red light, and so does the end of the tune.
+        playing.tick(theme?.left === undefined ? undefined : theme.left + redFor());
         drums?.tick();
         his?.tick(theme?.near);
       },

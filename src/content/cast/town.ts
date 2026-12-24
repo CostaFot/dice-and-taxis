@@ -20,7 +20,7 @@ export const TOWN: readonly Driver[] = [
     dice: '#D8B07A',
     quote: 'The meter’s broken. Good news: so is the engine.',
     accept: ['Get in. Not that door, that one’s drawn on.', 'Deal. You’ll want to hold the window.'],
-    reject: ['I can’t do it for that. Do you know what tape costs?', 'I’ve got overheads. That’s one of them, on the back seat.'],
+    reject: ['I can’t do it for that. Do you know what tape costs?', 'I’ve got costs. The roof’s one of them. It’s on the back seat.'],
     leave: 'Uncle Cardboard has gone. Some of the car’s still here.',
     idle: [
       'That warning light’s only a sticker. I put it over the other warning light.',
@@ -71,7 +71,7 @@ export const TOWN: readonly Driver[] = [
     says: {
       default: 'Allow me. I’ll be very reasonable.',
       police: 'I know this officer. I know her whole family. Lovely family.',
-      crime: 'Amateurs. No tie.',
+      crime: 'Amateurs. Not one tie between them.',
       conflict: 'Nobody has to raise their voice. Nobody’s ever had to.',
     },
     saysAt: {
@@ -144,11 +144,11 @@ export const TOWN: readonly Driver[] = [
     car: '#FF3FA4',
     dice: '#FFE9F6',
     quote: 'Darling, we’re not late. We’re making an entrance.',
-    accept: ['Get in, gorgeous. Mind the train. It’s mine.', 'Sold. Hold this wig. No, the big one.'],
-    reject: ['Not for that, darling. I’d have to do it in flats.', 'Oh, sweetheart. And you said it so nicely.'],
+    accept: ['Get in, gorgeous. Mind my dress. It goes on for a while.', 'Sold. Hold this wig. No, the big one.'],
+    reject: ['Not for that, darling. I’d have to do it in flat shoes.', 'Oh, sweetheart. And you said it so nicely.'],
     leave: 'Carrie Mehome has left the stage. To applause.',
     idle: [
-      'The heels are for driving. The flats are for emergencies.',
+      'The heels are for driving. The flat ones are for emergencies.',
       'Everybody’s looking. No, darling, at me.',
       'I did quiet once. In rehearsal. By mistake.',
     ],
@@ -161,7 +161,7 @@ export const TOWN: readonly Driver[] = [
     saysAt: { 'speed-camera': 'Was that it? One picture? I’ve got four more poses.' },
     good: ['And scene.', 'No, no. Keep clapping.'],
     bad: ['That wasn’t a breakdown. That was a dramatic pause.', 'We’ll fix it in the second act.'],
-    cancelReason: 'Lost a lash. Everyone’s very shaken.',
+    cancelReason: 'Lost an eyelash. Everyone’s very shaken.',
     cancelNews: 'City mourns lost eyelash',
     farewell: 'Tip generously, sweetheart. The lashes aren’t cheap.',
     review: { good: 'Clapped in the right places. A star.', bad: 'Sat on the sequins. I’ve counted them.' },
@@ -351,11 +351,11 @@ export const TOWN: readonly Driver[] = [
     dice: '#00A88F',
     quote: 'There’s always another way. Usually three.',
     accept: ['Done. I’ve already moved the car round.', 'Yes. You’re on in two minutes. Mind the cables.'],
-    reject: ['I toured with a circus. I know when I’m being juggled.', 'For that I could do you the interval.'],
+    reject: ['I toured with a circus. I know when I’m being juggled.', 'For that you’d only get the interval.'],
     leave: 'Priya has gone to hold up some scenery.',
     idle: [
       'Fifteen years a stage manager. I once got an elephant up a fire escape.',
-      'Four letters. “Late, mixed up: a likely story.” Don’t tell me.',
+      'Crossword. Four letters. “Late, mixed up: a likely story.” Don’t tell me.',
       'I mend radios. This one only gets last week.',
     ],
     says: {
@@ -431,7 +431,7 @@ export const TOWN: readonly Driver[] = [
     leave: 'Singh has gone, and left you with a thought.',
     idle: [
       'I taught geography for thirty-one years. I never saw a cloud hurry.',
-      'I polish it on Sundays. It’s cheaper than talking to somebody.',
+      'I polish the car on Sundays. It’s cheaper than talking to somebody.',
       'Ballroom on Wednesdays. My wife leads. I go where the music’s going.',
     ],
     says: {
@@ -442,7 +442,7 @@ export const TOWN: readonly Driver[] = [
       route: 'Thirty-one years of geography. It’s left.',
     },
     saysAt: {
-      phone: 'She was my first teacher. I still haven’t handed it in.',
+      phone: 'She was my first teacher. I still owe her some homework.',
       fans: 'There are two answers to this, and they’re both blue.',
     },
     good: ['There’s a lesson in that. It’ll come to me.', 'Patience. And second gear.'],
@@ -480,7 +480,7 @@ export const TOWN: readonly Driver[] = [
       default: 'Combo! Combo! COMBO!',
       animal: 'Is that a boss? That’s got to be a boss.',
       police: 'Stay calm. They always walk the same route.',
-      mechanical: 'Have we tried turning it off? It’s tried turning it off.',
+      mechanical: 'Have we tried turning it off? It’s done that by itself.',
     },
     saysAt: {
       'speed-camera': 'Did it get the speed? Is that a record?',
@@ -523,13 +523,13 @@ export const TOWN: readonly Driver[] = [
       police: 'Officer, hi. Do you consent to being iconic?',
       medical: 'Are you OK? Could you be OK over there, by the light?',
     },
-    saysAt: { 'speed-camera': 'Somebody else is filming me. Who are they with?' },
+    saysAt: { 'speed-camera': 'Somebody else is filming me. Who’s their agent?' },
     good: ['That’s the thumbnail.', 'We’re trending! In this car!'],
     bad: ['We’ll say it was a prank.', 'I’m going to have to do an apology video.'],
     cancelReason: 'The ring light died. We’re not ready to talk about it.',
     cancelNews: 'Ring light dies, tributes pour in',
     farewell: 'This breakdown is going viral.',
-    review: { good: 'So real. Great reaction face.', bad: '“Is that on?” All through the advert.' },
+    review: { good: 'So real. Great reaction face.', bad: 'Asked “is that on?” all through the advert.' },
   },
   {
     id: 'cassandra',
@@ -624,12 +624,12 @@ export const TOWN: readonly Driver[] = [
     dice: '#2B5FB8',
     quote: 'Cabin crew, prepare for departure.',
     accept: ['Welcome aboard. Your nearest exit may be behind you.', 'Boarding now. We’re just waiting for some paperwork, and a wheel.'],
-    reject: ['Unable. That’s a seat on the wing.', 'We’re going to have to circle on that one.'],
-    leave: 'Captain Altitude has pushed back from the stand.',
+    reject: ['Negative. That’s the price of a seat on the wing.', 'We’re going to have to circle on that one.'],
+    leave: 'Captain Altitude has left the gate.',
     idle: [
       'On your left, a shoe shop. On your right, another shoe shop.',
       'We’ll be cruising at a height of about two feet.',
-      'Thirty years up there. Nobody ever cut me up.',
+      'Thirty years up there. Nobody ever pulled out in front of me.',
     ],
     says: {
       default: 'We’re experiencing some minor road turbulence.',
@@ -644,7 +644,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Still circling',
     cancelNews: 'Taxi waits for permission to land',
     farewell: 'I miss the sky. There are fewer speed bumps.',
-    review: { good: 'Stowed their bag. Watched the safety talk.', bad: 'Unclipped before the light went off.' },
+    review: { good: 'Stowed their bag. Watched the safety talk.', bad: 'Undid their belt before the light went off.' },
   },
   {
     // It isn't a car so much as a bed with a meter. He's dreaming the driving, and nobody should try it.
@@ -712,7 +712,7 @@ export const TOWN: readonly Driver[] = [
     says: {
       default: 'And what should they have done? Take your time.',
       police: 'At last. A colleague.',
-      traffic: 'Leave a two-second gap. That’s one second. That’s a hat.',
+      traffic: 'Leave a two-second gap. That gap’s the size of a hat.',
       mechanical: 'I checked it this morning. And at lunch. And just now.',
       conflict: 'He didn’t indicate before shouting.',
     },
@@ -742,6 +742,7 @@ export const TOWN: readonly Driver[] = [
     cancels: 0.09,
     car: '#C65B7C',
     dice: '#F7E1C6',
+    byHand: true,
     quote: 'The road is long, the meter is cruel.',
     accept: ['Yes! O, yes! Thrice yes! Mind the door.', 'Enter, muse. Your shoelace is undone. I’ll use that.'],
     reject: ['You offer coins. I asked for rain.', 'No. It doesn’t even scan.'],

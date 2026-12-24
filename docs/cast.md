@@ -58,7 +58,7 @@ them enough. `gossip.ts` is what the drivers think of each other, and `chat.ts` 
 | Tiny and Big Teddy | Tiny cries. Teddy's got a blanket |
 | Dr Voss and Mr Mortimer | She's in a hurry, and he's never been in one |
 | Don Meteretti and Mr Vesper | Lovely manners, both of them. Don Meteretti would like you to notice something, and Mr Vesper would rather you didn't |
-| Grit and Old Man Flashstep | Neither of them says much. Only one of them's enjoying himself |
+| Ruts and Old Man Flashstep | Neither of them says much. Only one of them's enjoying himself |
 | Xandria, Maximus and Lady Overdrive | Xandria's attacking it, Maximus is marching past it, and Lady Overdrive would like a report |
 | Singh and Pablo | Singh thinks that it's a lesson. Pablo thinks that it's about him |
 | Xandria and Sir Pouncealot | Either of them would fight a roundabout. He'd introduce himself first, and thank it after |
@@ -116,7 +116,7 @@ than starting a new one.
 | The cauldron | Hester had left it to soak. Barry says that it was lovely soup | Both of them |
 | The jars | Hester and Dr Voss swap them. One of them writes down what's inside, and the other one gives it a name | Both of them |
 | The cloak | Sir Pouncealot puts one over a puddle whenever Doris goes by. She's got six | Doris |
-| Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Dollop ate Sunday | Stavros, Ms Tanaka, Grit, Dollop |
+| Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Ruts's been in shorter sieges, and Dollop ate Sunday | Stavros, Ms Tanaka, Ruts, Dollop |
 | The loaf | Momentum Bird wouldn't stop and eat, so Stavros threw her one. She caught it | Both of them |
 | The race | The Smudge beat Zip by nothing, and says she had time to learn the cello. Momentum Bird beat everybody, and hadn't heard it was on | Zip, The Smudge, Momentum Bird, Roland Rocket |
 | Sideways | Kenji beat Roland Rocket by a door, with the back of his car | Both of them |
@@ -125,9 +125,9 @@ than starting a new one.
 | The nice car | Don Meteretti told Uncle Cardboard it'd be a shame if it rained | Both of them |
 | The jump start | Voltage gave Uncle Cardboard's car one. It's smaller now | Both of them |
 | Never having met | Doris and Don Meteretti. They've both said so | Both of them |
-| The hour of shouting | Barry Burst's, at Grit. Grit asked if he'd finished | Both of them |
-| The bun | Dollop gave Grit one, and it was hard for Dollop. He saw its face | Both of them |
-| The horse | Big Teddy asks Grit how it is. Nobody else does | Both of them |
+| The hour of shouting | Barry Burst's, at Ruts. Ruts asked if he'd finished | Both of them |
+| The bun | Dollop gave Ruts one, and it was hard for Dollop. He saw its face | Both of them |
+| The horse | Big Teddy asks Ruts how it is. Nobody else does | Both of them |
 | The mittens | Big Teddy's knitted Mr Vesper some. He wears them | Both of them |
 | The waving | Big Teddy waves till you've gone, so Alex went past him three times | Both of them |
 | The traffic lights | Big Teddy tucked Mr Snooze in at some | Both of them |
@@ -1080,7 +1080,7 @@ the next one.
 
 ## Wonders
 
-### Grit
+### Ruts
 
 *BoJack Horseman.* He's survived the end of everything, and now there's parking.
 
@@ -1098,6 +1098,7 @@ the next one.
 - **Secret:** where the horse went.
 - **Music:** one low note that never lets go, whatever comes and goes on top of it. He was told to hold it.
 - **Not settled:** who told him to, and what was on the other side. Don't let a joke decide.
+- **Used to be:** Grit, until 24 December 2026. Costa's brother asked for another name, and the id's stayed the same.
 
 ### Barry Burst
 
@@ -1223,7 +1224,7 @@ They're meant to be as different as the drivers are, and not all of them are tun
 | Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep |
 | One small thing, again and again | Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick |
 | Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot |
-| In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit |
+| In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Ruts |
 | Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie |

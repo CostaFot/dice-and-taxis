@@ -88,7 +88,7 @@ const list: readonly Appointment[] = [
     at: [790, 470],
     blurb: 'Your great-aunt has left you “whatever they can carry”.',
     onTime: 'You carried a lamp, a clock and a cousin.',
-    late: 'There’s a cousin with a wheelbarrow. There’s nothing left but the cat.',
+    late: 'A cousin got there first, with a wheelbarrow. There’s nothing left but the cat.',
     press: { section: 'Deaths', onTime: 'Cousin carried from will reading', late: 'Cat left to late relative', shows: 'The cat' },
   },
   {

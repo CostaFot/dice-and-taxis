@@ -124,7 +124,7 @@ const list: Perk[] = [
     titles: [
       { name: 'Bystander', blurb: 'Adds 1 to rolls about what’s going on in the city. You were only passing.', when: { event: 1 } },
       { name: 'Witness', blurb: 'Adds 2 to rolls about what’s going on in the city. You were only passing, twice.', when: { event: 2 } },
-      { name: 'Suspect', blurb: 'Adds 3 to rolls about what’s going on in the city. You were there before it was.', when: { event: 3 } },
+      { name: 'Suspect', blurb: 'Adds 3 to rolls about what’s going on in the city. You were there before it started.', when: { event: 3 } },
     ],
   },
   {

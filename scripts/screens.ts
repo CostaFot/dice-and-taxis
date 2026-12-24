@@ -3,7 +3,7 @@ import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { CHAT } from '../src/content/chat.ts';
 import { OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
-import { DRIVERS } from '../src/content/drivers.ts';
+import { driver, DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
@@ -21,6 +21,7 @@ import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
 import { SOMEBODY } from '../src/game/you.ts';
+import { isDialogue } from '../src/ui/format.ts';
 import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
@@ -224,8 +225,10 @@ async function dossiers(page: Page): Promise<void> {
           await page.ask(`document.querySelector('.dossier-face').click()`);
         }
         await page.ask(`document.querySelector('.dossier-shut').click()`);
-        await sleep(20);
-        if (await page.ask<boolean>(`document.querySelector('.dossier') !== null`)) throw new Error(`Can’t shut ${d.name}’s dossier`);
+        // It takes a moment when the machine's busy.
+        const open = () => page.ask<boolean>(`document.querySelector('.dossier') !== null`);
+        for (let waited = 0; waited < 50 && (await open()); waited++) await sleep(20);
+        if (await open()) throw new Error(`Can’t shut ${d.name}’s dossier`);
       }
     }
   }
@@ -855,12 +858,10 @@ async function inBubble(page: Page, run: Run, bubble: string, lines: readonly st
   for (const [width, height] of PHONES) {
     await page.size(width, height);
     await open(page, run);
-    const tooLong = await page.ask<string[]>(`document.fonts.ready.then(() => {
+    const tooLong = await page.ask<string[]>(`Promise.all([document.fonts.ready, document.fonts.load('550 17px "Shantell Sans Variable"')]).then(() => {
       const bubble = document.querySelector(${JSON.stringify(bubble)});
-      const says = document.createElement('span');
-      bubble.replaceChildren(says);
       return ${JSON.stringify(lines)}.filter((line) => {
-        says.innerHTML = line;
+        bubble.innerHTML = line;
         return bubble.offsetHeight > parseFloat(getComputedStyle(bubble).minHeight) || bubble.scrollWidth > bubble.clientWidth;
       });
     })`);
@@ -868,18 +869,22 @@ async function inBubble(page: Page, run: Run, bubble: string, lines: readonly st
   }
 }
 
+/** What somebody says, the way `Words` has it. The quote marks take up room as well, and so does handwriting. */
+const spoken = (by: DriverId, says: string, line = says): string =>
+  driver(by).byHand ? `<span class="by-hand">${line}</span>` : isDialogue(says) ? `<span>${line}</span>` : `<q>${line}</q>`;
+
 /** Everything they say about each other. */
 async function gossip(page: Page): Promise<void> {
   const [first] = GOSSIP as readonly [Gossip];
   const run = riding(first.speaker);
   Object.assign(run.ride as Ride, { says: plain(first), gossip: first.id });
-  const lines = GOSSIP.map(({ segments }) => segments.map((each) => (each.type === 'text' ? each.text : `<b class="mention">${nameIn(each)}</b>`)).join(''));
+  const lines = GOSSIP.map((line) => spoken(line.speaker, plain(line), line.segments.map((each) => (each.type === 'text' ? each.text : `<b class="mention">${nameIn(each)}</b>`)).join('')));
   await inBubble(page, run, '.driving .speech:has(.mention)', lines);
 }
 
 /** And everything they say to the player. */
 async function chat(page: Page): Promise<void> {
-  await inBubble(page, riding('doris'), '.driving .speech', CHAT.map(({ says }) => says));
+  await inBubble(page, riding('doris'), '.driving .speech', CHAT.map(({ speaker, says }) => spoken(speaker, says)));
 }
 
 /**

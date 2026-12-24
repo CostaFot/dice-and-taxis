@@ -615,7 +615,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The horse',
-        text: 'The horse has got a field now, with a view. Grit drives out there on Sundays, and parks where he won’t be seen.',
+        text: 'The horse has got a field now, with a view. Ruts drives out there on Sundays, and parks where he won’t be seen.',
         says: 'He looks well. Somebody’s plaited him.',
       },
     ],

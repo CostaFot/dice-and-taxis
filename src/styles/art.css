@@ -362,11 +362,12 @@
   }
 }
 
-/* The ones on the sign, when somebody taps one. It hops up its string and knocks the other one away. */
+/* When somebody taps one that's only hanging there. It hops up its string and knocks the others away. */
 .die-hit {
   fill: none;
   pointer-events: all;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .die-tapped {
@@ -376,10 +377,10 @@
 
 .die-nudged {
   --far: -13deg;
-  animation: die-swing 1s 0.07s ease-out;
+  animation: die-swing 1s calc(var(--away) * 0.07s) ease-out;
 }
 
-/* They hang from the top of their strings, one either side. */
+/* They hang from the top of their strings. */
 :is(.die-tapped, .die-nudged) {
   transform-box: view-box;
   transform-origin: 0 0;

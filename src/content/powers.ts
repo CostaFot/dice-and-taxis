@@ -12,7 +12,7 @@ import type { DriverId, Form, FormId, Move, MoveId, Owing, Power } from '../game
  */
 
 const forms: Form[] = [
-  // Grit. Every stop makes it worse.
+  // Ruts. Every stop makes it worse.
   { id: 'calm', trait: 'berserker', name: 'Calm', does: 'For now.' },
   { id: 'irritated', trait: 'berserker', name: 'Irritated', does: 'Adds 1 to every roll.', when: { always: 1 } },
   {
@@ -23,7 +23,7 @@ const forms: Form[] = [
     when: { always: 3 },
     tips: { good: -10, label: 'Collateral damage' },
     redLight: true,
-    report: { still: 'Grit lost his temper on the way, and he hasn’t got it back.', was: 'Grit was still livid the last time you saw him.' },
+    report: { still: 'Ruts lost his temper on the way, and he hasn’t got it back.', was: 'Ruts was still livid the last time you saw him.' },
   },
   {
     id: 'roadRage',
@@ -33,7 +33,7 @@ const forms: Form[] = [
     when: { always: 6 },
     tips: { good: -20, label: 'Collateral damage' },
     shakes: true,
-    report: { still: 'You’ve arrived, and Grit is still furious.', was: 'Grit was furious when you parted. You could hear him from the next street.' },
+    report: { still: 'You’ve arrived, and Ruts is still furious.', was: 'Ruts was furious when you parted. You could hear him from the next street.' },
   },
 
   // Barry Burst. Runs on success and pasties.
@@ -222,7 +222,7 @@ const moves: Move[] = [
     limit: 1,
     bill: { money: 10, label: 'Hexa’s small print' },
     boost: { rolls: 1, effects: { when: { always: 3 } } },
-    meter: -3,
+    meter: -2,
   },
   {
     id: 'nineLives',
@@ -234,9 +234,9 @@ const moves: Move[] = [
     limit: 1,
     minutes: 2,
     boost: { rolls: 1, effects: { softens: true } },
-    meter: -3,
+    meter: -2,
   },
-  { id: 'earRub', trait: 'cuteDistraction', label: 'Rub its ears', does: '', says: 'Left a bit. I have watched stars die. Left a bit more.', at: ANY_TIME, from: 2, meter: -3, minutes: 1 },
+  { id: 'earRub', trait: 'cuteDistraction', label: 'Rub its ears', does: '', says: 'Left a bit. I have watched stars die. Left a bit more.', at: ANY_TIME, from: 2, meter: -2, minutes: 1 },
   {
     id: 'tinyRewind',
     trait: 'temptingOffer',
@@ -247,7 +247,7 @@ const moves: Move[] = [
     limit: 1,
     bill: { money: 20, label: 'Hexa’s small print' },
     again: true,
-    meter: -3,
+    meter: -2,
   },
 
   /* Gearshift */
@@ -430,8 +430,8 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
     meter: {
       id: 'sulk',
       name: 'Sulk',
-      most: 3,
-      start: 0,
+      most: 2,
+      start: 1,
       better: 'down',
       adds: { stop: 1 },
       forms: [

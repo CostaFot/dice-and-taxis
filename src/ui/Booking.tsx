@@ -17,7 +17,7 @@ import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { Pursuit, UnusualBadge } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
-import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine } from './parts.tsx';
+import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Words } from './parts.tsx';
 import { DebtBadges } from './Power.tsx';
 import { game } from './store.ts';
 import { Traits } from './Traits.tsx';
@@ -64,12 +64,18 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
           </span>
         </span>
         {offer.says ? (
-          <span className="row-line row-line-says">{offer.says}</span>
+          <span className="row-line row-line-says">
+            <Words by={d.id} says={offer.says} />
+          </span>
         ) : (
           <>
             <Traits run={run} driver={d} known={known} />
             {/* Once you know them you've heard it, and there's more to show. */}
-            {!known && <span className="row-line">{d.quote}</span>}
+            {!known && (
+              <span className="row-line">
+                <Words by={d.id} says={d.quote} />
+              </span>
+            )}
           </>
         )}
       </span>

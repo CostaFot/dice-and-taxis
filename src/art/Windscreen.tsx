@@ -331,6 +331,7 @@ export function Windscreen({
   seen,
   rolling,
   you,
+  onKnock,
 }: {
   scene: SceneId;
   city: CityId;
@@ -346,6 +347,8 @@ export function Windscreen({
   seen?: readonly number[];
   rolling: boolean;
   you?: You;
+  /** When somebody taps the dice. They can't be tapped without it. */
+  onKnock?: () => void;
 }) {
   const d = driver(id);
   const faces = roll?.dice ?? seen ?? (d.traits.some((trait) => TRAITS[trait].bestOfThree) ? LOOSE : LOOSE.slice(0, 2));
@@ -359,7 +362,7 @@ export function Windscreen({
       <Dashboard color={d.car} meter={meter} />
       {SCENES[scene].inside?.({ light })}
       <Mirror id={id} mood={mood} forms={forms} />
-      <HangingDice x={262} y={90} color={d.dice} faces={faces} kept={roll?.kept} rolling={rolling} />
+      <HangingDice x={262} y={90} color={d.dice} faces={faces} kept={roll?.kept} rolling={rolling} onKnock={onKnock} />
     </svg>
   );
 }

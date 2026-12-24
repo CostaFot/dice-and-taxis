@@ -1,12 +1,14 @@
-import type { CSSProperties } from 'react';
+import { type CSSProperties, useLayoutEffect } from 'react';
 import { INK } from '../art/kit.tsx';
 import { Face } from '../art/portraits.tsx';
 import type { DriverId, FormId } from '../game/types.ts';
 import { RED_LIGHT } from '../sound/cues.ts';
+import { turnRed } from './lights.ts';
 
 /**
  * What the whole city sees when somebody loses their temper: an eclipse, until you look twice. It's one layer that
- * fades in over the streets and out again, and the way there, the signs and the cars are all on top of it.
+ * fades in over the streets and out again, and the way there, the signs and the cars are all on top of it. The taxi and
+ * the clock wait until it's gone.
  */
 
 interface Shape {
@@ -51,6 +53,8 @@ function Lamp({ y, r, color, glow }: { y: number; r: number; color: string; glow
 }
 
 export function RedLight({ shape }: { shape: Shape }) {
+  // Before the next frame, or the taxi gets a bit further first.
+  useLayoutEffect(() => turnRed(), []);
   const { x, y, r } = lampIn(shape);
   const side = r * 1.22;
   const apart = r * 2.3;
