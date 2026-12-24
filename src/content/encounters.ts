@@ -1,5 +1,6 @@
 import type { Encounter } from '../game/types.ts';
 import { SIGNATURES } from './cast/signatures.ts';
+import { ELDRITCH_ENCOUNTERS } from './eldritch/encounters.ts';
 import { FANTASY_ENCOUNTERS } from './fantasy/encounters.ts';
 import { FUTURE_ENCOUNTERS } from './future/encounters.ts';
 import { INSPECTIONS } from './inspector.ts';
@@ -49,6 +50,7 @@ const list: readonly Encounter[] = [
         scene: 'lantern',
         setup: 'A blue lantern in the mirror. Somebody’s saying “nee-naw”. An officer walks over, enjoying it.',
       },
+      { when: 'eldritch', setup: 'A blue light comes up out of a drain. An officer comes up after it, slowly, enjoying it.' },
     ],
     specials: [
       {
@@ -138,6 +140,7 @@ const list: readonly Encounter[] = [
     variants: [
       { when: 'aliens', setup: 'The sign says they started in 1987. There’s one man and one cone. They’re both hovering.' },
       { when: 'fantasy', setup: 'The sign says they started in 1342 and will finish “soon”. There’s one man and one cone.' },
+      { when: 'eldritch', setup: 'The sign says they started tomorrow and will finish “again”. There’s one man and one cone.' },
     ],
     specials: [
       {
@@ -348,6 +351,14 @@ const list: readonly Encounter[] = [
         setup: '{driver} knows a quicker way. The map doesn’t show it. The map shows a field, and says “Here be dragons”.',
         outcomes: { disaster: { text: 'It’s only one dragon. It’s asleep on the gate. You came in by the gate.', news: 'Dragon asleep on gate', minutes: 10 } },
       },
+      {
+        when: 'eldritch',
+        setup: '{driver} knows a quicker way. The map doesn’t show it. The map’s folded its arms.',
+        outcomes: {
+          disaster: { text: 'It’s so quick that you’re there yesterday. You’ve got to wait for today to turn up.', news: 'Taxi arrives yesterday, has to wait', minutes: 10 },
+          fine: { text: 'It’s exactly as long as the normal way, but on the inside.', news: 'Shortcut same length, on inside' },
+        },
+      },
     ],
     specials: [
       {
@@ -436,6 +447,10 @@ const list: readonly Encounter[] = [
           fine: { text: 'He pays his half. He holds each coin up next to his face, so that you can check.', news: 'King matches coins, pays half', refund: 0.5 },
           brilliant: { text: 'He pays for the whole thing, and makes you a duke. There’s one already. You’ll have to share.', news: 'Passenger made duke, has to share', refund: 1 },
         },
+      },
+      {
+        when: 'eldritch',
+        setup: 'At the lights a man opens your door, sits down next to you and says “Station, please.” He’s come up from the station. It’s where it always was.',
       },
     ],
     specials: [
@@ -1637,7 +1652,7 @@ const list: readonly Encounter[] = [
   ...SIGNATURES,
 ];
 
-export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS, ...FANTASY_ENCOUNTERS, ...INSPECTIONS];
+export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS, ...FANTASY_ENCOUNTERS, ...ELDRITCH_ENCOUNTERS, ...INSPECTIONS];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));
 

@@ -16,7 +16,7 @@ const MAGIC: readonly Paint[] = ['pink', 'teal', 'cab', 'violet'];
 const FROGS: readonly Paint[] = ['lime', 'go', 'lime'];
 
 /** Who's standing about on these streets, and how far from the middle. */
-const people = (scene: Scene, spots: readonly { x: number; y: number; own: number }[], look: BitId, tints: readonly Paint[], size: number, pose: (own: number, i: number) => Omit<Standing, 'at' | 'paint' | 'size'> = () => ({})): Standing[] => {
+export const people = (scene: Scene, spots: readonly { x: number; y: number; own: number }[], look: BitId, tints: readonly Paint[], size: number, pose: (own: number, i: number) => Omit<Standing, 'at' | 'paint' | 'size'> = () => ({})): Standing[] => {
   const share = 0.4 + 0.6 * thin(scene);
   return spots.flatMap(({ x, y, own }, i) => {
     const here = among(own, share);
@@ -305,7 +305,7 @@ function off({ x, y }: Point, from: Point, to: Point): number {
 }
 
 /** The best roofs round here: off the road, out of the river, and not somebody important's. Either side of the sign, so you can see who it's about. */
-function roofs(city: City, { x, y }: Point): Point[] {
+export function roofs(city: City, { x, y }: Point): Point[] {
   const river = city.river.slice(1).map((to, i) => [city.river[i] as Point, to] as const);
   const all = Array.from({ length: 72 }, (_, i) => {
     const [round, far] = [(i / 24) * Math.PI * 2, 48 + Math.floor(i / 24) * 14];

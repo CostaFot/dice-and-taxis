@@ -14,8 +14,8 @@ export interface Incarnation {
   /** What he comes in, and both of them on their way somewhere. */
   vehicle: string;
   scene: SceneId;
-  /** The upgrade that's from this city. */
-  perk: PerkId;
+  /** The upgrade that's from this city. There are three of them, and Eldritch City hasn't got one. */
+  perk?: PerkId;
   /** For the home screen, once they've met. */
   blurb: string;
   quote: string;
@@ -71,7 +71,19 @@ export const INSPECTOR = {
       behind: 'There’s a dragon behind you. It’s wearing its number plates.',
       away: { text: 'He’s landed to move some ducks along. {driver} hasn’t stopped. You’ve lost him.', news: 'Dragon moves ducks along' },
     },
-  } satisfies Record<CityId, Incarnation>,
+    eldritch: {
+      vehicle: 'The Compliance Bell',
+      scene: 'inspectorSuit',
+      blurb: 'A diving bell on wheels, from the Abyssal Compliance Division. He’s inspected the bottom of the sea. It hadn’t got a permit.',
+      quote: 'I’ve been to the bottom of this. It’s damp.',
+      notice: {
+        first: 'There’s a notice in your bath. An inspector will be following you on this journey. It’s about a permit. The notice is waterproof.',
+        again: 'There’s another notice in your bath. It’s the inspector you’ve met. He’s made a note of how warm the water was.',
+      },
+      behind: 'There’s a diving bell behind you. It’s using its foghorn, but quietly.',
+      away: { text: 'He’s stopped to ask a puddle how deep it is. {driver} hasn’t. You’ve lost him.', news: 'Puddle asked how deep it is' },
+    },
+  } as Record<CityId, Incarnation>,
 } as const;
 
 /** What he says when it isn't the first time, wherever that was. It takes the place of the setup. */
@@ -79,6 +91,7 @@ export const AGAIN: Record<CityId, string> = {
   normal: '“Further to our last,” says the man in the filing cabinet. It’s still the permit.',
   future: 'The office sits down in front of you. “Welcome back.” You’ve got the same number.',
   fantasy: 'The dragon’s back, with your file. It’s got a ribbon on it now. “Where were we?”',
+  eldritch: 'A foghorn says your name, and gets it right. “Thank you for holding,” says the diving bell. You weren’t.',
 };
 
 const MISTAKE = 'His mistake';
@@ -161,6 +174,32 @@ export const INSPECTIONS: readonly Encounter[] = [
           brilliant: {
             text: 'You ask where the office is going. He looks at the plans. He’s parked in it. You’re seen at once, with costs, and the dragon clears the road.',
             news: 'Dragon parked in permit office',
+            minutes: -5,
+            money: 75,
+            label: MISTAKE,
+          },
+        },
+      },
+      {
+        when: 'eldritch',
+        scene: INSPECTOR.cities.eldritch.scene,
+        setup: 'A diving bell pulls you over. Your permit’s run out. It ran out in a place that nobody’s found yet.',
+        outcomes: {
+          disaster: { text: 'The taxi has to be looked at under pressure. He lowers it. He lowers it a bit more. He asks if you can feel it yet.', news: 'Taxi looked at under pressure', minutes: 16 },
+          rough: {
+            text: 'The form’s so waterproof that the ink runs off it. He tries all of his pens in order, and then in the other order.',
+            news: 'Ink runs off waterproof form',
+            minutes: 14,
+          },
+          fine: {
+            text: 'You ask who turned you down. It’s somebody older than paper, and he can’t read the signature. He’s got to pay you until he can.',
+            news: 'Signature on permit older than paper',
+            money: 50,
+            label: MISTAKE,
+          },
+          brilliant: {
+            text: 'If nobody’s found the place, nobody’s looked there. He looks. It’s your permit. You get costs, and a foghorn to clear the road.',
+            news: 'Permit found where nobody had looked',
             minutes: -5,
             money: 75,
             label: MISTAKE,

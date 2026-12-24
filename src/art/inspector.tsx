@@ -50,6 +50,16 @@ const HATS: Record<CityId, ReactNode> = {
       <path d="M-31-50h62v7h-62z" fill={BRASS} strokeWidth={2.4} />
     </>
   ),
+  // It's for keeping the water off his hat.
+  eldritch: (
+    <>
+      <path d="M-18-54c-1-18 37-18 36 0z" fill="#22355C" />
+      <path d="M-24-55q24 8 48 0l3 6q-27 9-54 0z" fill={BRASS} strokeWidth={2.4} />
+      <path d="M0-66v-14q0-7 8-7h6" stroke={INK} strokeWidth={8} />
+      <path d="M0-66v-14q0-7 8-7h6" stroke={BRASS} strokeWidth={3.6} />
+      <path d="M14-93l12-3v18l-12-3z" fill={OXBLOOD} strokeWidth={2.2} />
+    </>
+  ),
 };
 
 const COATS: Record<CityId, ReactNode> = {
@@ -70,6 +80,13 @@ const COATS: Record<CityId, ReactNode> = {
     <>
       <path d="M-44 44c-3-30 6-42 28-42h32c22 0 31 12 28 42z" fill="#5B3A8C" />
       <path d="M-46 18c0-12 8-17 20-17l3 14zM46 18c0-12-8-17-20-17l-3 14z" fill="#DCE4EA" strokeWidth={2.4} />
+    </>
+  ),
+  eldritch: (
+    <>
+      <path d="M-42 44c-2-32 6-42 26-42h32c20 0 28 10 26 42z" fill="#E9C23C" />
+      <path d="M-26 3l10 14 16-9 16 9 10-14" fill="#F7DC74" strokeWidth={2.4} />
+      <path d="M-34 30h12M34 30H22" stroke="#B4871A" strokeWidth={3} />
     </>
   ),
 };
@@ -253,10 +270,60 @@ const Dragon = () => (
   </>
 );
 
+/** The Compliance Bell: it's been to the bottom of the sea, and it's written it up. The water's on the inside. */
+const Bell = () => (
+  <g transform="translate(5 -6) scale(0.92)">
+    <path className="glow" d="M100 24L18 190h92z" fill="#FFE98A" opacity={0.28} />
+    <Ink width={3}>
+      <circle cx={48} cy={176} r={15} fill="#2A1A20" />
+      <circle cx={152} cy={176} r={15} fill="#2A1A20" />
+      <circle cx={48} cy={176} r={5} fill={BRASS} strokeWidth={2.2} />
+      <circle cx={152} cy={176} r={5} fill={BRASS} strokeWidth={2.2} />
+      {/* The bell. It's got a chain on it, for when he's finished. */}
+      <path d="M100 26V-20" strokeWidth={9} />
+      <path d="M100 26V-20" stroke="var(--steel)" strokeWidth={4} strokeDasharray="7 5" strokeLinecap="butt" />
+      <path d="M24 170c4-26 8-40 8-72 0-46 28-72 68-72s68 26 68 72c0 32 4 46 8 72z" fill={BRASS} />
+      <path d="M44 154c2-20 4-34 4-54 0-34 14-54 36-60" stroke="#FFDF8C" strokeWidth={5} />
+      <path d="M84 26q0-12 16-12t16 12z" fill={SHADE} />
+      <path d="M36 72h12M152 72h12M30 128h10M160 128h10" stroke={SHADE} strokeWidth={6} />
+      <circle cx={100} cy={92} r={52} fill={SHADE} />
+      <circle cx={100} cy={92} r={43} fill="#CFF2EA" />
+    </Ink>
+    <clipPath id="porthole">
+      <circle cx={100} cy={92} r={41.5} />
+    </clipPath>
+    <g clipPath="url(#porthole)">
+      <Yesterday city="eldritch" x={98} y={116} s={0.68} />
+      {/* It's up to his collar. He's had it approved. */}
+      <path d="M50 122q12-7 25 0t25 0 25 0 25 0v24H50z" fill="#2C8C9C" fillOpacity={0.8} stroke={INK} strokeWidth={2.4} />
+    </g>
+    <Ink width={3}>
+      <circle cx={100} cy={92} r={42} />
+      <path d="M100 38v5M100 141v5M46 92h5M149 92h5" strokeWidth={7} />
+      <path d="M16 170h168v12H16z" fill={SHADE} />
+      <path d="M72 150h56v18H72z" fill="#FFF" strokeWidth={2.4} />
+    </Ink>
+    <Words x={100} y={159.5} size={13} lines={['DB 20 M']} />
+    <Badge x={150} y={152} s={0.85} />
+    {/* The foghorn. Quietly. */}
+    <Limb d="M34 104q-14-4-14-22" color={SHADE} width={7} />
+    <Ink width={2.8}>
+      <path d="M12 84l16-2 8-26q-18-10-34 0z" fill={OXBLOOD} />
+      <path d="M2 56q17-10 34 0" strokeWidth={4} />
+    </Ink>
+    <path className="ring" d="M8 42q11-6 22 0M12 32q7-4 14 0" fill="none" stroke="#FFF" strokeWidth={3} strokeLinecap="round" />
+    <Limb d="M166 112q24 2 24-24" color="#E9C23C" width={9} />
+    <Form x={184} y={66} s={1.15} turn={8} no />
+    <circle cx={189} cy={84} r={5} fill={BRASS} stroke={INK} strokeWidth={2.4} />
+    <path d="M36 184q-6 8-14 6M164 184q8 9 18 5M100 184q2 8 10 9" fill="none" stroke="#7FCBE0" strokeWidth={4} strokeLinecap="round" />
+  </g>
+);
+
 export const INSPECTOR_SCENES = {
   inspectorCabinet: { outside: Cabinet },
   inspectorOffice: { outside: Office },
   inspectorDragon: { outside: Dragon },
+  inspectorSuit: { outside: Bell },
 } satisfies Record<string, SceneArt>;
 
 /** The same from above, pointing right, for behind the taxi on the map. Each is about 32 long. */
@@ -289,6 +356,17 @@ const FROM_ABOVE: Record<CityId, ReactNode> = {
       <path d="M10-5l9 1.5q3 3.5 0 7L10 5z" fill={SHADE} />
       <circle cx={-3} cy={0} r={4.5} fill="#DCE4EA" strokeWidth={1.6} />
       <path d="M-3 0h-6" stroke={OXBLOOD} strokeWidth={3} />
+    </>
+  ),
+  eldritch: (
+    <>
+      <path d="M-9-12h9M-9 12h9M7-10h6M7 10h6" strokeWidth={4.5} />
+      <circle cx={0} cy={0} r={12.5} fill={SHADE} />
+      <circle cx={0} cy={0} r={9} fill={BRASS} strokeWidth={1.6} />
+      <path d="M12-5h6v10h-6z" fill="#CFF2EA" />
+      <circle cx={0} cy={0} r={3} fill={SHADE} strokeWidth={1.4} />
+      <path d="M-12 0h-6" strokeWidth={5} />
+      <path d="M-12 0h-6" stroke={OXBLOOD} strokeWidth={2.4} />
     </>
   ),
 };

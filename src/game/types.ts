@@ -155,7 +155,20 @@ export type ConditionId =
   | 'trollStrike'
   | 'broomJam'
   | 'deadQuestions'
-  | 'broomInspection';
+  | 'broomInspection'
+  | 'visitingFog'
+  | 'secondMoon'
+  | 'risingRain'
+  | 'starsRight'
+  | 'greenSun'
+  | 'highTide'
+  | 'refolded'
+  | 'returnsDay'
+  | 'longThing'
+  | 'regatta'
+  | 'bookCollection'
+  | 'roofCount'
+  | 'wrongDoors';
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'legendary';
 
@@ -269,6 +282,8 @@ export type DriverId =
   | 'nyx'
   | 'hester'
   | 'pouncealot'
+  | 'evelyn'
+  | 'shoggoth'
   | 'cardboard'
   | 'vito'
   | 'stavros'
@@ -453,7 +468,11 @@ export type TraitId =
   | 'commandPresence'
   | 'snackPower'
   | 'bottomlessAppetite'
-  | 'unexplainedPotential';
+  | 'unexplainedPotential'
+  | 'tidal'
+  | 'theOtherOne'
+  | 'literal'
+  | 'bigHug';
 
 /** What can be true when the dice go, for anyone who drives differently because of it. */
 /** `happening` is anything going on around the car, `event` is when that's what they've run into, and `chased` is when it's the inspector. */
@@ -579,7 +598,10 @@ export type FormId =
   | 'analysis'
   | 'fed'
   | 'peckish'
-  | 'starving';
+  | 'starving'
+  | 'lowWater'
+  | 'halfTide'
+  | 'highWater';
 
 export interface Form extends Effects {
   id: FormId;
@@ -630,7 +652,9 @@ export type MoveId =
   | 'defence'
   | 'analysis'
   | 'bun'
-  | 'cake';
+  | 'cake'
+  | 'towel'
+  | 'jugOfWater';
 
 /** Before setting off, on the road, before the dice, or once they've gone badly. */
 export type MoveTime = 'start' | 'road' | 'setup' | 'bad';
@@ -911,7 +935,31 @@ export type SceneId =
   | 'crossing'
   | 'inspectorCabinet'
   | 'inspectorOffice'
-  | 'inspectorDragon';
+  | 'inspectorDragon'
+  | 'inspectorSuit'
+  | 'fogGuest'
+  | 'twoMoons'
+  | 'rainUp'
+  | 'starRobes'
+  | 'greenBeach'
+  | 'tideGuest'
+  | 'streetFold'
+  | 'armchair'
+  | 'longThing'
+  | 'wardrobeRace'
+  | 'librarians'
+  | 'streetDoor'
+  | 'roofCount'
+  | 'greenDuck'
+  | 'nothingToSee'
+  | 'lowTidePlumber'
+  | 'noSuchForm'
+  | 'swapTray'
+  | 'inlandShip'
+  | 'curtainPerson'
+  | 'endlessStairs'
+  | 'changeForm'
+  | 'noStopping';
 
 /** The same encounter, told differently because of what's going on in the city, or which city it is. */
 export interface Variant {

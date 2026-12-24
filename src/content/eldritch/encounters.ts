@@ -92,7 +92,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'literal',
         good: true,
-        outcome: { text: 'You said that somebody should put a foot down. Mr. Gloopkins is the floor now. He says it’s lovely down there.', news: 'Taxi driver now floor of taxi', minutes: -4 },
+        outcome: { text: 'You said that somebody should put a foot down. Mr Gloopkins is the floor now. He says it’s lovely down there.', news: 'Taxi driver now floor of taxi', minutes: -4 },
       },
       {
         trait: 'efficiency',
@@ -250,7 +250,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'There’s an armchair in the road, with a receipt. It wants its money back. It’s decided that it was you.',
     choices: [
       { label: 'Ask what was wrong' },
-      { label: 'Give it a refund', cost: 10, certain: { text: 'It counts it. It sits down again, but over to one side. It’s much happier.', news: 'Armchair gets refund, moves over', minutes: 2 } },
+      { label: 'Give it a refund', cost: 10, costLabel: 'A refund', certain: { text: 'It counts it. It sits down again, but over to one side. It’s much happier.', news: 'Armchair gets refund, moves over', minutes: 2 } },
     ],
     outcomes: {
       disaster: { text: 'It’s made a list. It starts with the man who sat in it, and it’s got his whole family.', news: 'Armchair complains about family', minutes: 10 },
@@ -299,7 +299,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'literal',
         good: true,
-        outcome: { text: 'Mr. Gloopkins gives it a hug. He can’t reach all the way round. It’s never had one before. It carries him home.', news: 'Something long has first hug', minutes: -5 },
+        outcome: { text: 'Mr Gloopkins gives it a hug. He can’t reach all the way round. It’s never had one before. It carries him home.', news: 'Something long has first hug', minutes: -5 },
       },
       {
         trait: 'impatient',
@@ -351,7 +351,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'Two librarians have stopped the car. They’re whispering. You’ve got a book out, they say. It was due back before you were born.',
     choices: [
       { label: 'Say you’ve nearly finished it' },
-      { label: 'Pay the fine', cost: 15, certain: { text: 'They stamp your hand, and wave you on. You’re due back in three weeks.', news: 'Passenger due back in three weeks', minutes: 1 } },
+      { label: 'Pay the fine', cost: 15, costLabel: 'Library fine', certain: { text: 'They stamp your hand, and wave you on. You’re due back in three weeks.', news: 'Passenger due back in three weeks', minutes: 1 } },
     ],
     outcomes: {
       disaster: { text: 'They’d love to know what you thought of the ending. They’ve brought a chair each.', news: 'Librarians ask about ending', minutes: 10 },
@@ -732,9 +732,9 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     tags: ['traffic', 'route'],
     saysAs: [],
     scene: 'noStopping',
-    press: { section: 'Travel', shows: 'Mr. Gloopkins, going past' },
+    press: { section: 'Travel', shows: 'Mr Gloopkins, going past' },
     onlyTrait: 'literal',
-    setup: 'The sign says “NO STOPPING”. Mr. Gloopkins hasn’t. You’ve been round this fountain for quite a while, and he’s being very good about it.',
+    setup: 'The sign says “NO STOPPING”. Mr Gloopkins hasn’t. You’ve been round this fountain for quite a while, and he’s being very good about it.',
     choices: [
       { label: 'Tell him that he can stop' },
       { label: 'Take the sign down', certain: { text: 'You put it in the boot. He looks so relieved. He waves to the fountain.', news: 'Sign down, driver relieved', minutes: 4 } },

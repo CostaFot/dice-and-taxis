@@ -323,6 +323,36 @@ export const CHAT: readonly Chat[] = [
     justThem('bath', 'I take my armour off for baths. Not all of it. One hears things.'),
   ]),
 
+  // There's two of her and one of you, so she's in the majority. She's very fair about it.
+  ...by('evelyn', [
+    toYou('seat', 'You’ve got the dry seat. I saved it for you. I saved it from me.'),
+    toYou('leaflet', 'You haven’t asked. People ask. I’ve got a leaflet.'),
+    toYou('again', 'You’ve had me before. You may not have had this one.', { when: ['again'] }),
+    picked('file', 'That was sensible. I’d have put it in your file, in pen.', { chose: 'safe' }),
+    picked('high-tide', 'That’s the sort of thing I’d do at high tide.', { chose: 'risked' }),
+    picked('other-one', 'If anybody asks, it was the other one. She won’t mind.', { chose: 'risked', went: 'bad' }),
+    picked('receipt', 'You paid? Hold the receipt over on that side. I drip.', { chose: 'paid' }),
+    onTheWay('tide', 'It’s come in early. If I still had the desk, I’d be having a word.', { needs: ['highTide'] }),
+    onTheWay('moons', 'Two moons. That’s me on overtime.', { needs: ['secondMoon'] }),
+    onTheWay('late', 'We’re late. The tide isn’t. It never is, and it’s smug about it.', { when: ['late'] }),
+    justThem('note', 'I left myself a note. It was wet. I expect that it was important.'),
+  ]),
+
+  // You're holding on to him, or he's holding on to you. He's never been sure, and it's lovely.
+  ...by('shoggoth', [
+    toYou('lap', 'You’re sitting on my lap. It’s all lap. Don’t get up.'),
+    toYou('belt', 'I’m the seat belt as well. Say if I’m too fond.'),
+    toYou('again', 'You came back! I’ve been waving since you left.', { when: ['again'] }),
+    picked('carry', 'You took a chance! Is it heavy? I’ll carry it.', { chose: 'risked' }),
+    picked('left', 'It went wrong. I saw it go. It went left.', { chose: 'risked', went: 'bad' }),
+    picked('out-of-it', 'You kept out of it. I’m keeping out of it too. It’s over there.', { chose: 'safe' }),
+    picked('leaf', 'You gave them money. I gave them a leaf. They liked yours.', { chose: 'paid' }),
+    onTheWay('boats', 'They said ‘no boats’. I’m trying very hard not to look like one.', { needs: ['regatta'] }),
+    onTheWay('long-thing', 'That’s my friend! I haven’t met it yet.', { needs: ['longThing'] }),
+    onTheWay('late', 'You’re running late, and you’re sitting down. You’re so clever.', { when: ['late'] }),
+    justThem('feet', 'Somebody told me to find my feet. I’ve got six so far.'),
+  ]),
+
   // Sold as seen, and he'd like you to have seen it.
   ...by('cardboard', [
     toYou('receipt', 'Keep your receipt. I need it for the wing mirror.'),

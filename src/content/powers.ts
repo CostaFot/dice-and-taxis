@@ -130,6 +130,17 @@ const forms: Form[] = [
     when: { always: -2 },
     stops: { money: -10, label: 'Dollop’s lunch' },
   },
+
+  // Evelyn. Neither of them's any worse than the other. It depends what's in the road.
+  { id: 'lowWater', trait: 'tidal', name: 'Low water', does: 'Adds 3 to police, conversations, crowds and errands.', mods: { police: 3, conversation: 3, crowd: 3, errand: 3 } },
+  { id: 'halfTide', trait: 'tidal', name: 'On the turn', does: 'Adds 1 to every roll. Hold on to the towel.', when: { always: 1 } },
+  {
+    id: 'highWater',
+    trait: 'tidal',
+    name: 'High water',
+    does: 'Adds 3 to animals, traffic, engines and finding the way. Takes 2 off conversations.',
+    mods: { animal: 3, traffic: 3, mechanical: 3, route: 3, conversation: -2 },
+  },
 ];
 
 const ANY_TIME = ['road', 'setup'] as const;
@@ -305,6 +316,10 @@ const moves: Move[] = [
       { says: 'Dollop lights up like a lamp. Another 4 on the next roll.', boost: { when: { always: 4 } } },
     ],
   },
+
+  /* Evelyn */
+  { id: 'towel', trait: 'tidal', label: 'Pass her the towel', does: '', says: 'Thank you. If you could look at the wall for a moment.', at: ANY_TIME, from: 2, meter: -2, minutes: 1 },
+  { id: 'jugOfWater', trait: 'tidal', label: 'Pass her the water', does: '', says: 'Oh, sea water. You shouldn’t have. Mind your bag.', at: ANY_TIME, price: 5, meter: 2 },
 ];
 
 export const FORMS = Object.fromEntries(forms.map((form) => [form.id, form])) as Record<FormId, Form>;
@@ -394,6 +409,22 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
       ],
     },
     moves: ['wish'],
+  },
+  evelyn: {
+    meter: {
+      name: 'Tide',
+      most: 4,
+      start: 1,
+      better: 'up',
+      adds: { stop: 1 },
+      forms: [
+        { from: 0, form: 'lowWater' },
+        { from: 2, form: 'halfTide' },
+        { from: 3, form: 'highWater' },
+      ],
+    },
+    moves: ['towel', 'jugOfWater'],
+    verb: 'Change the tide',
   },
   hexa: {
     meter: {
