@@ -23,11 +23,22 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.7.0',
+    version: '0.8.0',
     date: '2026-12-24',
     changes: [
       { says: 'When a driver turns into something, you see it happen. It comes after you’ve read how it went.', ticket: 'COS-584', issue: 15 },
       { says: 'They’re still like that on the results, if they still are. If they’ve changed back, the driver report mentions it.', ticket: 'COS-584', issue: 15 },
+    ],
+  },
+  {
+    version: '0.7.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Tap a badge under a driver’s name to see exactly what it does. It doesn’t book them.', ticket: 'COS-582', issue: 14 },
+      { says: 'The clock stops while you’re reading a card. Take as long as you like.', ticket: 'COS-582', issue: 14 },
+      { says: 'A driver’s gauge explains itself the first time you meet it, and then never brings it up again.', ticket: 'COS-582', issue: 14 },
+      { says: 'Clementine’s card now has a table of what one, two and three wishes cost you. It doesn’t get better.', ticket: 'COS-582', issue: 14 },
+      { says: 'Tapping outside a card closes it, and no longer presses whatever was behind it.', ticket: 'COS-582', issue: 14 },
     ],
   },
   {

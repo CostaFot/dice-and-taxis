@@ -228,6 +228,20 @@ function timeFor(run: Run): MoveTime | null {
   return encounter.stage === 'result' && !encounter.good ? 'bad' : null;
 }
 
+/** What owing somebody this many times over costs: all of it to settle, and off every roll in their cab and in anybody else's. */
+export function owedFor(owing: Owing, count: number): { count: number; pay: number; theirs: number; others: number } {
+  const others = -(owing.when?.always ?? 0) * count;
+  const reached = POWERS[owing.to]?.meter?.forms.findLast(({ from }) => count >= from);
+  const pay = Array.from({ length: count }, (_, i) => nextOwed(owing, i)).reduce((sum, amount) => sum + amount, 0);
+  return { count, pay, theirs: others - ((reached && FORMS[reached.form].when?.always) ?? 0), others };
+}
+
+/** What owing somebody does, with the numbers filled in. */
+export function owingSays(owing: Owing, count: number): string {
+  const { theirs, others } = owedFor(owing, count);
+  return owing.does.replace('{n}', `${others}`).replace('{theirs}', `${theirs}`);
+}
+
 /** What the next one of these would add to the debt. */
 const nextOwed = ({ first, more }: Owing, count: number): number => first + more * count;
 
@@ -270,7 +284,7 @@ export function movesNow(run: Run): Offered[] {
       if (amount !== 0) (welcome ? gains : costs).push({ of: 'meter', amount, name: meter.name });
     }
     const why = (move.price ?? 0) > run.money ? `You haven’t got ƒ${move.price}` : null;
-    return [{ move, gains, costs, smallPrint: move.owes && owing ? owing.does.replace('{n}', `${owed + 1}`) : null, why }];
+    return [{ move, gains, costs, smallPrint: move.owes && owing ? owingSays(owing, owed + 1) : null, why }];
   });
 }
 

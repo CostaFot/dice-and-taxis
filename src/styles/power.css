@@ -154,36 +154,136 @@
   display: none;
 }
 
-/* The card it opens. */
-
-.gauge-card {
-  display: grid;
-  gap: 9px;
-  max-height: calc(100dvh - 24px);
-  padding: 13px 14px 14px;
-  overflow-y: auto;
+/* Where you are on it. At night the usual one's too close to the card. */
+.rules-card {
+  --here: var(--shade);
 }
 
-.gauge-card h3 {
+.app-night .rules-card {
+  --here: color-mix(in srgb, var(--ink) 18%, var(--card));
+}
+
+/* A card that explains something. All of it has to be there without scrolling, on the shortest phone there is. */
+
+.rules-card {
+  display: grid;
+  gap: 8px;
+  max-height: calc(100dvh - 24px);
+  padding: 13px 14px 12px;
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.22;
+}
+
+.rules-card h3 {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: 10px;
   font-size: 25px;
   line-height: 1;
 }
 
-.gauge-card h3 small {
+.rules-card h3 small {
+  flex: none;
   font: 500 15px var(--text);
   color: var(--ink-2);
 }
 
-.gauge-card .pegs i {
+.rules-card h4 {
+  margin: 2px 0 0;
+  font: italic 800 19px/1 var(--display);
+}
+
+.rules-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.rules-card footer .button {
+  width: auto;
+  min-height: 44px;
+  padding-inline: 20px;
+  font-size: 21px;
+}
+
+.meter-rules {
+  display: grid;
+  gap: 6px;
+}
+
+/* What it comes to, down to the last number. */
+.exactly {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exactly li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 7px;
+  align-items: baseline;
+}
+
+.exactly li > svg {
+  align-self: start;
+  margin-top: 3px;
+}
+
+.exactly i {
+  justify-self: center;
+  align-self: start;
+  width: 6px;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+
+.owed {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.owed thead th {
+  padding: 0 4px 2px;
+  font: 500 14px/1.1 var(--text);
+  color: var(--ink-2);
+  vertical-align: bottom;
+}
+
+.owed tbody :is(th, td) {
+  padding: 4px 4px 5px;
+  font: italic 800 20px/1 var(--display);
+}
+
+.owed-now :is(th, td) {
+  background: var(--here);
+}
+
+.owed-now th {
+  border-radius: 6px 0 0 6px;
+}
+
+.owed-now td:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.rules-card .pegs i {
   flex: 1;
   height: 16px;
 }
 
 /* On a card already, so these are the colour of what's behind it. */
-.gauge-card .choice {
+.rules-card .choice {
   background: var(--shade);
 }
 
@@ -213,7 +313,7 @@
 }
 
 .rung-on {
-  background: var(--shade);
+  background: var(--here);
   color: var(--ink);
 }
 

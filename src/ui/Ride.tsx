@@ -15,9 +15,10 @@ import { Opens } from './Dossier.tsx';
 import { mins, money } from './format.ts';
 import { Pursuit } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
-import { Conditions, Sheet, Speech, Stars, Toast, TopBar, Traits } from './parts.tsx';
+import { Conditions, Sheet, Speech, Stars, Toast, TopBar } from './parts.tsx';
 import { DebtBadges, Gauge, MoveChoices, MoveRow } from './Power.tsx';
 import { game } from './store.ts';
+import { Traits } from './Traits.tsx';
 import { Turning, useTurn } from './Turn.tsx';
 
 /** What they're saying. When it's about another driver, the name's in the colour of that driver's car. */

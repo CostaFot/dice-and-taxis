@@ -75,6 +75,7 @@ const list: Trait[] = [
     id: 'pushover',
     name: 'Pushover',
     blurb: 'Takes almost any offer.',
+    rules: 'Offer most drivers half and they’re gone. He’ll listen to another one.',
   },
   {
     id: 'millionaire',
@@ -170,6 +171,7 @@ const list: Trait[] = [
     id: 'updates',
     name: 'Updates pending',
     blurb: 'Needs to install something. It always needs to install something.',
+    rules: 'It can pull over and do that on the way. Nobody else’s car does.',
   },
   {
     id: 'nightsOnly',
