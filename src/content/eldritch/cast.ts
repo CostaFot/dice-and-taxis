@@ -146,7 +146,7 @@ export const ELDRITCH_DOSSIERS = {
         says: 'They gave me a longer box. I’d wanted a wider one.',
       },
       {
-        title: 'Her old job',
+        title: 'The third floor',
         text: 'She used to warn new people about the one on the third floor. After six o’clock, she was the one on the third floor.',
         says: 'Everybody was very nice about it. I’d told them to be.',
       },

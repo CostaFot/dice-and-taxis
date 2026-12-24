@@ -120,10 +120,10 @@ than starting a new one.
 | The cauldron | Hester had left it to soak. Barry says that it was lovely soup | Both of them |
 | The jars | Hester and Dr Voss swap them. One of them writes down what's inside, and the other one gives it a name | Both of them |
 | The cloak | Sir Pouncealot puts one over a puddle whenever Doris goes by. She's got six | Doris |
-| The locker | Mr Vesper and Evelyn share one. He says that hers is the better shift | Both of them |
+| The locker | Mr Vesper and Evelyn share one, and he sleeps in it. He says that hers gets the weekends off | Both of them |
 | The towel | Tiny holds it up for Evelyn, and shuts her eyes. She's been trusted with the glasses | Both of them |
 | “Well done” | What Mr Gloopkins said when somebody told him that Evelyn had changed | Evelyn |
-| The dance floor | DJ Handbrake says that Mr Gloopkins was one. Mr Gloopkins says that he was told to drop the bass, and that he's said sorry to it | Both of them |
+| The dance floor | DJ Handbrake says that Mr Gloopkins was one. Mr Gloopkins says that he was told to drop the bass, so he dropped it, and it's in bits | Both of them |
 | The good cry | Tiny and Mr Gloopkins had one. They had to be wrung out | Tiny |
 | Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Dollop ate Sunday | Stavros, Ms Tanaka, Grit, Dollop |
 | The loaf | Momentum Bird wouldn't stop and eat, so Stavros threw her one. She caught it | Both of them |
@@ -917,7 +917,7 @@ the next one.
 
 ### Evelyn Tide
 
-*The IT Crowd.* Eldritch City. She used to be in personnel at the Department of Unusual Affairs. When the tide
+*The IT Crowd.* Eldritch City. She used to look after the staff at the Department of Unusual Affairs. When the tide
 comes in she turns into something else, and she treats it as a change of address.
 
 - **In the data:** `evelyn` · Comes in with the tide · hiding It was the other one.
@@ -927,7 +927,7 @@ comes in she turns into something else, and she treats it as a change of address
 - **Takes seriously:** time off in lieu, the towel, and which of them was driving.
 - **Laughs at:** forms with one box. Never at what she turns into, and never at anybody who's looked away.
 - **Pleased:** “That's gone very smoothly. I'll tell myself later.”
-- **When it goes wrong:** “That'll need two forms. One each.”
+- **When it goes wrong:** “That'll need two forms. One for each of me.”
 - **Caught out:** “Good afternoon, officer. Which of us was speeding?”
 - **Means it:** “I've got two birthdays, and I've asked for both of them off.”
 - **People:** the other one, who's her. They leave each other notes.
@@ -950,11 +950,11 @@ exactly what he's told.
 - **Gets wrong:** every saying there is. He's got the thing you mentioned, and he's holding it.
 - **Takes seriously:** signs, instructions, and his supervisor, who he carries.
 - **Laughs at:** nothing. He's delighted, which isn't the same. Never at anybody who's asked for a hug.
-- **Pleased:** “I helped! Did you see which bit?”
-- **When it goes wrong:** “I did what the sign said. I think it was a rude sign.”
-- **Caught out:** “I haven't got a pullover. I've got a hat.”
+- **Pleased:** “I helped! Did you see which bit was me?”
+- **When it goes wrong:** “I did exactly what I was told. I think that somebody told me wrong.”
+- **Caught out:** “I've done nothing wrong today. It took me all morning.”
 - **Means it:** “This is you. You're here. I'll let go when you're ready.”
-- **People:** his supervisor, who's very light. The buses, who never said anything.
+- **People:** his supervisor, who's very light. The buses, who never complained.
 - **Secret:** what he was made to hold up, and where he goes on his day off.
 - **Music:** a big soft step and a squeeze, and then the same thing again because you smiled. Somebody told him to
   play it by ear, and he's looking for the ear.

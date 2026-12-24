@@ -223,14 +223,14 @@ const LOCAL_SAYINGS: Partial<Record<DriverId, readonly string[]>> = {
     'I shall smite the parking meter. After the fare.',
   ],
   evelyn: [
-    'I’ll be somebody else by the time we get there. It’s been cleared.',
+    'I’ll be somebody else by the time we get there. I’ve filled in the form.',
     'There are two of us on this licence, and neither will do it for that.',
     'I share a desk with myself. One of us leaves it damp.',
   ],
   shoggoth: [
-    'Somebody told me to step on it. I’ve still got it. It’s flat.',
-    'I like your coat. I like your bag. I haven’t met your shoes yet.',
-    'I helped! Did you see which bit?',
+    'Somebody told me to step on it. I never found out what it was. It’s flat now.',
+    'I’ve made a new friend today. It’s you. I was going to tell you later.',
+    'I helped! Did you see which bit was me?',
   ],
 };
 

@@ -343,8 +343,8 @@ const moves: Move[] = [
   },
 
   /* Evelyn */
-  { id: 'towel', trait: 'tidal', label: 'Pass her the towel', does: '', says: 'Thank you. If you could look at the wall for a moment.', at: ANY_TIME, from: 2, meter: -2, minutes: 1 },
-  { id: 'jugOfWater', trait: 'tidal', label: 'Pass her the water', does: '', says: 'Oh, sea water. You shouldn’t have. Mind your bag.', at: ANY_TIME, price: 5, meter: 2 },
+  { id: 'towel', trait: 'tidal', label: 'Pass her the towel', does: '', says: 'Thank you. Could you look at the wall for a moment?', at: ANY_TIME, from: 2, meter: -2, minutes: 1 },
+  { id: 'jugOfWater', trait: 'tidal', label: 'Pass her the water', does: '', says: 'Oh, sea water. That’s so kind of you. Mind your bag.', at: ANY_TIME, price: 5, meter: 2 },
 ];
 
 export const FORMS = Object.fromEntries(forms.map((form) => [form.id, form])) as Record<FormId, Form>;

@@ -50,8 +50,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'doris-hexa', category: 'shared_history', segments: say`${'hexa'} offered me the whole world. I said no, dear, I’ve got a cat.` },
     { id: 'doris-hester', category: 'respect', segments: say`${'hester'} mended my begonias, bless her. One’s a doorman now.` },
     { id: 'doris-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} laid his cloak on a puddle for me. I’ve got six now.` },
-    { id: 'doris-evelyn', category: 'respect', segments: say`${'evelyn'}’s ever so good about it, love. She brings a towel.` },
-    { id: 'doris-shoggoth', category: 'shared_history', segments: say`I told ${'shoggoth'} to make himself at home. He’s a lovely porch.` },
+    { id: 'doris-evelyn', category: 'respect', segments: say`${'evelyn'} changes when the tide’s in, love. She always brings a towel.` },
+    { id: 'doris-shoggoth', category: 'shared_history', segments: say`I told ${'shoggoth'} to make himself at home. He’s my porch now.` },
     { id: 'doris-cardboard-rain', category: 'shared_history', needs: ['rain'], segments: say`${'cardboard'}’s car was out in the rain. I’ve hung it on the line.` },
   ]),
 
@@ -80,7 +80,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'kev-tiny', category: 'shared_history', segments: say`Beeped at ${'tiny'} once. She said sorry.` },
     { id: 'kev-rex', category: 'respect', segments: say`${'rex'} waves BOTH hands. Legend.` },
     { id: 'kev-altitude', category: 'shared_history', segments: say`Got ${'altitude'} airborne. For a BIT.` },
-    { id: 'kev-shoggoth', category: 'shared_history', segments: say`${'shoggoth'} gave me a push. I’m still going.` },
+    { id: 'kev-shoggoth', category: 'shared_history', segments: say`${'shoggoth'} gave my car a push on Monday. I still haven’t stopped.` },
   ]),
 
   // Trusts nobody but Steve. He's got all the evidence, and he's wrong about every one of them.
@@ -108,7 +108,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'norman-pompom', category: 'rumour', segments: say`Nobody knows what ${'pompom'} is. Somebody knows.` },
     { id: 'norman-flashstep', category: 'opinion', segments: say`${'flashstep'} has never once followed me. That’s how I know.` },
     { id: 'norman-examiner', category: 'respect', segments: say`${'examiner'} writes it all down. At last. Somebody’s owned up.` },
-    { id: 'norman-evelyn', category: 'rumour', segments: say`${'evelyn'} changes with the moon. There’s no moon. So who’s doing it?` },
+    { id: 'norman-evelyn', category: 'rumour', segments: say`${'evelyn'} says that it’s the moon. There’s no moon. So who’s changing her?` },
   ]),
 
   // On good terms with all of them, and keeping score. Handbrake's the competition and Vesper's a work in progress.
@@ -132,7 +132,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'bernadette-miss-behave', category: 'opinion', segments: say`${'missBehave'} and I both do evenings. She gets the bigger crowd.` },
     { id: 'bernadette-hester', category: 'respect', segments: say`${'hester'} and I never talk about work. We swap jam.` },
     { id: 'bernadette-pouncealot', category: 'reputation', segments: say`${'pouncealot'} keeps confessing to things that I’ve done.` },
-    { id: 'bernadette-shoggoth', category: 'respect', segments: say`${'shoggoth'} held up the roof for a whole wedding. Nobody’d asked.` },
+    { id: 'bernadette-shoggoth', category: 'respect', segments: say`${'shoggoth'} held the church roof up for a wedding. Nobody had asked.` },
   ]),
 
   // Likes everybody, and has eaten something of theirs. Never notices that it's odd.
@@ -155,8 +155,8 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'barry-burst', category: 'opinion', segments: say`Eight of ${'burst'}’s rules are lunch. I’ve got the same eight.` },
     { id: 'barry-stavros', category: 'respect', segments: say`${'stavros'} asked if I’d eaten. I had. He asked again. I love him.` },
     { id: 'barry-pompom', category: 'personal_revelation', segments: say`I shared a pie with ${'pompom'}. I want that known. I shared.` },
-    { id: 'barry-evelyn', category: 'respect', segments: say`${'evelyn'} eats for one, twice. I’ve never been so jealous.` },
-    { id: 'barry-shoggoth', category: 'shared_history', segments: say`${'shoggoth'} minded my pie. He gave it BACK. I’ve still got chills.` },
+    { id: 'barry-evelyn', category: 'respect', segments: say`There’s two of ${'evelyn'}, so she gets two lunches. I’m that jealous.` },
+    { id: 'barry-shoggoth', category: 'shared_history', segments: say`${'shoggoth'} looked after my pie. He gave it BACK. I’ve got chills.` },
   ]),
 
   // Everybody's a picture. Soft on Tiny, sweet on Vesper, and never anywhere Handbrake says he'll be.
@@ -199,7 +199,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'handbrake-snooze', category: 'respect', segments: say`${'snooze'} snored through my set, mate. In time. He’s a natural.` },
     { id: 'handbrake-jiyoon', category: 'shared_history', segments: say`${'jiyoon'} muted me, mate. In real life. I still don’t know how.` },
     { id: 'handbrake-hester', category: 'shared_history', segments: say`${'hester'} put a charm on my speakers. The bass has got leaves.` },
-    { id: 'handbrake-shoggoth', category: 'shared_history', segments: say`${'shoggoth'} was the dance floor. Best floor I’ve ever played to.` },
+    { id: 'handbrake-shoggoth', category: 'shared_history', segments: say`${'shoggoth'} was our dance floor. Best floor I’ve ever played to.` },
   ]),
 
   // Keeping an eye on all of them, and fonder of them than he's supposed to be.
@@ -249,7 +249,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'tiny-hexa', category: 'opinion', segments: say`${'hexa'} says it’ll end the world. I’ve knitted it a little hat.` },
     { id: 'tiny-xandria', category: 'shared_history', segments: say`${'xandria'} called me ‘a worthy foe’. I’ve had it put on a mug.` },
     { id: 'tiny-madoria', category: 'shared_history', segments: say`${'madoria'} was cold, so I walked behind her. Something left.` },
-    { id: 'tiny-evelyn', category: 'respect', segments: say`${'evelyn'} let me hold her glasses. Both times.` },
+    { id: 'tiny-evelyn', category: 'respect', segments: say`${'evelyn'} lets me hold her glasses while she changes. I’m so careful.` },
     { id: 'tiny-shoggoth', category: 'shared_history', segments: say`${'shoggoth'} cried on me, so I cried on him. We had to be wrung out.` },
   ]),
 
@@ -274,7 +274,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'voss-pompom', category: 'shared_history', segments: say`I X-rayed ${'pompom'}. I’ve got my shoe back.` },
     { id: 'voss-mortimer', category: 'rivalry', segments: say`${'mortimer'} waited by my theatre. I saved people out of spite.` },
     { id: 'voss-burst', category: 'shared_history', segments: say`${'burst'} said it was power. It was wind. I billed for both.` },
-    { id: 'voss-shoggoth', category: 'shared_history', segments: say`${'shoggoth'} asked me to take out his appendix. He made me one.` },
+    { id: 'voss-shoggoth', category: 'shared_history', segments: say`I told ${'shoggoth'} that he hasn’t got an appendix. He made one for me.` },
   ]),
 
   // Keith thinks well of everybody. Marge was there. Anybody who comes between them finds out there's only one side.
@@ -337,7 +337,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'cabby-voltage', category: 'personal_revelation', segments: say`${'voltage'} charged me. I could hear colours. Again, please.` },
     { id: 'cabby-examiner', category: 'respect', segments: say`${'examiner'} gave me forty faults. I have learned them all.` },
     { id: 'cabby-cassandra', category: 'shared_history', segments: say`${'cassandra'} asked if I listen. I said always. She cheered.` },
-    { id: 'cabby-evelyn', category: 'opinion', segments: say`I say hello to ${'evelyn'}, and then hello. It’s only polite.` },
+    { id: 'cabby-evelyn', category: 'opinion', segments: say`I say hello to ${'evelyn'} twice. It’s one for each of her.` },
   ]),
 
   // Courteous about all of them, which takes some doing with Norman. Tiny surprised him, and very little does.
@@ -364,7 +364,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'vesper-hexa', category: 'opinion', segments: say`${'hexa'} says it’s older than I am. One does so enjoy being the boy.` },
     { id: 'vesper-hester', category: 'respect', segments: say`${'hester'} oiled my curse. It hasn’t hummed so well since the war.` },
     { id: 'vesper-pouncealot', category: 'shared_history', segments: say`${'pouncealot'} guards my door at night, from me. How kind.` },
-    { id: 'vesper-evelyn', category: 'respect', segments: say`${'evelyn'} also has a night self. Hers gets weekends.` },
+    { id: 'vesper-evelyn', category: 'respect', segments: say`${'evelyn'} and I both have a night self. Hers gets the weekends off.` },
   ]),
 
   // Judges them all by the clock, and is kinder about it than she sounds. She's on their side. It's time she's watching.
@@ -856,33 +856,33 @@ export const GOSSIP: readonly Gossip[] = [
 
   // Everybody's a member of staff. She's kind about all of them, and there's a note on file.
   ...by('evelyn', [
-    { id: 'evelyn-steve', category: 'reputation', segments: say`${'steve'} asked which of me was the real one. I asked him.` },
-    { id: 'evelyn-examiner', category: 'shared_history', segments: say`${'examiner'} tested me twice. One of us passed.` },
-    { id: 'evelyn-vesper', category: 'shared_history', segments: say`${'vesper'} and I share a locker. Neither of us is in at noon.` },
-    { id: 'evelyn-doris', category: 'respect', segments: say`${'doris'} knitted me a cardigan. She’s left room in it.` },
-    { id: 'evelyn-tiny', category: 'respect', segments: say`${'tiny'} holds the towel up. She shuts her eyes as well.` },
-    { id: 'evelyn-shoggoth', category: 'shared_history', segments: say`${'shoggoth'} was told that I’d changed. He said, ‘Well done.’` },
-    { id: 'evelyn-cabby', category: 'opinion', segments: say`${'cabby'}’s got me down as two passengers. That’s very fair.` },
+    { id: 'evelyn-steve', category: 'reputation', segments: say`${'steve'} asked which of me was real. I asked him the same thing.` },
+    { id: 'evelyn-examiner', category: 'shared_history', segments: say`${'examiner'} tested me twice. One of me passed.` },
+    { id: 'evelyn-vesper', category: 'shared_history', segments: say`${'vesper'} and I share a locker. He sleeps in it.` },
+    { id: 'evelyn-doris', category: 'respect', segments: say`${'doris'} knitted me a cardigan. It fits both of me.` },
+    { id: 'evelyn-tiny', category: 'respect', segments: say`${'tiny'} holds the towel up while I change. She shuts her eyes as well.` },
+    { id: 'evelyn-shoggoth', category: 'shared_history', segments: say`Somebody told ${'shoggoth'} that I’d changed. He said, ‘Well done.’` },
+    { id: 'evelyn-cabby', category: 'opinion', segments: say`${'cabby'} counts me as two people. That’s very fair.` },
     { id: 'evelyn-madoria', category: 'shared_history', segments: say`${'madoria'} said that I could have one wish. I said, ‘Each?’` },
-    { id: 'evelyn-mortimer', category: 'shared_history', segments: say`${'mortimer'} measured me. Then he waited, and did it again.` },
-    { id: 'evelyn-barry', category: 'opinion', segments: say`${'barry'} asked me what’s nice at the bottom. Nobody ever asks.` },
-    { id: 'evelyn-cassandra', category: 'reputation', segments: say`${'cassandra'} has a folder on each of me. Mine’s thinner.` },
-    { id: 'evelyn-kev-tide', category: 'shared_history', needs: ['highTide'], segments: say`${'kev'} tried to beat the tide. It’s asked for him again.` },
+    { id: 'evelyn-mortimer', category: 'shared_history', segments: say`${'mortimer'} measured me at low tide. Then he waited, and did it again.` },
+    { id: 'evelyn-barry', category: 'opinion', segments: say`${'barry'} asked me what they eat at the bottom of the sea. Nobody ever asks.` },
+    { id: 'evelyn-cassandra', category: 'reputation', segments: say`${'cassandra'} keeps a folder on each of me. The wet one’s thicker.` },
+    { id: 'evelyn-kev-tide', category: 'shared_history', needs: ['highTide'], segments: say`${'kev'} had a race with the tide. It’s asked if he can come out again.` },
   ]),
 
   // He loves them. He's done everything that they told him to.
   ...by('shoggoth', [
-    { id: 'shoggoth-handbrake', category: 'shared_history', segments: say`${'handbrake'} told me to drop the bass. I said sorry to it.` },
+    { id: 'shoggoth-handbrake', category: 'shared_history', segments: say`${'handbrake'} told me to drop the bass. I dropped it. It’s in bits now.` },
     { id: 'shoggoth-steve', category: 'shared_history', segments: say`${'steve'} told me to act natural. I was a hill for an hour.` },
     { id: 'shoggoth-missBehave', category: 'shared_history', segments: say`${'missBehave'} told me to break a leg. I had to grow one first.` },
     { id: 'shoggoth-barry', category: 'opinion', segments: say`${'barry'} said that he could eat a horse. I’ve told the horse.` },
-    { id: 'shoggoth-tiny', category: 'respect', segments: say`${'tiny'} hugs back. Hardly anybody’s got the arms for it.` },
-    { id: 'shoggoth-kev', category: 'shared_history', segments: say`${'kev'} told me to eat his dust. It was mostly dust.` },
-    { id: 'shoggoth-dunmores', category: 'shared_history', segments: say`${full('dunmores')} asked me to take sides. I took the left one.` },
+    { id: 'shoggoth-tiny', category: 'respect', segments: say`${'tiny'} hugs me back. Hardly anybody’s got the arms for it.` },
+    { id: 'shoggoth-kev', category: 'shared_history', segments: say`${'kev'} told me to eat his dust. I did. It was quite dry.` },
+    { id: 'shoggoth-dunmores', category: 'shared_history', segments: say`${full('dunmores')} asked me to take sides. I took one off their car.` },
     { id: 'shoggoth-evelyn', category: 'respect', segments: say`${'evelyn'} goes out with the tide. I hope that it’s nice to her.` },
-    { id: 'shoggoth-doris', category: 'shared_history', segments: say`${'doris'} knitted me a hat. She asked where. I said, ‘Yes, please.’` },
-    { id: 'shoggoth-examiner', category: 'shared_history', segments: say`${'examiner'} said to pull out when I was ready. I was so ready.` },
-    { id: 'shoggoth-norman', category: 'opinion', segments: say`${'norman'} says that the walls have ears. I’ve been knocking first.` },
-    { id: 'shoggoth-pablo-rain', category: 'shared_history', needs: ['risingRain'], segments: say`${'pablo'} said that his heart was sinking. I’ve been underneath, holding it.` },
+    { id: 'shoggoth-doris', category: 'shared_history', segments: say`${'doris'} knitted me a hat. She asked where my head was. I’m still looking.` },
+    { id: 'shoggoth-examiner', category: 'shared_history', segments: say`${'examiner'} told me to pull out. I pulled the door out. It wasn’t that.` },
+    { id: 'shoggoth-norman', category: 'opinion', segments: say`${'norman'} says that the walls have ears. I tell them nice things.` },
+    { id: 'shoggoth-pablo-rain', category: 'shared_history', needs: ['risingRain'], segments: say`${'pablo'} said that he needed a lift. The rain gave him one. I’m waving.` },
   ]),
 ];
