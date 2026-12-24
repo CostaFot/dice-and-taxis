@@ -4,10 +4,10 @@ import { offerBy, priceOf } from '../game/booking.ts';
 import { slipIn } from '../game/familiar.ts';
 import { stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
-import { droppedBy } from '../game/run.ts';
+import { cityFor, droppedBy } from '../game/run.ts';
 import { LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, ConditionId, DriverId, FormId, JourneyResult, MoveId, Run, SceneId } from '../game/types.ts';
+import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, FormId, JourneyResult, MoveId, Run, SceneId } from '../game/types.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
@@ -337,6 +337,19 @@ export function cuesFor(before: State, after: State): Cue[] {
 
 /* Music */
 
+/** A driver's own music. It gets ready while you wait for the car, and starts when you get in. */
+export interface Theming {
+  who: DriverId;
+  city: CityId;
+  /** The car isn't here yet. */
+  waits: boolean;
+  loud: number;
+  /** The highest it lets through, in Hz. */
+  top: number;
+  /** Seconds until you're there, once there's nothing left to stop for. */
+  left?: number;
+}
+
 export interface Score {
   tune: Tune;
   /** Which one it is in `LEVELS`. */
@@ -346,6 +359,8 @@ export interface Score {
   /** The highest and lowest it lets through, in Hz. A radio in a car, or a car down the road. */
   top: number;
   bottom: number;
+  /** What takes over from the tune, if it's ready. */
+  theme?: Theming;
 }
 
 const LOBBY: Score = { tune: LOUNGE, id: 'music/lounge', rate: 1, loud: 1, top: 9000, bottom: 60 };
@@ -363,12 +378,16 @@ export function scoreFor({ screen, run }: State): Score | null {
     if (hurry === 'late') return { ...LOBBY, rate: 0.82, top: 2400 };
     return { ...LOBBY, rate: 1.4 - 0.4 * clamp(spare / full, 0, 1) };
   }
-  if ((run.phase === 'pickup' || run.phase === 'ride') && run.ride) {
-    const { driver: id, pickup } = run.ride;
-    const near = run.phase === 'ride' ? 1 : clamp(1 - pickup.left / Math.max(1, pickup.total), 0, 1);
-    return { tune: RADIO[id], id: `music/${id}`, rate: 1, loud: 0.25 + 0.75 * near, top: 260 * 21 ** near, bottom: 60 + 130 * near };
+  if (run.phase === 'cancelled') return null;
+  if ((run.phase === 'pickup' || run.phase === 'ride' || run.phase === 'encounter') && run.ride) {
+    const { driver: id, pickup, stops, left } = run.ride;
+    const waits = run.phase === 'pickup';
+    const near = waits ? clamp(1 - pickup.left / Math.max(1, pickup.total), 0, 1) : 1;
+    const radio = { tune: RADIO[id], id: `music/${id}`, rate: 1, loud: 0.25 + 0.75 * near, top: 260 * 21 ** near, bottom: 60 + 130 * near };
+    const theme = { who: id, city: cityFor(run).id, waits, loud: 1, top: 18000 };
+    // Nobody has the radio on for this bit. Their own band doesn't stop for things in the road, it just keeps its head down.
+    if (run.phase === 'encounter') return { ...radio, loud: 0, theme: { ...theme, loud: 0.7, top: 3200 } };
+    return { ...radio, theme: waits || stops.length > 0 ? theme : { ...theme, left: left / CLOCK.driving } };
   }
-  // Nobody has the radio on for this bit.
-  if (run.phase === 'encounter' || run.phase === 'cancelled') return null;
   return LOBBY;
 }
