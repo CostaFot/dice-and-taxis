@@ -164,7 +164,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     frame to the next. Whatever does goes in the second SVG, with the route and the car.
     They come in one size, so while the map zooms it's the whole city, and they're got ready behind it from
     the moment the car's on its way to you. That's why the map's already at the ride's size by then, unless the
-    car's a long way off: with nothing to zoom, the ride starts on squares.
+    car's a long way off: with nothing to zoom, waiting for them and the ride are both squares from the start.
+  - A map isn't drawn until its size is known (`UNMEASURED` in `src/ui/hooks.ts`). Drawn at a guess first, it
+    slides to the right place for a second on every screen, and in Firefox that's the whole city every frame.
   - Names are part of the city, and a route goes over it. `NamesOver` puts the ones it covers back on top, so
     whatever draws a `Route` also says which way it goes, with `along`.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
@@ -183,10 +185,12 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it.
+  `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
+  `report.css` the driver report,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.

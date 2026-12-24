@@ -498,6 +498,33 @@ export const SIGNATURES: readonly Encounter[] = [
       brilliant: { text: 'He’s so fast that the photo’s of where he’s going to be. You may as well be there.', news: 'Camera photographs future', minutes: -7 },
     },
   },
+  // He's got two, because he'd stop for a shoe as well. It's what his Object collector's for.
+  {
+    id: 'one-shoe',
+    title: 'Just the one',
+    tags: ['opportunity', 'traffic'],
+    scene: 'shoe',
+    press: { section: 'Motoring', shows: 'The shoe' },
+    onlyTrait: 'objectCollector',
+    setup: 'There’s a tap shoe in the middle of the road, and it’s shiny. It’s a size eleven. Zip’s a three, and he’s already out of the car.',
+    choices: [
+      { label: 'Let him rescue it' },
+      {
+        label: 'Ask him to leave it',
+        certain: { text: 'He leaves it. He watches it in the mirror until it’s gone, and then he looks at your feet.', news: 'Shoe left in road, driver not over it', minutes: 4 },
+      },
+    ],
+    outcomes: {
+      disaster: { text: 'It’s from a chorus line. There are thirty of them, and nobody’s moving until they’re even.', news: 'Chorus line stops traffic over shoe', minutes: 10 },
+      rough: { text: 'He’s got it. Now he’d like the other one. It’s a very long road, and he’s done it twice.', news: 'Driver searches whole road for shoe', minutes: 7 },
+      fine: { text: 'He’s put it on over the one he’s wearing. He’s a lot louder on that side.', news: 'Driver now louder on one side' },
+      brilliant: {
+        text: 'Its dancer’s at the next lights, hopping. She shows you the quick way, which is across a stage. You get a round of applause.',
+        news: 'Taxi crosses stage to applause',
+        minutes: -6,
+      },
+    },
+  },
   {
     id: 'the-tomb',
     title: 'The tomb',

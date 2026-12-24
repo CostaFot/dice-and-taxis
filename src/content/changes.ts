@@ -23,6 +23,30 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.7.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Tap your photo during the day and you’ll do something about it. You won’t say anything. That’s being polite.', ticket: 'COS-589', issue: 16 },
+      { says: 'Tap the map and the city notices. It changes nothing, and you’re welcome to keep going.', ticket: 'COS-589', issue: 16 },
+    ],
+  },
+  {
+    version: '0.6.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The map’s in the right place as soon as a screen opens. It used to slide there, which was hard work for some phones.', ticket: 'COS-578', issue: 1 },
+    ],
+  },
+  {
+    version: '0.6.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'What a driver made of you is all in one driver report, with one picture of them and anything new about them.', ticket: 'COS-583', issue: 12 },
+      { says: 'Stars can be counted at any time of day. The ones you didn’t get are hollow.', ticket: 'COS-583', issue: 12 },
+      { says: 'Zip now stops for shoes. He’d like it known that he isn’t collecting them. He’s rescuing them.', ticket: 'COS-583', issue: 12 },
+    ],
+  },
+  {
     version: '0.5.3',
     date: '2026-12-24',
     changes: [

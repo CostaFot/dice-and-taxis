@@ -462,7 +462,7 @@ export function CityMap({
   const key = conditions.map(keyOf).join();
   const scale = shape.width / view.width;
   // They only come in one size, so until the zoom's over it's the whole city, with them behind it.
-  const sliding = close !== undefined && !smooth && view.width === close.width;
+  const sliding = close !== undefined && view.width === close.width;
   const cornerOf = (at: View, scale: number): Corner => [whole(shape.width / 2 - at.x * scale), whole(shape.height / 2 - at.y * scale)];
   const slideTo = ([x, y]: Corner) => `translate(${x}px, ${y}px)`;
   const transform = sliding
@@ -479,7 +479,7 @@ export function CityMap({
   return (
     <div className={`map map-${city} map-${light}`} aria-hidden="true">
       {near && (
-        <div className="map-camera map-squares" style={{ ...sizesAt(near.scale), transform: slideTo(near.corner) }}>
+        <div className={`map-camera map-squares ${smooth ? 'map-camera-smooth' : ''}`} style={{ ...sizesAt(near.scale), transform: slideTo(near.corner) }}>
           <Squares {...near} {...streets} shape={shape} hidden={!sliding} names={named(city, near.scale, place)} />
         </div>
       )}
