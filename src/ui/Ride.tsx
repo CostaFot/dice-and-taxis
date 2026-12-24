@@ -13,7 +13,7 @@ import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
 import { Opens } from './Dossier.tsx';
 import { isDialogue, mins, money, nested } from './format.ts';
-import { Pursuit } from './Inspector.tsx';
+import { Pursuit, UnusualBadge } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Conditions, Sheet, Speech, Stars, Toast, TopBar } from './parts.tsx';
 import { DebtBadges, Gauge, MoveChoices, MoveRow } from './Power.tsx';
@@ -51,6 +51,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
       <MapStage run={run} raging={turn && turn.wait > 0 && turn.into.redLight ? turn.into.id : null}>
         <TopBar run={run} onHome={game.home} />
         <Conditions run={run}>
+          <UnusualBadge run={run} />
           <DebtBadges run={run} />
         </Conditions>
         <p className="going">

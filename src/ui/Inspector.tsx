@@ -3,7 +3,7 @@ import { Notice } from '../art/inspector.tsx';
 import { Outside } from '../art/Windscreen.tsx';
 import { CITIES } from '../content/cities.ts';
 import { INSPECTOR } from '../content/inspector.ts';
-import { inspectorIn, isChased, losing } from '../game/chase.ts';
+import { inspectorIn, isChased, isUnusual, losing } from '../game/chase.ts';
 import { atFirst } from '../game/powers.ts';
 import type { Save } from '../game/progress.ts';
 import type { CityId, DriverId, Run } from '../game/types.ts';
@@ -74,6 +74,32 @@ export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
         </article>
       </div>
     </>
+  );
+}
+
+/** What it says about a city he might be in. It's never more than that: he often isn't. */
+export const UNUSUAL = 'Unusual activity detected';
+
+/** The same on the day's map, with whatever else is going on. */
+export function UnusualBadge({ run }: { run: Run }) {
+  if (!isUnusual(run)) return null;
+  return (
+    <li>
+      <button type="button" className="badge badge-unusual" aria-label={UNUSUAL} popoverTarget="about-unusual">
+        <span>
+          <Notice size={24} />
+        </span>
+      </button>
+      <div id="about-unusual" className="about" popover="auto">
+        <article className="condition">
+          <Notice size={40} />
+          <div>
+            <h3>{UNUSUAL}</h3>
+            <p>Somebody’s been asking taxi drivers for their paperwork. It may be nothing.</p>
+          </div>
+        </article>
+      </div>
+    </li>
   );
 }
 

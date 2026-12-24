@@ -20,11 +20,14 @@ const diceFor = (seed: number): Rng => ({ rng: Math.imul(seed ^ 0x1908, 0x9e3779
 /** Which journey he turns up on, on a day he's due. */
 export const journeyFor = (seed: number): number => whole(diceFor(seed), ...CHASE.journeys);
 
-/** How many days it is until the next time, going by the day that's just been. */
+/** How many days it is until he's there, going by the day that's just been. */
 export const gapAfter = (seed: number): number => whole(diceFor(~seed), ...CHASE.every);
 
 /** Whether he's after them on this journey, and hasn't been lost or met yet. */
 export const isChased = ({ chase, index }: Pick<Run, 'chase' | 'index'>): boolean => chase !== undefined && chase.on === index && !chase.ended;
+
+/** Whether there's something going on in this city today that hasn't turned into anything. Once it has, it's got a warning of its own. */
+export const isUnusual = (run: Pick<Run, 'unusual' | 'chase' | 'index'>): boolean => run.unusual === true && !isChased(run) && !run.chase?.ended;
 
 /** How far behind he starts, and ends up, on the map. */
 export const FAR = 170;

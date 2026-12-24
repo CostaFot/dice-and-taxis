@@ -1573,6 +1573,8 @@ export interface Run {
   waiting?: DriverId;
   /** Where today's meters were left. */
   gauges?: Partial<Record<DriverId, number>>;
+  /** It's the city that's marked today, whether or not there's anybody in it. See `markedIn`. */
+  unusual?: true;
   /** Only on the rare day that somebody's after them. */
   chase?: Chase;
 }

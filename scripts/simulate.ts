@@ -2,7 +2,7 @@ import { OPEN } from '../src/content/cities.ts';
 import { CONDITIONS } from '../src/content/conditions.ts';
 import { INSPECTOR } from '../src/content/inspector.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
-import { bank, chaseFor, levelFor, loadoutFor, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
+import { bank, chaseFor, levelFor, loadoutFor, markedIn, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { CHASE, JOURNEYS } from '../src/game/tuning.ts';
 import type { Run } from '../src/game/types.ts';
@@ -91,7 +91,8 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   const repeats: number[] = [];
   for (let day = 1; day <= 20; day++) {
     const { known, met, heard } = save;
-    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1, ...chaseFor(save) });
+    // They only ever go to the one city, so he always comes to that.
+    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1, ...chaseFor(save, markedIn(save) ?? CITY) });
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
     save = bank(save, run);

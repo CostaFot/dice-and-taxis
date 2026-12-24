@@ -782,8 +782,18 @@ From Costa's brother, 24 December 2026, in [issue 6](https://github.com/CostaFot
 Yesterday is after you for driving without a permit. It was sent in next year and turned down last year. He's the same
 brass man in every city, in a filing cabinet, an office with legs, a dragon with number plates or a diving bell.
 
-- **He comes every 9 to 11 days.** A new gap's picked after each visit, so you can't set a watch by him. The first
-  gap starts after your first day. If a day ends before he gets there, he's still due.
+- **He comes every 9 to 11 days, and he's only in one city at a time.** On the 9th, 10th and 11th day since you last saw
+  him, one city's marked “Unusual activity detected” on “Which city?”, a different one each day, and that's the only one
+  he can be in. The first time it's normal, future and then fantasy. After that it carries on from the last one, through
+  every city that's open, so a new one joins in by itself. From Costa's brother, in
+  [issue 31](https://github.com/CostaFot/dice-and-taxis/issues/31).
+- **Which of the three days he's there from is picked after each visit,** so it's one chance in three on the first, evens
+  on the second and certain on the third, if you're in the right city and the day lasts long enough. Once you've seen him,
+  or the three days are over, the count starts again.
+- **Whether you meet him is up to you.** Somebody who follows the marks meets him as often as everybody used to. Somebody
+  who picks cities without looking meets him about half as often, and somebody who stays away from the marks never does.
+- **The mark never says it's him.** The same notice is on the day's map, with whatever else is going on, until he's after
+  you. Its card says it may be nothing, because it often is. There's no name on it and no chance.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
   to lose him. It's never certain and never hopeless, and losing him pays nothing.
 - **“Inspector activity detected” is about the journey.** It's a red warning between the map and the drivers, and it says
