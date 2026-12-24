@@ -207,11 +207,11 @@ export function SoundButton() {
   );
 }
 
-/** The same, for screens with no strip to put it on. Music's a separate matter: some people have their own. */
+/** The same, for screens with no strip to put it on. Music's a separate matter: some people have their own. With anything else in it, it goes down the side instead of across the sign. */
 export function Corner({ children }: { children?: ReactNode }) {
   const { on, music } = useStore().sound;
   return (
-    <div className="corner meter">
+    <div className={`corner meter ${children ? 'corner-down' : ''}`}>
       {children}
       {on && (
         <button type="button" className="mute" aria-label="Music" aria-pressed={music} onClick={() => game.sound({ music: !music })}>

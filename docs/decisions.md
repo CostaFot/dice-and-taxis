@@ -656,6 +656,38 @@ look perfectly calm about it on the results.
   light. Costa's brother sent a track he likes. Nothing's taken from it: the rhythm is ours, and so is everything that
   plays it. No drums for anybody who's asked for less movement, because there's no light either.
 
+## Two who stream and two who sing
+
+Costa's brother asked for them on 24 December 2026 (issue 17): Tattie Jackett, Misty Overcast, Lyra Limelight and Viola
+Tantrum. They drive taxis in every city like anybody else, and he settled which of them does what.
+
+- **A donation's a gauge.** Good rolls bring Tattie donations, and at 3 her next roll gets 3 added. Bad ones bring Misty
+  hers, and at 2 her next roll gets 2 added and can't be a disaster. The good end uses up all of it, which no other
+  gauge does (`Form.spends`). Neither of them has any buttons, because nobody can make Chat do anything. They keep what
+  they've got until the end of the day.
+- **What Chat says comes from them.** There's never a message, a name or a number of viewers on the screen that could be
+  taken for a real one.
+- **The singers sing after two good stops on a ride,** and then the count starts again. It's five seconds with no words
+  in it, one song each. One time in three the other one joins in over the radio, and that's a duet: they take turns, and
+  finish together. It's only for fun. It changes no dice, no time and no money, and it has dice of its own, so the day
+  goes the way it would have.
+- **They finish it at the kerb.** Only about a quarter of the rides that get to a second good stop have three seconds of
+  road left after it. So a song that starts on the last stretch carries on over the results. With another stop a couple of
+  seconds ahead they wait for the one after, and if one starts in the middle of a song, that's the end of the song. Nobody
+  sings with the inspector behind them.
+- **It's the only thing you can hear while it lasts.** The theme makes way, whoever's singing doesn't talk over herself,
+  and tapping her gets nothing out of her. With the music off there's no song, and she says it like anything else.
+- **The screen glows round the edge while they're at it:** lime for Lyra, violet for Viola, and half each for a duet. It
+  keeps time with the music, so without the music there's no glow. It never says anything that isn't in her bubble too,
+  so nobody needs the colours. It's never there for the streamers, or for anything else in the game.
+- **It's been checked against the guidance on flashing (WCAG 2.3.1), and not only called gentle.** It's one pulse a bar,
+  which is about one every two seconds, for three pulses. The limit is three flashes in a second. It never goes out in
+  between, neither colour's a red, and it's a line three pixels wide with a soft edge. That was working it out and not a
+  certified test, so work it out again before making it faster, wider or brighter.
+- **There's a switch,** called Music Border Effect because that's what he asked for, next to the button for the music on
+  Home. It opens a card first, because a picture of a glow doesn't explain itself. It's on until somebody turns it off,
+  and the phone remembers. If the phone's been asked for less movement it's off, and the card says why.
+
 ## Perks that change what's worth doing
 
 From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you

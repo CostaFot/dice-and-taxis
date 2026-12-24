@@ -143,7 +143,7 @@ describe('the marketplace', () => {
     const shown = everybody.toSorted((a, b) => driver(b).stars - driver(a).stars);
     const turnUp = (lately: readonly DriverId[]) => {
       const seen = new Map<DriverId, number>();
-      for (let seed = 1; seed <= 1500; seed++) {
+      for (let seed = 1; seed <= 3000; seed++) {
         for (const offer of booking({ seed, shown: [...lately] }).market.slots) if (offer) seen.set(offer.driver, (seen.get(offer.driver) ?? 0) + 1);
       }
       return seen;

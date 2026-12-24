@@ -48,9 +48,11 @@ function Edge({ on, style }: { on: boolean; style: CSSProperties }) {
 
 const ABOUT = 'about-glow';
 
-/** Next to the button for the music. It opens a card that says what it is, because a picture can't. */
+/** Next to the button for the music, and like that one it's only there with the sound on. It opens a card that says what it is, because a picture can't. */
 export function GlowButton() {
-  const on = glows(useStore().sound.glow);
+  const { sound } = useStore();
+  if (!sound.on) return null;
+  const on = glows(sound.glow);
   return (
     <button type="button" className="mute" popoverTarget={ABOUT} aria-label={`Music Border Effect: ${on ? 'on' : 'off'}`}>
       <Icon name={on ? 'glow' : 'noGlow'} size={24} />

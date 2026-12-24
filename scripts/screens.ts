@@ -709,6 +709,45 @@ async function photo(page: Page): Promise<void> {
   }
 }
 
+/** The glow's switch, which is next to the one for the music. It works, it stays how it was left, and it's off whatever anybody says if the phone's been asked for less movement. */
+async function glowSwitch(page: Page, where: string): Promise<void> {
+  const opener = `document.querySelector('.corner [popovertarget="about-glow"]')`;
+  const state = `document.querySelector('.switch')?.getAttribute('aria-checked') + (document.querySelector('.switch')?.disabled ? ', stuck' : '')`;
+  const press = async (what: string) => {
+    await page.ask(`${what}?.click()`);
+    await sleep(60);
+  };
+  await press(`document.querySelector(':popover-open .button')`);
+  if (await page.ask<boolean>(`${opener} !== null`)) report('there’s a switch for the glow and no sound', where);
+  await press(`document.querySelector('.corner [aria-label="Sound"]')`);
+  await check(page, `${where}, with the sound on`);
+  await press(opener);
+  if (!(await page.ask<boolean>(`document.querySelector(':popover-open .switch') !== null`))) {
+    report('the glow’s card doesn’t open', where);
+    return;
+  }
+  await check(page, `${where}, the glow’s card`);
+  const seen = [await page.ask<string>(state)];
+  const flick = async () => {
+    await press(`document.querySelector('.switch')`);
+    seen.push(await page.ask<string>(state));
+  };
+  await flick();
+  await flick();
+  await flick();
+  await page.go(HOME);
+  seen.push(await page.ask<string>(state));
+  await flick();
+  await page.calm(true);
+  await page.go(HOME);
+  seen.push(await page.ask<string>(state));
+  await press(opener);
+  await check(page, `${where}, the glow’s card, with less movement`);
+  await page.calm(false);
+  await press(`document.querySelector('.corner [aria-label="Sound"]')`);
+  if (seen.join() !== ['true', 'false', 'true', 'false', 'false', 'true', 'false, stuck'].join()) report(`the glow’s switch goes ${seen.join('; ')}`, where);
+}
+
 /** The home screen, for somebody new and for somebody who's been at it a while, and then the change log. */
 async function home(page: Page): Promise<void> {
   const perks = Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks]));
@@ -734,6 +773,7 @@ async function home(page: Page): Promise<void> {
       })()`);
       if (!card) report('the change log doesn’t open', where);
       else if (card[0] < 0 || card[1] > height || card[2] > card[1]) report('the change log’s too tall', where);
+      await glowSwitch(page, where);
     }
   }
 }

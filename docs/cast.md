@@ -1377,7 +1377,8 @@ in, and she's never met one that she didn't like.
 
 Lyra and Viola sing, and there are never any words. After two good stops on a ride, whichever of them's driving does
 a few seconds of it, and now and then the other one joins in over the radio. It's only for fun, and it never changes
-anything. What they sing is in [themes.md](themes.md).
+anything. How it goes is in
+`src/sound/singing.ts`.
 
 ## All the music at once
 

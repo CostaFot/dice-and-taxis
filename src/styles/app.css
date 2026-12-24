@@ -430,6 +430,10 @@ q > .mention:first-child {
   padding: 0;
 }
 
+.meter.corner-down {
+  flex-direction: column-reverse;
+}
+
 .pill-up {
   animation: up 0.7s;
 }
