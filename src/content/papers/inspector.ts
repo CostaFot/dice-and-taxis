@@ -46,7 +46,7 @@ export const FUTURE_INSPECTIONS: Covers = {
   ],
   'Office gives passenger time back': [
     ['Passenger receives refund, in minutes', 'The time was returned in good condition, and traffic was held while it was put back. It is not usually returnable.'],
-    ['an office gave somebody’s time back. so it had it', 'The minutes were in a drawer, with a name on. Everybody’s missing some. Now we know whose [desk] they’re in.'],
+    ['an office gave their time back. so it had it', 'The minutes were in a drawer, with a name on. Everybody’s missing some. Now we know whose [desk] they’re in.'],
   ],
 };
 
