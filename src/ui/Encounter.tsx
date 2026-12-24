@@ -67,6 +67,11 @@ function Track({ roll, shown, extreme, live }: TrackProps) {
             <strong>{signed(step.value)}</strong> {step.label}
           </li>
         ))}
+        {roll.steps.length > 0 && (
+          <li className={done ? 'sum sum-total sum-in' : 'sum sum-total'}>
+            = <strong>{roll.total}</strong>
+          </li>
+        )}
       </ul>
     </div>
   );
@@ -155,12 +160,18 @@ function Choices({ run, options }: { run: Run; options: readonly Option[] | unde
   );
 }
 
-function Effects({ outcome, ride }: { outcome: Outcome; ride: Ride }) {
+/** What it did, down to what the option cost before anything had happened. */
+function Effects({ outcome, ride, option }: { outcome: Outcome; ride: Ride; option: Option | undefined }) {
   const { minutes = 0, money: change = 0, refund = 0 } = outcome;
   const back = Math.min(Math.round(ride.fare * refund), ride.fare - ride.refunded);
   const list: { text: string; good: boolean }[] = [];
-  if (minutes > 0) list.push({ text: `${mins(minutes)} lost`, good: false });
-  if (minutes < 0) list.push({ text: `${mins(-minutes)} saved`, good: true });
+  // Time put in and time got back both happened, even when they come to nothing.
+  const first = option?.minutes ?? 0;
+  const lost = minutes < first ? first : minutes;
+  const saved = lost - minutes;
+  if (option?.cost) list.push({ text: `−ƒ${option.cost} ${option.costLabel ?? ''}`.trim(), good: false });
+  if (lost > 0) list.push({ text: `${mins(lost)} lost`, good: false });
+  if (saved > 0) list.push({ text: `${mins(saved)} saved`, good: true });
   if (change !== 0) list.push({ text: `${signed(change).replace(/(\d)/, 'ƒ$1')} ${outcome.label ?? ''}`.trim(), good: change > 0 });
   if (back > 0) list.push({ text: `ƒ${back} back`, good: true });
   if (outcome.stranded) list.push({ text: 'You’re on foot', good: false });
@@ -192,7 +203,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
       <MapStage run={run}>
         <TopBar run={run} onHome={game.home} />
       </MapStage>
-      <div className="view">
+      <div className={item.choices?.some((option) => option.certain) === false ? 'view view-busy' : 'view'}>
         <Windscreen
           scene={item.scene}
           id={d.id}
@@ -234,7 +245,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
               )}
               <p className="lead">{active.outcome.text}</p>
               {active.aside && <p>{active.aside}</p>}
-              <Effects outcome={active.outcome} ride={ride} />
+              <Effects outcome={active.outcome} ride={ride} option={item.choices?.[active.choice ?? -1]} />
             </div>
           )}
         </div>

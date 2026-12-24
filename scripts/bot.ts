@@ -4,8 +4,10 @@ import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, offerBy, priceOf, ready } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { type Likely, likely } from '../src/game/likely.ts';
-import { oddsFor } from '../src/game/ride.ts';
+import { canChoose, oddsFor } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
+import { type Range, type Stake, stakesFor } from '../src/game/stakes.ts';
+import { START_MONEY } from '../src/game/tuning.ts';
 import type { Offer, Run, Stars } from '../src/game/types.ts';
 
 /**
@@ -20,24 +22,44 @@ export interface Style {
   holdOut: number;
   /** What they offer, as a share of the asking price. */
   offer: number;
-  /** Below this chance of going well, take the safe option. */
-  nerve: number;
+  /** Reads what the buttons say before pressing one. Anybody else goes for the first. */
+  reads: boolean;
   usesAbilities: boolean;
   chooses: 'first' | 'cheapest' | 'best';
 }
 
 export const STYLES: readonly Style[] = [
   // The one to balance for: reads the cards, dithers, and still mostly makes good choices.
-  { name: 'human', reaction: 4.5, holdOut: 16, offer: 1, nerve: 0.45, usesAbilities: true, chooses: 'best' },
-  { name: 'hasty', reaction: 1, holdOut: 0, offer: 1, nerve: 0, usesAbilities: false, chooses: 'first' },
-  { name: 'cheap', reaction: 1.5, holdOut: 4, offer: 0.85, nerve: 0.4, usesAbilities: false, chooses: 'cheapest' },
-  { name: 'sensible', reaction: 1.5, holdOut: 11, offer: 1, nerve: 0.45, usesAbilities: true, chooses: 'best' },
-  { name: 'haggler', reaction: 1.2, holdOut: 11, offer: 0.75, nerve: 0.45, usesAbilities: true, chooses: 'best' },
+  { name: 'human', reaction: 4.5, holdOut: 16, offer: 1, reads: true, usesAbilities: true, chooses: 'best' },
+  { name: 'hasty', reaction: 1, holdOut: 0, offer: 1, reads: false, usesAbilities: false, chooses: 'first' },
+  { name: 'cheap', reaction: 1.5, holdOut: 4, offer: 0.85, reads: true, usesAbilities: false, chooses: 'cheapest' },
+  { name: 'sensible', reaction: 1.5, holdOut: 11, offer: 1, reads: true, usesAbilities: true, chooses: 'best' },
+  { name: 'haggler', reaction: 1.2, holdOut: 11, offer: 0.75, reads: true, usesAbilities: true, chooses: 'best' },
 ];
 
 /** What somebody takes the words to mean. */
 const MEANS: Record<Likely, number> = { high: 0.8, even: 0.5, low: 0.2 };
 const looks = (chance: number): number => (chance >= 1 ? 1 : chance <= 0 ? 0 : MEANS[likely(chance)]);
+
+/** What a minute's worth, in florins, and what finding another car costs, in minutes. */
+const MINUTE = START_MONEY / 20;
+const ON_FOOT = 10;
+
+/** Minutes this seems to cost, taking the middle of whatever it says. */
+function middle({ minutes, money, onFoot }: Stake): number {
+  const halfway = ([least, most]: Range) => (least + most) / 2;
+  const riding = halfway(minutes) - halfway(money) / MINUTE;
+  return onFoot === 'surely' ? ON_FOOT : onFoot === 'maybe' ? (riding + ON_FOOT) / 2 : riding;
+}
+
+/** What an option looks like costing, in minutes, going by its button. */
+export function looksLike(run: Run, choice: number | null): number {
+  const stakes = stakesFor(run, choice);
+  if (!stakes) return 0;
+  const { first, well, badly } = stakes;
+  const chance = well && badly ? looks(oddsFor(run, choice).good) : well ? 1 : 0;
+  return first.minutes - first.money / MINUTE + (well ? chance * middle(well) : 0) + (badly ? (1 - chance) * middle(badly) : 0);
+}
 
 /** Rough minutes lost per encounter, which is what the stars are for. */
 const TROUBLE: Record<Stars, number> = { 1: 3.4, 2: 2.4, 3: 0.9 };
@@ -159,12 +181,9 @@ export function play(run: Run, style: Style): Trace {
         if (active.stage === 'setup') {
           trace.encounters[active.id] = (trace.encounters[active.id] ?? 0) + 1;
           trace.seconds += 6;
-          const first = looks(oddsFor(run, 0).good);
           const second = encounter(active.id).choices?.[1];
-          const safe = second?.certain !== undefined && (second.cost ?? 0) <= run.money;
-          const other = looks(oddsFor(run, 1).good);
-          const choice = safe ? (first >= style.nerve ? 0 : 1) : other > first && (second?.cost ?? 0) <= run.money ? 1 : 0;
-          perform(run, { type: 'choose', choice });
+          const better = style.reads && second && canChoose(run, second) && looksLike(run, 1) < looksLike(run, 0);
+          perform(run, { type: 'choose', choice: better ? 1 : 0 });
           break;
         }
         if (active.stage === 'result') {

@@ -1326,7 +1326,7 @@ strong {
 
 /* On the shortest phones the dashboard goes, and a bit of roof, because the words can't. */
 .view {
-  --room: max(170px, 100cqh - var(--strip) - 332px);
+  --room: max(142px, 100cqh - var(--strip) - var(--words));
 
   flex: none;
   max-height: var(--room);
@@ -1347,9 +1347,20 @@ strong {
 }
 
 /* The same height from the first line to the last, or the picture would jump while the dice are rolling. */
+.view,
+.sheet-encounter {
+  --words: 382px;
+}
+
+/* Two gambles have more to say. */
+.view-busy,
+.view-busy + .sheet-encounter {
+  --words: 392px;
+}
+
 .sheet-encounter {
   flex: none;
-  min-height: 356px;
+  min-height: var(--words);
   max-height: none;
 }
 
@@ -1577,6 +1588,12 @@ strong {
 
 .sum-down {
   background: var(--bad-soft);
+}
+
+/* What the needle's pointing at. */
+.sum-total {
+  background: var(--ink);
+  color: var(--field);
 }
 
 .outcome {
@@ -2077,6 +2094,10 @@ strong {
   .sheet-booking {
     gap: 5px;
     padding-top: 14px;
+  }
+  .choice {
+    gap: 1px;
+    padding-block: 4px 5px;
   }
 }
 

@@ -1,15 +1,16 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
+import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
-import type { DriverId, Run } from '../src/game/types.ts';
+import type { Driver, DriverId, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
-import { fork } from '../test/helpers.ts';
+import { fork, meet, riding } from '../test/helpers.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
@@ -131,8 +132,30 @@ async function nerves(page: Page): Promise<void> {
   }
 }
 
-/** A choice of way, for the longest appointment there is and in the last light of the day. */
+/**
+ * Everything there is to choose between. All of an encounter has to be there without scrolling, or the player
+ * would be choosing without having read it.
+ */
 async function choices(page: Page): Promise<void> {
+  const scrolls = `(() => { const words = document.querySelector('.sheet .scroll'); return words.scrollHeight > words.clientHeight + 1; })()`;
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const { id, tags, needs, not, onlyTrait, choices } of ENCOUNTERS) {
+      if (!choices) continue;
+      const cast = DRIVERS.filter((d) => !not?.includes(d.id) && (!onlyTrait || [...d.traits, d.hidden].includes(onlyTrait)));
+      const says = (d: Driver) => tags.map((tag) => d.says[tag]).find(Boolean) ?? d.says.default;
+      const chatty = cast.reduce((a, b) => (says(b).length > says(a).length ? b : a));
+      const run = riding(chatty.id);
+      run.money = 99;
+      meet(run, id, needs?.slice());
+      if (run.encounter) run.encounter.says = says(chatty);
+      await open(page, run);
+      const where = `${width}×${height}, ${id} with ${chatty.id}`;
+      await check(page, where);
+      if (await page.ask<boolean>(scrolls)) problems.set(`has to scroll: ${id}`, (problems.get(`has to scroll: ${id}`) ?? new Set()).add(where));
+    }
+  }
+
   const crossroads = fork();
   const words = ({ title, blurb }: (typeof APPOINTMENTS)[number]) => title.length + blurb.length;
   crossroads.journey.appointment = APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id;
