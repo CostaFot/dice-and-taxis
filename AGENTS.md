@@ -204,7 +204,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
-  `report.css` the driver report, `buttons.css` the edge round anything you can press,
+  `report.css` the driver report, `brief.css` the five stamps, the next appointment and whatever's going on,
+  `buttons.css` the edge round anything you can press,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
@@ -309,6 +310,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   encounter that `needs` it, a headline in `news`, a sound in `NEWS_SOUNDS`, and something to see on
   the map, in `OUTSIDE` (`outside.ts`). Give it an upside. Look at the map with the whole city in view
   as well as close up, because there's only room for a few of anything from up there.
+  - One or two of its effects have a `short`, in two or three words, which is all that the appointment says about it until
+    it's tapped. An effect with `anywhere` counts even when the rest of it isn't on the way.
   - One that's in some districts, or slows some roads down, can be worth going round. Give it `ways`: what the
     two buttons say. It needs an encounter of its own for whoever goes through.
   - One that's in the road has `sites`: a few places it can be, each with the roads that are shut, slow

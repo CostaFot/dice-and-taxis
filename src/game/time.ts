@@ -4,7 +4,7 @@ import { CLOCK } from './tuning.ts';
 import type { Ride, Run } from './types.ts';
 
 /** Minutes until an ordinary driver reaches you, for guessing before you've picked one. */
-const PICKUP = 6;
+export const PICKUP = 6;
 /** Fewer spare minutes than this and it's worth mentioning. */
 export const SOON = 5;
 /** And fewer than this is the last chance. */

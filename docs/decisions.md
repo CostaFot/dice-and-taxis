@@ -212,8 +212,8 @@ Costa's rule, from the same brief.
 - **A day that was half finished when this changed is dropped,** because it would carry on with half the
   money. Levels, perks and drivers you know are kept.
 - **The receipt adds up the appointment** on a line of its own, apart from what you've got.
-- **People come before money when a journey's over** (Costa's brother, 24 December). How it went, what the
-  driver thought of you and why, anything you found out about them, then the receipt and what happened on the way.
+- **People come before money when a journey's over** (Costa's brother, 24 December). How it went, what happened on
+  the way, what the driver thought of you and why, anything you found out about them, and then the receipt.
 
 ## How it looks
 
@@ -263,6 +263,8 @@ anywhere else picks the driver. “Hidden” has a card as well, and all it says
   an ordinary one, six minutes away.
 - **One bar, for booking and for the road.** Each block is a minute. Waiting drains them, a bad
   encounter knocks them off and a good one puts them back.
+- **In the car it says the same as when you were booking:** where you're going, when you've got to be there, when you
+  will, and how early that is. The minutes of road left aren't about the deadline, so they're on the map.
 - **It gets nervous in steps.** Under five minutes it's amber and jolts. Under three the whole
   block goes red and the number shakes and counts the seconds. Once you're late it goes dark and
   still, because there's nothing left to hurry for. Anything else that reacts to the time goes by
@@ -275,7 +277,7 @@ sweat, like the portrait in Doom's status bar.
 
 - **The app wants a photo before the first day.** It starts with somebody made up, so one tap is
   enough. After that it's changed from the home screen.
-- **It's in the middle of the top bar all day**, over the marks for the five journeys, and bigger on
+- **It's in the middle of the top bar all day**, over the stamps for the five appointments, and bigger on
   the receipt, on the front page and at the end. How far it hangs down depends on how much map there is to spare.
   Over the windscreen it's never small, because the dice are what it's there for.
 - **Wear only goes up.** Everything that goes wrong adds to it, and so does every journey. Nine lost
@@ -303,6 +305,32 @@ driver said, a hint and a choice were all the same white card.
 - **Whatever isn't a button got flatter in return.** The booking screen has more lines on it than it did, and he asked
   what we'd do about that. So a place with nobody in it is two marks on the field and no box, and a hint is only words.
   The drivers are a bit further apart, so that the edges don't touch, and that came out of the map.
+
+## The day, for somebody who's never seen it
+
+The rest of issue 37. The four screens that aren't the booking or an encounter had everything on them that anybody
+might want, and somebody new reads all of it. Now each says what it's for, and the rest is a tap away.
+
+- **The five appointments have one sign, wherever they are:** five stamps with a number, a tick or a cross in them, and
+  “2 of 5” next to them. Under your face they're the same stamps with no room for the numbers. They were dots on one
+  screen, dashes on another and only words on a third.
+- **Day 1's home screen says what to do and starts it.** The button's “Start day 1” and not “Where to?”, which was a
+  good line and told nobody that there was a day. The drivers are one line, and the villains aren't there, until the
+  first day's over. After that you see who you've met, and the others are behind a button that says how many there are.
+- **An appointment has two numbers:** when to be there and what it pays. Tapping the time says how long the taxi and the
+  ride are going to be and what that leaves. The length of the ride is on the map, on the road it's about. When there
+  are two ways to go, each of them has its own there and on its button.
+- **Anything going on is one line:** what it's called, then a − or a + with two or three words. That's every condition
+  in every city, the inspector, and the prices going up. Tapping it says all of it, as it did before. One that isn't on
+  your way says so and nothing else, unless it's got something that counts wherever you are.
+- **The time at the top says “now” over it,** because there are three other times it could be.
+- **The end of a journey starts with what happened,** in the order it did, with numbers. What you made or lost on it is
+  next to your money, so that the receipt's only there for anybody who wants to check. The button says what's next, or
+  why nothing is.
+- **None of this changes the day.** The money, the dice, the times and what can happen are the same.
+
+Claude picked the words, the two or three words for each of the 58 conditions, what the stamps look like, and that a
+missed appointment's warning comes before what happened.
 
 ## Tapping you, and tapping the map
 
@@ -353,7 +381,7 @@ From Costa's note on city stages, 24 December 2026: Normal City, Future City and
 note calls the City of Unreason. Eldritch City came later that day, from his brother, and what's only true of
 that one is further down. You pick one before the day starts.
 
-- **You pick one every day,** on a screen of its own after “Where to?”. One tap and you're there. A card
+- **You pick one every day,** on a screen of its own after “Start day 1”. One tap and you're there. A card
   shows the roads, a few of the landmarks and the two drivers who are only ever in that city. Those two
   don't open their dossiers from here, because the whole card's one button.
 - **Your level, your perks and who you know go with you.** There's nothing to unlock in one city by playing
@@ -454,8 +482,8 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
 - **Everything's made in code,** like the drawings. The famous meme sounds nearly all belong to
   somebody, and this is a public game in a public repo. So there's an airhorn, a sad trombone, a
   whoopee cushion and a metal pipe, and they're all ours. The tunes are ours or over a century old.
-- **It's silent until you say otherwise.** There are two ways into the first day: "Where to?", with
-  sound, and a smaller "where to?", without. The mute is in the top right corner of every screen,
+- **It's silent until you say otherwise.** There are two ways into the first day: "Start day 1", with
+  sound, and a smaller "start day 1", without. The mute is in the top right corner of every screen,
   because this gets played on buses. The music has its own button on the home screen.
 - **On an iPhone the switch on the side mutes it too,** and other people's music carries on
   underneath. Both are what a web page gets unless it asks for something else, so it doesn't ask.
@@ -580,7 +608,7 @@ in Fantasy City, and The Drowned Herald and The Rational Observer in Eldritch Ci
 - **It's all in one place, the driver report,** from Costa's brother's notes of 24 December 2026. The results had
   three pictures of the same driver on them. Now there's one, with what they gave you, why, what they said, and
   anything that's come out about them along the bottom with a folder on it. If nothing's come out there's
-  nothing there. The screen goes how you did, the driver report, the receipt, then what happened on the way. The
+  nothing there. The screen goes how you did, what happened, the driver report, then the receipt. The
   player's own picture stays where it was, because it's a different person.
 - **A star's the colour of the words around it.** They were pink, and on dusk's pink you couldn't count them
   (1.6:1, and 4.5:1 is what's wanted). One you haven't got is hollow, so nobody has to go by the colour.

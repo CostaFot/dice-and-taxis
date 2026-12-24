@@ -171,9 +171,7 @@ export function Conditions({ run, children }: { run: Run; children?: ReactNode }
               <Picture name={item.id} size={26} />
             </span>
           </button>
-          <div id={`about-${item.id}`} className="about" popover="auto">
-            <ConditionCard item={item} here={way?.meets.includes(item.id) === true} avoided={run.journey.avoided === item.id} news />
-          </div>
+          <AboutCondition item={item} here={way?.meets.includes(item.id) === true} avoided={run.journey.avoided === item.id} />
         </li>
       ))}
       {children}
@@ -181,23 +179,32 @@ export function Conditions({ run, children }: { run: Run; children?: ReactNode }
   );
 }
 
-/** One mark per journey: done, missed, now, or still to come. */
-export function Pips({ run }: { run: Run }) {
-  const kept = run.results.filter((result) => result.onTime).length;
+/** The day's five appointments, and it's the same five stamps wherever they are: a tick, a cross, the one you're on, and the ones still to come. */
+export function Pips({ run }: { run: Run | null }) {
+  const { index, results, misses } = run ?? { index: -1, results: [], misses: 0 };
+  const kept = results.filter((result) => result.onTime).length;
   return (
-    <ol className="pips" aria-label={`Journey ${run.index + 1} of ${JOURNEYS}. ${kept} kept, ${run.misses} missed.`}>
+    <ol className="pips" aria-label={run ? `Appointment ${index + 1} of ${JOURNEYS}. ${kept} kept, ${misses} missed.` : `${JOURNEYS} appointments`}>
       {Array.from({ length: JOURNEYS }, (_, i) => {
-        const result = run.results[i];
-        const kind = result ? (result.onTime ? 'kept' : 'missed') : i === run.index ? 'now' : 'later';
+        const result = results[i];
+        const kind = result ? (result.onTime ? 'kept' : 'missed') : i === index ? 'now' : 'later';
         return (
           <li key={i} className={`pip pip-${kind}`}>
-            {result && <Icon name={result.onTime ? 'check' : 'cross'} size={11} />}
+            {result ? <Icon name={result.onTime ? 'check' : 'cross'} size={13} /> : <span>{i + 1}</span>}
           </li>
         );
       })}
     </ol>
   );
 }
+
+/** The same, with which one you're on in words. */
+export const DaySoFar = ({ run }: { run: Run | null }) => (
+  <div className="so-far">
+    <Pips run={run} />
+    <span aria-hidden={run !== null}>{run ? `${run.index + 1} of ${JOURNEYS}` : 'Five to get to'}</span>
+  </div>
+);
 
 /** On every screen, always in the same corner. It's for when the bus goes quiet. */
 export function SoundButton() {
@@ -294,7 +301,10 @@ export function TopBar({ run, onHome }: { run: Run; onHome: () => void }) {
       <span className={`pill pill-clock pill-${paused ? 'paused' : stopped ? 'stopped' : timeLeft(run).hurry}`}>
         {paused && <Picture name="airplane" size={18} />}
         {stopped && <Icon name="pause" size={13} />}
-        {time(run.clock)}
+        <span>
+          <small>now</small>
+          {time(run.clock)}
+        </span>
       </span>
       <Me run={run} />
       <Purse run={run} className="pill pill-money" />
@@ -368,46 +378,95 @@ export function SecretCard({ who, name, children, wait = 0.15, once }: SecretPro
   );
 }
 
+/** Something that helps or something that doesn't, whichever way round it's said. */
+export const Effect = ({ good, children }: { good: boolean; children: ReactNode }) => (
+  <span className={good ? 'effect-good' : 'effect-bad'}>
+    <Icon name={good ? 'plus' : 'minus'} size={13} />
+    {children}
+  </span>
+);
+
+interface GoingOnProps {
+  /** The card with the rest of it, which is what tapping this opens. */
+  about: string;
+  picture: ReactNode;
+  name: string;
+  className?: string;
+  /** What it does to you, in two or three words each. */
+  children: ReactNode;
+}
+
+/** Something that changes this journey, in one line: what it is, what it costs you and what it's good for. */
+export const GoingOn = ({ about, picture, name, className = '', children }: GoingOnProps) => (
+  <button type="button" className={`going-on ${className}`} popoverTarget={about}>
+    {picture}
+    <strong>{name}</strong>
+    <span className="going-on-does">{children}</span>
+  </button>
+);
+
 interface ConditionProps {
   item: ActiveCondition;
   here: boolean;
   /** The app's going round it without having to ask. */
   avoided: boolean;
-  news: boolean;
-  children?: ReactNode;
 }
 
-/** What's going on in the city and what it does to you. Shorter once the player has read it. */
-export function ConditionCard({ item, here, avoided, news, children }: ConditionProps) {
+/** What's going on in the city, in a line. `children` is whatever goes off when it's new. */
+export function ConditionLine({ item, here, avoided, children }: ConditionProps & { children?: ReactNode }) {
+  const { name, rarity, effects } = CONDITIONS[item.id];
+  return (
+    <>
+      <GoingOn
+        about={`about-${item.id}`}
+        name={name}
+        className={`going-on-${rarity}`}
+        picture={
+          <>
+            <Picture name={item.id} size={34} />
+            {children}
+          </>
+        }
+      >
+        {!here && <span>{avoided ? 'We’re going round it' : 'Not on your way'}</span>}
+        {effects.map(({ good, short, text, anywhere }) => short && (here || anywhere) && <Effect key={text} good={good}>{short}</Effect>)}
+      </GoingOn>
+      <AboutCondition item={item} here={here} avoided={avoided} />
+    </>
+  );
+}
+
+/** What it is and everything it does to you, for whoever's tapped it. */
+function AboutCondition({ item, here, avoided }: ConditionProps) {
   const { id } = item;
   const condition = CONDITIONS[id];
   const place = troubleOf(item)?.site.place;
   return (
-    <article className={`condition condition-${condition.rarity}`}>
-      <Picture name={id} size={40} />
-      <div>
-        <h3>
-          {condition.name}
-          {!news && <small>still going</small>}
-        </h3>
-        {news && <p>{condition.headline}</p>}
-        {here ? (
+    <div id={`about-${id}`} className="about" popover="auto">
+      <article className={`condition condition-${condition.rarity}`}>
+        <Picture name={id} size={40} />
+        <div>
+          <h3>{condition.name}</h3>
+          <p>{condition.headline}</p>
+          {!here && (
+            <p className="condition-away">
+              {place && `That’s ${place}. `}
+              {avoided ? 'We’re taking you round it this time.' : place ? 'You don’t go near it on this one.' : 'You don’t go through it on this one.'}
+            </p>
+          )}
           <ul>
-            {condition.effects.map((effect) => (
-              <li key={effect.text} className={effect.good ? 'effect-good' : 'effect-bad'}>
-                <Icon name={effect.good ? 'plus' : 'minus'} size={14} />
-                {told(item, effect.text)}
-              </li>
-            ))}
+            {condition.effects.map(
+              ({ good, text, anywhere }) =>
+                (here || anywhere) && (
+                  <li key={text} className={good ? 'effect-good' : 'effect-bad'}>
+                    <Icon name={good ? 'plus' : 'minus'} size={14} />
+                    {told(item, text)}
+                  </li>
+                ),
+            )}
           </ul>
-        ) : (
-          <p className="condition-away">
-            {place && `That’s ${place}. `}
-            {avoided ? 'We’re taking you round it this time.' : place ? 'You don’t go near it on this one.' : 'You don’t go through it on this one.'}
-          </p>
-        )}
-      </div>
-      {children}
-    </article>
+        </div>
+      </article>
+    </div>
   );
 }

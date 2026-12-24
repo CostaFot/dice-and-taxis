@@ -86,6 +86,16 @@ describe('the city', () => {
     }
   });
 
+  it('puts what every condition does on one line, with the rest a tap away', () => {
+    for (const { name, effects } of CONDITION_LIST) {
+      const short = effects.flatMap((effect) => effect.short ?? []);
+      expect(short.length, name).toBeGreaterThanOrEqual(1);
+      expect(short.length, name).toBeLessThanOrEqual(2);
+      expect(short.join('').length, name).toBeLessThanOrEqual(34);
+      for (const says of short) expect(says, name).toMatch(/^[A-Z][^.!?]*$/);
+    }
+  });
+
   it('gives every condition an upside', () => {
     for (const condition of CONDITION_LIST) {
       expect(condition.effects.some((effect) => effect.good), condition.name).toBe(true);

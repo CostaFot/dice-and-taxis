@@ -1,0 +1,187 @@
+/* The day's five appointments, and the one that's next. */
+
+/* Five stamps: a tick, a cross, the one you're on and the ones still to come. They're the same wherever they are,
+   and each of them's different without its colour. Your face has the small ones, in you.css. */
+
+.pips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pip {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  color: #fff;
+  font: italic 800 15px/1 var(--display);
+}
+
+.pip-now {
+  background: var(--ink);
+  color: var(--field);
+}
+
+.pip-kept {
+  background: var(--go);
+}
+
+.pip-missed {
+  background: var(--flame);
+}
+
+.pip-later {
+  border: 2px dashed var(--ink-2);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.so-far {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-2);
+}
+
+/* When, and what for. The one you can tap has an edge, and the other's the same without it. */
+.deal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  /* Room for the bottom of the button. */
+  margin-bottom: 3px;
+}
+
+.deal > .meter {
+  display: grid;
+  gap: 2px;
+  align-content: center;
+  text-align: left;
+}
+
+.deal small {
+  font: 500 14px/1.1 var(--text);
+  color: var(--ink-2);
+}
+
+.deal strong {
+  font: italic 800 28px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.be-there strong {
+  color: var(--cab);
+}
+
+/* What that time's made of. */
+.adds-up {
+  display: grid;
+  gap: 5px;
+}
+
+.adds-up > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.adds-up dd {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.adds-up > :last-child {
+  padding-top: 6px;
+  border-top: 2px dashed var(--line);
+  font-weight: 700;
+}
+
+/* Something going on, in a line. The whole of it's on the card behind it. */
+.going-on {
+  display: grid;
+  grid-template: 'picture name' auto 'picture does' auto / 34px 1fr;
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 3px;
+  padding: 5px 10px 7px;
+  border-radius: var(--round);
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.15;
+}
+
+.going-on > svg {
+  grid-area: picture;
+}
+
+.going-on > strong {
+  grid-area: name;
+  font: italic 800 20px/1 var(--display);
+}
+
+.going-on-does {
+  grid-area: does;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-weight: 700;
+}
+
+.going-on-does > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.going-on-does svg {
+  flex: none;
+  align-self: start;
+  margin-top: 2px;
+}
+
+/* The app's got a reason for the prices, and it isn't always a short one. */
+.going-on-why {
+  text-wrap: balance;
+}
+
+.going-on-rare,
+.going-on-legendary {
+  --good: var(--outline);
+  --bad: var(--outline);
+}
+
+.going-on-rare {
+  background: var(--lime);
+  color: var(--outline);
+}
+
+.going-on-legendary {
+  --good: #fff;
+  --bad: #fff;
+
+  background: var(--violet);
+  color: #fff;
+}
+
+/* On the way there, or on each of the two ways. */
+.ride-length rect {
+  fill: var(--route);
+  stroke: var(--route-edge);
+}
+
+.ride-length text {
+  fill: var(--route-edge);
+  font: italic 800 16px var(--display);
+  text-anchor: middle;
+}
