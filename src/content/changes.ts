@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.17.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The dice hanging in the taxi bounce when you tap them as well. Not while they’re rolling. They’re concentrating.', ticket: 'COS-611', issue: 32 },
+      { says: 'Tapping the dice no longer flashes a blue box over them on some phones.', ticket: 'COS-611', issue: 32 },
+    ],
+  },
+  {
     version: '0.16.0',
     date: '2026-12-24',
     changes: [{ says: 'Tap the dice under the sign and they bounce. It isn’t a roll, so don’t read anything into it.', ticket: 'COS-607', issue: 32 }],

@@ -268,7 +268,10 @@ react. Tap the map and the city does.
 - **Landmarks bounce and the taxi hops and toots.** A sign still opens its card and a landmark still says its line.
 - **A drag isn't a tap,** and a new tap takes over from the last one, so nothing queues up.
 - **The dice under the sign bounce as well** (issue 32). The one you tap hops up its string and knocks the other one
-  away. Only on the home screen: the sign in the front page's advert is a picture of a sign.
+  away. The sign in the front page's advert doesn't, because it's a picture of a sign.
+- **So do the ones hanging from the driver's mirror,** but only while they're hanging there. From the moment you
+  choose until the sum's done they can't be tapped, so nobody thinks a tap changes the roll. The numbers on them never
+  change either way.
 
 ## What flies about
 
