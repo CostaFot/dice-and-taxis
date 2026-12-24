@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DOSSIERS } from '../src/content/dossiers.ts';
 import { DRIVERS, driver } from '../src/content/drivers.ts';
 import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
+import { FORMS, MOVES, POWERS } from '../src/content/powers.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun, wayOf } from '../src/game/run.ts';
@@ -169,6 +170,29 @@ describe('cues', () => {
     expect(after(FAMILIAR.talent + 1, 6).says).toEqual([]);
   });
 
+  it('says goodbye on the way out, late or not, but not when somebody’s walking', () => {
+    const { farewell } = driver('priya');
+    const after = (spare: number) => {
+      const run = riding('priya');
+      if (run.ride) run.ride.stops = [];
+      run.clock = run.journey.deadline - (run.ride?.left ?? 0) - spare;
+      let was = run;
+      until(run, () => {
+        if (run.phase === 'ride') was = structuredClone(run);
+        return run.phase === 'results';
+      });
+      return [was, run] as const;
+    };
+    const says = ([was, run]: readonly [Run, Run]) => cuesFor({ ...home, screen: 'day', run: was }, { ...home, screen: 'day', run }).flatMap((cue) => ('says' in cue ? [cue.says] : []));
+    expect(farewell).toBeDefined();
+    expect(says(after(6))).toEqual([farewell]);
+    expect(says(after(-6))).toEqual([farewell]);
+    const [was, run] = after(6);
+    const last = run.results.at(-1);
+    if (last) Object.assign(last, { arrivedAt: null, onTime: false, missed: 'broke' });
+    expect(says([was, run])).toEqual([]);
+  });
+
   it('dings for every level, once the bar gets there', () => {
     const one = levelCues(0, 5000);
     const dings = one.filter((cue) => 'play' in cue && cue.play === 'levelUp');
@@ -227,10 +251,18 @@ describe('sounds', () => {
     for (const d of DRIVERS) {
       const { facts = [], talent } = DOSSIERS[d.id] ?? {};
       const slips = [...facts, ...(talent ? [talent] : [])].map(({ says }) => says);
-      for (const line of [d.quote, d.cancelReason, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says), ...slips]) {
+      const asked = (POWERS[d.id]?.moves ?? []).flatMap((id) => [MOVES[id].says, ...(MOVES[id].surprises ?? []).map(({ says }) => says)]);
+      const farewell = d.farewell ? [d.farewell] : [];
+      for (const line of [d.quote, d.cancelReason, ...farewell, ...d.accept, ...d.reject, ...d.idle, ...d.good, ...d.bad, ...Object.values(d.says), ...slips, ...asked]) {
         expect(phones(line).length, line).toBeGreaterThan(1);
       }
     }
+  });
+
+  it('has something for every form, and for every move that isn’t for changing into one', () => {
+    for (const id of Object.keys(FORMS)) expect(SOUNDS, id).toHaveProperty([`form/${id}`]);
+    const silent = Object.values(MOVES).filter(({ id, form, boost }) => !form && !boost?.form && !(`move/${id}` in SOUNDS));
+    expect(silent.map(({ id }) => id)).toEqual([]);
   });
 
   it('has something for every scene there’s an encounter for', () => {
