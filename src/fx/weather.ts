@@ -301,7 +301,7 @@ export function fog(): Happening {
   }));
 
   /** All the banks in one go, or they'd be darker where they overlap. */
-  function outline(scene: Scene, down: number): Path2D {
+  function outline(scene: Scene): Path2D {
     const { camera, width, height, now } = scene;
     const middle = onMap(scene, { x: width / 2, y: height / 2 });
     const path = new Path2D();
@@ -310,8 +310,8 @@ export function fog(): Happening {
       const wide = bank.wide * camera.scale;
       if (!inView(scene, at, wide * 1.4)) continue;
       for (const [x, y, r] of LUMPS) {
-        path.moveTo(at.x + (x + r) * wide, at.y + y * wide + down);
-        path.arc(at.x + x * wide, at.y + y * wide + down, r * wide, 0, Math.PI * 2);
+        path.moveTo(at.x + (x + r) * wide, at.y + y * wide);
+        path.arc(at.x + x * wide, at.y + y * wide, r * wide, 0, Math.PI * 2);
       }
     }
     return path;
@@ -320,27 +320,33 @@ export function fog(): Happening {
   return {
     under(scene) {
       const { context, width, height, color, now, focus } = scene;
-      const back = outline(scene, Math.max(4, 9 * scene.camera.scale));
-      const front = outline(scene, 0);
+      const lumps = outline(scene);
+      const lower = Math.max(4, 9 * scene.camera.scale);
       const you = onScreen(scene, focus);
       const clear = sized(scene, 50) * (1 + Math.sin(now * 1.7) * 0.03);
-      // You can see as far as the nearest lamp post, and less well for a bit after that.
-      for (const [hole, strong] of [[clear, 0.45], [clear * 1.5, 1]] as const) {
+      // You can see as far as the nearest lamp post, and less well for a bit after that. Past there it's as thick as two
+      // coats and it's only painted once, because a phone can't keep up with painting all of it twice.
+      const thinly = (alpha: number) => alpha * 0.45;
+      const thickly = (alpha: number) => 1 - (1 - thinly(alpha)) * (1 - alpha);
+      for (const [from, to, as] of [[clear, clear * 1.5, thinly], [clear * 1.5, Infinity, thickly]] as const) {
         context.save();
         const seen = new Path2D();
-        seen.rect(0, 0, width, height);
-        seen.moveTo(you.x + hole, you.y);
-        seen.arc(you.x, you.y, hole, 0, Math.PI * 2);
+        if (to < Infinity) seen.arc(you.x, you.y, to, 0, Math.PI * 2);
+        else seen.rect(0, 0, width, height);
+        seen.moveTo(you.x + from, you.y);
+        seen.arc(you.x, you.y, from, 0, Math.PI * 2);
         context.clip(seen, 'evenodd');
         context.fillStyle = color('fog');
-        context.globalAlpha = 0.34 * strong;
+        context.globalAlpha = as(0.34);
         context.fillRect(0, 0, width, height);
         context.fillStyle = color('fog-shade');
-        context.globalAlpha = 0.5 * strong;
-        context.fill(back);
+        context.globalAlpha = as(0.5);
+        context.translate(0, lower);
+        context.fill(lumps);
+        context.translate(0, -lower);
         context.fillStyle = color('fog');
-        context.globalAlpha = 0.72 * strong;
-        context.fill(front);
+        context.globalAlpha = as(0.72);
+        context.fill(lumps);
         context.restore();
       }
     },
