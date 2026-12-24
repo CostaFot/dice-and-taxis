@@ -1229,6 +1229,36 @@ export interface Gossip {
   weight?: number;
 }
 
+/** To the player, about something they've decided, about what's going on, or about nothing much. */
+export type ChatKind = 'to_you' | 'choice' | 'journey' | 'just_them';
+
+/** What the player's just gone for: the option that rolls, the one that's certain, the one that costs money, or shouting. */
+export type Chose = 'risked' | 'safe' | 'paid' | 'shouted';
+
+/**
+ * Something that's true as they set off. `again` is a passenger they've finished a journey with, and `letDown`
+ * is one that somebody else left behind on this one. `haggled` and `tipped` are what the player offered, and
+ * `round` is choosing not to go through whatever's in the way. `early` and `late` are how it looks from here.
+ */
+export type Fact = 'again' | 'letDown' | 'haggled' | 'tipped' | 'round' | 'first' | 'last' | 'night' | 'early' | 'late';
+
+/** Something a driver says to the player. Nobody else gets a mention: that's gossip. */
+export interface Chat {
+  id: string;
+  speaker: DriverId;
+  kind: ChatKind;
+  says: string;
+  /** Only said while one of these is going on. */
+  needs?: readonly ConditionId[];
+  /** Only said when all of these are true. */
+  when?: readonly Fact[];
+  /** Only said to somebody whose last journey was with one of these. */
+  after?: readonly DriverId[];
+  /** Only said just after a choice like this, and only if it went this way when it says which. */
+  chose?: Chose;
+  went?: 'good' | 'bad';
+}
+
 export interface Ride {
   driver: DriverId;
   fare: number;
@@ -1250,6 +1280,8 @@ export interface Ride {
   says: string;
   /** Which line of gossip that is, if it's one. */
   gossip?: string;
+  /** What they've said to the player on this ride, if it's one of those. Nobody does both. */
+  chat?: string;
   /** Only for drivers with a `Power`. What the meter says. */
   gauge?: number;
   /** What they've been told to turn into. */
@@ -1381,7 +1413,7 @@ export interface Run {
   seen: string[];
   /** The ones from earlier days, latest last. */
   heard: string[];
-  /** Gossip the player's been told, today and before, latest last. */
+  /** Gossip the player's been told, and what's been said to them, today and before, latest last. */
   overheard?: string[];
   /** This journey's paperwork, turned into a result on arrival. */
   ledger: LedgerLine[];

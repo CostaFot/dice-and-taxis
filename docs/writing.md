@@ -49,6 +49,8 @@ cars. Swearing's fine from a driver who would.
 | `cancelNews` | The headline for it | It's the app again |
 | `farewell` | As they drop you off | It can't say how the day went |
 | `review` | At the end of the ride | It's what they made of you. A driver can love you on the day you miss a wedding |
+| `chat.ts` | Now and then, in place of what they'd have said as they set off or after something's over | See “Drivers talking to you” |
+| `gossip.ts` | The same, as they set off | See “Drivers on each other” |
 
 What a driver's hiding can be hinted at in any of these and never said. `npm run screens` finds a line that
 gets cut short on somebody's phone.
@@ -85,6 +87,18 @@ written about both of them, and don't make up a history that nobody else knows a
 
 Secrets are off limits. [cast.md](cast.md) says what each driver's is about, and only their dossier gets to
 tell it. If yours comes close by accident, change yours.
+
+## Drivers talking to you
+
+It's a remark and not a conversation. Nobody waits for an answer, and it never asks for one that matters.
+
+- **Everybody has their own idea of who you are.** To Nyx-9 you're a parcel, to Sir Pouncealot you're the quest
+  and to DJ Handbrake you're the crowd. Start there, and most of the line's written.
+- **A line about a choice only knows what kind it was:** a gamble, the safe one, the one that costs money, or
+  shouting. It has to be true of a toll, a goose and a marrow. If it needs to know which, it's a `saysAt`.
+- **It has to be at least as good as what it's in place of,** which is their `idle`, or their `good` or `bad`.
+- **“You paid”, “you again” and “we're late”** have opened a lot of these. Start somewhere else if you can.
+- **No names.** If it's about another driver it's gossip, and it goes there.
 
 ## What's never the joke
 

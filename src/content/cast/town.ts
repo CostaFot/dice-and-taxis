@@ -410,7 +410,7 @@ export const TOWN: readonly Driver[] = [
     review: { good: 'Kept their eyes open. Respect.', bad: 'Went green at the second bend.' },
   },
   {
-    // Taught geography for thirty-one years. Ballroom on Thursdays, with his wife, who leads.
+    // Taught geography for thirty-one years. Ballroom on Wednesdays, with his wife, who leads.
     id: 'singh',
     name: 'Singh',
     short: 'Singh',

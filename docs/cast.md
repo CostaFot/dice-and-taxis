@@ -12,11 +12,11 @@ A new driver gets an entry first and their lines second.
   need to have seen it.
 - **In the data** is their id, what's on their card and what they're hiding. What each of those does is next
   to its name in `traits.ts`.
-- **Quotes are lines that are in the game.** Everything else is how we read them. “Not seen yet” means that no
-  line's ever shown it, so the first one that does had better be good.
+- **Quotes are lines that are in the game.** Everything else is how we read them. If one ever says “not
+  seen yet”, no line's shown it, so the first one that does had better be good.
 - **Laughs at, and never at,** is a rule for writers. The game's never said it.
 - **People** is everybody they've mentioned, and any driver who's in their dossier. What they make of the
-  other drivers is in `gossip.ts`, over their lines.
+  other drivers is in `gossip.ts`, over their lines, and what they say to you is in `chat.ts`.
 - **Secret** is what only a dossier gets to tell. Some of them are only half told: the other half's in somebody
   else's, with no name on it, and nobody in the game ever puts the two together. That's for the player to do.
   Don't do it for them in a line, a headline or any gossip. This page doesn't say who goes with who either.
@@ -25,8 +25,8 @@ A new driver gets an entry first and their lines second.
   comes from where they're from: there's nothing Greek about Stavros's, or Japanese about Kenji's.
 - **Not settled** is what nobody's decided. Don't decide it in a joke.
 
-Two more files count as much as this one. `dossiers.ts` is what comes out about somebody once you've ridden with
-them enough. `gossip.ts` is what the drivers think of each other.
+Three more files count as much as this one. `dossiers.ts` is what comes out about somebody once you've ridden with
+them enough. `gossip.ts` is what the drivers think of each other, and `chat.ts` is what they say to you.
 
 | The show | What to take from it |
 | --- | --- |
@@ -448,7 +448,7 @@ without it. Costa's brother likes them best, and asked for more of them.
 - **Remember:** it's the business that's funny. Being Italian isn't the joke.
 - **Pleased:** “You see? Manners.”
 - **When it goes wrong:** “I'm not angry. I'm taking notes.”
-- **Caught out:** not seen yet. Nobody's been rude enough to try.
+- **Caught out:** “That surprised me. You didn't see that. Say you didn't see it.”
 - **Means it:** “My mother raised me to be polite, and to sit facing the door.”
 - **People:** his mother, and a sister who'll want to know why he's sad. An officer, and her whole family.
   “Lovely family.” A nephew, who does a very good ear.
@@ -566,7 +566,7 @@ without it. Costa's brother likes them best, and asked for more of them.
 - **Remember:** she's like this because she's Ms Tanaka. It's got nothing to do with where she's from.
 - **Pleased:** “Adequate. Do continue.”
 - **When it goes wrong:** “This will be in the minutes.”
-- **Caught out:** not seen yet. It isn't on the schedule.
+- **Caught out:** “I hadn't foreseen that. Please don't tell the calendar.”
 - **Means it:** it's in what she's already done for you. “I've already fastened your seat belt.”
 - **People:** your mum, who she gets on with. Two traffic lights that have replied.
 - **Secret:** the one time she was early.
@@ -585,7 +585,7 @@ audience is never going to know.
 - **Laughs at:** panic, and bad crossword clues. Never at somebody while they're still in trouble.
 - **Pleased:** “And that's why I carry string.”
 - **When it goes wrong:** “Fine. Plan C.”
-- **Caught out:** not seen yet. She'd have a plan for it.
+- **Caught out:** “That was plan A. I'd been saving it.”
 - **Means it:** “And nobody noticed. That's the job.”
 - **People:** a circus, an elephant, and a second-best Robin Hood. Most of the city owes her one.
 - **Secret:** her one night on the stage.
@@ -994,7 +994,7 @@ the next one.
 - **Pleased:** “Rocket on the inside! Unbelievable scenes!”
 - **When it goes wrong:** “That's racing, folks.”
 - **Caught out:** “World champion, 1974. And 1975, until they checked.”
-- **Means it:** not seen yet. He's always got his helmet on.
+- **Means it:** “Between us? It's nice, having somebody to tell.” It's the only time he isn't commentating.
 - **People:** “My public! Both of them!” His mother, who went home without him and left the light on.
 - **Secret:** what's on the cassette.
 - **Music:** it's all finale. The last four bars of something triumphant, and then the last four bars of it

@@ -1,13 +1,11 @@
 import { driver } from '../content/drivers.ts';
 import { GOSSIP } from '../content/gossip.ts';
 import { chance, pickWeighted } from './rng.ts';
-import { CLOCK } from './tuning.ts';
+import { toRead, untilNext } from './time.ts';
 import type { DriverId, Gossip, Ride, Run, Segment } from './types.ts';
 
 /** How often they've got something to say about somebody, as long as there's time to say it. */
 const CHANCE = 0.5;
-/** Seconds to notice that somebody's talking, and how many letters get read in one. */
-const READING = { notice: 0.5, letters: 18 };
 /** How many other lines go by before one can come round again, and before anybody's brought up twice. */
 const REST = { line: 12, name: 3 };
 /** The weather doesn't last, so what they've got to say about it comes first. */
@@ -26,7 +24,7 @@ export const plain = (line: Gossip): string => line.segments.map((segment) => (s
 /** Everybody it mentions. */
 export const mentions = (line: Gossip): DriverId[] => line.segments.flatMap((segment) => (segment.type === 'text' ? [] : [segment.driver]));
 
-export const secondsToRead = (line: Gossip): number => READING.notice + plain(line).length / READING.letters;
+export const secondsToRead = (line: Gossip): number => toRead(plain(line));
 
 /**
  * Now and then, what a driver says as they set off is about one of the others. Only if there's time to read
@@ -36,9 +34,10 @@ export function gossip(run: Run, ride: Ride): void {
   const dice = { rng: run.seed + 7919 * run.index + 104729 * run.rode.length };
   if (!chance(dice, CHANCE)) return;
 
-  const road = ((ride.stops[0] ?? 1) - ride.done) / (1 - ride.done);
-  const seconds = (road * ride.left) / CLOCK.driving;
-  const told = run.overheard ?? [];
+  const seconds = untilNext(ride);
+  // What's been said to them is remembered in the same list.
+  const heard = run.overheard ?? [];
+  const told = heard.filter((id) => byId.has(id));
   const { city = 'normal' } = run;
   const names = told.slice(-REST.name).flatMap((id) => byId.get(id) ?? []).flatMap(mentions);
   const could = GOSSIP.filter(
@@ -56,5 +55,5 @@ export function gossip(run: Run, ride: Ride): void {
 
   ride.says = plain(line);
   ride.gossip = line.id;
-  run.overheard = [...told.filter((id) => id !== line.id), line.id];
+  run.overheard = [...heard.filter((id) => id !== line.id), line.id];
 }

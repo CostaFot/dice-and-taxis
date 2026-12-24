@@ -36,7 +36,7 @@ export interface Save {
   /** Drivers whose hidden trait is known, and drivers ridden with. */
   known: DriverId[];
   met: DriverId[];
-  /** Encounters they've had and gossip they've been told, latest last. */
+  /** Encounters they've had, gossip they've been told and what's been said to them, latest last. */
   heard: string[];
   days: number;
   best: number;

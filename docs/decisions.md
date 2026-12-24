@@ -72,6 +72,23 @@ From Costa's brief on gossip, 24 December 2026.
 - **You hear all of somebody's lines before any of them comes round again.** They're remembered in the same
   list as the encounters.
 
+## What they say to you
+
+From MikeFot's brief in issue 8, 24 December 2026.
+
+- **It's the same bubble, and it's only a remark.** There's no answer to give, no score, and nothing in the save but
+  which lines you've heard, which are in the same list as the gossip.
+- **There are four kinds:** to you, about something you've just decided, about what's going on, and about nothing
+  much. Everybody has some of each.
+- **It's about one ride in three, once at most.** It's never on a ride that had gossip in it, and never while an
+  inspector's after you. It waits until there's time to read it.
+- **Something that's only true now comes first:** the weather, being late, somebody else having left you behind.
+  What they've never said to you comes before what they have.
+- **It only knows what's really happened.** A line about a choice goes by the kind of option it was and never by
+  its words, so changing an option can't break one. When nobody chose anything, nobody says anything about it.
+- **It has dice of its own,** like gossip. A day goes exactly the way it would have without.
+- **Nothing about what you're wearing.** The rules don't know what you look like, and it isn't worth telling them.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It
