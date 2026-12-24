@@ -182,6 +182,32 @@ const list: Trait[] = [
     blurb: 'The police look in and see an empty seat.',
     mods: { police: 4 },
   },
+
+  // Talents, which take a lot of journeys to come out. No better than anybody else's traits, and no worse.
+  {
+    id: 'readsLips',
+    name: 'Reads lips',
+    blurb: 'Adds 2 to any roll about a conversation or the police.',
+    mods: { conversation: 2, police: 2 },
+  },
+  {
+    id: 'perfectPitch',
+    name: 'Perfect pitch',
+    blurb: 'Adds 2 to any roll about traffic or the engine.',
+    mods: { traffic: 2, mechanical: 2 },
+  },
+  {
+    id: 'everyTurning',
+    name: 'Every wrong turning',
+    blurb: 'Adds 3 to any roll about finding the way.',
+    mods: { route: 3 },
+  },
+  {
+    id: 'smallTalk',
+    name: 'Small talk',
+    blurb: 'Adds 3 to any roll about a conversation.',
+    mods: { conversation: 3 },
+  },
 ];
 
 export const TRAITS = Object.fromEntries(list.map((trait) => [trait.id, trait])) as Record<TraitId, Trait>;

@@ -335,7 +335,7 @@ function turnsOut(ride: Ride, item: Encounter, choice: number | null, thrown: Ba
 
 /**
  * What the player can work out before choosing: the chance it goes well, and whether a trait
- * they know about takes over. Hidden traits they haven't learned are left out on purpose.
+ * they know about takes over. Whatever they haven't found out yet is left out on purpose.
  */
 export function oddsFor(run: Run, choice: number | null): Odds {
   const { ride, encounter } = run;

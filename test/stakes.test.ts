@@ -5,7 +5,7 @@ import { TRAITS } from '../src/content/traits.ts';
 import { refundOf } from '../src/game/money.ts';
 import { advanceEncounter, canChoose, choose, closeEncounter, oddsFor, refusalOf } from '../src/game/ride.ts';
 import { isForegone, type Range, type Stakes, stakesFor } from '../src/game/stakes.ts';
-import { START_MONEY } from '../src/game/tuning.ts';
+import { FAMILIAR, START_MONEY } from '../src/game/tuning.ts';
 import type { Band, DriverId, Effects, Encounter, Outcome, Run } from '../src/game/types.ts';
 import { meet, riding } from './helpers.ts';
 
@@ -17,6 +17,7 @@ const castOf = ({ onlyTrait, not }: Encounter) =>
 function aboard(id: DriverId, known = true): Run {
   const run = riding(id, { seed: 3 });
   run.known = known ? [id] : [];
+  run.trips = known ? { [id]: FAMILIAR.talent } : {};
   return run;
 }
 

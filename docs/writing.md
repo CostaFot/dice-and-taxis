@@ -82,6 +82,9 @@ What somebody says about another driver is mostly about themselves: who they loo
 money, what they've misunderstood. A list of insults isn't gossip. Take the facts from what's already
 written about both of them, and don't make up a history that nobody else knows about.
 
+Secrets are off limits. [cast.md](cast.md) says what each driver's is about, and only their dossier gets to
+tell it. If yours comes close by accident, change yours.
+
 ## What's never the joke
 
 - **Anybody's body, face, age or skin,** and that includes the player's. What they've chosen to wear can get

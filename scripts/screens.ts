@@ -7,9 +7,10 @@ import { advance, perform } from '../src/game/engine.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
 import { edition } from '../src/game/edition.ts';
 import { frontPage } from '../src/game/paper.ts';
-import { loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
+import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
+import { FAMILIAR } from '../src/game/tuning.ts';
 import type { CityId, Driver, DriverId, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
@@ -18,7 +19,7 @@ import { fork, meet, riding } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, every driver, the biggest sums, every choice, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, the biggest sums, every choice, every driver and their dossier, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -70,6 +71,10 @@ function look(): string[] {
   }
   const papers = document.querySelector('.edition');
   if (papers && getComputedStyle(papers).visibility === 'hidden') say('never came out', papers);
+  // Whatever they're saying goes under the button, however much of it there is.
+  const shut = document.querySelector('.dossier-shut span');
+  const bubble = document.querySelector('.dossier .speech');
+  if (shut && bubble && bubble.getBoundingClientRect().top < shut.getBoundingClientRect().bottom) say('under the close button', bubble);
   for (const row of document.querySelectorAll('.row:not(.row-empty)')) {
     const box = row.getBoundingClientRect();
     const who = row.querySelector('.row-who') as HTMLElement;
@@ -88,14 +93,18 @@ async function check(page: Page, where: string): Promise<void> {
   for (const problem of [...(await page.ask<string[]>(`(${look.toString()})()`)), ...page.errors().map((error) => `error: ${error}`)]) report(problem, where);
 }
 
-/** Opens the app in the middle of this day, for somebody who's had this many already. */
-async function open(page: Page, run: Run, days = 1, rest: Partial<Save> = {}): Promise<void> {
-  const save = JSON.stringify({ ...newSave(), days, ...rest });
+/** Opens the app with this much behind you, and in the middle of this day if there is one. */
+async function start(page: Page, save: Save, run?: Run): Promise<void> {
   // The app saves on its way out, which would write over what's just been put there.
-  await page.ask(`localStorage.setItem('dice-and-taxis:save', ${JSON.stringify(save)});
-    localStorage.setItem('dice-and-taxis:run', ${JSON.stringify(JSON.stringify(run))});
+  await page.ask(`localStorage.setItem('dice-and-taxis:save', ${JSON.stringify(JSON.stringify(save))});
+    ${run ? `localStorage.setItem('dice-and-taxis:run', ${JSON.stringify(JSON.stringify(run))})` : `localStorage.removeItem('dice-and-taxis:run')`};
     Storage.prototype.setItem = Storage.prototype.removeItem = () => {}`);
   await page.go(HOME);
+}
+
+/** The same, for somebody who's had this many days already. */
+async function open(page: Page, run: Run, days = 1, rest: Partial<Save> = {}): Promise<void> {
+  await start(page, { ...newSave(), days, ...rest }, run);
   await page.ask(`document.querySelector('.where-to').click()`);
   await sleep(80);
 }
@@ -129,6 +138,41 @@ async function cast(page: Page): Promise<void> {
           await check(page, `${width}×${height}, ${slots} drivers`);
           if (Math.abs((await page.ask<number>(SHEET_TOP)) - still) > 0.5) report(`moves when you tap: ${d.name}`, `${width}×${height}, ${slots} drivers`);
         }
+      }
+    }
+  }
+}
+
+/** Everybody's dossier, with nothing in it, some of it and all of it, saying everything they've got to say. */
+async function dossiers(page: Page): Promise<void> {
+  // The wordiest thing that's really happened with each of them.
+  const past: Partial<Record<DriverId, History>> = {};
+  const words = ({ first, last, review, news }: History) => [first?.to, last?.to, review?.text, news?.text].join('').length;
+  for (let seed = 0; seed < 300; seed++) {
+    const run = startRun({ seed, loadout: loadoutFor(newSave()) });
+    playedBy(run, STYLES[seed % STYLES.length] as Style);
+    for (const [id, history] of Object.entries(historyWith(newSave(), run)) as [DriverId, History][]) {
+      const known = past[id];
+      if (!known || words(history) > words(known)) past[id] = history;
+    }
+  }
+  const met = DRIVERS.map((d) => d.id);
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const trips of [0, FAMILIAR.facts[1], FAMILIAR.talent]) {
+      const history = trips === 0 ? {} : Object.fromEntries(met.map((id) => [id, { first: null, last: null, review: null, news: null, ...past[id], trips }]));
+      await start(page, { ...newSave(), days: 9, met, known: trips === 0 ? [] : met, history });
+      for (const [i, d] of DRIVERS.entries()) {
+        await page.ask(`document.querySelectorAll('.met .opens')[${i}].click()`);
+        // It's smaller than it's going to be while it's on its way in.
+        await page.ask(`document.getAnimations().forEach((each) => each.effect.getTiming().iterations !== Infinity && each.finish())`);
+        for (let line = 0; line <= d.idle.length; line++) {
+          await check(page, `${width}×${height}, ${d.short} after ${trips} journeys`);
+          await page.ask(`document.querySelector('.dossier-face').click()`);
+        }
+        await page.ask(`document.querySelector('.dossier-shut').click()`);
+        await sleep(20);
+        if (await page.ask<boolean>(`document.querySelector('.dossier') !== null`)) throw new Error(`Can’t shut ${d.name}’s dossier`);
       }
     }
   }
@@ -366,7 +410,10 @@ async function play(page: Page, days: number): Promise<void> {
     } else if (Date.now() - since > 20000) {
       throw new Error(`Stuck on ${screen}`);
     }
-    if (screen === 'home') await press(page, '.where-to');
+    // Somebody's dossier is on top of whatever that was, and nothing happens until it's shut.
+    if (await press(page, '.dossier-shut')) await sleep(40);
+    else if (Math.random() < 0.04) await press(page, '.opens');
+    else if (screen === 'home') await press(page, '.where-to');
     else if (screen === 'photo') await press(page, Math.random() < 0.8 ? '.photo-tabs button, .photo-options button, .photo-top button:last-child' : '.actions .button');
     else if (screen === 'encounter-setup') await press(page, '.choice');
     else if (screen.startsWith('perks')) await press(page, '.perk');
@@ -388,7 +435,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, sums, choices, cast, papers, editions, photo })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, sums, choices, cast, dossiers, papers, editions, photo })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? [PHONES[0], PHONES[2], PHONES[3]] : []) {
     await page.size(width, height);

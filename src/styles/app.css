@@ -1420,7 +1420,6 @@ strong {
 }
 
 .driving > .portrait {
-  grid-row: 1 / span 3;
   position: relative;
   height: 100%;
   min-height: 104px;
@@ -1504,6 +1503,8 @@ strong {
 /* On the shortest phones the dashboard goes, and a bit of roof, because the words can't. */
 .view {
   --room: max(142px - var(--tip), 100cqh - var(--strip) - var(--words));
+  /* How far the drawing goes up under the roof. */
+  --up: min(0px, (var(--room) - 65.6cqw) / 4);
 
   position: relative;
   flex: none;
@@ -1513,7 +1514,7 @@ strong {
 }
 
 .view > svg {
-  margin-top: min(0px, (var(--room) - 65.6cqw) / 4);
+  margin-top: var(--up);
   animation: getin 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
@@ -2243,29 +2244,12 @@ strong {
   border-radius: var(--round);
 }
 
-.people-grid button {
-  border-radius: var(--round);
-}
-
-.people-grid [aria-pressed='true'] {
-  box-shadow: 0 0 0 4px var(--ink);
-}
-
 .stranger {
   display: grid;
   place-items: center;
   background: var(--shade);
   color: var(--ink-2);
   font-size: 26px;
-}
-
-.person {
-  display: grid;
-  gap: 3px;
-  margin-top: 9px;
-  padding: 9px 13px 10px;
-  border-radius: var(--round);
-  background: var(--card);
 }
 
 .owned {
