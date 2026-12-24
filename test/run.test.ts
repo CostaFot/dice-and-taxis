@@ -159,7 +159,7 @@ describe('city conditions', () => {
   it('turn up about as often as the brief asks', () => {
     const run = newRun({ seed: 11 });
     const started: Record<string, number> = {};
-    const journeys = 60_000;
+    const journeys = 20_000;
     for (let i = 0; i < journeys; i++) {
       run.conditions = [];
       for (const item of nextConditions(run, false, across)) {

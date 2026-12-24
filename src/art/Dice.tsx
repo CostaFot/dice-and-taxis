@@ -29,7 +29,7 @@ export const FUR = (() => {
   return `M${first[0]} ${first[1]}${[...points.slice(1), first].map(([x, y]) => `A3.3 3.3 0 0 1 ${x} ${y}`).join('')}z`;
 })();
 
-const isDark = (hex: string): boolean => {
+export const isDark = (hex: string): boolean => {
   const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   return r * 0.3 + g * 0.59 + b * 0.11 < 105;
 };

@@ -6,6 +6,8 @@ import { join } from 'node:path';
 /** Just enough of a browser to look at the game with. Uses the Chromium that's installed, or `CHROME`. */
 export interface Page {
   size(width: number, height: number): Promise<void>;
+  /** Whether whoever's looking has asked for less movement. */
+  calm(asked: boolean): Promise<void>;
   go(url: string): Promise<void>;
   /** Runs this in the page and brings back what it comes to. */
   ask<T>(expression: string): Promise<T>;
@@ -79,6 +81,9 @@ export async function browser(): Promise<Page> {
   const page: Page = {
     async size(width, height) {
       await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
+    },
+    async calm(asked) {
+      await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: asked ? 'reduce' : '' }] });
     },
     async go(url) {
       await call('Page.navigate', { url });

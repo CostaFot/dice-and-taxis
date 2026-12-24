@@ -176,6 +176,33 @@ strong {
   animation: speak 0.28s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 
+/* Another driver, in the colour of their car. The ring is for the cars that are the same colour as the bubble. */
+.mention {
+  position: relative;
+  z-index: 0;
+  margin: 0 1px;
+  padding: 0 4px;
+  color: var(--outline);
+  font-size: 0.95em;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* Shorter than the line, so that two of them can sit one above the other. */
+.mention::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 2px 0 1px;
+  border-radius: 5px;
+  background: var(--car);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.mention-dark {
+  color: #fff;
+}
+
 .speech-plain {
   padding: 0;
   background: none;

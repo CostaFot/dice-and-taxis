@@ -7,10 +7,11 @@ import { ENCOUNTERS } from '../content/encounters.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { type City, cityOf, cityWith, findRoute, nodeAt, routeLength, spotOn, stretches } from './city.ts';
+import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
 import { forBeingEarly } from './perks.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
-import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, troubleOf } from './trouble.ts';
+import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, streetsRound, troubleOf } from './trouble.ts';
 import {
   CHEAPEST_RIDE,
   CONDITION_GOES,
@@ -180,8 +181,7 @@ export function waysBetween(
   active: readonly ActiveCondition[],
   seen: readonly string[] = [],
 ): Pick<Journey, 'ways' | 'event' | 'avoided'> {
-  const streets = streetsNow(active);
-  const through = wayAlong(findRoute(from, to, streets), active);
+  const through = wayAlong(findRoute(from, to, streetsNow(active)), active);
   /** Units of road that are in the thick of any of these. */
   const caught = (items: readonly ActiveCondition[], route: readonly NodeId[]) =>
     stretches(route)
@@ -195,9 +195,7 @@ export function waysBetween(
   const [first] = local;
   if (!first) return straight;
 
-  const avoid = new Set(local.flatMap(({ id }) => CONDITIONS[id].districts ?? []));
-  const slow = new Set(local.flatMap((item) => [...(troubleOf(item)?.slow ?? [])]));
-  const round = wayAlong(findRoute(from, to, { ...streets, avoid, slow }), active);
+  const round = wayAlong(findRoute(from, to, streetsRound(active, local)), active);
   const longer = Math.round(round.minutes) - Math.round(through.minutes);
   if (caught(local, round.route) > caught(local, through.route) * (1 - DETOUR.misses) || longer > DETOUR.most) return straight;
 
@@ -298,6 +296,7 @@ export interface StartOptions {
   loadout: Loadout;
   known?: Run['known'];
   met?: Run['met'];
+  /** Encounters and gossip together, the way they're saved. */
   heard?: Run['heard'];
   trips?: Run['trips'];
   /** The very first day starts quietly. */
@@ -340,7 +339,8 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
     trips: { ...trips },
     conditions: conditions ? conditions.map((id) => ({ id, left: ALL_DAY, since: 0 })) : [],
     seen: [],
-    heard: [...heard],
+    heard: heard.filter((id) => !gossipBy(id)),
+    overheard: heard.filter((id) => gossipBy(id)),
     ledger: [],
     highlights: [],
     rode: [],

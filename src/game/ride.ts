@@ -4,6 +4,7 @@ import { ENCOUNTERS, encounter as encounterById } from '../content/encounters.ts
 import { TRAITS } from '../content/traits.ts';
 import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
 import { junctionAlong, nodeAt, spotOn } from './city.ts';
+import { gossip } from './gossip.ts';
 import { refundOf, toFive } from './money.ts';
 import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, takeStock, useMove } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
@@ -90,6 +91,7 @@ export function advancePickup(run: Run, seconds: number): void {
     const count = Math.max(1, Math.round(run.journey.encounters * Math.min(1, ride.left / 12)));
     ride.stops = placeStops(run.journey, run.conditions, planStops(run, Math.min(count, run.journey.encounters)));
     ride.says = pick(run, driver(ride.driver).idle);
+    gossip(run, ride);
     run.phase = 'ride';
   }
 }
