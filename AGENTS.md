@@ -1,7 +1,11 @@
-# Dice & Taxis
+# Get in the Fkin Taxi
 
 A comedy roguelite played inside a taxi app. You've got five appointments, a bit of cash and
 no car. A web game for phones, in portrait.
+
+It was called Dice & Taxis until 24 December 2026. The repo, the folder, the Linear project, the
+Railway project and the address still have that name, and so do the keys that saves are kept under.
+Leave the keys alone, because changing them loses everybody's progress.
 
 - [docs/brief.md](docs/brief.md) is the concept, including the city state edition.
 - [docs/decisions.md](docs/decisions.md) is what was settled since, and where the game departs
