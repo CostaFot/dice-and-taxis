@@ -80,7 +80,7 @@ function gainFrom(run: Run, { move, costs }: Offered): number {
     return lost * (move.again ? 0.6 : 1) - price;
   }
   // Tries it on a copy, and sees what that does to the odds.
-  const after = structuredClone(run);
+  const after = JSON.parse(JSON.stringify(run)) as Run;
   perform(after, { type: 'move', move: move.id });
   const better = run.phase === 'encounter' ? oddsFor(after, 0).good - oddsFor(run, 0).good : 0;
   const quicker = (run.ride?.left ?? 0) - (after.ride?.left ?? 0);

@@ -65,7 +65,7 @@ export const SIGNATURES: readonly Encounter[] = [
       { label: 'Do him the favour' },
       {
         label: 'Pay him back',
-        cost: 10,
+        cost: 20,
         costLabel: 'Don Vito’s favour',
         certain: { text: 'You put the money in the case. You look up, you look down, and there’s no case. You’re even.', news: 'Briefcase there one minute, gone next' },
       },
@@ -119,8 +119,8 @@ export const SIGNATURES: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'It’s a medley. There’s an interval. Somebody’s selling ice creams.', news: 'Street performance has interval', minutes: 10 },
       rough: { text: 'They’d like an encore. She’s giving them three.', news: 'Crowd gets two encores too many', minutes: 5 },
-      fine: { text: 'Two key changes and a high kick. They’re going to sing that one at the match.', news: 'Football fans learn new song', minutes: 2, money: 5, label: 'Thrown at the stage' },
-      brilliant: { text: 'They throw money, then flowers. Then they pick up the car, and carry it.', news: 'Fans carry taxi, singing', minutes: -4, money: 10, label: 'Thrown at the stage' },
+      fine: { text: 'Two key changes and a high kick. They’re going to sing that one at the match.', news: 'Football fans learn new song', minutes: 2, money: 10, label: 'Thrown at the stage' },
+      brilliant: { text: 'They throw money, then flowers. Then they pick up the car, and carry it.', news: 'Fans carry taxi, singing', minutes: -4, money: 20, label: 'Thrown at the stage' },
     },
   },
   {
@@ -234,7 +234,7 @@ export const SIGNATURES: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'He’s lost his voice. You’re on. There are forty lines, and you don’t know any of them.', news: 'Passenger plays Robin Hood badly', minutes: 10 },
       rough: { text: 'It’s the wrong theatre. They’re doing one about a submarine. He does what he can.', news: 'Robin Hood appears in submarine play', minutes: 5 },
-      fine: { text: 'He’s on time. They give you something for your trouble, and a small arrow.', news: 'Robin Hood just in time', minutes: 2, money: 5, label: 'From the theatre' },
+      fine: { text: 'He’s on time. They give you something for your trouble, and a small arrow.', news: 'Robin Hood just in time', minutes: 2, money: 10, label: 'From the theatre' },
       brilliant: { text: 'He knows a way through the trapdoors. You come up two streets from where you’re going.', news: 'Taxi comes up through trapdoor', minutes: -6 },
     },
   },
@@ -326,7 +326,7 @@ export const SIGNATURES: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'He wants it to look natural. You’re on take nineteen, and the dog’s gone home.', news: 'Dog walks out on take nineteen', minutes: 9 },
       rough: { text: 'He asks them to hold the camera. It’s him and the dog now.', news: 'Star asked to hold camera', minutes: 5 },
-      fine: { text: 'They do a dance. You’re in the background, and somebody sends you money for it.', news: 'Passenger famous for standing there', minutes: 1, money: 5, label: 'From a fan' },
+      fine: { text: 'They do a dance. You’re in the background, and somebody sends you money for it.', news: 'Passenger famous for standing there', minutes: 1, money: 10, label: 'From a fan' },
       brilliant: { text: 'The dog’s got four million followers. It gets in, and the road clears.', news: 'Road clears for famous dog', minutes: -6 },
     },
   },
@@ -465,7 +465,7 @@ export const SIGNATURES: readonly Encounter[] = [
       disaster: { text: 'That was the introduction.', news: 'Poem still on introduction', minutes: 10 },
       rough: { text: 'She walks off in the middle. He reads her the rest through a hedge.', news: 'Poem read to cow through hedge', minutes: 5 },
       fine: { text: 'She licks him. It’s his first good review.', news: 'Poet gets good review from cow', minutes: 1 },
-      brilliant: { text: 'A farmer pays you to take him somewhere else, and shows you the quick way out.', news: 'Farmer pays for poet to leave', minutes: -3, money: 10, label: 'From a farmer' },
+      brilliant: { text: 'A farmer pays you to take him somewhere else, and shows you the quick way out.', news: 'Farmer pays for poet to leave', minutes: -3, money: 20, label: 'From a farmer' },
     },
   },
 
@@ -490,7 +490,7 @@ export const SIGNATURES: readonly Encounter[] = [
         text: 'It’s come off in his hands, and it’s still flashing. You look surprised in all nineteen.',
         news: 'Passenger surprised nineteen times',
         minutes: 5,
-        money: -10,
+        money: -20,
         label: 'Speeding fines',
       },
       rough: { text: 'He’s running past it again and again. He’s doing a different face each time.', news: 'Driver pulls faces at speed camera', minutes: 5 },
@@ -603,7 +603,7 @@ export const SIGNATURES: readonly Encounter[] = [
       { label: 'Send her back for it' },
       {
         label: 'Pay the fine',
-        cost: 5,
+        cost: 10,
         costLabel: 'Speeding fine',
         certain: { text: 'They send you a print. It’s arrived already. You look worried in that as well.', news: 'Passenger sent print of own fine' },
       },
@@ -613,7 +613,7 @@ export const SIGNATURES: readonly Encounter[] = [
         text: 'She got back there before it happened. Now there are two photos.',
         news: 'Taxi fined twice for speeding once',
         minutes: 5,
-        money: -10,
+        money: -20,
         label: 'Speeding fines',
       },
       rough: { text: 'She’s back with the camera, the pole and some of the road.', news: 'Speed camera brought back, with road', minutes: 5 },
@@ -655,7 +655,7 @@ export const SIGNATURES: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'Everything in the street comes on at once. Then nothing does.', news: 'Street comes on, then goes off', minutes: 8, money: -5, label: 'A street light' },
+      disaster: { text: 'Everything in the street comes on at once. Then nothing does.', news: 'Street comes on, then goes off', minutes: 8, money: -10, label: 'A street light' },
       rough: { text: 'You’re a radio now. It’s mostly the shipping forecast.', news: 'Passenger picks up shipping forecast', minutes: 5 },
       fine: { text: 'There’s a ding, like a microwave. It’s done.', news: 'Taxi goes ding, is fine' },
       brilliant: { text: 'Your hair goes up, and so does the speed. You can taste Thursday.', news: 'Passenger can taste Thursday', minutes: -7 },
@@ -699,7 +699,7 @@ export const SIGNATURES: readonly Encounter[] = [
       { label: 'Let them talk' },
       {
         label: 'Pay the toll',
-        cost: 5,
+        cost: 10,
         costLabel: 'Toll',
         certain: { text: 'The troll takes it, and lifts the barrier. He salutes the gate. He doesn’t salute you.', news: 'Toll paid, gate saluted' },
       },
@@ -840,7 +840,7 @@ export const SIGNATURES: readonly Encounter[] = [
       { label: 'Let Pompom ask' },
       {
         label: 'Buy it the cake',
-        cost: 5,
+        cost: 10,
         costLabel: 'A very big cake',
         certain: { text: 'The cake’s gone. So’s the box. So’s the ribbon. You’re off again.', news: 'Cake, box and ribbon all eaten', meter: -5 },
       },
@@ -850,7 +850,7 @@ export const SIGNATURES: readonly Encounter[] = [
         text: 'It was for a wedding. Pompom’s inside it, and the bride’s on the phone.',
         news: 'Wedding cake found to contain driver',
         minutes: 5,
-        money: -10,
+        money: -20,
         label: 'A wedding cake',
         meter: -5,
       },

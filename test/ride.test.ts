@@ -187,8 +187,8 @@ describe('where you are', () => {
         }
       }
     }
-    // These need a district the first journey never goes near.
-    const elsewhere = ['baggage', 'gull', 'tentacle', 'fans', 'away-end'];
+    // These need a district the first journey never goes near, or somebody who's owed a favour.
+    const elsewhere = ['baggage', 'gull', 'tentacle', 'fans', 'away-end', 'favour'];
     expect(ENCOUNTERS.map((item) => item.id).filter((id) => !possible.has(id) && !elsewhere.includes(id))).toEqual([]);
   });
 });

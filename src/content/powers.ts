@@ -458,8 +458,8 @@ export const OWING: Partial<Record<DriverId, Owing>> = {
   madoria: {
     to: 'madoria',
     name: 'Madoria’s wish',
-    first: 10,
-    more: 5,
+    first: 20,
+    more: 10,
     most: 3,
     does: 'Takes 1 off every roll, in anybody’s cab, until it’s paid.',
     when: { always: -1 },
@@ -467,9 +467,9 @@ export const OWING: Partial<Record<DriverId, Owing>> = {
   vito: {
     to: 'vito',
     name: 'Don Vito’s favour',
-    first: 10,
+    first: 20,
     more: 0,
     most: 1,
-    does: 'He’ll call it in on a later journey: ƒ10, or a favour that could take a while.',
+    does: 'He’ll call it in on a later journey: ƒ20, or a favour that could take a while.',
   },
 };

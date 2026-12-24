@@ -24,7 +24,7 @@ export const CAST_TRAITS: readonly Trait[] = [
 
   /* Don Vito */
   { id: 'protection', name: 'Protection', blurb: 'Once a ride, he can make trouble with the police or with crime go away.' },
-  { id: 'familyBusiness', name: 'Family business', blurb: 'Help isn’t free. He’ll call it in on a later journey: ƒ10, or five minutes.' },
+  { id: 'familyBusiness', name: 'Family business', blurb: 'Help isn’t free. He’ll call it in on a later journey: ƒ20, or a favour that could take a while.' },
   {
     id: 'noQuestionsAsked',
     name: 'No questions asked',
@@ -59,9 +59,9 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'objectCollector',
     name: 'Object collector',
-    blurb: 'Stops for anything shiny. There’s ƒ5 in it when that goes well.',
+    blurb: 'Stops for anything shiny. There’s ƒ10 in it when that goes well.',
     weights: { opportunity: 3 },
-    tips: { good: 5, tags: ['opportunity'], label: 'Something shiny' },
+    tips: { good: 10, tags: ['opportunity'], label: 'Something shiny' },
   },
 
   /* Xandria */
@@ -100,8 +100,8 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'showstopper',
     name: 'Showstopper',
-    blurb: 'Whenever it goes well, somebody throws ƒ5 at the car.',
-    tips: { good: 5, label: 'Thrown at Miss Behave' },
+    blurb: 'Whenever it goes well, somebody throws ƒ10 at the car.',
+    tips: { good: 10, label: 'Thrown at Miss Behave' },
   },
   { id: 'drama', name: 'Drama', blurb: 'Delays last half as long again. She’s milking them.', minutes: { lost: 1.5 } },
   {
@@ -177,7 +177,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     drive: 0.9,
     unbothered: true,
   },
-  { id: 'overtime', name: 'Overtime', blurb: 'Bills you ƒ5 for every five minutes an encounter loses.', overtime: 5 },
+  { id: 'overtime', name: 'Overtime', blurb: 'Bills you ƒ10 for every five minutes an encounter loses.', overtime: 10 },
   {
     id: 'precision',
     name: 'Precision',
@@ -260,8 +260,8 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'liveStream',
     name: 'Live stream',
-    blurb: 'Disaster gets views. You get ƒ5 of it whenever things go badly.',
-    tips: { bad: 5, label: 'Your share of the views' },
+    blurb: 'Disaster gets views. You get ƒ10 of it whenever things go badly.',
+    tips: { bad: 10, label: 'Your share of the views' },
   },
   {
     id: 'attentionSeeker',
@@ -273,9 +273,9 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'sponsoredRide',
     name: 'Sponsored ride',
-    blurb: 'Somebody’s paying for this. ƒ5 of it is yours on arrival.',
+    blurb: 'Somebody’s paying for this. ƒ10 of it is yours on arrival.',
     bonus: {
-      money: 5,
+      money: 10,
       label: 'Sponsored ride',
       text: 'The ride was sponsored by a mattress. You held it up twice, so some of that’s yours.',
       news: 'Taxi ride sponsored by mattress',
@@ -410,8 +410,8 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'poetry',
     name: 'Poetry',
-    blurb: 'When a conversation or a crowd goes well, somebody pays you ƒ5 to make him stop.',
-    tips: { good: 5, tags: ['conversation', 'crowd'], label: 'To stop the poem' },
+    blurb: 'When a conversation or a crowd goes well, somebody pays you ƒ10 to make him stop.',
+    tips: { good: 10, tags: ['conversation', 'crowd'], label: 'To stop the poem' },
   },
 
   /* Rex Rocket */
@@ -425,9 +425,9 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'showmanship',
     name: 'Showmanship',
-    blurb: 'Takes 1 off every roll for showing off, and earns ƒ5 when it works.',
+    blurb: 'Takes 1 off every roll for showing off, and earns ƒ10 when it works.',
     when: { always: -1 },
-    tips: { good: 5, label: 'Prize money' },
+    tips: { good: 10, label: 'Prize money' },
   },
 
   /* The Blur */
@@ -470,7 +470,7 @@ export const CAST_TRAITS: readonly Trait[] = [
 
   /* Voltage */
   { id: 'electricBoost', name: 'Electric boost', blurb: 'Good rolls charge her up. Charged, she’s faster and rolls better.' },
-  { id: 'overload', name: 'Overload', blurb: 'At 4 Charge she’s better still, and blows ƒ5 of fuses a stop.' },
+  { id: 'overload', name: 'Overload', blurb: 'At 4 Charge she’s better still, and blows ƒ10 of fuses a stop.' },
   {
     id: 'staticShock',
     name: 'Static shock',
@@ -514,7 +514,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'contractualObligation',
     name: 'Contractual obligation',
-    blurb: 'A wish is ƒ10, and more if you already owe her. Until it’s paid, 1 off every roll in any cab.',
+    blurb: 'A wish is ƒ20, and more if you already owe her. Until it’s paid, 1 off every roll in any cab.',
   },
   { id: 'dreadAccumulation', name: 'Dread accumulation', blurb: 'The more you owe her, the worse she drives.' },
 
@@ -530,7 +530,7 @@ export const CAST_TRAITS: readonly Trait[] = [
 
   /* Gearshift */
   { id: 'alternateMode', name: 'Alternate mode', blurb: 'Switches between Taxi, Robot and Heavy. Each one’s good at something else.' },
-  { id: 'mechanicalWear', name: 'Mechanical wear', blurb: 'Every switch wears him out. At 4 he rolls worse, and drops ƒ5 of parts a stop.' },
+  { id: 'mechanicalWear', name: 'Mechanical wear', blurb: 'Every switch wears him out. At 4 he rolls worse, and drops ƒ10 of parts a stop.' },
   {
     id: 'passengerSafety',
     name: 'Passenger safety directive',

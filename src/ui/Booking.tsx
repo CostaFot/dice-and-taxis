@@ -20,7 +20,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
   const known = run.known.includes(d.id);
   const pending = run.market.bid?.key === offer.key;
   const price = priceOf(offer);
-  const { arrival, spare } = outlookFor(run, offer, price);
+  const { arrival, spare, roughly } = outlookFor(run, offer, price);
   return (
     <button
       type="button"
@@ -61,7 +61,9 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
           <strong className={price > run.money ? 'price price-over' : offer.voucher ? 'price price-cut' : 'price'}>{money(price)}</strong>
         </span>
         <span className={`margin margin-${hurryFor(spare)}`}>{margin(spare)}</span>
-        <span className="row-there">arriving {arriving(arrival)}</span>
+        <span className="row-there">
+          {roughly ? 'about' : 'arriving'} {arriving(arrival)}
+        </span>
       </span>
     </button>
   );
@@ -243,7 +245,8 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
 /** What this offer does to your money, starting from what it says you've got at the top of the screen. */
 function Sums({ run, offer }: { run: Run; offer: Offer }) {
   const { amount } = run.market;
-  const { spare, back, change, money: after } = outlookFor(run, offer, amount);
+  const { spare, back, bonus, change, money: after } = outlookFor(run, offer, amount);
+  const comes = back + (bonus?.money ?? 0);
   return (
     <dl className="facts wallet meter">
       <div>
@@ -251,8 +254,11 @@ function Sums({ run, offer }: { run: Run; offer: Offer }) {
         <dd>{money(-amount)}</dd>
       </div>
       <div>
-        <dt>{spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : 'No pay if late'}</dt>
-        <dd>{back > 0 ? `+${money(back)}` : money(back)}</dd>
+        <dt>
+          {spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : bonus ? 'If late' : 'No pay if late'}
+          {bonus && `, “${bonus.label}” included`}
+        </dt>
+        <dd>{comes > 0 ? `+${money(comes)}` : money(comes)}</dd>
       </div>
       <div>
         <dt>You’d have, if nothing happens</dt>
@@ -285,8 +291,8 @@ function Nobody({ run, first }: { run: Run; first: boolean }) {
 
 /** The same guess as on their card, said again where the bar is. */
 function notesFor(run: Run, offer: Offer) {
-  const { arrival, spare } = outlookFor(run, offer, run.market.amount);
-  const there = `arriving ${arriving(arrival)}`;
+  const { arrival, spare, roughly } = outlookFor(run, offer, run.market.amount);
+  const there = `arriving ${roughly ? 'about ' : ''}${arriving(arrival)}`;
   const note = hurryFor(spare) === 'last' ? `on the limit, ${there}` : `${there}, if nothing happens`;
   return { spare: note, late: note, sure: true };
 }

@@ -1,4 +1,6 @@
-import { arrivalWith } from './booking.ts';
+import { driver } from '../content/drivers.ts';
+import { TRAITS } from '../content/traits.ts';
+import { arrivalWith, wanders } from './booking.ts';
 import { toFive } from './money.ts';
 import type { Offer, Run } from './types.ts';
 
@@ -6,10 +8,14 @@ import type { Offer, Run } from './types.ts';
 export interface Outlook {
   /** When you'd get there. */
   arrival: number;
+  /** Whether that's only an average, because of who's driving. */
+  roughly: boolean;
   /** Minutes early. Below zero it's how late. */
   spare: number;
   /** What you'd get at the other end: paid if you'd be on time, and whatever the insurance gives back if you wouldn't. */
   back: number;
+  /** What they'd give you for coming, on time or not. Only if it's a trait you can see. */
+  bonus: { money: number; label: string } | null;
   /** What all of it does to your money, and what you'd have then. */
   change: number;
   money: number;
@@ -21,6 +27,9 @@ export function outlookFor(run: Run, offer: Offer, amount: number): Outlook {
   const arrival = arrivalWith(run, offer);
   const spare = journey.deadline - arrival;
   const back = spare < 0 ? toFive(amount * loadout.lateRefund) : journey.pay;
-  const change = back - amount;
-  return { arrival, spare, back, change, money: run.money + change };
+  const d = driver(offer.driver);
+  const shown = run.known.includes(d.id) ? [...d.traits, d.hidden] : d.traits;
+  const bonus = shown.map((id) => TRAITS[id].bonus).find((found) => found) ?? null;
+  const change = back + (bonus?.money ?? 0) - amount;
+  return { arrival, roughly: wanders(d.id), spare, back, bonus, change, money: run.money + change };
 }
