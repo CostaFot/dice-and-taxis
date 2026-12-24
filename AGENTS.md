@@ -4,8 +4,8 @@ A comedy roguelite played inside a taxi app. You've got five appointments, a bit
 no car. A web game for phones, in portrait.
 
 It was called Dice & Taxis until 24 December 2026. The repo, the folder, the Linear project, the
-Railway project and the address still have that name, and so do the keys that saves are kept under.
-Leave the keys alone, because changing them loses everybody's progress.
+Railway project and the address still have that name, and so do the keys in `src/ui/slots.ts` that progress
+is kept under. Changing a key loses whatever's under it, unless you move it the way `moveIn` does.
 
 - [docs/brief.md](docs/brief.md) is the concept, including the city state edition.
 - [docs/decisions.md](docs/decisions.md) is what was settled since, and where the game departs
@@ -38,7 +38,8 @@ For looking at rare things while developing:
 
 - `/?stage=future` starts days in that city without asking, `/?city=aliens,rain` with those conditions,
   and `/?seed=7` repeats a day. `/?chase=1` has the inspector on the first journey, and `&again` is for
-  somebody he's met. They apply when a day starts, so finish or forget the current one first.
+  somebody he's met. They apply when a day starts, so finish the current one first, or switch to an
+  empty passenger.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
@@ -70,7 +71,8 @@ pull request (Costa, 23 December 2026), and by `npm run ship` and never by `git 
   year. The script in `index.html` is for the few seconds when half of the site's new: it gets what's missing
   again and starts over, five times at most.
 - Progress lives in the browser and belongs to the address, so a new address starts everybody from
-  scratch.
+  scratch. Costa wants people to be able to sign in one day and have it kept for them, so `slots.ts` is the
+  only file that knows where it goes.
 
 ## Shipping
 
@@ -179,7 +181,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     they do, and `ground.ts` is what they draw with. Places are in map units and sizes in pixels.
   - `nearby.ts` is what a bit of the map does when it's tapped. A new city gets the ordinary answers, and its own go in `LOCAL`.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
-  rules change the copy, and saves it to the phone. `Where.tsx` is where you pick a city. `FrontPage.tsx` is the paper and `headline.ts`
+  rules change the copy, and saves it with `slots.ts`, which has a place for each of the three passengers. A
+  passenger is one piece with everything in it, and what's only about the phone (who's playing, the sound) isn't in
+  there. `Passengers.tsx` is the list to pick one from. `Where.tsx` is where you pick a city. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
   `Edition.tsx` is the two papers, and measures itself instead. It comes in a piece of its own with its
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
@@ -343,7 +347,8 @@ condition with no encounter, a trait nobody has, a headline that doesn't fit, mo
 
 Changing the shape of `Run` or `Save` in a way old ones can't survive needs a new `version`. A
 day that can't be played is dropped. A save that can't be read loses somebody their progress,
-so convert those.
+so convert those if it's cheap. Only Costa and his brother play so far, and Costa says a big change may start
+them from scratch (24 December 2026). Tell them before it goes live.
 
 ## Choices
 

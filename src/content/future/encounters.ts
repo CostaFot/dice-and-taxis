@@ -192,7 +192,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'You’ve got four hundred staff. They’ve all got a question. It’s the same question. It’s about the chairs.', news: 'Taxi boss asked about chairs', minutes: 10 },
-      rough: { text: 'So’s {driver}, and so’s the man on the pavement. You’ve got to have a meeting about it.', news: 'Taxi has three bosses', minutes: 6 },
+      rough: { text: 'You’re the boss. So’s {driver}, and so’s the man on the pavement. You’ve got to have a meeting about it.', news: 'Taxi has three bosses', minutes: 6 },
       fine: { text: 'They make you Head of Taxi. You close the department at the next lights.', news: 'Head of Taxi closes taxi' },
       brilliant: { text: 'You go at the front, waving. The shares go up. They give you a bit of it.', news: 'Taxi up four points', minutes: -4, money: 20, label: 'Your dividend' },
     },

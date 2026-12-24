@@ -120,6 +120,23 @@ thing twice, because everybody had one line for anything they'd nothing in parti
   joke is only new once, and with 33 of them most are repeats by the third day. More are on
   the board.
 
+## Three passengers
+
+From issue 35, 24 December 2026. MikeFot found it too easy to lose everything: “Start from scratch” and then “Forget
+it”, and that was that.
+
+- **There's room for three on one phone,** each with their own photo, level, perks, drivers and day in progress. Whatever
+  somebody had before is the first one. The sound is the phone's, so all three share it.
+- **“Switch passenger” is by the photo,** and it's only there once somebody has something to lose. You can't switch in
+  the middle of a day without going home first, and then the day waits for whoever's it is.
+- **“Start from scratch” has gone.** Starting again is taking an empty place, which costs nobody anything.
+- **Deleting doesn't ask if you're sure, because it can be undone.** Whoever it was stays there until somebody new has
+  their photo taken in the same place, even if the app's been closed since.
+- **An empty place you only looked at doesn't count.** The app opens with whoever really played last.
+- **It's all still in the browser, and it won't always be.** Costa wants people to be able to sign in one day and have
+  their progress kept for them. So a passenger is one piece, with the time it was written down, and only `slots.ts` knows
+  where it goes. There's no account and no server yet.
+
 ## Choosing
 
 From Costa's notes on the choices, 23 December 2026.

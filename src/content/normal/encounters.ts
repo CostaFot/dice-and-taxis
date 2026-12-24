@@ -208,7 +208,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'connected',
         good: true,
-        outcome: { text: 'Gary rings the man who puts the signs out. He was at his wedding. He moves one.', news: 'Sign moved after phone call', minutes: -5 },
+        outcome: { text: 'Gary rings the man who puts the signs out. Gary was at his wedding. The man moves one.', news: 'Sign moved after phone call', minutes: -5 },
       },
       {
         trait: 'undercover',
