@@ -143,7 +143,12 @@ export const ONAIR: readonly Driver[] = [
       'I was at the back of a cupboard for a year. That’s when I got my hair.',
     ],
     says: {
-      default: 'Ooh, something’s happening! Thank you, whoever’s doing it!',
+      default: [
+        'Ooh, something’s happening! Thank you, whoever’s doing it!',
+        'Everybody wave! I don’t know what it is yet, but it’s never too early to wave.',
+        'Chat wants to know if it’s friendly. So do I. Shall we ask it?',
+        'Let’s all be nice to it, and see what it does.',
+      ],
       police: 'Chat, sit up straight. It’s the police, and they look very smart.',
       animal: 'Hello, you! Chat, look at that face! It’s looking at yours!',
       crowd: 'Look, it’s Chat! They’ve got legs!',
@@ -190,7 +195,12 @@ export const ONAIR: readonly Driver[] = [
       'That isn’t my hair. It’s a cloud. It followed me home.',
     ],
     says: {
-      default: 'There it is. I said there’d be one. Chat, what did I say?',
+      default: [
+        'There it is. I said there’d be one. Chat, what did I say?',
+        'I was nearly in a good mood just then. Did anybody get that on film?',
+        'Here it comes. It’s moving in from the front, and it’s staying all day.',
+        'This is my life. You’re only visiting.',
+      ],
       police: 'Of course it’s the police. They never stop anybody who’s in a good mood.',
       crowd: 'Are they here for me? They’re not here for me. Don’t check.',
       animal: 'It hates me. No, it’s coming over. It likes me. I wasn’t ready.',
@@ -238,7 +248,12 @@ export const ONAIR: readonly Driver[] = [
       'I’ve asked the indicator to slow down a bit. It was rushing.',
     ],
     says: {
-      default: 'Ooh. Listen to that. I’ve never been in that key before.',
+      default: [
+        'Ooh. Listen to that. I’ve never been in that key before.',
+        'Ready? We’ll go on four. One, two… no, it’s started without us.',
+        'I haven’t rehearsed this one. I’ve rehearsed everything else.',
+        'Let’s wait and see. Nearly everything’s got a chorus.',
+      ],
       mechanical: 'It isn’t broken. It’s only flat. Give it a moment.',
       police: 'What a lovely siren. It’s only got two notes, and it means both of them.',
       crowd: 'That’s a choir! They don’t know it yet. Somebody should tell them.',
@@ -286,7 +301,12 @@ export const ONAIR: readonly Driver[] = [
       'My hair’s a curtain. If it closes, that’s the end, and you can clap.',
     ],
     says: {
-      default: 'Nobody told me there’d be a twist. I wrote it, but nobody told me.',
+      default: [
+        'Nobody told me there’d be a twist. I wrote it, but nobody told me.',
+        'I’m not coming out for this. I’m in a car. I’m still not coming out.',
+        'Hold my coat. No, give it back. I need it to storm off in.',
+        'Everybody gasp! That was only you. Do it again, for all of us.',
+      ],
       crowd: 'An audience! Everybody act as if I’m not here. No, more than that.',
       conflict: 'At last. Somebody who shouts back.',
       police: 'I’ll confess! Not to this. I’ve just got a really good confession.',

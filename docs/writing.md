@@ -66,7 +66,7 @@ cars. Swearing's fine from a driver who would.
 | `reject` | They've said no | It's the offer that's wrong, not the player |
 | `leave` | They've gone before you booked them | It's a notice, so it's the app talking |
 | `idle` | On the way, before anything's happened | It's the best place to get to know somebody. Each one's about something different |
-| `says` | Something's just started | Nobody knows how it ends yet. It's said at everything with that tag, so it can't name a thing that's only there sometimes: a speed camera is `police`, and there's no officer. `default` has to fit anything at all |
+| `says` | Something's just started | Nobody knows how it ends yet. It's said at everything with that tag, so it can't name a thing that's only there sometimes: a speed camera is `police`, and there's no officer. `default` has to fit anything at all, and it's what they say at most stops, so it's at least four lines and each one's a different joke. A tag can have a few as well |
 | `saysAt` | The same, at one encounter in particular | For when the usual line is good and doesn't fit there, or when there's a better one. A driver's own encounter usually needs it, because what they'd say has just been said for them. When hardly anybody's fits, it's the encounter that needs `saysAs`: which of its tags they can talk about, and `[]` is none of them |
 | `good`, `bad` | After everything that happens, and quoted in the paper | People see these the most. They have to work after a goose, an arrest and a flat tyre, with nothing round them |
 | `cancelReason` | “Reason given: …”, and in the paper | It loses its capital letter in the first one |

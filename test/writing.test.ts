@@ -19,7 +19,7 @@ it('puts what drivers say in quote marks, once', () => {
   expect(nested('Kept saying “slow down”. Rude.')).toBe('Kept saying ‘slow down’. Rude.');
   // One of the two of them talking to nobody would lose the marks that say who it is.
   const { quote, accept, reject, idle, good, bad, says, saysAt, review, cancelReason } = driver('dunmores');
-  const lines = [quote, ...accept, ...reject, ...idle, ...good, ...bad, ...Object.values(says), ...Object.values(saysAt ?? {}), review.good, review.bad, cancelReason];
+  const lines = [quote, ...accept, ...reject, ...idle, ...good, ...bad, ...Object.values(says).flat(), ...Object.values(saysAt ?? {}), review.good, review.bad, cancelReason];
   expect(lines.filter((line) => !isDialogue(line))).toEqual([]);
 });
 

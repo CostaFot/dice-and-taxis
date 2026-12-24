@@ -301,12 +301,12 @@ describe('what they’re known for saying', () => {
     expect(d.quote).toBe(first);
     expect(d.farewell).toBe(third);
     const asked = (POWERS[d.id]?.moves ?? []).map((move) => MOVES[move].says);
-    expect([...Object.values(d.says), ...d.good, ...d.bad, ...asked]).toContain(second);
+    expect([...Object.values(d.says).flat(), ...d.good, ...d.bad, ...asked]).toContain(second);
   });
 
   it('is still what the locals say', () => {
     for (const d of DRIVERS.filter(({ city }) => city)) {
-      const said = [d.quote, ...d.accept, ...d.reject, ...d.idle, ...Object.values(d.says), ...d.good, ...d.bad, d.farewell];
+      const said = [d.quote, ...d.accept, ...d.reject, ...d.idle, ...Object.values(d.says).flat(), ...d.good, ...d.bad, d.farewell];
       expect(LOCAL_SAYINGS[d.id], d.name).toHaveLength(3);
       for (const line of LOCAL_SAYINGS[d.id] ?? []) expect(said, d.name).toContain(line);
     }

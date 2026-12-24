@@ -12,6 +12,7 @@ import { refundOf, toFive } from './money.ts';
 import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
+import { hasSaid, remark, unsaid } from './remark.ts';
 import { cityFor, facing, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
 import { sing } from './singing.ts';
 import { timeLeft } from './time.ts';
@@ -48,12 +49,6 @@ export function fill(text: string, d: Driver): string {
     .replaceAll('{them}', d.pronouns.them)
     .replaceAll('{their}', d.pronouns.their)
     .replaceAll('{They}', capital(d.pronouns.they));
-}
-
-/** What a driver says when something starts: about this in particular, or this kind of thing, or anything. */
-export function remark({ says, saysAt }: Driver, { id, tags, saysAs = tags }: Encounter): string {
-  const tag = saysAs.find((each) => says[each]);
-  return saysAt?.[id] ?? (tag && says[tag]) ?? says.default;
 }
 
 const share = (tags: readonly Tag[], weights: Partial<Record<Tag, number>> | undefined): number =>
@@ -271,7 +266,7 @@ function begin(run: Run, ride: Ride, item: Encounter): void {
     id: item.id,
     stage: 'setup',
     timer: 0,
-    says: remark(driver(ride.driver), item),
+    says: remark(run, ride, item),
     choice: null,
     roll: null,
     outcome: null,
@@ -746,9 +741,10 @@ export function closeEncounter(run: Run): void {
     return;
   }
   ride.mood = active.good ? 'good' : 'bad';
-  ride.says = pick(run, active.good ? d.good : d.bad);
+  ride.says = pick(run, unsaid(ride, active.good ? d.good : d.bad));
   // Something that's just happened to them comes before anything they'd have had to say about the player.
   if (now?.says && now !== before) ride.says = now.says;
   else if (!sing(run, ride, active.good)) chatAfter(run, ride, active);
+  hasSaid(ride, ride.says);
   run.phase = 'ride';
 }

@@ -229,7 +229,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 
 - **A driver:** who they are, in [docs/cast.md](docs/cast.md), before any of their lines.
   Then an id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
-  `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
+  `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. `says.default` wants four lines
+  or more, because nobody says the same thing twice on a ride until they've run out. They also need a voice and
   a horn in `cast.ts`, a radio station in `tunes.ts` and a theme. They say their lines by themselves.
   (There are a lot of them, so each of those files gets most of its drivers from a `cast/` folder.)
   A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
