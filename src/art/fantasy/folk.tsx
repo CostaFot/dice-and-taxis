@@ -25,12 +25,12 @@ export const Frog = ({ crown, ...place }: Place & { crown?: boolean }) => (
       <circle cx={-10} cy={-41} r={7.5} fill={FROG} />
       <circle cx={10} cy={-41} r={7.5} fill={FROG} />
       <path d="M-17-37q17 10 34 0" stroke={FROG} strokeWidth={6} />
-      <circle cx={-10} cy={-42} r={4.6} fill="#FFF" strokeWidth={1.8} />
-      <circle cx={10} cy={-42} r={4.6} fill="#FFF" strokeWidth={1.8} />
-      <path d="M-12-42h4M8-42h4" strokeWidth={3} />
+      <circle cx={-10} cy={-42} r={5} fill="#FFF" strokeWidth={1.6} />
+      <circle cx={10} cy={-42} r={5} fill="#FFF" strokeWidth={1.6} />
+      <path d="M-10.5-41.5h1.4M9-41.5h1.4" strokeWidth={4.6} />
       <path d="M-15-29q15 9 30 0" />
       <path d="M-20 0h9M11 0h9" stroke={INK} strokeWidth={5} />
-      {crown && <path d="M-9-48l-2-12 6 5 5-8 5 8 6-5-2 12z" fill="var(--cab)" />}
+      {crown && <path d="M-9-50l-2-12 6 5 5-8 5 8 6-5-2 12z" fill="var(--cab)" />}
     </Ink>
   </At>
 );

@@ -11,6 +11,7 @@ import { CarMarker, CityMap, Route, viewOf, YouMarker } from './art/CityMap.tsx'
 import { Picture, type PictureId } from './art/icons.tsx';
 import { Logo } from './art/Logo.tsx';
 import { cityOf, findRoute, nodeAt } from './game/city.ts';
+import { appointment } from './content/appointments.ts';
 import { ABILITIES } from './content/abilities.ts';
 import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
 import type { Press, TitleId } from './game/edition.ts';
@@ -487,7 +488,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
       {only === 'editions' && <Editions presses={presses} />}
       {(!only || only === 'press') && (
         <div className="row">
-          {Object.keys(PRESS).map((id) => (
+          {Object.keys(PRESS).filter((id) => !query.get('stage') || query.get('stage') === (appointment(id).city ?? 'normal')).map((id) => (
             <div key={id} style={{ width: 360 }}>
               <svg viewBox="0 0 360 236" style={{ display: 'block' }}>
                 <Missed id={id} light={light} />

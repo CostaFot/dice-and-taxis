@@ -1,5 +1,6 @@
 import { appointment } from '../content/appointments.ts';
 import type { Light } from './backdrops.tsx';
+import { FANTASY_PRESS } from './fantasy/press.tsx';
 import { FUTURE_PRESS } from './future/press.tsx';
 import { INK, Ink, Puff } from './kit.tsx';
 import { Eye, Heart, type PressArt, Twinkle } from './photo.tsx';
@@ -500,6 +501,7 @@ export const PRESS: Record<string, PressArt> = {
     ),
   },
   ...FUTURE_PRESS,
+  ...FANTASY_PRESS,
 };
 
 /** Everything behind you in the photo. 360 wide and 236 high, like the windscreen. */
