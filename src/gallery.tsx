@@ -75,9 +75,20 @@ function Maps() {
       <div className="row" key={id}>
         {(['day', 'dusk', 'night'] as const).map((time) => (
           <div key={time} style={{ ...shape }}>
-            <CityMap city={id} view={view} shape={shape} light={time} conditions={active} place={{ ...nodeAt(to), name: 'Somewhere' }}>
-              <Route route={route} k={k} kind="main" />
-              <Route route={findRoute(taxi, from)} k={k} kind="pickup" />
+            <CityMap
+              city={id}
+              view={view}
+              shape={shape}
+              light={time}
+              conditions={active}
+              place={{ ...nodeAt(to), name: 'Somewhere' }}
+              routes={
+                <>
+                  <Route route={route} k={k} kind="main" />
+                  <Route route={findRoute(taxi, from)} k={k} kind="pickup" />
+                </>
+              }
+            >
               <CarMarker city={id} {...nodeAt(taxi)} k={k} color="#C4F000" angle={30} />
               <YouMarker {...nodeAt(from)} k={k} />
             </CityMap>

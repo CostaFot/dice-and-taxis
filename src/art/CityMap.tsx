@@ -329,6 +329,7 @@ export function CityMap({
   place,
   focus,
   smooth = true,
+  routes,
   children,
 }: {
   city: CityId;
@@ -343,6 +344,8 @@ export function CityMap({
   focus?: Point;
   /** Glide to a new view. Off while following a car, which already moves smoothly. */
   smooth?: boolean;
+  /** They go under the signs, and everything else goes on top. */
+  routes?: ReactNode;
   children?: ReactNode;
 }) {
   const key = conditions.map(keyOf).join();
@@ -365,6 +368,7 @@ export function CityMap({
       <canvas ref={under} />
       <svg {...paper}>
         <g {...camera}>
+          {routes}
           {conditions.flatMap((item) => signsOf(item).map((sign, i) => <Sign key={`${item.id}${i}`} {...sign} k={1 / scale} />))}
           {children}
           {place && <PinMarker place={place} k={1 / scale} />}

@@ -129,6 +129,8 @@ export const CONDITION_ODDS: Record<Rarity, number> = {
   legendary: 0.004,
 };
 export const MOST_CONDITIONS = 2;
+/** How many goes the day has at finding something that's on your way. */
+export const CONDITION_GOES = 3;
 /** Map units from the nearest road it's changed that you can still tell something's going on. */
 export const NEARBY = 75;
 /** How many times longer a road takes when it's shut and you're already on it, and when there's a portal. */

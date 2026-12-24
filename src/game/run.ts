@@ -12,6 +12,7 @@ import { pick, pickWeighted, random, whole } from './rng.ts';
 import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, troubleOf } from './trouble.ts';
 import {
   CHEAPEST_RIDE,
+  CONDITION_GOES,
   CONDITION_ODDS,
   DETOUR,
   IN_THE_WAY,
@@ -112,7 +113,10 @@ function stillGoing(run: Run, trip: Trip): ActiveCondition[] {
     .flatMap((item) => (item.left > JOURNEYS ? (placed(run, item, trip) ?? []) : fair(item, trip) ? item : []));
 }
 
-/** One draw per journey. A new condition replaces its own kind, then the oldest. */
+/**
+ * One draw per journey. A new condition replaces its own kind, then the oldest. News about a street you're not
+ * going down isn't news, so it has a few goes at finding something that you are.
+ */
 export function nextConditions(run: Run, quiet: boolean, trip: Trip): ActiveCondition[] {
   const active = stillGoing(run, trip);
   if (quiet) return active;
@@ -120,16 +124,18 @@ export function nextConditions(run: Run, quiet: boolean, trip: Trip): ActiveCond
   const strange = active.some((item) => CONDITIONS[item.id].group === 'strange');
   const roll = random(run);
   let edge = 0;
-  for (const rarity of ['legendary', 'rare', 'uncommon', 'common'] as const) {
-    edge += CONDITION_ODDS[rarity];
-    if (roll >= edge) continue;
-    const found = pickWeighted(run, CONDITION_LIST, (condition) =>
-      condition.rarity === rarity && condition.city === cityFor(run).id && suits(run, condition.id) && !active.some((item) => item.id === condition.id) ? 1 : 0,
-    );
+  const rarity = (['legendary', 'rare', 'uncommon', 'common'] as const).find((option) => roll < (edge += CONDITION_ODDS[option]));
+  if (!rarity) return active;
+
+  const options = CONDITION_LIST.filter(
+    (option) => option.rarity === rarity && option.city === cityFor(run).id && suits(run, option.id) && !active.some(({ id }) => id === option.id),
+  );
+  for (let goes = CONDITION_GOES; goes > 0 && options.length > 0; goes--) {
+    const found = pick(run, options);
     // Nothing ordinary competes with the dead walking.
-    if (!found || (strange && found.group !== 'strange')) return active;
+    if (strange && found.group !== 'strange') return active;
     const started = placed(run, { id: found.id, left: whole(run, found.lasts[0], found.lasts[1]), since: run.index }, trip);
-    if (!started) return active;
+    if (!started || (goes > 1 && !waysBetween(trip.from, trip.to, [started]).ways[0]?.meets.includes(found.id))) continue;
     if (found.group === 'strange') return [started];
     const others = active.filter((item) => CONDITIONS[item.id].group !== found.group);
     return [...others, started].slice(-MOST_CONDITIONS);
