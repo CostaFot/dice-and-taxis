@@ -262,7 +262,7 @@ function Overheard() {
   return (
     <div className="row">
       {DRIVERS.filter(({ id }) => !who || who.includes(id)).map((d) => (
-        <div key={d.id} className={`app app-${light}`} style={{ width, height: 'auto' }}>
+        <div key={d.id} className={`app app-${light}`} style={{ flexShrink: 0, width, height: 'auto' }}>
           <section className="sheet" style={{ gap: 10, maxHeight: 'none' }}>
             {GOSSIP.filter(({ speaker }) => speaker === d.id).map((line) => (
               <div key={line.id} className="driving" title={`${line.id}, ${line.category}`}>
