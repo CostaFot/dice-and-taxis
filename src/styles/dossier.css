@@ -171,6 +171,9 @@
   outline: 0;
   background: var(--field);
   color: var(--ink);
+  /* The app says so too, but a browser turns it back on in a dialog. */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .dossier[open] {

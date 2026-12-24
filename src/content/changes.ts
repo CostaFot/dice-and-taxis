@@ -31,6 +31,22 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.8.3',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Drivers keep the tops of their heads during a ride. So do their hats, helmets and hair.', ticket: 'COS-598', issue: 24 },
+      { says: 'Clicking a driver in their file no longer highlights everything they’ve said.', ticket: 'COS-602', issue: 28 },
+      { says: '“Hiding something” has stopped hiding the bottom of the line above it.', ticket: 'COS-598' },
+    ],
+  },
+  {
+    version: '0.8.2',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Every driver’s file has been read again, slowly, and is easier to follow. They’re exactly as odd as they were.', ticket: 'COS-603', issue: 29 },
+    ],
+  },
+  {
     version: '0.8.1',
     date: '2026-12-24',
     changes: [
