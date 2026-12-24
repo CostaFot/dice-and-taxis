@@ -11,7 +11,7 @@ export const FANTASY_APPOINTMENTS: readonly Appointment[] = [
     at: [135, 160],
     blurb: 'You’re a mature student. Last week’s word was “newt”. He still sits at the front.',
     onTime: 'Ten out of ten. Six of them are in a tank by the window.',
-    late: 'They marked you absent. It worked. It wore off at lunchtime.',
+    late: 'They marked you absent, and you vanished. It wore off at lunchtime.',
     press: { section: 'Schools', onTime: 'Spelling test fills tank', late: 'Student marked absent, vanishes', shows: 'The newt' },
   },
   {
@@ -35,7 +35,7 @@ export const FANTASY_APPOINTMENTS: readonly Appointment[] = [
     at: [642, 236],
     blurb: 'You ticked the box for “dragon” by mistake. It’s been easier to go along with it.',
     onTime: 'They’ve let you off the fire damage. You get a bit back for the wings.',
-    late: 'They’ve got you down as at large. A knight called round. He left a card.',
+    late: 'They’ve got you down as a dragon on the loose. A knight called round. He left a card.',
     press: { section: 'Money', onTime: 'Passenger claims for wings', late: 'Passenger at large, says tax office', shows: 'The knight' },
   },
   {

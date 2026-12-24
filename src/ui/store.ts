@@ -14,6 +14,7 @@ import type { Action, CityId, ConditionId, DriverId, MeterId, PerkId, Run, You }
 import { recognise } from '../game/you.ts';
 import { reading, watchCards } from './cards.ts';
 import { sideways } from './hooks.ts';
+import { atRedLight } from './lights.ts';
 
 /**
  * The only place that holds state. The rules in `src/game` change a run directly, so they're
@@ -243,6 +244,7 @@ const live = ({ screen, run, dossier }: State): boolean =>
   dossier === null &&
   !sideways() &&
   !reading() &&
+  !atRedLight() &&
   run !== null &&
   !run.ride?.asking &&
   (run.phase === 'booking' || run.phase === 'pickup' || run.phase === 'ride' || (run.phase === 'encounter' && (run.encounter?.timer ?? 0) > 0));

@@ -90,10 +90,10 @@ const list: readonly Encounter[] = [
     scene: 'camera',
     press: { section: 'Motoring', shows: 'The camera' },
     cities: ['normal', 'future'],
-    setup: 'There’s a yellow box at the side of the road. It flashes.',
+    setup: 'There’s a speed camera at the side of the road. It flashes.',
     outcomes: {
       disaster: {
-        text: 'It got you twice. You look worse in the second one.',
+        text: 'It took your picture twice. You look worse in the second one.',
         news: 'Passenger looks worse in second photo',
         minutes: 2,
         money: -20,
@@ -108,7 +108,7 @@ const list: readonly Encounter[] = [
         trait: 'grandma',
         good: true,
         outcome: {
-          text: 'Doris was doing 17. The city sends a thank-you card with some money in it.',
+          text: 'Doris was doing 17 miles an hour. The city sends a thank-you card with some money in it.',
           news: 'City thanks woman for doing 17',
           money: 15,
           label: 'Thank-you card',
@@ -206,9 +206,9 @@ const list: readonly Encounter[] = [
       },
     ],
     outcomes: {
-      disaster: { text: 'It’s a wardrobe. You get the heavy end. Fourth floor.', news: 'Passenger given heavy end of wardrobe', minutes: 10 },
+      disaster: { text: 'It’s a wardrobe, for somebody on the fourth floor. You get the heavy end.', news: 'Passenger given heavy end of wardrobe', minutes: 10 },
       rough: { text: 'The quick thing was a haircut.', news: 'Taxi stops for haircut', minutes: 6 },
-      fine: { text: 'In and out. The parcel had nearly stopped ticking. You get a bit off the fare.', news: 'Parcel had nearly stopped ticking', refund: 0.25 },
+      fine: { text: 'It really was quick. The parcel had nearly stopped ticking. You get a bit off the fare.', news: 'Parcel had nearly stopped ticking', refund: 0.25 },
       brilliant: { text: 'They tip you as well, because you looked official.', news: 'Passenger tipped for looking official', money: 25, label: 'Tip' },
     },
     specials: [
@@ -223,7 +223,7 @@ const list: readonly Encounter[] = [
         choice: 0,
         good: true,
         outcome: {
-          text: 'The quick thing was an appendix. She kept the engine running.',
+          text: 'The quick thing was taking out somebody’s appendix. She kept the engine running.',
           news: 'Appendix out, engine still running',
           minutes: 3,
           money: 30,
@@ -1108,13 +1108,13 @@ const list: readonly Encounter[] = [
       {
         trait: 'noReflection',
         good: true,
-        outcome: { text: 'Vesper knew him. He says they’ll catch up on Thursday. The cars pull over.', news: 'Dead man free on Thursday', minutes: -4 },
+        outcome: { text: 'Vesper knew the man in the hearse. They’re meeting up on Thursday. The cars pull over.', news: 'Dead man free on Thursday', minutes: -4 },
       },
       {
         trait: 'lucky',
         choice: 0,
         good: true,
-        outcome: { text: 'Sister Bernadette does a quick one through the window. They wave you past.', news: 'Nun does funeral through window', minutes: -4 },
+        outcome: { text: 'Sister Bernadette says a quick prayer through the window. They wave you past.', news: 'Nun does funeral through window', minutes: -4 },
       },
       {
         trait: 'lunch',
@@ -1172,7 +1172,7 @@ const list: readonly Encounter[] = [
         trait: 'onCall',
         good: true,
         outcome: {
-          text: 'Dr Voss has it out before the lights change. He pays on the spot.',
+          text: 'Dr Voss has the arrow out before the lights change. He pays on the spot.',
           news: 'Arrow out before lights change',
           minutes: 1,
           money: 40,
@@ -1257,7 +1257,7 @@ const list: readonly Encounter[] = [
     press: { section: 'Relationships', shows: 'The caravan' },
     onlyTrait: 'bickering',
     weight: 3,
-    setup: 'Keith and Marge want you to settle something. It’s about a caravan. It isn’t about a caravan.',
+    setup: 'Keith and Marge want you to settle something. It’s about a caravan. It isn’t really about a caravan.',
     choices: [
       { label: 'Side with Marge' },
       {
@@ -1291,7 +1291,7 @@ const list: readonly Encounter[] = [
       { label: '“Please don’t.”', certain: { text: 'Kev drives at the speed limit. He’s sighing at every lamp post.', news: '{driver} obeys speed limit, sighs', minutes: 3 } },
     ],
     outcomes: {
-      disaster: { text: 'Kev wins. The finish line was the river. It’s only up to the doors.', news: '{driver} wins race into river', minutes: 10 },
+      disaster: { text: 'Kev wins. The finish line was the river. The water’s only up to the doors.', news: '{driver} wins race into river', minutes: 10 },
       rough: { text: 'They both lose, to a milk float.', news: 'Milk float wins street race', minutes: 6 },
       fine: { text: 'It’s a draw. They swap numbers. They’ll be at each other’s weddings.', news: 'Street race ends in friendship' },
       brilliant: { text: 'Kev wins by a street. It was your street.', news: 'Taxi wins race by a street', minutes: -8 },
@@ -1306,7 +1306,7 @@ const list: readonly Encounter[] = [
     scene: 'oneWay',
     press: { section: 'Travel', shows: 'The horse' },
     districts: ['oldToll'],
-    setup: 'Everything in Old Toll is one way. It’s the other one.',
+    setup: 'Every street in Old Toll is one way. It’s always the other way.',
     choices: [
       { label: 'Reverse the whole way' },
       { label: 'Follow the signs', certain: { text: 'You see all of Old Toll, twice. It’s very pretty.', news: 'Old Toll seen twice in one day', minutes: 4 } },
@@ -1327,7 +1327,7 @@ const list: readonly Encounter[] = [
     districts: ['upperIdling'],
     setup: 'The belt at the airport’s broken, so they’re using the roundabout. Suitcases are going round it. People are waiting.',
     choices: [
-      { label: 'Grab one' },
+      { label: 'Grab a suitcase' },
       {
         label: 'Go round with them',
         certain: { text: 'It takes four laps to find a gap. A family waves each time.', news: 'Family waves at taxi, four times', minutes: 3 },
@@ -1395,7 +1395,7 @@ const list: readonly Encounter[] = [
         label: 'Pay the man in the dinghy',
         cost: 10,
         costLabel: 'Dinghy',
-        certain: { text: 'He rows slowly, and tells you about the last lot.', news: 'Underpass gets ferry service', minutes: 2 },
+        certain: { text: 'He rows slowly, and tells you what happened to his last passengers.', news: 'Underpass gets ferry service', minutes: 2 },
       },
     ],
     outcomes: {
@@ -1512,12 +1512,12 @@ const list: readonly Encounter[] = [
   },
   {
     id: 'away-end',
-    title: 'The away end',
+    title: 'The away fans',
     tags: ['crowd', 'opportunity'],
     scene: 'drum',
     press: { section: 'Sport', shows: 'The drum' },
     needs: ['derby', 'strike'],
-    setup: 'There aren’t any buses, so the whole away end would like a lift. There are six hundred of them, and a drum.',
+    setup: 'There aren’t any buses, so all the visiting fans would like a lift. There are six hundred of them, and a drum.',
     choices: [
       { label: 'Let the drum in' },
       {
@@ -1545,7 +1545,7 @@ const list: readonly Encounter[] = [
       { label: 'Drive round him', certain: { text: 'He waves goodbye. The hand keeps going.', news: 'Man waves hand off', minutes: 2 } },
     ],
     outcomes: {
-      disaster: { text: 'There were four hundred behind him. They’re very polite, and they all want the front.', news: 'Four hundred dead want front seat', minutes: 10 },
+      disaster: { text: 'There were four hundred behind him. They’re very polite, and they all want the front seat.', news: 'Four hundred dead want front seat', minutes: 10 },
       rough: { text: 'He eats a headrest. He says sorry, in a way.', news: 'Dead man eats headrest', minutes: 6 },
       fine: { text: 'He sits quietly and pays in very old money.', news: 'Dead man pays his fare', money: 25, label: 'Old money' },
       brilliant: { text: 'The others see him in the front and let you through. You’re one of them now, for traffic purposes.', news: 'Passenger dead, for traffic purposes', minutes: -8 },

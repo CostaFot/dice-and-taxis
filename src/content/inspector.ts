@@ -124,7 +124,7 @@ export const INSPECTIONS: readonly Encounter[] = [
         label: MISTAKE,
       },
       brilliant: {
-        text: 'He shows you which stamp means no. It’s the other one. You’re approved, with costs, and he’s got to clear the road for you.',
+        text: 'He shows you which stamp means no. It’s the other one. You’re approved. He pays you for the trouble, and he’s got to clear the road for you.',
         news: 'Inspector approves taxi by mistake',
         minutes: -5,
         money: 75,
@@ -172,7 +172,7 @@ export const INSPECTIONS: readonly Encounter[] = [
             label: MISTAKE,
           },
           brilliant: {
-            text: 'You ask where the office is going. He looks at the plans. He’s parked in it. You’re seen at once, with costs, and the dragon clears the road.',
+            text: 'You ask where the office is going. He looks at the plans. He’s parked in it. You’re seen at once, he pays you, and the dragon clears the road.',
             news: 'Dragon parked in permit office',
             minutes: -5,
             money: 75,
