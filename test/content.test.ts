@@ -30,6 +30,10 @@ describe('the cast', () => {
     }
   });
 
+  it('only talks about some of what an encounter’s for if it’s for it', () => {
+    for (const { id, tags, saysAs = [] } of ENCOUNTERS) for (const tag of saysAs) expect(tags, id).toContain(tag);
+  });
+
   it('covers every rating in daylight', () => {
     const day = DRIVERS.filter((driver) => !driver.city && !driver.traits.some((id) => TRAITS[id].nightsOnly));
     for (const stars of [1, 2, 3]) expect(day.filter((driver) => driver.stars === stars).length).toBeGreaterThan(2);

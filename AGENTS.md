@@ -204,7 +204,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   on a ride has `titles`: for each rank, a name, what it does and the same `Effects` a trait has. Those
   need nothing else. One that changes what you start with goes in `loadoutFor` (`progress.ts`).
 - **An encounter:** an entry in `encounters.ts`. `needs` ties it to a condition, `districts` to a
-  place, `onlyTrait` to a driver, `settles` to a debt, and `specials` is where a trait beats the dice.
+  place, `onlyTrait` to a driver, `settles` to a debt, and `specials` is where a trait beats the dice. `saysAs` is
+  for when one of its tags is only there for the dice, and nobody's line about it would make sense.
   Reuse a scene or add one to `scenes.tsx` and `SceneId`, with a second or two of sound in
   `sound/scenes.ts`. Without one it gets a surprised pizzicato. Every way it can go needs its `news`,
   and it needs a `press`: the part of the paper it goes in, and what's on the left of the photo. What each

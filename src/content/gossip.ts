@@ -128,7 +128,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'barry-steve', category: 'shared_history', segments: say`I took ${'steve'} for a pie once. He asked the man for one food.` },
     { id: 'barry-brenda', category: 'opinion', segments: say`${'brenda'} does lunch in four minutes. That’s just finding the spoon.` },
     { id: 'barry-voss-deep', category: 'shared_history', needs: ['deepOne'], segments: say`I asked ${'voss'} if you can eat the harbour thing. “Which bit?”` },
-    { id: 'barry-burst', category: 'opinion', segments: say`${'burst'} says nine of his rules are lunch. I’ve got the same nine.` },
+    { id: 'barry-burst', category: 'opinion', segments: say`${'burst'} says eight of his rules are lunch. I’ve got the same eight.` },
     { id: 'barry-stavros', category: 'respect', segments: say`${'stavros'} asked if I’d eaten. I had. He asked again. I love him.` },
     { id: 'barry-pompom', category: 'personal_revelation', segments: say`I shared a pie with ${'pompom'}. I want that known. I shared.` },
   ]),
@@ -145,7 +145,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'gloria-cabby', category: 'opinion', segments: say`${'cabby'} asked me for a head shot. I said darling, which end?` },
     { id: 'gloria-steve', category: 'opinion', segments: say`${'steve'} hides behind a newspaper. It’s upside down, darling.` },
     { id: 'gloria-doris', category: 'shared_history', segments: say`I photographed ${'doris'} once. I’ve not seen the camera since.` },
-    { id: 'gloria-gary', category: 'reputation', segments: say`${'gary'} can get me anybody, darling. I got his cousin.` },
+    { id: 'gloria-gary', category: 'reputation', segments: say`${'gary'} can get me anybody, darling. I got Dave.` },
     { id: 'gloria-vesper-fog', category: 'personal_revelation', needs: ['fog'], segments: say`In this fog they all look like ${'vesper'}. I’ve waved at a bin.` },
     { id: 'gloria-influencer', category: 'reputation', segments: say`${'influencer'} gets in all my pictures. I sell them as ‘Man, lost’.` },
     { id: 'gloria-flashstep', category: 'opinion', segments: say`My best picture of ${'flashstep'}, darling? It’s a hedge.` },
@@ -320,7 +320,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'gary-kev', category: 'opinion', segments: say`${'kev'} keeps falling out of the group. It’s his thumb. I pop him back.` },
     { id: 'gary-vesper', category: 'personal_revelation', segments: say`Rang ${'vesper'}. He said ‘speak’. Nobody’s ever asked me to before.` },
     { id: 'gary-norman', category: 'shared_history', segments: say`${'norman'} had me bury both phones. One rang. We just stood there.` },
-    { id: 'gary-dunmores', category: 'shared_history', segments: say`${full('dunmores')} ask me the way. I ask my cousin. He asks them.` },
+    { id: 'gary-dunmores', category: 'shared_history', segments: say`${full('dunmores')} ask me the way. I ask Dave. He asks them.` },
     { id: 'gary-handbrake', category: 'respect', segments: say`${'handbrake'} put my ringtone in a track. Forty people answered.` },
     { id: 'gary-steve', category: 'respect', segments: say`${'steve'} never says a word on the group. Big reader, though.` },
     { id: 'gary-cabby', category: 'reputation', segments: say`${'cabby'} and my phones have a group without me. Nice for them.` },
@@ -572,7 +572,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'blur-snooze', category: 'personal_revelation', segments: say`${'snooze'} said good morning. I’ve got quite fond of the ‘m’.` },
     { id: 'blur-flashstep', category: 'respect', segments: say`I’ve looked everywhere for ${'flashstep'}. He left me a mint.` },
     { id: 'blur-teddy', category: 'personal_revelation', segments: say`${'teddy'} hugged me. It was four seconds. It was the whole summer.` },
-    { id: 'blur-tanaka', category: 'opinion', segments: say`${'tanaka'} was on time. I’d had six coffees by then.` },
+    { id: 'blur-tanaka', category: 'opinion', segments: say`${'tanaka'} was on time. I’d painted her hall by then.` },
   ]),
 
   // Has gone past all of them, and through some of them. No hard feelings.
@@ -632,7 +632,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'madoria-hexa', category: 'personal_revelation', segments: say`${'hexa'} read my contract. Twice. Then it gave me its biscuit.` },
     { id: 'madoria-influencer', category: 'shared_history', segments: say`${'influencer'} filmed me. There were three of us. I said delete it.` },
     { id: 'madoria-pompom', category: 'rumour', segments: say`${'pompom'} ate my shadow. It’s back now. It says it was warm.` },
-    { id: 'madoria-bernadette', category: 'opinion', segments: say`${'bernadette'} prays for me. I’ve asked her to whisper.` },
+    { id: 'madoria-bernadette', category: 'opinion', segments: say`I’ve asked ${'bernadette'} to pray for me in a whisper.` },
   ]),
 
   // Mortals, all of them. Teddy may live.
@@ -651,7 +651,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'gearshift-pompom', category: 'shared_history', segments: say`${'pompom'} ate the safety leaflet. I’ve marked it as read.` },
     { id: 'gearshift-overdrive', category: 'rivalry', segments: say`${'overdrive'} asked for my guns. I gave her an umbrella.` },
     { id: 'gearshift-cabby', category: 'shared_history', segments: say`‘After you,’ I told ${'cabby'}. ‘After you,’ it said. It got dark.` },
-    { id: 'gearshift-momentum', category: 'opinion', segments: say`${'momentum'}’s brakes are in the boot. In the box. I lie awake.` },
+    { id: 'gearshift-momentum', category: 'opinion', segments: say`${'momentum'}’s brake is in the boot. In the box. I lie awake.` },
     { id: 'gearshift-examiner', category: 'respect', segments: say`${'examiner'} inspected me for two hours. I was so happy.` },
     { id: 'gearshift-priya', category: 'respect', segments: say`${'priya'} mended my knee with a hairgrip. It’s my good knee now.` },
   ]),

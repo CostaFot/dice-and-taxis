@@ -136,7 +136,7 @@ const ANY_TIME = ['road', 'setup'] as const;
 
 const moves: Move[] = [
   /* Barry Burst */
-  { id: 'pasty', trait: 'hungry', label: 'A pasty', does: '', says: 'Oh, brilliant. Is that for me?', at: ANY_TIME, price: 10, meter: 3 },
+  { id: 'pasty', trait: 'hungry', label: 'A sandwich', does: '', says: 'Oh, brilliant. Is that for me?', at: ANY_TIME, price: 10, meter: 3 },
   { id: 'roast', trait: 'hungry', label: 'A roast dinner', does: '', says: 'With gravy? You’re a legend, you are.', at: ANY_TIME, price: 20, meter: 6 },
   {
     id: 'beyond',

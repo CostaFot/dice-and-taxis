@@ -51,7 +51,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   stavros: {
     role: 'Friend of the family',
-    about: 'He knows everybody in the city, and he’s pleased to see all of them. He’d have been here sooner, but there was a man.',
+    about: 'He’s pleased to see everybody, and he was at most of their weddings. He’d have been here sooner, but there was a man.',
     facts: [
       {
         title: 'The keys',
@@ -65,8 +65,8 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'Names',
-        text: 'He can’t remember anybody’s name, and he’s never told them. That’s why it’s always “my friend”. The only one he knows is Maureen.',
-        says: 'It’s on her badge.',
+        text: 'He can’t remember anybody’s name, and he’s never told them. That’s why it’s always “my friend”. He gets the drivers’ off the app.',
+        says: 'Linda’s is on her badge. A very considerate woman.',
       },
     ],
   },
@@ -86,7 +86,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The man in row F',
-        text: 'The same man’s heckled her every Friday for eleven years. When he missed one, she rang round the hospitals.',
+        text: 'The same man’s heckled her every Friday for eight years. When he missed one, she rang round the hospitals.',
         says: 'It was only a cold, darling. I took him some soup. He booed it.',
       },
     ],
@@ -102,7 +102,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The hair dye',
-        text: 'They stopped making the colour in 2009. Alex went round the shops and bought what was left, which was six tubes. There’s one now.',
+        text: 'Nobody’s made the colour since 2009. Alex went round the shops and bought what was left, which was six tubes. There’s one now.',
         says: 'So that’s about a month. Then I’ll have to be somebody else.',
       },
       {
@@ -150,7 +150,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The drummer',
         text: 'Every song she’s ever written is about her ex. He played the drums on all of them. He thinks they’re about somebody else.',
-        says: 'He said whoever it was didn’t deserve me. I said, “count us in, Gary.”',
+        says: 'He said whoever it was didn’t deserve me. I said, “count us in, Darren.”',
       },
     ],
   },
@@ -207,8 +207,8 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The eggs',
-        text: 'He learned to drive by delivering eggs, down a mountain, in the dark. He only ever broke one. He can tell you which corner.',
-        says: 'Sixty-three. There was a cat. I don’t blame the cat.',
+        text: 'He learned to drive by delivering eggs, down a mountain, in the dark. He only ever broke one. He can tell you which corner, by name.',
+        says: 'Sandra. There was a cat. I don’t blame the cat.',
       },
       {
         title: 'The record',
@@ -354,7 +354,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The shop window',
-        text: 'He used to work in one, showing people how comfortable the beds were. He was employee of the month nine times. Nobody’s been able to tell him.',
+        text: 'He used to work in one, showing people how comfortable the beds were. He was employee of the month six times. Nobody’s been able to tell him.',
         says: 'There was clapping. I thought it was rain.',
       },
       {
@@ -424,7 +424,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The winter',
-        text: 'Tenrecs are meant to sleep right through it. He went to bed in October, did the whole winter in nine minutes, and got up.',
+        text: 'Tenrecs are meant to sleep right through it. He went to bed in October, did the whole winter in twenty minutes, and got up.',
         says: 'Lovely! So rested! Loads of dreams! All of them short!',
       },
     ],
@@ -519,7 +519,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     facts: [
       {
         title: 'The kettle',
-        text: 'She’s never managed to make a cup of tea. She says that waiting for the kettle was the worst eleven years of her life.',
+        text: 'She’s never managed to make a cup of tea. She says that waiting for the kettle was the worst six years of her life.',
         says: 'I learned the oboe. It still hadn’t clicked.',
       },
       {
@@ -529,7 +529,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The walk home',
-        text: 'She walked home once. She did the whole way at the ordinary speed. It took forty minutes, and she’s never told anybody.',
+        text: 'She walked home once. She did the whole way at the ordinary speed. It took forty minutes.',
         says: 'There was a tree. Did you know about trees?',
       },
     ],
@@ -557,12 +557,12 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   voltage: {
     role: 'Inventor, insulated',
-    about: 'She’s put nine batteries in a diesel, and she’s so pleased you’re here. Somebody’s got to hold the other end.',
+    about: 'She’s put six batteries in a diesel, and she’s so pleased you’re here. Somebody’s got to hold the other end.',
     facts: [
       {
         title: 'The doorbell',
         text: 'It’s connected to the toaster. She’s never found out how. If you ring twice, you get crumpets.',
-        says: 'Three times and it’s next door’s lights. He’s been very good about it.',
+        says: 'Three times and it’s next door’s lights. He thinks it’s the wind.',
       },
       {
         title: 'Her first invention',
@@ -587,7 +587,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The master',
-        text: 'He trained in a master’s house for seven years, and never saw him once. He passed on the day he noticed that there wasn’t one.',
+        text: 'He trained in a master’s house for seven years, and never saw him once. He qualified on the day he noticed that there wasn’t one.',
         says: 'I’d been sweeping an empty house. It was very clean.',
       },
       {
@@ -626,7 +626,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     facts: [
       {
         title: 'The front door',
-        text: 'He’s on his ninth. He’s careful with them. He says the trouble is that he’s always so pleased to be home.',
+        text: 'He’s on his twelfth. He’s careful with them. He says the trouble is that he’s always so pleased to be home.',
         says: 'It said pull! So I pulled!',
       },
       {
@@ -673,7 +673,7 @@ export const CAST_DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The other worlds',
-        text: 'It was worshipped on eleven of them. It gave them all up for this one, because of a radiator.',
+        text: 'It was worshipped on forty of them. It gave them all up for this one, because of a radiator.',
         says: 'It comes on at six. You couldn’t possibly understand.',
       },
       {
