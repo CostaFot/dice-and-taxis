@@ -2,6 +2,7 @@ import type { CityId } from '../../game/types.ts';
 import { type Note, readLine } from '../band.ts';
 import { type Kit, level } from '../kit.ts';
 import { type Instrument, type InstrumentId, ORCHESTRA } from './orchestra.ts';
+import type { Rage } from './rage.ts';
 import { TRIMS } from './trims.ts';
 
 /**
@@ -47,7 +48,8 @@ export interface Theme {
   motif: string;
   /** What it says about them, for whoever changes it next. */
   idea: string;
-  cities: Partial<Record<CityId, { how: string; band: () => Arrangement }>>;
+  /** `rage` is for anybody who turns the lights red. */
+  cities: Partial<Record<CityId, { how: string; band: () => Arrangement; rage?: Rage }>>;
 }
 
 /* Rooms */
@@ -156,6 +158,12 @@ export interface Playing {
   clock(): { began: number; step: number };
   /** And the walls of the room they're in, to share. */
   walls: AudioNode;
+}
+
+/** When one of their steps is played, for one that can be partway between two of them. The odd ones are late. */
+export function timeOf({ began, step }: ReturnType<Playing['clock']>, swing: number, at: number): number {
+  const into = ((at % 2) + 2) % 2;
+  return began + (at - into + (into < 1 ? into * (1 + swing) : 1 + swing + (into - 1) * (1 - swing))) * step;
 }
 
 const AHEAD = 0.32;

@@ -212,6 +212,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     works out what their notes sound like, and `write.ts` is shorthand for writing parts. `pit.ts` gets a
     band ready while you wait for the car, and `worker.ts` does the sums out of the way of the screen.
     None of it's fetched until somebody's on their way.
+  - `themes/rage.ts` is the drums that go over a tune while the lights are red. The rhythm's in the driver's own file.
   - The inspector's music goes under theirs. `themes/inspector.ts` is what he plays, and `shade.ts` fits it to whoever's
     driving: their speed, their bars, and the key it clashes with least. `scoreFor` says how close he is.
   - What lands on the screen lands in `cues.ts` as well. Move one and move the other.
