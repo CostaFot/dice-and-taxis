@@ -6,7 +6,7 @@ import { alongRoute, CITY_BOUNDS, type City as CityPlan, cityOf, nodeAt, type Po
 import { keyOf, type Trouble, troubleOf, unkey } from '../game/trouble.ts';
 import type { ActiveCondition, CityId, ConditionId, DistrictId, NodeId } from '../game/types.ts';
 import type { Light } from './backdrops.tsx';
-import { buildingsOf, WIDTHS } from './buildings.ts';
+import { buildingsOf, touches, WIDTHS, type Box } from './buildings.ts';
 import { Drawing as Picture } from './icons.tsx';
 import { INK, Ink } from './kit.tsx';
 import { LANDMARKS } from './landmarks.tsx';
@@ -50,14 +50,32 @@ function rowsOf(name: string): string[] {
   return rows;
 }
 
+/** More than half the width of any road, with its kerb, and with its shadow if it's up in the air. */
+const VERGE = 36;
+/** A landmark's drawn upwards from its front step, and some of them stick out. */
+const landmarkBox = ({ x, y }: Point): Box => ({ left: x - 72, right: x + 72, top: y - 108, bottom: y + 40 });
+/** Half of the longest name there is, at the biggest it gets while there's only part of a city. */
+const NAME_ROOM = 180;
+const stadiumBox = ([x, y]: readonly [x: number, y: number]): Box => ({ left: x - 52, right: x + 52, top: y - 38, bottom: y + 38 });
+
 /** Everything about a city that only has to be worked out once. */
 function draw(city: CityPlan) {
+  const street = (deck: Deck, kind: RoadKind, a: Point, b: Point, road: Road | null) => ({
+    deck,
+    kind,
+    d: line([a, b]),
+    road,
+    box: { left: Math.min(a.x, b.x) - VERGE, right: Math.max(a.x, b.x) + VERGE, top: Math.min(a.y, b.y) - VERGE, bottom: Math.max(a.y, b.y) + VERGE },
+  });
   const streets = [
-    ...city.roads.map((road) => ({ deck: deckOf(road), kind: road.kind, d: line([city.node(road.a), city.node(road.b)]), over: null as string | null, road })),
-    ...city.stubs.map((stub) => ({ deck: (stub.level > 0 ? 'over' : 'ground') as Deck, kind: stub.kind, d: line([stub.from, stub.to]), over: null, road: null })),
+    ...city.roads.map((road) => street(deckOf(road), road.kind, city.node(road.a), city.node(road.b), road)),
+    ...city.stubs.map((stub) => street(stub.level > 0 ? 'over' : 'ground', stub.kind, stub.from, stub.to, null)),
   ];
-  const paths = (deck: Deck) =>
-    (['lane', 'side', 'main'] as const).map((kind) => ({ kind, d: streets.filter((street) => street.deck === deck && street.kind === kind).map(({ d }) => d).join('') })).filter(({ d }) => d !== '');
+  const paths = (deck: Deck, box?: Box) =>
+    (['lane', 'side', 'main'] as const)
+      .map((kind) => ({ kind, d: streets.filter((street) => street.deck === deck && street.kind === kind && (!box || touches(street.box, box))).map(({ d }) => d).join('') }))
+      .filter(({ d }) => d !== '');
+  const decks = (box?: Box) => ({ under: paths('under', box), ground: paths('ground', box), over: paths('over', box) });
   const wet = (p: Point) =>
     city.river.some((a, i) => {
       const b = city.river[i + 1];
@@ -77,9 +95,8 @@ function draw(city: CityPlan) {
   }
   return {
     districts: city.plan.centres.map(({ id, x, y, label = [x, y] }) => ({ id, x: label[0], y: label[1], rows: nameOf(id), d: `${line(city.districtShape(id))}z` })),
-    under: paths('under'),
-    ground: paths('ground'),
-    over: paths('over'),
+    all: decks(),
+    decks,
     ferry: streets.filter(({ kind }) => kind === 'ferry').map(({ d }) => d).join(''),
     bridges: Object.entries(bridges) as [RoadKind, string][],
     enchanted: streets.filter(({ road }) => road && city.plan.enchanted?.includes(road.street)).map(({ d }) => d).join(''),
@@ -143,28 +160,21 @@ export interface Place extends Point {
 /** Half the width of a place's name, in CSS pixels, and how far above the spot the top of it is. */
 export const tagSize = ({ name }: Place) => (name ? { half: name.length * 3.8, above: 60 } : { half: 16, above: 40 });
 
-interface Room {
-  left: number;
-  right: number;
-  top: number;
-  bottom: number;
-}
-
 /** Which names there's room for. The pin's is always there, then districts, then landmarks. */
 function named(city: CityId, scale: number, place: Place | undefined): string {
-  const full: Room[] = [];
+  const full: Box[] = [];
   if (place) {
     const [x, y, tag] = [place.x * scale, place.y * scale, tagSize(place)];
     full.push({ left: x - tag.half, right: x + tag.half, top: y - tag.above, bottom: y - 42 }, { left: x - 16, right: x + 16, top: y - 42, bottom: y + 4 });
   }
   const { districts, landmarks } = drawn(city);
   // Nothing goes over a drawing except its own name.
-  const drawings: Room[] = landmarks.map(({ x, y }) => ({ left: (x - 38) * scale, right: (x + 38) * scale, top: (y - 74) * scale, bottom: y * scale }));
+  const drawings: Box[] = landmarks.map(({ x, y }) => ({ left: (x - 38) * scale, right: (x + 38) * scale, top: (y - 74) * scale, bottom: y * scale }));
   const out: string[] = [];
   const fit = (id: string, x: number, top: number, rows: readonly string[], size: number) => {
     const half = Math.max(...rows.map((row) => row.length)) * size * 0.36;
     const room = { left: x - half, right: x + half, top, bottom: top + size * 1.12 * rows.length };
-    if ([...full, ...drawings].some((other) => room.left < other.right && room.right > other.left && room.top < other.bottom && room.bottom > other.top)) return;
+    if ([...full, ...drawings].some((other) => touches(room, other))) return;
     full.push(room);
     out.push(id);
   };
@@ -191,12 +201,25 @@ const Streets = ({ roads, widths, className }: { roads: readonly { kind: RoadKin
   </g>
 );
 
+interface CityProps {
+  city: CityId;
+  conditions: string;
+  names: string;
+  /** Only what's in here gets drawn, or near enough. Left out, it's the lot. */
+  box?: Box;
+}
+
 /** The city itself. Hardly anything in here changes during a journey. */
-const City = memo(function City({ city: id, conditions, names }: { city: CityId; conditions: string; names: string }) {
+const City = memo(function City({ city: id, conditions, names, box }: CityProps) {
   const { left, top, right, bottom } = CITY_BOUNDS;
   const city = cityOf(id);
-  const { districts, under, ground, over, ferry, boats, bridges, enchanted, river, sea, landmarks } = drawn(id);
+  const { districts, all, decks, ferry, boats, bridges, enchanted, river, sea, landmarks } = drawn(id);
+  const { under, ground, over } = box ? decks(box) : all;
+  const near = (other: Box) => !box || touches(other, box);
+  // The rest of the names are there to fade in, which nothing does in only part of a city.
+  const legible = (name: string, x: number, y: number) => !box || (shown.has(name) && touches({ left: x - NAME_ROOM, right: x + NAME_ROOM, top: y - NAME_ROOM / 3, bottom: y + NAME_ROOM / 2 }, box));
   const widths = WIDTHS[id];
+  const shown = new Set(names.split(','));
   const busy = new Map<DistrictId, string>();
   const active = conditions ? conditions.split(',').map(unkey) : [];
   for (const { id: on } of active) for (const district of CONDITIONS[on].districts ?? []) busy.set(district, on);
@@ -204,7 +227,6 @@ const City = memo(function City({ city: id, conditions, names }: { city: CityId;
     const trouble = troubleOf(item);
     return trouble ? marked(city, trouble) : [];
   });
-  const shown = new Set(names.split(','));
   return (
     <>
       <rect x={left} y={top} width={right - left} height={bottom - top} className="map-land" />
@@ -233,15 +255,15 @@ const City = memo(function City({ city: id, conditions, names }: { city: CityId;
         </g>
       ))}
       {city.plan.islands.map(({ name, x, y, r, level }) => level !== 1 && <circle key={name} cx={x} cy={y} r={r - widths.main / 2 - 1} className="map-island" />)}
-      {buildingsOf(city).map(({ key, shapes }) => (
+      {buildingsOf(city).filter((block) => near(block.box)).map(({ key, shapes }) => (
         <g key={key}>
           {shapes.map(({ pot, d, fine }) => (
             <path key={pot} d={d} className={fine ? `pot-${pot} map-fine` : `pot-${pot}`} />
           ))}
         </g>
       ))}
-      {city.plan.stadium && <Stadium at={city.plan.stadium} />}
-      {landmarks.map(({ id: landmark, x, y }) => {
+      {city.plan.stadium && near(stadiumBox(city.plan.stadium)) && <Stadium at={city.plan.stadium} />}
+      {landmarks.filter((landmark) => near(landmarkBox(landmark))).map(({ id: landmark, x, y }) => {
         const Drawing = LANDMARKS[landmark];
         return (
           <g key={landmark} transform={`translate(${x} ${y})`}>
@@ -259,13 +281,13 @@ const City = memo(function City({ city: id, conditions, names }: { city: CityId;
       {districts.filter((district) => busy.has(district.id)).map(({ id: district, d }) => (
         <path key={district} d={d} className={`map-busy map-busy-${busy.get(district)}`} />
       ))}
-      {districts.map(({ id: district, x, y, rows }) => (
+      {districts.filter(({ id, x, y }) => legible(id, x, y)).map(({ id: district, x, y, rows }) => (
         <Name key={district} x={x} y={y} rows={rows} className={shown.has(district) ? 'map-label' : 'map-label map-label-off'} />
       ))}
-      {landmarks.map(({ id: landmark, x, y, rows }) => (
+      {landmarks.filter(({ id, x, y }) => legible(id, x, y)).map(({ id: landmark, x, y, rows }) => (
         <Name key={landmark} x={x} y={y + 3} rows={rows} className={shown.has(landmark) ? 'map-name' : 'map-name map-label-off'} />
       ))}
-      {city.plan.signs.map(({ says, at: [x, y] }) => (
+      {city.plan.signs.filter(({ says, at: [x, y] }) => legible(says, x, y)).map(({ says, at: [x, y] }) => (
         <Name key={says} x={x} y={y} rows={[says]} className={shown.has(says) ? 'map-sign' : 'map-sign map-label-off'} />
       ))}
     </>
@@ -329,6 +351,68 @@ export function viewOf(spots: readonly Spot[], shape: { width: number; height: n
   return { x: middle.x, y: middle.y + (inset.bottom - inset.top) / 2 / scale, width: shape.width / scale };
 }
 
+/** The phone's own pixels are smaller than CSS ones, and anything that starts halfway through one comes out smudged. */
+const whole = (n: number) => {
+  const sharp = window.devicePixelRatio || 1;
+  return Math.round(n * sharp) / sharp;
+};
+/** CSS pixels along the side of one square of the city, while the map's following a car. */
+const square = () => whole(256);
+/** How far each one goes past its own edges, so there's never a gap between two of them. */
+const LAP = 2;
+/** How far off the screen a square is when it's got ready, and when it's let go. */
+const READY = 90;
+const GONE = 130;
+/** Milliseconds between getting one ready and the next. */
+const APART = 50;
+
+type Corner = readonly [x: number, y: number];
+
+/** Every square with some of itself on the screen, or this near to it. */
+function squaresNear([x, y]: Corner, { width, height }: { width: number; height: number }, room: number): string[] {
+  const out: string[] = [];
+  const side = square();
+  for (let row = Math.floor((-y - room) / side); row * side < -y + height + room; row++) {
+    for (let col = Math.floor((-x - room) / side); col * side < -x + width + room; col++) out.push(`${col} ${row}`);
+  }
+  return out;
+}
+
+/** The drawing's cut off by the box it's in and not by its own edges, which would leave a line where two squares meet. */
+const Square = memo(function Square({ at, scale, ...city }: { at: string; scale: number } & Omit<CityProps, 'box'>) {
+  const side = square();
+  const lap = whole(LAP);
+  const [col, row] = at.split(' ').map(Number) as [number, number];
+  const size = side + lap * 4;
+  const box = { left: (col * side - lap * 2) / scale, top: (row * side - lap * 2) / scale, right: (col * side + side + lap * 2) / scale, bottom: (row * side + side + lap * 2) / scale };
+  return (
+    <div className="map-square" style={{ left: col * side - lap, top: row * side - lap, width: side + lap * 2, height: side + lap * 2 }}>
+      <svg style={{ left: -lap, top: -lap }} width={size} height={size} viewBox={`${box.left} ${box.top} ${size / scale} ${size / scale}`}>
+        <City {...city} box={box} />
+      </svg>
+    </div>
+  );
+});
+
+/**
+ * The city going past under a car. Drawing it is a lot of work and some browsers do all of it again
+ * whenever it moves, so it's cut into squares that are drawn once each and slid along. There are only
+ * ever the ones round the car, and the next ones are got ready one at a time.
+ */
+function Squares({ corner, shape, scale, names, ...city }: { corner: Corner; shape: { width: number; height: number }; scale: number } & Omit<CityProps, 'box'>) {
+  const have = useRef<readonly string[]>([]);
+  const last = useRef(0);
+  const now = performance.now();
+  const close = new Set(squaresNear(corner, shape, GONE));
+  const kept = have.current.filter((at) => close.has(at));
+  const missing = (room: number) => squaresNear(corner, shape, room).filter((at) => !kept.includes(at));
+  let next = missing(0);
+  if (next.length === 0 && now - last.current > APART) next = missing(READY).slice(0, 1);
+  if (next.length > 0) last.current = now;
+  have.current = [...kept, ...next];
+  return have.current.map((at) => <Square key={at} at={at} scale={scale} names={names} {...city} />);
+}
+
 export function CityMap({
   city,
   view,
@@ -337,7 +421,7 @@ export function CityMap({
   conditions,
   place,
   focus,
-  smooth = true,
+  camera = 'glide',
   routes,
   children,
 }: {
@@ -351,32 +435,40 @@ export function CityMap({
   place?: Place;
   /** You, or the car you're watching. Whatever's going on out there goes by this. */
   focus?: Point;
-  /** Glide to a new view. Off while following a car, which already moves smoothly. */
-  smooth?: boolean;
+  /** Glide to a new view, go straight there, or keep up with a car that already moves smoothly. */
+  camera?: 'glide' | 'jump' | 'follow';
   /** They go under the signs, and everything else goes on top. */
   routes?: ReactNode;
   children?: ReactNode;
 }) {
   const key = conditions.map(keyOf).join();
   const scale = shape.width / view.width;
-  const transform = `translate(${shape.width / 2}px, ${shape.height / 2}px) scale(${scale}) translate(${-view.x}px, ${-view.y}px)`;
-  const camera = {
-    className: `map-camera ${smooth ? 'map-camera-smooth' : ''} ${scale < NAMED ? 'map-camera-wide' : ''}`,
-    style: { transform, '--name': `${nameSize(scale) / scale}px`, '--landmark': `${LANDMARK_NAME / scale}px` } as CSSProperties,
-  };
-  const ground = useRef<SVGGElement>(null);
-  const { under, over } = useOutside(city, key, light, focus ?? place ?? view, place, ground);
+  const following = camera === 'follow';
+  const corner: Corner = [whole(shape.width / 2 - view.x * scale), whole(shape.height / 2 - view.y * scale)];
+  const slide = `translate(${corner[0]}px, ${corner[1]}px)`;
+  const transform = following ? `${slide} scale(${scale})` : `translate(${shape.width / 2}px, ${shape.height / 2}px) scale(${scale}) translate(${-view.x}px, ${-view.y}px)`;
+  const className = `map-camera ${camera === 'glide' ? 'map-camera-smooth' : ''} ${scale < NAMED ? 'map-camera-wide' : ''}`;
+  const sizes = { '--name': `${nameSize(scale) / scale}px`, '--landmark': `${LANDMARK_NAME / scale}px` } as CSSProperties;
+  const moving = useRef<SVGGElement>(null);
+  const { under, over } = useOutside(city, key, light, focus ?? place ?? view, place, moving);
   const paper = { width: '100%', height: '100%', viewBox: `0 0 ${shape.width} ${shape.height}`, preserveAspectRatio: 'xMidYMid slice' };
+  const streets = { city, conditions: key, names: named(city, scale, place) };
   return (
     <div className={`map map-${city} map-${light}`} aria-hidden="true">
-      <svg {...paper}>
-        <g {...camera} ref={ground}>
-          <City city={city} conditions={key} names={named(city, scale, place)} />
-        </g>
-      </svg>
+      {following ? (
+        <div className={`${className} map-squares`} style={{ ...sizes, transform: slide }}>
+          <Squares corner={corner} shape={shape} scale={scale} {...streets} />
+        </div>
+      ) : (
+        <svg {...paper}>
+          <g className={className} style={{ ...sizes, transform }}>
+            <City {...streets} />
+          </g>
+        </svg>
+      )}
       <canvas ref={under} />
       <svg {...paper}>
-        <g {...camera}>
+        <g className={className} style={{ ...sizes, transform }} ref={moving}>
           {routes}
           {conditions.flatMap((item) => signsOf(item).map((sign, i) => <Sign key={`${item.id}${i}`} {...sign} k={1 / scale} />))}
           {children}

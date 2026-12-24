@@ -126,7 +126,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
         conditions={run.conditions}
         place={there}
         focus={car ?? pickup ?? (arrived ? there : here)}
-        smooth={!riding}
+        camera={riding ? 'follow' : 'glide'}
         routes={routes}
       >
         {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
