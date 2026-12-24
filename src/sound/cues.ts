@@ -14,6 +14,7 @@ import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, FormId, Jour
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
+import { GOT_THERE, WON } from './march.ts';
 import { LATE, LOUNGE, RADIO, type Tune } from './tunes.ts';
 
 /**
@@ -403,9 +404,16 @@ function holding(run: Run): Score {
 /** How far he's got: 0 a couple of streets back, and 1 on their bumper. */
 const closeTo = (run: Run, ride: Ride): number => clamp((FAR - (behindBy(run, ride) ?? FAR)) / (FAR - CLOSE), 0, 1);
 
+/** Everybody who finished gets a march to read the paper to. Anybody who didn't is back on hold. */
+function marching({ run }: NonNullable<State['finished']>): Score {
+  if (run.ending !== 'complete') return LOBBY;
+  return run.misses === 0 ? { ...LOBBY, tune: WON, id: 'music/won' } : { ...LOBBY, tune: GOT_THERE, id: 'music/gotThere' };
+}
+
 /** What should be playing right now, if anything. */
-export function scoreFor({ screen, run }: State): Score | null {
+export function scoreFor({ screen, run, finished }: State): Score | null {
   if (screen === 'broken') return null;
+  if (screen === 'over' && finished) return marching(finished);
   if (screen !== 'day' || !run) return LOBBY;
   // Somebody who's cancelled has put you back on hold.
   if (run.phase === 'booking' || run.phase === 'cancelled') return holding(run);

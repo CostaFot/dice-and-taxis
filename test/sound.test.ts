@@ -12,6 +12,7 @@ import { readLine } from '../src/sound/band.ts';
 import { BAR, type Cue, cuesFor, levelCues, scoreFor, TURN } from '../src/sound/cues.ts';
 import { SOUNDS } from '../src/sound/all.ts';
 import { LEVELS } from '../src/sound/levels.ts';
+import { GOT_THERE, WON } from '../src/sound/march.ts';
 import { lengthOf } from '../src/sound/music.ts';
 import { phones } from '../src/sound/speech.ts';
 import { LATE, LOUNGE, RADIO } from '../src/sound/tunes.ts';
@@ -224,7 +225,7 @@ describe('cues', () => {
 });
 
 describe('music', () => {
-  const tunes = { lounge: LOUNGE, late: LATE, ...RADIO };
+  const tunes = { lounge: LOUNGE, late: LATE, won: WON, gotThere: GOT_THERE, ...RADIO };
 
   it('is played by people who finish together', () => {
     for (const [id, tune] of Object.entries(tunes)) {
@@ -273,7 +274,22 @@ describe('music', () => {
   });
 
   it('is in eights when you’re on hold, so one tune can take over from the other on the beat', () => {
-    for (const tune of [LOUNGE, LATE]) expect(lengthOf(tune) % 8).toBe(0);
+    for (const tune of [LOUNGE, LATE, WON, GOT_THERE]) expect(lengthOf(tune) % 8).toBe(0);
+  });
+
+  it('is a march at the end of a day that got finished, and nobody else gets one', () => {
+    const over = (ending: Run['ending'], misses: number) => scoreFor({ ...home, screen: 'over', finished: { run: { ...booking(), phase: 'over', ending, misses }, before: newSave() } })?.tune;
+    expect(over('complete', 0)).toBe(WON);
+    for (const misses of [1, 2]) expect(over('complete', misses)).toBe(GOT_THERE);
+    for (const ending of ['late', 'broke'] as const) expect(over(ending, 2)).toBe(LOUNGE);
+    // And it's back on hold as soon as they've put the paper down.
+    expect(scoreFor({ ...home, screen: 'home', finished: null })?.tune).toBe(LOUNGE);
+  });
+
+  it('is the hold music they’ve won with', () => {
+    // Which notes, and not how long for.
+    const tune = (line: string) => readLine(line).notes.slice(0, 4).map(({ hz }) => Math.round(Math.max(...hz)));
+    for (const { parts } of [WON, GOT_THERE]) expect(tune(parts[0]?.line ?? '')).toEqual(tune(LOUNGE.parts[0]?.line ?? ''));
   });
 
   it('has a radio in every car, and nobody’s is on for an encounter', () => {

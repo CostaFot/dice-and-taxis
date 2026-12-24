@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.12.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Finish a day and there’s a fanfare, and then a march to read the paper to. It’s the hold music, but it’s won something.', ticket: 'COS-605', issue: 27 },
+      { says: 'If you missed one or two, it’s the same band and they’re tired.', ticket: 'COS-605', issue: 27 },
+    ],
+  },
+  {
     version: '0.11.0',
     date: '2026-12-24',
     changes: [

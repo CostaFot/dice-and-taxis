@@ -7,6 +7,7 @@ import { type Cue, cuesFor, isSmall, type Score, scoreFor, type Theming } from '
 import { type EffectId, EFFECTS } from './effects.ts';
 import { type Kit, level, place, type Sound } from './kit.ts';
 import { LEVELS } from './levels.ts';
+import { GOT_THERE, WON } from './march.ts';
 import { play as startTune } from './music.ts';
 import { NEWS_SOUNDS } from './news.ts';
 import { SCENE_SOUNDS, surprise } from './scenes.ts';
@@ -301,8 +302,8 @@ function start(ctx: AudioContext, what: Tune | Theirs, to: AudioNode, beside: Au
     tick: ({ rate }) => playing.tick((going = rate)),
     bar: playing.bar,
     leave(next, on) {
-      // Panic starts from the beginning every time.
-      if (what !== LATE) places.set(what, playing.at());
+      // Panic starts from the beginning every time, and so does winning.
+      if (what !== LATE && !isMarch(what)) places.set(what, playing.at());
       if (on !== undefined) return { rings: Math.max(0, on - ctx.currentTime), fades: 0.08 };
       // The car door shuts on the radio, and anybody who's been switched off just stops. Otherwise they go on playing while they're faded out.
       if (!next || 'play' in next) return { rings: 0, fades: 0.1 };
@@ -312,8 +313,11 @@ function start(ctx: AudioContext, what: Tune | Theirs, to: AudioNode, beside: Au
   };
 }
 
-/** The app's own two tunes, which take over from each other on the beat. */
-const isHold = (what: Tune | Theirs): boolean => what === LOUNGE || what === LATE;
+/** The app's own tunes, which take over from each other on the beat. */
+const isMarch = (what: Tune | Theirs): boolean => what === WON || what === GOT_THERE;
+const isHold = (what: Tune | Theirs): boolean => what === LOUNGE || what === LATE || isMarch(what);
+/** The most anybody waits for a beat. A march that's still behind its fanfare hasn't got one yet. */
+const PATIENCE = 2;
 
 /** One band at a time. */
 function conduct(score: Score | null): void {
@@ -335,13 +339,20 @@ function conduct(score: Score | null): void {
   const t = ctx.currentTime;
   if (band?.what !== what) {
     let beat: number | undefined;
-    if (band && isHold(band.what) && isHold(what)) {
+    // The fanfare doesn't wait for the hold music, so the hold music just goes.
+    if (band && isHold(band.what) && isHold(what) && !isMarch(what)) {
       const bar = band.bar();
       waiting = bar === null;
       if (bar === null) return;
-      beat = bar;
+      if (bar - t < PATIENCE) beat = bar;
     }
     strike(what, beat);
+    // The fanfare runs straight into it, and there's nothing else to make way for by then.
+    if (isMarch(what) && turn && turn.ends > t) {
+      beat = turn.ends;
+      on.duck.gain.cancelScheduledValues(t);
+      on.duck.gain.setTargetAtTime(1, t, 0.3);
+    }
     if (performance.now() < clear) return;
     // Their first note's the start of their tune, so there's no creeping in. There isn't on a beat either.
     const loud = level(room, theirs || beat !== undefined ? want.loud : 0, theirs ? on.under : on.duck);
@@ -389,8 +400,8 @@ function changed(before: State, after: State): void {
   }
   // So that the bands are here by the time anybody books a car.
   if (after.screen === 'day' && before.screen !== 'day' && wanted() && after.sound.music) void pit().catch(() => {});
-  // Walking out on somebody mid-sentence.
-  if (before.screen === 'day' && after.screen === 'home') hush();
+  // Walking out on somebody mid-sentence, or on a brass band.
+  if ((before.screen === 'day' && after.screen === 'home') || (before.screen === 'over' && after.screen !== 'over')) hush();
   play(cuesFor(before, after));
   conduct(scoreFor(after));
 }

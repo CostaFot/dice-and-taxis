@@ -387,6 +387,11 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   while it's still playing, and somebody cancelling puts you back on hold instead of leaving you in silence.
   It still ducks under a horn or a voice, but not so far that it sounds like it's stopped, because there's a
   horn every time you look at somebody.
+- **A day you've finished ends with a march.** It used to get a three-second fanfare and then the hold music, and Costa's
+  brother found that relaxing ([issue 27](https://github.com/CostaFot/dice-and-taxis/issues/27)). Now a brass band plays
+  the hold music as if it had won something. The fanfare is its first four notes, and the fourth lands with the paper. If
+  you missed any it's the same band, tired, and they find the last chord on the second go. It's every day you finish,
+  whatever happened in it. A lost day still gets the short sad one, and with the music off you still get the fanfare.
 - **Every driver has a theme of their own,** from the music brief, December 2026. It's one short tune, or a
   rhythm, or a gap in the right place, and it's the same in all three cities. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
