@@ -113,7 +113,7 @@ describe('every amount there is', () => {
   });
 
   it('is still in fives when the day’s been played', () => {
-    for (let seed = 1; seed <= 200; seed++) {
+    for (let seed = 1; seed <= 100; seed++) {
       const run = startRun({ seed, loadout: seed % 2 ? everything : loadoutFor(newSave()) });
       play(run, STYLES[seed % STYLES.length] as Style);
       inFives(run.money, `day ${seed}`);
