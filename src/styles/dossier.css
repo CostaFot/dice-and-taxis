@@ -29,6 +29,16 @@
   color: var(--card);
 }
 
+/* Somebody they've never ridden with. A word, because a folder looks the same whoever's it is. */
+.opens-stranger {
+  width: auto;
+  padding: 0 5px 1px;
+  background: var(--cab);
+  box-shadow: 0 0 0 1.5px var(--outline);
+  font: italic 800 14px/1 var(--display);
+  color: var(--outline);
+}
+
 /* Nothing left to find out. */
 .opens-done {
   width: 18px;
@@ -104,6 +114,10 @@
   margin-top: -29px;
 }
 
+.row-slot .opens-stranger {
+  width: auto;
+}
+
 .met,
 .gone,
 .highlight-face {
@@ -171,6 +185,9 @@
   outline: 0;
   background: var(--field);
   color: var(--ink);
+  /* The app says so too, but a browser turns it back on in a dialog. */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .dossier[open] {
@@ -276,6 +293,10 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.15;
+}
+
+.dossier-only svg {
+  margin: 0 2px -1.5px 0;
 }
 
 .dossier-trips {

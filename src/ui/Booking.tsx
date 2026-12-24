@@ -1,7 +1,8 @@
 import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
-import { Icon, Picture, Star } from '../art/icons.tsx';
+import { CityMark, Icon, Picture, Star } from '../art/icons.tsx';
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
+import { CITIES } from '../content/cities.ts';
 import { driver } from '../content/drivers.ts';
 import { acceptChance, cooldownOf, highestBid, inUse, offerBy, priceOf, refreshCost } from '../game/booking.ts';
 import { COIN } from '../game/money.ts';
@@ -20,6 +21,9 @@ import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine,
 import { DebtBadges } from './Power.tsx';
 import { game } from './store.ts';
 import { Traits } from './Traits.tsx';
+
+/** How many letters a city's mark takes up, next to a name. */
+const MARK = 3;
 
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
   const d = driver(offer.driver);
@@ -46,8 +50,13 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
         )}
       </Ring>
       <span className="row-who">
-        <span className={d.name.length > 18 ? 'row-name row-name-long' : 'row-name'}>
+        <span className={d.name.length + (d.city ? MARK : 0) > 18 ? 'row-name row-name-long' : 'row-name'}>
           {d.name}
+          {d.city && (
+            <span className="row-only" role="img" aria-label={`Only in ${CITIES[d.city].name}`}>
+              <CityMark id={d.city} />
+            </span>
+          )}
           <span className="row-stars" role="img" aria-label={`${d.stars} ${d.stars === 1 ? 'star' : 'stars'}`}>
             {Array.from({ length: d.stars }, (_, i) => (
               <Star key={i} size={13} />
@@ -324,9 +333,9 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
         <Conditions run={run}>
           <DebtBadges run={run} />
         </Conditions>
-        <Pursuit run={run} id={selected?.driver} />
         <Toast notice={run.notice} />
       </MapStage>
+      <Pursuit run={run} id={selected?.driver} />
       <Sheet name="booking">
         <Countdown run={run} {...(selected ? notesFor(run, selected) : { spare: 'to book someone', late: 'late with most of them' })}>
           <h1>{appointment(journey.appointment).title}</h1>
@@ -337,7 +346,7 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
             offer ? (
               <div key={offer.key} className="row-slot">
                 <DriverRow run={run} offer={offer} selected={offer.key === market.selected} />
-                <Opens id={offer.driver} first={() => offer.key !== market.selected && game.act({ type: 'select', key: offer.key })} />
+                <Opens id={offer.driver} choosing first={() => offer.key !== market.selected && game.act({ type: 'select', key: offer.key })} />
               </div>
             ) : (
               <EmptyRow key={`empty-${i}`} i={i} />

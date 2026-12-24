@@ -5,7 +5,7 @@ import { FORMS } from '../content/powers.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
 import { formsOf, isTurn } from '../game/powers.ts';
 import type { DriverId, Form, FormId, Phase, Ride, Run } from '../game/types.ts';
-import { TURN } from '../sound/cues.ts';
+import { turnsAfter } from '../sound/cues.ts';
 
 /** The moment a driver turns into something you couldn't miss. It's only for looking at: by the time it's on, it's happened. */
 export interface Turn {
@@ -26,7 +26,7 @@ export function useTurn(run: Run, ride: Ride): Turn | null {
   const now = forms.join();
   const turn = useMemo(() => {
     const into = seen.on === on && forms.findLast((id) => isTurn(FORMS[id]) && !seen.forms.includes(id));
-    return into ? { into: FORMS[into], from: seen.forms, wait: seen.phase === 'encounter' && run.phase === 'ride' ? TURN : 0 } : null;
+    return into ? { into: FORMS[into], from: seen.forms, wait: seen.phase === 'encounter' && run.phase === 'ride' ? turnsAfter(FORMS[into]) : 0 } : null;
   }, [on, now]);
   useEffect(() => {
     seen = { on, forms, phase: run.phase };

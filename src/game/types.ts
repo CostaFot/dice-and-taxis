@@ -581,6 +581,8 @@ export interface Form extends Effects {
    * it: one line for when they still are by the time you get there, and one for when they were and aren't.
    */
   report?: { still: string; was: string };
+  /** The whole city hears about it. The first time on a ride, the map goes dark and there's a red light over it. Only for looking at. */
+  redLight?: true;
 }
 
 /** What a meter's remembered by, once somebody's been told how it works. */
@@ -1102,7 +1104,13 @@ export type Expression =
   | 'panic'
   | 'calm'
   | 'out'
-  | 'golden';
+  | 'golden'
+  // Only when they've been poked.
+  | 'look'
+  | 'blink'
+  | 'wink'
+  | 'huh'
+  | 'rolls';
 
 /** How the day shows on the player. Worked out from the run each time, and never kept in it. */
 export interface Feeling {

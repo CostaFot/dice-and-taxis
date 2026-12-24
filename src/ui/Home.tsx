@@ -6,7 +6,7 @@ import { YourFace } from '../art/You.tsx';
 import { appointment } from '../content/appointments.ts';
 import { RELEASES, VERSION } from '../content/changes.ts';
 import { DRIVERS } from '../content/drivers.ts';
-import { PERK_LIST, perkAt } from '../content/perks.ts';
+import { PERK_GROUPS, perkAt } from '../content/perks.ts';
 import { isOpenBook, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { levelFor, perksOwed, type Save } from '../game/progress.ts';
@@ -16,7 +16,7 @@ import { Boot } from './Boot.tsx';
 import { CityStage } from './CityStage.tsx';
 import { LevelCard } from './DayOver.tsx';
 import { Opens } from './Dossier.tsx';
-import { count, day, money, time } from './format.ts';
+import { day, money, time } from './format.ts';
 import { Villains } from './Inspector.tsx';
 import { Corner, Sheet } from './parts.tsx';
 import { Photo } from './Photo.tsx';
@@ -70,30 +70,36 @@ function People({ save, run }: { save: Save; run: Run | null }) {
 }
 
 function Perks({ save }: { save: Save }) {
-  const owned = PERK_LIST.filter((perk) => save.perks[perk.id]);
-  if (owned.length === 0) return null;
+  const groups = PERK_GROUPS.map(({ name, perks }) => ({ name, owned: perks.filter((perk) => save.perks[perk.id]) })).filter(({ owned }) => owned.length > 0);
+  if (groups.length === 0) return null;
   return (
     <section>
       <h2>Your perks</h2>
-      <ul className="owned">
-        {owned.map((perk) => {
-          const rank = save.perks[perk.id] ?? 0;
-          const { title, blurb } = perkAt(perk, rank);
-          return (
-            <li key={perk.id}>
-              <Picture name={perk.id} size={30} />
-              <span>
-                <strong>
-                  {perk.name}
-                  {perk.ranks > 1 && !title && ` ×${rank}`}
-                </strong>
-                {title && <em>{title}</em>}
-                {blurb}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+      {groups.map(({ name, owned }) => (
+        <section key={name} className="owned">
+          <h3>{name}</h3>
+          <ul>
+            {owned.map((perk) => {
+              const rank = save.perks[perk.id] ?? 0;
+              const { title, blurb } = perkAt(perk, rank);
+              return (
+                <li key={perk.id}>
+                  <Picture name={perk.id} size={28} />
+                  <span>
+                    <strong>
+                      {perk.name}
+                      {perk.ranks > 1 && !title && <> <b>×{rank}</b></>}
+                      {perk.unlocks && <> <small>Ability</small></>}
+                    </strong>
+                    {title && <em>{title}</em>}
+                    {blurb}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </section>
   );
 }
@@ -103,7 +109,7 @@ function StartOver({ save }: { save: Save }) {
   if (save.days === 0) return null;
   return (
     <p className="small center">
-      {count(save.days, 'day')} played, best {save.best} points.{' '}
+      Your best day got {save.best} points.{' '}
       {sure ? (
         <>
           Forget all of it? It can’t be undone.{' '}
@@ -211,6 +217,14 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
       </CityStage>
       <Sheet name="home">
         <div className="scroll">
+          <div className="today">
+            <h1>Day {save.days + 1}</h1>
+            {!run && (
+              <p className="lead">
+                {save.days === 0 ? 'You said yes to five things today. They’re all over the city, and you don’t drive.' : 'You’ve said yes to five more things.'}
+              </p>
+            )}
+          </div>
           {run ? (
             <button type="button" className="where-to where-to-resume" onClick={go(game.resume)}>
               <span>
@@ -220,16 +234,11 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
               {on === null ? <Loud /> : <Icon name="next" size={24} />}
             </button>
           ) : (
-            <>
-              <p className="lead">
-                {save.days === 0 ? 'You said yes to five things today. They’re all over the city, and you don’t drive.' : 'You’ve said yes to five more things.'}
-              </p>
-              <button type="button" className="where-to" onClick={owed > 0 ? () => setPicking(true) : go(start)}>
-                <Icon name={owed > 0 ? 'plus' : 'search'} size={24} />
-                <strong>{owed > 0 ? 'Pick a perk' : 'Where to?'}</strong>
-                {on === null && owed === 0 && <Loud />}
-              </button>
-            </>
+            <button type="button" className="where-to" onClick={owed > 0 ? () => setPicking(true) : go(start)}>
+              <Icon name={owed > 0 ? 'plus' : 'search'} size={24} />
+              <strong>{owed > 0 ? 'Pick a perk' : 'Where to?'}</strong>
+              {on === null && owed === 0 && <Loud />}
+            </button>
           )}
           {on === null && (run || owed === 0) && <Quietly onClick={go(run ? game.resume : start, false)} />}
           {(save.you || save.days > 0) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} />}

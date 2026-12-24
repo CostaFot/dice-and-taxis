@@ -71,6 +71,8 @@ function look(): string[] {
     const least = element.matches('.badge-trait') ? 26 : 43.5;
     if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait')) && box.height < least) say('too small to press', element);
   }
+  // A browser lets people select what's in a dialog, whatever the app says about the rest.
+  for (const box of document.querySelectorAll('dialog[open], [popover]')) if (![...box.querySelectorAll('*'), box].every((part) => getComputedStyle(part).userSelect === 'none')) say('can be selected', box);
   for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
   // The paper hides whatever's off the bottom of it, and the photo gives way before that. It might still
   // be on its way in, so these go by the size it's going to be.
@@ -168,12 +170,16 @@ async function cast(page: Page): Promise<void> {
         const crowd = async (known: boolean, refusal: number | null) => {
           const run = structuredClone(day);
           run.known = known ? people.map(({ id }) => id) : [];
+          run.met = run.known;
           run.market.slots = people.map((d, i) => ({ ...offer, key: 1000 + i, driver: d.id, left: 600, stay: 600 }));
           if (refusal !== null) for (const [i, d] of people.entries()) Object.assign(run.market.slots[i] as object, { says: d.reject[refusal % d.reject.length], saysFor: 600 });
           await open(page, run);
           await page.ask(`(() => { const rows = document.querySelector('.rows'); rows.style.setProperty('--slots', ${slots}); rows.style.maxHeight = '${tall}px'; })()`);
           await sleep(400);
           await check(page, `${where}${known ? ', known' : refusal === null ? '' : ', saying no'}`);
+          const count = (what: string) => page.ask<number>(`document.querySelectorAll('.rows ${what}').length`);
+          if ((await count('.opens-stranger')) !== (known ? 0 : people.length)) report('the wrong people are new', where);
+          if ((await count('.row-only')) !== people.filter((d) => d.city).length) report('the wrong people only work here', where);
         };
         for (let i = 0; i < refusals; i++) await crowd(false, i);
         for (const known of [false, true]) {
@@ -643,12 +649,20 @@ async function inspector(page: Page): Promise<void> {
         await check(page, `${where}, brief`);
         const market = newRun({ ...day, chase });
         perform(market, { type: 'start' });
+        await open(page, market);
+        await check(page, `${where}, nobody picked`);
+        const places = `JSON.stringify([...document.querySelectorAll('.stage, .pursuit, .trip, .rows, .row-slot, .ability')].map((element) => { const { top, left, bottom, right } = element.getBoundingClientRect(); return [top, left, bottom, right].map(Math.round); }))`;
+        const before = await page.ask<string>(places);
+        await page.ask(`document.querySelector('.row:not(.row-empty)').click()`);
+        await sleep(400);
+        if ((await page.ask<string>(places)) !== before) report('moves when a driver’s tapped, with the inspector about', where);
         perform(market, { type: 'select', key: market.market.slots.find((offer) => offer)?.key ?? 0 });
         const driving = riding('norman', { ...day, chase });
         for (const [run, screen] of [[market, 'booking'], [driving, 'ride']] as const) {
           await open(page, run);
           await check(page, `${where}, ${screen}`);
-          for (const other of ['.me', '.badges', '.toast', '.going']) if (await page.ask<boolean>(touching('.pursuit', other))) report(`${other} is on top of the inspector`, `${where}, ${screen}`);
+          // On the shortest one there's no map for the first two to be on, so the strip cuts them off.
+          for (const other of [...(height > 600 ? ['.badges', '.me'] : []), '.toast', '.going', '.trip']) if (await page.ask<boolean>(touching('.pursuit > span', other))) report(`${other} is on top of the inspector`, `${where}, ${screen}`);
         }
         driving.chase = { ...chase, ended: 'caught' };
         meet(driving, 'inspector');

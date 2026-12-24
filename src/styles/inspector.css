@@ -1,41 +1,86 @@
 /* Inspector Yesterday, on the map and on the home screen. */
 
+/* A warning, between the map and the sheet. The map gives up the room for it, so nothing else has to move. */
 .pursuit {
-  position: absolute;
-  z-index: 1;
-  top: var(--strip);
-  left: 2px;
-  /* Bigger to press than it looks. */
-  padding: 5px;
-  color: var(--ink);
-  font-size: 14.5px;
-  line-height: 1.05;
+  position: relative;
+  /* Over the sheet's stripe, for the phones where it's in the way. */
+  z-index: 3;
+  flex: none;
+  display: block;
+  width: 100%;
+  color: #fff;
   text-align: left;
 }
 
 .pursuit > span {
-  display: flex;
+  display: grid;
+  grid-template: 'notice what' auto 'notice how' auto / auto 1fr;
+  align-content: center;
   align-items: center;
-  gap: 5px;
-  min-height: 34px;
-  padding: 2px 9px 3px 5px;
-  border-radius: var(--round);
-  background: var(--card);
+  column-gap: 9px;
+  min-height: 48px;
+  padding: 9px var(--edge) 5px;
+  /* The tape's along the top, where it meets the map. */
+  background:
+    repeating-linear-gradient(-45deg, var(--outline) 0 7px, var(--cab) 7px 14px) 0 0 / 100% 5px no-repeat,
+    var(--flame-deep);
 }
 
-.pursuit b,
-.pursuit .chance,
+.pursuit svg {
+  grid-area: notice;
+}
+
+.pursuit strong {
+  grid-area: what;
+  font-family: var(--display);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .pursuit small {
-  display: block;
+  grid-area: how;
+  font-size: 14.5px;
+  line-height: 1.15;
 }
 
-.pursuit b {
-  font-weight: 700;
+/* When there isn't enough map, the jokes are next. What's going on in the city has to stay where it can be seen. */
+.pursuit ~ .sheet-booking {
+  --warning: 48px;
 }
 
-.pursuit small {
-  color: var(--ink-2);
-  font-size: 13px;
+/* Hardly any map to take it from. It all goes on one line, over the sheet's stripe, and it's still as big to press. */
+@container phone (max-height: 600px) {
+  .pursuit {
+    margin: -8px 0 -18px;
+    padding: 8px 0;
+  }
+  .pursuit > span {
+    grid-template: 'notice what how' auto / auto 1fr auto;
+    column-gap: 7px;
+    min-height: 28px;
+    padding: 4px var(--edge) 1px;
+    background-size: 100% 3px, auto;
+  }
+  .pursuit svg {
+    width: 21px;
+    height: 21px;
+  }
+  .pursuit strong {
+    font-size: 16.5px;
+  }
+  .pursuit small {
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .pursuit-more {
+    display: none;
+  }
+  .pursuit ~ .sheet-booking {
+    gap: 4px;
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+  }
 }
 
 /* On the map, between the road and whoever he's after. */

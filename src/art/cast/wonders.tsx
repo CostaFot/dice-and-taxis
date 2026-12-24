@@ -16,10 +16,10 @@ function burst(x: number, y: number, out: number, inside: number, points: number
   return `M${Array.from({ length: points * 2 }, (_, i) => at(i)).join('L')}z`;
 }
 
-/** Fills the whole board behind somebody, for when their colour isn't enough. */
+/** Fills everything behind somebody, for when their colour isn't enough. The frame's taller than the board during a ride. */
 const Behind = ({ fill, children }: { fill: string; children?: ReactNode }) => (
   <g>
-    <rect x={-20} y={-20} width={160} height={160} fill={fill} stroke="none" />
+    <rect x={-20} y={-60} width={160} height={200} fill={fill} stroke="none" />
     {children}
   </g>
 );
@@ -231,7 +231,7 @@ const Madoria: Drawing = ({ mood, forms }) => {
             <path d={burst(36, 2, 4, 1.5, 4)} />
             <path d={burst(84, 4, 4, 1.5, 4)} />
           </g>
-          <path d="M14 14V-8M104 12v-20" stroke="#F7E9F2" strokeWidth={1.8} opacity={0.6} />
+          <path d="M14 14V-60M104 12V-60" stroke="#F7E9F2" strokeWidth={1.8} opacity={0.6} />
         </Behind>
       )}
       <path d="M30 34c-16 16-22 50-18 90h96c4-40-2-74-18-90z" fill={hair} />

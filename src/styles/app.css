@@ -345,7 +345,7 @@ q > .mention:first-child {
   color: var(--ink);
 }
 
-.top > button {
+.top > button:where(:not(.me)) {
   display: grid;
   place-items: center;
   width: 44px;
@@ -899,7 +899,7 @@ q > .mention:first-child {
   /* Tall enough for a joke first, then some map, then a bit more air. */
   grid-auto-rows: clamp(
     58px,
-    max(min(73px, (100cqh - 409px) / var(--slots) - 4px), (100cqh - 424px) / var(--slots) - 4px),
+    max(min(73px, (100cqh - 409px - var(--warning, 0px)) / var(--slots) - 4px), (100cqh - 424px - var(--warning, 0px)) / var(--slots) - 4px),
     58px + 72px / var(--slots)
   );
   gap: 4px;
@@ -1056,6 +1056,27 @@ q > .mention:first-child {
 /* Or his stars would be on top of his price. */
 .row-name-long {
   font-size: 18px;
+}
+
+/* Somebody who only works in this one. */
+.row-only {
+  margin-left: 5px;
+  color: var(--ink-2);
+}
+
+.row-only svg {
+  vertical-align: -1px;
+}
+
+/* Hester Bramblewick, on the narrowest phone, when she'd be ten minutes early. */
+@media (max-width: 374px) {
+  .row-name-long:has(.row-only) {
+    font-size: 17px;
+  }
+
+  .row-name-long .row-only {
+    margin-left: 4px;
+  }
 }
 
 .row-stars {
@@ -1374,10 +1395,13 @@ q > .mention:first-child {
   line-height: 1.16;
 }
 
-/* Has a background of its own because it turns up on every colour there is. */
+/* Has a background of its own because it turns up on every colour there is. It's no taller than the line, or
+   it covers the bottoms of the letters above it. */
 .trait-line .secret {
-  padding: 0 4px 1px;
-  margin-left: -4px;
+  display: inline-block;
+  padding: 0 4px 2px;
+  margin: 0 0 -1px -4px;
+  line-height: 1;
   border-radius: 4px;
   background: var(--secret-soft);
   color: var(--secret);
@@ -1592,10 +1616,12 @@ q > .mention:first-child {
   min-height: 104px;
 }
 
+/* The frame's taller than the drawing, and helmets stick out of the top of that. The frame does the cutting off. */
 .driving > .portrait svg {
   position: absolute;
   bottom: 0;
   height: auto;
+  overflow: visible;
 }
 
 .portrait-big {
@@ -2380,6 +2406,18 @@ q > .mention:first-child {
   gap: 13px;
 }
 
+/* Which day it is, and what you've got yourself into. */
+.today {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.today h1 {
+  white-space: nowrap;
+}
+
 .where-to {
   display: flex;
   align-items: center;
@@ -2475,26 +2513,71 @@ q > .mention:first-child {
 }
 
 .owned {
-  display: grid;
-  gap: 1px;
-  margin-top: 6px;
+  margin-top: 7px;
+}
+
+.owned + .owned {
+  margin-top: 11px;
+}
+
+.owned h3 {
+  font: 700 15px/1.2 var(--text);
+  color: var(--ink-2);
+}
+
+.owned ul {
+  margin-top: 4px;
   border-radius: var(--round);
-  overflow: hidden;
+  background: var(--card);
 }
 
 .owned li {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 10px;
-  align-items: center;
-  padding: 6px 12px 7px 10px;
-  background: var(--card);
+  grid-template-columns: 36px 1fr;
+  gap: 8px;
+  padding: 6px 10px 7px 7px;
   font-size: 15px;
   line-height: 1.2;
 }
 
+.owned li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* The pictures are all sorts of shapes, and a square behind them makes them one size. */
+.owned .picture {
+  box-sizing: content-box;
+  margin-top: 1px;
+  padding: 4px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--field) 30%, var(--card));
+}
+
 .owned strong {
   font-size: 20px;
+}
+
+/* How many of it you've got, and whether there's a button for it during the day. */
+.owned :is(b, small) {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 5px 1px;
+  border-radius: 4px;
+  font: 700 13px/1.25 var(--text);
+  vertical-align: 2px;
+}
+
+.owned b {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.owned small {
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 /* Short screens, which includes most phones while the browser's own bars are showing */
@@ -2542,5 +2625,18 @@ q > .mention:first-child {
   /* The toast's exit is part of its animation, so it keeps its time. */
   .toast {
     animation-duration: 3.6s !important;
+  }
+  /* This one stays where it is and fades, or there'd be nothing to see. */
+  .tapped {
+    animation: tapped-still 0.42s ease-out both !important;
+  }
+}
+
+@keyframes tapped-still {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }

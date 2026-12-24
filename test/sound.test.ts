@@ -9,7 +9,7 @@ import { startRun, wayOf } from '../src/game/run.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
 import type { Action, Run } from '../src/game/types.ts';
 import { readLine } from '../src/sound/band.ts';
-import { BAR, type Cue, cuesFor, levelCues, scoreFor, TURN } from '../src/sound/cues.ts';
+import { BAR, type Cue, cuesFor, levelCues, scoreFor, RED_LIGHT, startsRedLight } from '../src/sound/cues.ts';
 import { SOUNDS } from '../src/sound/all.ts';
 import { LEVELS } from '../src/sound/levels.ts';
 import { lengthOf } from '../src/sound/music.ts';
@@ -135,8 +135,28 @@ describe('cues', () => {
       perform(next, { type: 'continue' });
       return cuesFor(before, { ...before, run: next }).find((cue) => 'form' in cue);
     };
-    expect(cueFor(1)).toEqual({ at: TURN, form: 'berserker' });
+    // By the time his eyes are on the map.
+    expect(cueFor(1)).toEqual({ at: RED_LIGHT.starts + RED_LIGHT.eyes[0], form: 'berserker' });
+    expect(cueFor(3)).toEqual({ at: 1, form: 'roadRage' });
     expect(cueFor(0)).toEqual({ then: -0.1, form: 'irritated' });
+  });
+
+  it('puts the red light on once a ride, when Grit’s first livid', () => {
+    const run = riding('grit');
+    Object.assign(run.ride ?? {}, { gauge: 0 });
+    const lit: number[] = [];
+    for (let stop = 1; stop <= 5; stop++) {
+      meet(run, 'geese');
+      Object.assign(run.encounter ?? {}, { dice: [6, 6] });
+      perform(run, { type: 'choose', choice: 0 });
+      until(run, () => run.encounter?.stage === 'result');
+      expect(startsRedLight(run, run)).toBe(false);
+      const next = structuredClone(run);
+      perform(next, { type: 'continue' });
+      if (startsRedLight(run, next)) lit.push(stop);
+      Object.assign(run, next);
+    }
+    expect(lit).toEqual([2]);
   });
 
   it('has a clock ticking for the last few minutes, unless the music’s doing that, and one cuckoo', () => {

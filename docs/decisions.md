@@ -206,6 +206,9 @@ either.
 - **The map is on every screen of the day,** and a sheet takes only the height it needs. That's how
   it got tighter: less empty space, not smaller type. On a phone 844 tall hardly anything scrolls
   but the home screen.
+- **The home screen starts with which day it is,** from 24 December 2026, because the days matter now that
+  somebody's counting them. It's the day you're on and not how many you've finished, the same as the number on
+  that evening's papers. It never hints at when the inspector's coming.
 - **On a big screen it sits on plain asphalt grey.** It was maroon for an hour, and that much of any
   colour is too much.
 
@@ -252,6 +255,24 @@ sweat, like the portrait in Doom's status bar.
 - **It changes nothing.** No rule reads it, and it isn't kept with the day.
 - **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin,
   freckles and hair colour don't, and the headscarf and the turban get kind ones.
+
+## Tapping you, and tapping the map
+
+Issue 16, from Costa's brother, who'd watched people tap both and get nothing back. Tap the portrait and you
+react. Tap the map and the city does.
+
+- **It's all for show.** No rule knows it happened. It can't change the route, the time, the money or the dice,
+  and it isn't kept with the day.
+- **Your face goes by how it's going.** Pleased after a good stop, jumpy at a bad moment, short with you when
+  you're late. The first poke's a blink or a glance, the next few are a raised eyebrow or rolled eyes, and from
+  the fourth in a row you've had enough. It's never the same face twice running, and `poke.ts` has all of them.
+- **You never say anything.** About one poke in three gets a grunt, a sigh or a laugh, and there's only ever one at a time.
+- **News comes first.** If your face changes for a real reason in the middle of it, that's the one you see.
+- **Every tap on the map gets a ring where the finger was.** Most of the time something small happens there
+  too, and what depends on the ground: a duck in the river, leaves in the park, somebody walking past who jumps.
+  Nothing that looks like one of the city's conditions, and nothing that looks like money, or it'd mean something.
+- **Landmarks bounce and the taxi hops and toots.** A sign still opens its card and a landmark still says its line.
+- **A drag isn't a tap,** and a new tap takes over from the last one, so nothing queues up.
 
 ## What flies about
 
@@ -499,6 +520,11 @@ From the design notes on driver dossiers, December 2026.
   “Something” since the first time you got in, and all that changes is that you know what it is. One is
   worth no more than an ordinary trait. There are four of them among fifty drivers, and between them they get
   a new player to the end of the day about one time more in a hundred. Nobody needs one to finish.
+- **“New” is somebody you've never ridden with.** In the list of drivers it's where their folder would be, and it
+  still opens their dossier. Costa's brother asked how you could tell (issue 19), and you couldn't. It isn't there
+  on your first day, because everybody would have one.
+- **Somebody who only drives in one city has its mark by their name,** and their dossier says which. A cone's Normal
+  City, a chip's Future City and a castle's Fantasy City. Whoever drives everywhere hasn't got one.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **Once there's nothing left to find out they get a tick on the home screen,** and a frame, and it says how
@@ -582,6 +608,13 @@ look perfectly calm about it on the results.
   after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
   that's enough. Having a `report` in `content/powers.ts` is what makes it one.
 - **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
+- **Grit gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
+  and there's an eclipse over the streets. Then the amber comes on underneath it, and it was a traffic light.
+  Costa's brother asked for an eclipse, and a red one over a man in a rage is somebody else's picture, so this
+  is ours. It's over in three seconds, because half the time that's all the road there is. The first go took
+  six and a half, and only one in twenty got to the end of it. The way there, the signs, the names and the
+  taxi can be read all through it, nothing flashes, and there's none of it for anybody who's asked for less
+  movement or has hardly any map.
 
 ## Perks that change what's worth doing
 
@@ -614,6 +647,12 @@ way. Four more do.
   the end of about one more day in ten. Leaving three minutes earlier is still worth twice that. The
   letter hardly helps with finishing. You just lose with more money.
 
+**On the home screen they're in three groups:** permanent bonuses, abilities and special perks. MikeFot asked for
+that, and for it to stay one list with nothing to open and rows no taller than they were. Special perks are the
+ones with names for their ranks and whatever beats the inspector. No shame sits with the abilities, because it's
+no use without one, and hasn't got the label that says there's a button for it. The groups are only for looking
+at: picking a perk and what it does are the same as before.
+
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
 Anybody who'd have a word to say to them has one. Don Meteretti's got one in all five, because he knows them.
@@ -627,8 +666,15 @@ brass man in every city, in a filing cabinet, an office with legs or a dragon wi
 - **He comes every 9 to 11 days.** A new gap's picked after each visit, so you can't set a watch by him. The first
   gap starts after your first day. If a day ends before he gets there, he's still due.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
-  to lose him. It's never certain and never hopeless, and losing him pays nothing. The booking screen says how likely
-  it is with whoever you're looking at, in the same three words as everything else.
+  to lose him. It's never certain and never hopeless, and losing him pays nothing.
+- **“Inspector activity detected” is about the journey.** It's a red warning between the map and the drivers, and it says
+  the same whoever you're looking at. How likely they are to lose him goes underneath, in the same three words as
+  everything else. It was a small white label on the map before, and Costa's brother didn't notice it
+  ([issue 25](https://github.com/CostaFot/dice-and-taxis/issues/25)). The map gives up the room for it, and then the jokes.
+- **He has a tune, and it's the same backwards as forwards.** It's on his clockwork, it's in every city, and it goes under
+  the driver's own music and not instead of it. It starts when you set off and builds as he closes in. When he stops you
+  it's nearly all his, and faster, and once it's settled it fades and the driver's comes back up. Nothing in it jumps out
+  at anybody. It's no louder than the driver's was, because there's a choice to read.
 - **He takes the place of an encounter you'd have had anyway,** so a day with him in it isn't a longer one. He's never on
   the first journey or the last.
 - **It costs about a quarter of an hour when it goes badly,** which is nearly a miss by itself. It never ends the day by
