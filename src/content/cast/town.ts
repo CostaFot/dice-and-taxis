@@ -356,7 +356,7 @@ export const TOWN: readonly Driver[] = [
     dice: '#E5352B',
     quote: 'In my day, we didn’t need traffic lights.',
     accept: ['Good. Get in. Swallow first.', 'Yes. My wife wants me home by six. We’ll be back by four.'],
-    reject: ['I’ve got trophies heavier than that.', 'That’s second-place money. I wouldn’t know what to do with it.'],
+    reject: ['I’ve got trophies heavier than that.', 'That’s second-place money. I’ve nowhere to put it.'],
     leave: 'Kenji has gone round the corner, sideways.',
     idle: [
       'Ninety-one hairpins up that mountain. I gave them all names.',

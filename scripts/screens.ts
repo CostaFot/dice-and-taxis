@@ -8,7 +8,7 @@ import { frontPage } from '../src/game/paper.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
-import type { Driver, DriverId, Run } from '../src/game/types.ts';
+import type { Driver, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { fork, meet, riding } from '../test/helpers.ts';
@@ -59,8 +59,11 @@ function look(): string[] {
   for (const row of document.querySelectorAll('.row:not(.row-empty)')) {
     const box = row.getBoundingClientRect();
     const who = row.querySelector('.row-who') as HTMLElement;
-    if (who.getBoundingClientRect().right > (row.querySelector('.row-price') as HTMLElement).getBoundingClientRect().left + 1) say('runs into the price', row);
-    const lines = [...who.children].map((line) => line.getBoundingClientRect()).filter((line) => line.height > 0);
+    const stars = row.querySelector('.row-stars')?.getBoundingClientRect();
+    const prices = [...row.querySelectorAll('.row-price > *')].map((price) => price.getBoundingClientRect());
+    if (stars && prices.some((price) => stars.right > price.left && stars.bottom > price.top && stars.top < price.bottom)) say('runs into the price', row);
+    // A joke that doesn't fit has gone off the side.
+    const lines = [...who.children].map((line) => line.getBoundingClientRect()).filter((line) => line.height > 0 && line.left < box.right);
     if (lines.some((line) => line.top < box.top - 0.5 || line.bottom > box.bottom + 0.5)) say('too tall for its row', row);
   }
   return found;
@@ -88,32 +91,44 @@ async function open(page: Page, run: Run, days = 1): Promise<void> {
 
 const SHEET_TOP = `document.querySelector('.sheet').getBoundingClientRect().top`;
 
-/** Everybody takes a turn at the top of the list, as a stranger, as a friend and saying no. */
+/**
+ * Everybody at once, in a list that shows as many as there'd usually be: as strangers, as friends and saying no.
+ * Then each of them gets tapped, because nothing but the panel is allowed to change when they are.
+ */
 async function cast(page: Page): Promise<void> {
+  const refusals = Math.max(...DRIVERS.map(({ reject }) => reject.length));
   for (const slots of [3, 4]) {
     const day = startRun({ seed: 1, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
     perform(day, { type: 'start' });
     for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
+    day.market.wave = 99;
+    const [offer] = day.market.slots;
+    if (!offer) throw new Error('Nobody about');
     for (const [width, height] of PHONES) {
       await page.size(width, height);
-      // Where everything is before anybody's been tapped, which is where it has to stay.
+      // Where everything is with an ordinary list, and before anybody's been tapped, which is where it has to stay.
       await open(page, day);
       const still = await page.ask<number>(SHEET_TOP);
-      for (const d of DRIVERS) {
-        const others = DRIVERS.filter((other) => other !== d).map((other) => other.id);
-        for (const says of [null, 'known', ...d.reject]) {
-          const run = structuredClone(day);
-          run.known = says === 'known' ? DRIVERS.map((each) => each.id) : [];
-          run.market.wave = 99;
-          run.market.slots.forEach((offer, i) => {
-            if (offer) Object.assign(offer, { driver: i === 0 ? d.id : (others[i] as DriverId), left: 60, stay: 60 });
-          });
-          const [first] = run.market.slots;
-          if (first && says !== null && says !== 'known') Object.assign(first, { says, saysFor: 9 });
-          if (first) perform(run, { type: 'select', key: first.key });
-          await open(page, run);
-          await check(page, `${width}×${height}, ${slots} drivers`);
-          if (Math.abs((await page.ask<number>(SHEET_TOP)) - still) > 0.5) report(`moves when you tap: ${d.name}`, `${width}×${height}, ${slots} drivers`);
+      const tall = await page.ask<number>(`document.querySelector('.rows').offsetHeight`);
+      const where = `${width}×${height}, ${slots} drivers`;
+      const crowd = async (known: boolean, refusal: number | null) => {
+        const run = structuredClone(day);
+        run.known = known ? DRIVERS.map(({ id }) => id) : [];
+        run.market.slots = DRIVERS.map((d, i) => ({ ...offer, key: 1000 + i, driver: d.id, left: 600, stay: 600 }));
+        if (refusal !== null) for (const [i, d] of DRIVERS.entries()) Object.assign(run.market.slots[i] as object, { says: d.reject[refusal % d.reject.length], saysFor: 600 });
+        await open(page, run);
+        await page.ask(`(() => { const rows = document.querySelector('.rows'); rows.style.setProperty('--slots', ${slots}); rows.style.maxHeight = '${tall}px'; })()`);
+        await sleep(400);
+        await check(page, `${where}${known ? ', known' : refusal === null ? '' : ', saying no'}`);
+      };
+      for (let i = 0; i < refusals; i++) await crowd(false, i);
+      for (const known of [false, true]) {
+        await crowd(known, null);
+        for (const [i, d] of DRIVERS.entries()) {
+          await page.ask(`document.querySelectorAll('.row')[${i}].click()`);
+          await sleep(20);
+          for (const problem of await page.ask<string[]>(`(${look.toString()})()`)) if (!/runs into|too tall/.test(problem)) report(problem, `${where}, ${d.id}`);
+          if (Math.abs((await page.ask<number>(SHEET_TOP)) - still) > 0.5) report(`moves when you tap: ${d.name}`, where);
         }
       }
     }

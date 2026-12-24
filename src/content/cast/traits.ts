@@ -7,28 +7,29 @@ import type { Trait } from '../../game/types.ts';
  */
 export const CAST_TRAITS: readonly Trait[] = [
   /* Uncle Cardboard */
-  { id: 'almostFree', name: 'Almost free', blurb: 'The cheapest ride in Meterborough, by a long way.', price: 0.3 },
+  { id: 'almostFree', name: 'Almost free', blurb: 'The cheapest ride in Meterborough.', price: 0.3 },
   {
     id: 'surpriseDetours',
     name: 'Surprise detours',
+    short: 'Detours',
     blurb: 'Rides take anything from a quarter less to a third more. He’s as surprised as you are.',
     wander: [0.75, 1.35],
   },
   {
     id: 'questionableVehicle',
     name: 'Questionable vehicle',
-    blurb: 'Bits come off three times as often. He’s got tape, which adds 3.',
+    blurb: 'Bits come off. He’s got tape: adds 3.',
     weights: { mechanical: 3 },
     mods: { mechanical: 3 },
   },
 
   /* Don Vito */
-  { id: 'protection', name: 'Protection', blurb: 'Once a ride, he can make trouble with the police or with crime go away.' },
-  { id: 'familyBusiness', name: 'Family business', blurb: 'Help isn’t free. He’ll call it in on a later journey: ƒ20, or a favour that could take a while.' },
+  { id: 'protection', name: 'Protection', blurb: 'Once a ride, he makes police or crime go away.' },
+  { id: 'familyBusiness', name: 'Family business', short: 'Family', blurb: 'Help isn’t free. He’ll want ƒ20 or a favour, on a later journey.' },
   {
     id: 'noQuestionsAsked',
     name: 'No questions asked',
-    blurb: 'Crime turns up more than twice as often, and he adds 3 to it.',
+    blurb: 'Crime turns up a lot. He adds 3 to it.',
     weights: { crime: 2.5 },
     mods: { crime: 3 },
   },
@@ -37,23 +38,24 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'knowsEveryone',
     name: 'Knows everyone',
+    short: 'Connected',
     blurb: 'Adds 3 to strokes of luck, and 2 to errands and the police. He was at their wedding.',
     mods: { opportunity: 3, errand: 2, police: 2 },
   },
-  { id: 'greekTime', name: 'Greek time', blurb: 'Rides take a tenth longer. He has to say hello to everybody.', drive: 1.1 },
+  { id: 'greekTime', name: 'Greek time', blurb: 'A tenth longer. He’s saying hello.', drive: 1.1 },
   {
     id: 'unofficialShortcut',
     name: 'Unofficial shortcut',
-    blurb: 'Adds 4 to finding the way. Some of it’s through a kitchen.',
+    blurb: 'Adds 4 to finding the way. Kitchens.',
     mods: { route: 4 },
   },
 
   /* Zip */
-  { id: 'ridiculouslyFast', name: 'Ridiculously fast', blurb: 'Rides take two fifths less time.', drive: 0.6 },
+  { id: 'ridiculouslyFast', name: 'Ridiculously fast', short: 'Ridiculous', blurb: 'Rides take two fifths less time.', drive: 0.6 },
   {
     id: 'impatient',
     name: 'Impatient',
-    blurb: 'Takes 2 off every roll when you’re cutting it fine. He can’t bear it.',
+    blurb: 'Takes 2 off when you’re cutting it fine.',
     when: { hurried: -2 },
   },
   {
@@ -68,7 +70,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'battleCry',
     name: 'Battle cry',
-    blurb: 'Gets into more than twice as many arguments, and adds 4 to them.',
+    blurb: 'Twice the arguments, and adds 4 to them.',
     weights: { conflict: 2.5 },
     mods: { conflict: 4 },
   },
@@ -76,16 +78,16 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'fearless',
     name: 'Fearless',
-    blurb: 'Nothing going on in the city slows her down, or takes anything off her rolls.',
+    blurb: 'The city can’t slow her down.',
     unbothered: true,
   },
 
   /* Maximus Fareus */
-  { id: 'discipline', name: 'Discipline', blurb: 'Nothing’s ever a disaster. At worst it’s a setback.', softens: true },
+  { id: 'discipline', name: 'Discipline', blurb: 'Nothing’s a disaster. At worst it’s a setback.', softens: true },
   {
     id: 'formation',
     name: 'Formation',
-    blurb: 'Adds 3 to traffic and 2 to crowds. He gets them into rows.',
+    blurb: 'Adds 3 to traffic, and 2 to crowds. In rows.',
     mods: { traffic: 3, crowd: 2 },
   },
   {
@@ -107,7 +109,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'crowdFavourite',
     name: 'Crowd favourite',
-    blurb: 'Crowds find her twice as often, and adore her. Adds 3.',
+    blurb: 'Crowds find her twice as often. Adds 3.',
     weights: { crowd: 2 },
     mods: { crowd: 3 },
   },
@@ -116,20 +118,20 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'adaptable',
     name: 'Adaptable',
-    blurb: 'Whatever the city’s up to, it doesn’t get in their way. Adds 2 while it’s up to it.',
+    blurb: 'Nothing in the city slows them down. It adds 2.',
     unbothered: true,
     when: { happening: 2 },
   },
   {
     id: 'unpredictable',
     name: 'Unpredictable',
-    blurb: 'Rides take up to a fifth less, or a quarter more. It depends on the song.',
+    blurb: 'Rides take up to a fifth less, or a quarter more. It depends on the beat.',
     wander: [0.8, 1.25],
   },
   {
     id: 'playlistRoulette',
     name: 'Playlist roulette',
-    blurb: 'Adds anything from −2 to 3 to every roll, depending on what comes on.',
+    blurb: 'Adds −2 to 3, depending what comes on.',
     whim: [-2, -1, 0, 1, 2, 3],
   },
 
@@ -144,13 +146,13 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'protective',
     name: 'Protective',
-    blurb: 'Crowds, crime and arguments are never a disaster.',
+    blurb: 'No disasters with crowds, crime or arguments.',
     softens: ['conflict', 'crime', 'crowd'],
   },
   {
     id: 'softSpot',
     name: 'Soft spot',
-    blurb: 'Always stops for anybody who’s hurt, and adds 3 to it.',
+    blurb: 'Always stops for the injured, and adds 3.',
     weights: { medical: 2 },
     mods: { medical: 3 },
   },
@@ -165,7 +167,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'heavyMetal',
     name: 'Heavy metal',
-    blurb: 'After a good roll she turns it up, and adds 2 to the next one.',
+    blurb: 'A good roll adds 2 to the next. It’s louder.',
     when: { afterGood: 2 },
   },
 
@@ -173,7 +175,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'efficiency',
     name: 'Efficiency',
-    blurb: 'Rides take a tenth less time, whatever the city’s doing.',
+    blurb: 'A tenth faster, whatever the city’s doing.',
     drive: 0.9,
     unbothered: true,
   },
@@ -181,7 +183,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'precision',
     name: 'Precision',
-    blurb: 'Adds 3 to finding the way and 2 to traffic. She’s got it in a spreadsheet.',
+    blurb: 'Adds 3 to finding the way, and 2 to traffic.',
     mods: { route: 3, traffic: 2 },
   },
 
@@ -189,7 +191,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'resourceful',
     name: 'Resourceful',
-    blurb: 'A third of the time, a bad result is sorted out before you’ve noticed it.',
+    blurb: 'A third of bad results, she’s already sorted.',
     shrugs: {
       chance: 0.33,
       text: 'Priya has already sorted it out. It took a hairgrip, two phone calls and somebody’s ladder.',
@@ -208,7 +210,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'precisionDriving',
     name: 'Precision driving',
-    blurb: 'Rides take a seventh less time, and he adds 2 to traffic.',
+    blurb: 'A seventh faster, and adds 2 to traffic.',
     drive: 0.85,
     mods: { traffic: 2 },
   },
@@ -224,12 +226,13 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'wisdom',
     name: 'Wisdom',
-    blurb: 'Adds 3 to the roll after a bad one. He’ll have learned something.',
+    blurb: 'Adds 3 to the roll after a bad one. It’s a lesson.',
     when: { afterBad: 3 },
   },
   {
     id: 'unexpectedAdvice',
     name: 'Unexpected advice',
+    short: 'Advice',
     blurb: 'Adds 1 to every roll. It takes him a minute a stop to explain why.',
     when: { always: 1 },
     minutes: { stop: 1 },
@@ -237,7 +240,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'calm',
     name: 'Calm',
-    blurb: 'Hardly any arguments. Adds 2 to every roll when you’re cutting it fine.',
+    blurb: 'Few arguments. Adds 2 when you’re cutting it fine.',
     weights: { conflict: 0.3 },
     when: { hurried: 2 },
   },
@@ -252,7 +255,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'reactionTime',
     name: 'Reaction time',
-    blurb: 'Adds 2 to traffic and animals. She’d seen them already.',
+    blurb: 'Adds 2 to traffic and animals.',
     mods: { traffic: 2, animal: 2 },
   },
 
@@ -260,12 +263,13 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'liveStream',
     name: 'Live stream',
-    blurb: 'Disaster gets views. You get ƒ10 of it whenever things go badly.',
+    blurb: 'Disaster gets views. A bad roll pays you ƒ10.',
     tips: { bad: 10, label: 'Your share of the views' },
   },
   {
     id: 'attentionSeeker',
     name: 'Attention seeker',
+    short: 'Attention',
     blurb: 'Rides take a tenth longer, and crowds turn up twice as often.',
     drive: 1.1,
     weights: { crowd: 2 },
@@ -273,7 +277,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'sponsoredRide',
     name: 'Sponsored ride',
-    blurb: 'Somebody’s paying for this. ƒ10 of it is yours on arrival.',
+    blurb: 'Somebody’s paying. ƒ10 of it is yours.',
     bonus: {
       money: 10,
       label: 'Sponsored ride',
@@ -292,13 +296,13 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'paranoia',
     name: 'Paranoia',
-    blurb: 'Takes 2 off anything with police or a crowd in it. She knows who they work for.',
+    blurb: 'Takes 2 off police and crowds. They’re in on it.',
     mods: { police: -2, crowd: -2 },
   },
   {
     id: 'preparedFolder',
     name: 'Prepared folder',
-    blurb: 'The first disaster of a ride turns out to be in the folder.',
+    blurb: 'The first disaster’s already in the folder.',
     saves: {
       text: 'Auntie Cassandra opens the folder. It’s all in there, with a diagram and a spare. It’s dealt with in a minute.',
       news: 'Woman had folder ready',
@@ -309,7 +313,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'noFear',
     name: 'No fear',
-    blurb: 'Adds 3 to medical trouble, and 2 to crime and arguments. The city doesn’t slow him down.',
+    blurb: 'The city can’t slow him down. Adds 3 to medical trouble, and 2 to crime and arguments.',
     unbothered: true,
     mods: { medical: 3, crime: 2, conflict: 2 },
   },
@@ -317,7 +321,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'grimHumour',
     name: 'Grim humour',
-    blurb: 'Conversations and arguments go brilliantly or terribly. It’s the jokes.',
+    blurb: 'Talking goes brilliantly, or terribly.',
     extremes: ['conversation', 'conflict'],
   },
 
@@ -325,13 +329,14 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'runwayMentality',
     name: 'Runway mentality',
+    short: 'Runway',
     blurb: 'A third faster in Upper Idling, Hard Shoulder and Layby-on-Sea, where it’s flat.',
     pace: { upperIdling: 0.67, hardShoulder: 0.67, laybyOnSea: 0.67 },
   },
   {
     id: 'turbulence',
     name: 'Turbulence',
-    blurb: 'Takes 2 off engine trouble and animals, and 1 off traffic. Please stay in your seat.',
+    blurb: 'Takes 2 off engines and animals, 1 off traffic.',
     mods: { mechanical: -2, animal: -2, traffic: -1 },
   },
   { id: 'autopilot', name: 'Autopilot', blurb: 'Adds 4 to finding the way. He isn’t doing it.', mods: { route: 4 } },
@@ -340,13 +345,13 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'halfAsleep',
     name: 'Half asleep',
-    blurb: 'Adds anything from −3 to 4 to every roll. He doesn’t know either.',
+    blurb: 'Adds −3 to 4. He doesn’t know which either.',
     whim: [-3, -1, 0, 2, 4],
   },
   {
     id: 'sleepsLucky',
-    name: 'Lucky, somehow',
-    blurb: 'Two bad results in five turn out to have been a dream.',
+    name: 'Oddly lucky',
+    blurb: 'Two bad rolls in five were only a dream.',
     shrugs: {
       chance: 0.4,
       text: 'Mr Snooze turns over. It was only a dream. You’re still in the car, and he’s still asleep.',
@@ -367,11 +372,11 @@ export const CAST_TRAITS: readonly Trait[] = [
     blurb: 'Rides take anything from half as long to a fifth more. You may have arrived already.',
     wander: [0.5, 1.2],
   },
-  { id: 'futureKnowledge', name: 'Future knowledge', blurb: 'Tells you how the dice will land before you choose.', foresight: true },
+  { id: 'futureKnowledge', name: 'Future knowledge', short: 'Foresight', blurb: 'Tells you how the dice will land.', foresight: true },
   {
     id: 'paradox',
     name: 'Paradox',
-    blurb: 'Three bad results in ten are undone before they’ve happened.',
+    blurb: 'Three bad results in ten never happened.',
     shrugs: {
       chance: 0.3,
       text: 'Professor Chronos pulls the lever. That never happened to you. It happened to somebody in 1642.',
@@ -389,13 +394,14 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'constantCommentary',
     name: 'Constant commentary',
-    blurb: 'Every stop takes a minute longer, so she can tell you what you did.',
+    short: 'Commentary',
+    blurb: 'A minute a stop, on what you did.',
     minutes: { stop: 1 },
   },
   {
     id: 'safetyFirst',
     name: 'Safety first',
-    blurb: 'Nothing on the road is ever a disaster: not traffic, the engine, animals or the way.',
+    blurb: 'Nothing on the road is ever a disaster.',
     softens: ['traffic', 'route', 'mechanical', 'animal'],
   },
 
@@ -403,10 +409,10 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'charisma',
     name: 'Charisma',
-    blurb: 'Adds 3 to conversations, crowds and strokes of luck.',
+    blurb: 'Adds 3 to conversations, crowds and luck.',
     mods: { conversation: 3, crowd: 3, opportunity: 3 },
   },
-  { id: 'distraction', name: 'Distraction', blurb: 'Rides take a seventh longer. There was a puddle.', drive: 1.15 },
+  { id: 'distraction', name: 'Distraction', blurb: 'A seventh longer. There was a puddle.', drive: 1.15 },
   {
     id: 'poetry',
     name: 'Poetry',
@@ -421,11 +427,11 @@ export const CAST_TRAITS: readonly Trait[] = [
     blurb: 'A quarter faster on open roads, and a fifth slower in Old Toll and Much Honking.',
     pace: { contraflow: 0.75, extraTime: 0.75, laybyOnSea: 0.75, upperIdling: 0.75, hardShoulder: 0.75, culDeSac: 0.75, oldToll: 1.2, muchHonking: 1.2 },
   },
-  { id: 'turboBoost', name: 'Turbo boost', blurb: 'Every good roll saves another 3 minutes. There’s a button.', minutes: { good: -3 } },
+  { id: 'turboBoost', name: 'Turbo boost', short: 'Turbo', blurb: 'A good roll saves 3 minutes. There’s a button.', minutes: { good: -3 } },
   {
     id: 'showmanship',
     name: 'Showmanship',
-    blurb: 'Takes 1 off every roll for showing off, and earns ƒ10 when it works.',
+    blurb: 'Takes 1 off every roll. Earns ƒ10 if it works.',
     when: { always: -1 },
     tips: { good: 10, label: 'Prize money' },
   },
@@ -434,14 +440,15 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'lightningReflexes',
     name: 'Lightning reflexes',
+    short: 'Lightning',
     blurb: 'Rides take a quarter less time. Adds 3 to traffic and animals.',
     drive: 0.75,
     mods: { traffic: 3, animal: 3 },
   },
   {
     id: 'overshoots',
-    name: 'Ahead of herself',
-    blurb: 'Goes past every stop and has to come back. That’s 2 minutes each.',
+    name: 'Overshoots',
+    blurb: 'Goes past every stop. It’s 2 minutes back.',
     minutes: { stop: 2 },
   },
   { id: 'timeDilation', name: 'Time dilation', blurb: 'Delays only last half as long.', minutes: { lost: 0.5 } },
@@ -456,25 +463,25 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'noBrakes',
     name: 'No brakes',
-    blurb: 'Rides take a quarter less time, but you never get to choose the second option.',
+    blurb: 'A quarter faster. There’s no second option.',
     drive: 0.75,
     refuses: true,
   },
   {
     id: 'tunnelVision',
     name: 'Tunnel vision',
-    blurb: 'Never gets lost. Never notices anything either: takes 2 off errands and strokes of luck.',
+    blurb: 'Never lost. Takes 2 off errands and luck.',
     weights: { route: 0.2 },
     mods: { errand: -2, opportunity: -2 },
   },
 
   /* Voltage */
   { id: 'electricBoost', name: 'Electric boost', blurb: 'Good rolls charge her up. Charged, she’s faster and rolls better.' },
-  { id: 'overload', name: 'Overload', blurb: 'At 4 Charge she’s better still, and blows ƒ10 of fuses a stop.' },
+  { id: 'overload', name: 'Overload', blurb: 'At 4 Charge, she blows ƒ10 of fuses a stop.' },
   {
     id: 'staticShock',
     name: 'Static shock',
-    blurb: 'Trouble with the car goes brilliantly or terribly. It’s all electrical.',
+    blurb: 'Car trouble goes brilliantly, or terribly.',
     extremes: ['mechanical'],
   },
 
@@ -488,39 +495,41 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'ancientKnees',
     name: 'Ancient knees',
-    blurb: 'Takes 2 off the first roll of the ride, until he’s warmed up.',
+    short: 'Knees',
+    blurb: 'Takes 2 off the first roll of the ride.',
     when: { first: -2 },
   },
   { id: 'reflexes', name: 'Reflexes', blurb: 'Adds 3 to traffic and animals.', mods: { traffic: 3, animal: 3 } },
 
   /* Grit */
   { id: 'berserker', name: 'Berserker', blurb: 'Every stop makes him angrier, and bad ones twice as much. Angrier is better.' },
-  { id: 'collateralDamage', name: 'Collateral damage', blurb: 'Once he’s Berserker, even a good roll breaks something. You pay for it.' },
+  { id: 'collateralDamage', name: 'Collateral damage', short: 'Collateral', blurb: 'Berserk, he breaks things. You pay.' },
   {
     id: 'ironWill',
     name: 'Iron will',
-    blurb: 'Nothing in the city slows him down. Adds 2 to every roll when you’re cutting it fine.',
+    blurb: 'The city can’t slow him. Adds 2 when it’s tight.',
     unbothered: true,
     when: { hurried: 2 },
   },
 
   /* Barry Burst */
   { id: 'powerSurge', name: 'Power surge', blurb: 'Good rolls fill his Power. He turns into Super Barry at 5, and Mega Barry at 8.' },
-  { id: 'hungry', name: 'Hungry', blurb: 'Bad rolls drain his Power. Under 2 he takes 2 off everything until he’s fed.' },
-  { id: 'overcharge', name: 'Overcharge', blurb: 'At 9 Power he can go Beyond Reason for one roll. It empties him, and the bumper’s on you.' },
+  { id: 'hungry', name: 'Hungry', blurb: 'Bad rolls drain it. Under 2 Power, takes 2 off.' },
+  { id: 'overcharge', name: 'Overcharge', blurb: 'At 9 Power he can go Beyond Reason, for ƒ20.' },
 
   /* Madoria */
-  { id: 'wishGranted', name: 'Wish granted', blurb: 'Once a ride, she can turn a bad result into the best one there was.' },
+  { id: 'wishGranted', name: 'Wish granted', blurb: 'Once a ride, turns a bad result into the best.' },
   {
     id: 'contractualObligation',
     name: 'Contractual obligation',
+    short: 'Obligation',
     blurb: 'A wish is ƒ20, and more if you already owe her. Until it’s paid, 1 off every roll in any cab.',
   },
-  { id: 'dreadAccumulation', name: 'Dread accumulation', blurb: 'The more you owe her, the worse she drives.' },
+  { id: 'dreadAccumulation', name: 'Dread accumulation', blurb: 'The more you owe, the worse it gets.' },
 
   /* Hexa */
-  { id: 'temptingOffer', name: 'Tempting offer', blurb: 'Sells you better dice, safer dice or another go.' },
-  { id: 'tinyPrint', name: 'Tiny print', blurb: 'Every deal says what it costs. Some of it’s due on arrival.' },
+  { id: 'temptingOffer', name: 'Tempting offer', blurb: 'Sells better dice, safer dice or another go.' },
+  { id: 'tinyPrint', name: 'Tiny print', blurb: 'It’s all in there. Some of it’s due on arrival.' },
   {
     id: 'cuteDistraction',
     name: 'Cute distraction',
@@ -529,33 +538,33 @@ export const CAST_TRAITS: readonly Trait[] = [
   },
 
   /* Gearshift */
-  { id: 'alternateMode', name: 'Alternate mode', blurb: 'Switches between Taxi, Robot and Heavy. Each one’s good at something else.' },
-  { id: 'mechanicalWear', name: 'Mechanical wear', blurb: 'Every switch wears him out. At 4 he rolls worse, and drops ƒ10 of parts a stop.' },
+  { id: 'alternateMode', name: 'Alternate mode', blurb: 'Taxi, Robot or Heavy. Pick one for the job.' },
+  { id: 'mechanicalWear', name: 'Mechanical wear', short: 'Wear', blurb: 'At 4 he rolls worse, and drops ƒ10 a stop.' },
   {
     id: 'passengerSafety',
     name: 'Passenger safety directive',
-    blurb: 'Crime, arguments and medical trouble are never a disaster. Charges are halved.',
+    blurb: 'Crime, arguments and injuries are never a disaster. Charges are halved.',
     softens: ['crime', 'conflict', 'medical'],
     charges: 0.5,
   },
 
   /* Lady Overdrive */
-  { id: 'combatProtocols', name: 'Combat protocols', blurb: 'Pick one before you set off: faster, safer, or knowing how the dice will land.' },
-  { id: 'powerBudget', name: 'Power budget', blurb: 'Three Energy a ride. The first protocol takes 1, and any more on the way take 2.' },
+  { id: 'combatProtocols', name: 'Combat protocols', short: 'Protocols', blurb: 'Pick one before you set off: faster, safer, or knowing how the dice will land.' },
+  { id: 'powerBudget', name: 'Power budget', blurb: '3 Energy. The first takes 1, the others 2.' },
   {
     id: 'commandPresence',
     name: 'Command presence',
-    blurb: 'Adds 2 to crowds, arguments and medical trouble. People stand up straight.',
+    blurb: 'Crowds, arguments, injuries: adds 2.',
     mods: { crowd: 2, conflict: 2, medical: 2 },
   },
 
   /* Pompom */
-  { id: 'snackPower', name: 'Snack power', blurb: 'Feed it, and something good happens. Nobody can tell you what.' },
-  { id: 'bottomlessAppetite', name: 'Bottomless appetite', blurb: 'Hungrier at every stop. At 4 it rolls worse, and buys its own lunch with your money.' },
+  { id: 'snackPower', name: 'Snack power', blurb: 'Feed it, and something nice happens.' },
+  { id: 'bottomlessAppetite', name: 'Bottomless appetite', short: 'Bottomless', blurb: 'Hungrier at every stop. At 4 it rolls worse, and buys its own lunch with your money.' },
   {
     id: 'unexplainedPotential',
     name: 'Unexplained potential',
-    blurb: 'One roll in five gets 5 added to it. Nobody’s ever explained why.',
+    blurb: 'One roll in five gets 5 added to it.',
     whim: [0, 0, 0, 0, 5],
   },
 ];

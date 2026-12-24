@@ -39,7 +39,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
         )}
       </Ring>
       <span className="row-who">
-        <span className="row-name">
+        <span className={d.name.length > 20 ? 'row-name row-name-long' : 'row-name'}>
           {d.name}
           <span className="row-stars" role="img" aria-label={`${d.stars} ${d.stars === 1 ? 'star' : 'stars'}`}>
             {Array.from({ length: d.stars }, (_, i) => (
@@ -259,7 +259,7 @@ function Sums({ run, offer }: { run: Run; offer: Offer }) {
       <div>
         <dt>
           {spare >= 0 ? 'If on time' : back > 0 ? 'Insurance' : bonus ? 'If late' : 'No pay if late'}
-          {bonus && `, “${bonus.label}” included`}
+          {bonus && ' + bonus'}
         </dt>
         <dd>{comes > 0 ? `+${money(comes)}` : money(comes)}</dd>
       </div>

@@ -287,7 +287,7 @@ export const LEGENDS: readonly Driver[] = [
     dice: '#FFF04A',
     quote: 'I run on electricity. The car runs on regret.',
     accept: ['Yes! Sit on the rubber bit. Only the rubber bit.', 'Deal. Shake on it? No. Don’t shake on it.'],
-    reject: ['I’ve plugged that number in. Nothing lit up.', 'I’ve had bigger shocks than that. This morning. Off the kettle.'],
+    reject: ['I’ve plugged that number in. Nothing lit up.', 'I’ve had bigger shocks than that. Off the kettle.'],
     leave: 'Voltage has gone, and so have the street lights.',
     idle: [
       'If your hair stands up, that’s the heating.',

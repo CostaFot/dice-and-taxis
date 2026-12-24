@@ -346,7 +346,9 @@ export interface Effects {
 export interface Trait extends Effects {
   id: TraitId;
   name: string;
-  /** What it does to you, in the player's terms. */
+  /** For the list of drivers, where two of these and a question mark go on one line. */
+  short?: string;
+  /** What it does to you, in the player's terms. All of a driver's have to fit on four lines. */
   blurb: string;
   /** Turns the first disaster of a ride into something merely fine. */
   saves?: { text: string; news: string };

@@ -582,7 +582,7 @@ audience is never going to know.
 
 *BoJack Horseman.* He's asleep, he's dreaming the driving, and now and then he says something true.
 
-- **In the data:** `snooze` · Half asleep · Lucky, somehow · hiding Unconscious.
+- **In the data:** `snooze` · Half asleep · Oddly lucky · hiding Unconscious.
 - **Sounds:** mild and mumbled, from a long way off. Dreams don't explain themselves, so he doesn't.
 - **Notices:** things that aren't there, and once in a while the one thing that is.
 - **Laughs at:** something you'd have had to be there for. Never at whatever's keeping you up.
@@ -725,7 +725,7 @@ audience is never going to know.
 
 *The IT Crowd.* She's already done it, and it wasn't what anybody wanted.
 
-- **In the data:** `blur` · Lightning reflexes · Ahead of herself · hiding Time dilation.
+- **In the data:** `blur` · Lightning reflexes · Overshoots · hiding Time dilation.
 - **Sounds:** past tense. She's telling you about something that you haven't noticed yet.
 - **Gets wrong:** how long things take everybody else.
 - **Laughs at:** queues, and her statue. Never at anybody for being slow, because that's everybody.

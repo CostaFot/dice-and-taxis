@@ -52,7 +52,7 @@ export function Traits({ driver, known }: { driver: Driver; known: boolean }) {
     <span className={known ? 'traits traits-known' : 'traits'}>
       {driver.traits.map((id) => (
         <span key={id} className="trait">
-          {TRAITS[id].name}
+          {TRAITS[id].short ?? TRAITS[id].name}
         </span>
       ))}
       {known ? (
