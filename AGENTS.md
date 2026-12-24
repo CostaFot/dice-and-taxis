@@ -61,6 +61,10 @@ pull request (Costa, 23 December 2026).
     Both change the run they're given.
   - `run.ts` is the day and its journeys, `booking.ts` the drivers on offer, `ride.ts` the drive
     and its encounters, `city.ts` the map, `progress.ts` what's kept between days.
+  - `powers.ts` is what a driver's up to besides driving: meters, what they've turned into, deals and
+    debts. `atWork(run, ride)` is the list of everything that counts right now, traits included, and
+    the rest of the rules only ever add that list up. `movesNow(run)` is what the player can ask of
+    them, with what it costs.
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
   - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
@@ -71,8 +75,9 @@ pull request (Costa, 23 December 2026).
     `stakes.ts` is the time and money an option can win or lose, which is the rest of what's on its button.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
-  looks for the player. Data only. `paper.ts` is the paper's name, its adverts, its headlines for a day
-  as a whole and what it prints on a quiet one.
+  looks for the player. Data only. `powers.ts` is the drivers who change, make deals or need feeding.
+  `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
+  a quiet one.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths. `bits.ts` is
   the exception: small things that fly about, drawn on a canvas. `press.tsx` is what they used
   instead of you, for each appointment.
@@ -109,12 +114,20 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
   a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
   `cancelNews` is what the paper says when they don't turn up.
+- **A trait:** its id in `TraitId`, an entry in `traits.ts` and somebody who has it. What it does is a
+  mixture of `Effects` (`types.ts`), and the comments there say what each of them is. Something that
+  isn't in there needs a rule in `ride.ts` or `booking.ts` and a test in `effects.test.ts`, but look
+  twice first. Anything that costs the player goes on a trait they can see, not on a hidden one.
+- **A driver who changes, makes deals or needs feeding:** an entry in `POWERS` (`powers.ts`), with a
+  meter, some moves, or both. What they turn into is a `Form` and what the player can ask for is a
+  `Move`, and those are made of `Effects` too. The buttons work out what a move costs from its numbers.
+  A debt goes in `OWING`, and follows the player from cab to cab until it's paid.
 - **An encounter:** an entry in `encounters.ts`. `needs` ties it to a condition, `districts` to a
-  place, `onlyTrait` to a driver, and `specials` is where a trait beats the dice. Reuse a scene or
-  add one to `scenes.tsx` and `SceneId`, with a second or two of sound in `sound/scenes.ts`. Without
-  one it gets a surprised pizzicato. Every way it can go needs its `news`, and it needs a `press`: the
-  part of the paper it goes in, and what's on the left of the photo. What each outcome costs has to be
-  fair (see Choices).
+  place, `onlyTrait` to a driver, `settles` to a debt, and `specials` is where a trait beats the dice.
+  Reuse a scene or add one to `scenes.tsx` and `SceneId`, with a second or two of sound in
+  `sound/scenes.ts`. Without one it gets a surprised pizzicato. Every way it can go needs its `news`,
+  and it needs a `press`: the part of the paper it goes in, and what's on the left of the photo. What each
+  outcome costs has to be fair (see Choices).
 - **A headline:** 38 letters at most, hardly ever a “the”, no full stop, and never “you”, who the
   paper calls the passenger. It says what happened and doesn't let on that it's funny.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an
@@ -152,9 +165,10 @@ so convert those.
   instead of calling it high.
 - **One tap does it.** Use `<Choice>` for each option, with what to expect under its name. No radio
   buttons and no confirming. The store ignores taps for a moment after the screen changes.
-- **The button says what can happen,** and works it out for itself. `turnsOut` in `ride.ts` says what a roll
-  comes to, for the game and for the button, so a trait that changes how things go belongs in there. What a
-  driver's hiding stays off the button until it's known.
+- **The button says what can happen,** and works it out for itself. `whatComes` in `ride.ts` says what a roll
+  comes to, for the game and for the button, so anything that changes how things go belongs in there. What a
+  driver's hiding stays off the button until it's known. When somebody you know would settle it whichever you
+  pressed, there's one button.
 - **A gamble that goes wrong has to cost more than playing safe,** and one that goes right has to be worth it.
   A good place to start is 4 minutes for the safe one, and 10, 7, 0 and −5 for disaster, rough, fine and
   brilliant. ƒ2 is worth about a minute, and being put out of the car about ten. If both are gambles, one

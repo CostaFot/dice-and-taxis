@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { DRIVERS } from '../src/content/drivers.ts';
+import { afterEach, describe, expect, it } from 'vitest';
+import { DRIVERS, driver } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
-import { advanceEncounter, choose, oddsFor } from '../src/game/ride.ts';
-import { isForegone, type Range, stakesFor } from '../src/game/stakes.ts';
+import { TRAITS } from '../src/content/traits.ts';
+import { advanceEncounter, choose, oddsFor, refusalOf } from '../src/game/ride.ts';
+import { isForegone, type Range, type Stakes, stakesFor } from '../src/game/stakes.ts';
 import { START_MONEY } from '../src/game/tuning.ts';
-import type { Band, DriverId, Encounter, Outcome, Run } from '../src/game/types.ts';
+import type { Band, DriverId, Effects, Encounter, Outcome, Run } from '../src/game/types.ts';
 import { meet, riding } from './helpers.ts';
 
 /** Everybody who could turn up in one of these. */
@@ -20,45 +21,92 @@ function aboard(id: DriverId, known = true): Run {
 
 const within = (amount: number, [least, most]: Range) => amount >= least && amount <= most;
 
+/** Takes every option there is with this driver, over and over, and checks that each button called it. */
+function check(run: Run, what = ''): void {
+  const { ride } = run;
+  if (!ride) throw new Error('Nobody driving');
+  const known = [...run.known];
+  const foresight = ride.driver === 'steve' && TRAITS.normal.foresight;
+  for (const item of ENCOUNTERS.filter((each) => castOf(each).includes(driver(ride.driver)))) {
+    for (const choice of item.choices ? item.choices.keys() : [null]) {
+      const where = `${what || ride.driver}, ${item.id}, option ${choice}`;
+      const seen = new Set<string>();
+      let said: Stakes | null = null;
+      let odds = 0;
+      for (let throws = 0; throws < 36; throws++) {
+        Object.assign(run, { rng: throws * 7919, money: 500, known: [...known] });
+        meet(run, item.id, item.needs?.slice());
+        if (foresight && run.encounter) run.encounter.dice = [1 + (throws % 6), 1 + (Math.floor(throws / 6) % 6)];
+        if (choice !== null && refusalOf(run, choice)) continue;
+        // It only depends on the dice for somebody who's seen them.
+        if (!said || foresight) {
+          said = stakesFor(run, choice);
+          odds = oddsFor(run, choice).good;
+        }
+        choose(run, choice ?? 0);
+        if (!said) throw new Error(`Nothing to say about it: ${where}`);
+        expect(run.money - 500, `${where}, up front`).toBe(said.first.money + 0);
+        if (run.encounter?.stage === 'rolling') advanceEncounter(run, 60);
+        const { outcome, good, extras = [] } = run.encounter ?? {};
+        if (!outcome) throw new Error(`Nothing happened: ${where}`);
+        const { minutes = 0, money = 0, refund = 0, stranded = false } = outcome;
+        const stake = good ? said.well : said.badly;
+        seen.add(good ? 'well' : 'badly');
+        expect(stake, `${where} went ${good ? 'well' : 'badly'}, and the button said it couldn’t`).not.toBeNull();
+        if (!stake) continue;
+        if (stranded) {
+          expect(stake.onFoot, where).not.toBe('never');
+          continue;
+        }
+        expect(stake.onFoot, where).not.toBe('surely');
+        expect(within(minutes - said.first.minutes, stake.minutes), `${where}: ${minutes} minutes`).toBe(true);
+        const back = Math.min(Math.round(ride.fare * refund), ride.fare - ride.refunded);
+        const all = extras.reduce((sum, { amount }) => sum + amount, money + back);
+        expect(within(all, stake.money), `${where}: ƒ${all}`).toBe(true);
+      }
+      // And it doesn't promise anything that can't happen. The long shots take more throws than this.
+      const certain = choice !== null && item.choices?.[choice]?.certain;
+      if (!certain && !foresight && odds > 0.15 && odds < 0.85) expect(seen.size, where).toBe(2);
+    }
+  }
+}
+
 describe('what a button says', () => {
   it('is what can happen, for every option with every driver', () => {
-    for (const d of DRIVERS) {
-      const run = aboard(d.id);
-      const { ride } = run;
-      if (!ride) throw new Error('Nobody driving');
-      for (const item of ENCOUNTERS.filter((each) => castOf(each).includes(d))) {
-        for (const choice of item.choices ? item.choices.keys() : [null]) {
-          const where = `${d.id}, ${item.id}, option ${choice}`;
-          const seen = new Set<string>();
-          for (let throws = 0; throws < 60; throws++) {
-            Object.assign(run, { rng: throws * 7919, money: 500 });
-            meet(run, item.id, item.needs?.slice());
-            const said = stakesFor(run, choice);
-            choose(run, choice ?? 0);
-            if (run.encounter?.stage === 'rolling') advanceEncounter(run, 60);
-            const { outcome, good } = run.encounter ?? {};
-            if (!said || !outcome) throw new Error(`Nothing happened: ${where}`);
-            const { minutes = 0, money = 0, refund = 0, stranded = false } = outcome;
-            const stake = good ? said.well : said.badly;
-            seen.add(good ? 'well' : 'badly');
-            expect(stake, `${where} went ${good ? 'well' : 'badly'}, and the button said it couldn’t`).not.toBeNull();
-            if (!stake) continue;
-            if (stranded) {
-              expect(stake.onFoot, where).not.toBe('never');
-              continue;
-            }
-            expect(stake.onFoot, where).not.toBe('surely');
-            expect(within(minutes - said.first.minutes, stake.minutes), `${where}: ${minutes} minutes`).toBe(true);
-            const back = Math.min(Math.round(ride.fare * refund), ride.fare - ride.refunded);
-            expect(within(money + back, stake.money), `${where}: ƒ${money + back}`).toBe(true);
-          }
-          // And it doesn't promise anything that can't. The long shots take more throws than this.
-          const odds = oddsFor(run, choice).good;
-          const certain = choice !== null && item.choices?.[choice]?.certain;
-          if (!certain && odds > 0.1 && odds < 0.9) expect(seen.size, where).toBe(2);
-        }
-      }
-    }
+    for (const d of DRIVERS) check(aboard(d.id));
+  }, 30_000);
+
+  /** Everything a trait can do, lent to Steve one at a time. He's normal, so nothing else gets in the way. */
+  const DOES: Record<string, Effects> = {
+    'halves lost time': { minutes: { lost: 0.5 } },
+    'loses more time': { minutes: { lost: 1.5, stop: 1, good: -2 } },
+    'takes his time': { minutes: { stop: 2 } },
+    'hurries after a good one': { minutes: { good: -2 } },
+    'pays and charges': { tips: { good: 5, bad: -10, label: 'Tips' } },
+    'charges by the stop': { stops: { money: -5, label: 'Stopping' }, overtime: 5 },
+    'doubles what it costs': { charges: 2 },
+    'halves what it costs': { charges: 0.5 },
+    'softens disasters': { softens: true },
+    'shrugs it off': { shrugs: { chance: 0.4, text: 'Fine.', news: 'Fine' } },
+    'has whims': { whim: [-4, 0, 4] },
+    'has no middle': { extremes: ['traffic', 'police', 'opportunity', 'route'] },
+    'is better at it': { bestOfThree: true, when: { always: 2 } },
+    'won’t hear of it': { refuses: true },
+    'has seen it': { foresight: true },
+    'has seen it, and shrugs': { foresight: true, shrugs: { chance: 0.4, text: 'Fine.', news: 'Fine' }, softens: ['traffic'] },
+  };
+  const NORMAL = { ...TRAITS.normal };
+  const lend = (effects: Effects) => {
+    for (const key of Object.keys(TRAITS.normal)) Reflect.deleteProperty(TRAITS.normal, key);
+    Object.assign(TRAITS.normal, NORMAL, effects);
+  };
+  afterEach(() => lend({}));
+
+  it.each(Object.entries(DOES))('still is when the driver %s', (what, effects) => {
+    lend(effects);
+    check(aboard('steve'), `Steve ${what}`);
+    // Somebody who's seen how it ends doesn't keep anything back, even from a stranger.
+    if (effects.foresight) check(aboard('steve', false), `a stranger who ${what}`);
   }, 30_000);
 
   it('counts what a driver does about it, once you know them', () => {

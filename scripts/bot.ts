@@ -4,9 +4,11 @@ import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, offerBy, priceOf, ready } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { type Likely, likely } from '../src/game/likely.ts';
-import { canChoose, oddsFor } from '../src/game/ride.ts';
+import { movesNow, type Offered } from '../src/game/powers.ts';
+import { canChoose, oddsFor, refusalOf } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import { type Range, type Stake, stakesFor } from '../src/game/stakes.ts';
+import { timeLeft } from '../src/game/time.ts';
 import { START_MONEY } from '../src/game/tuning.ts';
 import type { Offer, Run, Stars } from '../src/game/types.ts';
 
@@ -41,14 +43,15 @@ export const STYLES: readonly Style[] = [
 const MEANS: Record<Likely, number> = { high: 0.8, even: 0.5, low: 0.2 };
 const looks = (chance: number): number => (chance >= 1 ? 1 : chance <= 0 ? 0 : MEANS[likely(chance)]);
 
-/** What a minute's worth, in florins, and what finding another car costs, in minutes. */
-const MINUTE = START_MONEY / 20;
+/** Roughly what a good result is worth over a bad one, and a minute, in florins. */
+const WORTH = { result: 18, minute: START_MONEY / 20 };
+/** What finding another car costs, in minutes. */
 const ON_FOOT = 10;
 
 /** Minutes this seems to cost, taking the middle of whatever it says. */
 function middle({ minutes, money, onFoot }: Stake): number {
   const halfway = ([least, most]: Range) => (least + most) / 2;
-  const riding = halfway(minutes) - halfway(money) / MINUTE;
+  const riding = halfway(minutes) - halfway(money) / WORTH.minute;
   return onFoot === 'surely' ? ON_FOOT : onFoot === 'maybe' ? (riding + ON_FOOT) / 2 : riding;
 }
 
@@ -58,7 +61,7 @@ export function looksLike(run: Run, choice: number | null): number {
   if (!stakes) return 0;
   const { first, well, badly } = stakes;
   const chance = well && badly ? looks(oddsFor(run, choice).good) : well ? 1 : 0;
-  return first.minutes - first.money / MINUTE + (well ? chance * middle(well) : 0) + (badly ? (1 - chance) * middle(badly) : 0);
+  return first.minutes - first.money / WORTH.minute + (well ? chance * middle(well) : 0) + (badly ? (1 - chance) * middle(badly) : 0);
 }
 
 /** Rough minutes lost per encounter, which is what the stars are for. */
@@ -86,6 +89,34 @@ function chooseOffer(run: Run, style: Style, waited: number): Offer | null {
   const best = offers.reduce((a, b) => (worth(run, b) > worth(run, a) ? b : a));
   const good = driver(best.driver).stars === 3 || worth(run, best) > run.journey.pay + 70 - 26;
   return good || waited >= style.holdOut ? best : null;
+}
+
+/** What a move looks like it's worth, going by what's on the button. */
+function gainFrom(run: Run, { move, costs }: Offered): number {
+  const price = costs.reduce((sum, { of, amount }) => sum - amount * { money: 1, minutes: WORTH.minute, meter: 0.5 }[of], 0);
+  if (move.rescues || move.again) {
+    const { minutes = 0, money = 0, stranded = false, refund = 0 } = run.encounter?.outcome ?? {};
+    const lost = Math.max(0, minutes) * WORTH.minute - money + (stranded ? 30 : 0) - refund * 10;
+    return lost * (move.again ? 0.6 : 1) - price;
+  }
+  // Tries it on a copy, and sees what that does to the odds.
+  const after = structuredClone(run);
+  perform(after, { type: 'move', move: move.id });
+  const better = run.phase === 'encounter' ? oddsFor(after, 0).good - oddsFor(run, 0).good : 0;
+  const quicker = (run.ride?.left ?? 0) - (after.ride?.left ?? 0);
+  return better * WORTH.result + quicker * WORTH.minute - price;
+}
+
+/** Makes whichever move looks best, if any of them looks worth it. */
+function tend(run: Run, style: Style): boolean {
+  if (!style.usesAbilities) return false;
+  const [best] = movesNow(run)
+    .filter(({ why }) => !why)
+    .map((offer) => ({ offer, gain: gainFrom(run, offer) }))
+    .sort((a, b) => b.gain - a.gain);
+  if (!best || best.gain <= 1) return false;
+  perform(run, { type: 'move', move: best.offer.move.id });
+  return true;
 }
 
 export interface Trace {
@@ -122,6 +153,8 @@ export function play(run: Run, style: Style): Trace {
     if (guard > 200_000) throw new Error(`Stuck in ${run.phase}, seed ${run.seed}`);
     switch (run.phase) {
       case 'brief': {
+        // Nobody likes owing anybody, but they'd like to be able to get home.
+        for (const { to, amount } of [...(run.debts ?? [])]) if (run.money - amount >= 30) perform(run, { type: 'repay', to });
         const [through, round] = run.journey.ways;
         // Something quieter is worth a few minutes, up to a point.
         const longer = through && round ? Math.round(round.minutes) - Math.round(through.minutes) : 0;
@@ -164,6 +197,16 @@ export function play(run: Run, style: Style): Trace {
         break;
       }
       case 'pickup':
+        if (run.ride?.asking) {
+          // In a hurry, the first one. Otherwise the next.
+          const moves = movesNow(run);
+          const { move } = (timeLeft(run).hurry === 'calm' ? moves[1] : moves[0]) as Offered;
+          perform(run, { type: 'move', move: move.id });
+          trace.seconds += style.reaction;
+        }
+        advance(run, step);
+        trace.seconds += step;
+        break;
       case 'ride':
         advance(run, step);
         trace.seconds += step;
@@ -179,11 +222,15 @@ export function play(run: Run, style: Style): Trace {
         const active = run.encounter;
         if (!active) throw new Error('No encounter');
         if (active.stage === 'setup') {
+          if (tend(run, style)) {
+            trace.seconds += 2;
+            break;
+          }
           trace.encounters[active.id] = (trace.encounters[active.id] ?? 0) + 1;
           trace.seconds += 6;
           const second = encounter(active.id).choices?.[1];
-          const better = style.reads && second && canChoose(run, second) && looksLike(run, 1) < looksLike(run, 0);
-          perform(run, { type: 'choose', choice: better ? 1 : 0 });
+          const can = second !== undefined && canChoose(run, second) && !refusalOf(run, 1);
+          perform(run, { type: 'choose', choice: can && style.reads && looksLike(run, 1) < looksLike(run, 0) ? 1 : 0 });
           break;
         }
         if (active.stage === 'result') {
@@ -191,6 +238,7 @@ export function play(run: Run, style: Style): Trace {
             perform(run, { type: 'ability', ability: 'backseat' });
             break;
           }
+          if (tend(run, style)) break;
           if (active.roll) trace.bands[active.roll.band] = (trace.bands[active.roll.band] ?? 0) + 1;
           if (active.outcome?.stranded) trace.strandings += 1;
           trace.seconds += 5;

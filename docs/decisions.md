@@ -60,7 +60,8 @@ From Costa's notes on the choices, 23 December 2026.
   out, because a label that knew would give it away.
 - **Every button says what it could do to you:** the time and money if it goes well, and if it goes badly.
   They're the least and the most that can happen with this driver, going by what you know about them. Something
-  certain says one thing, and a driver you know will manage it says that.
+  certain says one thing, and so does a driver you know will manage it. If they'd manage it whichever you
+  pressed there's one button, because two that do the same thing aren't a choice.
 - **A gamble that goes wrong costs more than playing safe.** Before this a bad roll often cost less than the
   safe option, so gambling was nearly free and the safe button was a trap. Now a rough roll costs at least two
   minutes more than playing safe, a disaster at least two more than that, and a good one is clearly worth

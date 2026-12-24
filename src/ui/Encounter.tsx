@@ -7,10 +7,10 @@ import { encounter as encounterById } from '../content/encounters.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
 import { ready } from '../game/booking.ts';
-import { allOrNothing, canChoose, fill, oddsFor, rollSeconds, told } from '../game/ride.ts';
-import { isForegone, type Range, type Stake, stakesFor } from '../game/stakes.ts';
+import { allOrNothing, canChoose, costOf, fill, oddsFor, refusalOf, rollSeconds, told } from '../game/ride.ts';
+import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, Choice as Option, Encounter as Item, Outcome, Ride, Roll, Run } from '../game/types.ts';
+import type { ActiveEncounter, Band, Choice as Option, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Chance, Change, Choice, SecretCard, Sheet, Speech, Tip, TopBar } from './parts.tsx';
@@ -102,13 +102,29 @@ const LEAVE_IT: readonly Option[] = [{ label: 'Leave it to {driver}' }];
 /** What there is to press. Two buttons that would do the same thing are one button. */
 const optionsFor = (run: Run, item: Item): readonly Option[] => (isForegone(run) ? LEAVE_IT : (item.choices ?? HOPE));
 
+/** A trait that has its own idea about this, and whether that's good news. */
+const Because = ({ of, helps }: { of: TraitId; helps: boolean }) => (
+  <span className={helps ? 'odds-good' : 'odds-bad'}>
+    <Icon name={helps ? 'check' : 'cross'} size={16} />
+    {TRAITS[of].name}
+  </span>
+);
+
 /** What the player needs to choose: how likely it is, what it costs whatever happens, then what each way it can go would do. */
 function Prospects({ run, option, choice }: { run: Run; option: Option; choice: number | null }) {
   const odds = oddsFor(run, choice);
   const stakes = stakesFor(run, choice);
-  if (!stakes || !canChoose(run, option)) return <span className="choice-odds">You haven’t got ƒ{option.cost}</span>;
+  const refused = choice !== null && refusalOf(run, choice);
+  if (refused) {
+    return (
+      <span className="choice-odds">
+        <Because of={refused} helps={false} /> Won’t hear of it
+      </span>
+    );
+  }
+  if (!stakes || !canChoose(run, option)) return <span className="choice-odds">You haven’t got ƒ{costOf(run, option)}</span>;
   const { first, well, badly } = stakes;
-  const upFront = (first.minutes !== 0 || first.money !== 0) && (
+  const before = (first.minutes !== 0 || first.money !== 0) && (
     <>
       {first.money !== 0 && <Change money={first.money} />}
       {first.minutes !== 0 && <Change minutes={first.minutes} />}
@@ -118,24 +134,19 @@ function Prospects({ run, option, choice }: { run: Run; option: Option; choice: 
   if (only && (odds.trait || option.certain)) {
     return (
       <span className="choice-odds">
-        {odds.trait && (
-          <span className={odds.helps ? 'odds-good' : 'odds-bad'}>
-            <Icon name={odds.helps ? 'check' : 'cross'} size={16} />
-            {TRAITS[odds.trait].name}
-          </span>
-        )}
-        {upFront}
+        {odds.trait && <Because of={odds.trait} helps={odds.helps} />}
+        {before}
         <What is={only} />
       </span>
     );
   }
-  // Nothing's certain with somebody who's still hiding something.
-  const certain = run.known.includes((run.ride as Ride).driver) && (!well || !badly);
+  // Nothing's certain with somebody who's still hiding something, unless they've seen how it ends.
+  const certain = (odds.seen !== null || run.known.includes((run.ride as Ride).driver)) && (!well || !badly);
   return (
     <>
       <span className="choice-odds">
         {certain ? `Sure to go ${well ? 'well' : 'badly'}` : <Chance of={odds.good} />}
-        {upFront && <>{upFront} first</>}
+        {before && <>{before} first</>}
       </span>
       {choice !== null &&
         [well, badly].map(
@@ -158,7 +169,7 @@ function Choices({ run, item }: { run: Run; item: Item }) {
   return (
     <div className="choices">
       {optionsFor(run, item).map((option, i) => (
-        <Choice key={option.label} label={fill(option.label, d)} disabled={!canChoose(run, option)} onPick={() => game.act({ type: 'choose', choice: i })}>
+        <Choice key={option.label} label={fill(option.label, d)} disabled={!canChoose(run, option) || refusalOf(run, i) !== null} onPick={() => game.act({ type: 'choose', choice: i })}>
           <Prospects run={run} option={option} choice={item.choices ? i : null} />
         </Choice>
       ))}
@@ -167,18 +178,21 @@ function Choices({ run, item }: { run: Run; item: Item }) {
 }
 
 /** What it did, down to what the option cost before anything had happened. */
-function Effects({ outcome, ride, option }: { outcome: Outcome; ride: Ride; option: Option | undefined }) {
+function Effects({ run, ride, active, outcome }: { run: Run; ride: Ride; active: ActiveEncounter; outcome: Outcome }) {
   const { minutes = 0, money: change = 0, refund = 0 } = outcome;
+  const option = encounterById(active.id).choices?.[active.choice ?? -1];
+  const first = upFront(run, option);
   const back = Math.min(Math.round(ride.fare * refund), ride.fare - ride.refunded);
   const list: { text: string; good: boolean }[] = [];
   // Time put in and time got back both happened, even when they come to nothing.
-  const first = option?.minutes ?? 0;
-  const lost = minutes < first ? first : minutes;
+  const lost = Math.max(0, first.minutes, minutes);
   const saved = lost - minutes;
-  if (option?.cost) list.push({ text: `−ƒ${option.cost} ${option.costLabel ?? ''}`.trim(), good: false });
+  if (first.money < 0) list.push({ text: `−ƒ${-first.money} ${option?.costLabel ?? ''}`.trim(), good: false });
   if (lost > 0) list.push({ text: `${mins(lost)} lost`, good: false });
   if (saved > 0) list.push({ text: `${mins(saved)} saved`, good: true });
-  if (change !== 0) list.push({ text: `${signed(change).replace(/(\d)/, 'ƒ$1')} ${outcome.label ?? ''}`.trim(), good: change > 0 });
+  for (const { label = '', amount } of [{ label: outcome.label, amount: change }, ...(active.extras ?? [])]) {
+    if (amount !== 0) list.push({ text: `${signed(amount).replace(/(\d)/, 'ƒ$1')} ${label}`.trim(), good: amount > 0 });
+  }
   if (back > 0) list.push({ text: `ƒ${back} back`, good: true });
   if (outcome.stranded) list.push({ text: 'You’re on foot', good: false });
   if (list.length === 0) list.push({ text: 'No harm done', good: true });
@@ -252,7 +266,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
               )}
               <p className="lead">{active.outcome.text}</p>
               {active.aside && <p>{active.aside}</p>}
-              <Effects outcome={active.outcome} ride={ride} option={item.choices?.[active.choice ?? -1]} />
+              <Effects run={run} ride={ride} active={active} outcome={active.outcome} />
             </div>
           )}
         </div>

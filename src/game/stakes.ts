@@ -1,7 +1,7 @@
 import { encounter as encounterById } from '../content/encounters.ts';
-import { TRAITS } from '../content/traits.ts';
-import { knownTraits, oddsFor, told, turnsOut } from './ride.ts';
-import type { Ride, Run } from './types.ts';
+import { atWork } from './powers.ts';
+import { oddsFor, sureOf, takesOver, whatComes } from './ride.ts';
+import type { Band, Choice, Ride, Run } from './types.ts';
 
 /** The least and the most it could be. */
 export type Range = readonly [number, number];
@@ -48,39 +48,46 @@ function stakeOf(ways: readonly Way[]): Stake | null {
 const back = (ride: Ride, share: number): number => Math.min(Math.round(ride.fare * share), ride.fare - ride.refunded);
 
 /**
- * What an option can do to the player's time and money, as far as they can know. It reads the same
- * outcomes the dice pick from, so what a button says is what can happen.
+ * What an option costs before anything's happened, as far as the player knows. What's certain about an option
+ * without any dice is all in how it ends, so that's only the money.
+ */
+export function upFront(run: Run, option: Choice | undefined): Stakes['first'] {
+  if (!option) return { minutes: 0, money: 0 };
+  const { cost, minutes } = sureOf(run, option);
+  return { minutes: option.certain || !option.minutes ? 0 : minutes, money: -cost };
+}
+
+/**
+ * What an option can do to the player's time and money, as far as they can know. It asks the same rules that
+ * settle it, once for each way it could go, so what a button says is what can happen.
  */
 export function stakesFor(run: Run, choice: number | null): Stakes | null {
   const { ride, encounter } = run;
   if (!ride || !encounter) return null;
-  const item = told(encounterById(encounter.id), encounter.conditions);
-  const option = choice === null ? undefined : item.choices?.[choice];
-  const traits = knownTraits(run, ride.driver);
-  const { trait, bands } = oddsFor(run, choice);
-  const ways = (option?.certain || trait ? [null] : bands).map((band): Way => {
-    const { outcome, good } = turnsOut(ride, item, choice, band, traits);
-    let { minutes = 0, money = 0, refund = 0, stranded = false } = outcome;
-    for (const id of traits) {
-      const { guilt = 0, fines = 1 } = TRAITS[id];
-      if (!good && refund < 1) refund = Math.min(1, refund + guilt);
-      if (money < 0 && item.tags.includes('police')) money *= fines;
-    }
-    return { good, minutes, money: money + back(ride, refund), stranded };
-  });
-  return {
-    first: { minutes: option?.minutes ?? 0, money: -(option?.cost ?? 0) },
-    well: stakeOf(ways.filter(({ good }) => good)),
-    badly: stakeOf(ways.filter(({ good }) => !good)),
-  };
+  const option = choice === null ? undefined : encounterById(encounter.id).choices?.[choice];
+  const first = upFront(run, option);
+  const { trait, bands, seen } = oddsFor(run, choice);
+  // Whoever's seen the dice has seen everything else as well.
+  const work = atWork(run, ride, seen !== null);
+  // Any dice will do when a trait doesn't care what they say.
+  const thrown: readonly (Band | null)[] = option?.certain ? [null] : trait ? ['fine'] : bands;
+  const ways = thrown.flatMap((band) =>
+    [false, true].map((luck): Way => {
+      const { outcome, good, extras } = whatComes(run, ride, choice, band, work, () => luck);
+      const { minutes = 0, money = 0, refund = 0, stranded = false } = outcome;
+      const extra = extras.reduce((sum, { amount }) => sum + amount, 0);
+      return { good, minutes: minutes - first.minutes, money: money + back(ride, refund) + extra, stranded };
+    }),
+  );
+  return { first, well: stakeOf(ways.filter(({ good }) => good)), badly: stakeOf(ways.filter(({ good }) => !good)) };
 }
 
 /** Whether a trait the player knows about settles it whatever they press, which leaves nothing to choose. */
 export function isForegone(run: Run): boolean {
   const { ride, encounter } = run;
   if (!ride || !encounter) return false;
-  const item = told(encounterById(encounter.id), encounter.conditions);
-  const traits = knownTraits(run, ride.driver);
-  const ends = (item.choices ?? []).map((_, i) => (oddsFor(run, i).trait ? turnsOut(ride, item, i, null, traits).outcome : null));
-  return ends.length > 1 && ends.every((outcome) => outcome !== null && outcome === ends[0]);
+  const item = encounterById(encounter.id);
+  const work = atWork(run, ride, false);
+  const [first, ...others] = (item.choices ?? []).map((_, i) => takesOver(item, i, work));
+  return first !== undefined && others.length > 0 && others.every((special) => special === first);
 }
