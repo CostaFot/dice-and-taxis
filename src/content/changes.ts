@@ -28,6 +28,8 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     changes: [
       { says: 'Every button now has a thick edge and goes down when you press it. Nothing else does.', ticket: 'COS-624', issue: 37 },
       { says: 'New faces, Sob story and Check look like buttons. They always were.', ticket: 'COS-624', issue: 37 },
+      { says: 'An empty place in the list of drivers doesn’t look like one. There’s nobody there to press.', ticket: 'COS-624', issue: 37 },
+      { says: 'Commander Flockhart’s price fits on a narrow phone.' },
     ],
   },
   {

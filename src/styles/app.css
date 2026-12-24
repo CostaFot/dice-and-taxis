@@ -955,12 +955,13 @@ q > .mention:first-child {
   /* Tall enough for a joke first, then some map, then a bit more air. */
   grid-auto-rows: clamp(
     58px,
-    max(min(73px, (100cqh - 410px - var(--warning, 0px)) / var(--slots) - 6px), (100cqh - 425px - var(--warning, 0px)) / var(--slots) - 6px),
+    max(min(73px, (100cqh - 407px - var(--warning, 0px)) / var(--slots) - 6px), (100cqh - 422px - var(--warning, 0px)) / var(--slots) - 6px),
     58px + 72px / var(--slots)
   );
   gap: 6px;
   /* Only the very shortest phones ever need to scroll this, and the last one's edge would be cut off. */
   min-height: 0;
+  margin-bottom: -3px;
   padding-bottom: 3px;
   overflow: hidden auto;
   scrollbar-width: none;
@@ -1351,8 +1352,9 @@ q > .mention:first-child {
   }
 }
 
+/* Nobody there, so there's nothing to press and no box to press it on. */
 .row-empty {
-  background: var(--shade);
+  background: none;
   animation: none;
 }
 
@@ -2700,13 +2702,16 @@ q > .mention:first-child {
   }
 }
 
+@container phone (max-height: 650px) {
+  .rows {
+    gap: 4px;
+  }
+}
+
 @container phone (max-height: 600px) {
   .sheet-booking {
     gap: 5px;
     padding-top: 14px;
-  }
-  .rows {
-    gap: 4px;
   }
   .sheet-encounter {
     padding-top: 14px;

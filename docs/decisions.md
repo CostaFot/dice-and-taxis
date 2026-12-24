@@ -300,8 +300,9 @@ driver said, a hint and a choice were all the same white card.
 - **A picture isn't a button.** The drivers, you, the map, the dice and the villains stay as they were, and tapping them
   is a bonus. A driver's picture has a folder in the corner, and that has the edge. The question marks on the
   home screen are pictures that aren't there yet: 64 buttons would have hidden the one that starts the day.
-- **It costs a bit of quiet.** The booking screen has more lines on it than it did. The drivers are a bit further apart,
-  so that the edges don't touch, and that came out of the map.
+- **Whatever isn't a button got flatter in return.** The booking screen has more lines on it than it did, and he asked
+  what we'd do about that. So a place with nobody in it is two marks on the field and no box, and a hint is only words.
+  The drivers are a bit further apart, so that the edges don't touch, and that came out of the map.
 
 ## Tapping you, and tapping the map
 
