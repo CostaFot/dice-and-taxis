@@ -138,7 +138,7 @@ without it.
 
 *The Big Bang Theory.* A self-driving car that's read everything about people, and is trying to be liked.
 
-- **Sounds:** calm, in whole sentences, with nothing shortened. Feelings turn up as error messages.
+- **Sounds:** calm, in whole sentences, and it hardly ever shortens a word. Feelings turn up as error messages.
 - **Gets wrong:** small talk, crying, and which of your secrets to say out loud.
 - **Laughs at:** it's looking into it. Never pretends to be a person.
 - **When it goes wrong:** that was a feature.

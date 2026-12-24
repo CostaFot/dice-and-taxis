@@ -153,8 +153,8 @@ sweat, like the portrait in Doom's status bar.
 - **Sweat follows the countdown**, up and down, so the face and the clock never disagree. Tapping a
   driver who's too slow is enough to bring it on.
 - **It changes nothing.** No rule reads it, and it isn't kept with the day.
-- **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin
-  and hair colour don't, and the headscarf and the turban get kind ones.
+- **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin,
+  freckles and hair colour don't, and the headscarf and the turban get kind ones.
 
 ## What flies about
 

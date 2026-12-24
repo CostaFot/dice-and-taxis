@@ -49,8 +49,15 @@ cars. Swearing's fine from a driver who would.
 | `farewell` | As they drop you off | It can't say how the day went |
 | `review` | At the end of the ride | It's what they made of you. A driver can love you on the day you miss a wedding |
 
-What a driver's hiding can be hinted at in any of these and never said. `npm test` finds the ones that are
-too long, and `npm run screens` the ones that get cut short.
+What a driver's hiding can be hinted at in any of these and never said. `npm run screens` finds a line that
+gets cut short on somebody's phone.
+
+## Writing the app
+
+- **Say what happened, and stop.** The odd part goes last, and nothing comes after it to explain.
+- **It's as calm about a tentacle as it is about a toll.** No exclamation marks, and nothing's “crazy”.
+- **It's never unkind to the player.** It can report that it went badly. It can't have an opinion about it.
+- **An encounter's text is 150 letters at most,** and a headline's 38. `npm test` counts.
 
 ## Drivers on each other
 
