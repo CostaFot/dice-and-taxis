@@ -23,6 +23,18 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.20.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'There’s a fourth city, Eldritch City. It’s been there for seven hundred years, and nobody had mentioned it.', ticket: 'COS-575', issue: 11 },
+      { says: 'Two drivers only work there. Evelyn Tide changes when the tide comes in, and Mr Gloopkins does exactly what he’s told.', ticket: 'COS-575', issue: 11 },
+      { says: 'It’s got streets that fold, rain that goes up, and fog with an appointment. You’re still expected on time.', ticket: 'COS-575', issue: 11 },
+      { says: 'One of its papers is The Drowned Herald. The other’s The Rational Observer, which thinks that it’s the pipes.', ticket: 'COS-575', issue: 11 },
+      { says: 'Every driver’s got a version of their tune for it. They’re the same tunes, and they’ve been in the water.', ticket: 'COS-575', issue: 11 },
+      { says: 'Inspector Yesterday works there as well. He goes by diving bell.', ticket: 'COS-575', issue: 11 },
+    ],
+  },
+  {
     version: '0.19.1',
     date: '2026-12-24',
     changes: [

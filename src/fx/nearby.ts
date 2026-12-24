@@ -26,6 +26,7 @@ const LOCAL: Partial<Record<CityId, Partial<Record<Ground, readonly BurstId[]>>>
   normal: { road: ['shopper'], built: ['shopper'] },
   future: { road: ['suit'], built: ['suit'] },
   fantasy: { water: ['frog'], park: ['frog'], road: ['townie'], built: ['townie'] },
+  eldritch: { water: ['lowTider'], park: ['robed'], road: ['robed'], built: ['robed', 'door'] },
 };
 
 export function answersAt(city: City, p: Point): readonly BurstId[] {

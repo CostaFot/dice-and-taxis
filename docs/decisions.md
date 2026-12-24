@@ -329,10 +329,11 @@ on slightly too long, and the last thing to stop is the one you're watching.
 - **Anyone who's asked their phone for less movement** gets none of it. The boot is open and the
   three perks are there.
 
-## Three cities
+## Four cities
 
 From Costa's note on city stages, 24 December 2026: Normal City, Future City and Fantasy City, which the
-note calls the City of Unreason. You pick one before the day starts.
+note calls the City of Unreason. Eldritch City came later that day, from his brother, and what's only true of
+that one is further down. You pick one before the day starts.
 
 - **You pick one every day,** on a screen of its own after “Where to?”. One tap and you're there. A card
   shows the roads, a few of the landmarks and the two drivers who are only ever in that city. Those two
@@ -366,10 +367,10 @@ note calls the City of Unreason. You pick one before the day starts.
   about being unable to. Now three in ten of the ways across the city use a skyway. The route has an arrow
   on it wherever it goes up or down a level, because a road that goes over another looks a lot like one
   that joins it.
-- **They're about as hard as each other.** Over 400 days somebody new finishes 37% of them in Normal City,
-  46% in Future City and 42% in Fantasy City. Future City was 54% before the storms there were as slow as
-  the ones here. Fantasy City's where you're likeliest to run out of money, so it's kindest to anybody
-  who's careful with it.
+- **They're about as hard as each other.** Over 1,200 days somebody new finishes 36% of them in Normal City,
+  and 44% in Future City and Fantasy City. In Eldritch City it's 46%, over 2,400. Future City was 54% before the
+  storms there were as slow as the ones here, and Eldritch City was 52% before its fog and its rain were.
+  Fantasy City's where you're likeliest to run out of money, so it's kindest to anybody who's careful with it.
 - **A portal joins two streets that aren't next to each other.** You go in at one ring and you're at the
   other, so nobody ever gets out halfway. Rides that can use it do, which is two journeys in three while
   there's one about, and it saves them about four minutes. It never shuts anything, so it's the one thing in
@@ -379,8 +380,36 @@ note calls the City of Unreason. You pick one before the day starts.
   sign over it, and says so in words. Nothing about the map is ever a surprise that you couldn't have read.
 - **Where the note says a fare's slightly higher, it's a minus,** because it's the player who pays it.
 - **What was there already stayed.** The festival, the derby, the strike, the dead, the ships and the
-  harbour are all Normal City's, so it has more going on than the other two.
+  harbour are all Normal City's, so it has more going on than the others.
 - **Golden Hour and the school run are over by dark.**
+
+## Eldritch City
+
+From Costa's brother, 24 December 2026, in [issue 11](https://github.com/CostaFot/dice-and-taxis/issues/11) and the
+comments under it. It's a harbour town where the impossible has been going on for so long that the council has a form
+for it.
+
+- **Everything strange there is real, and nobody's surprised.** What's funny is how ordinary they all are about it:
+  there's an office, a queue and a leaflet. Nobody's frightened and nobody's losing their mind, and nobody's mind is
+  ever the joke.
+- **Some things never go in it,** whether it's a drawing, a line, a sound or something that moves: spiders, insects,
+  clusters of holes or bumps, crowds of eyes, anything wet or fleshy close up, and a body coming to harm. Nothing
+  jumps out at anybody, and nothing shrieks. So whatever has tentacles has smooth ones, and there isn't a sucker in
+  the place.
+- **The Low Tiders just live there.** They're from the part of town that's under water some of the time, and they've
+  got jobs and opinions. They've nothing to do with whatever's in Normal City's harbour.
+- **There's no Sanity meter.** Costa's brother has put it off until there's a brief of its own for it, so nothing
+  counts it and nothing moves it. Anybody can say that they feel a bit odd today.
+- **None of it's a new rule.** Evelyn's tide is a gauge like the others, the wrong doors are a portal, and what's in
+  the road does what it does in any other city.
+- **Two drivers to start with.** Evelyn Tide and Mr Gloopkins came first. Professor Gilliam, Agent Morrow, Madame
+  Vellum and Reverend Tuesday are a second round.
+- **When Evelyn changes, what's funny is the paperwork.** She keeps her glasses and her badge on, whichever of them she
+  is, and neither of them's any worse to be driven by.
+- **The inspector hasn't got a perk there.** He's in a diving bell, and the three perks from the other cities work on
+  him. Costa's brother didn't want a fourth.
+- **Something long never shows you either end.** It goes into a cloud on both sides of the road, so it's as long as
+  you'd like it to be.
 
 ## What's going on outside
 
@@ -434,7 +463,7 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   you missed any it's the same band, tired, and they find the last chord on the second go. It's every day you finish,
   whatever happened in it. A lost day still gets the short sad one, and with the music off you still get the fanfare.
 - **Every driver has a theme of their own,** from the music brief, December 2026. It's one short tune, or a
-  rhythm, or a gap in the right place, and it's the same in all three cities. What changes is who's playing
+  rhythm, or a gap in the right place, and it's the same in every city. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
 - **The radio's on until you're in the car, and then it's the theme.** Costa left that choice to Claude, 24
   December 2026. It's only ever heard on a journey: nothing in the marketplace, the menus or the paper. It
@@ -488,7 +517,7 @@ thing that happened is the headline. It's called the Daily Detour.
 From the brief on rival newspapers, December 2026. Every city has two papers that can't stand each
 other, and on a day worth remembering both of them cover it. The Red Light and The Gilded Gazette in
 Normal City, The Optimised Times and Null Signal in Future City, The Bent Quill and The Royal Chronicle
-in Fantasy City.
+in Fantasy City, and The Drowned Herald and The Rational Observer in Eldritch City.
 
 - **They come out about one day in three, in the Detour's place.** The first day in each city, five out
   of five, none at all, and your best day yet. Every other day still ends on the Detour, so it's never
@@ -564,7 +593,8 @@ From the design notes on driver dossiers, December 2026.
   still opens their dossier. Costa's brother asked how you could tell (issue 19), and you couldn't. It isn't there
   on your first day, because everybody would have one.
 - **Somebody who only drives in one city has its mark by their name,** and their dossier says which. A cone's Normal
-  City, a chip's Future City and a castle's Fantasy City. Whoever drives everywhere hasn't got one.
+  City, a chip's Future City, a castle's Fantasy City and an octopus is Eldritch City. Whoever drives everywhere
+  hasn't got one.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **The list on the home screen shows how well you know everybody** (Costa's brother, 24 December). There are three
@@ -658,8 +688,8 @@ look perfectly calm about it on the results.
 - **If they've changed back they look like themselves,** and there's one line about it in the driver report.
   Somebody who left you on the way gets theirs after the last thing that happened with them.
 - **Only the ones you couldn't miss:** Ruts from Livid up, Barry's three flavours, Voltage overloaded, Clementine
-  after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
-  that's enough. Having a `report` in `content/powers.ts` is what makes it one.
+  after two wishes, Gearshift in Robot or Heavy Mode, Dollop starving, and Evelyn at high water. A combo or a
+  sulk is on the gauge, and that's enough. Having a `report` in `content/powers.ts` is what makes it one.
 - **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
 - **Ruts gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
   and there's an eclipse over the streets. Then the amber comes on underneath it, and it was a traffic light.
@@ -750,7 +780,7 @@ Anybody who'd have a word to say to them has one. Don Meteretti's got one in all
 
 From Costa's brother, 24 December 2026, in [issue 6](https://github.com/CostaFot/dice-and-taxis/issues/6). Inspector
 Yesterday is after you for driving without a permit. It was sent in next year and turned down last year. He's the same
-brass man in every city, in a filing cabinet, an office with legs or a dragon with number plates.
+brass man in every city, in a filing cabinet, an office with legs, a dragon with number plates or a diving bell.
 
 - **He comes every 9 to 11 days.** A new gap's picked after each visit, so you can't set a watch by him. The first
   gap starts after your first day. If a day ends before he gets there, he's still due.
@@ -770,9 +800,9 @@ brass man in every city, in a filing cabinet, an office with legs or a dragon wi
   itself. The issue had him ending it, and Costa's brother agreed to this instead.
 - **It pays ƒ50 or ƒ75 when it goes well.** That's about what the third and fourth appointments pay, for one
   encounter. It goes well about two times in three, with no perks at all.
-- **There's one perk for each city, and each adds 1.** You're only offered it once you've met him there, because before
-  that it'd be a perk against somebody you've never heard of.
-- **Villains on the home screen has three places and nothing to win.** Each one's filled in when he's caught you or
+- **There's one perk for each of the first three cities, and each adds 1.** You're only offered it once you've met him
+  there, because before that it'd be a perk against somebody you've never heard of. They all work in every city.
+- **Villains on the home screen has a place for each city and nothing to win.** Each one's filled in when he's caught you or
   you've lost him in that city.
 - **The game's as hard as it was.** The bots finish as many days with him as without him.
 - **He isn't the start of a system.** There's one of him, and everything he says is in one file.
@@ -807,4 +837,4 @@ Nobody has played it for real yet, so expect these to move.
   for as long as it lasts.
 - **In the prototype:** heavy rain, dense fog, the Festival of Lids (the parade), football
   derby, transport strike, zombie outbreak, alien invasion and the Deep One. The rest of
-  the brief's shortlist is on the board. (See "Three cities" for what's been added since.)
+  the brief's shortlist is on the board. (See "Four cities" for what's been added since.)

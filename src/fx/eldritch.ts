@@ -184,7 +184,7 @@ export function starsRight(city: City): Happening {
         const stars = shape.map(([sx, sy]) => ({ x: at.x + sx * reach, y: at.y + sy * reach }));
         // Joined up one at a time, so that you can guess.
         const drawn = ((now * 0.24 + own * 3) % 1.5) * stars.length;
-        const alpha = solid(scene, at, reach * 1.2);
+        const alpha = solid(scene, at, reach * 1.9);
         context.strokeStyle = color('cab');
         context.lineWidth = 2;
         context.setLineDash([2, 5]);
