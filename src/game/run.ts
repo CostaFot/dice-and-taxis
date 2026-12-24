@@ -307,13 +307,15 @@ export interface StartOptions {
   /** Encounters and gossip together, the way they're saved. */
   heard?: Run['heard'];
   trips?: Run['trips'];
+  /** Drivers who've been on offer lately, latest last. */
+  shown?: Run['market']['recent'];
   /** The very first day starts quietly. */
   firstDay?: boolean;
   /** Forces conditions for the whole day, for testing. */
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, firstDay = false, conditions }: StartOptions): Run {
+export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], firstDay = false, conditions }: StartOptions): Run {
   const run: Run = {
     version: 2,
     city,
@@ -335,7 +337,7 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
       amount: 0,
       bid: null,
       refreshes: 0,
-      recent: [],
+      recent: [...shown],
     },
     ride: null,
     encounter: null,

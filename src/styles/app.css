@@ -2290,6 +2290,73 @@ strong {
   overflow: visible;
 }
 
+/* Which version it is. The button's as big as a thumb, and the part you can see isn't. */
+.log-open {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  bottom: 0;
+  display: grid;
+  align-items: end;
+  min-height: 44px;
+  padding-bottom: 8px;
+}
+
+.log-open span {
+  padding: 3px 9px 4px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.log-open b {
+  margin-left: 3px;
+}
+
+.log {
+  display: grid;
+  gap: 10px;
+  max-height: min(600px, 100dvh - 24px);
+  padding: 13px 14px 14px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.log ol,
+.log ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log > ol {
+  display: grid;
+  gap: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.log h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 22px;
+}
+
+.log small {
+  font: 500 14.5px var(--text);
+  color: var(--ink-2);
+}
+
+.log ul {
+  display: grid;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
 /* There's no room to hang it below the mute button, so it fits beside it. */
 @container stage (max-height: 320px) {
   .logo {

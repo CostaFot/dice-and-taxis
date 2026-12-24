@@ -460,6 +460,32 @@ async function photo(page: Page): Promise<void> {
   }
 }
 
+/** The home screen, for somebody new and for somebody who's been at it a while, and then the change log. */
+async function home(page: Page): Promise<void> {
+  const perks = Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks]));
+  const everybody = DRIVERS.map(({ id }) => id);
+  const saves: Record<string, Save> = {
+    'home, the first day': newSave(),
+    'home, after a lot of them': { ...newSave(), days: 99, best: 9999, points: 99999, perks, met: everybody, known: everybody, you: SOMEBODY },
+  };
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const [name, save] of Object.entries(saves)) {
+      await start(page, save);
+      await sleep(80);
+      const where = `${width}×${height}, ${name}`;
+      await check(page, where);
+      await page.ask(`document.querySelector('.log-open').click()`);
+      const card = await page.ask<[number, number, number] | null>(`(() => {
+        const log = document.querySelector(':popover-open .log')?.getBoundingClientRect();
+        return log ? [log.top, log.bottom, document.querySelector('.log .button').getBoundingClientRect().bottom] : null;
+      })()`);
+      if (!card) report('the change log doesn’t open', where);
+      else if (card[0] < 0 || card[1] > height || card[2] > card[1]) report('the change log’s too tall', where);
+    }
+  }
+}
+
 /** Every city there is to go to, all on the one screen. */
 async function where(page: Page): Promise<void> {
   for (const [width, height] of PHONES) {
@@ -632,7 +658,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, powers, dossiers, papers, editions, gossip, photo, where })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, powers, dossiers, papers, editions, gossip, photo, home, where })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

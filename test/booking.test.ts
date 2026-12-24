@@ -4,7 +4,8 @@ import { driver, DRIVERS } from '../src/content/drivers.ts';
 import { acceptChance, priceOf, refreshCost } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { toFive } from '../src/game/money.ts';
-import { loadoutFor, newSave } from '../src/game/progress.ts';
+import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
+import { MARKET } from '../src/game/tuning.ts';
 import type { AbilityId, DriverId, Offer, Run } from '../src/game/types.ts';
 import { booking, until } from './helpers.ts';
 
@@ -133,6 +134,44 @@ describe('the marketplace', () => {
       advance(run, 0.1);
       const faces = run.market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
       expect(new Set(faces).size).toBe(faces.length);
+    }
+  });
+
+  it('gives whoever’s been on offer lately a rest, without keeping anybody away or making anybody better', () => {
+    const everybody = DRIVERS.filter((item) => !item.city && item.id !== 'vesper').map(({ id }) => id);
+    // The one-star drivers have all just been, so if it changed how good they are they'd be nowhere.
+    const shown = everybody.toSorted((a, b) => driver(b).stars - driver(a).stars);
+    const turnUp = (lately: readonly DriverId[]) => {
+      const seen = new Map<DriverId, number>();
+      for (let seed = 1; seed <= 1500; seed++) {
+        for (const offer of booking({ seed, shown: [...lately] }).market.slots) if (offer) seen.set(offer.driver, (seen.get(offer.driver) ?? 0) + 1);
+      }
+      return seen;
+    };
+    const [fresh, tired] = [turnUp([]), turnUp(shown)];
+    const share = (seen: Map<DriverId, number>, stars: number) =>
+      [...seen].reduce((sum, [id, times]) => sum + (driver(id).stars === stars ? times : 0), 0) / [...seen.values()].reduce((sum, times) => sum + times, 0);
+    for (const stars of [1, 2, 3]) {
+      const change = share(tired, stars) / share(fresh, stars);
+      expect(change, `${stars} stars`).toBeGreaterThan(0.85);
+      expect(change, `${stars} stars`).toBeLessThan(1.15);
+    }
+    // There are two of them to begin with, and by the second there's been one more since.
+    const away = shown.slice(1 - MARKET.memory);
+    for (const id of shown) expect(tired.has(id), id).toBe(!away.includes(id));
+    const threes = shown.filter((id) => driver(id).stars === 3);
+    const times = (ids: DriverId[]) => ids.reduce((sum, id) => sum + (tired.get(id) ?? 0), 0);
+    expect(times(threes.slice(0, 8))).toBeGreaterThan(times(threes.slice(-8)) * 1.3);
+  });
+
+  it('remembers who’s been about until the next day', () => {
+    const run = booking();
+    const about = run.market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
+    const { shown } = bank(newSave(), run);
+    expect(shown).toEqual(about);
+    for (let seed = 1; seed < 40; seed++) {
+      const next = booking({ seed, shown }).market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
+      expect(next.some((id) => about.includes(id))).toBe(false);
     }
   });
 

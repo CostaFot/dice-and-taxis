@@ -65,7 +65,7 @@ export const MARKET = {
   /** Seconds a driver waits around. Better ones don't. */
   stay: { 1: [17, 28], 2: [14, 24], 3: [10, 18] } satisfies Record<Stars, readonly [number, number]>,
   /** How common each rating is, however many drivers there are to share it. */
-  mix: { 1: 4.4, 2: 4, 3: 3 } satisfies Record<Stars, number>,
+  mix: { 1: 4, 2: 4, 3: 3.5 } satisfies Record<Stars, number>,
   /** The same for anybody who only comes out at night, each. */
   nights: 2,
   /** And for each of the two who only work in the city you're in. */
@@ -77,8 +77,12 @@ export const MARKET = {
   refreshCost: 5,
   /** Each refresh in the same trip costs this much more. */
   refreshStep: 5,
-  /** Drivers to leave out before they can come back. */
+  /** Others who have to turn up before anybody can come back. */
   memory: 4,
+  /** And before they're as likely as anybody. It goes up evenly in between, and carries on from one day to the next. */
+  forgotten: 40,
+  /** What they start from, so that nobody's ever kept away. */
+  again: 0.03,
 } as const;
 
 export const BID = {

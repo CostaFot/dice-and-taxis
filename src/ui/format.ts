@@ -32,6 +32,9 @@ export const margin = (spare: number): string => {
 /** When you'd get there. Rounded up, so taking it from the deadline gives the number of minutes it says. */
 export const arriving = (minutes: number): string => time(Math.ceil(minutes - 1e-6));
 
+/** A date the way anybody would say it. It's the same day wherever they are. */
+export const day = (date: string): string => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 export const count = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;
 
 /** What time of day it is by the nth journey, counting from 0. */
