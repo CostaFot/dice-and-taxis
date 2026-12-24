@@ -1327,6 +1327,7 @@ strong {
 }
 
 .sheet-cancelled .scroll {
+  text-wrap: balance;
   justify-items: center;
   text-align: center;
   gap: 6px;

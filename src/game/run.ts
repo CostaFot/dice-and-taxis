@@ -279,7 +279,7 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
 
   if (onTime) {
     pay(run, appointment(journey.appointment).title, journey.pay);
-    pay(run, `${Math.floor(spare)} minutes early`, forBeingEarly(run.loadout, spare));
+    for (const { label, amount } of forBeingEarly(run.loadout, spare)) pay(run, label, amount);
   } else {
     run.misses += 1;
     if (arrived && ride && run.loadout.lateRefund > 0) {

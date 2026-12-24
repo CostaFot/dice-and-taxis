@@ -116,10 +116,11 @@ describe('perks with titles', () => {
       until(run, () => run.phase === 'results');
       return run;
     };
-    const paid = (run: Run) => (run.results[0]?.ledger ?? []).filter(({ label }) => label.endsWith('minutes early')).map(({ label, amount }) => `${label}, ${amount}`);
-    expect(paid(arrive(1, 7.5))).toEqual(['7 minutes early, 5']);
-    expect(paid(arrive(2, 7.5))).toEqual(['7 minutes early, 10']);
-    expect(paid(arrive(3, 7.5))).toEqual(['7 minutes early, 15']);
+    const names = titlesFor('earlyBird').map(({ name }) => name);
+    const paid = (run: Run) => (run.results[0]?.ledger ?? []).filter(({ label }) => names.includes(label)).map(({ label, amount }) => `${label}, ${amount}`);
+    expect(paid(arrive(1, 7.5))).toEqual(['Punctual, 5']);
+    expect(paid(arrive(2, 7.5))).toEqual(['Keen, 10']);
+    expect(paid(arrive(3, 7.5))).toEqual(['Suspiciously keen, 15']);
     expect(paid(arrive(3, 1.5))).toEqual([]);
     expect(paid(arrive(3, -4))).toEqual([]);
     expect(paid(arrive(0, 7.5))).toEqual([]);
