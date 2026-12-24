@@ -5,6 +5,7 @@ import { driver } from '../content/drivers.ts';
 import { PERK_LIST, perkAt } from '../content/perks.ts';
 import { getReady, setOff, still } from '../fx/Burst.tsx';
 import { fit } from '../fx/canvas.ts';
+import { Layer } from '../fx/Layer.tsx';
 import { paintBeams, paintRays } from '../fx/light.ts';
 import { paints } from '../fx/paint.ts';
 import { levelFor, perkChoices, perksOwed, type Save } from '../game/progress.ts';
@@ -263,7 +264,7 @@ export function Boot({ save, who }: { save: Save; /** Whose taxi it is. */ who?:
 
   return (
     <Sheet name={stage === 'open' ? `perks-${owed}` : `boot-${owed}`} className={`sheet-page boot boot-${stage} ${stage === 'shut' ? 'meter' : 'boot-up app-day'}`}>
-      <canvas ref={rays} className="boot-rays" aria-hidden="true" />
+      <Layer ref={rays} className="boot-rays" aria-hidden="true" />
       <Corner />
       {stage === 'opening' && <div className="boot-skip" onClick={skip} />}
       <header className="boot-words">
@@ -319,7 +320,7 @@ export function Boot({ save, who }: { save: Save; /** Whose taxi it is. */ who?:
         {stage === 'shut' && <Lamp />}
         <div className="boot-cab" ref={cab} onClick={stage === 'shut' ? open : undefined} onAnimationStart={rattled} onAnimationIteration={rattled}>
           <CabBack color={color} />
-          <canvas ref={beams} className="boot-beams" aria-hidden="true" />
+          <Layer ref={beams} className="boot-beams" aria-hidden="true" />
           {/* There from the start and out of sight, so there's less to do when the lid goes up. */}
           {stage !== 'open' && reels.map((reel, i) => <Reel key={`${owed}-${i}`} i={i} {...reel} stopped={stopped.includes(i)} winners={winners} />)}
           {stage === 'shut' && <BootLeak />}

@@ -167,6 +167,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
   it moves, and `Burst.tsx` sets it off. It's all drawn on one canvas in front of the phone, which
   does nothing while there's nothing in the air.
+  - A canvas that comes and goes with a screen is a `Layer`, which gives its picture back when it leaves.
+    Firefox keeps the picture otherwise, and after a few days that's a gigabyte.
   - What's going on in the city is drawn on the map instead. `outside.ts` has an entry for each
     condition and the loop that runs them, `weather.ts`, `crowds.ts` and `visitors.ts` are what
     they do, and `ground.ts` is what they draw with. Places are in map units and sizes in pixels.
