@@ -64,7 +64,13 @@ export const ELDRITCH_DRIVERS: readonly Driver[] = [
       'There’s a towel under your seat. It’s mine, but you’re welcome to it.',
     ],
     says: {
-      default: 'Don’t mind me. I turn into somebody else at ten past.',
+      default: [
+        'Don’t mind me. I turn into somebody else at ten past.',
+        'One of me knows exactly what to do here. I’ll just check which one I am.',
+        'This isn’t in my diary. It isn’t in the wet one, either.',
+        'At my old office, we’d put a sign on this and go to lunch.',
+        'If we need to discuss this, there’s a meeting room. It’s the boot.',
+      ],
       police: 'Good afternoon, officer. Which of us was speeding?',
       animal: 'Let me talk to it. We’ve met. I was taller then.',
       route: 'At low tide it’s left here. At high tide it’s straight down.',
@@ -112,7 +118,13 @@ export const ELDRITCH_DRIVERS: readonly Driver[] = [
       'I’m not allowed to hug the buses. The buses never complained.',
     ],
     says: {
-      default: 'Shall I hug it?',
+      default: [
+        'Shall I hug it?',
+        'They told me to use my initiative. Is this it?',
+        'My supervisor’s shut his eyes. He must really trust me.',
+        'I was told to expect the unexpected. I’ve made it a sandwich.',
+        'In an emergency, I’m supposed to break the glass. I’ve brought a glass.',
+      ],
       police: 'I’ve done nothing wrong today. It took me all morning.',
       animal: 'It wants a cuddle. Everything does. Some of them hide it.',
       conflict: 'They told me to back off. I’ve taken the back off. Where do they want it?',
