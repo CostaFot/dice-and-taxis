@@ -245,7 +245,7 @@ function OfferPanel({ run, offer }: { run: Run; offer: Offer }) {
               </span>
             </span>
           ) : gone ? (
-            `${d.short} said no`
+            `${d.short} ${d.silent ? 'shook his head' : 'said no'}`
           ) : (
             <>
               Offer {money(amount)}

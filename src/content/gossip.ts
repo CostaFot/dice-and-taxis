@@ -944,30 +944,30 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('mariner', [
     { id: 'mariner-flockhart', category: 'respect', segments: say`${'flockhart'} OUTRANKS ME. SHE HAS NEVER MENTIONED IT. I HAVE.` },
     { id: 'mariner-driver-guy', category: 'shared_history', segments: say`${'driverGuy'} AND I HAVE SPOKEN AT LENGTH. IT WAS MOSTLY ME.` },
-    { id: 'mariner-doris', category: 'shared_history', segments: say`${'doris'} OFFERED ME A BOILED SWEET. I ACCEPTED ITS SURRENDER.` },
-    { id: 'mariner-kev', category: 'reputation', segments: say`${'kev'} HAS OVERTAKEN ME. IT HAS BEEN WRITTEN DOWN.` },
+    { id: 'mariner-cassandra', category: 'shared_history', segments: say`${'cassandra'} OFFERED ME A BOILED SWEET. I ACCEPTED ITS SURRENDER.` },
+    { id: 'mariner-blur', category: 'reputation', segments: say`${'blur'} HAS OVERTAKEN ME. IT HAS BEEN WRITTEN DOWN.` },
     { id: 'mariner-tiny', category: 'respect', segments: say`${'tiny'} HAS HUGGED THE ARMOUR. THE ARMOUR HAS A WAIST NOW.` },
     { id: 'mariner-maximus', category: 'rivalry', segments: say`${'maximus'} AND I HAVE SHARED A TENT. HE TOOK THE MIDDLE.` },
-    { id: 'mariner-cabby', category: 'opinion', segments: say`${'cabby'} ASKED WHERE MY PLUG IS. THERE IS NO PLUG. THERE IS A MAN.` },
+    { id: 'mariner-gearshift', category: 'opinion', segments: say`${'gearshift'} ASKED WHERE MY PLUG IS. THERE IS NO PLUG. THERE IS A MAN.` },
   ]),
 
   // He's got nothing to say about anybody. This is what he does when he thinks of them.
   ...by('driverGuy', [
     { id: 'driver-guy-grit', category: 'respect', segments: say`Does an impression of ${'grit'}. Nothing moves.` },
-    { id: 'driver-guy-kev', category: 'shared_history', segments: say`Takes ${'kev'}’s wing mirror out of the glovebox. Shrugs.` },
+    { id: 'driver-guy-xandria', category: 'shared_history', segments: say`Takes ${'xandria'}’s wing mirror out of the glovebox. Shrugs.` },
     { id: 'driver-guy-teddy', category: 'personal_revelation', segments: say`Shows you the mittens that ${'teddy'} knitted him. Puts them away safely.` },
     { id: 'driver-guy-mariner', category: 'opinion', segments: say`Covers his ears. It’s his sign for ${'mariner'}.` },
-    { id: 'driver-guy-norman', category: 'shared_history', segments: say`Unfolds a drawing of an imp. It’s signed by ${'norman'}.` },
+    { id: 'driver-guy-gloria', category: 'shared_history', segments: say`Unfolds a photo of an imp. It’s signed by ${'gloria'}.` },
     { id: 'driver-guy-pompom', category: 'reputation', segments: say`Acts out feeding ${'pompom'} a bun. Counts his fingers.` },
     { id: 'driver-guy-una', category: 'respect', segments: say`Holds up the sunglasses that ${'una'} gave him. They go over the visor.` },
   ]),
 
   // She'd have any of them in her crew, and she'd know where they all were.
   ...by('flockhart', [
-    { id: 'flockhart-kev', category: 'shared_history', segments: say`I lost ${'kev'} once. He was in front.` },
+    { id: 'flockhart-zip', category: 'shared_history', segments: say`I lost ${'zip'} once. He was in front.` },
     { id: 'flockhart-altitude', category: 'shared_history', segments: say`${'altitude'} asked for permission to land. I gave him the car park.` },
     { id: 'flockhart-overdrive', category: 'respect', segments: say`${'overdrive'} sends me a report every day. They’re always fair.` },
-    { id: 'flockhart-dunmores', category: 'reputation', segments: say`${full('dunmores')} went missing years ago. They tell me that they’re nearly there.` },
+    { id: 'flockhart-snooze', category: 'reputation', segments: say`${full('snooze')} set off years ago. He says that he’s nearly there.` },
     { id: 'flockhart-mariner', category: 'opinion', segments: say`${'mariner'} announces me when I walk in. There’s only ever the two of us.` },
     { id: 'flockhart-una', category: 'respect', segments: say`${'una'} remembers everybody that she’s ever driven. So do I. We compared.` },
     { id: 'flockhart-tiny', category: 'respect', segments: say`${'tiny'} once carried a lost boy home. She carried his bike as well.` },
@@ -984,7 +984,7 @@ export const GOSSIP: readonly Gossip[] = [
   ]),
 
   // And what everybody else makes of those four.
-  ...by('doris', [{ id: 'doris-mariner', category: 'opinion', segments: say`I asked ${'mariner'} to keep his voice down, love. He announced that he would.` }]),
+  ...by('doris', [{ id: 'doris-mariner', category: 'opinion', segments: say`I asked ${'mariner'} to keep it down, love. He announced that he would.` }]),
   ...by('maximus', [{ id: 'maximus-mariner', category: 'rivalry', segments: say`${'mariner'} announced my breakfast. Rome never announced my breakfast.` }]),
   ...by('kev', [{ id: 'kev-driver-guy', category: 'respect', segments: say`${'driverGuy'} nodded at me. NODDED. And nobody else saw it.` }]),
   ...by('tiny', [{ id: 'tiny-driver-guy', category: 'shared_history', segments: say`${'driverGuy'} shook my hand. Neither of us had to be careful.` }]),
