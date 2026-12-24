@@ -409,6 +409,7 @@ export function closeEncounter(run: Run): void {
   if (outcome.refund) money += giveBack(run, ride, outcome.refund);
 
   if (active.roll) ride.rolls += 1;
+  if (active.rerolled) ride.shouted = true;
   if (active.because === d.hidden && TRAITS[d.hidden].saves) ride.saved = true;
   else if (active.roll?.band === 'disaster' && !active.good) ride.disasters += 1;
 
