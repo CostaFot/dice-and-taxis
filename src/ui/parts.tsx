@@ -142,9 +142,10 @@ interface SpokenProps {
   children?: ReactNode;
 }
 
-/** What a driver says, in quote marks. Anybody who'd sooner write it down does that, and doesn't need them. */
+/** What a driver says, in quote marks. Anybody who'd sooner write it down does that, and doesn't need them. Nor does somebody who's never said anything, and that's what he did. */
 export function Words({ by, says, children }: SpokenProps) {
   if (driver(by).byHand) return <span className="by-hand">{children ?? says}</span>;
+  if (driver(by).silent) return <em className="did">{children ?? says}</em>;
   // The two of them in one car have marks of their own, or you couldn't tell who's talking.
   return isDialogue(says) ? <span>{children ?? says}</span> : <q>{children ?? nested(says)}</q>;
 }

@@ -887,14 +887,14 @@ async function inBubble(page: Page, run: Run, bubble: string, lines: readonly st
 
 /** What somebody says, the way `Words` has it. The quote marks take up room as well, and so does handwriting. */
 const spoken = (by: DriverId, says: string, line = says): string =>
-  driver(by).byHand ? `<span class="by-hand">${line}</span>` : isDialogue(says) ? `<span>${line}</span>` : `<q>${line}</q>`;
+  driver(by).byHand ? `<span class="by-hand">${line}</span>` : driver(by).silent ? `<em class="did">${line}</em>` : isDialogue(says) ? `<span>${line}</span>` : `<q>${line}</q>`;
 
 /** Everything they say about each other. */
 async function gossip(page: Page): Promise<void> {
   const [first] = GOSSIP as readonly [Gossip];
   const run = riding(first.speaker);
   Object.assign(run.ride as Ride, { says: plain(first), gossip: first.id });
-  const lines = GOSSIP.map((line) => spoken(line.speaker, plain(line), line.segments.map((each) => (each.type === 'text' ? each.text : `<b class="mention">${nameIn(each)}</b>`)).join('')));
+  const lines = GOSSIP.map((line) => spoken(line.speaker, plain(line), line.segments.map((each) => (each.type === 'text' ? each.text : `<b class="mention">${nameIn(each, line.speaker)}</b>`)).join('')));
   await inBubble(page, run, '.driving .speech:has(.mention)', lines);
 }
 

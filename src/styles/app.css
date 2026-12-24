@@ -186,6 +186,11 @@ q {
   font-weight: 550;
 }
 
+/* Only for somebody who doesn't talk. */
+.did {
+  font-style: italic;
+}
+
 .row-line-says .by-hand {
   font-weight: 650;
 }

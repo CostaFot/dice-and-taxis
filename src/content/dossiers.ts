@@ -1,6 +1,7 @@
 import type { DriverId } from '../game/types.ts';
 import { CAST_DOSSIERS } from './cast/dossiers.ts';
 import { ONAIR_DOSSIERS } from './cast/onair.ts';
+import { SCIFI_DOSSIERS } from './cast/scifi.ts';
 import { ELDRITCH_DOSSIERS } from './eldritch/cast.ts';
 
 /** Something that comes out about a driver, once the player's ridden with them enough. */
@@ -447,4 +448,5 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   ...ELDRITCH_DOSSIERS,
   ...CAST_DOSSIERS,
   ...ONAIR_DOSSIERS,
+  ...SCIFI_DOSSIERS,
 };

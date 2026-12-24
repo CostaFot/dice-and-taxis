@@ -54,7 +54,7 @@ export function FrontPage({ run, you, number }: FrontPageProps) {
   const across = width - GUTTER * 2;
   const lines = setHeadline(lead.news, across, Math.min(across * SHOUT.width, height * SHOUT.height));
   const kept = run.results.filter((result) => result.onTime).length;
-  const says = lead.by && !lead.says.startsWith('“') ? `“${lead.says}”` : lead.says;
+  const says = lead.by && !lead.did && !lead.says.startsWith('“') ? `“${lead.says}”` : lead.says;
   return (
     <article ref={ref} className="paper">
       <header className="paper-top">
@@ -75,7 +75,7 @@ export function FrontPage({ run, you, number }: FrontPageProps) {
       <Picture photo={lead.photo} city={cityFor(run).id} you={you} />
       <p className="paper-caption">{lead.photo.caption}</p>
       <p className="paper-says">
-        {says} {lead.by && <em>{lead.by}</em>}
+        {lead.did ? <i>{says}</i> : says} {lead.by && <em>{lead.by}</em>}
       </p>
       <div className="paper-result meter">
         <p>

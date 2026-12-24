@@ -288,6 +288,10 @@ export type DriverId =
   | 'misty'
   | 'lyra'
   | 'viola'
+  | 'mariner'
+  | 'driverGuy'
+  | 'flockhart'
+  | 'una'
   | 'cardboard'
   | 'vito'
   | 'stavros'
@@ -488,7 +492,19 @@ export type TraitId =
   | 'straightThrough'
   | 'keyChange'
   | 'makesAScene'
-  | 'understudy';
+  | 'understudy'
+  | 'missionContinues'
+  | 'noDetours'
+  | 'medals'
+  | 'saysNothing'
+  | 'hugeGloves'
+  | 'theLook'
+  | 'goodShepherd'
+  | 'headCount'
+  | 'neverLeftBehind'
+  | 'goodListener'
+  | 'scenicRoute'
+  | 'sunglasses';
 
 /** What can be true when the dice go, for anyone who drives differently because of it. */
 /** `happening` is anything going on around the car, `event` is when that's what they've run into, and `chased` is when it's the inspector. */
@@ -808,6 +824,10 @@ export interface Driver {
   dice: string;
   /** Writes things down instead of saying them, so their words are in their own handwriting. It has to be who they are. */
   byHand?: boolean;
+  /** Never says a word. Everything that anybody else would say is something he does, so it's in italics, with no quote marks. */
+  silent?: boolean;
+  /** Says everything in capitals, so anybody he mentions is in capitals as well. */
+  shouts?: boolean;
   quote: string;
   accept: readonly string[];
   reject: readonly string[];
@@ -1009,7 +1029,11 @@ export type SceneId =
   | 'changeForm'
   | 'noStopping'
   | 'chipVan'
-  | 'greenLights';
+  | 'greenLights'
+  | 'statue'
+  | 'bigSwitch'
+  | 'searchParty'
+  | 'closedStop';
 
 /** The same encounter, told differently because of what's going on in the city, or which city it is. */
 export interface Variant {

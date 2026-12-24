@@ -208,6 +208,14 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'I’m leaving! I’m back. What did I miss?',
     'This is where you leave me. We’ll tell everybody that I left you.',
   ],
+  mariner: ['I HAVE NO FEAR OF THE UNKNOWN. I DO, HOWEVER, DISLIKE DETOURS.', 'A MINOR SETBACK. THE MISSION CONTINUES.', 'WE HAVE ARRIVED. VICTORY IS OURS.'],
+  driverGuy: ['Gazes at you through the dark visor.', 'Silently approves.', 'Looks at the door. Looks at you. Nods once.'],
+  flockhart: [
+    'This is Commander Flockhart, reporting from the Sheepadel. It’s a taxi.',
+    'A little turbulence. Nothing to concern the flock.',
+    'A good commander never loses her flock. Mind the step.',
+  ],
+  una: ['I wonder how many journeys begin with someone waiting.', 'We made it. That is something.', 'I hope someone is waiting for you.'],
 };
 
 /** The same for the ones who only work in one city, from his note about those. These can turn up anywhere. */
@@ -314,7 +322,7 @@ describe('what they’re known for saying', () => {
 
   it('is there for everybody who says goodbye', () => {
     expect(DRIVERS.filter((d) => d.farewell && !d.city && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
-    expect(Object.keys(SAYINGS)).toHaveLength(39);
+    expect(Object.keys(SAYINGS)).toHaveLength(43);
   });
 });
 

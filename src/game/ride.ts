@@ -82,7 +82,7 @@ export function advancePickup(run: Run, seconds: number): void {
     run.highlights.push({
       driver: d.id,
       title: 'Cancelled on you',
-      text: `Reason given: ${d.cancelReason.charAt(0).toLowerCase()}${d.cancelReason.slice(1)}.`,
+      text: `Reason given: ${d.shouts ? d.cancelReason : d.cancelReason.charAt(0).toLowerCase() + d.cancelReason.slice(1)}.`,
       minutes: 0,
       money: sorry,
       good: false,

@@ -1,5 +1,6 @@
 import type { Encounter } from '../game/types.ts';
 import { ONAIR_SIGNATURES } from './cast/onair.ts';
+import { SCIFI_SIGNATURES } from './cast/scifi.ts';
 import { SIGNATURES } from './cast/signatures.ts';
 import { ELDRITCH_ENCOUNTERS } from './eldritch/encounters.ts';
 import { FANTASY_ENCOUNTERS } from './fantasy/encounters.ts';
@@ -1652,6 +1653,7 @@ const list: readonly Encounter[] = [
   },
   ...SIGNATURES,
   ...ONAIR_SIGNATURES,
+  ...SCIFI_SIGNATURES,
 ];
 
 export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS, ...FANTASY_ENCOUNTERS, ...ELDRITCH_ENCOUNTERS, ...INSPECTIONS];
