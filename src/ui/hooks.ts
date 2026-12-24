@@ -1,14 +1,20 @@
 import { type MouseEvent, type PointerEvent, type RefObject, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
+/**
+ * What `useShape` says before it's looked. A map that's drawn at this size first spends its first second
+ * sliding to the right one, and in Firefox that's a second of drawing the whole city over and over.
+ */
+export const UNMEASURED = { width: 390, height: 320 };
+
 /** The size of an element, kept up to date. */
 export function useShape(ref: RefObject<HTMLElement | null>): { width: number; height: number } {
-  const [shape, setShape] = useState({ width: 390, height: 320 });
+  const [shape, setShape] = useState(UNMEASURED);
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
     const measure = () => {
       const { clientWidth: width, clientHeight: height } = element;
-      if (width > 0 && height > 0) setShape((was) => (was.width === width && was.height === height ? was : { width, height }));
+      if (width > 0 && height > 0) setShape((was) => (was !== UNMEASURED && was.width === width && was.height === height ? was : { width, height }));
     };
     measure();
     const watch = new ResizeObserver(measure);
