@@ -111,11 +111,11 @@ const fogGuest: Sound = (k, t) => {
 
 /** Two notes that are nearly one note. It's nice to have company. */
 const twoMoons: Sound = (k, t) => {
-  bowed(k, t, 523, 1.7, 0.7);
-  bowed(k, t + 0.4, 540, 1.5, 0.7);
+  bowed(k, t, 523, 1.7, 0.45);
+  bowed(k, t + 0.4, 540, 1.5, 0.45);
   // It's rolled up to the bonnet, and stopped very gently.
-  hiss(k, t + 0.2, { vol: [[0.7, 0.7], [1, 0]], pass: [['lowpass', 520], ['peaking', 210, 1, 8]], to: judder(k, t + 0.2, 1.1, [[0, 5], [1, 2.4]], 0.7) });
-  struck(k, t + 1.28, 196, [[1, 0.9, 0.5], [2.01, 0.4, 0.3], [3.02, 0.2, 0.2]], 0.7);
+  hiss(k, t + 0.2, { vol: [[0.7, 1.4], [1, 0]], pass: [['lowpass', 900], ['peaking', 520, 1, 9]], to: judder(k, t + 0.2, 1.1, [[0, 5], [1, 2.4]], 0.7) });
+  struck(k, t + 1.28, 196, [[1, 0.8, 0.5], [2.01, 0.5, 0.34], [3.02, 0.4, 0.26], [5.1, 0.2, 0.12]], 0.8);
   return 2;
 };
 
@@ -184,12 +184,14 @@ const armchair: Sound = (k, t) => {
 /** It's on the chorus. */
 const longThing: Sound = (k, t) => {
   for (const at of [0, 0.62, 1.24, 1.86]) {
-    thud(k, t + at, 0.55, 76);
+    thud(k, t + at, 1, 92);
     hiss(k, t + at, { vol: [[0.12, 0.3], [0.5, 0]], pass: [['bandpass', [[0, 260], [0.4, 520]], 0.7]] });
   }
-  humming(k, t + 0.05, 'E3 G3 A3 G3 E3 D3 E3', 0.31, 0.85);
-  for (const at of [0.3, 0.92, 1.54]) tone(k, t + at, { wave: [1, 0.1], hz: 1180, vol: [[0.006, 0.12], [0.07, 0.12], [0.08, 0]] });
-  return 2.35;
+  // The far end of it's humming as well, and that's the part that gets out of a phone.
+  humming(k, t + 0.05, 'E3 G3 A3 G3 E3 D3 E3', 0.31, 0.2);
+  humming(k, t + 0.05, 'E4 G4 A4 G4 E4 D4 E4', 0.31, 0.26, 1);
+  for (const at of [0.3, 0.92, 1.54]) tone(k, t + at, { wave: [1, 0.1], hz: 1180, vol: [[0.006, 0.2], [0.07, 0.2], [0.08, 0]] });
+  return 2.4;
 };
 
 /** Both doors, all of the hangers, and nobody at the front. */
@@ -206,9 +208,9 @@ const wardrobeRace: Sound = (k, t) => {
 
 /** That one was for the engine. */
 const librarians: Sound = (k, t) => {
-  shush(k, t, 0.5, 0.85);
-  shush(k, t + 0.42, 0.42, 0.6);
-  paper(k, t + 0.95, 0.42, 0.6, 2300);
+  shush(k, t, 0.5, 0.5);
+  shush(k, t + 0.42, 0.42, 0.36);
+  paper(k, t + 0.95, 0.42, 1.1, 2300);
   // Eighty years, one page at a time. This is the page.
   hiss(k, t + 1.34, { vol: [[0.09, 0.7], [0.2, 0]], pass: [['bandpass', [[0, 1300], [0.2, 3000]], 0.9]] });
   stamp(k, t + 1.64, 0.85);
@@ -217,7 +219,7 @@ const librarians: Sound = (k, t) => {
 
 const streetDoor: Sound = (k, t) => {
   doorbell(k, t, 0.8);
-  muffled(k, t + 0.86, 158, ['i', 'o', 'e'], 0.5, 1.7);
+  muffled(k, t + 0.86, 158, ['i', 'o', 'e'], 0.5, 0.26);
   latch(k, t + 1.42, 0.9, 800);
   groaning(k, t + 1.46, 0.5, 0.7, 88);
   return 2;
@@ -227,7 +229,7 @@ const streetDoor: Sound = (k, t) => {
 const roofCount: Sound = (k, t) => {
   rungs(k, t, 5, 0.12, 0.6);
   for (const at of [0.74, 0.96, 1.18]) latch(k, t + at, 1, 2400);
-  mouth(k, t + 1.4, { hz: [[0, 240], [0.18, 260], [0.42, 400]], vol: [[0.05, 0.9], [0.3, 0.8], [0.44, 0]], says: [[0, 'm'], [0.2, 'u'], [0.42, 'm']], size: 0.8, breath: 0.2 });
+  mouth(k, t + 1.4, { hz: [[0, 240], [0.18, 260], [0.42, 400]], vol: [[0.05, 0.45], [0.3, 0.4], [0.44, 0]], says: [[0, 'm'], [0.2, 'u'], [0.42, 'm']], size: 0.8, breath: 0.2 });
   return 1.9;
 };
 
@@ -336,7 +338,7 @@ const noStopping: Sound = (k, t) => {
   hiss(k, t, { vol: [[0.1, 0.22], [1.7, 0.2], [2, 0]], pass: [['bandpass', 2600, 0.5]] });
   for (const [at, loud] of [[0, 0.7], [0.56, 0.75], [1.12, 0.8]] as const) whoosh(k, t + at, 0.56, loud, 340, 1250);
   tone(k, t, { wave: [1, 0.3, 0.2, 0.1], hz: 262, wobble: [1.8, 3], vol: [[0.1, 0.24], [1.5, 0.22], [1.72, 0]] });
-  mouth(k, t + 1.62, { hz: [[0, 74], [0.1, 88], [0.34, 80]], vol: [[0.04, 1.3], [0.24, 1.1], [0.36, 0]], says: [[0, 'm'], [0.2, 'm']], size: 1.34, breath: 0.2 });
+  mouth(k, t + 1.62, { hz: [[0, 74], [0.1, 88], [0.34, 80]], vol: [[0.04, 0.6], [0.24, 0.5], [0.36, 0]], says: [[0, 'm'], [0.2, 'm']], size: 1.34, breath: 0.2 });
   return 2.05;
 };
 
@@ -391,7 +393,7 @@ const highTide: Sound = (k, t) => {
   doorbell(k, t, 0.6, 'G5');
   wave(k, t + 0.45, 1.6, 0.9);
   splash(k, t + 1.05, 0.5, 0.7);
-  bubbles(k, t + 1.3, 8, 0.6, 0.4, 320);
+  bubbles(k, t + 1.3, 8, 0.6, 0.75, 460);
   return 2.15;
 };
 
@@ -417,8 +419,9 @@ const returnsDay: Sound = (k, t) => {
 };
 
 const longThingNews: Sound = (k, t) => {
-  humming(k, t, 'E3 G3 A3 G3 E3', 0.36, 0.95);
-  for (const at of [0, 0.72, 1.44]) thud(k, t + at, 0.6, 74);
+  humming(k, t, 'E3 G3 A3 G3 E3', 0.36, 0.2);
+  humming(k, t, 'E4 G4 A4 G4 E4', 0.36, 0.26, 1);
+  for (const at of [0, 0.72, 1.44]) thud(k, t + at, 1, 92);
   ding(k, t + 1.8, 988, 0.4, 0.35);
   return 2.1;
 };
@@ -435,8 +438,8 @@ const regatta: Sound = (k, t) => {
 };
 
 const bookCollection: Sound = (k, t) => {
-  for (const [at, seconds, loud] of [[0, 0.42, 0.8], [0.3, 0.36, 0.55], [0.52, 0.5, 0.65]] as const) shush(k, t + at, seconds, loud);
-  paper(k, t + 1.05, 0.4, 0.6, 2300);
+  for (const [at, seconds, loud] of [[0, 0.42, 0.45], [0.3, 0.36, 0.3], [0.52, 0.5, 0.36]] as const) shush(k, t + at, seconds, loud);
+  paper(k, t + 1.05, 0.4, 1, 2300);
   for (const at of [1.5, 1.7]) stamp(k, t + at, 0.7);
   return 1.95;
 };
@@ -455,7 +458,7 @@ const roofCountNews: Sound = (k, t) => {
   rungs(k, t, 6, 0.11, 0.65);
   for (const at of [0.8, 0.98, 1.16, 1.34]) latch(k, t + at, 1.1, 2400);
   // It's not on the list.
-  for (const [at, hz] of [[1.5, 250], [1.66, 330]] as const) mouth(k, t + at, { hz: [[0, hz * 0.9], [0.1, hz], [0.2, hz * 1.1]], vol: [[0.03, 0.8], [0.15, 0.7], [0.22, 0]], says: [[0, 'u'], [0.2, 'u']], size: 0.8, breath: 0.25 });
+  for (const [at, hz] of [[1.5, 250], [1.66, 330]] as const) mouth(k, t + at, { hz: [[0, hz * 0.9], [0.1, hz], [0.2, hz * 1.1]], vol: [[0.03, 0.45], [0.15, 0.4], [0.22, 0]], says: [[0, 'u'], [0.2, 'u']], size: 0.8, breath: 0.25 });
   return 1.95;
 };
 
