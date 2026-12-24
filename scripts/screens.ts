@@ -996,8 +996,8 @@ async function play(page: Page, days: number): Promise<void> {
       await sleep(60);
       // The two papers come in from the sides. If they don't come at all it's the Detour, which is a screen of its own.
       if (screen === 'edition') await landed(page, '.edition-lands, .paper');
-      // A disaster shakes the car, and whatever's at the edge of it goes over.
-      if (screen === 'encounter-result') await settle(page);
+      // A disaster shakes the car, and whatever's at the edge of it goes over. On a slow machine it's still rolling then.
+      if (screen === 'encounter-result' || screen === 'encounter-rolling') await settle(page);
       await check(page, screen);
       if (screen === 'over' && !last.startsWith('perks')) over += 1;
       last = screen;

@@ -196,7 +196,7 @@ const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, a
   guilt: (share) => [{ text: `You get ${part(share)} of the fare back whenever a roll goes badly.`, good: true, said: [/fare/i] }],
   generous: (share) => [{ text: `You get ${part(share)} of the fare back if there are no disasters.`, good: true, said: [/fare/i] }],
   bonus: ({ money: by }) => [{ text: `You get ${money(by)} when you arrive.`, good: true, said: [number(by)] }],
-  fines: (times) => [{ text: `Fines are ${times === 2 ? 'doubled' : `${times} times what they were`}.`, good: false, said: [/fines/i] }],
+  fines: (times) => [{ text: times === 0 ? 'Never pays a fine.' : `Fines are ${times === 2 ? 'doubled' : `${times} times what they were`}.`, good: times < 1, said: [/\bfines?\b/i] }],
   price: (times) => [{ text: `Asks for about ${part(times)} of what a ride usually costs.`, good: true, said: [/of what/i] }],
   nightPrice: (times) => [{ text: `Asks for ${part(1 - times)} less after dark.`, good: true, said: [/after dark/i] }],
   wander: ([least, most]) => [{ text: `Rides take anything from ${longer(least)} to ${longer(most)}.`, said: [/less|half/i, /more/i] }],

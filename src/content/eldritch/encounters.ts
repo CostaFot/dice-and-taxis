@@ -48,7 +48,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'The second moon’s come down for a closer look. It’s in the road, and it’s about as big as a bus.',
     choices: [
       { label: 'Go round the back of it' },
-      { label: 'Tell it that it’s lovely', certain: { text: 'The moon’s wanted somebody to say that all day. It’s so happy that it glows. Nobody can see to drive for four minutes.', news: 'Moon told it’s lovely, glows', minutes: 4 } },
+      { label: 'Tell it that it’s lovely', certain: { text: 'All day, the moon’s wanted somebody to call it lovely. It’s so happy that it glows. Nobody can see to drive for four minutes.', news: 'Moon told it’s lovely, glows', minutes: 4 } },
     ],
     outcomes: {
       disaster: { text: 'There’s a door in the back of the moon, and you’ve driven in through it. It’s very hard to reverse out of a moon.', news: 'Taxi has to reverse out of moon', minutes: 10 },
@@ -112,24 +112,24 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'The stars are right at last. Some people in robes have waited three hundred years for this. They’ve forgotten what it was for.',
     choices: [
       { label: 'Have a guess' },
-      { label: 'Help them look it up', certain: { text: 'You find it in one of their old books. It was for dinner. Somebody had booked a table.', news: 'Stars right for dinner booking', minutes: 4 } },
+      { label: 'Help them look it up', certain: { text: 'You find the answer in one of their old books. They were waiting for dinner. Somebody had booked a table.', news: 'Stars right for dinner booking', minutes: 4 } },
     ],
     outcomes: {
       disaster: { text: 'You guess right. They’re so grateful that they start the ceremony at once. Most of the ceremony is you.', news: 'Passenger guesses ancient secret', minutes: 10 },
-      rough: { text: 'They try what you said. There’s a flash, and the shop behind you isn’t there any more. It wasn’t that, then. They ask you to guess again.', news: 'Shop gone after wrong guess', minutes: 7 },
-      fine: { text: 'You say that it might have been a nice day out. They look at each other. Every one of them’s brought sandwiches.', news: 'Ancient order goes on picnic', minutes: 1 },
-      brilliant: { text: 'You say that it was so that you could get through. They look it up, and that’s what it says. They pick up the taxi, and carry it.', news: 'Ancient order carries taxi', minutes: -6 },
+      rough: { text: 'They try your guess. There’s a flash, and the shop behind you isn’t there any more. So it wasn’t that. They ask you to guess again.', news: 'Shop gone after wrong guess', minutes: 7 },
+      fine: { text: 'You ask if they were only waiting for a nice day out. They look at each other. Every one of them’s brought sandwiches.', news: 'Ancient order goes on picnic', minutes: 1 },
+      brilliant: { text: 'You say that they were waiting to help you get through. They look it up, and you’re right. They pick up the taxi, and carry it.', news: 'Ancient order carries taxi', minutes: -6 },
     },
     specials: [
       {
         trait: 'temptingOffer',
         good: true,
-        outcome: { text: 'Hexa looks out of the window, and they all kneel down. It was for this, they say. Hexa asks for the road, and something in a small dish.', news: 'Ancient order fetches small dish', minutes: -5 },
+        outcome: { text: 'Hexa looks out of the window, and they all kneel down. They’d been waiting for a cat. She asks for the road, and something in a small dish.', news: 'Ancient order fetches small dish', minutes: -5 },
       },
       {
         trait: 'temporalShift',
         good: false,
-        outcome: { text: 'Professor Chronos goes back three hundred years to ask. She meets herself there. The other one knows, but she’s not allowed to tell her.', news: 'Professor not allowed to tell self', minutes: 6 },
+        outcome: { text: 'Professor Chronos goes back three hundred years to ask somebody. She meets herself there. The other professor knows, but she isn’t allowed to say.', news: 'Professor not allowed to tell self', minutes: 6 },
       },
       {
         trait: 'showstopper',
@@ -286,25 +286,25 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'Whatever it is, it’s just sat down on you. It can’t have noticed. It’s warm, and it’s got quite a nice voice.', news: 'Something sits down on taxi', minutes: 10 },
-      rough: { text: 'It lifts itself up for you. Then it puts itself down again. Then it lifts itself up. You think that this might be how it walks.', news: 'Taxi stuck under walking', minutes: 7 },
+      rough: { text: 'The long thing lifts itself up for you. Then it puts itself down again. Then it lifts itself up. You think that this might be how it walks.', news: 'Taxi stuck under walking', minutes: 7 },
       fine: { text: 'You duck, and the long thing breathes in. The taxi just fits. Everybody’s been very careful.', news: 'Something breathes in for taxi', minutes: 1 },
-      brilliant: { text: 'It’s going the same way as you, and the front of it got there an hour ago. The rest of it takes you along.', news: 'Something long gives taxi lift', minutes: -7 },
+      brilliant: { text: 'The long thing’s going the same way as you, and the front of it got there an hour ago. The rest of it takes you along.', news: 'Something long gives taxi lift', minutes: -7 },
     },
     specials: [
       {
         trait: 'intimidating',
         good: true,
-        outcome: { text: 'Tiny knocks on the side of it. A long way off, somebody says sorry. It moves over.', news: 'Somebody says sorry, a long way off', minutes: -4 },
+        outcome: { text: 'Tiny knocks on the side of the long thing. A long way off, somebody says sorry. It moves over.', news: 'Somebody says sorry, a long way off', minutes: -4 },
       },
       {
         trait: 'literal',
         good: true,
-        outcome: { text: 'Mr Gloopkins gives it a hug, as far round as he can reach. It’s never had one before. It carries him home, and you as well.', news: 'Something long has first hug', minutes: -5 },
+        outcome: { text: 'Mr Gloopkins hugs the long thing, as far round as he can reach. It’s never been hugged before. It carries him home, and you as well.', news: 'Something long has first hug', minutes: -5 },
       },
       {
         trait: 'impatient',
         good: false,
-        outcome: { text: 'Zip’s run off to see where it ends. He comes back, and then he goes to look again. He says that it was shorter the first time.', news: 'Man runs to find end of something', minutes: 6 },
+        outcome: { text: 'Zip’s run off to see where the long thing ends. He comes back, and then he goes to look again. He says that it was shorter the first time.', news: 'Man runs to find end of something', minutes: 6 },
       },
     ],
   },
@@ -351,11 +351,11 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'Two librarians have stopped the taxi. They’re whispering. You’ve got one of their books, they say. It was due back before you were born.',
     choices: [
       { label: 'Say you’ve nearly finished it' },
-      { label: 'Pay the fine', cost: 15, costLabel: 'Library fine', certain: { text: 'They stamp your hand, like a library book, and wave you on. You’re due back in three weeks.', news: 'Passenger due back in three weeks', minutes: 1 } },
+      { label: 'Pay the fine', cost: 15, costLabel: 'Library fine', certain: { text: 'The librarians stamp your hand, like a library book, and wave you on. You’re due back in three weeks.', news: 'Passenger due back in three weeks', minutes: 1 } },
     ],
     outcomes: {
-      disaster: { text: 'They’d love to know what you thought of the ending. They’ve brought a chair each.', news: 'Librarians ask about ending', minutes: 10 },
-      rough: { text: 'They look for the book in the taxi. They’re so quiet that you don’t like to breathe. They’ve only got as far as the ashtray.', news: 'Taxi searched, very quietly', minutes: 7 },
+      disaster: { text: 'The librarians would love to know what you thought of the ending. They’ve brought a chair each.', news: 'Librarians ask about ending', minutes: 10 },
+      rough: { text: 'The librarians look for the book in the taxi. They’re so quiet that you don’t like to breathe. They’ve only got as far as the ashtray.', news: 'Taxi searched, very quietly', minutes: 7 },
       fine: { text: 'The book’s under the seat. It’s been renewing itself, every three weeks, for years. There’s nothing to pay.', news: 'Book has been renewing itself', minutes: 1 },
       brilliant: { text: 'Nobody’s ever got past page two of that book. The librarians look at each other. They’d like you taken a long way away, at once.', news: 'Passenger rushed away from library', minutes: -6 },
     },
@@ -387,7 +387,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     ],
     outcomes: {
       disaster: { text: 'There’s a dinner behind the door. They’ve kept you a place, with your name on it. They’re only on the soup.', news: 'Passenger expected at dinner', minutes: 10 },
-      rough: { text: 'It was the door of a cupboard. You’re in the cupboard now, with a hoover and another taxi.', news: 'Two taxis found in cupboard', minutes: 6 },
+      rough: { text: 'The door was only for a cupboard. You’re in the cupboard now, with a hoover and another taxi.', news: 'Two taxis found in cupboard', minutes: 6 },
       fine: { text: 'You drive down somebody’s hall, and past them while they’re having their tea. They don’t look up. It’s been like this all day.', news: 'Taxi drives past somebody’s tea', minutes: 1 },
       brilliant: { text: 'You drive out of a wardrobe, two streets from where you’re going. A man in bed asks if it’s still raining.', news: 'Taxi comes out of man’s wardrobe', minutes: -7 },
     },
@@ -420,13 +420,13 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A man on a ladder’s counting the things on the roofs. There’s one on top of the taxi. “Is that one with you?” he says.',
     choices: [
       { label: 'Say that it is' },
-      { label: 'Let him count it', certain: { text: 'He counts them all, and then one of them moves. He has to go back to the beginning. They always do this to him.', news: 'Man loses count of roofs', minutes: 4 } },
+      { label: 'Let him count it', certain: { text: 'The man counts everything on the roofs, and then one of them moves. He has to go back to the beginning. They always do this to him.', news: 'Man loses count of roofs', minutes: 4 } },
     ],
     outcomes: {
-      disaster: { text: 'Then you’ll know its name, he says, and its birthday, and what it’s doing up there. He’s got a page for each of those.', news: 'Passenger asked for its birthday', minutes: 10 },
+      disaster: { text: 'The man asks for the thing’s name, and its birthday, and what it’s doing on your roof. He’s got a page for each answer.', news: 'Passenger asked for its birthday', minutes: 10 },
       rough: { text: 'The thing on the roof heard you. It’s climbed down, and got in. It’s very quiet, and it’s using up all of the light.', news: 'Something quiet gets into taxi', minutes: 7 },
       fine: { text: 'He writes down “one, with passenger”. The thing on the roof waves at you. You’ve never seen it before in your life.', news: 'One on roof, with passenger', minutes: 1 },
-      brilliant: { text: 'Nobody’s ever said that it was with them before. It picks the taxi up, very gently, and takes you there itself.', news: 'Taxi carried off, very gently', minutes: -7 },
+      brilliant: { text: 'Nobody’s ever said that the thing on the roof was with them before. It picks the taxi up, very gently, and takes you there itself.', news: 'Taxi carried off, very gently', minutes: -7 },
     },
     specials: [
       {
@@ -437,12 +437,12 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'cuteDistraction',
         good: true,
-        outcome: { text: 'The thing on the roof works for Hexa. It’s having a break. Hexa looks at it, and then at the clock. It gets out and pushes.', news: 'Something on roof was on its break', minutes: -5 },
+        outcome: { text: 'The thing on the roof works for Hexa. It’s having a break. Hexa looks at it, and then at the clock. It climbs down and pushes.', news: 'Something on roof was on its break', minutes: -5 },
       },
       {
         trait: 'paranoia',
         good: false,
-        outcome: { text: 'Auntie Cassandra’s got her own list of what’s on the roofs. It doesn’t match his. She’s borrowed his ladder, to check.', news: 'Woman checks council’s list', minutes: 7 },
+        outcome: { text: 'Auntie Cassandra’s got her own list of what’s on the roofs. It doesn’t match the man’s. She’s borrowed his ladder, to check.', news: 'Woman checks council’s list', minutes: 7 },
       },
     ],
   },
@@ -494,10 +494,10 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       { label: 'Agree with him', certain: { text: 'You agree that there’s nothing to see. He needs to hear it in a few different ways. It takes four minutes.', news: 'Passenger agrees nothing’s happening', minutes: 4 } },
     ],
     outcomes: {
-      disaster: { text: 'He shows you. Now you’ve seen it, you’ve got to sign something, and so has everybody in the street. They’ve only got one pen.', news: 'Whole street signs something', minutes: 10 },
+      disaster: { text: 'He shows you what’s under the paint. Now you’ve got to sign something, and so has everybody in the street. They’ve only got one pen.', news: 'Whole street signs something', minutes: 10 },
       rough: { text: 'He’s painting over a door. He’s done it every morning for thirty years. The door asks if you’re coming in.', news: 'Door asks if passenger’s coming in', minutes: 7 },
       fine: { text: 'He’s painting over a window, with a picture of a nicer window. The one underneath waves at you.', news: 'Man paints nicer window', minutes: 1 },
-      brilliant: { text: 'It’s a short cut. The whole street’s embarrassed about it. You can use it, if you promise not to tell number 14.', news: 'Street embarrassed about short cut', minutes: -5 },
+      brilliant: { text: 'He’s painting over a short cut. The whole street’s embarrassed about it. You can use it, if you promise not to tell number 14.', news: 'Street embarrassed about short cut', minutes: -5 },
     },
     specials: [
       {
@@ -523,24 +523,24 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A plumber from Low Tide’s waving at you to stop. Somebody rang her about a leak. She can’t find anywhere in the city that isn’t one.',
     choices: [
       { label: 'Give her a lift' },
-      { label: 'Point at the sea', certain: { text: 'She looks at the sea for a long time. “I’ll need the van,” she says.', news: 'Plumber to need van', minutes: 3 } },
+      { label: 'Point at the sea', certain: { text: 'The plumber looks at the sea for a long time. “I’ll need the van,” she says.', news: 'Plumber to need van', minutes: 3 } },
     ],
     outcomes: {
-      disaster: { text: 'She’s found a leak in the taxi, and she’s very thorough. The taxi’s in a bucket now.', news: 'Taxi in bucket, says plumber', minutes: 10 },
-      rough: { text: 'She’s brought her own water with her, to be polite. It’s up to your chin.', news: 'Plumber brings own water', minutes: 6 },
-      fine: { text: 'She tells you all about taps. It’s the most interesting thing that’s happened to you today, and quite a lot has.', news: 'Plumber interesting about taps' },
-      brilliant: { text: 'She puts a spanner down a hole in the road, and turns it. All of the traffic drains away.', news: 'Plumber lets traffic out', minutes: -5 },
+      disaster: { text: 'The plumber’s found a leak in the taxi, and she’s very thorough. The taxi’s in a bucket now.', news: 'Taxi in bucket, says plumber', minutes: 10 },
+      rough: { text: 'The plumber’s brought her own water with her, to be polite. It’s up to your chin.', news: 'Plumber brings own water', minutes: 6 },
+      fine: { text: 'The plumber tells you all about taps. It’s the most interesting thing that’s happened to you today, and quite a lot has.', news: 'Plumber interesting about taps' },
+      brilliant: { text: 'The plumber puts a spanner down a hole in the road, and turns it. All of the traffic drains away.', news: 'Plumber lets traffic out', minutes: -5 },
     },
     specials: [
       {
         trait: 'tidal',
         good: true,
-        outcome: { text: 'She was at school with Evelyn. She was at a different school with the other Evelyn. They’re so pleased that she sends you along the big pipe.', news: 'Taxi sent along big pipe', minutes: -5 },
+        outcome: { text: 'The plumber was at school with Evelyn. She was at a different school with the other Evelyn. They’re so pleased that she sends you along the big pipe.', news: 'Taxi sent along big pipe', minutes: -5 },
       },
       {
         trait: 'questionableVehicle',
         good: false,
-        outcome: { text: 'She asks Uncle Cardboard what’s holding his taxi together, and he tells her. She has to sit down on the kerb for a bit.', news: 'Plumber told what holds taxi up', minutes: 6 },
+        outcome: { text: 'The plumber asks Uncle Cardboard what’s holding his taxi together, and he tells her. She has to sit down on the kerb for a bit.', news: 'Plumber told what holds taxi up', minutes: 6 },
       },
     ],
   },
@@ -555,24 +555,24 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A woman from Unusual Affairs has stopped the taxi. She wants you to sign a form, to say that you haven’t seen anything. You haven’t.',
     choices: [
       { label: 'Sign it' },
-      { label: 'Ask what you haven’t seen', certain: { text: 'She tells you what you haven’t seen. There’s a lot of it. Then she gives you the form.', news: 'Passenger told what wasn’t seen', minutes: 4 } },
+      { label: 'Ask what you haven’t seen', certain: { text: 'The woman tells you what you haven’t seen. There’s a lot of it. Then she gives you the form.', news: 'Passenger told what wasn’t seen', minutes: 4 } },
     ],
     outcomes: {
-      disaster: { text: 'You’ve signed in the wrong box. It says that you’ve seen everything. She’s very sorry about it. She’s gone to get the other van.', news: 'Passenger signs in wrong box', minutes: 10 },
-      rough: { text: 'The form asks you to draw what you haven’t seen. You leave it blank. “Yes,” she says, and goes a bit pale. “That’s it exactly.”', news: 'Blank drawing “it exactly”', minutes: 7 },
-      fine: { text: 'She gives you a copy of the form to keep. There’s nothing on it. She tells you not to lose it.', news: 'Passenger given blank copy to keep', minutes: 1 },
+      disaster: { text: 'You’ve signed in the wrong box. It says that you’ve seen everything. The woman’s very sorry about it. She’s gone to get the other van.', news: 'Passenger signs in wrong box', minutes: 10 },
+      rough: { text: 'The form asks you to draw what you haven’t seen. You leave it blank. “Yes,” says the woman, and goes a bit pale. “That’s it exactly.”', news: 'Blank drawing “it exactly”', minutes: 7 },
+      fine: { text: 'The woman gives you a copy of the form to keep. There’s nothing on it. She tells you not to lose it.', news: 'Passenger given blank copy to keep', minutes: 1 },
       brilliant: { text: 'The form works both ways, so nobody’s seen you, either. You go straight through everything.', news: 'Nobody’s seen taxi, officially', minutes: -6 },
     },
     specials: [
       {
         trait: 'knowsTheTruth',
         good: false,
-        outcome: { text: 'Auntie Cassandra has seen it. She’s seen all of it, and she’s got photographs. The woman asks if she’d like a job.', news: 'Woman who saw it offered job', minutes: 6 },
+        outcome: { text: 'Auntie Cassandra’s seen everything, and she’s got photographs. The woman asks if she’d like a job.', news: 'Woman who saw it offered job', minutes: 6 },
       },
       {
         trait: 'fearless',
         good: true,
-        outcome: { text: 'Xandria says that she’s seen it. She fought it, years ago, and it cried. The woman shuts the folder. She’d wondered why it never came back.', news: 'Warrior fought it, says it cried', minutes: -4 },
+        outcome: { text: 'Xandria says that she did see something once. She fought it, and it cried. The woman shuts the folder. She’d wondered why it never came back.', news: 'Warrior fought it, says it cried', minutes: -4 },
       },
     ],
   },
@@ -587,13 +587,13 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A woman with a tray taps on the window. You can have anything on it, she says. You only have to give her something that you won’t miss.',
     choices: [
       { label: 'Swap' },
-      { label: 'Say that you’d miss it all', certain: { text: 'That’s a nice way to be, she says. She gives you a sigh off the tray, for nothing. It’s a good one.', news: 'Passenger given sigh, for nothing', minutes: 3 } },
+      { label: 'Say that you’d miss it all', certain: { text: 'The woman thinks it’s lovely that you’d miss everything. She gives you a sigh off the tray, for nothing. It’s a good one.', news: 'Passenger given sigh, for nothing', minutes: 3 } },
     ],
     outcomes: {
-      disaster: { text: 'You’ve given her “left”, by mistake. Now the taxi can only turn right. You do miss it, at every corner.', news: 'Passenger swaps “left” by mistake', minutes: 10 },
-      rough: { text: 'She gives you a clock that goes backwards. The taxi likes the idea, and does the same.', news: 'Taxi copies backwards clock', minutes: 7 },
-      fine: { text: 'You give her the tune that’s been stuck in your head all day. She gives you a key. You don’t miss it at all.', news: 'Tune swapped for key' },
-      brilliant: { text: 'She gives you somebody’s quiet Sunday, in a jar. You open the jar, and there’s nobody on the road.', news: 'Quiet Sunday let out of jar', minutes: -5 },
+      disaster: { text: 'You’ve given the woman “left”, by mistake. Now the taxi can only turn right. You miss “left” at every corner.', news: 'Passenger swaps “left” by mistake', minutes: 10 },
+      rough: { text: 'The woman gives you a clock that goes backwards. The taxi likes the idea, and does the same.', news: 'Taxi copies backwards clock', minutes: 7 },
+      fine: { text: 'You give the woman the tune that’s been stuck in your head all day, and she gives you a key. You don’t miss the tune at all.', news: 'Tune swapped for key' },
+      brilliant: { text: 'The woman gives you somebody’s quiet Sunday, in a jar. You open the jar, and there’s nobody on the road.', news: 'Quiet Sunday let out of jar', minutes: -5 },
     },
     specials: [
       {
@@ -604,7 +604,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'tinyPrint',
         good: true,
-        outcome: { text: 'Hexa asks who does the woman’s contracts. Nobody does. Hexa’s ears go right up. She gives you the whole road, so that you’ll leave.', news: 'Street trader has no contract', minutes: -5 },
+        outcome: { text: 'Hexa asks who does the woman’s contracts. Nobody does. Hexa’s ears go right up. The woman gives you the whole road, so that you’ll leave.', news: 'Street trader has no contract', minutes: -5 },
       },
     ],
   },
