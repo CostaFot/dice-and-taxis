@@ -237,7 +237,8 @@ thing that happened is the headline. It's called the Daily Detour.
 - **Three stories come from the day as a whole,** and take turns: a driver who kept causing trouble,
   the appointment where the most went wrong, and coming home with a lot more money than you left with,
   which looks suspicious whatever you did. For the first two that's three things going wrong, or two
-  disasters. For money it's two and a half times what you started with. They lead on about one day in
+  disasters. For money it's twice what you started with, and most of that picked up on the way: with a
+  lot of perks you get paid more, and that isn't suspicious. They lead on about one day in
   seven for a careful player and two in five for a careless one. From the design notes on synergy,
   December 2026.
 - **It only counts what really went wrong.** Going the long way round costs time, but it was your idea,
@@ -284,6 +285,9 @@ way. Four more do.
 - **Each rank has a name, and takes the place of the last.** The name is what goes on the dice, so you
   can see when it was you and not the driver.
 - **There isn't one for sticking with the same drivers.** Nobody should lose out by trying somebody new.
+- **None of them is the one to have.** On its own, all three ranks of the first three get a new player to
+  the end of about one more day in ten. Leaving three minutes earlier is still worth twice that. The
+  letter hardly helps with finishing. You just lose with more money.
 
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
@@ -297,7 +301,7 @@ a player sees. The "human" one is the one to balance for.
   about one in nine. Losing is the normal result, and still earns points.
 - The first two appointments are gentle, and the last one is the hardest. The usual first
   finished day is the second.
-- With every perk, nearly every day is finished and four in ten are perfect. Perks make the
+- With every perk, nearly every day is finished and nearly half are perfect. Perks make the
   end reachable. They don't make it automatic.
 
 Nobody has played it for real yet, so expect these to move.
