@@ -67,7 +67,7 @@ const ROOMS: Record<CityId, Walls> = {
   fantasy: { seconds: 1.8, dull: 0.5, bounces: [[0.017, 0.5], [0.029, 0.42], [0.043, 0.34], [0.061, 0.26]], loud: 0.85 },
 };
 
-function room(ctx: BaseAudioContext, { seconds, dull, bounces, loud }: Walls): ConvolverNode {
+function room(ctx: BaseAudioContext, { seconds, dull, bounces }: Walls): ConvolverNode {
   const size = Math.ceil(ctx.sampleRate * seconds);
   const buffer = ctx.createBuffer(2, size, ctx.sampleRate);
   for (const side of [0, 1]) {
@@ -85,14 +85,14 @@ function room(ctx: BaseAudioContext, { seconds, dull, bounces, loud }: Walls): C
   }
   const node = ctx.createConvolver();
   node.buffer = buffer;
-  const back = ctx.createGain();
-  back.gain.value = loud;
   return node;
 }
 
 /* Reading it */
 
-interface Event extends Note {
+export type Place = 'open' | 'body' | 'close';
+
+export interface Event extends Note {
   part: Part;
   /** The one it slides from. */
   from?: number;
@@ -135,6 +135,8 @@ export interface Playing {
   tick(left?: number): void;
   /** Whether it's played its last note. */
   over(): boolean;
+  /** Which bit you're hearing, and how many steps into it. */
+  where(): { place: Place; step: number };
 }
 
 const AHEAD = 0.32;
@@ -176,6 +178,12 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
   let now: Section = open.events.length > 0 ? open : body;
   let step = music.step;
   let began = start;
+  // It's written ahead of time, so what's being written isn't what's being heard.
+  let heard: { place: Place; began: number; step: number }[] = [];
+  const turned = (place: Place) => {
+    heard = [...heard.slice(-2), { place, began, step }];
+  };
+  turned(now === open ? 'open' : 'body');
   let next = 0;
   let ended = false;
 
@@ -215,9 +223,9 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
     step = Math.min(music.step * GIVE, Math.max(music.step / GIVE, room / Math.max(1, lands - skip)));
     now = close;
     began = at - skip * step;
-    next = close.events.findIndex((event) => event.at >= skip);
     ended = true;
-    cursor = next;
+    cursor = Math.max(0, close.events.findIndex((event) => event.at >= skip));
+    turned('close');
     bus.gain.cancelScheduledValues(at);
     bus.gain.setTargetAtTime(0.96, at, 0.4);
     return true;
@@ -234,7 +242,10 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
       const horizon = ctx.currentTime + AHEAD;
       // Woken up after a sleep: carry on from here, and don't play what was missed all at once.
       const due = began + (now.events[cursor]?.at ?? now.steps) * step;
-      if (due < ctx.currentTime - 0.15) began += ctx.currentTime - due + 0.05;
+      if (due < ctx.currentTime - 0.15) {
+        began += ctx.currentTime - due + 0.05;
+        turned(heard[heard.length - 1]?.place ?? 'body');
+      }
       for (;;) {
         const event = now.events[cursor];
         const at = began + (event?.at ?? now.steps) * step;
@@ -251,10 +262,15 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
           began += now.steps * step;
           now = body;
           cursor = 0;
+          turned('body');
         }
       }
     },
     over: () => ended && cursor >= close.events.length,
+    where() {
+      const it = [...heard].reverse().find(({ began: at }) => at <= ctx.currentTime) ?? (heard[0] as (typeof heard)[number]);
+      return { place: it.place, step: Math.max(0, (ctx.currentTime - it.began) / it.step) };
+    },
   };
 }
 

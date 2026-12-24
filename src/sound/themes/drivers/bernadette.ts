@@ -1,0 +1,101 @@
+import type { Theme } from '../theme.ts';
+import { again, rest } from '../write.ts';
+
+/** One note for each number, all the way to ten. */
+const ten = 'D4*2 E4*2 F#4*2 A4*2 B4*2 A4*2 F#4*2 E4*2 D4*4';
+/** And a day when it's only seven. */
+const seven = 'D4*2 E4*2 F#4*2 A4*2 B4*2 A4*2 F#4*2';
+const nearly = 'D4*2 E4*2 F#4*2 A4*2 D5*2 B4*2 A4*2 F#4*2 E4*4';
+
+export const theme: Theme = {
+  id: 'bernadette',
+  motif: ten,
+  idea: 'A calm, even phrase that’s ten beats long, because she’s counting. Something’s coming up from underneath while she does it. Mostly she gets to ten. Once she gets to seven.',
+  cities: {
+    normal: {
+      how: 'A felt piano and a cello being very sensible. A bassoon and a drum are the other thing.',
+      band: () => {
+        return {
+          step: 0.238,
+          bar: 20,
+          beat: 2,
+          open: [
+            { by: 'felt', line: ten, loud: 1.05, pan: -0.1 },
+            { by: 'cello', line: 'D3*8, A2*8, D3*4,', loud: 0.55, pan: 0.2 },
+          ],
+          body: [
+            // Ten, ten, seven, what happened then, a breath, and from the top.
+            { by: 'felt', line: `${ten} ${nearly} ${seven} ${rest(14)} ${rest(12)} ${ten} ${ten}`, loud: 0.85, pan: -0.1 },
+            { by: 'cello', line: `${rest(20)} A3*6, B3*6, C#4*4, A3*4, F#3*4, G3*4, A3*6, ${rest(26)} D3*8, G3*8, F#3*4, B3*6, G3*6, A3*4, F#3*4,`, loud: 0.6, pan: 0.2 },
+            { by: 'upright', line: `D2*8 G2*8 D2*4 B2*6 G2*6 A2*8 D2*4 G2*4 E2*6 ${rest(26)} D2*8 G2*8 D2*4 B2*6 G2*6 A2*4 D2*4`, loud: 0.6 },
+            { by: 'bassoon', line: `${rest(20)} ${rest(20)} {0.35>1.25} F2*2 F#2*2 G2*2 Ab2*2 A2*2 Bb2*2 B2*2 {1} C3' C3' . C3' F#2*2! . C3' . F#2*3! . . ${rest(12)} ${rest(12)} D2*8, ${rest(20)}`, loud: 0.8, pan: 0.3 },
+            { by: 'thump', line: `${rest(40)} {0.3>1.1} x . x . x . x . x x x x x x {1} X X . X X . . X . X . . . . ${rest(12)} ${rest(40)}`, loud: 0.8 },
+            { by: 'trombone', line: `${rest(54)} F#3' F#3' . F#3' C3*2! . F#3' . C3*3! . . ${rest(12)} ${rest(40)}`, loud: 0.7, pan: -0.3 },
+            { by: 'crash', line: `${rest(54)} X ${rest(13)} ${rest(12)} ${rest(40)}`, loud: 0.4 },
+            { by: 'clarinet', line: `${rest(80)} ${rest(20)} F#4*6, G4*8, F#4*2, E4*4,`, loud: 0.42, pan: 0.1 },
+          ],
+          close: [
+            { by: 'felt', line: 'B4*2 A4*2 F#4*2 E4*2 D4*8', loud: 1, pan: -0.1 },
+            { by: 'cello', line: 'G3*4, A3*4, F#3*8,', loud: 0.6, pan: 0.2 },
+            { by: 'upright', line: 'G2*4 A2*4 D2*8', loud: 0.7 },
+          ],
+        };
+      },
+    },
+    future: {
+      how: 'A breathing exercise from an app, with a very soft voice. The bass under it’s from something else entirely, and it’s getting closer.',
+      band: () => ({
+        step: 0.238,
+        bar: 20,
+        beat: 2,
+        open: [
+          { by: 'rhodes', line: ten, loud: 1.05, pan: -0.1 },
+          { by: 'glassy', line: 'D3+A3+E4*20', loud: 0.45 },
+          { by: 'chimes', line: `D6*2, ${rest(18)}`, loud: 0.28, pan: 0.4 },
+        ],
+        body: [
+          { by: 'rhodes', line: `${ten} ${nearly} ${seven} ${rest(26)} ${ten} ${ten}`, loud: 0.82, pan: -0.1 },
+          { by: 'glassy', line: `D3+A3+E4*20 G3+B3+F#4*12 A3+C#4+E4*8 G3+B3+D4*14 ${rest(14)} D3+A3+E4*12 D3+A3+F#4*20 G3+B3+F#4*12 D3+A3+F#4*8`, loud: 0.4 },
+          { by: 'chimes', line: `D6*2, ${rest(18)} D6*2, ${rest(18)} D6*2, ${rest(12)} ${rest(26)} D6*2, ${rest(18)} D6*2, ${rest(18)}`, loud: 0.24, pan: 0.4 },
+          { by: 'reese', line: `${rest(20)} ${rest(8)} {0.15>0.4} D1*12 {0.45>1.2} F1*2 F#1*2 G1*2 Ab1*2 A1*2 Bb1*2 B1*2 {1} C2' C2' . C2' F#1*2! . C2' . F#1*3! . . ${rest(12)} ${rest(40)}`, loud: 0.9 },
+          { by: 'sub', line: `D2*8 G1*8 D2*4 B1*6 G1*6 A1*8 ${rest(40)} D2*8 G1*8 D2*4 B1*6 G1*6 A1*4 D2*4`, loud: 0.55 },
+          { by: 'punch', line: `${rest(40)} ${rest(14)} X X . X X . . X . X . . . . ${rest(52)}`, loud: 0.8 },
+          { by: 'stab', line: `${rest(54)} F#3+C4+F4' F#3+C4+F4' . F#3+C4+F4' C3+F#3+B3*2! . F#3+C4+F4' . C3+F#3+B3*3! . . ${rest(52)}`, loud: 0.7 },
+          { by: 'hush', line: `${rest(20)} ${rest(20)} {0.4>1} ${again('x', 14)} {1} ${rest(14)} ${rest(52)}`, loud: 0.45, pan: -0.3 },
+        ],
+        close: [
+          { by: 'rhodes', line: 'B4*2 A4*2 F#4*2 E4*2 D4*8', loud: 1, pan: -0.1 },
+          { by: 'glassy', line: 'G3+B3+E4*8 D3+A3+F#4*8', loud: 0.45 },
+          { by: 'sub', line: 'G1*4 A1*4 D2*8', loud: 0.65 },
+          { by: 'chimes', line: `${rest(8)} D6*2, ${rest(6)}`, loud: 0.28, pan: 0.4 },
+        ],
+      }),
+    },
+    fantasy: {
+      how: 'Nuns at the back, breathing in the right places. Whatever’s in the crypt has got a shawm.',
+      band: () => ({
+        step: 0.25,
+        bar: 20,
+        beat: 2,
+        open: [
+          { by: 'women', line: ten, loud: 1.05 },
+          { by: 'harp', line: 'D3*8 A2*8 D3*4', loud: 0.55, pan: 0.3 },
+        ],
+        body: [
+          { by: 'women', line: `${ten} ${rest(20)} ${seven} ${rest(26)} ${ten} ${rest(20)}`, loud: 0.85 },
+          { by: 'tenor', line: `${rest(20)} ${nearly} ${rest(40)} ${rest(20)} ${ten}`, loud: 0.8, pan: -0.15 },
+          { by: 'harp', line: `D3 A3 D4 A3 F#3 A3 D4 A3 G2 D3 G3 D3 B2 D3 G3 D3 D3 A3 D4 A3 B2 F#3 B3 F#3 B2 F#3 G2 D3 G3 D3 G2 D3 A2 E3 A3 E3 C#3 E3 A3 E3 ${rest(40)} D3 A3 D4 A3 F#3 A3 D4 A3 G2 D3 G3 D3 B2 D3 G3 D3 D3 A3 D4 A3 B2 F#3 B3 F#3 B2 F#3 G2 D3 G3 D3 G2 D3 A2 E3 A3 E3 D3*4`, loud: 0.42, pan: 0.3 },
+          { by: 'viols', line: `${rest(20)} D3+F#3+B3*6, D3+G3+B3*6, C#3+E3+A3*8, D3+G3+B3*14, ${rest(14)} ${rest(12)} D3+F#3+A3*8, D3+G3+B3*8, D3+F#3+A3*4, D3+F#3+B3*6, D3+G3+B3*6, C#3+E3+A3*4, D3+F#3+A3*4,`, loud: 0.42 },
+          { by: 'shawm', line: `${rest(54)} F#4' F#4' . F#4' C4*2! . F#4' . C4*3! . . ${rest(12)} ${rest(40)}`, loud: 0.7, pan: 0.2 },
+          { by: 'crumhorn', line: `${rest(40)} {0.3>1.2} F3*2 F#3*2 G3*2 Ab3*2 A3*2 Bb3*2 B3*2 {1} C4' C4' . C4' F#3*2! . C4' . F#3*3! . . ${rest(52)}`, loud: 0.75, pan: -0.25 },
+          { by: 'war', line: `${rest(40)} {0.25>1} x . x . x . x . x x x x x x {1} X X . X X . . X . X . . . . ${rest(52)}`, loud: 0.8 },
+        ],
+        close: [
+          { by: 'women', line: 'B4*2 A4*2 F#4*2 E4*2 D4*8', loud: 1 },
+          { by: 'harp', line: 'G2 D3 G3 D3 A2 E3 A3 E3 D2+A2+D3+F#3+A3+D4*8', loud: 0.6, pan: 0.3 },
+          { by: 'viols', line: 'D3+G3+B3*4, C#3+E3+A3*4, D3+F#3+A3*8,', loud: 0.45 },
+        ],
+      }),
+    },
+  },
+};

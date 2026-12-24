@@ -1,6 +1,6 @@
 import { pitch } from '../band.ts';
-import { judder, type Kit, level, type Points, through, tone, up, volume, type Wave } from '../kit.ts';
-import { type Bump, crowd, crushed, hammered, type Held, held, type Hit, hit, plucked, RATE, reversed, type Sample, struck, wired } from './samples.ts';
+import { judder, type Kit, level, through } from '../kit.ts';
+import { type Bump, crowd, crushed, hammered, type Held, held, type Hit, hit, patched, plucked, RATE, reversed, type Sample, struck, wired } from './samples.ts';
 import { shapeOf, type SpectrumId } from './spectra.ts';
 
 /** Everybody who plays on the drivers' themes. The radio has its own band, in `band.ts`. */
@@ -144,50 +144,6 @@ function drum(what: Hit, { kinds = 3, tuned = false, wet, rig }: { kinds?: numbe
     },
   };
   return self;
-}
-
-/* Played live */
-
-interface Synth {
-  /** One wave each, and how many semitones off the note. */
-  waves: readonly (readonly [wave: Wave, off: number, loud?: number])[];
-  /** The filter: where it starts, where it gets to, where it settles, as times the note. */
-  opens: readonly [starts: number, peaks: number, settles: number];
-  /** Seconds to its peak, and from there to where it settles. */
-  sweep?: readonly [up: number, down: number];
-  /** How much it whistles. */
-  q?: number;
-  rise?: number;
-  fall?: number;
-  /** Seconds it takes to die away while it's held. 0 is not at all. */
-  dies?: number;
-  glide?: number;
-  wobble?: readonly [hz: number, semitones: number];
-  wet?: number;
-  rig?: (k: Kit) => AudioNode;
-  loud?: number;
-}
-
-function synth({ waves, opens, sweep = [0.01, 0.2], q = 1, rise = 0.004, fall = 0.05, dies = 0, glide = 0.05, wobble, wet, rig, loud: gain = 0.4 }: Synth): Instrument {
-  return {
-    wet,
-    rig,
-    play(k, t, hz, seconds, hard, from) {
-      const loud = gain * hard ** 1.1;
-      const quick = Math.min(rise, seconds * 0.5);
-      const left = dies ? loud * Math.max(0.002, 0.001 ** (seconds / dies)) : loud * 0.9;
-      const held = Math.max(quick + 0.005, seconds);
-      const ends = held + fall;
-      const bright = 0.45 + 0.55 * hard;
-      const cap = (times: number) => Math.min(15000, Math.max(60, hz * times * bright));
-      const to = through(k, t, [['lowpass', [[0, cap(opens[0])], [sweep[0], cap(opens[1])], [sweep[0] + sweep[1], cap(opens[2])], [ends + 0.3, cap(opens[2])]], q]], volume(k, t, [[quick, loud], [held, left], [ends, 0]]));
-      for (const [wave, off, share = 1] of waves) {
-        const pitchOf = (value: number) => up(value, off);
-        const bend: Points = from ? [[0, pitchOf(from)], [Math.min(glide, seconds * 0.7), pitchOf(hz)], [ends, pitchOf(hz)]] : [[0, pitchOf(hz)]];
-        tone(k, t, { wave, hz: bend, vol: [[0.001, share], [ends, share]], wobble, to });
-      }
-    },
-  };
 }
 
 /* What they play through */
@@ -345,17 +301,17 @@ export const ORCHESTRA = {
 
   /* Things with a plug on */
   // A phone can't play the bottom of it, so there's something further up to say it's there.
-  sub: synth({ waves: [['sine', 0], [[0.2, 0.5, 0.7, 0.6, 0.45, 0.3, 0.18], 0, 0.42]], opens: [5, 10, 6.5], sweep: [0.01, 0.14], fall: 0.05, rise: 0.006, loud: 0.7 }),
-  reese: synth({ waves: [['sawtooth', -0.13], ['sawtooth', 0.13], ['sine', -12, 0.6]], opens: [2, 5, 3], sweep: [0.12, 0.6], q: 1.4, fall: 0.07, loud: 0.3 }),
-  rubber: synth({ waves: [['sawtooth', 0], ['square', -12, 0.4]], opens: [1.5, 9, 2], sweep: [0.012, 0.16], q: 5, dies: 1.6, fall: 0.05, loud: 0.42, glide: 0.07 }),
-  acid: synth({ waves: [['sawtooth', 0]], opens: [2, 16, 2.4], sweep: [0.006, 0.17], q: 11, dies: 2.2, fall: 0.03, glide: 0.06, loud: 0.28, wet: 0.1 }),
-  pulse: synth({ waves: [['square', 0.04], ['square', -0.06, 0.7]], opens: [3, 8, 4], sweep: [0.01, 0.2], fall: 0.06, wobble: [5.4, 0.06], loud: 0.2, wet: 0.26 }),
-  lead: synth({ waves: [['sawtooth', 0.05], ['sawtooth', -0.05], ['square', -12, 0.3]], opens: [3, 9, 6], sweep: [0.03, 0.3], fall: 0.1, glide: 0.09, wobble: [5.2, 0.1], loud: 0.22, wet: 0.34 }),
-  sine: synth({ waves: [['sine', 0], [[0, 0, 1], 0, 0.06]], opens: [9, 9, 9], rise: 0.02, fall: 0.09, glide: 0.11, wobble: [5.1, 0.12], loud: 0.5, wet: 0.42 }),
-  blip: synth({ waves: [[[1, 0, 0.3, 0, 0.14], 0]], opens: [6, 9, 5], dies: 0.22, fall: 0.02, loud: 0.5, wet: 0.24 }),
-  seq: synth({ waves: [['sawtooth', 0], ['square', 0.07, 0.6]], opens: [1.6, 7, 1.7], sweep: [0.004, 0.11], q: 3.5, dies: 0.5, fall: 0.03, loud: 0.34, wet: 0.2 }),
-  stab: synth({ waves: [['sawtooth', -0.11], ['sawtooth', 0.11], ['square', 0, 0.4]], opens: [2.4, 11, 3], sweep: [0.006, 0.22], q: 2, dies: 0.9, fall: 0.07, loud: 0.2, wet: 0.36 }),
-  brassy: synth({ waves: [['sawtooth', -0.09], ['sawtooth', 0.09], ['sawtooth', -12, 0.3]], opens: [1.4, 6.5, 4], sweep: [0.09, 0.4], q: 1.2, rise: 0.03, fall: 0.14, loud: 0.24, wet: 0.36 }),
+  sub: sampled((hz) => patched(hz, { waves: [['sine', 0], [[0.2, 0.5, 0.7, 0.6, 0.45, 0.3, 0.18], 0, 0.42]], opens: [5, 10, 6.5], sweep: [0.01, 0.14] }), { rise: 0.006, fall: 0.05, wet: 0.02 }),
+  reese: sampled((hz) => patched(hz, { waves: [['saw', -0.13], ['saw', 0.13], ['sine', -12, 0.6]], opens: [2, 5, 3], sweep: [0.12, 0.6], q: 1.4 }), { rise: 0.004, fall: 0.07, wet: 0.06 }),
+  rubber: sampled((hz) => patched(hz, { waves: [['saw', 0], ['square', -12, 0.4]], opens: [1.5, 9, 2], sweep: [0.012, 0.16], q: 5, dies: 1.6 }), { rise: 0.003, fall: 0.05, glide: 0.07, wet: 0.06 }),
+  acid: sampled((hz) => patched(hz, { waves: [['saw', 0]], opens: [2, 16, 2.4], sweep: [0.006, 0.17], q: 11, dies: 2.2 }), { rise: 0.003, fall: 0.03, glide: 0.06, soft: 5000, wet: 0.1 }),
+  pulse: sampled((hz) => patched(hz, { waves: [['square', 0.04], ['square', -0.06, 0.7]], opens: [3, 8, 4], sweep: [0.01, 0.2], wobble: [5.4, 0.06] }), { rise: 0.004, fall: 0.06, glide: 0.05, wet: 0.26 }),
+  lead: sampled((hz) => patched(hz, { waves: [['saw', 0.05], ['saw', -0.05], ['square', -12, 0.3]], opens: [3, 9, 6], sweep: [0.03, 0.3], wobble: [5.2, 0.1] }), { rise: 0.004, fall: 0.1, glide: 0.09, wet: 0.34 }),
+  sine: sampled((hz) => patched(hz, { waves: [['sine', 0], [[0, 0.02, 1, 0, 0.12], 0, 0.09]], opens: [9, 9, 9], wobble: [5.1, 0.12] }), { rise: 0.02, fall: 0.09, glide: 0.09, wet: 0.42 }),
+  blip: sampled((hz) => patched(hz, { waves: [[[1, 0, 0.3, 0, 0.14], 0]], opens: [6, 9, 5], dies: 0.22 }), { rise: 0.002, fall: 0.02, wet: 0.24 }),
+  seq: sampled((hz) => patched(hz, { waves: [['saw', 0], ['square', 0.07, 0.6]], opens: [1.6, 7, 1.7], sweep: [0.004, 0.11], q: 3.5, dies: 0.5 }), { rise: 0.002, fall: 0.03, wet: 0.2 }),
+  stab: sampled((hz) => patched(hz, { waves: [['saw', -0.11], ['saw', 0.11], ['square', 0, 0.4]], opens: [2.4, 11, 3], sweep: [0.006, 0.22], q: 2, dies: 0.9 }), { rise: 0.003, fall: 0.07, wet: 0.36 }),
+  brassy: sampled((hz) => patched(hz, { waves: [['saw', -0.09], ['saw', 0.09], ['saw', -12, 0.3]], opens: [1.4, 6.5, 4], sweep: [0.09, 0.4], q: 1.2 }), { rise: 0.03, fall: 0.14, wet: 0.36 }),
   chimes: sampled((hz) => wired(hz, { pairs: [{ times: 1, by: 3.51, much: 2.1, dulls: 0.9, loud: 1, ring: 3.2 }, { times: 2, by: 1.4, much: 0.5, dulls: 0.3, loud: 0.2, ring: 1.4 }], lower: 0.2 }), { rings: true, wet: 0.45 }),
   crystal: sampled((hz) => wired(hz, { pairs: [{ times: 1, by: 2, much: 0.55, dulls: 0.35, loud: 1, ring: 1.6 }, { times: 4, by: 1.01, much: 0.8, dulls: 0.08, loud: 0.16, ring: 0.5 }], lower: 0.25 }), { rings: true, wet: 0.4 }),
   tines: sampled((hz) => wired(hz, { pairs: [{ times: 1, by: 2, much: 2.4, dulls: 0.1, loud: 1, ring: 0.8 }], lower: 0.35 }), { fall: 0.12, wet: 0.24 }),

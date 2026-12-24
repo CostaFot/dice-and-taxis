@@ -61,6 +61,22 @@ export function loudness(data: Float32Array): number {
   return -0.691 + 10 * Math.log10(sum / data.length + 1e-12);
 }
 
+/** On average again, but only the parts where something's playing, so a tune with holes in it isn't called quiet. */
+export function gated(data: Float32Array): number {
+  const heard = filtered(data, EARS);
+  const size = 0.4 * RATE;
+  const blocks: number[] = [];
+  for (let at = 0; at + size <= heard.length; at += size / 4) {
+    let sum = 0;
+    for (let i = at; i < at + size; i++) sum += (heard[i] as number) ** 2;
+    blocks.push(sum / size);
+  }
+  const mean = (some: readonly number[]) => some.reduce((sum, value) => sum + value, 0) / Math.max(1, some.length);
+  const audible = blocks.filter((value) => -0.691 + 10 * Math.log10(value + 1e-12) > -70);
+  const most = mean(audible) / 10;
+  return -0.691 + 10 * Math.log10(mean(audible.filter((value) => value > most)) + 1e-12);
+}
+
 /** The loudest 0.4 seconds. Shorter sounds count as quieter, which is how they're heard. */
 export function loudest(data: Float32Array): number {
   const heard = filtered(data, EARS);

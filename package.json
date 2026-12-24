@@ -12,7 +12,10 @@
     "test": "vitest run",
     "simulate": "node scripts/simulate.ts",
     "screens": "node scripts/screens.ts",
-    "sounds": "node scripts/sounds.ts"
+    "sounds": "node scripts/sounds.ts",
+    "themes": "node scripts/themes.ts",
+    "instruments": "node scripts/instruments.ts",
+    "listen": "node scripts/listening.ts"
   },
   "engines": {
     "node": ">=22.18"

@@ -2,7 +2,7 @@ import { pitch } from '../src/sound/band.ts';
 import type { Kit } from '../src/sound/kit.ts';
 import { type InstrumentId, ORCHESTRA } from '../src/sound/themes/orchestra.ts';
 import { type Arrangement, type CityId, perform, wants } from '../src/sound/themes/theme.ts';
-import { filtered, loudest, loudness, SPEAKER, toWav } from './render.ts';
+import { filtered, gated, loudest, loudness, SPEAKER, toWav } from './render.ts';
 
 /** Runs in the page, for `npm run themes`: plays the drivers' themes into files, and measures them. */
 const RATE = 48000;
@@ -48,7 +48,7 @@ export async function tryOut(id: InstrumentId, notes: readonly string[], seconds
 export const instruments = (): { id: InstrumentId; drum: boolean }[] => (Object.keys(ORCHESTRA) as InstrumentId[]).map((id) => ({ id, drum: 'drum' in ORCHESTRA[id] }));
 
 export interface Heard {
-  /** All of it, and the loudest 0.4 seconds, in LUFS. The same out of a phone. */
+  /** All of it that isn't silence, and the loudest 0.4 seconds, in LUFS. The same out of a phone. */
   whole: number;
   loudest: number;
   phone: number;
@@ -83,9 +83,9 @@ export async function ride(music: Arrangement, city: CityId, seconds: number, sa
   const data = mono(buffer);
   const shape = Array.from({ length: Math.floor(total) }, (_, i) => loudness(data.subarray(i * RATE, (i + 1) * RATE)));
   return {
-    whole: loudness(data.subarray(0, Math.floor(seconds * RATE))),
+    whole: gated(data.subarray(0, Math.floor(seconds * RATE))),
     loudest: loudest(data),
-    phone: loudness(filtered(data, SPEAKER).subarray(0, Math.floor(seconds * RATE))),
+    phone: gated(filtered(data, SPEAKER).subarray(0, Math.floor(seconds * RATE))),
     peak: data.reduce((most, value) => Math.max(most, Math.abs(value)), 0),
     shape,
     ready,

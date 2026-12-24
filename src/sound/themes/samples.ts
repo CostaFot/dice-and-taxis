@@ -465,6 +465,82 @@ export function held(hz: number, { shape, wobble = [5, 0, 0], scoop = [0, 0.05],
   return { data: [out], loop: [2 * lap, out.length / RATE] };
 }
 
+/* Things with a plug on */
+
+export interface Patch {
+  /** One wave each: what kind, how many semitones off the note, and how loud. A list is its harmonics. */
+  waves: readonly (readonly [wave: 'saw' | 'square' | 'sine' | readonly number[], off: number, loud?: number])[];
+  /** The filter: where it starts, where it gets to and where it settles, as times the note. */
+  opens: readonly [starts: number, peaks: number, settles: number];
+  /** Seconds to its peak, and from there to where it settles. */
+  sweep?: readonly [up: number, down: number];
+  /** How much it whistles, in dB. */
+  q?: number;
+  /** Seconds it takes to die away. 0 is not at all. */
+  dies?: number;
+  wobble?: readonly [hz: number, semitones: number];
+}
+
+/** Smooths the corner of a wave, which would whistle otherwise. */
+const corner = (at: number, step: number): number => {
+  if (at < step) {
+    const x = at / step;
+    return x + x - x * x - 1;
+  }
+  if (at > 1 - step) {
+    const x = (at - 1) / step;
+    return x * x + x + x + 1;
+  }
+  return 0;
+};
+
+export function patched(hz: number, { waves, opens, sweep = [0.01, 0.2], q = 1, dies = 0, wobble = [5, 0] }: Patch): Sample {
+  // Once the filter's settled it goes round, and everything in it has to fit into one lap exactly.
+  const lap = 1.6;
+  const from = sweep[0] + sweep[1] * 1.6 + 0.08;
+  const fit = (value: number) => Math.max(1, Math.round(value * lap)) / lap;
+  const out = make(dies ? Math.min(2.4, dies * 1.1 + 0.1) : from + lap);
+  const sway = fit(wobble[0]);
+  for (const [wave, off, loud = 1] of waves) {
+    const pitch = fit(hz * 2 ** (off / 12));
+    let at = 0.13;
+    for (let i = 0; i < out.length; i++) {
+      const step = (pitch * (1 + wobble[1] * 0.0578 * Math.sin((2 * Math.PI * sway * i) / RATE))) / RATE;
+      let value = 0;
+      if (wave === 'sine') value = Math.sin(2 * Math.PI * at);
+      else if (wave === 'saw') value = (2 * at - 1 - corner(at, step)) * 0.8;
+      else if (wave === 'square') value = ((at < 0.5 ? 1 : -1) + corner(at, step) - corner((at + 0.5) % 1, step)) * 0.7;
+      else wave.forEach((share, n) => (value += share && pitch * (n + 1) < 15000 ? share * Math.sin(2 * Math.PI * at * (n + 1)) : 0));
+      out[i] = (out[i] as number) + value * loud;
+      at += step;
+      if (at >= 1) at -= 1;
+    }
+  }
+  const damp = 1 / 10 ** (q / 20);
+  let low = 0;
+  let band = 0;
+  let g = 0;
+  for (let i = 0; i < out.length; i++) {
+    if (i % 16 === 0) {
+      const t = i / RATE;
+      const [a, b, c] = opens;
+      const times = t < sweep[0] ? a * (b / a) ** (t / sweep[0]) : b * (c / b) ** Math.min(1, (t - sweep[0]) / sweep[1]);
+      g = Math.tan((Math.PI * Math.min(14500, Math.max(60, hz * times))) / RATE);
+    }
+    const x = out[i] as number;
+    const mid = (g * (x - low) + band) / (1 + g * (g + damp));
+    const next = low + g * mid;
+    band = 2 * mid - band;
+    low = 2 * next - low;
+    out[i] = next;
+  }
+  if (dies) for (let i = 0; i < out.length; i++) out[i] = (out[i] as number) * 0.001 ** (i / RATE / dies);
+  even([out]);
+  if (!dies) return { data: [out], loop: [from, from + lap] };
+  tidy(out);
+  return { data: [out] };
+}
+
 /* Hits */
 
 export interface Hit {
