@@ -34,7 +34,7 @@ describe('perks with titles', () => {
     for (const { id, ranks, titles = [] } of titled) {
       expect(titles, id).toHaveLength(ranks);
       expect(new Set(titles.map(({ name }) => name)).size, id).toBe(ranks);
-      const worth = titles.map(({ mods, when, tips, early }) => (mods?.crime ?? 0) + (when?.event ?? 0) + (tips?.bad ?? 0) + (early ? early.pays / early.every : 0));
+      const worth = titles.map(({ mods, when, tips, early }) => (mods?.crime ?? 0) + (when?.event ?? 0) + (when?.chased ?? 0) + (tips?.bad ?? 0) + (early ? early.pays / early.every : 0));
       expect(worth, id).toEqual([...worth].sort((a, b) => a - b));
       expect(new Set(worth).size, id).toBe(ranks);
     }
@@ -42,7 +42,7 @@ describe('perks with titles', () => {
 
   it('say what they really do', () => {
     for (const { blurb, mods, when, tips, early } of titled.flatMap(({ titles = [] }) => titles)) {
-      const added = mods?.crime ?? when?.event;
+      const added = mods?.crime ?? when?.event ?? when?.chased;
       if (added) expect(blurb).toMatch(new RegExp(`^Adds ${added} to rolls `));
       if (tips?.bad) expect(blurb).toMatch(new RegExp(`^ƒ${tips.bad} every time it goes badly`));
       if (early) expect(blurb).toMatch(new RegExp(`^ƒ${early.pays} for every ${early.every} minutes`));

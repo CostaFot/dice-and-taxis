@@ -1,6 +1,7 @@
 import type { About, Press, Title } from '../../game/edition.ts';
 import { FUTURE_CAST, FUTURE_EXCUSES } from './cast/future.ts';
 import { FUTURE_LOCAL } from './local/future.ts';
+import { FUTURE_INSPECTIONS } from './inspector.ts';
 
 /** Vera has never seen a failure. She’s seen a great many exciting transitions. */
 const OPTIMISED_TIMES: Title = {
@@ -456,4 +457,4 @@ const ABOUT: About = {
   },
 };
 
-export const FUTURE: Press = { city: 'Future City', titles: [OPTIMISED_TIMES, NULL_SIGNAL], covers: { ...FUTURE_EXCUSES, ...FUTURE_LOCAL }, about: { ...ABOUT, ...FUTURE_CAST } };
+export const FUTURE: Press = { city: 'Future City', titles: [OPTIMISED_TIMES, NULL_SIGNAL], covers: { ...FUTURE_EXCUSES, ...FUTURE_LOCAL, ...FUTURE_INSPECTIONS }, about: { ...ABOUT, ...FUTURE_CAST } };

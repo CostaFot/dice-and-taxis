@@ -242,7 +242,7 @@ const Dragon = () => (
       <Form x={72} y={161} s={0.9} turn={24} />
     </g>
     <Ink width={2.4}>
-      <path d="M98 150h40v18H98z" fill="#FFF" />
+      <path d="M90 150h56v18H90z" fill="#FFF" />
     </Ink>
     <Words x={118} y={159.5} size={13} lines={['DR 460 N']} />
     <Badge x={117} y={134} s={0.8} />

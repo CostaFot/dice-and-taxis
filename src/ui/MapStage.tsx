@@ -1,9 +1,11 @@
 import { type MouseEvent, type ReactNode, useRef } from 'react';
 import { CarMarker, CityMap, type Place, Route, type Spot, tagSize, type View, viewOf, YouMarker } from '../art/CityMap.tsx';
+import { FromAbove } from '../art/inspector.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { routeToYou } from '../game/booking.ts';
-import { alongRoute, cityOf, nodeAt } from '../game/city.ts';
+import { behindBy } from '../game/chase.ts';
+import { alongRoute, cityOf, nodeAt, routeLength } from '../game/city.ts';
 import { troubleOf } from '../game/trouble.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { lightFor } from './format.ts';
@@ -55,6 +57,8 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   const route = ride?.route ?? (journey.ways[journey.way] ?? journey.ways[0])?.route ?? [];
   const riding = (phase === 'ride' || phase === 'encounter') && ride !== null;
   const car = riding ? alongRoute(ride.route, ride.done) : null;
+  const gap = riding ? behindBy(run, ride) : null;
+  const him = riding && gap !== null ? alongRoute(ride.route, ride.done - gap / routeLength(ride.route)) : null;
 
   let target: View;
   if (car) {
@@ -151,6 +155,11 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
             );
           })}
         {pickup && ride && <CarMarker city={city} {...pickup} k={k * 1.25} color={driver(ride.driver).car} />}
+        {him && (
+          <g className="inspector-marker" style={{ transform: `translate(${him.x}px, ${him.y}px) rotate(${him.angle}deg) scale(${k * 1.5})` }}>
+            <FromAbove city={city} />
+          </g>
+        )}
         {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} />}
       </CityMap>
       {children}

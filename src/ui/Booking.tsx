@@ -14,6 +14,7 @@ import { Countdown } from './Countdown.tsx';
 import { Opens } from './Dossier.tsx';
 import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
+import { Pursuit } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Chance, Change, Conditions, Ring, Sheet, Tip, Toast, TopBar, TraitLine, Traits } from './parts.tsx';
 import { DebtBadges } from './Power.tsx';
@@ -313,6 +314,7 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
         <Conditions run={run}>
           <DebtBadges run={run} />
         </Conditions>
+        <Pursuit run={run} id={selected?.driver} />
         <Toast notice={run.notice} />
       </MapStage>
       <Sheet name="booking">

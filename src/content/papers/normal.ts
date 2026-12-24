@@ -1,5 +1,6 @@
 import type { Covers, Press, Title } from '../../game/edition.ts';
 import { NORMAL_CAST } from './cast/normal.ts';
+import { NORMAL_INSPECTIONS } from './inspector.ts';
 
 /** Rex is always shouting, mostly about taxis. He’s never once been wrong, he says. */
 const RED_LIGHT: Title = {
@@ -1982,4 +1983,4 @@ const COVERS: Covers = {
   ],
 };
 
-export const NORMAL: Press = { city: 'Normal City', titles: [RED_LIGHT, GILDED_GAZETTE], covers: { ...COVERS, ...NORMAL_CAST }, about: {} };
+export const NORMAL: Press = { city: 'Normal City', titles: [RED_LIGHT, GILDED_GAZETTE], covers: { ...COVERS, ...NORMAL_CAST, ...NORMAL_INSPECTIONS }, about: {} };

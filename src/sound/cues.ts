@@ -1,6 +1,7 @@
 import { driver } from '../content/drivers.ts';
 import { MOVES } from '../content/powers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
+import { isChased } from '../game/chase.ts';
 import { slipIn } from '../game/familiar.ts';
 import { stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
@@ -213,13 +214,18 @@ function drivingCues(was: Run, run: Run): Cue[] {
     const near = ride.pickup.left <= NEARLY_HERE && was.ride.pickup.left > NEARLY_HERE;
     if (near) return [{ horn: ride.driver }];
   }
+  // He's stopped for something else.
+  if (run.chase?.ended === 'away' && !was.chase?.ended) return [{ play: 'deskBell' }, { then: 0, play: 'polite' }];
   const asked = askedCues(was, run);
   return asked.length > 0 ? asked : tickCues(was, run, CLOCK.driving);
 }
 
 /* How the day's going */
 
-const newsFor = (run: Run): Cue[] => run.conditions.filter(({ since }) => since === run.index).map(({ id }) => ({ then: 0.1, news: id }));
+const newsFor = (run: Run): Cue[] => [
+  ...run.conditions.filter(({ since }) => since === run.index).map(({ id }): Cue => ({ then: 0.1, news: id })),
+  ...(isChased(run) ? [{ then: 0.1, play: 'pursued' } satisfies Cue] : []),
+];
 
 /** What they say on the way out, for the ones who say anything. */
 function farewellCues(result: JourneyResult): Cue[] {
@@ -325,7 +331,7 @@ export function cuesFor(before: State, after: State): Cue[] {
     case 'ride':
       if (!run.ride) return [];
       if (was.phase === 'encounter') return [...moneyCues(was, run), ...minuteCues(was, run), ...turnCues(was, run), { then: -0.2, who: run.ride.driver, says: run.ride.says }];
-      return [{ play: 'cardoor' }, { at: 0, buzz: 40 }, { then: 0.05, play: 'engineStart' }, { then: -0.4, who: run.ride.driver, says: run.ride.says }];
+      return [{ play: 'cardoor' }, { at: 0, buzz: 40 }, { then: 0.05, play: 'engineStart' }, ...(isChased(run) ? [{ then: -0.3, play: 'pursued' } satisfies Cue] : []), { then: -0.4, who: run.ride.driver, says: run.ride.says }];
     case 'encounter':
       return run.encounter ? encounterCues(was, run, run.encounter) : [];
     case 'results':

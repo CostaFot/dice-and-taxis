@@ -15,6 +15,7 @@ import { CityStage } from './CityStage.tsx';
 import { LevelCard } from './DayOver.tsx';
 import { Opens } from './Dossier.tsx';
 import { count, money, time } from './format.ts';
+import { Villains } from './Inspector.tsx';
 import { Corner, Sheet } from './parts.tsx';
 import { Photo } from './Photo.tsx';
 import { game, useStore } from './store.ts';
@@ -186,6 +187,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
           {on === null && (run || owed === 0) && <Quietly onClick={go(run ? game.resume : start, false)} />}
           {(save.you || save.days > 0) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} />}
           <People save={save} />
+          <Villains save={save} />
           <Perks save={save} />
           <StartOver save={save} />
         </div>

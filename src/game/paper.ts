@@ -89,9 +89,12 @@ export const isStrange = (id: ConditionId): boolean => ['rare', 'legendary'].inc
 
 export function kindOf({ encounter }: Highlight): Kind {
   if (!encounter) return 'ordinary';
-  const { band, because } = encounter;
+  const { id, band, because } = encounter;
+  const { chases, needs } = encounterById(id);
+  // He's always news, and even more so if he doesn't catch anybody.
+  if (chases) return 'strange';
   // Unless you kept out of it.
-  if ((band || because) && encounterById(encounter.id).needs?.some(isStrange)) return 'strange';
+  if ((band || because) && needs?.some(isStrange)) return 'strange';
   const trait = because && TRAITS[because];
   // Feeling awful about it, or parking somewhere stupid, only changed the bill. Keeping it from getting worse isn't news either.
   if (trait && !trait.guilt && !trait.fines && !trait.softens) return 'trait';
