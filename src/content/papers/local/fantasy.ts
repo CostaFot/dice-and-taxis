@@ -974,6 +974,16 @@ export const FANTASY_LOCAL: Covers = {
     ['The annual inspection of brooms begins', 'All are to dismount, brooms included. It was first held in 1266, after the Bishop.'],
   ],
 
+  /* What the witch and the knight can do about it */
+  'Taxi mended, smells of turnips': [
+    ['Witch mends taxi with string and nettles', 'There was a third thing, which she would not name. It smells of turnips, so nobody will ever know what it was.'],
+    ['A carriage is repaired by witchcraft', 'String and nettles were used, and it smells of turnips. The palace coach was mended in this way in 1577, and smells of them still.'],
+  ],
+  'Shield “very brave”, says knight': [
+    ['Shield praised for standing in the way', 'The knight told it that it had been very brave. It said nothing, as the brave ones do not like to talk about it.'],
+    ['A shield is commended for its bravery', 'The knight told it so himself, after it took the blow. One was knighted in 1419, and would not be carried by anybody after that.'],
+  ],
+
   /* Drivers who didn’t come */
   'Witch called out to urgent hedge': [
     ['Witch does not come, as a hedge needed her', 'Hedges are slow, so an urgent one must have been urgent for years. The passenger was not urgent, so they waited.'],
