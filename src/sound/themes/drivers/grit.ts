@@ -188,6 +188,18 @@ export const theme: Theme = {
           ],
         };
       },
+      rage: {
+        // It's over the wall.
+        dark: [
+          { by: 'box', line: LEANS, loud: 0.75 },
+          { by: 'timpani', line: 'C3 . . . . . C3 . . . . .', loud: 0.5 },
+          { by: 'clock', line: HAT, loud: 0.95, pan: 0.3 },
+        ],
+        amber: [
+          { by: 'drip', line: ROLLS, loud: 0.85, pan: -0.1 },
+          { by: 'crash', line: OPEN, loud: 1, pan: 0.3 },
+        ],
+      },
     },
   },
 };
