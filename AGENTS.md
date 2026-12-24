@@ -37,7 +37,7 @@ has the commands. Follow-ups become issues there before the session ends.
 For looking at rare things while developing:
 
 - `/?stage=future` starts days in that city without asking, `/?city=aliens,rain` with those conditions,
-  and `/?seed=7` repeats a day. `/?chase=1` sends the inspector after the first journey, and `&again` is for
+  and `/?seed=7` repeats a day. `/?chase=1` has the inspector on the first journey, and `&again` is for
   somebody he's met. They apply when a day starts, so finish or forget the current one first.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
