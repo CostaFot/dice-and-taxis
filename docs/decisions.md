@@ -465,6 +465,7 @@ way. Four more do.
 
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
+Anybody who'd have a word to say to them has one. Don Vito's got one in all five, because he knows them.
 
 ## How hard it is
 
