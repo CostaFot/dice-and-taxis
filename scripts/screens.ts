@@ -1,15 +1,21 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
+import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { PRESSES } from '../src/content/papers/index.ts';
+import { edition } from '../src/game/edition.ts';
+import { nameIn, plain } from '../src/game/gossip.ts';
 import { frontPage } from '../src/game/paper.ts';
-import { type History, historyWith, loadoutFor, newSave, type Save } from '../src/game/progress.ts';
+import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
+import { remark } from '../src/game/ride.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
-import type { Driver, DriverId, Run } from '../src/game/types.ts';
+import type { CityId, ConditionId, Driver, DriverId, Gossip, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { fork, meet, riding } from '../test/helpers.ts';
@@ -17,10 +23,10 @@ import { fork, meet, riding } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, the biggest sums, every choice, every driver and their dossier, the photo and the front page on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, everything that can be going on, the biggest sums, every choice, every driver, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
- * Set PORT if something else is using 5199.
+ * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
  */
 const DAYS = Number(process.argv[2] ?? 3);
 const PORT = Number(process.env.PORT ?? 5199);
@@ -34,6 +40,11 @@ const PHONES = [
   [390, 844],
   [430, 932],
 ] as const;
+/** Enough of them for anything that takes a while. */
+const THREE = [PHONES[0], PHONES[2], PHONES[3]];
+
+/** Something in each city that you can go through or round. */
+const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons' };
 
 /** Runs in the page. */
 function look(): string[] {
@@ -41,7 +52,7 @@ function look(): string[] {
   const phone = (document.querySelector('.phone') as HTMLElement).getBoundingClientRect();
   const say = (what: string, element: Element) => found.push(`${what}: ${element.textContent.trim().slice(0, 50)}`);
   for (const element of document.querySelectorAll<HTMLElement>('.phone :is(button, h1, p, li, dd, span)')) {
-    if (element.getClientRects().length === 0 || element.closest('svg, [popover]')) continue;
+    if (element.getClientRects().length === 0 || element.closest('svg, [popover], .unseen')) continue;
     const box = element.getBoundingClientRect();
     const scrolls = element.closest('.scroll, .rows') !== null;
     // Drivers slide in from the side, so they're allowed to be off it.
@@ -57,6 +68,18 @@ function look(): string[] {
   const paper = document.querySelector('.paper');
   if (paper && paper.scrollHeight > paper.clientHeight + 1) say('off the paper', paper);
   if (paper && (paper.querySelector('.press') as HTMLElement).offsetHeight < 110) say('no room for the photo', paper);
+  // When there are two papers they hide it as well, and one of them has a very long name.
+  for (const rival of document.querySelectorAll<HTMLElement>('.rival')) {
+    if (rival.scrollHeight > rival.clientHeight + 1) say('off its paper', rival);
+    const headline = rival.querySelector('h2, h3') as HTMLElement;
+    if (headline.scrollWidth > headline.clientWidth + 1) say('headline off the side', rival);
+    const box = rival.getBoundingClientRect();
+    if ([...rival.querySelectorAll('.rival-name > *')].some((part) => part.getBoundingClientRect().right > box.right || part.getBoundingClientRect().left < box.left)) say('name off its paper', rival);
+    const by = rival.querySelector<HTMLElement>('.rival-by');
+    if (by && (by.scrollHeight > by.clientHeight + 4 || by.scrollWidth > by.clientWidth + 1)) say('no room for whoever wrote it', rival);
+  }
+  const papers = document.querySelector('.edition');
+  if (papers && getComputedStyle(papers).visibility === 'hidden') say('never came out', papers);
   // Whatever they're saying goes under the button, however much of it there is.
   const shut = document.querySelector('.dossier-shut span');
   const bubble = document.querySelector('.dossier .speech');
@@ -88,30 +111,42 @@ async function start(page: Page, save: Save, run?: Run): Promise<void> {
   await page.go(HOME);
 }
 
-async function open(page: Page, run: Run, days = 1): Promise<void> {
-  await start(page, { ...newSave(), days }, run);
+/** The same, for somebody who's had this many days already. */
+async function open(page: Page, run: Run, days = 1, rest: Partial<Save> = {}): Promise<void> {
+  await start(page, { ...newSave(), days, ...rest }, run);
   await page.ask(`document.querySelector('.where-to').click()`);
   await sleep(80);
 }
+
+/** Something that helps or hurts this driver, for the little number after their trait. */
+const affects = ({ traits, hidden, city = 'normal' }: Driver): ConditionId[] =>
+  CONDITION_LIST.filter((item) => item.city === city && [...traits, hidden].some((id) => item.traitMods?.[id])).map(({ id }) => id).slice(0, 1);
 
 const SHEET_TOP = `document.querySelector('.sheet').getBoundingClientRect().top`;
 
 /** Everybody takes a turn at the top of the list, as a stranger, as a friend and saying no. */
 async function cast(page: Page): Promise<void> {
   for (const slots of [3, 4]) {
-    const day = startRun({ seed: 1, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
-    perform(day, { type: 'start' });
-    for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
+    const days = new Map([...new Set(DRIVERS.map(({ city }) => city ?? 'normal'))].map((city) => {
+      const day = startRun({ seed: 1, city, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
+      perform(day, { type: 'start' });
+      for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
+      return [city, day] as const;
+    }));
     for (const [width, height] of PHONES) {
       await page.size(width, height);
       // Where everything is before anybody's been tapped, which is where it has to stay.
-      await open(page, day);
-      const still = await page.ask<number>(SHEET_TOP);
+      const still = new Map<CityId, number>();
+      for (const [city, day] of days) {
+        await open(page, day);
+        still.set(city, await page.ask<number>(SHEET_TOP));
+      }
       for (const d of DRIVERS) {
-        const others = DRIVERS.filter((other) => other !== d).map((other) => other.id);
+        const others = DRIVERS.filter((other) => other !== d && !other.city).map((other) => other.id);
         for (const says of [null, 'known', ...d.reject]) {
-          const run = structuredClone(day);
+          const run = structuredClone(days.get(d.city ?? 'normal') as Run);
           run.known = says === 'known' ? DRIVERS.map((each) => each.id) : [];
+          for (const way of run.journey.ways) way.meets = affects(d);
           run.market.wave = 99;
           run.market.slots.forEach((offer, i) => {
             if (offer) Object.assign(offer, { driver: i === 0 ? d.id : (others[i] as DriverId), left: 60, stay: 60 });
@@ -121,7 +156,7 @@ async function cast(page: Page): Promise<void> {
           if (first) perform(run, { type: 'select', key: first.key });
           await open(page, run);
           await check(page, `${width}×${height}, ${slots} drivers`);
-          if (Math.abs((await page.ask<number>(SHEET_TOP)) - still) > 0.5) report(`moves when you tap: ${d.name}`, `${width}×${height}, ${slots} drivers`);
+          if (Math.abs((await page.ask<number>(SHEET_TOP)) - (still.get(run.city ?? 'normal') ?? 0)) > 0.5) report(`moves when you tap: ${d.name}`, `${width}×${height}, ${slots} drivers`);
         }
       }
     }
@@ -229,6 +264,22 @@ async function nerves(page: Page): Promise<void> {
   }
 }
 
+/** Everything the city can do, with some weather on top, before you set off and once you're looking for a cab. */
+async function goingOn(page: Page): Promise<void> {
+  for (const [width, height] of THREE) {
+    await page.size(width, height);
+    for (const { id, city, group } of CONDITION_LIST) {
+      const weather = CONDITION_LIST.find((other) => other.city === city && other.group === 'weather' && group !== 'weather');
+      const run = startRun({ seed: 1, city, loadout: loadoutFor(newSave()), conditions: [id, ...(weather && group !== 'strange' ? [weather.id] : [])] });
+      await open(page, run);
+      await check(page, `${width}×${height}, ${id}`);
+      perform(run, { type: 'start' });
+      await open(page, run);
+      await check(page, `${width}×${height}, ${id}, booking`);
+    }
+  }
+}
+
 /**
  * Everything there is to choose between. All of an encounter has to be there without scrolling, or the player
  * would be choosing without having read it.
@@ -237,15 +288,15 @@ async function choices(page: Page): Promise<void> {
   const scrolls = `(() => { const words = document.querySelector('.sheet .scroll'); return words.scrollHeight > words.clientHeight + 1; })()`;
   for (const [width, height] of PHONES) {
     await page.size(width, height);
-    for (const { id, tags, needs, not, onlyTrait, choices } of ENCOUNTERS) {
+    for (const item of ENCOUNTERS) {
+      const { id, needs, not, onlyTrait, choices } = item;
       if (!choices) continue;
       const cast = DRIVERS.filter((d) => !not?.includes(d.id) && (!onlyTrait || [...d.traits, d.hidden].includes(onlyTrait)));
-      const says = (d: Driver) => tags.map((tag) => d.says[tag]).find(Boolean) ?? d.says.default;
-      const chatty = cast.reduce((a, b) => (says(b).length > says(a).length ? b : a));
+      const chatty = cast.reduce((a, b) => (remark(b, item).length > remark(a, item).length ? b : a));
       const run = riding(chatty.id);
       run.money = 995;
       meet(run, id, needs?.slice());
-      if (run.encounter) run.encounter.says = says(chatty);
+      if (run.encounter) run.encounter.says = remark(chatty, item);
       // Anything that can happen on an ordinary day could be the first ever, and that comes with a tip.
       run.seen = [id];
       await open(page, run, needs ? 1 : 0);
@@ -264,14 +315,24 @@ async function choices(page: Page): Promise<void> {
     }
   }
 
-  const crossroads = fork();
   const words = ({ title, blurb }: (typeof APPOINTMENTS)[number]) => title.length + blurb.length;
-  crossroads.journey.appointment = APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id;
+  const crossroads = CONDITION_LIST.filter(({ ways }) => ways).map(({ id, city }) => {
+    const run = fork(1, CROSSROADS[city]);
+    // Some of them hardly ever ask on the first journey of a day, so they all borrow a crossroads that does.
+    run.conditions = run.conditions.map((item) => ({ ...item, id }));
+    Object.assign(run.journey, { event: id, appointment: APPOINTMENTS.reduce((a, b) => (words(b) > words(a) ? b : a)).id });
+    for (const way of run.journey.ways) way.meets = way.meets.map(() => id);
+    return { id, run };
+  });
   for (const [width, height] of PHONES) {
     await page.size(width, height);
-    for (const index of [1, 4]) {
-      await open(page, { ...crossroads, index });
-      await check(page, `${width}×${height}, which way`);
+    for (const { id, run } of crossroads) {
+      for (const index of [1, 4]) {
+        await open(page, { ...run, index });
+        const where = `${width}×${height}, which way with ${id}`;
+        await check(page, where);
+        if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
+      }
     }
   }
 }
@@ -296,28 +357,105 @@ async function photo(page: Page): Promise<void> {
   }
 }
 
-/** The wordiest front pages in a few hundred days, because they leave the least room for the photo. */
+/** Somebody who's seen it all, so that most days are ordinary. */
+const VETERAN: Partial<Save> = { best: 1e9, editions: { normal: 1, future: 1, fantasy: 1 } };
+
+/** From the last receipt to whatever's printed about the day, which has to be this. */
+async function printed(page: Page, run: Run, save: Partial<Save>, paper: string): Promise<void> {
+  await open(page, { ...run, phase: 'results', ending: null }, 1, save);
+  await press(page, '.actions .button');
+  if (!(await landed(page, paper))) throw new Error(`No ${paper}, seed ${run.seed}`);
+}
+
+/** Whether this got printed, once there's been time for it to come in from wherever it comes in from. */
+async function landed(page: Page, paper: string): Promise<boolean> {
+  const there = () => page.ask<boolean>(`document.querySelector('${paper}') !== null`);
+  for (let tries = 0; tries < 100 && !(await there()); tries++) await sleep(30);
+  await sleep(80);
+  await settle(page);
+  return there();
+}
+
+/** Gets everything to where it's going, except whatever goes round for ever. */
+const settle = (page: Page) => page.ask(`document.getAnimations().forEach((each) => each.effect.getTiming().iterations !== Infinity && each.finish())`);
+
+/** A few hundred days that the bots have been through. */
+const played = Array.from({ length: 400 }, (_, seed) => {
+  const run = startRun({ seed, loadout: loadoutFor(newSave()) });
+  playedBy(run, STYLES[seed % STYLES.length] as Style);
+  return run;
+});
+
+/** The wordiest front pages of the lot, because they leave the least room for the photo. */
 async function papers(page: Page): Promise<void> {
-  const days = Array.from({ length: 400 }, (_, seed) => {
-    const run = startRun({ seed, loadout: loadoutFor(newSave()) });
-    playedBy(run, STYLES[seed % STYLES.length] as Style);
-    const { lead, stories } = frontPage(run);
-    return { run, words: [lead.news, lead.says, ...stories.slice(0, 6).map(({ news }) => news)].join('').length };
-  });
+  const save = { ...newSave(), ...VETERAN };
+  const days = played
+    .filter((run) => milestoneOf(run, save) === null)
+    .map((run) => {
+      const { lead, stories } = frontPage(run);
+      return { run, words: [lead.news, lead.says, ...stories.slice(0, 6).map(({ news }) => news)].join('').length };
+    });
   days.sort((a, b) => b.words - a.words);
   for (const [width, height] of PHONES) {
     await page.size(width, height);
     for (const { run } of days.slice(0, 12)) {
-      // Back to the last receipt, and out of it the usual way.
-      await open(page, { ...run, phase: 'results', ending: null });
-      await press(page, '.actions .button');
-      await sleep(80);
-      // It's still going round.
-      await page.ask(`document.getAnimations().forEach((each) => each.effect.getTiming().iterations !== Infinity && each.finish())`);
-      if (!(await page.ask<boolean>(`document.querySelector('.paper') !== null`))) throw new Error(`No paper, seed ${run.seed}`);
+      await printed(page, run, VETERAN, '.paper');
       await check(page, `${width}×${height}, the front page of day ${run.seed}`);
     }
   }
+}
+
+/** Everything they say about each other, in the bubble on a real ride. If one's too long, the map jumps when it's said. */
+async function gossip(page: Page): Promise<void> {
+  const [first] = GOSSIP as readonly [Gossip];
+  const run = riding(first.speaker);
+  Object.assign(run.ride as Ride, { says: plain(first), gossip: first.id });
+  const lines = GOSSIP.map(({ segments }) => segments.map((each) => (each.type === 'text' ? each.text : `<b class="mention">${nameIn(each)}</b>`)).join(''));
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    await open(page, run);
+    const tooLong = await page.ask<string[]>(`document.fonts.ready.then(() => {
+      const bubble = document.querySelector('.driving .speech:has(.mention)');
+      return ${JSON.stringify(lines)}.filter((line) => {
+        bubble.firstChild.innerHTML = line;
+        return bubble.offsetHeight > parseFloat(getComputedStyle(bubble).minHeight) || bubble.scrollWidth > bubble.clientWidth;
+      });
+    })`);
+    for (const line of tooLong) report(`too long for the bubble: ${line.replace(/<[^>]*>/g, '')}`, `${width}×${height}`);
+  }
+}
+
+/**
+ * Both papers in every city, on the days when one of them had the most to say. They set themselves again when
+ * the phone changes. They do it by measuring, which goes wrong if anything's still on its way from one size to
+ * another, so every other day is for somebody who's asked for less movement.
+ */
+async function editions(page: Page): Promise<void> {
+  for (const city of Object.keys(PRESSES) as CityId[]) {
+    const press = await PRESSES[city]();
+    const save = { editions: {}, days: 1 };
+    const days = played.map((day) => {
+      const run = { ...day, city };
+      const { leads, extra } = edition(run, { ...newSave(), ...save }, press);
+      return { run, words: leads.map(({ headline, story }) => headline.length * 2 + story.length), small: extra.headline.length + extra.story.length };
+    });
+    const most = (by: (day: (typeof days)[number]) => number) => [...days].sort((a, b) => by(b) - by(a)).slice(0, 4);
+    const longest = new Set([...most(({ words }) => words[0] ?? 0), ...most(({ words }) => words[1] ?? 0), ...most(({ small }) => small)]);
+    for (const [i, { run }] of [...longest].entries()) {
+      const calm = i % 2 === 1;
+      const [first] = PHONES;
+      await page.size(first[0], first[1]);
+      await page.calm(calm);
+      await printed(page, run, save, '.edition-lands');
+      for (const [width, height] of PHONES) {
+        await page.size(width, height);
+        await sleep(120);
+        await settle(page);
+        await check(page, `${width}×${height}, the papers in ${press.city} on day ${run.seed}${calm ? ', keeping still' : ''}`);
+      }
+    }
+  }
+  await page.calm(false);
 }
 
 /** Presses one of these at random, if there are any. */
@@ -337,6 +475,8 @@ async function play(page: Page, days: number): Promise<void> {
     const screen = await page.ask<string>(`document.querySelector('.sheet')?.className.match(/sheet-(?!page|encounter )([a-z0-9-]+)/)?.[1] ?? ''`);
     if (screen !== last) {
       await sleep(60);
+      // The two papers come in from the sides. If they don't come at all it's the Detour, which is a screen of its own.
+      if (screen === 'edition') await landed(page, '.edition-lands, .paper');
       await check(page, screen);
       if (screen === 'over' && !last.startsWith('perks')) over += 1;
       last = screen;
@@ -360,25 +500,25 @@ async function play(page: Page, days: number): Promise<void> {
   }
 }
 
+const ONLY = process.env.ONLY?.split(',');
+const wanted = (part: string): boolean => ONLY === undefined || ONLY.includes(part);
+
 const server = await createServer({ server: { port: PORT, strictPort: true, hmr: false }, logLevel: 'error' });
 await server.listen();
 const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  await nerves(page);
-  await sums(page);
-  await choices(page);
-  await cast(page);
-  await dossiers(page);
-  await papers(page);
-  await photo(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, dossiers, papers, editions, gossip, photo })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
-  for (const [width, height] of [PHONES[0], PHONES[2], PHONES[3]]) {
+  for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
     await page.go(HOME);
     await play(page, DAYS);
   }
+} catch (error) {
+  // Whatever it had found by then is still worth hearing.
+  report(`gave up: ${(error as Error).message}`, 'part of the way through');
 } finally {
   await page.close();
   await server.close();

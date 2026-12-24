@@ -1,4 +1,5 @@
 import type { Encounter } from '../game/types.ts';
+import { NORMAL_ENCOUNTERS } from './normal/encounters.ts';
 
 /**
  * What can happen on a ride. {driver}, {they}, {them} and {their} are filled in for whoever
@@ -11,7 +12,7 @@ import type { Encounter } from '../game/types.ts';
  * `needs` ties an encounter to city conditions (all of them at once), `districts` to a place,
  * and `variants` retell an ordinary encounter because of what's going on outside.
  */
-export const ENCOUNTERS: readonly Encounter[] = [
+const list: readonly Encounter[] = [
   {
     id: 'pulled-over',
     title: 'Pulled over',
@@ -622,7 +623,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
       { label: 'Draw the line' },
       {
         label: 'Say it’s fine as it is',
-        certain: { text: 'They look at it for a long time. They decide to decide on Thursday.', news: 'Gangs agree to agree on Thursday', minutes: 4 },
+        certain: { text: 'They look at it for a long time. They decide to decide on Monday.', news: 'Gangs agree to agree on Monday', minutes: 4 },
       },
     ],
     outcomes: {
@@ -814,7 +815,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         trait: 'lunch',
         choice: 0,
         good: true,
-        outcome: { text: 'It’s Barry’s lunch. He’s been looking for it since Thursday. He’s so happy he halves the fare.', news: 'Missing lunch found safe', refund: 0.5 },
+        outcome: { text: 'It’s Barry’s lunch. He’s been looking for it since Sunday. He’s so happy he halves the fare.', news: 'Missing lunch found safe', refund: 0.5 },
       },
       {
         trait: 'onCall',
@@ -1469,6 +1470,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
     ],
   },
 ];
+
+export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));
 

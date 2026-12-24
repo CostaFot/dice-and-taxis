@@ -3,8 +3,8 @@ import { appointment } from '../content/appointments.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
-import { levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
-import type { AbilityId, DriverId, Highlight, Loadout, Perk, PerkId, Review, Run, You } from './types.ts';
+import { JOURNEYS, levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
+import type { AbilityId, CityId, DriverId, Highlight, Loadout, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
   /** Which of the player's days it was, counting from 1. */
@@ -35,7 +35,7 @@ export interface Save {
   /** Drivers whose hidden trait is known, and drivers ridden with. */
   known: DriverId[];
   met: DriverId[];
-  /** Encounters they've had, latest last. */
+  /** Encounters they've had and gossip they've been told, latest last. */
   heard: string[];
   days: number;
   best: number;
@@ -45,6 +45,8 @@ export interface Save {
   history: Partial<Record<DriverId, History>>;
   /** How much of each driver's dossier they've looked at, out of what's come out. */
   read: Partial<Record<DriverId, number>>;
+  /** How often each city's two papers have come out. */
+  editions: Partial<Record<CityId, number>>;
 }
 
 export const newSave = (): Save => ({
@@ -59,6 +61,7 @@ export const newSave = (): Save => ({
   you: null,
   history: {},
   read: {},
+  editions: {},
 });
 
 export interface Level {
@@ -148,6 +151,24 @@ export function scoreRun(run: Run): Score {
   return { lines, total: lines.reduce((sum, line) => sum + line.points, 0) };
 }
 
+/** Which city the day was in. */
+export const cityOf = (run: Run): CityId => run.city ?? 'normal';
+
+/** What makes a day worth remembering. */
+export type Milestone = 'perfect' | 'first' | 'best' | 'none';
+
+/**
+ * Whether a finished day gets both of the city's papers, and why. It's about one in three: the first in
+ * each city, five out of five, the best one yet, and the ones where nobody got anywhere.
+ */
+export function milestoneOf(run: Run, before: Save): Milestone | null {
+  const kept = run.results.filter(({ onTime }) => onTime).length;
+  if (kept === JOURNEYS) return 'perfect';
+  if (!before.editions[cityOf(run)]) return 'first';
+  if (kept === 0) return 'none';
+  return scoreRun(run).total > before.best ? 'best' : null;
+}
+
 const NOTHING_YET: History = { trips: 0, first: null, last: null, review: null, news: null };
 
 /** The bigger story, or the newer one if there's nothing in it. */
@@ -181,14 +202,17 @@ export const tripsIn = (save: Save): NonNullable<Run['trips']> =>
 /** Banks a finished run. Even a terrible day is worth something. */
 export function bank(save: Save, run: Run): Save {
   const { total } = scoreRun(run);
+  const had = [...(run.overheard ?? []), ...run.seen];
+  const city = cityOf(run);
   return {
     ...save,
     points: save.points + total,
     known: [...new Set([...save.known, ...run.known])],
     met: [...new Set([...save.met, ...run.met])],
-    heard: [...save.heard.filter((id) => !run.seen.includes(id)), ...run.seen],
+    heard: [...save.heard.filter((id) => !had.includes(id)), ...had],
     history: historyWith(save, run),
     days: save.days + 1,
     best: Math.max(save.best, total),
+    editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
   };
 }

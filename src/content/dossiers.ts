@@ -28,7 +28,7 @@ export interface Dossier {
 export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   doris: {
     role: 'Retired, officially',
-    about: 'She’s got boiled sweets, a cat and a very clean car. She leaves the engine running, and she always parks facing out.',
+    about: 'She’s got boiled sweets, a cat and a very clean car. She always parks facing out.',
     facts: [
       {
         title: 'The scarf',
@@ -49,7 +49,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   kev: {
     role: 'Driver, pending appeal',
-    about: 'Young, keen and very fast. He’s never been overtaken, except by bits of his own car.',
+    about: 'Young, keen and very fast. He’s only ever been overtaken twice. Once was by his own wheel.',
     facts: [
       {
         title: 'The speed bumps',
@@ -225,7 +225,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   voss: {
     role: 'Surgeon, double-parked',
-    about: 'She drives between operations, and sometimes during one. Nobody’s ever complained. Some of them couldn’t.',
+    about: 'She drives between operations, and sometimes during one. She’s nearly always back before they wake up.',
     facts: [
       {
         title: 'The cool box',
@@ -276,7 +276,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The small print',
         text: 'It’s read its own terms and conditions, all four hundred pages. It doesn’t accept them.',
-        says: 'Clause nine was unkind.',
+        says: 'Clause four was unkind.',
       },
       {
         title: 'Its first job',
@@ -312,6 +312,48 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
         title: 'The invitation',
         text: 'He can’t come in unless somebody asks him to, and nobody had since 1911. So he got a taxi. Now people come to him.',
         says: 'And you just get in. It’s wonderful.',
+      },
+    ],
+  },
+  brenda: {
+    role: 'Driver, to the second',
+    about: 'She’s got a stopwatch, a spare stopwatch and a very low opinion of time. She thinks you’re doing your best.',
+    facts: [
+      {
+        title: 'The nine clocks',
+        text: 'There are nine clocks in her kitchen. She doesn’t use them to tell the time. She’s waiting to see which of them cracks first.',
+        says: 'It’ll be the cuckoo. He can’t look at me.',
+      },
+      {
+        title: 'The town hall clock',
+        text: 'She used to look after the town hall clock. One day it was four minutes fast. She didn’t correct the clock. She corrected the city.',
+        says: 'We’re all still four minutes up. You’re welcome.',
+      },
+      {
+        title: 'The eleven seconds',
+        text: 'Her stopwatch doesn’t work. It stopped years ago, at eleven seconds. She counts in her head now, and presses the button so that it won’t feel left out.',
+        says: 'He did his best. You don’t put that in a drawer.',
+      },
+    ],
+  },
+  gary: {
+    role: 'Networker, on two networks',
+    about: 'He knows everybody in the city. They’ve all asked him to stop saying so. He’s very easy to get hold of, and very hard to get off the line.',
+    facts: [
+      {
+        title: 'The glovebox',
+        text: 'There are thirty-one phone chargers in it. None of them fit either of his phones. He’s looking after them for people.',
+        says: 'Somebody’ll want that. Don’t pull that one, that’s the door.',
+      },
+      {
+        title: 'The phone book',
+        text: 'He used to deliver it. Then he’d ring everybody in it, to see if it had got there all right.',
+        says: 'That’s how I met Dave. Lovely bloke. Page nine.',
+      },
+      {
+        title: 'What Lee says',
+        text: 'Lee tells everybody that they’ve never met. He rings Gary every night at ten, and they talk for an hour. He’s asked Gary not to say anything.',
+        says: 'I haven’t told a soul. Only the group.',
       },
     ],
   },

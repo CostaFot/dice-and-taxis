@@ -7,7 +7,8 @@ import { type EffectId, EFFECTS } from './effects.ts';
 import { type Kit, level, place, type Sound } from './kit.ts';
 import { LEVELS } from './levels.ts';
 import { play as startTune, type Playing } from './music.ts';
-import { NEWS_SOUNDS, SCENE_SOUNDS, surprise } from './scenes.ts';
+import { NEWS_SOUNDS } from './news.ts';
+import { SCENE_SOUNDS, surprise } from './scenes.ts';
 import { LATE, type Tune } from './tunes.ts';
 
 /** The mixing desk. Watches the game, plays what `cues.ts` asks for, and knows when to shut up. */

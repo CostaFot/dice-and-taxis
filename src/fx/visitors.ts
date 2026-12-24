@@ -1,5 +1,5 @@
 import type { BitId } from '../art/bits.ts';
-import { nodeAt, NODES, type Point } from '../game/city.ts';
+import { type City, nodeAt, type Point } from '../game/city.ts';
 import type { NodeId } from '../game/types.ts';
 import { type Happening, inView, lot, onScreen, oval, put, type Scene, shadow, sized, wash } from './ground.ts';
 
@@ -23,12 +23,12 @@ interface Ship extends Point {
 }
 
 /** They hover over junctions, helping themselves. One of them takes an interest in your taxi. */
-export function aliens(): Happening {
+export function aliens({ corners }: City): Happening {
   // Each as far as it can get from the ones before, so the first few of them cover the city.
-  const spots: NodeId[] = [NODES[30]?.id ?? 0];
+  const spots: NodeId[] = [corners[30]?.id ?? 0];
   const room = (id: NodeId) => Math.min(...spots.map((other) => Math.hypot(nodeAt(other).x - nodeAt(id).x, nodeAt(other).y - nodeAt(id).y)));
   for (;;) {
-    const next = NODES.reduce((best, { id }) => (room(id) > room(best) ? id : best), 0 as NodeId);
+    const next = corners.reduce((best, { id }) => (room(id) > room(best) ? id : best), spots[0] as NodeId);
     if (room(next) < ELBOW_ROOM) break;
     spots.push(next);
   }
@@ -66,7 +66,7 @@ export function aliens(): Happening {
 
   /** Somewhere nobody else is, and not too far. */
   function elsewhere(scene: Scene, one: Ship): NodeId {
-    const free = NODES.filter(({ id, x, y }) => fleet.every((other) => other === one || Math.hypot(nodeAt(other.over).x - x, nodeAt(other.over).y - y) > ELBOW_ROOM * 0.7) && !blocks(scene, id));
+    const free = corners.filter(({ id, x, y }) => fleet.every((other) => other === one || Math.hypot(nodeAt(other.over).x - x, nodeAt(other.over).y - y) > ELBOW_ROOM * 0.7) && !blocks(scene, id));
     const near = free.filter(({ id, x, y }) => id !== one.over && Math.hypot(x - one.x, y - one.y) < 210);
     return near[Math.floor(Math.random() * near.length)]?.id ?? free[0]?.id ?? one.over;
   }

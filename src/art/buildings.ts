@@ -1,0 +1,542 @@
+import type { City, Point, RoadKind } from '../game/city.ts';
+import { random, type Rng } from '../game/rng.ts';
+import type { CityId, DistrictId } from '../game/types.ts';
+
+/**
+ * Everything that stands between the streets. It's worked out once from the streets themselves, and
+ * every shape of one colour in one square of the map becomes a single path, because a phone would
+ * rather draw a few big things than two thousand small ones.
+ */
+
+/** Which colour something is. They're all in palette.css, and different in every city. */
+export type Pot =
+  | 'shadow'
+  | 'wall'
+  | 'wall2'
+  | 'roof1'
+  | 'roof2'
+  | 'roof3'
+  | 'roof4'
+  | 'roof5'
+  | 'ground'
+  | 'light'
+  | 'shade'
+  | 'glass'
+  | 'glow1'
+  | 'glow2'
+  | 'glow3'
+  | 'tree'
+  | 'tree2';
+
+/** In the order they're drawn. */
+const ORDER: readonly Pot[] = ['ground', 'shadow', 'wall', 'wall2', 'roof1', 'roof2', 'roof3', 'roof4', 'roof5', 'light', 'shade', 'glass', 'glow1', 'glow2', 'glow3', 'tree', 'tree2'];
+/** Too small to see from far away. */
+const FINE: ReadonlySet<Pot> = new Set(['glass', 'shade', 'light']);
+
+export interface Tile {
+  key: string;
+  shapes: readonly { pot: Pot; d: string; fine: boolean }[];
+}
+
+/** How wide each road is drawn, edge to edge. */
+export const WIDTHS: Record<CityId, Record<RoadKind, number>> = {
+  normal: { main: 27, side: 17, lane: 12, ferry: 5 },
+  future: { main: 34, side: 21, lane: 13, ferry: 5 },
+  fantasy: { main: 23, side: 15, lane: 11, ferry: 5 },
+};
+
+/** How far past the streets there's still a city. */
+const FROM = -360;
+const TO = 1560;
+const CELL = 4;
+const ACROSS = (TO - FROM) / CELL;
+const TILE = 320;
+
+const n = (value: number) => Math.round(value * 10) / 10;
+const box = (x: number, y: number, w: number, h: number) => `M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}z`;
+const poly = (...at: number[]) => {
+  let d = `M${n(at[0] as number)} ${n(at[1] as number)}`;
+  for (let i = 2; i < at.length; i += 2) d += `L${n(at[i] as number)} ${n(at[i + 1] as number)}`;
+  return `${d}z`;
+};
+const disc = (x: number, y: number, r: number) => `M${n(x - r)} ${n(y)}a${n(r)} ${n(r)} 0 1 0 ${n(r * 2)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-r * 2)} 0z`;
+
+/** Somewhere to put a building, and the means to draw it. */
+interface Plot {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  put: (pot: Pot, d: string) => void;
+  /** A number from 0 to 1, different every time. */
+  r: () => number;
+  one: <T>(of: readonly T[]) => T;
+}
+
+type Build = (plot: Plot) => void;
+
+/** What a district is made of: what gets built, how big, and how much room it wants round it. */
+interface Style {
+  sizes: readonly (readonly [w: readonly [number, number], h: readonly [number, number], build: Build, howOften: number])[];
+  gap: number;
+  /** The share of places left empty. */
+  empty: number;
+  /** The share of what's empty that gets a tree. */
+  trees: number;
+  /** How keen it is on the first thing in its list, which goes in before anything else. */
+  big?: number;
+}
+
+const ROOFS = ['roof1', 'roof2', 'roof3', 'roof4', 'roof5'] as const;
+
+/* Normal City: seen from above and a little to the south, so there's a roof and a front. */
+
+const windows = ({ put }: Plot, x: number, y: number, w: number, h: number, across: number, down: number, pot: Pot = 'glass') => {
+  const [cw, ch] = [w / across, h / down];
+  let d = '';
+  for (let i = 0; i < across; i++) for (let j = 0; j < down; j++) d += box(x + cw * (i + 0.25), y + ch * (j + 0.25), cw * 0.5, ch * 0.5);
+  put(pot, d);
+};
+
+const house: Build = (plot) => {
+  const { x, y, w, h, put, r, one } = plot;
+  const wall = h * 0.36;
+  const [a, b] = [(r() - 0.5) * 2.4, (r() - 0.5) * 2.4];
+  put('shadow', box(x + 1.5, y + 3, w, h));
+  put('wall', box(x + 0.8, y + h - wall - 1, w - 1.6, wall + 1));
+  put(one(ROOFS), poly(x, y + a, x + w, y + b, x + w + 0.6, y + h - wall, x - 0.6, y + h - wall));
+  put('light', poly(x, y + (h - wall) * 0.5, x + w, y + (h - wall) * 0.5, x + w + 0.6, y + h - wall, x - 0.6, y + h - wall));
+  put('shade', box(x + w * 0.68, y + 1.4 + (h - wall) * 0.12, 3, 4.4));
+  windows(plot, x + 1, y + h - wall, w - 2, wall, w > 20 ? 3 : 2, 1);
+};
+
+const flat: Build = (plot) => {
+  const { x, y, w, h, put, r, one } = plot;
+  const wall = h * (0.3 + r() * 0.16);
+  put('shadow', box(x + 2, y + 3, w, h));
+  put(r() < 0.5 ? 'wall' : 'wall2', box(x, y + h - wall, w, wall));
+  put(one(ROOFS), poly(x + (r() - 0.5) * 2, y, x + w + (r() - 0.5) * 2, y + (r() - 0.5) * 2, x + w, y + h - wall, x, y + h - wall));
+  put('light', box(x + 2.4, y + 2.4, w - 4.8, h - wall - 4.8));
+  put('shade', box(x + w * (0.2 + r() * 0.4), y + (h - wall) * 0.3, w * 0.18, (h - wall) * 0.28));
+  windows(plot, x + 1, y + h - wall + 0.6, w - 2, wall - 1, Math.max(2, Math.round(w / 8)), Math.max(1, Math.round(wall / 8)));
+};
+
+const block: Build = (plot) => {
+  const { x, y, w, h, put, r, one } = plot;
+  const wall = h * (0.56 + r() * 0.14);
+  put('shadow', box(x + 2.6, y + 4, w, h));
+  put(r() < 0.4 ? 'wall' : 'wall2', box(x, y + h - wall, w, wall));
+  put(one(ROOFS), box(x, y, w, h - wall));
+  put('light', box(x + 2.4, y + 2, w - 4.8, h - wall - 4));
+  put('shade', box(x + w - 3.4, y + h - wall, 3.4, wall));
+  windows(plot, x + 1.5, y + h - wall + 1.5, w - 6, wall - 5, Math.max(2, Math.round(w / 7)), Math.max(2, Math.round(wall / 7)));
+};
+
+const terrace: Build = (plot) => {
+  const { x, y, w, h, put, r } = plot;
+  const each = 10.5;
+  const many = Math.max(2, Math.floor(w / each));
+  const wide = w / many;
+  const wall = h * 0.42;
+  put('shadow', box(x + 1.5, y + 3, w, h));
+  for (let i = 0; i < many; i++) {
+    put(i % 2 ? 'wall' : 'wall2', box(x + wide * i, y + h - wall, wide, wall));
+    put(ROOFS[Math.floor(r() * 3)] as Pot, box(x + wide * i, y, wide + 0.3, h - wall));
+    put('shade', box(x + wide * i + wide * 0.6, y + 1.5, 2.2, 3.4));
+  }
+  put('light', box(x, y + (h - wall) * 0.5, w, (h - wall) * 0.5));
+  windows(plot, x, y + h - wall, w, wall, many, 1);
+};
+
+const shed: Build = ({ x, y, w, h, put, r, one }) => {
+  const wall = h * 0.24;
+  put('shadow', box(x + 2.6, y + 4, w, h));
+  put('wall2', box(x, y + h - wall, w, wall));
+  put(one(['roof3', 'roof4', 'roof5']), box(x, y, w, h - wall));
+  const teeth = Math.max(3, Math.round(w / 11));
+  let d = '';
+  for (let i = 0; i < teeth; i++) d += box(x + (w / teeth) * i, y, w / teeth / 2, h - wall);
+  put('light', d);
+  put('shade', box(x + w * (0.12 + r() * 0.5), y + h - wall + 1.5, w * 0.2, wall - 1.5));
+};
+
+const carPark: Build = ({ x, y, w, h, put, r }) => {
+  put('ground', box(x, y, w, h));
+  const many = Math.floor(w / 7);
+  let lines = '';
+  for (const top of [y + 2, y + h - 12]) for (let i = 0; i <= many; i++) lines += box(x + 1 + ((w - 3) / many) * i, top, 0.9, 10);
+  put('light', lines);
+  for (const top of [y + 3, y + h - 11]) for (let i = 0; i < many; i++) if (r() < 0.62) put(ROOFS[Math.floor(r() * 5)] as Pot, box(x + 2.6 + ((w - 3) / many) * i, top, 4, 8));
+};
+
+/* Future City: slabs on slabs, in concrete. */
+
+const slits = ({ put }: Plot, x: number, y: number, w: number, h: number, step: number, pot: Pot = 'glass') => {
+  let d = '';
+  for (let at = y + step * 0.5; at < y + h - 1; at += step) d += box(x + 2.4, at, w - 4.8, step * 0.32);
+  put(pot, d);
+};
+
+const mega: Build = (plot) => {
+  const { x, y, w, h, put, r, one } = plot;
+  const base = Math.min(26, h * 0.26);
+  const roof = one(['roof1', 'roof2', 'roof3'] as const);
+  put('shadow', box(x + 5, y + 6, w, h));
+  put('wall2', box(x, y + h - base, w, base));
+  put(roof, box(x, y, w, h - base));
+  slits(plot, x, y + h - base, w, base, 6);
+  // Another one on top, off to one side, because somebody was told to.
+  let [ax, ay, aw, ah] = [x + w * (0.08 + r() * 0.2), y + h * 0.05, w * (0.4 + r() * 0.24), h * 0.6];
+  for (let tier = 0; tier < 2 && aw > 18 && ah > 22; tier++) {
+    const wall = Math.min(30, ah * 0.5);
+    put('shade', box(ax + 3, ay + 5, aw, ah - 1));
+    put('wall', box(ax, ay + ah - wall, aw, wall));
+    put(ROOFS[(ROOFS.indexOf(roof) + tier + 1) % 3] as Pot, box(ax, ay, aw, ah - wall));
+    slits(plot, ax, ay + ah - wall, aw, wall, 5);
+    [ax, ay, aw, ah] = [ax + aw * 0.2, ay - 1, aw * 0.5, ah * 0.6];
+  }
+  if (r() < 0.6) {
+    const [cx, cy] = [x + w * (0.78 + r() * 0.06), y + h * 0.24];
+    put('light', disc(cx, cy, Math.min(11, w * 0.12)));
+    put('shade', disc(cx, cy, Math.min(6, w * 0.06)));
+  }
+  let vents = '';
+  for (let i = 0; i < 3; i++) vents += box(x + w * 0.72 + i * 6, y + (h - base) * 0.7, 3.4, 7);
+  put('shade', vents);
+};
+
+const slab: Build = (plot) => {
+  const { x, y, w, h, put, r, one } = plot;
+  const wall = h * (0.5 + r() * 0.2);
+  put('shadow', box(x + 4, y + 5, w, h));
+  put(r() < 0.5 ? 'wall' : 'wall2', box(x, y + h - wall, w, wall));
+  put(one(['roof1', 'roof2', 'roof3'] as const), box(x, y, w, h - wall));
+  slits(plot, x, y + h - wall, w, wall, 5.4);
+  put('shade', box(x + w * 0.44, y + h - wall, 3, wall));
+  put('light', box(x + 2, y + 2, w - 4, 2));
+};
+
+const neon: Build = (plot) => {
+  slab(plot);
+  const { x, y, w, h, put, r, one } = plot;
+  const glow = one(['glow1', 'glow2', 'glow3'] as const);
+  if (r() < 0.6) put(glow, box(x + 2, y + h * 0.5, w - 4, 3.4));
+  if (r() < 0.6) put(glow, box(x + (r() < 0.5 ? 2 : w - 6), y + h * 0.42, 4, h * 0.46));
+  if (r() < 0.3) put(one(['glow1', 'glow2'] as const), disc(x + w / 2, y + h * 0.24, Math.min(6, w * 0.18)));
+};
+
+const works: Build = ({ x, y, w, h, put, r }) => {
+  const wall = h * 0.3;
+  put('shadow', box(x + 4, y + 5, w, h));
+  put('wall2', box(x, y + h - wall, w, wall));
+  put(r() < 0.6 ? 'roof4' : 'roof5', box(x, y, w, h - wall));
+  let ribs = '';
+  for (let at = x + 4; at < x + w - 4; at += 9) ribs += box(at, y, 2, h - wall);
+  put('shade', ribs);
+  // Tanks, and a chimney or two.
+  const many = Math.floor(w / 26);
+  for (let i = 0; i < many; i++) {
+    const [cx, cy, size] = [x + 14 + i * 26, y + h * 0.3, 7 + r() * 3];
+    put('shade', disc(cx + 2, cy + 3, size));
+    put(r() < 0.5 ? 'wall' : 'roof1', disc(cx, cy, size));
+    put('light', disc(cx - size * 0.25, cy - size * 0.25, size * 0.45));
+  }
+  put('wall', box(x + w - 11, y + h * 0.1, 6, h * 0.62));
+  put('glow3', box(x + w - 11, y + h * 0.1, 6, 3));
+};
+
+const pod: Build = ({ x, y, w, h, put, r }) => {
+  const size = Math.min(w, h) / 2;
+  put('shadow', disc(x + size + 2, y + size + 3, size));
+  put(r() < 0.6 ? 'roof5' : 'wall', disc(x + size, y + size, size));
+  put('light', disc(x + size * 0.75, y + size * 0.7, size * 0.5));
+  put('shade', box(x + size - 2, y + size * 1.4, 4, size * 0.6));
+};
+
+const wreck: Build = ({ x, y, w, h, put, r }) => {
+  put('shadow', box(x + 1.5, y + 2, w, h * 0.6));
+  put(r() < 0.5 ? 'roof4' : 'wall2', poly(x, y + h * 0.3, x + w * 0.3, y, x + w * 0.8, y + h * 0.1, x + w, y + h * 0.5, x + w * 0.9, y + h * 0.7, x, y + h * 0.7));
+  put('shade', `${disc(x + w * 0.24, y + h * 0.72, h * 0.14)}${disc(x + w * 0.76, y + h * 0.72, h * 0.14)}`);
+};
+
+/* Fantasy City: everything from the front, and nothing quite upright. */
+
+const cottage: Build = (plot) => {
+  const { x, y, w, h, put, r, one } = plot;
+  const roof = h * (0.5 + r() * 0.1);
+  const lean = (r() - 0.5) * 3;
+  const pitch = w * (0.16 + r() * 0.16);
+  put('shadow', box(x + 1.6, y + h * 0.4, w, h * 0.6 + 2));
+  put(r() < 0.6 ? 'wall' : 'wall2', poly(x + 1.4, y + roof - 1, x + w - 1.4, y + roof - 1, x + w - 1, y + h, x + 1, y + h));
+  put(one(ROOFS.slice(0, 4)), poly(x - 0.8, y + roof, x + pitch + lean, y, x + w - pitch + lean, y + (r() - 0.5) * 2, x + w + 0.8, y + roof));
+  put('light', poly(x - 0.8, y + roof, x + pitch + lean, y, x + pitch + lean + 3, y, x + w * 0.3, y + roof));
+  if (r() < 0.5) put('shade', box(x + w * 0.64, y + 0.5, 2.8, roof * 0.6));
+  put('glass', `${box(x + w * 0.2, y + roof + (h - roof) * 0.24, w * 0.18, (h - roof) * 0.36)}${box(x + w * 0.62, y + roof + (h - roof) * 0.24, w * 0.18, (h - roof) * 0.36)}`);
+  put('shade', box(x + w * 0.42, y + h - (h - roof) * 0.56, w * 0.15, (h - roof) * 0.56));
+};
+
+const turret: Build = ({ x, y, w, h, put, r, one }) => {
+  const roof = h * 0.46;
+  const lean = (r() - 0.5) * 4;
+  put('shadow', box(x + 1.6, y + h * 0.5, w, h * 0.5 + 2));
+  put('wall2', poly(x + 1.6, y + roof - 1, x + w - 1.6, y + roof - 1, x + w - 0.8, y + h, x + 0.8, y + h));
+  put(one(['roof1', 'roof2', 'roof3'] as const), poly(x - 0.8, y + roof, x + w / 2 + lean, y, x + w + 0.8, y + roof));
+  put('light', poly(x - 0.8, y + roof, x + w / 2 + lean, y, x + w * 0.36, y + roof));
+  put(r() < 0.4 ? 'glow1' : 'glass', box(x + w * 0.36, y + roof + 3, w * 0.28, 5));
+  put('shade', box(x + w * 0.34, y + h - 6, w * 0.32, 6));
+};
+
+const hall: Build = ({ x, y, w, h, put, r, one }) => {
+  const roof = h * 0.5;
+  const tint = one(ROOFS.slice(0, 4));
+  put('shadow', box(x + 2, y + h * 0.4, w, h * 0.6 + 2));
+  put('wall', box(x + 1, y + roof - 1, w - 2, h - roof + 1));
+  put(tint, box(x - 1, y + roof * 0.34, w + 2, roof * 0.7));
+  let [gables, lights, panes] = ['', '', ''];
+  const many = Math.max(2, Math.round(w / 15));
+  for (let i = 0; i < many; i++) {
+    const at = x + (w / many) * i;
+    gables += poly(at, y + roof, at + w / many / 2, y + (r() - 0.5) * 2, at + w / many, y + roof);
+    lights += poly(at, y + roof, at + w / many / 2, y, at + w / many / 2, y + roof);
+    panes += box(at + w / many / 2 - 2, y + roof + 3, 4, (h - roof) * 0.44);
+  }
+  put(tint, gables);
+  put('light', lights);
+  put('glass', panes);
+  put('shade', box(x + w / 2 - 3, y + h - 8, 6, 8));
+};
+
+const stall: Build = ({ x, y, w, h, put, one }) => {
+  const tint = one(['roof1', 'roof2', 'roof3', 'roof4', 'glow1', 'glow2'] as const);
+  put('shadow', box(x + 1, y + h * 0.4, w, h * 0.6 + 1));
+  put('wall', box(x + 1, y + h * 0.5, w - 2, h * 0.5));
+  put('wall', box(x - 0.6, y, w + 1.2, h * 0.56));
+  let d = '';
+  for (let i = 0; i < 3; i++) d += box(x - 0.6 + ((w + 1.2) / 6) * (i * 2), y, (w + 1.2) / 6, h * 0.56);
+  put(tint, d);
+  put('shade', box(x + 1, y + h * 0.56, w - 2, 1.6));
+};
+
+const grave: Build = ({ x, y, w, h, put, r }) => {
+  const lean = (r() - 0.5) * 2.6;
+  put('shadow', box(x + 1, y + h - 2, w, 2.4));
+  put(r() < 0.5 ? 'wall2' : 'roof5', poly(x, y + h, x + lean, y + 2.4, x + w * 0.25 + lean, y, x + w * 0.75 + lean, y, x + w + lean, y + 2.4, x + w, y + h));
+};
+
+const tree: Build = ({ x, y, w, put, r }) => {
+  const size = w / 2;
+  put('shadow', disc(x + size + 1, y + size + 2, size));
+  put('tree', disc(x + size, y + size, size));
+  if (r() < 0.7) put('tree2', disc(x + size * 0.8, y + size * 0.75, size * 0.5));
+};
+
+const fir: Build = ({ x, y, w, h, put }) => {
+  put('shadow', box(x + 2, y + h - 2, w, 3));
+  put('tree', poly(x, y + h, x + w / 2, y, x + w, y + h));
+  put('tree2', poly(x, y + h, x + w / 2, y, x + w * 0.42, y + h));
+};
+
+/* Who gets what. */
+
+const TOWN: Style = { gap: 3, empty: 0.06, trees: 0.5, sizes: [[[15, 24], [20, 27], house, 3], [[20, 34], [24, 34], flat, 3]] };
+
+const STYLES: Partial<Record<DistrictId, Style>> = {
+  muchHonking: { gap: 3, empty: 0.03, trees: 0.4, sizes: [[[20, 34], [30, 46], block, 3], [[22, 38], [24, 36], flat, 3], [[14, 20], [20, 26], house, 1]] },
+  contraflow: { big: 0.12, gap: 4, empty: 0.06, trees: 0.6, sizes: [[[24, 40], [40, 62], block, 4], [[30, 48], [28, 40], flat, 2]] },
+  oldToll: { gap: 2, empty: 0.05, trees: 0.5, sizes: [[[12, 19], [17, 24], house, 5], [[20, 28], [20, 28], flat, 1]] },
+  extraTime: { gap: 5, empty: 0.03, trees: 0.4, sizes: [[[42, 84], [18, 22], terrace, 6], [[21, 42], [18, 22], terrace, 3], [[14, 20], [18, 22], house, 1]] },
+  laybyOnSea: { gap: 4, empty: 0.12, trees: 0.4, sizes: [[[32, 54], [19, 24], terrace, 2], [[14, 20], [20, 26], house, 3], [[22, 34], [26, 34], flat, 1]] },
+  upperIdling: { gap: 7, empty: 0.34, trees: 0.5, sizes: [[[28, 48], [24, 34], flat, 2], [[40, 64], [26, 38], carPark, 1], [[16, 22], [20, 26], house, 2]] },
+  hardShoulder: { big: 0.3, gap: 6, empty: 0.1, trees: 0.2, sizes: [[[46, 84], [36, 54], shed, 3], [[44, 74], [28, 40], carPark, 1], [[24, 36], [24, 32], flat, 2], [[14, 20], [20, 26], house, 1]] },
+  culDeSac: { gap: 8, empty: 0.26, trees: 0.9, sizes: [[[15, 21], [20, 25], house, 1]] },
+
+  dueProcess: { big: 0.7, gap: 8, empty: 0.08, trees: 0, sizes: [[[66, 100], [70, 120], mega, 3], [[26, 44], [46, 72], slab, 3], [[16, 26], [30, 44], slab, 2]] },
+  synergyHeights: { big: 0.5, gap: 8, empty: 0.06, trees: 0, sizes: [[[50, 84], [80, 130], mega, 2], [[24, 40], [60, 96], slab, 4], [[16, 26], [34, 50], slab, 2]] },
+  dryDock: { gap: 10, empty: 0.42, trees: 0, sizes: [[[40, 70], [40, 60], works, 1], [[22, 34], [30, 44], slab, 2], [[14, 22], [14, 22], pod, 2]] },
+  upsell: { big: 0.5, gap: 6, empty: 0.03, trees: 0, sizes: [[[40, 70], [56, 90], neon, 2], [[20, 34], [40, 70], neon, 5], [[14, 20], [26, 40], neon, 3]] },
+  standardLiving: { big: 0.9, gap: 8, empty: 0.03, trees: 0, sizes: [[[60, 94], [70, 110], mega, 4], [[24, 40], [44, 70], slab, 2], [[16, 24], [30, 44], slab, 2]] },
+  underneath: { big: 0.4, gap: 6, empty: 0.06, trees: 0, sizes: [[[40, 72], [50, 84], mega, 2], [[22, 36], [40, 60], neon, 3], [[14, 22], [28, 40], slab, 3]] },
+  output: { big: 0.6, gap: 7, empty: 0.06, trees: 0, sizes: [[[56, 90], [46, 74], works, 3], [[30, 46], [36, 54], works, 3], [[14, 24], [26, 40], slab, 2]] },
+  outOfScope: { gap: 16, empty: 0.72, trees: 0, sizes: [[[14, 26], [14, 26], pod, 2], [[18, 28], [12, 18], wreck, 2]] },
+
+  quibbleHill: { gap: 3, empty: 0.08, trees: 0.6, sizes: [[[28, 44], [30, 40], hall, 2], [[14, 20], [24, 32], cottage, 4], [[10, 13], [34, 44], turret, 1]] },
+  misspell: { gap: 3, empty: 0.08, trees: 0.5, sizes: [[[10, 14], [34, 50], turret, 4], [[14, 21], [24, 32], cottage, 4], [[28, 40], [30, 40], hall, 1]] },
+  underbridge: { gap: 4, empty: 0.16, trees: 0.6, sizes: [[[14, 21], [23, 30], cottage, 5], [[26, 38], [26, 34], hall, 1]] },
+  littleDues: { big: 0.1, gap: 2, empty: 0.04, trees: 0.4, sizes: [[[28, 46], [30, 40], hall, 3], [[13, 19], [23, 31], cottage, 5]] },
+  gravely: { gap: 6, empty: 0.3, trees: 0.5, sizes: [[[6, 8], [8, 11], grave, 7], [[14, 19], [22, 29], cottage, 2]] },
+  edgewise: { gap: 5, empty: 0.24, trees: 1, sizes: [[[14, 20], [22, 30], cottage, 2], [[12, 18], [22, 32], fir, 3]] },
+  theShuffle: { gap: 3, empty: 0.06, trees: 0.2, sizes: [[[16, 22], [16, 21], stall, 3], [[14, 20], [23, 30], cottage, 5], [[26, 36], [28, 36], hall, 1]] },
+  lastOrders: { gap: 2, empty: 0.05, trees: 0.5, sizes: [[[14, 21], [24, 32], cottage, 5], [[28, 42], [28, 38], hall, 2]] },
+};
+
+/** What grows where nothing's built. */
+const WILD: Record<CityId, Build> = { normal: tree, future: pod, fantasy: tree };
+
+/** Rooms for the landmarks, as a share of the size they're drawn at. */
+export const LANDMARK_ROOM = { half: 46, above: 82, below: 9 };
+
+const inside = (p: Point, shape: readonly Point[]): boolean => {
+  let within = false;
+  shape.forEach((a, i) => {
+    const b = shape[(i + 1) % shape.length] as Point;
+    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) within = !within;
+  });
+  return within;
+};
+
+/** Which squares of the map have something in them already. */
+function taken(city: City): Uint8Array {
+  const grid = new Uint8Array(ACROSS * ACROSS);
+  const spread = (a: Point, b: Point, reach: number) => {
+    const [dx, dy] = [b.x - a.x, b.y - a.y];
+    const long = dx * dx + dy * dy || 1;
+    const low = (value: number) => Math.max(0, Math.floor((value - reach - FROM) / CELL));
+    const high = (value: number) => Math.min(ACROSS - 1, Math.ceil((value + reach - FROM) / CELL));
+    for (let row = low(Math.min(a.y, b.y)); row <= high(Math.max(a.y, b.y)); row++) {
+      for (let col = low(Math.min(a.x, b.x)); col <= high(Math.max(a.x, b.x)); col++) {
+        const [x, y] = [FROM + (col + 0.5) * CELL, FROM + (row + 0.5) * CELL];
+        const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / long));
+        if ((x - a.x - dx * t) ** 2 + (y - a.y - dy * t) ** 2 < reach * reach) grid[row * ACROSS + col] = 1;
+      }
+    }
+  };
+  const widths = WIDTHS[city.id];
+  const kerb = city.id === 'future' ? 7 : 5;
+  for (const road of city.roads) {
+    // What's underneath doesn't take up any room.
+    if (road.tunnel || road.level < 0 || road.kind === 'ferry') continue;
+    spread(city.node(road.a), city.node(road.b), widths[road.kind] / 2 + kerb);
+  }
+  for (const stub of city.stubs) spread(stub.from, stub.to, widths[stub.kind] / 2 + kerb);
+  for (let i = 1; i < city.river.length; i++) spread(city.river[i - 1] as Point, city.river[i] as Point, city.plan.riverWidth / 2 + 9);
+  for (const { at: [x, y] } of city.plan.landmarks) {
+    const { half, above, below } = LANDMARK_ROOM;
+    for (let row = Math.floor((y - above - FROM) / CELL); row <= (y + below - FROM) / CELL; row++) {
+      for (let col = Math.floor((x - half - FROM) / CELL); col <= (x + half - FROM) / CELL; col++) grid[row * ACROSS + col] = 1;
+    }
+  }
+  for (let row = 0; row < ACROSS; row++) {
+    for (let col = 0; col < ACROSS; col++) {
+      if (grid[row * ACROSS + col]) continue;
+      const p = { x: FROM + (col + 0.5) * CELL, y: FROM + (row + 0.5) * CELL };
+      const wet = city.sea.length > 0 && inside(p, city.sea);
+      if (wet || city.plan.parks.some((park) => ((p.x - park.x) / (park.rx + 6)) ** 2 + ((p.y - park.y) / (park.ry + 6)) ** 2 < 1)) grid[row * ACROSS + col] = 1;
+    }
+  }
+  return grid;
+}
+
+function build(city: City): Tile[] {
+  const grid = taken(city);
+  const rng: Rng = { rng: 41 };
+  const r = () => random(rng);
+  const between = ([low, high]: readonly [number, number]) => low + (high - low) * r();
+  const one = <T>(of: readonly T[]): T => of[Math.floor(r() * of.length)] as T;
+  const tiles = new Map<string, Map<Pot, string>>();
+
+  const free = (col: number, row: number, wide: number, tall: number): boolean => {
+    if (col + wide > ACROSS || row + tall > ACROSS) return false;
+    for (let y = row; y < row + tall; y++) for (let x = col; x < col + wide; x++) if (grid[y * ACROSS + x]) return false;
+    return true;
+  };
+  const fill = (col: number, row: number, wide: number, tall: number) => {
+    for (let y = row; y < Math.min(ACROSS, row + tall); y++) for (let x = col; x < Math.min(ACROSS, col + wide); x++) grid[y * ACROSS + x] = 1;
+  };
+  const raise = (x: number, y: number, w: number, h: number, how: Build) => {
+    const key = `${Math.floor((x - FROM) / TILE)} ${Math.floor((y - FROM) / TILE)}`;
+    const tile = tiles.get(key) ?? new Map<Pot, string>();
+    tiles.set(key, tile);
+    how({ x, y, w, h, r, one, put: (pot, d) => tile.set(pot, (tile.get(pot) ?? '') + d) });
+  };
+
+  // The biggest things first, wherever there's room for one, or they'd never get in.
+  for (let row = 0; row < ACROSS; row++) {
+    for (let col = 0; col < ACROSS; col++) {
+      if (grid[row * ACROSS + col]) continue;
+      const [x, y] = [FROM + col * CELL, FROM + row * CELL];
+      const { sizes, gap, big = 0 } = STYLES[city.districtAt({ x, y })] ?? TOWN;
+      const [size] = sizes;
+      if (big === 0 || !size) continue;
+      const [w, h] = [between(size[0]), between(size[1])];
+      const [wide, tall] = [Math.ceil((w + gap) / CELL), Math.ceil((h + gap) / CELL)];
+      if (!free(col, row, wide, tall)) continue;
+      if (r() > big) {
+        // Leave this bit for something smaller.
+        col += Math.floor(wide / 2);
+        continue;
+      }
+      raise(x + gap / 2, y + gap / 2, w, h, size[2]);
+      fill(col, row, wide, tall);
+    }
+  }
+  for (let row = 0; row < ACROSS; row++) {
+    for (let col = 0; col < ACROSS; col++) {
+      if (grid[row * ACROSS + col]) continue;
+      const [x, y] = [FROM + col * CELL, FROM + row * CELL];
+      const { sizes, gap, empty, trees } = STYLES[city.districtAt({ x, y })] ?? TOWN;
+      const skip = r() < empty;
+      if (skip) {
+        const size = 9 + r() * 8;
+        const cells = Math.ceil((size + 3) / CELL);
+        if (r() < trees && free(col, row, cells, cells)) raise(x, y, size, size, WILD[city.id]);
+        fill(col, row, cells, cells);
+        continue;
+      }
+      // A favourite first, then whatever will go in.
+      const total = sizes.reduce((sum, [, , , often]) => sum + often, 0);
+      let pick = r() * total;
+      const first = sizes.findIndex(([, , , often]) => (pick -= often) < 0);
+      const order = [sizes[first] ?? sizes[0], ...sizes] as Style['sizes'][number][];
+      for (const [i, [across, down, how]] of order.entries()) {
+        const small = i > 0;
+        const w = small ? across[0] : between(across);
+        const h = small ? down[0] : between(down);
+        const [wide, tall] = [Math.ceil((w + gap) / CELL), Math.ceil((h + gap) / CELL)];
+        if (!free(col, row, wide, tall)) continue;
+        raise(x + gap / 2, y + gap / 2, w, h, how);
+        fill(col, row, wide, tall);
+        break;
+      }
+    }
+  }
+  plant(city, raise, r);
+
+  return [...tiles].map(([key, pots]) => ({
+    key,
+    shapes: ORDER.filter((pot) => pots.has(pot)).map((pot) => ({ pot, d: pots.get(pot) as string, fine: FINE.has(pot) })),
+  }));
+}
+
+/** Trees for the parks, and rather more of them for the forest. */
+function plant(city: City, raise: (x: number, y: number, w: number, h: number, how: Build) => void, r: () => number): void {
+  const widths = WIDTHS[city.id];
+  const clear = ({ x, y }: Point, room: number) =>
+    [...city.roads.map(({ a, b, kind }) => ({ from: city.node(a) as Point, to: city.node(b) as Point, kind })), ...city.stubs].every(({ from, to, kind }) => {
+      const [dx, dy] = [to.x - from.x, to.y - from.y];
+      const t = Math.max(0, Math.min(1, ((x - from.x) * dx + (y - from.y) * dy) / (dx * dx + dy * dy || 1)));
+      return Math.hypot(x - from.x - dx * t, y - from.y - dy * t) > widths[kind] / 2 + room;
+    });
+  for (const park of city.plan.parks) {
+    const forest = city.id === 'fantasy';
+    const [step, how] = forest ? [21, fir] : [27, tree];
+    for (let y = park.y - park.ry; y < park.y + park.ry; y += step * 0.8) {
+      for (let x = park.x - park.rx; x < Math.min(TO - 90, park.x + park.rx); x += step) {
+        const p = { x: x + (r() - 0.5) * step, y: y + (r() - 0.5) * step };
+        const size = 10 + r() * 9;
+        const near = ((p.x - park.x) / (park.rx - 9)) ** 2 + ((p.y - park.y) / (park.ry - 9)) ** 2;
+        const taken = city.plan.landmarks.some(({ at: [lx, ly] }) => Math.abs(p.x - lx) < 52 && p.y > ly - 92 && p.y < ly + 26);
+        if (near > 1 || taken || r() > (forest ? 0.94 : 0.5) || !clear(p, size * 0.6)) continue;
+        if (forest) raise(p.x - size * 0.6, p.y - size, size * 1.2, size * 1.9, how);
+        else raise(p.x - size / 2, p.y - size / 2, size, size, how);
+      }
+    }
+  }
+}
+
+const built = new Map<CityId, Tile[]>();
+
+export function buildingsOf(city: City): readonly Tile[] {
+  const tiles = built.get(city.id) ?? build(city);
+  built.set(city.id, tiles);
+  return tiles;
+}

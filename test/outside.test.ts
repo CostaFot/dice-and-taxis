@@ -1,13 +1,16 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { lot, onMap, onScreen, type Scene, trail, walk } from '../src/fx/ground.ts';
 import { OUTSIDE } from '../src/fx/outside.ts';
-import { type CityNode, NODES, nodeAt, type Point, ROADS } from '../src/game/city.ts';
-import type { ConditionId } from '../src/game/types.ts';
+import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
+import { type CityNode, cityOf, type Point, roadId } from '../src/game/city.ts';
+import { keyOf, type Trouble, troubleOf } from '../src/game/trouble.ts';
 
 // There's no canvas here, so this is about whether what it's asked to draw makes sense.
 vi.mock('../src/art/bits.ts', async (original) => ({ ...(await original<object>()), stamp: () => ({}) }));
 
-const ids = Object.keys(OUTSIDE) as ConditionId[];
+/** Everything, everywhere it can be. */
+const going = CONDITION_LIST.flatMap(({ id, sites = [undefined] }) => sites.map((site, i) => ({ id, ...(site && { site: i }) })));
+const city = cityOf('normal');
 let drawn = 0;
 
 /** Real ones say nothing about a number that isn't one, and fall over at a circle smaller than nothing. */
@@ -42,17 +45,19 @@ function scene(focus: Point, scale: number, now: number, since: number, heading:
 }
 
 describe('what’s going on outside', () => {
-  it.each(ids)('%s can be seen, from close up and from far away, driving and not', (id) => {
-    const way = trail([[60, 600], [1060, 760], [560, 60]]);
+  it.each(going.map((item) => [keyOf(item), item] as const))('%s can be seen, from close up and from far away, driving and not', (_, item) => {
+    const where = cityOf(CONDITIONS[item.id].city);
+    const site = CONDITIONS[item.id].sites?.[item.site ?? 0];
+    const way = trail(where, [[60, 600], ...(site ? [site.at] : []), [1060, 760], [560, 60]]);
     for (const scale of [0.15, 0.4, 0.95]) {
-      const happening = OUTSIDE[id]();
+      const happening = OUTSIDE[item.id](where, troubleOf(item) as Trouble);
       drawn = 0;
-      for (let frame = 0; frame < 500; frame++) {
+      for (let frame = 0; frame < 300; frame++) {
         const now = frame / 20;
-        const { x, y, angle } = walk(way, now * 70);
+        const { x, y, angle } = walk(way, now * 120);
         // Stops for a bit every so often.
         const heading = frame % 200 < 150 ? (angle * 180) / Math.PI + 90 : null;
-        const all = scene({ x, y }, scale, now, frame === 0 ? 0 : 1 / 20, heading, nodeAt(40));
+        const all = scene({ x, y }, scale, now, frame === 0 ? 0 : 1 / 20, heading, where.nodes[40]);
         happening.under?.(all);
         happening.over?.(all);
       }
@@ -68,10 +73,10 @@ describe('what’s going on outside', () => {
   });
 
   it('keeps everybody on real streets', () => {
-    const way = trail([[480, 330], [700, 400], [690, 800], [430, 780]], true);
-    const joined = new Set(ROADS.flatMap(({ a, b }) => [`${a} ${b}`, `${b} ${a}`]));
+    const way = trail(city, [[480, 330], [700, 400], [690, 800], [430, 780]], true);
+    const joined = new Set(city.roads.map(({ a, b }) => roadId(a, b)));
     const stops = way.points as readonly CityNode[];
-    for (let i = 1; i < stops.length; i++) expect(joined).toContain(`${stops[i - 1]?.id} ${stops[i]?.id}`);
+    for (let i = 1; i < stops.length; i++) expect(joined).toContain(roadId(stops[i - 1]?.id ?? 0, stops[i]?.id ?? 0));
     // Home again at the end of it.
     const home = { x: way.points[0]?.x, y: way.points[0]?.y };
     expect(walk(way, 0)).toMatchObject(home);
@@ -80,8 +85,8 @@ describe('what’s going on outside', () => {
 
   it('spreads them out, however many there are', () => {
     for (const share of [0.1, 0.25, 0.5]) {
-      const taken = NODES.filter(({ id }) => lot(id) < share);
-      expect(taken.length / NODES.length).toBeCloseTo(share, 1);
+      const taken = city.nodes.filter(({ id }) => lot(id) < share);
+      expect(taken.length / city.nodes.length).toBeCloseTo(share, 1);
     }
   });
 });

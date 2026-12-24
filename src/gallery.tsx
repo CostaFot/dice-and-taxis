@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { type BitId, BITS, draw, STAMP_ROOM } from './art/bits.ts';
 import { Portrait } from './art/portraits.tsx';
+import { Journalist } from './art/journalists.tsx';
 import { Missed, PRESS } from './art/press.tsx';
 import { SCENES } from './art/scenes.tsx';
 import type { Light } from './art/backdrops.tsx';
@@ -8,33 +9,42 @@ import { Windscreen } from './art/Windscreen.tsx';
 import { CarMarker, CityMap, Route, viewOf, YouMarker } from './art/CityMap.tsx';
 import { Picture, type PictureId } from './art/icons.tsx';
 import { Logo } from './art/Logo.tsx';
-import { findRoute, nodeAt, nodeNear } from './game/city.ts';
+import { cityOf, findRoute, nodeAt } from './game/city.ts';
 import { ABILITIES } from './content/abilities.ts';
-import { CONDITIONS } from './content/conditions.ts';
+import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
+import type { Press, TitleId } from './game/edition.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
+import { GOSSIP } from './content/gossip.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
-import type { ConditionId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
+import type { CityId, DriverId, Expression, Feeling, SceneId, You } from './game/types.ts';
 import { LOOKS } from './content/looks.ts';
 import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
 import { SOUNDS } from './sound/all.ts';
 import { test } from './sound/desk.ts';
 import { lightFor } from './ui/format.ts';
+import { PRESSES } from './content/papers/index.ts';
+import { Edition } from './ui/Edition.tsx';
 import { FrontPage } from './ui/FrontPage.tsx';
-import { SoundButton } from './ui/parts.tsx';
+import { Says } from './ui/Ride.tsx';
+import { SoundButton, Speech } from './ui/parts.tsx';
 import { game } from './ui/store.ts';
 import { play, STYLES } from '../scripts/bot.ts';
+import { plain } from './game/gossip.ts';
 import { loadoutFor, newSave } from './game/progress.ts';
 import { startRun } from './game/run.ts';
+import { keyOf, streetsNow, unkey } from './game/trouble.ts';
 import '@fontsource/barlow-condensed/700.css';
 import '@fontsource/barlow-condensed/800-italic.css';
 import '@fontsource/barlow-condensed/900.css';
 import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/700.css';
+import '@fontsource-variable/shantell-sans';
 import './styles/palette.css';
+import './styles/cities.css';
 import './styles/art.css';
 import './styles/map.css';
 import './styles/fx.css';
@@ -45,39 +55,88 @@ import './styles/paper.css';
 const query = new URLSearchParams(location.search);
 const only = query.get('only');
 const light = (query.get('light') ?? 'day') as Light;
-const conditions = (query.get('city')?.split(',') ?? []) as ConditionId[];
+/** `rain`, or `market@1` for the second place it can be. */
+const active = (query.get('city')?.split(',') ?? []).map((key) => ({ ...unkey(key), left: 1, since: 0 }));
+const conditions = active.map(({ id }) => id);
 const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('scene') || query.get('scene')?.split(',').includes(id));
 
+/** Everybody who writes for the two papers in each city. */
+const TITLES: TitleId[] = ['redLight', 'gildedGazette', 'optimisedTimes', 'nullSignal', 'bentQuill', 'royalChronicle'];
+
 /** Scenes that only happen with one driver. */
-const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper' };
+const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', stopwatch: 'brenda', phones: 'gary' };
+
+/** Somewhere to go in each city, for a picture with a route in it. */
+const TRIPS: Record<CityId, readonly [from: readonly [number, number], to: readonly [number, number], taxi: readonly [number, number]]> = {
+  normal: [[420, 420], [740, 850], [300, 300]],
+  future: [[125, 610], [790, 420], [30, 800]],
+  fantasy: [[420, 600], [846, 740], [310, 452]],
+};
 
 function Maps() {
   const shape = { width: 390, height: 420 };
-  const from = nodeNear(420, 420);
-  const to = nodeNear(740, 850);
-  const route = findRoute(from, to);
-  const view = viewOf(route.map(nodeAt), shape);
-  const k = view.width / shape.width;
-  const whole = { x: 600, y: 580, width: 1250 };
-  return (
-    <div className="row">
-      {(['day', 'dusk', 'night'] as const).map((time) => (
-        <div key={time} style={{ ...shape }}>
-          <CityMap view={view} shape={shape} light={time} conditions={conditions.map((id) => ({ id, left: 1, since: 0 }))} place={{ ...nodeAt(to), name: 'Somewhere' }}>
-            <Route route={route} k={k} kind="main" />
-            <Route route={findRoute(nodeNear(300, 300), from)} k={k} kind="pickup" />
-            <CarMarker {...nodeAt(nodeNear(300, 300))} k={k} color="#C4F000" angle={30} />
-            <YouMarker {...nodeAt(from)} k={k} />
-          </CityMap>
-        </div>
-      ))}
-      {(['day', 'night'] as const).map((time) => (
-        <div key={time} style={{ width: 600, height: 600 }}>
-          <CityMap view={whole} shape={{ width: 600, height: 600 }} light={time} conditions={conditions.map((id) => ({ id, left: 1, since: 0 }))} />
-        </div>
-      ))}
+  const whole = { x: 600, y: 600, width: 1330 };
+  const cities = (query.get('stage')?.split(',') ?? ['normal', 'future', 'fantasy']) as CityId[];
+  return cities.map((id) => {
+    const [from, to, taxi] = TRIPS[id].map(([x, y]) => cityOf(id).near(x, y)) as [number, number, number];
+    const route = findRoute(from, to, streetsNow(active));
+    const view = viewOf(route.map(nodeAt), shape);
+    const k = view.width / shape.width;
+    return (
+      <div className="row" key={id}>
+        {(['day', 'dusk', 'night'] as const).map((time) => (
+          <div key={time} style={{ ...shape }}>
+            <CityMap
+              city={id}
+              view={view}
+              shape={shape}
+              light={time}
+              conditions={active}
+              place={{ ...nodeAt(to), name: 'Somewhere' }}
+              routes={
+                <>
+                  <Route route={route} k={k} kind="main" />
+                  <Route route={findRoute(taxi, from)} k={k} kind="pickup" />
+                </>
+              }
+            >
+              <CarMarker city={id} {...nodeAt(taxi)} k={k} color="#C4F000" angle={30} />
+              <YouMarker {...nodeAt(from)} k={k} />
+            </CityMap>
+          </div>
+        ))}
+        {(['day', 'dusk', 'night'] as const).map((time) => (
+          <div key={time} style={{ width: 900, height: 900 }}>
+            <CityMap city={id} view={whole} shape={{ width: 900, height: 900 }} light={time} conditions={active} />
+          </div>
+        ))}
+      </div>
+    );
+  });
+}
+
+/** Everything that can go on, everywhere it can. `?only=events&stage=normal&city=market&light=dusk`. */
+function Events() {
+  const cities = query.get('stage')?.split(',') ?? ['normal'];
+  const shape = { width: 300, height: 250 };
+  return CONDITION_LIST.filter(({ city, id }) => cities.includes(city) && (conditions.length === 0 || conditions.includes(id))).map((condition) => (
+    <div className="row" key={condition.id} style={{ alignItems: 'end' }}>
+      {(condition.sites ?? [undefined]).flatMap((site, i) => {
+        const [x, y] = site?.at ?? cityOf(condition.city).plan.home;
+        const item = { id: condition.id, ...(site && { site: i }), left: 1, since: 0 };
+        return [430, ...(i === 0 ? [1000] : [])].map((width) => (
+          <div key={`${keyOf(item)} ${width}`}>
+            <small>
+              {condition.name}, {site?.place ?? 'everywhere'}
+            </small>
+            <div style={shape}>
+              <CityMap city={condition.city} view={{ x, y, width }} shape={shape} light={light} conditions={[item]} />
+            </div>
+          </div>
+        ));
+      })}
     </div>
-  );
+  ));
 }
 
 function Icons() {
@@ -251,7 +310,74 @@ function Papers() {
   );
 }
 
-function Gallery() {
+/** Everything the drivers say about each other, as it looks on the way. `?only=gossip&who=doris,kev&size=360x640&light=night`. */
+function Overheard() {
+  const width = parseInt(query.get('size') ?? '390', 10);
+  const who = query.get('who')?.split(',');
+  return (
+    <div className="row">
+      {DRIVERS.filter(({ id }) => !who || who.includes(id)).map((d) => (
+        <div key={d.id} className={`app app-${light}`} style={{ flexShrink: 0, width, height: 'auto' }}>
+          <section className="sheet" style={{ gap: 10, maxHeight: 'none' }}>
+            {GOSSIP.filter(({ speaker }) => speaker === d.id).map((line) => (
+              <div key={line.id} className="driving" title={`${line.id}, ${line.category}`}>
+                <Portrait id={d.id} className="portrait-big" />
+                <div className="driving-who">
+                  <h1>{d.name}</h1>
+                </div>
+                <Speech>
+                  <Says says={plain(line)} gossip={line.id} />
+                </Speech>
+              </div>
+            ))}
+          </section>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Both papers after a day somebody else played, in as many cities as you like.
+ * `?only=editions&stage=normal,future,fantasy&seed=40,41&style=1&size=375x553`. A seed's edition is also how many there've been.
+ */
+function Editions({ presses }: { presses: readonly (readonly [CityId, Press])[] }) {
+  const [width, height] = (query.get('size') ?? '390x844').split('x').map(Number);
+  const seeds = query.get('seed')?.split(',').map(Number) ?? [1, 2, 3, 4];
+  const styles = query.get('style')?.split(',').map(Number) ?? [0];
+  return (
+    <div className="row">
+      {presses.flatMap(([city, press]) =>
+        seeds.map((seed, i) => {
+          const how = STYLES[styles[i % styles.length] ?? 0];
+          const run = startRun({ seed, loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
+          if (how) play(run, how);
+          run.city = city;
+          return (
+            <div key={`${city} ${seed}`} className={`app app-${lightFor(run)}`} style={{ width, height }}>
+              <main className="phone" style={{ height, borderRadius: 0, boxShadow: 'none' }}>
+                <header className="top results-top">
+                  <strong>Seed {seed}</strong>
+                  <SoundButton />
+                </header>
+                <section className="sheet sheet-page sheet-edition">
+                  <Edition run={run} before={{ ...newSave(), editions: { [city]: seed }, days: seed }} city={city} press={press} number={seed} />
+                  <footer className="actions">
+                    <button type="button" className="button">
+                      Turn the page
+                    </button>
+                  </footer>
+                </section>
+              </main>
+            </div>
+          );
+        }),
+      )}
+    </div>
+  );
+}
+
+function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }) {
   return (
     <main style={{ font: '14px system-ui', padding: 16, background: '#fff', color: '#240A12' }}>
       <style>{`.portrait{border-radius:14px}
@@ -280,9 +406,22 @@ function Gallery() {
       {(!only || only === 'sounds') && <Soundboard />}
       {(!only || only === 'you') && <Player />}
       {(!only || only === 'icons') && <Icons />}
+      {(!only || only === 'journalists') && (
+        <div className="row">
+          {TITLES.map((id) => (
+            <div key={id} className={`rival-${id} rival`} style={{ width: 260 }}>
+              <Journalist of={id} />
+              {id}
+            </div>
+          ))}
+        </div>
+      )}
       {(!only || only === 'map') && <Maps />}
+      {only === 'events' && <Events />}
       {(!only || only === 'bursts') && <Bursts />}
       {only === 'paper' && <Papers />}
+      {only === 'gossip' && <Overheard />}
+      {only === 'editions' && <Editions presses={presses} />}
       {(!only || only === 'press') && (
         <div className="row">
           {Object.keys(PRESS).map((id) => (
@@ -313,5 +452,8 @@ function Gallery() {
 }
 
 // The rest of the app's styles would only get in the way of the drawings.
-if (only === 'paper') await import('./styles/app.css');
-createRoot(document.getElementById('root') as HTMLElement).render(<Gallery />);
+if (only === 'paper' || only === 'editions' || only === 'gossip') await import('./styles/app.css');
+if (only === 'gossip') await import('./styles/dossier.css');
+const stages = (query.get('stage')?.split(',') ?? ['normal']) as CityId[];
+const presses = only === 'editions' ? await Promise.all(stages.map(async (city) => [city, await PRESSES[city]()] as const)) : [];
+createRoot(document.getElementById('root') as HTMLElement).render(<Gallery presses={presses} />);

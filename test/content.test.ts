@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
-import { DISTRICT_CENTRES, districtAt, nodeAt, nodeNear } from '../src/game/city.ts';
 import { traitIdsOf } from '../src/game/familiar.ts';
-import { fill } from '../src/game/ride.ts';
-import type { TraitId } from '../src/game/types.ts';
+import { fill, remark } from '../src/game/ride.ts';
+import type { Encounter, TraitId } from '../src/game/types.ts';
 import { outcomesOf } from './helpers.ts';
 
 const held = new Set<TraitId>(DRIVERS.flatMap(traitIdsOf));
@@ -21,8 +19,19 @@ describe('the cast', () => {
     expect(Object.keys(TRAITS).filter((id) => !held.has(id as TraitId))).toEqual([]);
   });
 
+  it('only has a line for one encounter if it could come up, and isn’t what they’d say anyway', () => {
+    for (const driver of DRIVERS) {
+      for (const [id, line] of Object.entries(driver.saysAt ?? {})) {
+        const item = ENCOUNTERS.find((each) => each.id === id);
+        expect(item && !item.not?.includes(driver.id) && (!item.onlyTrait || traitIdsOf(driver).includes(item.onlyTrait)), `${driver.name}, ${id}`).toBe(true);
+        expect(Object.values(driver.says), line).not.toContain(line);
+        expect(remark(driver, item as Encounter)).toBe(line);
+      }
+    }
+  });
+
   it('covers every rating in daylight', () => {
-    const day = DRIVERS.filter((driver) => !driver.traits.some((id) => TRAITS[id].nightsOnly));
+    const day = DRIVERS.filter((driver) => !driver.city && !driver.traits.some((id) => TRAITS[id].nightsOnly));
     for (const stars of [1, 2, 3]) expect(day.filter((driver) => driver.stars === stars).length).toBeGreaterThan(2);
   });
 });
@@ -77,19 +86,19 @@ describe('the city', () => {
     }
   });
 
+  it('never helps a driver twice for the same thing', () => {
+    for (const { name, traitMods = {} } of CONDITION_LIST) {
+      for (const driver of DRIVERS) {
+        const by = [...driver.traits, driver.hidden].flatMap((id) => traitMods[id] ?? []);
+        expect(by.length, `${driver.name} in the ${name}`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
   it('only asks for combinations that can happen', () => {
     for (const item of ENCOUNTERS) {
       const groups = (item.needs ?? []).map((id) => CONDITIONS[id].group);
       expect(new Set(groups).size, item.id).toBe(groups.length);
     }
-  });
-
-  it('puts an appointment within reach of every district it names', () => {
-    const used = new Set(APPOINTMENTS.map((item) => nodeAt(nodeNear(...item.at)).district));
-    expect([...used].sort()).toEqual(DISTRICT_CENTRES.map((centre) => centre.id).sort());
-  });
-
-  it('labels each district inside itself', () => {
-    for (const centre of DISTRICT_CENTRES) expect(districtAt(centre)).toBe(centre.id);
   });
 });

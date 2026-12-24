@@ -197,4 +197,5 @@ export const appointment = (id: string): Appointment => {
   return found;
 };
 
-export const HOME = { name: 'Your flat', at: [420, 420] as const };
+/** Where it is depends on the city. */
+export const HOME = 'Your flat';
