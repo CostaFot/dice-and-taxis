@@ -1,6 +1,5 @@
 {
   "name": "get-in-the-fkin-taxi",
-  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Comedy roguelite about booking taxis through a ride-hailing app",
@@ -15,7 +14,8 @@
     "sounds": "node scripts/sounds.ts",
     "themes": "node scripts/themes.ts",
     "instruments": "node scripts/instruments.ts",
-    "listen": "node scripts/listening.ts"
+    "listen": "node scripts/listening.ts",
+    "ship": "node scripts/ship.ts"
   },
   "engines": {
     "node": ">=22.18"

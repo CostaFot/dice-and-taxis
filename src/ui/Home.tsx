@@ -4,6 +4,7 @@ import { Logo } from '../art/Logo.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
 import { appointment } from '../content/appointments.ts';
+import { RELEASES, VERSION } from '../content/changes.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import { PERK_LIST, perkAt } from '../content/perks.ts';
 import { feelingOf } from '../game/feeling.ts';
@@ -14,7 +15,7 @@ import { Boot } from './Boot.tsx';
 import { CityStage } from './CityStage.tsx';
 import { LevelCard } from './DayOver.tsx';
 import { Opens } from './Dossier.tsx';
-import { count, money, time } from './format.ts';
+import { count, day, money, time } from './format.ts';
 import { Corner, Sheet } from './parts.tsx';
 import { Photo } from './Photo.tsx';
 import { game, useStore } from './store.ts';
@@ -111,6 +112,41 @@ function StartOver({ save }: { save: Save }) {
   );
 }
 
+const LOG = 'change-log';
+
+/** Which version this is, for anybody who's asked, and what's in it. */
+const ChangeLog = () => (
+  <>
+    <button type="button" className="log-open" popoverTarget={LOG} aria-label={`Change log. This is version ${VERSION}.`}>
+      <span>
+        Change log <b>v{VERSION}</b>
+      </span>
+    </button>
+    <div id={LOG} className="about" popover="auto">
+      <article className="log">
+        <h2>Change log</h2>
+        <ol>
+          {RELEASES.map(({ version, date, changes }) => (
+            <li key={version}>
+              <h3>
+                v{version} <small>{day(date)}</small>
+              </h3>
+              <ul>
+                {changes.map(({ says }) => (
+                  <li key={says}>{says}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <button type="button" className="button" popoverTarget={LOG} popoverTargetAction="hide">
+          Close
+        </button>
+      </article>
+    </div>
+  </>
+);
+
 /** Fair warning. */
 const Loud = () => (
   <span className="where-to-loud">
@@ -160,6 +196,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
       <CityStage city={run?.city}>
         <Logo className="logo" />
         <Corner />
+        <ChangeLog />
       </CityStage>
       <Sheet name="home">
         <div className="scroll">

@@ -31,6 +31,14 @@ It was Dice & Taxis until then. The brief for it was irreverent, and not mediocr
 - **Under the icon on a phone it's “Fkin Taxi”,** because phones cut the whole name short.
 - **The sign is two lines tall.** The dice used to hang from the ampersand, and now they hang from the strip.
 
+## Versions
+
+- **Every build has a number, a tag and a few lines about it,** from 24 December 2026. Costa wants to know what
+  went in and when, and his brother wants to know which one he's testing. [AGENTS.md](../AGENTS.md) says how.
+- **The number's on the home screen without opening anything,** and pressing it opens the change log. It's the app
+  talking, so where each change came from is in the file and not on the screen.
+- **The first four were numbered afterwards.** 0.1.0 is everything before Costa's brother started sending notes.
+
 ## What's funny
 
 From Costa's notes on the comedy, 24 December 2026. How it's done is in [writing.md](writing.md), and who
@@ -130,6 +138,13 @@ From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the
   the limit costs nothing. It's only what it's called.
 - **It says what you'd have left before you offer:** the fare, the pay, and what that makes. It's a
   guess, and says so. If they'd make you late the pay isn't in it, and the insurance is.
+- **Whoever's just been on offer gives somebody else a turn.** Costa's brother kept seeing the same faces, 24
+  December 2026. Two in five of the drivers on offer had been there the day before, because nothing was
+  remembered overnight and the drivers you turned down didn't count. Now it's under one in three, and somebody
+  from the journey before turns up one time in a hundred, where it was eight. Four others have to turn up before
+  anybody can come back, and forty before they're as likely as they were. Nobody's ever kept away. Only which
+  drivers changes and not how good they are, so the game's as hard as it was. There are eight with one star and
+  they're the commonest, so they'll always be the faces you know best.
 - **A button you can't use says why when you press it.** While nobody's chosen, what each button does,
   what it costs and how often you can have it are listed where the offer goes.
 - **Anything that changes your money or your time looks the same everywhere:** a coin or a clock, an
@@ -247,7 +262,8 @@ note calls the City of Unreason. You pick one before the day starts.
   blame has a sign over it. You can tell without reading the card.
 - **“Anyone who knows the city” is a list,** in `good-at.ts`, and a driver on it has the number next to
   their trait while it counts. Nobody should have to guess who it means.
-- **The two locals turn up more than their share.** You'd have to be lucky to see them otherwise.
+- **The two locals turn up more than their share.** You'd have to be lucky to see them otherwise. Since they
+  started taking turns like everybody else it's twice their share and not four times.
 - **The app points landmarks out as you pass them,** once each. Tap one to hear it again.
 - **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and
   a tunnel half. At full length nobody was ever sent up or down one, and two of Future City's events are
