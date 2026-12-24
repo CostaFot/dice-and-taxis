@@ -176,7 +176,7 @@ describe('when it gets said', () => {
       const style = STYLES[seed % STYLES.length];
       if (style) play(run, style);
       rides += run.results.filter(({ review }) => review).length;
-      told += run.overheard?.length ?? 0;
+      told += (run.overheard ?? []).filter((id) => gossipBy(id)).length;
     }
     expect(told / rides).toBeGreaterThan(0.27);
     expect(told / rides).toBeLessThan(0.41);

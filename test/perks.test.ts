@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { PERK_LIST, PERKS } from '../src/content/perks.ts';
+import { canWait, couldWait } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { oddsFor } from '../src/game/ride.ts';
+import { CHEAPEST_RIDE, JOURNEYS, MARKET } from '../src/game/tuning.ts';
 import type { ActiveEncounter, ConditionId, PerkId, Run, Title } from '../src/game/types.ts';
-import { called, meet, riding, until } from './helpers.ts';
+import { booking, called, meet, riding, until } from './helpers.ts';
 
 /** Somebody who's got this far with these. */
 const having = (perks: Partial<Record<PerkId, number>>) => ({ loadout: loadoutFor({ ...newSave(), perks }) });
@@ -133,5 +135,80 @@ describe('perks with titles', () => {
     perform(run, { type: 'continue' });
     advance(run, 1);
     expect(paidFor(run, 'Compensation')).toBe(0);
+  });
+});
+
+describe('having a driver wait', () => {
+  /** Gets there with this much money, and with whoever this is. */
+  const there = (money = 100, options: Parameters<typeof having>[0] = { meter: 1 }): Run => {
+    const run = riding('gloria', having(options));
+    if (run.ride) run.ride.stops = [];
+    run.money = money;
+    run.journey.pay = 0;
+    until(run, () => run.phase === 'results');
+    return run;
+  };
+  const next = (run: Run): Run => {
+    perform(run, { type: 'continue' });
+    perform(run, { type: 'start' });
+    return run;
+  };
+  const about = (run: Run) => run.market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
+
+  it('puts them on the next list, as one of the usual number, for money that’s on the receipt', () => {
+    const run = there();
+    const had = run.money;
+    expect(couldWait(run)).toBe('gloria');
+    perform(run, { type: 'wait' });
+    // Once is enough.
+    perform(run, { type: 'wait' });
+    expect(run.money).toBe(had - MARKET.waitCost);
+    const result = run.results.at(-1);
+    expect(result?.moneyAfter).toBe(run.money);
+    expect(result?.ledger.at(-1)).toEqual({ kind: 'cost', label: 'Keeping Gloria', amount: -MARKET.waitCost });
+    next(run);
+    expect(about(run)[0]).toBe('gloria');
+    expect(about(run)).toHaveLength(MARKET.atStart);
+    expect(new Set(about(run)).size).toBe(MARKET.atStart);
+    expect(run.market.slots[0]?.ask).toBeGreaterThan(0);
+    expect(run.waiting).toBeUndefined();
+  });
+
+  it('is only for the one list', () => {
+    const run = there();
+    perform(run, { type: 'wait' });
+    next(run);
+    perform(run, { type: 'refresh' });
+    expect(about(run)).not.toContain('gloria');
+  });
+
+  it('leaves everybody else’s day as it was', () => {
+    const [without, unpaid] = [next(there(100, {})), next(there())];
+    expect(unpaid.market).toEqual(without.market);
+  });
+
+  it('isn’t there without the perk, on the last journey, or if nobody got you there', () => {
+    expect(couldWait(there(100, {}))).toBeNull();
+    const last = riding('gloria', having({ meter: 1 }));
+    last.index = JOURNEYS - 1;
+    if (last.ride) last.ride.stops = [];
+    until(last, () => last.phase === 'results');
+    expect(couldWait(last)).toBeNull();
+    const skipped = booking(having({ meter: 1 }));
+    perform(skipped, { type: 'skip' });
+    expect(skipped.phase).toBe('results');
+    expect(couldWait(skipped)).toBeNull();
+  });
+
+  it('won’t take the money for the next ride', () => {
+    const run = there();
+    run.money = MARKET.waitCost + CHEAPEST_RIDE - 5;
+    expect(canWait(run)).toBe(false);
+    perform(run, { type: 'wait' });
+    expect(run.waiting).toBeUndefined();
+    expect(run.money).toBe(MARKET.waitCost + CHEAPEST_RIDE - 5);
+    run.money += 5;
+    perform(run, { type: 'wait' });
+    expect(run.waiting).toBe('gloria');
   });
 });

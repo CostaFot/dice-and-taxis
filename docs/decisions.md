@@ -72,6 +72,23 @@ From Costa's brief on gossip, 24 December 2026.
 - **You hear all of somebody's lines before any of them comes round again.** They're remembered in the same
   list as the encounters.
 
+## What they say to you
+
+From MikeFot's brief in issue 8, 24 December 2026.
+
+- **It's the same bubble, and it's only a remark.** There's no answer to give, no score, and nothing in the save but
+  which lines you've heard, which are in the same list as the gossip.
+- **There are four kinds:** to you, about something you've just decided, about what's going on, and about nothing
+  much. Everybody has some of each.
+- **It's about one ride in three, once at most.** It's never on a ride that had gossip in it, and never while an
+  inspector's after you. It waits until there's time to read it.
+- **Something that's only true now comes first:** the weather, being late, somebody else having left you behind.
+  What they've never said to you comes before what they have.
+- **It only knows what's really happened.** A line about a choice goes by the kind of option it was and never by
+  its words, so changing an option can't break one. When nobody chose anything, nobody says anything about it.
+- **It has dice of its own,** like gossip. A day goes exactly the way it would have without.
+- **Nothing about what you're wearing.** The rules don't know what you look like, and it isn't worth telling them.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It
@@ -185,6 +202,11 @@ either.
   but the home screen.
 - **On a big screen it sits on plain asphalt grey.** It was maroon for an hour, and that much of any
   colour is too much.
+
+**A phone on its side is asked to turn round,** and the clock stops until it has. Nothing in the game is
+laid out for a screen that short, and the drivers were left with no room at all, so nobody could book. A
+small window on a computer doesn't get asked, and neither does half a phone's screen, which can be wider
+than it's tall. Once the game's on somebody's home screen it stays upright by itself.
 
 ## The countdown
 
@@ -531,7 +553,15 @@ way. Four more do.
   worth it as well, if you've got the time.
 - **Each rank has a name, and takes the place of the last.** The name is what goes on the dice, so you
   can see when it was you and not the driver.
-- **There isn't one for sticking with the same drivers.** Nobody should lose out by trying somebody new.
+- **Nothing pays you for sticking with the same drivers.** Nobody should lose out by trying somebody new.
+  **Keep the meter running** lets you, and charges for it: ƒ10 when a ride's over, and whoever brought you
+  is on the next list. The fare's still extra. It was Mike's idea.
+  - They take one of the usual places, stay as long as they ever would, and come back even if they
+    otherwise wouldn't have yet. It's for that one list, so new faces or a shift change can lose them.
+  - It goes on the receipt you're looking at. You can't pay it if that leaves too little for any ride,
+    and it isn't offered after the last journey or when nobody got you there.
+  - Paying for somebody good with ƒ100 or more in hand gets a new player a perfect day about two more
+    times in a hundred. From ƒ60 it's no help, because more days end with no money.
 - **None of them is the one to have.** On its own, all three ranks of the first three get a new player to
   the end of about one more day in ten. Leaving three minutes earlier is still worth twice that. The
   letter hardly helps with finishing. You just lose with more money.

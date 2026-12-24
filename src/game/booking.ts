@@ -8,7 +8,7 @@ import { traitIdsOf } from './familiar.ts';
 import { COIN, toFive } from './money.ts';
 import { atFirst, formsAtFirst } from './powers.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
-import { cityFor, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
+import { cityFor, endingOf, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
 import { conditionsAt, streetsNow } from './trouble.ts';
 import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
 import type { AbilityId, DistrictId, Driver, DriverId, Effects, NodeId, Offer, Run, Trait } from './types.ts';
@@ -95,9 +95,10 @@ function askingPrice(run: Run, d: Driver): number {
   return Math.max(FARE.least, toFive(going * FARE.stars[d.stars] * rate * run.journey.surge * local * nudge));
 }
 
-function addDriver(run: Run, slot: number): void {
+/** Somebody who's been paid to be there stays as long as they ever would. Anybody else might not. */
+function addDriver(run: Run, slot: number, waiting?: DriverId): void {
   const { market, journey } = run;
-  const id = chooseDriver(run);
+  const id = waiting ?? chooseDriver(run);
   if (!id) return;
   seen(run, id);
   const d = driver(id);
@@ -105,7 +106,7 @@ function addDriver(run: Run, slot: number): void {
   const node = nearby.length > 0 ? pick(run, nearby) : journey.from;
   const [shortest, longest] = MARKET.stay[d.stars];
   const patience = conditionsHere(run).reduce((all, condition) => all * (condition.stay ?? 1), 1);
-  const stay = between(run, shortest, longest) * patience;
+  const stay = (waiting ? longest : between(run, shortest, longest)) * patience;
   market.slots[slot] = {
     key: market.nextKey++,
     driver: id,
@@ -149,15 +150,40 @@ function replaceEveryone(run: Run): void {
 }
 
 export function openMarket(run: Run): void {
-  const { market, loadout } = run;
+  const { market, loadout, waiting } = run;
   market.slots = Array.from({ length: loadout.slots }, () => null);
   market.fill = market.slots.map(() => nextGap(run));
   market.wave = between(run, MARKET.wave[0], MARKET.wave[1]);
   market.selected = null;
   market.bid = null;
   market.amount = 0;
-  for (let slot = 0; slot < MARKET.atStart; slot++) addDriver(run, slot);
+  // They're one of the ones who'd have been there anyway, so nobody else has any less of a chance.
+  for (let slot = 0; slot < MARKET.atStart; slot++) addDriver(run, slot, slot === 0 ? waiting : undefined);
+  if (waiting) notify(run, `${driver(waiting).short} waited, as agreed.`);
+  delete run.waiting;
   run.phase = 'booking';
+}
+
+/* Having somebody wait */
+
+/** Who could be paid to wait: whoever got the player here, if there's somewhere to go next and they've got the perk. */
+export function couldWait(run: Run): DriverId | null {
+  if (!run.loadout.waits || run.phase !== 'results' || endingOf(run)) return null;
+  return run.results.at(-1)?.review?.driver ?? null;
+}
+
+/** Whether there'd be enough left to go anywhere. */
+export const canWait = (run: Run): boolean => run.money - MARKET.waitCost >= CHEAPEST_RIDE;
+
+/** It goes on the receipt they're looking at, since that's when they paid it. */
+export function haveWait(run: Run): void {
+  const id = couldWait(run);
+  const result = run.results.at(-1);
+  if (!id || !result || run.waiting || !canWait(run)) return;
+  pay(run, `Keeping ${driver(id).short}`, -MARKET.waitCost);
+  run.waiting = id;
+  result.ledger = run.ledger;
+  result.moneyAfter = run.money;
 }
 
 /* Offers */

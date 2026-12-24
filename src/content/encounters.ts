@@ -556,7 +556,7 @@ const list: readonly Encounter[] = [
         trait: 'intimidating',
         choice: 0,
         good: true,
-        outcome: { text: '{driver} gets out to ask what they mean. They ask {them} for protection.', news: 'Racket asks {driver} for protection', minutes: -3 },
+        outcome: { text: '{driver} gets out to ask what they mean. They ask {driver} for protection.', news: 'Racket asks {driver} for protection', minutes: -3 },
       },
       {
         trait: 'protection',

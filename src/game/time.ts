@@ -1,6 +1,7 @@
 import { offerBy, rideMinutes } from './booking.ts';
 import { tierOf, wayOf } from './run.ts';
-import type { Run } from './types.ts';
+import { CLOCK } from './tuning.ts';
+import type { Ride, Run } from './types.ts';
 
 /** Minutes until an ordinary driver reaches you, for guessing before you've picked one. */
 const PICKUP = 6;
@@ -41,3 +42,12 @@ export function timeLeft(run: Run): TimeLeft {
 
 /** The same, whoever you're looking at. It only goes down while you're finding a car, so it's for whatever shouldn't change its mind with every tap. */
 export const clockLeft = (run: Run): TimeLeft => timeLeft({ ...run, market: { ...run.market, selected: null } });
+
+/** Seconds of road before something happens, or they're there. */
+export const untilNext = (ride: Pick<Ride, 'stops' | 'done' | 'left'>): number =>
+  (((ride.stops[0] ?? 1) - ride.done) / (1 - ride.done)) * (ride.left / CLOCK.driving);
+
+/** Seconds to notice that somebody's talking, and how many letters get read in one. */
+const READING = { notice: 0.5, letters: 18 };
+
+export const toRead = (says: string): number => READING.notice + says.length / READING.letters;

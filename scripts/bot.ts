@@ -1,7 +1,7 @@
 import { driver } from '../src/content/drivers.ts';
 import { encounter } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
-import { acceptChance, offerBy, priceOf, ready } from '../src/game/booking.ts';
+import { acceptChance, couldWait, offerBy, priceOf, ready } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { knownTraits } from '../src/game/familiar.ts';
 import { type Likely, likely } from '../src/game/likely.ts';
@@ -256,6 +256,8 @@ export function play(run: Run, style: Style): Trace {
       }
       case 'results':
         trace.seconds += 7;
+        // Three stars and money to spare. Which is most of what anybody knows about who's worth keeping.
+        if (style.reads && run.money >= 100 && driver(couldWait(run) ?? 'gloria').stars === 3) perform(run, { type: 'wait' });
         perform(run, { type: 'continue' });
         break;
       default:

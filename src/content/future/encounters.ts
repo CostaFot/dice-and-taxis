@@ -607,7 +607,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'It’s confidence. {driver} doesn’t need the map. {driver} doesn’t need the road.', news: 'Confident driver leaves road', minutes: 10 },
       rough: { text: 'It’s curiosity. “What’s that?” says {driver}. It’s a wall. “What’s it for?”', news: 'Driver asks what wall is for', minutes: 6 },
-      fine: { text: 'It’s manners. {They} lets one car out, and thanks you for coming.', news: 'Driver thanks passenger for coming', minutes: 1 },
+      fine: { text: 'It’s manners. {driver} lets one car out, and thanks you for coming.', news: 'Driver thanks passenger for coming', minutes: 1 },
       brilliant: { text: 'It’s punctuality. It runs out at midnight, so you make the most of it.', news: 'Punctuality runs out at midnight', minutes: -6 },
     },
     specials: [

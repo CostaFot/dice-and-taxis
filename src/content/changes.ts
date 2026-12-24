@@ -23,6 +23,39 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.5.2',
+    date: '2026-12-24',
+    changes: [
+      { says: 'On a small phone, nobody has to scroll to see how it went with the inspector.', ticket: 'COS-580' },
+      { says: 'In Firefox, the map’s old pictures no longer pile up while you play.', ticket: 'COS-577', issue: 1 },
+      { says: 'The sound shouldn’t have tiny gaps in it on a phone any more.', ticket: 'COS-585' },
+    ],
+  },
+  {
+    version: '0.5.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'If your phone’s on its side, the game asks you to turn it back, and stops the clock until you do.', ticket: 'COS-579' },
+    ],
+  },
+  {
+    version: '0.5.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Drivers now talk to you as well as about each other. You don’t have to answer.', ticket: 'COS-535', issue: 8 },
+      { says: 'They’ve noticed the weather, the time and what you just decided. Some of them have views.', ticket: 'COS-535', issue: 8 },
+      { says: 'All 54 drivers have been checked, and each of them is still the same person.', ticket: 'COS-572', issue: 10 },
+      { says: 'Keith & Marge are now counted as two people.' },
+    ],
+  },
+  {
+    version: '0.4.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'A new perk, Keep the meter running. Pay ƒ10 when a ride’s over and that driver’s on your next list.', ticket: 'COS-563', issue: 1 },
+    ],
+  },
+  {
     version: '0.3.2',
     date: '2026-12-24',
     changes: [

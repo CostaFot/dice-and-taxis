@@ -49,7 +49,7 @@ For looking at rare things while developing:
 - `/gallery.html?only=paper` is the front page after eight days that the bots played. `&seed=24,27`
   picks the days, `&style=1` which bot, and `&size=375x553` the phone.
 - `/gallery.html?only=gossip` is everything the drivers say about each other, in the bubble. `&who=doris,kev`
-  picks who's talking, and `&size=360` how wide the phone is.
+  picks who's talking, and `&size=360` how wide the phone is. `?only=chat` is everything they say to the player.
 - `/gallery.html?only=editions&stage=normal,future,fantasy` is the two papers in each city, and takes the
   same `seed`, `style` and `size`. `?only=journalists` is who writes them.
 
@@ -121,6 +121,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
   - `gossip.ts` is when a driver says something about one of the others, and which thing. It has dice of its
     own, so it can't change how a day goes.
+  - `chat.ts` is the same for what a driver says to the player: as they set off, or about a choice that's just been
+    made. It never lands on a ride with gossip in it. `overheard` on a run is both, and they're told apart by id.
   - `edition.ts` does the same for the two papers that come out instead on a day worth remembering.
     `milestoneOf` in `progress.ts` says which days those are.
   - `familiar.ts` says how well the player knows each driver, what's come out about them and what's new.
@@ -139,7 +141,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   a quiet one. `papers/` has a file for each city, with everything its two papers have ever written, and
   another each in `papers/cast/` for the 35 drivers who came later. `papers/local/` is what they make of
   whatever only ever happens in Future City or Fantasy City.
-  `gossip.ts` is what the drivers say about each other, and what they make of each other.
+  `gossip.ts` is what the drivers say about each other, and what they make of each other. `chat.ts` is what they
+  say to the player.
   - `cast/` is the 35 drivers who came later: `town.ts` is people from round here, `legends.ts` champions and
     anybody else who's very fast, and `wonders.ts` the ones who change, make deals or need feeding. Their traits
     are in there too, and so is the encounter each of them has to themselves, in `signatures.ts`. The pictures
@@ -227,6 +230,10 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   before anything happens, so anybody who drives fast needs a few that are nearer 35. If it's a story, it goes
   under “Stories they tell” in [docs/cast.md](docs/cast.md), so that anybody else who tells it gets it right. A
   line about somebody who only works in one city is only said there, so they don't count towards anybody's five.
+- **Something a driver says to the player:** a line under them in `chat.ts`. `toYou` and `justThem` can come out at any
+  time, `onTheWay` says what has to be true (`needs` is any one of these conditions, and `when` is all of these
+  facts), and `picked` is about a choice: `chose` is what kind, and `went` how it turned out. A new fact goes in
+  `Fact`, and `factsNow` works it out. It has the same room as gossip, and nobody else's name goes in it.
 - **A talent:** `talent` on the driver, and how they came by it in `dossiers.ts`. It's an ordinary trait
   that's always at work, and nobody's told about it until they've done enough journeys. Keep it to about
   2, on something their other traits don't help with, and keep it to a few drivers.

@@ -36,7 +36,7 @@ export interface Save {
   /** Drivers whose hidden trait is known, and drivers ridden with. */
   known: DriverId[];
   met: DriverId[];
-  /** Encounters they've had and gossip they've been told, latest last. */
+  /** Encounters they've had, gossip they've been told and what's been said to them, latest last. */
   heard: string[];
   days: number;
   best: number;
@@ -133,6 +133,7 @@ export function loadoutFor(save: Save): Loadout {
     extraMinutes: rank(save, 'early'),
     acceptBonus: 0.05 * rank(save, 'handshake'),
     lateRefund: 0.3 * rank(save, 'insurance'),
+    waits: rank(save, 'meter') > 0,
     perks: Object.fromEntries(PERK_LIST.filter(({ id, titles }) => titles && rank(save, id) > 0).map(({ id }) => [id, rank(save, id)])),
   };
 }

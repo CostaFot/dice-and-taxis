@@ -1,5 +1,6 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
+import { CHAT } from '../src/content/chat.ts';
 import { OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
@@ -27,7 +28,7 @@ import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every choice, every driver, everything they can turn into, their dossier and everything they say about each other and to the player, the photo, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -292,6 +293,29 @@ async function powers(page: Page): Promise<void> {
   }
 }
 
+/** The end of a ride with somebody who could be paid to wait: before, after, and when there isn't the money. */
+async function waiting(page: Page): Promise<void> {
+  const longest = DRIVERS.reduce((a, b) => (b.short.length > a.short.length ? b : a)).id;
+  const there = riding(longest, { loadout: loadoutFor({ ...newSave(), perks: { meter: 1 } }) });
+  if (there.ride) there.ride.stops = [];
+  until(there, () => there.phase === 'results');
+  const states: Record<string, (run: Run) => void> = {
+    asking: () => {},
+    agreed: (run) => perform(run, { type: 'wait' }),
+    'not enough money': (run) => Object.assign(run, { money: 15 }),
+  };
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const [name, set] of Object.entries(states)) {
+      const run = structuredClone(there);
+      set(run);
+      await open(page, run);
+      if (!(await page.ask<boolean>(`document.querySelector('.waiting') !== null`))) report('nobody’s asked to wait', name);
+      await check(page, `${width}×${height}, having somebody wait, ${name}`);
+    }
+  }
+}
+
 /** More money than anybody's going to have, with every button there is: on offer, haggled over, being thought about, and with nobody chosen. */
 async function sums(page: Page): Promise<void> {
   const perks = Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks]));
@@ -536,6 +560,34 @@ async function home(page: Page): Promise<void> {
   }
 }
 
+/** On its side, a phone gets asked to turn round, and the clock waits. Half a phone's screen is only a small one. */
+async function sideways(page: Page): Promise<void> {
+  const run = newRun();
+  perform(run, { type: 'start' });
+  const clock = `document.querySelector('.meter')?.textContent`;
+  for (const [width, height] of [[568, 320], [800, 300], [844, 390], [932, 430]] as const) {
+    await page.size(390, 844);
+    await open(page, run);
+    await page.size(width, height);
+    await sleep(100);
+    const where = `${width}×${height}, on its side`;
+    const cut = await page.ask<boolean | null>(`(() => { const it = document.querySelector('.sideways'); return it && (it.scrollHeight > it.clientHeight + 1 || it.scrollWidth > it.clientWidth + 1); })()`);
+    if (cut === null) report('nobody’s asked to turn it round', where);
+    else if (cut) report('doesn’t fit', where);
+  }
+  // Long enough for a minute to go by, if any are.
+  const was = await page.ask<string>(clock);
+  await sleep(6000);
+  if ((await page.ask<string>(clock)) !== was) report('the clock’s still going', 'on its side');
+  await page.size(390, 844);
+  await sleep(6000);
+  if (await page.ask<boolean>(`document.querySelector('.sideways') !== null`)) report('turning it back does nothing', 'on its side');
+  if ((await page.ask<string>(clock)) === was) report('the clock never starts again', 'on its side');
+  await page.size(412, 400);
+  await sleep(100);
+  if (await page.ask<boolean>(`document.querySelector('.sideways') !== null`)) report('asked to turn a phone that’s the right way up', '412×400');
+}
+
 /** Every city there is to go to, all on the one screen. */
 async function where(page: Page): Promise<void> {
   for (const [width, height] of PHONES) {
@@ -599,24 +651,36 @@ async function papers(page: Page): Promise<void> {
   }
 }
 
-/** Everything they say about each other, in the bubble on a real ride. If one's too long, the map jumps when it's said. */
-async function gossip(page: Page): Promise<void> {
-  const [first] = GOSSIP as readonly [Gossip];
-  const run = riding(first.speaker);
-  Object.assign(run.ride as Ride, { says: plain(first), gossip: first.id });
-  const lines = GOSSIP.map(({ segments }) => segments.map((each) => (each.type === 'text' ? each.text : `<b class="mention">${nameIn(each)}</b>`)).join(''));
+/** Puts these in the bubble on a real ride, one after another. If one's too long, the map jumps when it's said. */
+async function inBubble(page: Page, run: Run, bubble: string, lines: readonly string[]): Promise<void> {
   for (const [width, height] of PHONES) {
     await page.size(width, height);
     await open(page, run);
     const tooLong = await page.ask<string[]>(`document.fonts.ready.then(() => {
-      const bubble = document.querySelector('.driving .speech:has(.mention)');
+      const bubble = document.querySelector(${JSON.stringify(bubble)});
+      const says = document.createElement('span');
+      bubble.replaceChildren(says);
       return ${JSON.stringify(lines)}.filter((line) => {
-        bubble.firstChild.innerHTML = line;
+        says.innerHTML = line;
         return bubble.offsetHeight > parseFloat(getComputedStyle(bubble).minHeight) || bubble.scrollWidth > bubble.clientWidth;
       });
     })`);
     for (const line of tooLong) report(`too long for the bubble: ${line.replace(/<[^>]*>/g, '')}`, `${width}×${height}`);
   }
+}
+
+/** Everything they say about each other. */
+async function gossip(page: Page): Promise<void> {
+  const [first] = GOSSIP as readonly [Gossip];
+  const run = riding(first.speaker);
+  Object.assign(run.ride as Ride, { says: plain(first), gossip: first.id });
+  const lines = GOSSIP.map(({ segments }) => segments.map((each) => (each.type === 'text' ? each.text : `<b class="mention">${nameIn(each)}</b>`)).join(''));
+  await inBubble(page, run, '.driving .speech:has(.mention)', lines);
+}
+
+/** And everything they say to the player. */
+async function chat(page: Page): Promise<void> {
+  await inBubble(page, riding('doris'), '.driving .speech', CHAT.map(({ says }) => says));
 }
 
 /**
@@ -708,7 +772,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, choices, cast, powers, dossiers, papers, editions, gossip, photo, home, where })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, choices, cast, powers, dossiers, papers, editions, gossip, chat, photo, home, where, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

@@ -1,6 +1,6 @@
 import type { Driver, DriverId } from '../game/types.ts';
 import { LEGENDS } from './cast/legends.ts';
-import { he, it, she } from './cast/pronouns.ts';
+import { he, it, she, they } from './cast/pronouns.ts';
 import { TOWN } from './cast/town.ts';
 import { WONDERS } from './cast/wonders.ts';
 
@@ -383,7 +383,7 @@ export const DRIVERS: readonly Driver[] = [
     id: 'dunmores',
     name: 'Keith & Marge',
     short: 'Keith',
-    pronouns: he,
+    pronouns: they,
     stars: 2,
     traits: ['bickering'],
     hidden: 'margeIsRight',
