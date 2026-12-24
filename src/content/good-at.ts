@@ -6,10 +6,10 @@ const GOOD_AT = {
   beingCareful: ['grandma', 'selfDriving', 'timetable', 'strict', 'calmPresence', 'precision'],
   engines: ['nansBoy', 'onCall', 'questionableVehicle', 'oldSchool'],
   animals: ['intimidating', 'cuteDistraction', 'charisma'],
-  technology: ['selfDriving', 'rightOfWay', 'backDoors'],
-  electricity: ['selfDriving', 'rightOfWay', 'backDoors'],
-  lowerLevels: ['getaway', 'nightsOnly', 'backDoors'],
-  stayingDry: ['selfDriving', 'rightOfWay', 'nightsOnly'],
+  technology: ['selfDriving', 'rightOfWay', 'backDoors', 'comboStreak', 'alternateMode', 'combatProtocols'],
+  electricity: ['selfDriving', 'rightOfWay', 'backDoors', 'electricBoost', 'alternateMode'],
+  lowerLevels: ['getaway', 'nightsOnly', 'backDoors', 'familyBusiness', 'unofficialShortcut', 'silentArrival'],
+  stayingDry: ['selfDriving', 'rightOfWay', 'nightsOnly', 'noFear', 'efficiency', 'runwayMentality'],
 } as const satisfies Record<string, readonly TraitId[]>;
 
 /** For a condition's `traitMods`: everybody who's good at this adds so much to every roll. */

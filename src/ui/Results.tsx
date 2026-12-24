@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
+import { nearestTo } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
 import { droppedBy } from '../game/run.ts';
 import { TRAITS } from '../content/traits.ts';
@@ -173,7 +174,7 @@ export function Results({ run }: { run: Run }) {
 
           {result.learned && (
             <SecretCard who={driver(result.learned.driver).short} name={TRAITS[result.learned.trait].name} wait={1.6} once={`${once} secret`}>
-              {TRAITS[result.learned.trait].blurb}
+              {nearestTo(TRAITS[result.learned.trait].blurb, cityOf(run))}
             </SecretCard>
           )}
           {!slip?.talent && cameOut}

@@ -72,9 +72,8 @@ const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barr
 /** Where it happens. The ones that can happen anywhere go by `stage`. */
 const cityOfScene = (id: SceneId): CityId => {
   const stage = (query.get('stage') ?? 'normal') as CityId;
-  const { needs: [first] = [], cities } = ENCOUNTERS.find(({ scene }) => scene === id) ?? {};
-  const own = first ? [CONDITIONS[first].city] : cities;
-  return !own || own.includes(stage) ? stage : (own[0] as CityId);
+  const own = ENCOUNTERS.filter(({ scene }) => scene === id).map(({ needs: [first] = [], cities }) => (first ? [CONDITIONS[first].city] : cities));
+  return own.some((cities) => !cities || cities.includes(stage)) ? stage : (own[0]?.[0] as CityId);
 };
 
 /** Every view of every city with nothing in the way. `?only=views&stage=future`. */

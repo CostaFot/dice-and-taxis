@@ -142,6 +142,7 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
   const trips = history?.trips ?? 0;
   const out = outAfter(id, trips);
   const known = (run ?? save).known.includes(id);
+  const city = run?.city ?? 'normal';
   const [pokes, setPokes] = useState(0);
   const lines = [d.quote, ...d.idle];
   const poke = () => {
@@ -188,10 +189,10 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
           <section className="dossier-about">
             {file && <p>{file.about}</p>}
             {d.traits.map((trait) => (
-              <TraitLine key={trait} id={trait} />
+              <TraitLine key={trait} id={trait} city={city} />
             ))}
             {known ? (
-              <TraitLine id={d.hidden} hidden />
+              <TraitLine id={d.hidden} city={city} hidden />
             ) : (
               <p className="trait-line">
                 <strong className="secret">Hiding something.</strong> Finish a ride with {d.pronouns.them} to find out what.
