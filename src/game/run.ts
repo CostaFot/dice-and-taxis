@@ -11,7 +11,7 @@ import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
 import { forBeingEarly } from './perks.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
-import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, streetsRound, troubleOf } from './trouble.ts';
+import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, streetsRound, troubleOf, wayInto } from './trouble.ts';
 import {
   CHEAPEST_RIDE,
   CONDITION_GOES,
@@ -21,6 +21,7 @@ import {
   JOURNEYS,
   LONGEST_DIVERSION,
   MOST_CONDITIONS,
+  NEARBY,
   PACE,
   RATING,
   REVIEW,
@@ -214,7 +215,8 @@ export function facing({ event, avoided, way, ways }: Journey, active: readonly 
   const isAhead = (item: ActiveCondition) => {
     if (event) return item.id === event && way === 0;
     const trouble = troubleOf(item);
-    return trouble !== null && (item.id === avoided ? trouble.shut.size > 0 : stretches(route).some((stretch) => isIn(item, stretch)));
+    if (!trouble) return false;
+    return item.id === avoided ? trouble.shut.size > 0 : wayInto(item, route) !== undefined || stretches(route).some((stretch) => isIn(item, stretch));
   };
   return active.find(isAhead) ?? null;
 }
@@ -231,7 +233,12 @@ export function placeStops(journey: Journey, active: readonly ActiveCondition[],
   if (!item || !route) return [...stops];
   // Shares of the way there. Nothing ever happens at either end.
   const shares = Array.from({ length: 41 }, (_, i) => 0.12 + i * 0.02);
-  const isThere = (share: number) => reaches(item, spotOn(route, share));
+  // Whatever happens at a portal happens before you've gone in.
+  const door = wayInto(item, route);
+  const isThere = (share: number) => {
+    const spot = spotOn(route, share);
+    return door ? Math.hypot(spot.x - door.x, spot.y - door.y) <= NEARBY : reaches(item, spot);
+  };
   if (ahead) {
     const there = shares.filter(isThere);
     const middle = there[Math.floor(there.length / 2)];

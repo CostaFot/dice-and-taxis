@@ -1,7 +1,7 @@
 import { type City, type Point, roadId } from '../game/city.ts';
 import type { Trouble } from '../game/trouble.ts';
 import { type Bit, toss } from './air.ts';
-import { among, type Happening, inView, lot, onScreen, oval, put, shadow, sized, stand, thin, walk } from './ground.ts';
+import { among, type Happening, inView, lot, onScreen, oval, point, put, shadow, sized, stand, thin, walk } from './ground.ts';
 import type { Paint } from './paint.ts';
 import { crowd, flying, jam, kerbs, procession, runs, spread, type Standing } from './streetlife.ts';
 
@@ -9,8 +9,6 @@ import { crowd, flying, jam, kerbs, procession, runs, spread, type Standing } fr
 
 const CARS: readonly Paint[] = ['flame', 'blue', 'teal', 'cream', 'violet', 'lime'];
 const CLOTHES: readonly Paint[] = ['pink', 'sky', 'cab', 'violet', 'teal', 'cream', 'flame'];
-
-const point = ([x, y]: readonly [number, number]): Point => ({ x, y });
 
 /** Walking about, then all up at once, round the square and down again. They voted on it. */
 export function pigeons(_: City, { site }: Trouble): Happening {

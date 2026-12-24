@@ -5,10 +5,12 @@ const GOOD_AT = {
   theCity: ['localExpert', 'getaway', 'nightsOnly', 'connected', 'knowsEveryone', 'localNetwork'],
   beingCareful: ['grandma', 'selfDriving', 'timetable', 'strict', 'calmPresence', 'precision'],
   engines: ['nansBoy', 'onCall', 'questionableVehicle', 'oldSchool'],
-  animals: ['intimidating', 'cuteDistraction', 'charisma'],
+  animals: ['intimidating', 'cuteDistraction', 'charisma', 'hedgeMagic'],
   technology: ['selfDriving', 'rightOfWay', 'backDoors', 'comboStreak', 'alternateMode', 'combatProtocols'],
   electricity: ['selfDriving', 'rightOfWay', 'backDoors', 'electricBoost', 'alternateMode'],
   lowerLevels: ['getaway', 'nightsOnly', 'backDoors', 'familyBusiness', 'unofficialShortcut', 'silentArrival'],
+  magic: ['hedgeMagic', 'nightsOnly', 'wishGranted', 'temptingOffer', 'temporalShift'],
+  heavyVehicles: ['grandma', 'bickering', 'greekTime', 'alternateMode', 'noFear', 'knightErrant'],
   stayingDry: ['selfDriving', 'rightOfWay', 'nightsOnly', 'noFear', 'efficiency', 'runwayMentality'],
 } as const satisfies Record<string, readonly TraitId[]>;
 

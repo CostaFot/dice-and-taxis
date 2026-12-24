@@ -267,7 +267,8 @@ describe('sounds', () => {
   });
 
   it('has something for every scene there’s an encounter for', () => {
-    const missing = [...new Set(ENCOUNTERS.map((item) => item.scene))].filter((id) => !(`scene/${id}` in SOUNDS));
+    const all = ENCOUNTERS.flatMap(({ scene, variants = [] }) => [scene, ...variants.flatMap((variant) => variant.scene ?? [])]);
+    const missing = [...new Set(all)].filter((id) => !(`scene/${id}` in SOUNDS));
     expect(missing).toEqual([]);
   });
 });

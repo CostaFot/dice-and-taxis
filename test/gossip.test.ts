@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { OPEN } from '../src/content/cities.ts';
 import { DRIVERS, driver } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
+import { TRAITS } from '../src/content/traits.ts';
 import { gossip, gossipBy, mentions, plain, secondsToRead } from '../src/game/gossip.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
@@ -55,6 +57,19 @@ describe('what the drivers say about each other', () => {
     for (const line of GOSSIP) expect(plain(line).length, plain(line)).toBeLessThanOrEqual(72);
   });
 
+  /** Otherwise something's in the road before there's been time to read a word of it. */
+  it('is shorter from anybody who drives fast', () => {
+    const fast = DRIVERS.filter(({ traits }) => traits.reduce((time, id) => time * (TRAITS[id].drive ?? 1), 1) <= 0.8);
+    expect(fast.length).toBeGreaterThanOrEqual(5);
+    for (const city of OPEN) {
+      const here = (id: DriverId) => (driver(id).city ?? city) === city;
+      for (const { id } of fast.filter((one) => here(one.id))) {
+        const short = saidBy(id).filter((line) => !line.needs && mentions(line).every(here) && plain(line).length <= 42);
+        expect(short.length, `${id}, ${city}`).toBeGreaterThanOrEqual(4);
+      }
+    }
+  });
+
   it('is of every kind, from all sorts of people', () => {
     const kinds: GossipCategory[] = ['opinion', 'rivalry', 'respect', 'reputation', 'shared_history', 'rumour', 'personal_revelation'];
     for (const kind of kinds) expect(new Set(GOSSIP.filter(({ category }) => category === kind).map(({ speaker }) => speaker)).size, kind).toBeGreaterThan(3);
@@ -80,7 +95,7 @@ describe('what the drivers say about each other', () => {
         const about = heard.filter((line) => mentions(line).includes(id));
         expect(new Set(about.map(({ speaker }) => speaker)).size, `${id}, ${city}`).toBeGreaterThanOrEqual(3);
         // The regulars have been about for longer, so they come up more.
-        expect(about.length, `${id}, ${city}`).toBeLessThan((heard.flatMap(mentions).length / talkers.filter(here).length) * 2.2);
+        expect(about.length, `${id}, ${city}`).toBeLessThan((heard.flatMap(mentions).length / talkers.filter(here).length) * 2);
       }
     }
   });
@@ -153,18 +168,18 @@ describe('when it gets said', () => {
     for (const id of ['cabby', 'vesper', 'norman']) expect(about).not.toContain(id);
   });
 
-  it('happens on about one ride in three', () => {
+  it.each(OPEN)('happens on about one ride in three (%s)', (city) => {
     let rides = 0;
     let told = 0;
     for (const seed of seeds.slice(0, 100)) {
-      const run = startRun({ seed, loadout: loadoutFor(newSave()) });
+      const run = startRun({ seed, city, loadout: loadoutFor(newSave()) });
       const style = STYLES[seed % STYLES.length];
       if (style) play(run, style);
       rides += run.results.filter(({ review }) => review).length;
       told += run.overheard?.length ?? 0;
     }
-    expect(told / rides).toBeGreaterThan(0.25);
-    expect(told / rides).toBeLessThan(0.42);
+    expect(told / rides).toBeGreaterThan(0.27);
+    expect(told / rides).toBeLessThan(0.41);
   });
 });
 

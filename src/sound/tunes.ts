@@ -1,13 +1,14 @@
 import type { DriverId } from '../game/types.ts';
 import {
   bass, brass, chip, clap, clarinet, cowbell, donk, flute, guitar, harpsichord, hat, kazoo, keys, kick, musicBox, openHat, organ, piano, pipes, pizzicato, type Player,
-  rave, rim, shaker, snare, squeezebox, strings, tambourine, timpani, tuba, wah,
+  rave, rim, shaker, snare, squeezebox, strings, tambourine, timpani, tom, tuba, wah,
 } from './band.ts';
 import { CAST_RADIO } from './cast/radios.ts';
+import { snore } from './fantasy.ts';
 import { about, hiss, judder, type Points, tone, through, up } from './kit.ts';
 import { beep, hum, slam, static_ } from './oddities.ts';
-import { hoot, raspberry, shutter, slurp } from './props.ts';
-import { comp, oom, pah, part, type Tune } from './score.ts';
+import { clang, hoot, raspberry, shutter, slurp } from './props.ts';
+import { comp, oom, pah, part, rest, type Tune } from './score.ts';
 import { speak } from './speech.ts';
 
 export type { Part, Tune } from './score.ts';
@@ -108,7 +109,14 @@ const passing: Player = (k, t, hz, seconds, loud) => {
   tone(k, t, { wave: 'sawtooth', hz: [[0, up(hz, -5)], [seconds * 0.45, up(hz, -5)], [seconds * 0.6, up(hz, -8)], [seconds, up(hz, -8.5)]], shake: 0.4, vol: swell, to: through(k, t, [['lowpass', [[0, 500], [seconds * 0.5, 1700], [seconds, 420]], 1]]) });
   hiss(k, t, { vol: [[seconds * 0.5, loud * 0.5], [seconds, 0]], pass: [['bandpass', [[0, 500], [seconds * 0.5, 1500], [seconds, 450]], 0.8]] });
 };
+const asleep: Player = (k, t, _hz, _seconds, loud) => void snore(k, t, loud);
+/** Something of his, coming off. */
+const armour: Player = (k, t, hz, _seconds, loud) => clang(k, t, hz, 0.35, loud);
 const sip: Player = (k, t, _hz, seconds, loud) => slurp(k, t, seconds, loud);
+
+const GREEN = 'C5 - - - D5 - E5 - - F#5 E5 - | D5 - - - B4 - G4 - - A4 B4 - | C5 - - - A4 - A4 - - G#4 A4 -';
+const SLEEVES = 'G5 - - - - - G5 - - F#5 E5 - | D5 - - - B4 - G4 - - A4 B4 - | C5 - - - A4 - A4 - - G#4 A4 -';
+const HOME = 'C5 - - B4 A4 - G#4 - - F#4 G#4 -';
 
 export const RADIO: Record<DriverId, Tune> = {
   /** The Blue Danube, on an accordion that's been rained on. Strauss, 1866. */
@@ -441,6 +449,50 @@ export const RADIO: Record<DriverId, Tune> = {
       part(hat, 0.24, `${'. . x . . . x . . . x . . . x x | '.repeat(7)} . . . . . . . . . . . . . . . .`),
       // The small circle, going round.
       part(beep, 0.06, `${'. . . . . . . . . . . . . . . . | '.repeat(7)} . . . . . . B6 . . B6 . . B6 . . .`),
+    ],
+  },
+  /** Greensleeves, about 1580. The snoring's Dennis. */
+  hester: {
+    step: 0.108,
+    parts: [
+      part(
+        flute,
+        0.4,
+        `${GREEN} | B4 - - - G#4 - E4 - - - A4 - | ${GREEN.replace(/\|[^|]*$/, '')} | ${HOME} | A4 - - - - - A4 - - - - . |
+         ${SLEEVES} | B4 - - - G#4 - E4 - - - - . | ${SLEEVES.replace(/\|[^|]*$/, '')} | ${HOME} | A4 - - - - - . . . . A4 -`,
+      ),
+      part(guitar, 0.42, 'A2 C3 G2 G2 A2 A2 E2 E2 A2 C3 G2 G2 A2 E2 A2 A2 C3 C3 G2 G2 A2 F2 E2 E2 C3 C3 G2 G2 A2 E2 A2 A2'.split(' ').map((note) => `${note} - - - - - `).join('')),
+      part(
+        guitar,
+        0.2,
+        'C4+E4 C4+E4 B3+D4 B3+D4 C4+E4 C4+E4 B3+E4 B3+E4 C4+E4 C4+E4 B3+D4 B3+D4 C4+E4 B3+E4 C4+E4 C4+E4 E4+G4 E4+G4 B3+D4 B3+D4 C4+E4 A3+C4 B3+E4 B3+E4 E4+G4 E4+G4 B3+D4 B3+D4 C4+E4 B3+E4 C4+E4 C4+E4'
+          .split(' ').map((chord) => `. . ${chord} . ${chord} . `).join(''),
+      ),
+      part(shaker, 0.22, 'x . . . x . x . . . x .'),
+      part(asleep, 0.6, `${rest(12 * 3)} . . . . . . . . x . . . | ${rest(12 * 3)} . . . . . . x . . . . . | `.repeat(2)),
+    ],
+  },
+  /** L'homme armé, about 1450. It says to be afraid of a man in armour. He's sorry about that. */
+  pouncealot: {
+    step: 0.27,
+    parts: [
+      part(
+        brass,
+        0.52,
+        `G4 - G4 | C5 - C5 | Bb4 A4 - | G4 - - | D5 D5 G4 | . D5 D5 | D5 C5 - | Bb4 A4 - | G4 - - | D5 D5 D5 | G4 - - |
+         G5 - G5 | F5 - F5 | G5 - G5 | D5 - - | G5 - G5 | F5 - F5 | G5 - G5 | D5 - G5 | A5 - G5 | F5 E5 - | D5 - - | . . . |
+         G4 - G4 | C5 - C5 | Bb4 A4 - | G4 - - | D5 D5 G4 | . D5 D5 | D5 C5 - | Bb4 A4 - | G4 - -`,
+      ),
+      part(tuba, 0.3, 'G2 C3 Bb2 G2 G2 D3 C3 D3 G2 D3 G2 G2 F2 C3 D3 G2 F2 C3 D3 F2 A2 D3 . G2 C3 Bb2 G2 G2 D3 C3 D3 G2'.split(' ').map((note) => (note === '.' ? '. . . ' : `${note} - . `)).join('')),
+      part(
+        strings,
+        0.09,
+        'G3+D4 C4+G4 G3+D4 G3+D4 G3+D4 D4+A4 C4+G4 D4+A4 G3+D4 D4+A4 G3+D4 G3+D4 F3+C4 C4+G4 D4+A4 G3+D4 F3+C4 C4+G4 D4+A4 F3+C4 A3+E4 D4+A4 . G3+D4 C4+G4 G3+D4 G3+D4 G3+D4 D4+A4 C4+G4 D4+A4 G3+D4'
+          .split(' ').map((chord) => (chord === '.' ? '. . . ' : `${chord} - - `)).join(''),
+      ),
+      part(tom, 0.45, `${'X . x | '.repeat(22)} . . . | ${'X . x | '.repeat(9)}`),
+      part(tambourine, 0.3, `${'. x x | '.repeat(22)} . . . | ${'. x x | '.repeat(9)}`),
+      part(armour, 0.3, `${rest(3 * 22)} E3 . B3 | ${rest(3 * 9)}`),
     ],
   },
   ...CAST_RADIO,

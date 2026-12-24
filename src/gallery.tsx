@@ -11,8 +11,9 @@ import { CarMarker, CityMap, Route, viewOf, YouMarker } from './art/CityMap.tsx'
 import { Picture, type PictureId } from './art/icons.tsx';
 import { Logo } from './art/Logo.tsx';
 import { cityOf, findRoute, nodeAt } from './game/city.ts';
+import { appointment } from './content/appointments.ts';
 import { ABILITIES } from './content/abilities.ts';
-import { OPEN } from './content/cities.ts';
+import { CITIES } from './content/cities.ts';
 import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
 import type { Press, TitleId } from './game/edition.ts';
 import { PERKS } from './content/perks.ts';
@@ -23,7 +24,7 @@ import { GOSSIP } from './content/gossip.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
-import type { CityId, DriverId, Expression, Feeling, FormId, SceneId, You } from './game/types.ts';
+import type { CityId, ConditionId, DriverId, Expression, Feeling, FormId, SceneId, You } from './game/types.ts';
 import { LOOKS } from './content/looks.ts';
 import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
@@ -68,12 +69,15 @@ const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('sce
 const TITLES: TitleId[] = ['redLight', 'gildedGazette', 'optimisedTimes', 'nullSignal', 'bentQuill', 'royalChronicle'];
 
 /** Scenes that only happen with one driver. */
-const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', crossing: 'madoria', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx' };
+const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', crossing: 'madoria', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx', daisies: 'hester', giveWay: 'pouncealot' };
 
 /** Where it happens. The ones that can happen anywhere go by `stage`. */
 const cityOfScene = (id: SceneId): CityId => {
   const stage = (query.get('stage') ?? 'normal') as CityId;
-  const own = ENCOUNTERS.filter(({ scene }) => scene === id).map(({ needs: [first] = [], cities }) => (first ? [CONDITIONS[first].city] : cities));
+  const own = ENCOUNTERS.flatMap(({ scene, needs: [first] = [], cities, variants = [] }) => [
+    ...(scene === id ? [first ? [CONDITIONS[first].city] : cities] : []),
+    ...variants.filter((variant) => variant.scene === id).map(({ when }) => (when in CITIES ? [when as CityId] : [CONDITIONS[when as ConditionId].city])),
+  ]);
   return own.some((cities) => !cities || cities.includes(stage)) ? stage : (own[0]?.[0] as CityId);
 };
 
@@ -412,7 +416,7 @@ function Editions({ presses }: { presses: readonly (readonly [CityId, Press])[] 
       {presses.flatMap(([city, press]) =>
         seeds.map((seed, i) => {
           const how = STYLES[styles[i % styles.length] ?? 0];
-          const run = startRun({ seed, city: OPEN.includes(city) ? city : 'normal', loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
+          const run = startRun({ seed, city: city, loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
           if (how) play(run, how);
           run.city = city;
           return (
@@ -488,7 +492,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
       {only === 'editions' && <Editions presses={presses} />}
       {(!only || only === 'press') && (
         <div className="row">
-          {Object.keys(PRESS).map((id) => (
+          {Object.keys(PRESS).filter((id) => !query.get('stage') || query.get('stage') === (appointment(id).city ?? 'normal')).map((id) => (
             <div key={id} style={{ width: 360 }}>
               <svg viewBox="0 0 360 236" style={{ display: 'block' }}>
                 <Missed id={id} light={light} />

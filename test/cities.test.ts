@@ -144,7 +144,7 @@ describe.each(sites)('%s', (_, { condition, site, item, trouble }) => {
       for (const to of places) {
         const usual = findRoute(from, to);
         const long = routeLength(usual);
-        if (long < 300 || long > 1300 || !steps(usual).some((road) => shut.has(road) || slow.has(road))) continue;
+        if (long < 300 || long > 1300 || !steps(usual).some((road) => shut.has(road) || slow.has(road) || quick.has(road))) continue;
         met += 1;
         const { ways } = waysBetween(from, to, [item]);
         for (const way of ways) for (const road of steps(way.route)) expect(shut).not.toContain(road);

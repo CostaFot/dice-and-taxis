@@ -3,6 +3,7 @@ import { driver } from '../content/drivers.ts';
 import type { DriverId, FormId } from '../game/types.ts';
 import { LEGENDS_ART } from './cast/legends.tsx';
 import { TOWN_ART } from './cast/town.tsx';
+import { FANTASY_ART } from './fantasy/cast.tsx';
 import { WONDERS_ART } from './cast/wonders.tsx';
 import { Cheeks, type Drawing, Eyes, INK, Ink, type Mood, Mouth, Puff } from './kit.tsx';
 
@@ -652,6 +653,7 @@ const DRAWINGS: Record<DriverId, Drawing> = {
   gary: Gary,
   unit404: Unit404,
   nyx: Nyx,
+  ...FANTASY_ART,
   ...TOWN_ART,
   ...LEGENDS_ART,
   ...WONDERS_ART,

@@ -188,9 +188,10 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **Something one driver says about another:** a line under them in `gossip.ts`, with `${'kev'}` where the name
   goes, or `${full('kev')}` for all of it. Never type a name: the game puts it in, in the colour of their car.
   `needs` ties a line to a condition. It has to fit three lines of the bubble on a phone 360 wide, which is
-  about 60 letters, and `npm run screens` says if it doesn't. If it's a story, it goes under “Stories they
-  tell” in [docs/cast.md](docs/cast.md), so that anybody else who tells it gets it right. A line about
-  somebody who only works in one city is only said there, so they don't count towards anybody's five.
+  about 60 letters, and `npm run screens` says if it doesn't. It's only said when there's time to read it
+  before anything happens, so anybody who drives fast needs a few that are nearer 35. If it's a story, it goes
+  under “Stories they tell” in [docs/cast.md](docs/cast.md), so that anybody else who tells it gets it right. A
+  line about somebody who only works in one city is only said there, so they don't count towards anybody's five.
 - **A talent:** `talent` on the driver, and how they came by it in `dossiers.ts`. It's an ordinary trait
   that's always at work, and nobody's told about it until they've done enough journeys. Keep it to about
   2, on something their other traits don't help with, and keep it to a few drivers.

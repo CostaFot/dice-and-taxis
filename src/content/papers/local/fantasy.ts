@@ -750,6 +750,30 @@ export const FANTASY_LOCAL: Covers = {
     ],
   }),
 
+  /* What can happen anywhere, and only goes like this here */
+  ...asking('If the king is in disguise, who is being the king?', {
+    'Taxi now mostly army': [
+      ['Taxi found to have army in it', 'A man in a crown got in, and then his brother, and his brother had an army. It must have been a very small war.'],
+      ['An army is conveyed by taxi', 'The king got in, and his brother, and the army that his brother had brought. In 1407 they marched, and it was better for the boots.'],
+    ],
+    'King asleep on passenger': [
+      ['King falls asleep on passenger', 'There is a law about waking him, so nobody did. It is not known how long a king sleeps, as nobody may find out.'],
+      ['The king sleeps upon a subject', 'There is a law about waking him, and we wrote it, in 1395. The passenger did not move, as is right.'],
+    ],
+    'King matches coins, pays half': [
+      ['Man matches money, so he pays with it', 'He held each coin next to his face, to check. Coins have a face on them so that they know who to belong to.'],
+      ['The king pays his half of the fare', 'He held each coin beside his face, for comparison. The likeness was good. The coins of 1290 were of a frog, and caused trouble.'],
+    ],
+    'Passenger made duke, has to share': [
+      ['Passenger made into half a duke', 'There is one already, so they will have to share. It is not known which half does the waving.'],
+      ['The passenger is created a duke, in part', 'The king paid the fare, and made them a duke. There is one already. The last two to share fell out over a river, in 1432.'],
+    ],
+  }),
+  'Dragon asleep on gate': [
+    ['Dragon found where map said it would be', 'The map said “Here be dragons”, and it was only one dragon. It was asleep on the gate, so nobody could go back out.'],
+    ['The map is vindicated, by a dragon', 'It has said “Here be dragons” since 1217, and now there is one, asleep upon the gate. We never doubted that map.'],
+  ],
+
   /* Where they were going */
   'Spelling test fills tank': [
     ['Words turned into what they said', 'The passenger got ten out of ten, and six of the answers are in a tank. It is important to spell things right, if they can swim.'],

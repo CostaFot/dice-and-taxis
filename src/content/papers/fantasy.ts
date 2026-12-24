@@ -1,5 +1,6 @@
 import type { About, Press, Title } from '../../game/edition.ts';
 import { FANTASY_CAST, FANTASY_EXCUSES } from './cast/fantasy.ts';
+import { FANTASY_LOCAL } from './local/fantasy.ts';
 
 /** Marnie went to see for herself, and came back with a different question. */
 const BENT_QUILL: Title = {
@@ -167,7 +168,7 @@ const ABOUT: About = {
   'pulled-over': {
     good: [
       ['Law stops taxi, to see what it is', '{news}. The police are a kind of knight, except that they write it down.', 'The law has a long arm, but where is the rest of it?'],
-      ['A carriage is halted, and released', '{news}. In the second Duke’s day this was done with a trumpet. We have kept the halting, and lost the trumpet.'],
+      ['A carriage is halted, and released', '{news}. It was done with a lantern, and a noise by mouth. The second Duke had a trumpet.'],
     ],
     bad: [
       ['Taxi questioned for being a taxi', '{news}. Anything can be against the law, if enough people have stopped to look at it.', 'The law has a long arm, but where is the rest of it?'],
@@ -186,12 +187,12 @@ const ABOUT: About = {
   },
   roadworks: {
     good: [
-      ['Road still being invented', '{news}. It was begun in 1987, so it is one of the newer ones.', 'If it is a road, why does it need work?'],
+      ['Road still being invented', '{news}. It was begun in 1342, so it is one of the newer ones.', 'If it is a road, why does it need work?'],
       ['Progress upon the road, such as it is', '{news}. The city wall took nine years. We draw no comparison. Nine years.'],
     ],
     bad: [
       ['Cone protects road from being finished', '{news}. Nobody knows what a cone is for, but it has never lost.', 'If it is a road, why does it need work?'],
-      ['The road is under repair, as it was in 1987', '{news}. The cathedral was finished sooner, and that fell down twice.'],
+      ['The road is under repair, as it was in 1342', '{news}. The cathedral was finished sooner, and that fell down twice.'],
     ],
   },
   geese: {
@@ -246,12 +247,12 @@ const ABOUT: About = {
   },
   stranger: {
     good: [
-      ['Man gets into taxi, becomes part of it', '{news}. Nobody knew his name, so historians will have to give him one.', 'How many is too many, if they are all sitting down?'],
-      ['A gentleman shares a carriage, unintroduced', '{news}. There were once four forms to complete before anybody sat down.'],
+      ['Man in crown gets in, with false moustache', '{news}. Nobody knew who he was, because of the moustache. The crown may have been a hat.', 'If the king is in disguise, who is being the king?'],
+      ['A gentleman travels in disguise, and a crown', '{news}. He wore a false moustache. We knew him at once, and have been asked to say that we did not.'],
     ],
     bad: [
-      ['Taxi fills up with other people', '{news}. A stranger is only a friend who has not given a reason yet.', 'How many is too many, if they are all sitting down?'],
-      ['Persons unknown occupy a private carriage', '{news}. An introduction takes eleven minutes, if it is done properly. Nobody had begun one.'],
+      ['Man in false moustache sits next to passenger', '{news}. A moustache is a small hat for the mouth. His was not his.', 'If the king is in disguise, who is being the king?'],
+      ['A person of rank rides with the public', '{news}. The old king also went about in disguise, as himself, and nobody noticed.'],
     ],
   },
   loot: {
@@ -456,4 +457,4 @@ const ABOUT: About = {
   },
 };
 
-export const FANTASY: Press = { city: 'Fantasy City', titles: [BENT_QUILL, ROYAL_CHRONICLE], covers: FANTASY_EXCUSES, about: { ...ABOUT, ...FANTASY_CAST } };
+export const FANTASY: Press = { city: 'Fantasy City', titles: [BENT_QUILL, ROYAL_CHRONICLE], covers: { ...FANTASY_EXCUSES, ...FANTASY_LOCAL }, about: { ...ABOUT, ...FANTASY_CAST } };

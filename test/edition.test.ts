@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { play, STYLES } from '../scripts/bot.ts';
 import { APPOINTMENTS, appointment } from '../src/content/appointments.ts';
-import { OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
@@ -41,18 +40,17 @@ const takes: { where: string; paper: string; take: Take; voice?: Voice }[] = pre
 
 const days = new Map<string, Run>();
 
-/** A day that somebody's been through. A city with nothing to do in it yet gets one from Normal City. */
+/** A day that somebody's been through. It's worked out once, and everybody who asks gets a copy. */
 const played = (seed: number, style = 0, city: CityId = 'normal'): Run => {
   const which = style % STYLES.length;
-  const at = OPEN.includes(city) ? city : 'normal';
-  const name = `${at} ${seed} ${which}`;
+  const name = `${city} ${seed} ${which}`;
   let run = days.get(name);
   if (!run) {
-    run = newRun({ seed, city: at, firstDay: false });
+    run = newRun({ seed, city, firstDay: false });
     play(run, STYLES[which] as (typeof STYLES)[number]);
     days.set(name, run);
   }
-  return { ...run, city };
+  return { ...run };
 };
 
 const saveWith = (number: number, city: CityId = 'normal', rest: Partial<Save> = {}): Save => ({ ...newSave(), days: number, editions: { [city]: number }, ...rest });

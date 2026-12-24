@@ -61,7 +61,9 @@ them enough. `gossip.ts` is what the drivers think of each other.
 | Grit and Old Man Flashstep | Neither of them says much. Only one of them's enjoying himself |
 | Xandria, Maximus and Lady Overdrive | Xandria's attacking it, Maximus is marching past it, and Lady Overdrive would like a report |
 | Singh and Pablo | Singh thinks that it's a lesson. Pablo thinks that it's about him |
-| Uncle Cardboard and Priya | Either of them can mend it with what's in the glovebox. Hers stays mended |
+| Xandria and Sir Pouncealot | Either of them would fight a roundabout. He'd introduce himself first, and thank it after |
+| Dr Voss and Hester Bramblewick | Neither of them will tell you what's in it. Hester knows |
+| Uncle Cardboard, Priya and Hester Bramblewick | Any of them can mend it with what's in the glovebox. Priya's stays mended, and Hester's comes into leaf |
 
 ## Stories they tell
 
@@ -84,7 +86,7 @@ than starting a new one.
 | The pie | Barry bought Steve one. They remember his order differently | Both of them |
 | The notebook | Steve asked Kev how fast he goes, and wrote it down | Both of them |
 | Weekends | Steve and CABBY are both trying to find out what people do at them | Both of them |
-| Being followed | Norman is. It's Steve, and Gloria, who he paid to prove it | Steve, Gloria, Tiny, Kev |
+| Being followed | Norman is. It's Steve, and Gloria, who he paid to prove it | Steve, Gloria, Tiny |
 | Being watched over | Sister Bernadette told Norman he is, and meant it kindly. He thinks it's the lamp posts | Both of them |
 | The soul | CABBY asked Sister Bernadette if it's got one. She's looking into it | Both of them |
 | The Christmas do | Mr Vesper brought a red, Keith and Marge had a row, and Steve danced for four hours | Barry, DJ Handbrake |
@@ -106,12 +108,19 @@ than starting a new one.
 | The tunnels | Keith and Marge were in them. So was Nyx-9. Somebody was lost | Keith & Marge, Nyx-9 |
 | The map of the tunnels | It's Norman's. Nyx-9 told him it's wrong, so now he's sure | Both of them |
 | The door | Mr Vesper holds it for Nyx-9, who's already in | Both of them |
+| The sword | Sir Pouncealot asked Hester to bless it. She sharpened it, and he thinks that it's the same thing | Both of them |
+| The umbrella | Sir Pouncealot lent CABBY his sword, and that's what CABBY filed it under | Both of them |
+| The gate | Sir Pouncealot says that it was a draw. Tiny says that he lost, and she's moved it | Both of them |
+| The oath | Sir Pouncealot and Steve swore one. He was very moved. Steve read his off his hand | Both of them |
+| The cauldron | Hester had left it to soak. Barry says that it was lovely soup | Both of them |
+| The jars | Hester and Dr Voss swap them. One of them writes down what's inside, and the other one gives it a name | Both of them |
+| The cloak | Sir Pouncealot puts one over a puddle whenever Doris goes by. She's got six | Doris |
 | Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Pompom ate Sunday | Stavros, Ms Tanaka, Grit, Pompom |
 | The loaf | Momentum Bird wouldn't stop and eat, so Stavros threw her one. She caught it | Both of them |
 | The race | The Blur beat Zip by nothing, and says she had time to learn the cello. Momentum Bird beat everybody, and hadn't heard it was on | Zip, The Blur, Momentum Bird, Rex Rocket |
 | Sideways | Kenji beat Rex Rocket by a door, with the back of his car | Both of them |
 | The corner | Kenji showed Momentum Bird one. She's still got it | Both of them |
-| The car park | Maximus holds it. Xandria's got the trolleys | Both of them |
+| The car park | Maximus holds it. Xandria's got the trolleys, and Old Man Flashstep's in there somewhere | Maximus, Xandria, Old Man Flashstep |
 | The nice car | Don Vito told Uncle Cardboard it'd be a shame if it rained | Both of them |
 | The jump start | Voltage gave Uncle Cardboard's car one. It's smaller now | Both of them |
 | Never having met | Doris and Don Vito. They've both said so | Both of them |
@@ -127,7 +136,7 @@ than starting a new one.
 | The haggling | Hexa wanted Sister Bernadette's soul. She got it down to a biscuit | Both of them |
 | The box | Mr Mortimer measured Mr Vesper, who's already got one. He admired the hinges | Both of them |
 | “Man, lost” | The Influencer gets in all of Gloria's pictures, and that's what she sells them as | Both of them |
-| The same second | Brenda and Ms Tanaka arrived in it. Brenda's kept it | Both of them |
+| The same second | Brenda and Ms Tanaka arrived in it. Brenda's kept it, and Ms Tanaka's minuted the nod | Both of them |
 | The timetable | Ms Tanaka sent Keith and Marge one, with their row on it, at twenty past. They're never late for it | Both of them |
 | The pigeon | Auntie Cassandra asked Captain Altitude if he'd ever hit one, and if it beeped | Both of them |
 | The entrance | Old Man Flashstep taught Miss Behave to make one that nobody sees. She thinks it's a waste | Both of them |
@@ -138,6 +147,9 @@ than starting a new one.
 | The guns | Lady Overdrive asked Gearshift for his. He's got an umbrella | Both of them |
 | “Always” | What CABBY said when Auntie Cassandra asked if it was listening. She was very pleased | Both of them |
 | The park | Steve followed Old Man Flashstep round it, or it was the other way about | Both of them |
+| The video | The Influencer filmed Kev. It's one frame, and Kev's delighted | Both of them |
+| Take-off | Captain Altitude says that Kev got up to the speed for it, by the chemist's, and that they stayed on the ground. Kev says that they didn't | Both of them |
+| A second ahead | The Blur thinks that she is. Professor Chronos beat her by a week | Both of them |
 
 ## The regulars
 
@@ -846,6 +858,47 @@ three lines each, and those stay as they are.
   creeps a little higher each time round, until it stops dead and starts again where it should have been.
 - **Not settled:** whether there's a Nyx-8.
 
+### Hester Bramblewick
+
+*Blackadder.* Fantasy City. A hedge witch, which is to magic what a good plumber is to plumbing.
+
+- **In the data:** `hester` · Hedge witch · hiding Side effects may vary.
+- **Sounds:** somebody who's been called out to look at another person's work, and is trying to be nice about it.
+- **Notices:** who did the last repair, and what they used. It's never what she'd have used.
+- **Gets wrong:** nothing, and then there are daisies. She doesn't bring them up until you do.
+- **Takes seriously:** string, hedges, and letting Dennis sleep.
+- **Laughs at:** robes, and anybody with a tower. Never at somebody who's asked her for help.
+- **Pleased:** “That'll hold, as long as nobody clever looks at it.”
+- **When it goes wrong:** “That's not the spell. That's the last person's wiring.”
+- **Caught out:** “It's meant to have leaves on.”
+- **Means it:** “Most curses only want somebody to ask how they are.”
+- **People:** Dennis, a hedgehog, who's asleep. Her father, who was a hedge. A wizard, who touched the shiny bit.
+- **Secret:** what became of the wizard.
+- **Music:** three blunt chops and a look, five to the bar, over and over. It's practical and it works. Every so
+  often something grows out of the end of it, and it isn't sorry.
+- **Not settled:** what happens if Dennis wakes up.
+
+### Sir Pouncealot
+
+*The Office (US).* Fantasy City. He's come home from the last quest there was, and he's treating the ring road as
+the next one.
+
+- **In the data:** `pouncealot` · Knight errant · hiding Code of honour.
+- **Sounds:** a toast at a banquet, about a mini-roundabout.
+- **Notices:** anybody who needs a hand, and any sign that's been short with him.
+- **Gets wrong:** what's challenged him. It's nearly always a sign.
+- **Takes seriously:** his word, his gloves, and Gladys's retirement.
+- **Laughs at:** his own knees, which squeak. Never at anybody he's beaten. He sends flowers.
+- **Pleased:** “Well fought, everybody. Shake hands with the roundabout.”
+- **When it goes wrong:** “I yield! Somebody tell the bollard that it was an honour.”
+- **Caught out:** “I did it, officer. I did one on Monday, too, that nobody saw.”
+- **Means it:** “Gladys did all the walking. I only held on.”
+- **People:** Gladys, who's his horse. She's got a field, and he's saving up for the view.
+- **Secret:** what he was looking for.
+- **Music:** a gallant fanfare that trips over the kerb, gets up, and does it again properly. He always finishes.
+  It's sometimes on the second go. The quiet part's for the horse.
+- **Not settled:** who it was that knighted him.
+
 ## Legends
 
 ### Zip
@@ -1158,8 +1211,8 @@ They're meant to be as different as the drivers are, and not all of them are tun
 | --- | --- |
 | A proper tune | Doris, Steve, Mr Vesper, Don Vito, Mr Mortimer, Singh |
 | Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep |
-| One small thing, again and again | Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst |
-| Too big for a taxi | Miss Behave, Pablo, Xandria, Rex Rocket, Hexa, Lady Overdrive |
+| One small thing, again and again | Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick |
+| Too big for a taxi | Miss Behave, Pablo, Xandria, Rex Rocket, Hexa, Lady Overdrive, Sir Pouncealot |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Grit |
 | Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift |

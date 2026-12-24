@@ -48,7 +48,7 @@ const PHONES = [
 const THREE = [PHONES[0], PHONES[2], PHONES[3]];
 
 /** Something in each city that you can go through or round, on the first journey of the day. */
-const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons', future: 'parkingRevolt' };
+const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons', future: 'parkingRevolt', fantasy: 'dragon' };
 
 /** Runs in the page. */
 function look(): string[] {
@@ -490,12 +490,12 @@ async function landed(page: Page, paper: string): Promise<boolean> {
 /** Gets everything to where it's going, except whatever goes round for ever. */
 const settle = (page: Page) => page.ask(`document.getAnimations().forEach((each) => each.effect.getTiming().iterations !== Infinity && each.finish())`);
 
-/** A few hundred days in each city that the bots have been through. One with nothing to do in it yet gets them from Normal City. */
+/** A few hundred days in each city that the bots have been through. */
 const played = (Object.keys(PRESSES) as CityId[]).flatMap((city) =>
   Array.from({ length: 400 }, (_, seed): Run => {
-    const run = startRun({ seed, city: OPEN.includes(city) ? city : 'normal', loadout: loadoutFor(newSave()) });
+    const run = startRun({ seed, city, loadout: loadoutFor(newSave()) });
     playedBy(run, STYLES[seed % STYLES.length] as Style);
-    return { ...run, city };
+    return run;
   }),
 );
 

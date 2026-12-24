@@ -400,5 +400,47 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
     ],
   },
+  hester: {
+    role: 'Hedge witch, and small repairs',
+    about: 'People call her when the magic’s gone off. She looks at it, breathes in through her teeth, and asks who did it.',
+    facts: [
+      {
+        title: 'The string',
+        text: 'It’s ordinary string. The wizards have tested it twice. They’ve told her that it can’t work. They were standing on a bridge that it’s holding up.',
+        says: 'I did use ribbon once. It was a very pretty bridge.',
+      },
+      {
+        title: 'Her father',
+        text: 'He was a hedge. It was only meant to be for the afternoon. He said that he’d never been so well looked after, and he stayed.',
+        says: 'He’s the one by the gate. Give him a wave. If it’s windy, he’ll wave back.',
+      },
+      {
+        title: 'Dennis',
+        text: 'Dennis is a hedgehog. He used to be the wizard who touched the shiny bit. He’s been asleep ever since, and she’s kept his hat aired.',
+        says: 'He was ever so cross, before. He snores now. It suits him.',
+      },
+    ],
+  },
+  pouncealot: {
+    role: 'Knight, retired from questing',
+    about: 'He was on a quest for thirty years. Now he drives a taxi, to pay for his horse’s retirement. She’s got a field. He’s saving up for the view.',
+    facts: [
+      {
+        title: 'The armour',
+        text: 'No two pieces of it match. Everybody he’s ever beaten has given him something to remember them by. The left knee’s from a cook. It’s a soup tureen.',
+        says: 'A fair fight, and then a lovely soup.',
+      },
+      {
+        title: 'The road signs',
+        text: 'He’s fought forty of them. The day after, he goes back with a bucket and a cloth. They’ve never been so easy to read.',
+        says: 'One should always leave a foe better than one found him.',
+      },
+      {
+        title: 'The quest',
+        text: 'He found what he was looking for in the first week. He put it in the saddlebag, and they kept going for thirty years. Gladys was enjoying the walk.',
+        says: 'It’s a cup. It’s a perfectly good cup. I have my tea in it.',
+      },
+    ],
+  },
   ...CAST_DOSSIERS,
 };

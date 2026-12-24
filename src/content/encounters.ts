@@ -1,5 +1,6 @@
 import type { Encounter } from '../game/types.ts';
 import { SIGNATURES } from './cast/signatures.ts';
+import { FANTASY_ENCOUNTERS } from './fantasy/encounters.ts';
 import { FUTURE_ENCOUNTERS } from './future/encounters.ts';
 import { NORMAL_ENCOUNTERS } from './normal/encounters.ts';
 
@@ -42,6 +43,11 @@ const list: readonly Encounter[] = [
     variants: [
       { when: 'zombies', setup: 'Blue lights in the mirror. An officer walks over. She’d like to check everybody’s pulse.' },
       { when: 'derby', setup: 'Blue lights in the mirror. The officer’s got a scarf on. It’s a different blue from the lights.' },
+      {
+        when: 'fantasy',
+        scene: 'lantern',
+        setup: 'A blue lantern in the mirror. Somebody’s saying “nee-naw”. An officer walks over, enjoying it.',
+      },
     ],
     specials: [
       {
@@ -130,6 +136,7 @@ const list: readonly Encounter[] = [
     },
     variants: [
       { when: 'aliens', setup: 'The sign says they started in 1987. There’s one man and one cone. They’re both hovering.' },
+      { when: 'fantasy', setup: 'The sign says they started in 1342 and will finish “soon”. There’s one man and one cone.' },
     ],
     specials: [
       {
@@ -271,7 +278,6 @@ const list: readonly Encounter[] = [
     tags: ['mechanical'],
     scene: 'engine',
     press: { section: 'Motoring', shows: 'The engine' },
-    cities: ['normal', 'future'],
     setup: 'The car’s making a noise like a duck being lied to.',
     choices: [
       { label: 'Turn the radio up' },
@@ -336,6 +342,11 @@ const list: readonly Encounter[] = [
           fine: { text: 'It’s exactly as long as the normal way, but with pipes.', news: 'Shortcut same length, has pipes' },
         },
       },
+      {
+        when: 'fantasy',
+        setup: '{driver} knows a quicker way. The map doesn’t show it. The map shows a field, and says “Here be dragons”.',
+        outcomes: { disaster: { text: 'It’s only one dragon. It’s asleep on the gate. You came in by the gate.', news: 'Dragon asleep on gate', minutes: 10 } },
+      },
     ],
     specials: [
       {
@@ -397,7 +408,6 @@ const list: readonly Encounter[] = [
     tags: ['conversation', 'opportunity'],
     scene: 'stranger',
     press: { section: 'People', shows: 'A stranger' },
-    cities: ['normal', 'future'],
     setup: 'At the lights a man opens your door, sits down next to you and says “Station, please.”',
     choices: [
       { label: 'Offer to split the fare' },
@@ -415,6 +425,17 @@ const list: readonly Encounter[] = [
         setup: 'At the lights a man gets in, sits down next to you and says “Station, please.” There are no trains. He just likes it there.',
       },
       { when: 'zombies', setup: 'At the lights a man gets in, sits down next to you and says “Station, please.” He’s very cold.' },
+      {
+        when: 'fantasy',
+        scene: 'king',
+        setup: 'At the crossroads a man in a crown and a false moustache gets in, sits down next to you and says “Castle, please. Round the back.”',
+        outcomes: {
+          disaster: { text: 'He’s with his brother. His brother’s with an army.', news: 'Taxi now mostly army', minutes: 8 },
+          rough: { text: 'He falls asleep on you. There’s a law about waking him.', news: 'King asleep on passenger', minutes: 5 },
+          fine: { text: 'He pays his half. He holds each coin up next to his face, so that you can check.', news: 'King matches coins, pays half', refund: 0.5 },
+          brilliant: { text: 'He pays for the whole thing, and makes you a duke. There’s one already. You’ll have to share.', news: 'Passenger made duke, has to share', refund: 1 },
+        },
+      },
     ],
     specials: [
       {
@@ -490,7 +511,6 @@ const list: readonly Encounter[] = [
     tags: ['crime'],
     scene: 'suits',
     press: { section: 'Crime', shows: 'Two businessmen' },
-    cities: ['normal', 'future'],
     setup: 'Two men in suits ask if {driver} has protection. It’d be a shame if something happened to the taxi. They look at each wheel in turn.',
     choices: [
       { label: '“Protection from what?”' },
@@ -907,6 +927,9 @@ const list: readonly Encounter[] = [
       fine: { text: 'Close enough. He gives you six out of ten and lifts the barrier.', news: 'Troll gives passenger six out of ten' },
       brilliant: { text: 'You ask him one back. He’s still thinking about it. The barrier’s up.', news: 'Troll still thinking', minutes: -4 },
     },
+    variants: [
+      { when: 'trollStrike', setup: 'There’s a troll on the bridge, with a card reader. The rest of them are on strike. He’s come in for the quiet.' },
+    ],
     specials: [
       {
         trait: 'conspiracy',
@@ -926,7 +949,6 @@ const list: readonly Encounter[] = [
     tags: ['opportunity'],
     scene: 'briefcase',
     press: { section: 'Lost property', shows: 'The briefcase' },
-    cities: ['normal', 'future'],
     setup: 'Somebody’s left a briefcase in the back. It’s warm.',
     choices: [
       { label: 'Open it' },
@@ -1614,7 +1636,7 @@ const list: readonly Encounter[] = [
   ...SIGNATURES,
 ];
 
-export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS];
+export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS, ...FANTASY_ENCOUNTERS];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));
 

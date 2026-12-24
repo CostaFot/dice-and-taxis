@@ -23,6 +23,7 @@ const falling = (many: number, thing: (x: number, y: number, i: number) => React
   });
 
 const LEAVES = ['#FFB21A', '#E07A1F', '#E5281E', '#FFD60A'];
+const GLITTER = ['#FF5BB8', '#FFD60A', '#3FE0D4', '#FFF', '#B98CFF'];
 
 type Veil = readonly [color: string, opacity: number];
 
@@ -119,6 +120,68 @@ const SKY: Partial<Record<ConditionId, Sky>> = {
       </>
     ),
     drops: '#9FE8FF',
+  },
+  frogfall: {
+    far: ['#2E7F78', 0.36],
+    falls: (
+      <g className="flutter">
+        {falling(9, (x, y, i) => (
+          <g transform={`translate(${x} ${y}) rotate(${(i * 71) % 360}) scale(0.8)`}>
+            <Ink width={2}>
+              <path d="M-7 4l-7 7M7 4l7 7M-7-4l-6-7M7-4l6-7" stroke={INK} strokeWidth={5} />
+              <path d="M-7 4l-7 7M7 4l7 7M-7-4l-6-7M7-4l6-7" stroke="#5DB83F" strokeWidth={2.4} />
+              <ellipse cx={0} cy={0} rx={8} ry={10} fill="#5DB83F" />
+              <circle cx={-4.5} cy={-9} r={3.4} fill="#FFF" strokeWidth={1.6} />
+              <circle cx={4.5} cy={-9} r={3.4} fill="#FFF" strokeWidth={1.6} />
+            </Ink>
+          </g>
+        ))}
+      </g>
+    ),
+    drops: '#D8FFF0',
+  },
+  spellstorm: {
+    far: ['#4A1F86', 0.42],
+    up: (
+      <>
+        <Bolt x={58} y={-10} />
+        <Bolt x={158} y={-20} s={0.8} late />
+        <g fill="none" strokeWidth={3} strokeLinecap="round" className="twinkle">
+          <path d="M24 60v10M19 65h10M112 34v12M106 40h12M176 78v10M171 83h10" stroke="#FF8AD8" />
+          <path d="M88 82v8M84 86h8M140 66v8M136 70h8M40 20v8M36 24h8" stroke="#7DF5EA" />
+        </g>
+      </>
+    ),
+    near: ['#A259E6', 0.08],
+  },
+  tailwind: {
+    far: ['#E4ECFF', 0.2],
+    // It's behind you, so it all goes the same way as you do.
+    falls: (
+      <g className="hover" fill="none" stroke="#FFF" strokeWidth={3} strokeLinecap="round" opacity={0.75}>
+        <path d="M-10 178q60-34 112-52 12-4 12 3t-9 5M-10 118q58-14 116-14 10 0 9 7t-9 5M10 40q60 22 104 44 9 5 5 10t-11 1M330 172q-62-30-118-46-10-3-10 4t9 5M340 120q-60-12-112-10" />
+      </g>
+    ),
+  },
+  wishes: {
+    up: (
+      <g fill="none" strokeWidth={8} opacity={0.75}>
+        {['var(--flame)', 'var(--orange)', 'var(--cab)', 'var(--go)', 'var(--blue)', 'var(--violet)'].map((stroke, i) => (
+          <circle key={stroke} cx={150} cy={190} r={170 - i * 8} stroke={stroke} />
+        ))}
+      </g>
+    ),
+    near: ['#FFF1B0', 0.08],
+  },
+  glitterhail: {
+    far: ['#FF9BD6', 0.24],
+    falls: (
+      <g className="flutter">
+        {falling(30, (x, y, i) => (
+          <path d={`M${x} ${y}l4-5 4 5-4 5z`} fill={GLITTER[i % 5]} stroke={INK} strokeWidth={1.2} />
+        ))}
+      </g>
+    ),
   },
 };
 

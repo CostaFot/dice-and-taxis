@@ -628,6 +628,16 @@ export const FUTURE_LOCAL: Covers = {
     ['the car had a word with the road', 'They know each other “from work”. What work? Where do they [meet]?'],
   ],
 
+  /* A quicker way that’s only like this here */
+  'Wall slightly smaller': [
+    ['Wall improved by unplanned contact', 'The taxi reached a wall, and the wall is now slightly smaller. Smaller walls are easier to see over.'],
+    ['the map said there was a way through', 'There was a wall. There’s less of it now. So somebody moved the way through, and left the [wall].'],
+  ],
+  'Shortcut same length, has pipes': [
+    ['Alternative route delivers equal journey', 'It was exactly as long as the usual way, and it included pipes. Pipes were not included before.'],
+    ['same length. why show them the pipes?', 'The shortcut was as long as the normal way, and it went past the pipes. Somebody wanted them to see the [pipes].'],
+  ],
+
   /* What they’d said yes to */
   'Tax refund falls one floor': [
     ['Tax office brings refund closer to customer', 'The lift stops one floor short, so the money was dropped. Nobody in this city has ever been paid faster.'],
