@@ -28,6 +28,8 @@ const NEXT = 0.5;
 const HURRY = 0.13;
 /** Seconds before the button counts again, once it does something else. */
 const STEADY = 0.45;
+/** Seconds before there's another ring. Each of them's a flash, and more than three of those in a second can start a seizure. */
+const RINGS = 0.5;
 
 const carOf = (id: DriverId): Car => driver(id).car as Car;
 /** What it goes off in. Anything that isn't about one driver is the yellow of a cab. */
@@ -101,16 +103,20 @@ export function Unlocks({ unlocks }: { unlocks: readonly Unlock[] }) {
   const [opened, setOpened] = useState<readonly number[]>(() => (still() ? unlocks.map((_, i) => i) : []));
   const reading = useStore().dossier !== null;
   const cards = useRef<(HTMLLIElement | null)[]>([]);
-  /** How long the next one waits before it goes by itself, and when the button counts again. */
+  /** How long the next one waits before it goes by itself, and how long there are still faces turning up on the last one. */
   const patience = useRef(PATIENCE);
+  const arriving = useRef(0);
+  /** When the button counts again, and when there can be another ring. */
   const steady = useRef(0);
+  const ring = useRef(0);
   const [hurrying, setHurrying] = useState(false);
   const next = unlocks.findIndex((_, i) => !opened.includes(i));
 
   const turn = (i: number, patient: number) => {
     const [unlock, card] = [unlocks[i], cards.current[i]];
     if (!unlock || opened.includes(i)) return;
-    patience.current = patient + ('drivers' in unlock ? unlock.drivers.length * ARRIVE : 0);
+    patience.current = patient;
+    arriving.current = 'drivers' in unlock ? unlock.drivers.length * ARRIVE : 0;
     // The button's about to do something else, and there might be a finger on its way to it.
     if (opened.length + 1 === unlocks.length) steady.current = performance.now() + STEADY * 1000;
     setOpened([...opened, i]);
@@ -118,7 +124,9 @@ export function Unlocks({ unlocks }: { unlocks: readonly Unlock[] }) {
     if (!card) return;
     // Only when there are more of them than anybody's phone has room for.
     card.scrollIntoView({ block: 'nearest' });
-    setOff('city' in unlock ? 'city' : 'unlock', card, 0, colourOf(unlock));
+    const quiet = performance.now() < ring.current;
+    if (!quiet) ring.current = performance.now() + RINGS * 1000;
+    setOff('city' in unlock ? 'city' : quiet ? 'another' : 'unlock', card, 0, colourOf(unlock));
   };
 
   useEffect(() => {
@@ -129,7 +137,7 @@ export function Unlocks({ unlocks }: { unlocks: readonly Unlock[] }) {
   // They wait for anybody who's reading about one of them.
   useEffect(() => {
     if (next < 0 || reading) return;
-    const timer = setTimeout(() => turn(next, NEXT), (hurrying ? HURRY : patience.current) * 1000);
+    const timer = setTimeout(() => turn(next, NEXT), ((hurrying ? HURRY : patience.current) + arriving.current) * 1000);
     return () => clearTimeout(timer);
   }, [opened, reading, hurrying]);
 

@@ -8,6 +8,13 @@ import type { Paint } from './paint.ts';
 
 const PARTY: readonly Paint[] = ['cab', 'pink', 'sky', 'lime', 'cream'];
 
+/** What comes out of something new, apart from the ring round it. */
+const UNLOCK: readonly Throw[] = [
+  { bit: 'spike', n: 14, colors: ['car', 'cream'], size: [24, 44], life: [0.28, 0.46], speed: [240, 480], from: 'edge', arc: 30, drag: 4.8, aimed: true },
+  { bit: 'star', n: 8, colors: ['car', 'car', 'cream'], size: [16, 28], life: [0.6, 1], speed: [200, 420], from: 'edge', arc: 60, drag: 1.5, pull: 760, spin: 0.8 },
+  { bit: ['flake', 'ribbon', 'dot'], n: 12, colors: ['car', 'car', 'cream'], size: [8, 14], life: [0.8, 1.3], speed: [180, 420], from: 'edge', arc: 80, drag: 2, pull: 480, spin: 0.8, tumble: true },
+];
+
 const bursts = {
   /* Flicks */
 
@@ -154,17 +161,14 @@ const bursts = {
   /* What's new at the end of a day. See `src/ui/Unlocks.tsx`. */
 
   /** Somebody's card turns over. */
-  unlock: [
-    { bit: 'ring', n: 1, colors: ['car'], size: [230, 230], life: [0.36, 0.36], speed: [0, 0] },
-    { bit: 'spike', n: 14, colors: ['car', 'cream'], size: [24, 44], life: [0.28, 0.46], speed: [240, 480], from: 'edge', arc: 30, drag: 4.8, aimed: true },
-    { bit: 'star', n: 8, colors: ['car', 'car', 'cream'], size: [16, 28], life: [0.6, 1], speed: [200, 420], from: 'edge', arc: 60, drag: 1.5, pull: 760, spin: 0.8 },
-    { bit: ['flake', 'ribbon', 'dot'], n: 12, colors: ['car', 'car', 'cream'], size: [8, 14], life: [0.8, 1.3], speed: [180, 420], from: 'edge', arc: 80, drag: 2, pull: 480, spin: 0.8, tumble: true },
-  ],
+  unlock: [{ bit: 'ring', n: 1, colors: ['car'], size: [230, 230], life: [0.36, 0.36], speed: [0, 0] }, ...UNLOCK],
+  /** Another one straight after it. A ring's a flash, and there can only be so many of those in a second. */
+  another: UNLOCK,
   /** One face out of a lot of them. */
   arrives: [{ bit: 'spike', n: 5, colors: ['car', 'cream'], size: [13, 21], life: [0.2, 0.34], speed: [100, 210], from: 'edge', arc: 50, drag: 5, aimed: true }],
   /** A whole city. Nothing else on the page gets this much. */
   city: [
-    { bit: 'ring', n: 1, colors: ['cream'], size: [640, 640], life: [0.5, 0.5], speed: [0, 0] },
+    { bit: 'ring', n: 1, colors: ['sky'], size: [420, 420], life: [0.5, 0.5], speed: [0, 0] },
     { bit: 'spike', n: 28, colors: ['cab', 'pink', 'cream'], size: [36, 72], life: [0.3, 0.55], speed: [380, 800], from: 'edge', arc: 30, drag: 4, aimed: true },
     { bit: ['star', 'die', 'coin'], n: 26, colors: ['cab', 'pink', 'sky', 'teal'], size: [22, 38], life: [1.2, 1.9], speed: [500, 1150], from: 'top', arc: 80, over: 0.35, drag: 0.8, pull: 1200, spin: 0.9 },
     { bit: ['flake', 'ribbon', 'dot'], n: 60, colors: PARTY, size: [9, 16], life: [1.5, 2.6], speed: [500, 1300], from: 'top', arc: 90, over: 0.5, drag: 1.7, pull: 620, spin: 0.8, tumble: true },
