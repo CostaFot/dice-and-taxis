@@ -189,6 +189,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
   `RedLight.tsx` is what the map does about it when it's Grit. `RED_LIGHT` in `sound/cues.ts` has its times.
   `Power.tsx` is a driver's gauge, the buttons for what you can ask of them, and what you owe anybody.
+  Whatever a driver says goes through `Words` or `Speech` (`parts.tsx`), which puts it in quote marks. `byHand` on a
+  driver is for one who writes instead.
   `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
   from the numbers, so it can't be wrong about them. `cards.ts` stops the clock for anything with `popover` on it
   and makes sure that a tap to close one doesn't press what's behind.
@@ -212,6 +214,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     works out what their notes sound like, and `write.ts` is shorthand for writing parts. `pit.ts` gets a
     band ready while you wait for the car, and `worker.ts` does the sums out of the way of the screen.
     None of it's fetched until somebody's on their way.
+  - `themes/rage.ts` is the drums that go over a tune while the lights are red. The rhythm's in the driver's own file.
   - The inspector's music goes under theirs. `themes/inspector.ts` is what he plays, and `shade.ts` fits it to whoever's
     driving: their speed, their bars, and the key it clashes with least. `scoreFor` says how close he is.
   - What lands on the screen lands in `cues.ts` as well. Move one and move the other.

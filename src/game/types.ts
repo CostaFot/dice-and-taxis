@@ -737,6 +737,8 @@ export interface Driver {
   /** Car and dice colours. */
   car: string;
   dice: string;
+  /** Writes things down instead of saying them, so their words are in their own handwriting. It has to be who they are. */
+  byHand?: boolean;
   quote: string;
   accept: readonly string[];
   reject: readonly string[];

@@ -1,5 +1,7 @@
+import type { RED_LIGHT } from '../cues.ts';
 import type { Sample } from './samples.ts';
 import { forget, has, keep, prepare } from './orchestra.ts';
+import { drum, type Drumming } from './rage.ts';
 import { shade, type Shading, wantsFor } from './shade.ts';
 import { build, type CityId, perform, type Playing, type Theme, wants } from './theme.ts';
 import { VOLUMES } from './volumes.ts';
@@ -17,6 +19,8 @@ export interface Band {
   play(ctx: BaseAudioContext, to: AudioNode, start?: number): Playing;
   /** Whoever's behind them, playing along with what they're playing. Only if somebody's meant to be. */
   shade?(ctx: BaseAudioContext, to: AudioNode, theirs: Playing): Shading;
+  /** Drums over the top of it. Only for somebody who turns the lights red. */
+  rage?(ctx: BaseAudioContext, to: AudioNode, theirs: Playing, light: typeof RED_LIGHT): Drumming;
 }
 
 function hire(): Worker | null {
@@ -72,10 +76,12 @@ function rehearse(names: readonly string[]): void {
  */
 export async function seat(who: string, city: CityId, rate: number, followed = false): Promise<Band | null> {
   const file = await FILES[`./drivers/${who}.ts`]?.();
-  const music = file?.theme.cities[city]?.band();
-  if (!music) return null;
+  const here = file?.theme.cities[city];
+  if (!here) return null;
+  const music = here.band();
+  const { rage } = here;
   build(city, rate);
-  const all = [...new Set([...wants(music), ...(followed ? wantsFor(city, music) : [])])];
+  const all = [...new Set([...wants(music), ...(rage ? wants({ open: rage.dark, body: rage.amber, close: [] }) : []), ...(followed ? wantsFor(city, music) : [])])];
   forget(all);
   const first = wants({ open: music.open, body: [], close: [] }).filter((name) => !has(name));
   const ready = new Promise<void>((done) => {
@@ -84,9 +90,11 @@ export async function seat(who: string, city: CityId, rate: number, followed = f
   });
   rehearse(all.filter((name) => !has(name)));
   await ready;
+  const loud = VOLUMES[`${who}/${city}`] ?? 1;
   return {
-    loud: VOLUMES[`${who}/${city}`] ?? 1,
+    loud,
     play: (ctx, to, start) => perform(ctx, to, city, music, start),
     ...(followed && { shade: (ctx: BaseAudioContext, to: AudioNode, theirs: Playing) => shade(ctx, to, city, music, theirs) }),
+    ...(rage && { rage: (ctx: BaseAudioContext, to: AudioNode, theirs: Playing, light: typeof RED_LIGHT) => drum(ctx, to, rage, music, theirs, light, loud) }),
   };
 }
