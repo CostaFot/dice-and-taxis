@@ -39,9 +39,10 @@ export function called(driver: DriverId, options: Partial<StartOptions> = {}): R
   return run;
 }
 
-/** The same, once the player's in the car. */
+/** The same, once the player's in the car. Anybody waiting to be told what to do gets told not to bother. */
 export function riding(driver: DriverId, options: Partial<StartOptions> = {}): Run {
   const run = called(driver, options);
+  if (run.ride?.asking) run.ride.asking = false;
   until(run, () => run.phase === 'ride');
   return run;
 }

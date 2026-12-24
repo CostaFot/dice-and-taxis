@@ -3,42 +3,19 @@ import {
   bass, brass, chip, clap, clarinet, cowbell, donk, flute, guitar, harpsichord, hat, kazoo, keys, kick, musicBox, openHat, organ, piano, pipes, pizzicato, type Player,
   rave, rim, shaker, snare, squeezebox, strings, tambourine, timpani, tuba, wah,
 } from './band.ts';
-import { about, hiss, judder, mouth, tone, through, up } from './kit.ts';
-import { door, hoot, raspberry, shutter, slurp } from './props.ts';
+import { CAST_RADIO } from './cast/radios.ts';
+import { about, hiss, judder, through, up } from './kit.ts';
+import { beep, hum, slam, static_ } from './oddities.ts';
+import { hoot, raspberry, shutter, slurp } from './props.ts';
+import { comp, oom, pah, part, type Tune } from './score.ts';
 import { speak } from './speech.ts';
+
+export type { Part, Tune } from './score.ts';
 
 /**
  * The app's hold music, and what's on every driver's radio. Everything's either ours or old
- * enough that nobody minds: the newest thing here is from 1892.
+ * enough that nobody minds: the newest thing here is from 1900.
  */
-export interface Part {
-  player: Player;
-  /** See `readLine` in `band.ts`. Lines loop by themselves, so a drum can be short under a long tune. */
-  line: string;
-  loud: number;
-}
-
-export interface Tune {
-  /** Seconds a step. */
-  step: number;
-  /** How late every second step is, as a share of one. */
-  swing?: number;
-  parts: readonly Part[];
-  /** What goes wrong with it: how fast it's really going, and how many semitones off, by step. */
-  pace?: (step: number) => number;
-  bend?: (step: number) => number;
-}
-
-const part = (player: Player, loud: number, line: string): Part => ({ player, line, loud });
-
-/** Puts chords to a rhythm. One chord a bar, and every `x` in the rhythm becomes that chord. */
-function comp(chords: string, rhythm: string): string {
-  const bars = rhythm.split('|');
-  return chords
-    .split('|')
-    .map((chord, i) => (bars[i % bars.length] ?? '').replaceAll('x', chord.trim()))
-    .join('|');
-}
 
 /* The app */
 
@@ -110,31 +87,17 @@ export const LATE: Tune = {
 
 /* The radios */
 
-const hum: Player = (k, t, hz, seconds, loud) =>
-  mouth(k, t, { hz: [[0, up(hz, -0.8)], [0.12, up(hz, -0.15)], [seconds, up(hz, -0.25)]], shake: 0.7, wobble: [5, 0.3], vol: [[0.08, loud], [seconds * 0.85, loud * 0.8], [seconds + 0.08, 0]], says: [[0, 'm'], [seconds, 'm']], size: 1.2 });
-
 /** Somebody's reading numbers out. Nobody's ever said why. */
 const digit: Player = (k, t, _hz, _seconds, loud) =>
   void speak(k, t, ['zeero', 'wun', 'too', 'thuree', 'fower', 'fife', 'siks', 'seven', 'ayt', 'niner'][Math.floor(Math.random() * 10)] ?? 'niner', { hz: 205, range: 0.6, speed: 0.75, size: 0.86, loud, via: (kit, at) => through(kit, at, [['highpass', 600], ['lowpass', 2300]]) });
 
-const static_: Player = (k, t, _hz, seconds, loud) => {
-  hiss(k, t, { vol: [[0.02, loud], [seconds, loud * 0.8], [seconds + 0.02, 0]], pass: [['bandpass', [[0, 900], [seconds, 3400]], 0.8]] });
-  tone(k, t, { hz: [[0, 3200], [seconds * 0.6, 420], [seconds, 1500]], vol: [[0.01, loud * 0.3], [seconds, 0]] });
-};
-
 /** The rest of the air, behind the numbers. */
 const ether: Player = (k, t, _hz, seconds, loud) => hiss(k, t, { vol: [[0.1, loud], [seconds, loud], [seconds + 0.1, 0]], pass: [['bandpass', 1500, 0.5]], to: judder(k, t, seconds + 0.1, 0.7, 0.6) });
 
-const beep: Player = (k, t, hz, seconds, loud) => tone(k, t, { wave: [1, 0.08], hz, vol: [[0.006, loud], [Math.max(0.02, seconds - 0.01), loud], [seconds + 0.01, 0]] });
-
 const hooter: Player = (k, t, hz, seconds, loud) => hoot(k, t, [hz, up(hz, 4)], Math.min(seconds, 0.22), loud);
-const slam: Player = (k, t, _hz, _seconds, loud) => door(k, t, loud);
 const snap: Player = (k, t, _hz, _seconds, loud) => shutter(k, t, loud);
 const pong: Player = (k, t, hz, _seconds, loud) => raspberry(k, t, 0.16, loud, about(hz / 2, 0.05));
 const sip: Player = (k, t, _hz, seconds, loud) => slurp(k, t, seconds, loud);
-
-const pah = (chord: string, bars: number) => `. ${chord} ${chord} | `.repeat(bars);
-const oom = (notes: string) => notes.split(' ').map((note) => `${note} . . | `).join('');
 
 export const RADIO: Record<DriverId, Tune> = {
   /** The Blue Danube, on an accordion that's been rained on. Strauss, 1866. */
@@ -419,4 +382,5 @@ export const RADIO: Record<DriverId, Tune> = {
       part(shaker, 0.18, 'X . x . x . x .'),
     ],
   },
+  ...CAST_RADIO,
 };

@@ -1,0 +1,311 @@
+import { describe, expect, it } from 'vitest';
+import { CAST_TRAITS } from '../src/content/cast/traits.ts';
+import { CONDITION_LIST } from '../src/content/conditions.ts';
+import { DRIVERS, driver } from '../src/content/drivers.ts';
+import { FORMS, MOVES, OWING, POWERS } from '../src/content/powers.ts';
+import { TRAITS } from '../src/content/traits.ts';
+import type { Driver, DriverId, Effects, TraitId } from '../src/game/types.ts';
+
+/**
+ * The three things each of the newer drivers is known for saying, word for word as Costa wrote them. The first
+ * is on their card, the second is for when something happens, and the third is for dropping you off. Everything
+ * else they say can be rewritten. These can't.
+ */
+const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
+  cardboard: [
+    'The meter’s broken. Good news: so is the engine.',
+    'Don’t worry about the smoke. That’s the air conditioning.',
+    'You wanted luxury? Should’ve booked a bicycle.',
+  ],
+  vito: [
+    'We can discuss the fare. We can discuss anything.',
+    'That wasn’t a shortcut. That was a business arrangement.',
+    'You have arrived safely. And you owe me.',
+  ],
+  stavros: [
+    'Relax, my friend. I know a guy.',
+    'Five minutes! Greek five minutes, not your five minutes.',
+    'That traffic? My cousin caused it. Good man.',
+  ],
+  zip: [
+    'You blinked. We’re already there.',
+    'Traffic? I thought you said tragic.',
+    'Gotta go fast! Gotta pay first!',
+  ],
+  xandria: [
+    'I have conquered kingdoms. I can conquer this roundabout.',
+    'By the gods, that was a pothole!',
+    'Your destination is reached. Your enemies are not.',
+  ],
+  maximus: [
+    'The road is long. The empire is patient.',
+    'Hold formation! There is a scooter approaching!',
+    'All roads lead to Rome. Unfortunately, this one leads to the airport.',
+  ],
+  missBehave: [
+    'Darling, we’re not late. We’re making an entrance.',
+    'That wasn’t a breakdown. That was a dramatic pause.',
+    'Tip generously, sweetheart. The lashes aren’t cheap.',
+  ],
+  alex: [
+    'I don’t follow roads. I follow vibes.',
+    'That route is giving me bad energy.',
+    'We arrived. Was it the destination? I forget.',
+  ],
+  teddy: [
+    'Don’t worry, sweetheart. I’ve got you.',
+    'We don’t need to shout. We have a horn.',
+    'Everyone got home safe. That’s what matters.',
+  ],
+  roxie: [
+    'Seatbelt on. This isn’t a bloody school trip.',
+    'I said NO REQUESTS. This is my playlist.',
+    'I’ve raised three kids. Traffic can’t scare me.',
+  ],
+  tanaka: [
+    'Your estimated arrival time is a contractual obligation.',
+    'I have calculated seventeen ways to avoid this traffic.',
+    'Please rate your experience. I have already rated you.',
+  ],
+  priya: [
+    'There’s always another way. Usually three.',
+    'I have a plan. I also have a backup plan.',
+    'Problem solved. Please don’t ask how.',
+  ],
+  kenji: [
+    'In my day, we didn’t need traffic lights.',
+    'That wasn’t a turn. That was a demonstration.',
+    'Your stomach will recover. My cornering is perfect.',
+  ],
+  singh: [
+    'The destination is not important. The journey is… also important. We are late.',
+    'Every traffic jam is an opportunity to think.',
+    'You cannot control traffic. You can control your rating.',
+  ],
+  jiyoon: [
+    'That was a skill issue. The traffic, I mean.',
+    'Combo! Combo! COMBO!',
+    'I could have done that faster on a controller.',
+  ],
+  influencer: [
+    'Guys, we’re literally stuck in traffic right now.',
+    'Smash that five-star rating!',
+    'This breakdown is going viral.',
+  ],
+  cassandra: [
+    'I told you the pigeons were government drones.',
+    'That’s not a cloud. That’s a surveillance device.',
+    'I knew this day would come. I have a folder.',
+  ],
+  mortimer: [
+    'At least you won’t be late to your own funeral.',
+    'I know a shortcut. It’s a little grave.',
+    'Another satisfied customer. Hopefully.',
+  ],
+  altitude: [
+    'Cabin crew, prepare for departure.',
+    'We’re experiencing some minor road turbulence.',
+    'I miss the sky. There are fewer speed bumps.',
+  ],
+  snooze: [
+    'Five more minutes…',
+    'Did I pick you up? That’s good.',
+    'Wake me when we’re there.',
+  ],
+  chronos: [
+    'I’ve already taken you there. You’re welcome.',
+    'This traffic jam was much worse yesterday.',
+    'Please don’t ask about the receipt. It’s from tomorrow.',
+  ],
+  examiner: [
+    'Mirror. Signal. Existential crisis.',
+    'I would have passed you. Just.',
+    'Please pull over. I need to explain what you did wrong.',
+  ],
+  pablo: [
+    'The road is long, the meter is cruel.',
+    'A red light… a pause in life’s great poem.',
+    'I have arrived. But have we truly travelled?',
+  ],
+  grit: [
+    'I’ve crossed the battlefield. I can cross this intersection.',
+    'The road has taken everything from me. Except the fare.',
+    'If the engine dies, we walk. If the road dies, we dig.',
+  ],
+  burst: [
+    'You think this fare is expensive? You haven’t seen my power level!',
+    'I need five minutes. I’m charging my aura… and eating.',
+    'This isn’t even my final destination!',
+  ],
+  rex: [
+    'Every road is a racetrack. Every passenger is a sponsor.',
+    'I don’t drive recklessly. I drive competitively.',
+    'And that’s another personal best! Shame about the passenger.',
+  ],
+  blur: [
+    'Sorry, did you say something? I was already there.',
+    'Red light? I thought you said red carpet.',
+    'Your destination is three minutes away. In the past.',
+  ],
+  momentum: [
+    'Beep? No. That was your warning.',
+    'You wanted a scenic route? Too late.',
+    'I arrived before the map updated.',
+  ],
+  voltage: [
+    'I run on electricity. The car runs on regret.',
+    'That wasn’t a shortcut. That was a circuit.',
+    'Please don’t touch the dashboard. It’s charging.',
+  ],
+  flashstep: [
+    'You did not see me arrive.',
+    'My knees are slow. Everything else is not.',
+    'The ancient art of… finding a parking space.',
+  ],
+  madoria: [
+    'I can make that happen. Are you absolutely certain?',
+    'The wish was granted. I never promised it would be kind.',
+    'Please… don’t make me wish again.',
+  ],
+  hexa: [
+    'Would you like to make a tiny, adorable arrangement?',
+    'I am an ancient cosmic entity. Now please rub my ears.',
+    'No refunds. The paw print is legally binding.',
+  ],
+  gearshift: [
+    'There is more than meets the fare!',
+    'Passenger safety is my primary directive. Complimentary snacks are secondary.',
+    'Please remain seated. This transformation is fully certified. Mostly.',
+  ],
+  overdrive: [
+    'I require a larger vehicle. And a larger operational budget.',
+    'Deploying the emergency parking protocol!',
+    'Command to passenger: please stop touching the tactical display.',
+  ],
+  pompom: [
+    'Pompom wants snacks!',
+    'Small car. Big destiny. Bigger tummy.',
+    'Was that your lunch? It was delicious!',
+  ],
+};
+
+/** Every number in one of these that somebody would want to be told, without its sign. */
+const numbersIn = ({ mods, when, places, laterRolls, optionMods, whim, tips, stops, overtime, minutes }: Effects): number[] =>
+  [
+    ...Object.values({ ...mods }),
+    ...Object.values({ ...when }),
+    ...Object.values({ ...places }),
+    laterRolls,
+    ...(optionMods ?? []),
+    ...(whim ? [Math.min(...whim), Math.max(...whim)] : []),
+    tips?.good,
+    tips?.bad,
+    stops?.money,
+    overtime,
+    minutes?.stop,
+    minutes?.good,
+  ].flatMap((amount) => (amount ? [Math.abs(amount)] : []));
+
+const WORDS = ['no', 'a', 'two', 'three', 'four', 'five'];
+const tells = (text: string, amount: number): boolean =>
+  new RegExp(`(?<!\\d)${amount}(?!\\d)${WORDS[amount] ? `|\\b${WORDS[amount]}\\b` : ''}`, 'i').test(text);
+const toldIn = (text: string): number[] => (text.match(/\d+/g) ?? []).map(Number);
+
+/** What the city adds to a trait, on the days it does. */
+const inTheCity = (id: TraitId): number[] => CONDITION_LIST.flatMap(({ traitMods }) => traitMods?.[id] ?? []);
+
+const has = (d: Driver): TraitId[] => [...d.traits, d.hidden, ...(d.talent ? [d.talent] : [])];
+
+/** Everything about a driver's meter, moves and debts that has a number in it. */
+function numbersOf({ id }: Driver): number[] {
+  const { meter, moves = [] } = POWERS[id] ?? {};
+  const owing = OWING[id];
+  return [
+    ...(meter ? [meter.most, meter.start, ...meter.forms.flatMap(({ from, form }) => [from, ...numbersIn(FORMS[form]), FORMS[form].meter ?? 0])] : []),
+    ...moves.flatMap((move) => {
+      const { price = 0, bill, minutes = 0, from = 0, limit = 0, meter: moved = 0, late, boost, form } = MOVES[move];
+      return [price, bill?.money ?? 0, minutes, from, limit, moved, late?.meter ?? 0, late?.from ?? 0, ...(boost ? numbersIn(boost.effects) : []), ...(form ? numbersIn(FORMS[form]) : [])];
+    }),
+    ...(owing ? [owing.first, owing.more, owing.most, ...numbersIn(owing)] : []),
+  ].map(Math.abs);
+}
+
+describe('what they’re known for saying', () => {
+  it.each(Object.entries(SAYINGS))('is still what %s says', (id, [first, second, third]) => {
+    const d = driver(id as DriverId);
+    expect(d.quote).toBe(first);
+    expect(d.farewell).toBe(third);
+    const asked = (POWERS[d.id]?.moves ?? []).map((move) => MOVES[move].says);
+    expect([...Object.values(d.says), ...d.good, ...d.bad, ...asked]).toContain(second);
+  });
+
+  it('is there for everybody who says goodbye', () => {
+    expect(DRIVERS.filter((d) => d.farewell && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
+    expect(Object.keys(SAYINGS)).toHaveLength(35);
+  });
+});
+
+describe('what they do', () => {
+  /** What a trait says for itself, which on its own does nothing. */
+  const WORDS_ONLY = new Set(['id', 'name', 'short', 'blurb']);
+  const nothing = CAST_TRAITS.filter((trait) => Object.keys(trait).every((key) => WORDS_ONLY.has(key)));
+
+  it('is something, every time', () => {
+    for (const { id } of nothing) {
+      const whose = DRIVERS.filter((d) => has(d).includes(id));
+      for (const d of whose) expect(POWERS[d.id], `${d.name} has ${id}, and no power to go with it`).toBeDefined();
+    }
+  });
+
+  it('is what it says, to the number', () => {
+    const described = [
+      ...CAST_TRAITS.map((trait) => ({ name: trait.name, text: trait.blurb, numbers: [...numbersIn(trait), ...(trait.bonus ? [trait.bonus.money] : [])] })),
+      ...Object.values(FORMS).map((form) => ({ name: form.name, text: form.does, numbers: numbersIn(form) })),
+      ...Object.values(MOVES).map((move) => ({ name: move.label, text: move.does, numbers: numbersIn(move.boost?.effects ?? {}) })),
+    ];
+    for (const { name, text, numbers } of described) for (const amount of numbers) expect(tells(text, amount), `${name} does ${amount}, and says “${text}”`).toBe(true);
+  });
+
+  it('is never a number that isn’t there', () => {
+    for (const d of DRIVERS) {
+      const power = numbersOf(d);
+      const { meter, moves = [] } = POWERS[d.id] ?? {};
+      const mine = has(d).filter((id) => CAST_TRAITS.some((trait) => trait.id === id));
+      const texts = [
+        ...mine.map((id) => ({ text: TRAITS[id].blurb, real: [...numbersIn(TRAITS[id]), TRAITS[id].bonus?.money ?? 0, ...inTheCity(id)] })),
+        ...(meter?.forms ?? []).map(({ form }) => ({ text: FORMS[form].does, real: numbersIn(FORMS[form]) })),
+        ...moves.map((move) => ({ text: MOVES[move].does, real: [] as number[] })),
+      ];
+      for (const { text, real } of texts) for (const amount of toldIn(text)) expect([...real, ...power], `${d.name}: “${text}”`).toContain(amount);
+    }
+  });
+
+  it('has a different name for everything that could be on the same roll', () => {
+    expect(new Set(Object.values(TRAITS).map(({ name }) => name)).size).toBe(Object.keys(TRAITS).length);
+    const rolls = ({ mods, when, places, laterRolls, optionMods, whim }: Effects) => Boolean(mods ?? when ?? places ?? laterRolls ?? optionMods ?? whim);
+    for (const d of DRIVERS) {
+      const { meter, moves = [], form } = POWERS[d.id] ?? {};
+      const forms = new Set([...(meter?.forms ?? []).map((each) => each.form), ...(form ? [form] : []), ...moves.flatMap((move) => MOVES[move].form ?? [])]);
+      const names = [
+        ...has(d).flatMap((id) => (rolls(TRAITS[id]) ? [TRAITS[id].name] : [])),
+        ...[...forms].flatMap((id) => (rolls(FORMS[id]) ? [FORMS[id].name] : [])),
+        ...moves.flatMap((move) => (rolls(MOVES[move].boost?.effects ?? {}) ? [MOVES[move].label] : [])),
+        ...Object.values(OWING).map(({ name }) => name),
+      ];
+      expect(new Set(names).size, `${d.name}: ${names.join(', ')}`).toBe(names.length);
+    }
+  });
+
+  it('has a short enough name to go on a card next to the other one', () => {
+    for (const d of DRIVERS) {
+      const chips = d.traits.map((id) => TRAITS[id].short ?? TRAITS[id].name);
+      expect(chips.join('').length, `${d.name}: ${chips.join(', ')}`).toBeLessThanOrEqual(26);
+    }
+  });
+});
+
+describe('anybody in a headline', () => {
+  it('has a name short enough for one', () => {
+    for (const d of DRIVERS) expect(d.short.length, d.short).toBeLessThanOrEqual(17);
+  });
+});

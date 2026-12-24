@@ -92,8 +92,40 @@ than starting a new one.
 | The wrong number | Doris gave Gary hers with a digit missing. He's met nine lovely people | Both of them |
 | “Speak” | It's how Mr Vesper answers the phone. It was Gary | Both of them |
 | The way | Keith and Marge ask Gary, who asks his cousin, who asks Keith and Marge | Both of them |
-| The group | Gary's. Kev can't lose it, Steve reads every word, and the phones have got one without Gary | Kev, Steve, Gary |
+| The group | Gary's. Kev can't lose it, Steve reads every word, nobody's typed since Don Vito joined, and the phones have got one without Gary | Kev, Steve, Don Vito, Gary |
 | The voice notes | Tiny saves Gary's for bedtime. It's like having somebody in | Both of them |
+| Stavros's lunch | It's at two. Ms Tanaka came at two, and he was in the bath. Grit's been in shorter sieges, and Pompom ate Sunday | Stavros, Ms Tanaka, Grit, Pompom |
+| The loaf | Momentum Bird wouldn't stop and eat, so Stavros threw her one. She caught it | Both of them |
+| The race | The Blur beat Zip by nothing, and says she had time to learn the cello. Momentum Bird beat everybody, and hadn't heard it was on | Zip, The Blur, Momentum Bird, Rex Rocket |
+| Sideways | Kenji beat Rex Rocket by a door, with the back of his car | Both of them |
+| The corner | Kenji showed Momentum Bird one. She's still got it | Both of them |
+| The car park | Maximus holds it. Xandria's got the trolleys | Both of them |
+| The nice car | Don Vito told Uncle Cardboard it'd be a shame if it rained | Both of them |
+| The jump start | Voltage gave Uncle Cardboard's car one. It's smaller now | Both of them |
+| Never having met | Doris and Don Vito. They've both said so | Both of them |
+| The hour of shouting | Barry Burst's, at Grit. Grit asked if he'd finished | Both of them |
+| The bun | Pompom gave Grit one, and it was hard for Pompom. He saw its face | Both of them |
+| The horse | Big Teddy asks Grit how it is. Nobody else does | Both of them |
+| The mittens | Big Teddy's knitted Mr Vesper some. He wears them | Both of them |
+| The waving | Big Teddy waves till you've gone, so Alex went past him three times | Both of them |
+| The traffic lights | Big Teddy tucked Mr Snooze in at some | Both of them |
+| The geography lessons | Singh taught Kev | Both of them |
+| The poem | Singh found a lesson in Pablo's, about editing. Pablo's adding ten verses | Both of them |
+| The small print | Don Vito read all of Hexa's | Both of them |
+| The haggling | Hexa wanted Sister Bernadette's soul. She got it down to a biscuit | Both of them |
+| The box | Mr Mortimer measured Mr Vesper, who's already got one. He admired the hinges | Both of them |
+| “Man, lost” | The Influencer gets in all of Gloria's pictures, and that's what she sells them as | Both of them |
+| The same second | Brenda and Ms Tanaka arrived in it. Brenda's kept it | Both of them |
+| The timetable | Ms Tanaka sent Keith and Marge one, with their row on it, at twenty past. They're never late for it | Both of them |
+| The pigeon | Auntie Cassandra asked Captain Altitude if he'd ever hit one, and if it beeped | Both of them |
+| The entrance | Old Man Flashstep taught Miss Behave to make one that nobody sees. She thinks it's a waste | Both of them |
+| The fridge | Zip keeps going back to look at the light in Voltage's | Both of them |
+| “Loud” | What Alex said about DJ Handbrake's set. He took it very well | Both of them |
+| The two-hour inspection | The Examiner's, of Gearshift. They both enjoyed it | Both of them |
+| Hide and seek | The Blur looked everywhere for Old Man Flashstep. He was in her car, and he left a mint | Both of them |
+| The guns | Lady Overdrive asked Gearshift for his. He's got an umbrella | Both of them |
+| “Always” | What CABBY said when Auntie Cassandra asked if it was listening. She was very pleased | Both of them |
+| The park | Steve followed Old Man Flashstep round it, or it was the other way about | Both of them |
 
 ## The regulars
 
@@ -651,7 +683,7 @@ audience is never going to know.
 
 *BoJack Horseman.* He's asleep, he's dreaming the driving, and now and then he says something true.
 
-- **In the data:** `snooze` · Half asleep · Lucky, somehow · hiding Unconscious.
+- **In the data:** `snooze` · Half asleep · Oddly lucky · hiding Unconscious.
 - **Sounds:** mild and mumbled, from a long way off. Dreams don't explain themselves, so he doesn't.
 - **Notices:** things that aren't there, and once in a while the one thing that is.
 - **Laughs at:** something you'd have had to be there for. Never at whatever's keeping you up.
@@ -838,7 +870,7 @@ three lines each, and those stay as they are.
 
 *The IT Crowd.* She's already done it, and it wasn't what anybody wanted.
 
-- **In the data:** `blur` · Lightning reflexes · Impatient · hiding Time dilation.
+- **In the data:** `blur` · Lightning reflexes · Overshoots · hiding Time dilation.
 - **Sounds:** past tense. She's telling you about something that you haven't noticed yet.
 - **Gets wrong:** how long things take everybody else.
 - **Laughs at:** queues, and her statue. Never at anybody for being slow, because that's everybody.

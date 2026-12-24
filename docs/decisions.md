@@ -384,6 +384,50 @@ From the design notes on driver dossiers, December 2026.
   said about you, and the biggest story you've been in together, in the paper's own words. Progress from
   before this starts at nothing, because nobody had been counting.
 
+## Thirty-five more drivers
+
+From Costa's notes on new characters, 24 December 2026. Everybody in them drives in every city, next to the
+thirteen who were there first. Booking, the road and the money work the way they did.
+
+- **Three lines each are word for word from the notes:** the one on their card, one for when something
+  happens and the one as you get out. `test/cast.test.ts` holds them to it. The rest is ours.
+- **Every trait does something, and says what.** The same test reads the numbers in the description and the
+  numbers in the rules, and they have to match.
+- **Each of them has an encounter that nobody else can have.**
+- **Ten of them have more to them than traits.** They change, make deals or need feeding. Whatever they've got
+  too much or too little of is a gauge on the map. It says what it's doing to you now, and tapping it says
+  what it could turn into.
+- **You know what it costs before you ask.** The button has the money, the minutes and what it does to the
+  gauge, now and later. One you can't use says why.
+- **Some gauges are how you left them** when you get in again later the same day. Barry Burst stays fed,
+  Gearshift stays worn out, Pompom stays hungry and Jiyoon keeps her streak. The next day it's forgotten.
+- **What you owe follows you.** A wish from Madoria takes 1 off every roll, whoever's driving, until it's
+  paid. Don Vito wants his favour back on a later journey. Both are on the screen the whole time, and
+  whatever's still owed at the end of the day comes out of what you've got left.
+- **Nobody has four stars.** Some of them do in the notes, and here three is the most there is, so they cost
+  more instead. The euros are florins, and go by how far it is like everybody's.
+- **Two traits have another name.** The Blur's Impatient is Overshoots and Mr Snooze's Lucky is Oddly lucky,
+  because somebody else had a trait called that and it did something else.
+- **You meet more people and know each of them less.** After five days a player's ridden with about 17 of
+  them, where it was 11. The first secret comes out on about day nine, where it was day six.
+- **It's about as hard as it was,** and it was tuned until it was. The simulator went from 37 days finished in
+  a hundred to 35 for a new player, and from 10 perfect ones to 12.
+
+What the ten of them do. The numbers are in `src/content/powers.ts`.
+
+| Who | Gauge | What moves it | What that does | When it starts again |
+| --- | --- | --- | --- | --- |
+| Grit | Rage | Every stop, and more when it goes badly | Better and better rolls. From Berserker up, a good one breaks something and you pay for it | Every ride |
+| Barry Burst | Power | Up when it goes well, down when it goes badly. Food | Super and Mega Barry are faster and roll better, and Mega burns some at every stop. Nearly full, you can ask for Beyond Reason: one enormous roll, a bill for the bumper and an empty Barry. Near the bottom he's hungry, and worse at everything until he's fed | Every day |
+| Jiyoon | Combo | Up when it goes well. One bad result and it's gone | Better rolls | Every day |
+| Voltage | Charge | Up when it goes well, down when it goes badly. Earthing it | Faster, with better rolls. Overloaded, she blows a fuse at every stop and you pay for it | Every ride |
+| Madoria | Wishes owed | Up with every wish, down when you pay | A wish turns a bad result into a perfect one. Each one owed makes her rolls worse, and there's something wrong with her smile | When you've paid |
+| Don Vito | | | He'll have a word, and a bad result with the police or a criminal never happened. You owe him a favour | When you've paid |
+| Hexa | Sulk | Up at every stop. Down with a deal or an ear rub | Sulking takes something off every roll. Its deals are a better roll, no disasters, or having it all again, each with small print to pay on arrival or in minutes | Every ride |
+| Gearshift | Wear | Up whenever it changes shape. Down with a service | Taxi's faster, Robot's good with people and animals, Heavy's good with roads and engines and bad in narrow streets. Worn out, it rolls worse and drops parts you pay for | Every day |
+| Lady Overdrive | Energy | Down with every protocol, and by more once you've set off | A protocol lasts the ride: faster, safer, or knowing how the dice will land. With no energy left her rolls are a bit worse | Every ride |
+| Pompom | Hunger | Up at every stop. Down with a bun or a cake | Full, it rolls better. Starving, it rolls worse and you buy it lunch at every stop. Anything you feed it comes with a surprise | Every day |
+
 ## Perks that change what's worth doing
 
 From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you
@@ -419,7 +463,7 @@ a player sees. The "human" one is the one to balance for.
   about one in nine. Losing is the normal result, and still earns points.
 - The first two appointments are gentle, and the last one is the hardest. The usual first
   finished day is the second.
-- With every perk, nearly every day is finished and nearly half are perfect. Perks make the
+- With every perk, nearly every day is finished and more than half are perfect. Perks make the
   end reachable. They don't make it automatic.
 
 Nobody has played it for real yet, so expect these to move.

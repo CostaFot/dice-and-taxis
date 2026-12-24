@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { DRIVERS, driver } from '../src/content/drivers.ts';
-import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { refundOf } from '../src/game/money.ts';
 import { advanceEncounter, canChoose, choose, closeEncounter, oddsFor, refusalOf } from '../src/game/ride.ts';
@@ -20,6 +20,9 @@ function aboard(id: DriverId, known = true): Run {
   run.trips = known ? { [id]: FAMILIAR.talent } : {};
   return run;
 }
+
+/** What the driver's meter says. */
+const gauge = ({ ride }: Run): number => ride?.gauge ?? 0;
 
 const within = (amount: number, [least, most]: Range) => amount >= least && amount <= most;
 
@@ -140,6 +143,38 @@ describe('what a button says', () => {
       run.money = purse;
       expect(stakesFor(run, 1)?.well?.money).toEqual([takes, takes]);
     }
+  });
+
+  it('includes the driver’s meter when that’s what the option is for, and leaves it out when it isn’t', () => {
+    // A cake, with somebody who runs on cake.
+    let moved = 0;
+    for (const choice of [0, 1]) {
+      for (let throws = 0; throws < 36; throws++) {
+        const run = aboard('pompom');
+        Object.assign(run, { rng: throws * 7919, money: 500 });
+        if (run.ride) run.ride.gauge = 3;
+        meet(run, 'the-cake');
+        const said = stakesFor(run, choice);
+        const { certain, outcomes } = encounter('the-cake').choices?.[choice] ?? {};
+        const fills = [certain, ...Object.values(outcomes ?? (certain ? {} : encounter('the-cake').outcomes))].some((outcome) => outcome?.meter);
+        choose(run, choice);
+        if (run.encounter?.stage === 'rolling') advanceEncounter(run, 60);
+        const stake = run.encounter?.good ? said?.well : said?.badly;
+        if (run.encounter?.outcome?.stranded) continue;
+        const before = gauge(run);
+        closeEncounter(run);
+        if (!fills) expect(stake?.meter).toBeUndefined();
+        else {
+          moved++;
+          expect(within(gauge(run) - before, stake?.meter ?? [99, 99]), `${choice}: ${gauge(run) - before}`).toBe(true);
+        }
+      }
+    }
+    expect(moved).toBeGreaterThan(0);
+    // Every stop makes them hungrier. That's on the meter already.
+    const run = aboard('pompom');
+    meet(run, 'geese');
+    expect(stakesFor(run, 0)?.well?.meter).toBeUndefined();
   });
 
   it('counts what a driver does about it, once you know them', () => {

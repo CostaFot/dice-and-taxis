@@ -29,6 +29,7 @@ const forms: Form[] = [
     does: 'Adds 6 to every roll. A good one breaks ƒ20 of something.',
     when: { always: 6 },
     tips: { good: -20, label: 'Collateral damage' },
+    shakes: true,
   },
 
   // Barry Burst. Runs on success and pasties.
@@ -51,7 +52,7 @@ const forms: Form[] = [
     drive: 0.8,
     meter: -1,
   },
-  { id: 'beyondReason', trait: 'overcharge', name: 'Barry Beyond Reason', does: 'Adds 6 to this roll. Then he’s empty.', drive: 0.7 },
+  { id: 'beyondReason', trait: 'overcharge', name: 'Barry Beyond Reason', does: 'Adds 6 to this roll. Then he’s empty.', drive: 0.7, shakes: true },
 
   // Jiyoon. One bad result and it's gone.
   { id: 'noCombo', trait: 'comboStreak', name: 'No combo', does: 'Every good result adds one.' },
@@ -112,7 +113,7 @@ const forms: Form[] = [
   },
 
   // Lady Overdrive. The budget is the enemy.
-  { id: 'standby', trait: 'powerBudget', name: 'Power available', does: 'A second protocol takes 2 of it.' },
+  { id: 'standby', trait: 'powerBudget', name: 'Power available', does: 'Another protocol takes 2 of it.' },
   { id: 'drained', trait: 'powerBudget', name: 'Power gone', does: 'Takes 1 off every roll.', when: { always: -1 } },
   { id: 'mobility', trait: 'combatProtocols', name: 'Mobility', does: 'A quarter faster, and delays are halved.', drive: 0.75, minutes: { lost: 0.5 } },
   { id: 'defence', trait: 'combatProtocols', name: 'Defence', does: 'Adds 1. No disasters, and half the charges.', softens: true, charges: 0.5, when: { always: 1 } },
@@ -141,7 +142,7 @@ const moves: Move[] = [
     id: 'beyond',
     trait: 'overcharge',
     label: 'Beyond Reason',
-    does: '6 on the next roll',
+    does: 'Adds 6 to this roll',
     says: 'I’ve never done this sitting down. Open a window.',
     at: ['setup'],
     from: 9,
@@ -159,7 +160,7 @@ const moves: Move[] = [
     trait: 'wishGranted',
     label: 'Make a wish',
     does: 'It goes perfectly instead',
-    says: 'There. It’s done. Don’t look at the shadows for a minute.',
+    says: 'The wish was granted. I never promised it would be kind.',
     at: ['bad'],
     limit: 1,
     rescues: {},
@@ -190,7 +191,7 @@ const moves: Move[] = [
     id: 'luckyPaw',
     trait: 'temptingOffer',
     label: 'Lucky paw',
-    does: '3 on the next roll',
+    does: 'Adds 3 to this roll',
     says: 'Paw print here, please. And here.',
     at: ['setup'],
     limit: 1,
@@ -202,7 +203,7 @@ const moves: Move[] = [
     id: 'nineLives',
     trait: 'temptingOffer',
     label: 'Nine lives',
-    does: 'The next one can’t be a disaster',
+    does: 'This one can’t be a disaster',
     says: 'You may have one of mine. I’ve been careless with the others.',
     at: ['setup'],
     limit: 1,
@@ -276,7 +277,7 @@ const moves: Move[] = [
     id: 'bun',
     trait: 'snackPower',
     label: 'A bun',
-    does: '1 on the next roll, and a small surprise',
+    does: 'Adds 1 to the next roll, and a small surprise',
     says: 'Bun! Round! Like Pompom!',
     at: ANY_TIME,
     price: 10,
@@ -292,7 +293,7 @@ const moves: Move[] = [
     id: 'cake',
     trait: 'snackPower',
     label: 'A whole cake',
-    does: '2 on the next roll, and a big surprise',
+    does: 'Adds 2 to the next roll, and a big surprise',
     says: 'A WHOLE one?',
     at: ANY_TIME,
     price: 20,
@@ -310,7 +311,172 @@ export const FORMS = Object.fromEntries(forms.map((form) => [form.id, form])) as
 export const MOVES = Object.fromEntries(moves.map((move) => [move.id, move])) as Record<MoveId, Move>;
 
 /** Who's got one. */
-export const POWERS: Partial<Record<DriverId, Power>> = {};
+export const POWERS: Partial<Record<DriverId, Power>> = {
+  grit: {
+    meter: {
+      name: 'Rage',
+      most: 5,
+      start: 0,
+      better: 'up',
+      adds: { stop: 1, bad: 1, disaster: 1 },
+      forms: [
+        { from: 0, form: 'calm' },
+        { from: 1, form: 'irritated' },
+        { from: 2, form: 'berserker' },
+        { from: 4, form: 'roadRage' },
+      ],
+    },
+    moves: [],
+  },
+  burst: {
+    meter: {
+      name: 'Power',
+      most: 10,
+      start: 3,
+      better: 'up',
+      adds: { good: 2, brilliant: 1, bad: -1, disaster: -1 },
+      keeps: true,
+      forms: [
+        { from: 0, form: 'hungryBarry' },
+        { from: 2, form: 'barry' },
+        { from: 5, form: 'superBarry' },
+        { from: 8, form: 'megaBarry' },
+      ],
+    },
+    moves: ['pasty', 'roast', 'beyond'],
+    verb: 'Feed him',
+  },
+  jiyoon: {
+    meter: {
+      name: 'Combo',
+      most: 3,
+      start: 0,
+      better: 'up',
+      adds: { good: 1, bad: -3 },
+      keeps: true,
+      forms: [
+        { from: 0, form: 'noCombo' },
+        { from: 1, form: 'combo' },
+        { from: 2, form: 'bigCombo' },
+        { from: 3, form: 'fullCombo' },
+      ],
+    },
+    moves: [],
+  },
+  voltage: {
+    meter: {
+      name: 'Charge',
+      most: 5,
+      start: 2,
+      better: 'up',
+      adds: { good: 1, brilliant: 1, bad: -1, disaster: -1 },
+      forms: [
+        { from: 0, form: 'idle' },
+        { from: 2, form: 'charged' },
+        { from: 4, form: 'overloaded' },
+      ],
+    },
+    moves: ['earth'],
+    verb: 'Calm her down',
+  },
+  vito: { moves: ['quietWord'] },
+  madoria: {
+    meter: {
+      name: 'Wishes owed',
+      most: 3,
+      start: 0,
+      better: 'down',
+      owed: true,
+      forms: [
+        { from: 0, form: 'smiling' },
+        { from: 1, form: 'strained' },
+        { from: 2, form: 'dread' },
+      ],
+    },
+    moves: ['wish'],
+  },
+  hexa: {
+    meter: {
+      name: 'Sulk',
+      most: 3,
+      start: 0,
+      better: 'down',
+      adds: { stop: 1 },
+      forms: [
+        { from: 0, form: 'purring' },
+        { from: 2, form: 'sulking' },
+      ],
+    },
+    moves: ['luckyPaw', 'nineLives', 'earRub', 'tinyRewind'],
+    verb: 'Make a deal',
+  },
+  gearshift: {
+    meter: {
+      name: 'Wear',
+      most: 6,
+      start: 0,
+      better: 'down',
+      keeps: true,
+      forms: [
+        { from: 0, form: 'sound' },
+        { from: 4, form: 'worn' },
+      ],
+    },
+    form: 'taxiMode',
+    moves: ['toTaxi', 'toRobot', 'toHeavy', 'service'],
+    verb: 'Change shape',
+  },
+  overdrive: {
+    meter: {
+      name: 'Energy',
+      most: 3,
+      start: 3,
+      better: 'up',
+      forms: [
+        { from: 0, form: 'drained' },
+        { from: 1, form: 'standby' },
+      ],
+    },
+    moves: ['mobility', 'defence', 'analysis'],
+    verb: 'Protocols',
+    asks: { question: 'Which protocol?', small: 'It’s 1 Energy now, or 2 on the way.' },
+  },
+  pompom: {
+    meter: {
+      name: 'Hunger',
+      most: 5,
+      start: 2,
+      better: 'down',
+      adds: { stop: 1 },
+      keeps: true,
+      forms: [
+        { from: 0, form: 'fed' },
+        { from: 2, form: 'peckish' },
+        { from: 4, form: 'starving' },
+      ],
+    },
+    moves: ['bun', 'cake'],
+    verb: 'Feed it',
+  },
+};
 
 /** Who can be owed. Anything that's still owed at the end of the day comes out of whatever's left. */
-export const OWING: Partial<Record<DriverId, Owing>> = {};
+export const OWING: Partial<Record<DriverId, Owing>> = {
+  madoria: {
+    to: 'madoria',
+    name: 'Madoria’s wish',
+    first: 20,
+    more: 10,
+    most: 3,
+    does: 'Takes {n} off every roll, in anybody’s cab, until it’s paid.',
+    when: { always: -1 },
+  },
+  vito: {
+    to: 'vito',
+    name: 'Don Vito’s favour',
+    first: 20,
+    more: 0,
+    most: 1,
+    does: 'He’ll want it back on a later journey: ƒ20, or a favour.',
+  },
+};
