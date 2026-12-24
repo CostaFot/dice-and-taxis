@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.6.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'What a driver made of you is all in one driver report, with one picture of them and anything new about them.', ticket: 'COS-583', issue: 12 },
+      { says: 'Stars can be counted at any time of day. The ones you didn’t get are hollow.', ticket: 'COS-583', issue: 12 },
+      { says: 'Zip now stops for shoes. He’d like it known that he isn’t collecting them. He’s rescuing them.', ticket: 'COS-583', issue: 12 },
+    ],
+  },
+  {
     version: '0.5.2',
     date: '2026-12-24',
     changes: [
