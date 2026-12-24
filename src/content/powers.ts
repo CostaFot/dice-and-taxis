@@ -1,0 +1,316 @@
+import type { DriverId, Form, FormId, Move, MoveId, Owing, Power } from '../game/types.ts';
+
+/**
+ * Drivers with more to them than their traits: the ones who change, the ones who make deals, and
+ * the ones who need feeding. A `Power` is a meter that everybody can see, some moves for the
+ * player to make, or both. What a form or a deal does is made of the same things as a trait (see
+ * `Effects` in types.ts), so nothing here needs a rule of its own.
+ *
+ * The buttons say what a move costs by themselves, from the numbers here. `does` is for what the
+ * numbers can't say.
+ */
+
+const forms: Form[] = [
+  // Grit. Every stop makes it worse.
+  { id: 'calm', trait: 'berserker', name: 'Calm', does: 'For now.' },
+  { id: 'irritated', trait: 'berserker', name: 'Irritated', does: 'Adds 1 to every roll.', when: { always: 1 } },
+  {
+    id: 'berserker',
+    trait: 'berserker',
+    name: 'Berserker',
+    does: 'Adds 3 to every roll. A good one breaks ƒ5 of something.',
+    when: { always: 3 },
+    tips: { good: -5, label: 'Collateral damage' },
+  },
+  {
+    id: 'roadRage',
+    trait: 'berserker',
+    name: 'Absolute Road Rage',
+    does: 'Adds 6 to every roll. A good one breaks ƒ10 of something.',
+    when: { always: 6 },
+    tips: { good: -10, label: 'Collateral damage' },
+  },
+
+  // Barry Burst. Runs on success and pasties.
+  { id: 'hungryBarry', trait: 'hungry', name: 'Barry, hungry', does: 'Takes 2 off every roll until he’s fed.', when: { always: -2 } },
+  { id: 'barry', trait: 'powerSurge', name: 'Barry', does: 'Super Barry at 5 Power.' },
+  {
+    id: 'superBarry',
+    trait: 'powerSurge',
+    name: 'Super Barry',
+    does: 'Adds 2 to every roll, and a tenth faster. Mega Barry at 8.',
+    when: { always: 2 },
+    drive: 0.9,
+  },
+  {
+    id: 'megaBarry',
+    trait: 'powerSurge',
+    name: 'Mega Barry',
+    does: 'Adds 3 to every roll, and a fifth faster. Burns 1 Power a stop.',
+    when: { always: 3 },
+    drive: 0.8,
+    meter: -1,
+  },
+  { id: 'beyondReason', trait: 'overcharge', name: 'Barry Beyond Reason', does: 'Adds 6 to this roll. Then he’s empty.', drive: 0.7 },
+
+  // Jiyoon. One bad result and it's gone.
+  { id: 'noCombo', trait: 'comboStreak', name: 'No combo', does: 'Every good result adds one.' },
+  { id: 'combo', trait: 'comboStreak', name: 'Combo ×1', does: 'Adds 1 to every roll.', when: { always: 1 } },
+  { id: 'bigCombo', trait: 'comboStreak', name: 'Combo ×2', does: 'Adds 2 to every roll.', when: { always: 2 } },
+  { id: 'fullCombo', trait: 'comboStreak', name: 'Combo ×3', does: 'Adds 4 to every roll.', when: { always: 4 } },
+
+  // Voltage. More is more, up to a point.
+  { id: 'idle', trait: 'electricBoost', name: 'Idling', does: 'Charged at 2, overloaded at 4.' },
+  { id: 'charged', trait: 'electricBoost', name: 'Charged', does: 'Adds 1 to every roll, and drives faster.', when: { always: 1 }, drive: 0.85 },
+  {
+    id: 'overloaded',
+    trait: 'overload',
+    name: 'Overloaded',
+    does: 'Adds 3 to every roll, and faster still. ƒ5 of fuses a stop.',
+    when: { always: 3 },
+    drive: 0.7,
+    stops: { money: -5, label: 'Fuses' },
+    meter: -1,
+  },
+
+  // Madoria. It goes by how much you owe her.
+  { id: 'smiling', trait: 'contractualObligation', name: 'Nothing owed', does: 'She’s smiling.' },
+  { id: 'strained', trait: 'dreadAccumulation', name: 'One wish owed', does: 'She’s still smiling. Another 1 off her rolls.', when: { always: -1 } },
+  { id: 'dread', trait: 'dreadAccumulation', name: 'Too many wishes', does: 'Something’s smiling. Another 2 off her rolls.', when: { always: -2 } },
+
+  // Hexa. Ancient, cosmic, and in a mood.
+  { id: 'purring', trait: 'cuteDistraction', name: 'Purring', does: 'Sulks at 2, if nobody makes a fuss of it.' },
+  { id: 'sulking', trait: 'cuteDistraction', name: 'Sulking', does: 'Takes 1 off every roll. Wants its ears rubbed.', when: { always: -1 } },
+
+  // Gearshift. Certified in three configurations.
+  { id: 'taxiMode', trait: 'alternateMode', name: 'Taxi Mode', does: 'A tenth faster.', drive: 0.9 },
+  {
+    id: 'robotMode',
+    trait: 'alternateMode',
+    name: 'Robot Mode',
+    does: 'Adds 4 against people and animals. A tenth slower.',
+    drive: 1.1,
+    mods: { crime: 4, conflict: 4, medical: 4, crowd: 4, animal: 4, police: 4 },
+  },
+  {
+    id: 'heavyMode',
+    trait: 'alternateMode',
+    name: 'Heavy Mode',
+    does: 'Adds 4 to roads and engines, but takes 3 off in narrow streets. A quarter slower.',
+    drive: 1.25,
+    mods: { mechanical: 4, traffic: 4, route: 4 },
+    places: { oldToll: -3, muchHonking: -3 },
+  },
+  { id: 'sound', trait: 'mechanicalWear', name: 'Roadworthy', does: 'Worn out at 4.' },
+  {
+    id: 'worn',
+    trait: 'mechanicalWear',
+    name: 'Worn out',
+    does: 'Takes 2 off every roll, and drops ƒ5 of parts a stop.',
+    when: { always: -2 },
+    stops: { money: -5, label: 'Parts of Gearshift' },
+  },
+
+  // Lady Overdrive. The budget is the enemy.
+  { id: 'standby', trait: 'powerBudget', name: 'Power available', does: 'A second protocol takes 2 of it.' },
+  { id: 'drained', trait: 'powerBudget', name: 'Power gone', does: 'Takes 1 off every roll.', when: { always: -1 } },
+  { id: 'mobility', trait: 'combatProtocols', name: 'Mobility', does: 'A quarter faster, and delays are halved.', drive: 0.75, minutes: { lost: 0.5 } },
+  { id: 'defence', trait: 'combatProtocols', name: 'Defence', does: 'Adds 1. No disasters, and half the charges.', softens: true, charges: 0.5, when: { always: 1 } },
+  { id: 'analysis', trait: 'combatProtocols', name: 'Target Analysis', does: 'Tells you how the dice will land.', foresight: true },
+
+  // Pompom. Do not let it get to 4.
+  { id: 'fed', trait: 'snackPower', name: 'Full', does: 'Adds 1 to every roll.', when: { always: 1 } },
+  { id: 'peckish', trait: 'bottomlessAppetite', name: 'Peckish', does: 'Starving at 4.' },
+  {
+    id: 'starving',
+    trait: 'bottomlessAppetite',
+    name: 'Starving',
+    does: 'Takes 2 off every roll, and ƒ5 a stop for lunch.',
+    when: { always: -2 },
+    stops: { money: -5, label: 'Pompom’s lunch' },
+  },
+];
+
+const ANY_TIME = ['road', 'setup'] as const;
+
+const moves: Move[] = [
+  /* Barry Burst */
+  { id: 'pasty', trait: 'hungry', label: 'A pasty', does: '', says: 'Oh, brilliant. Is that for me?', at: ANY_TIME, price: 5, meter: 3 },
+  { id: 'roast', trait: 'hungry', label: 'A roast dinner', does: '', says: 'With gravy? You’re a legend, you are.', at: ANY_TIME, price: 10, meter: 6 },
+  {
+    id: 'beyond',
+    trait: 'overcharge',
+    label: 'Beyond Reason',
+    does: '6 on the next roll',
+    says: 'Hold on to something. Not me. Something else.',
+    at: ['setup'],
+    from: 9,
+    meter: -10,
+    bill: { money: 10, label: 'What’s left of the bumper' },
+    boost: { rolls: 1, effects: { when: { always: 6 } }, form: 'beyondReason' },
+  },
+
+  /* Voltage */
+  { id: 'earth', trait: 'overload', label: 'Earth it', does: 'No blown fuses', says: 'Fine. Stand back. Further than that.', at: ANY_TIME, from: 4, meter: -2 },
+
+  /* Madoria */
+  {
+    id: 'wish',
+    trait: 'wishGranted',
+    label: 'Make a wish',
+    does: 'It goes perfectly instead',
+    says: 'There. It’s done. Don’t look at the shadows for a minute.',
+    at: ['bad'],
+    limit: 1,
+    rescues: {},
+    owes: true,
+  },
+
+  /* Don Vito */
+  {
+    id: 'quietWord',
+    trait: 'protection',
+    label: 'Let him have a word',
+    does: 'It never happened',
+    says: 'Wait here. I am going to be very polite.',
+    at: ['bad'],
+    limit: 1,
+    rescues: {
+      tags: ['police', 'crime'],
+      outcome: {
+        text: 'Don Vito has a quiet word. He straightens somebody’s collar. Nobody remembers anything, and there was never anything to remember.',
+        news: 'Nothing happened, say witnesses',
+      },
+    },
+    owes: true,
+  },
+
+  /* Hexa */
+  {
+    id: 'luckyPaw',
+    trait: 'temptingOffer',
+    label: 'Lucky paw',
+    does: '3 on the next roll',
+    says: 'Paw print here, please. And here.',
+    at: ['setup'],
+    limit: 1,
+    bill: { money: 5, label: 'Hexa’s small print' },
+    boost: { rolls: 1, effects: { when: { always: 3 } } },
+    meter: -3,
+  },
+  {
+    id: 'nineLives',
+    trait: 'temptingOffer',
+    label: 'Nine lives',
+    does: 'The next one can’t be a disaster',
+    says: 'You may have one of mine. I’ve been careless with the others.',
+    at: ['setup'],
+    limit: 1,
+    minutes: 2,
+    boost: { rolls: 1, effects: { softens: true } },
+    meter: -3,
+  },
+  { id: 'earRub', trait: 'cuteDistraction', label: 'Rub its ears', does: '', says: 'Left a bit. I have watched stars die. Left a bit more.', at: ANY_TIME, from: 2, meter: -3, minutes: 1 },
+  {
+    id: 'tinyRewind',
+    trait: 'temptingOffer',
+    label: 'Tiny rewind',
+    does: 'Rolls it all again',
+    says: 'We shall simply have it again. Sign there.',
+    at: ['bad'],
+    limit: 1,
+    bill: { money: 10, label: 'Hexa’s small print' },
+    again: true,
+    meter: -3,
+  },
+
+  /* Gearshift */
+  { id: 'toTaxi', trait: 'alternateMode', label: 'Taxi Mode', does: 'Faster', says: 'Resuming fare-paying configuration. Mind your fingers.', at: ANY_TIME, form: 'taxiMode', meter: 1 },
+  { id: 'toRobot', trait: 'alternateMode', label: 'Robot Mode', does: 'People, animals', says: 'Please keep your seat belt on while I stand up.', at: ANY_TIME, form: 'robotMode', meter: 1 },
+  { id: 'toHeavy', trait: 'alternateMode', label: 'Heavy Mode', does: 'Roads, engines', says: 'Reinforced configuration. I’m told it’s slimming.', at: ANY_TIME, form: 'heavyMode', meter: 2 },
+  { id: 'service', trait: 'mechanicalWear', label: 'A service', does: '', says: 'Ah. That’s the spot. That’s actually the exact spot.', at: ANY_TIME, from: 2, price: 5, meter: -3 },
+
+  /* Lady Overdrive */
+  {
+    id: 'mobility',
+    trait: 'combatProtocols',
+    label: 'Mobility',
+    does: 'A quarter faster, and delays are halved',
+    says: 'Mobility it is. Brace. That’s an order, and a suggestion.',
+    at: ['start', ...ANY_TIME],
+    from: 1,
+    meter: -1,
+    late: { meter: -2, from: 2 },
+    form: 'mobility',
+    also: true,
+  },
+  {
+    id: 'defence',
+    trait: 'combatProtocols',
+    label: 'Defence',
+    does: 'Adds 1. No disasters, and half the charges',
+    says: 'Shields up. They’re metaphorical. I did ask for real ones.',
+    at: ['start', ...ANY_TIME],
+    from: 1,
+    meter: -1,
+    late: { meter: -2, from: 2 },
+    form: 'defence',
+    also: true,
+  },
+  {
+    id: 'analysis',
+    trait: 'combatProtocols',
+    label: 'Target Analysis',
+    does: 'See how the dice will land before you choose',
+    says: 'Scanning. I already don’t like that roundabout.',
+    at: ['start', ...ANY_TIME],
+    from: 1,
+    meter: -1,
+    late: { meter: -2, from: 2 },
+    form: 'analysis',
+    also: true,
+  },
+
+  /* Pompom */
+  {
+    id: 'bun',
+    trait: 'snackPower',
+    label: 'A bun',
+    does: '1 on the next roll, and a small surprise',
+    says: 'Bun! Round! Like Pompom!',
+    at: ANY_TIME,
+    price: 5,
+    meter: -2,
+    boost: { rolls: 1, effects: { when: { always: 1 } } },
+    surprises: [
+      { says: 'Pompom does a small lap of the traffic. You’re 2 minutes further on.', minutes: -2 },
+      { says: 'Pompom finds ƒ5 under the seat. It isn’t yours. It is now.', money: 5 },
+      { says: 'Pompom glows, slightly. Another 2 on the next roll.', boost: { when: { always: 2 } } },
+    ],
+  },
+  {
+    id: 'cake',
+    trait: 'snackPower',
+    label: 'A whole cake',
+    does: '2 on the next roll, and a big surprise',
+    says: 'A WHOLE one?',
+    at: ANY_TIME,
+    price: 10,
+    meter: -5,
+    boost: { rolls: 1, effects: { when: { always: 2 } } },
+    surprises: [
+      { says: 'Pompom leaves the ground. So does the taxi. You’re 5 minutes further on.', minutes: -5 },
+      { says: 'Pompom sneezes, and it’s money. ƒ15 of it.', money: 15 },
+      { says: 'Pompom lights up like a lamp. Another 4 on the next roll.', boost: { when: { always: 4 } } },
+    ],
+  },
+];
+
+export const FORMS = Object.fromEntries(forms.map((form) => [form.id, form])) as Record<FormId, Form>;
+export const MOVES = Object.fromEntries(moves.map((move) => [move.id, move])) as Record<MoveId, Move>;
+
+/** Who's got one. */
+export const POWERS: Partial<Record<DriverId, Power>> = {};
+
+/** Who can be owed. Anything that's still owed at the end of the day comes out of whatever's left. */
+export const OWING: Partial<Record<DriverId, Owing>> = {};

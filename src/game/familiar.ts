@@ -20,7 +20,10 @@ export const tripsSoFar = (save: Save, run: Run | null, id: DriverId): number =>
 
 export const knowsTalent = (run: Run, id: DriverId): boolean => driver(id).talent !== undefined && tripsWith(run, id) >= FAMILIAR.talent;
 
-/** The traits the player's seen or been told about. The rules use `traitsOf`, which is all of them. */
+/** Every trait a driver has, whether or not anybody's found out about it. The rules always know. */
+export const traitIdsOf = (d: Driver): TraitId[] => [...d.traits, d.hidden, ...(d.talent ? [d.talent] : [])];
+
+/** The ones the player's seen or been told about. */
 export const knownTraits = (run: Run, d: Driver): TraitId[] => [
   ...d.traits,
   ...(run.known.includes(d.id) ? [d.hidden] : []),

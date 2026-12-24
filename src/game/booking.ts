@@ -3,22 +3,35 @@ import { DRIVERS, driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
 import { findRoute, junctionsWithin, nodeAt } from './city.ts';
+import { traitIdsOf } from './familiar.ts';
+import { atFirst, formsAtFirst } from './powers.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
 import { conditionsAt, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
 import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
-import type { AbilityId, Driver, DriverId, Offer, Run, Trait, TraitId } from './types.ts';
+import type { AbilityId, Driver, DriverId, NodeId, Offer, Run, Trait } from './types.ts';
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
 /** Every trait a driver has, whether or not anybody's found out about it. The rules always know. */
-export const traitIdsOf = (d: Driver): TraitId[] => [...d.traits, d.hidden, ...(d.talent ? [d.talent] : [])];
 export const traitsOf = (d: Driver): Trait[] => traitIdsOf(d).map((id) => TRAITS[id]);
 
-export const driveFactor = (id: DriverId): number =>
-  traitsOf(driver(id)).reduce((all, trait) => all * (trait.drive ?? 1), 1);
+/** Minutes this driver takes over a route, if nothing happens on it. */
+function minutesWith(run: Run, id: DriverId, route: readonly NodeId[]): number {
+  const work = [...traitsOf(driver(id)), ...formsAtFirst(run, id)];
+  const unbothered = work.some((source) => source.unbothered);
+  return (
+    minutesFor(route, unbothered ? [] : run.conditions, (district) => work.reduce((all, { pace }) => all * (pace?.[district] ?? 1), 1)) *
+    work.reduce((all, { drive }) => all * (drive ?? 1), 1)
+  );
+}
 
-/** Minutes the ride itself takes this driver, if nothing happens. */
-export const rideMinutes = (run: Run, id: DriverId): number => wayOf(run.journey).minutes * driveFactor(id);
+const wanderOf = (id: DriverId): readonly [number, number] => traitsOf(driver(id)).find(({ wander }) => wander)?.wander ?? [1, 1];
+
+/** Minutes the ride itself takes this driver, if nothing happens. With some of them that's only an average. */
+export function rideMinutes(run: Run, id: DriverId): number {
+  const [quickest, slowest] = wanderOf(id);
+  return (minutesWith(run, id, wayOf(run.journey).route) * (quickest + slowest)) / 2;
+}
 
 /** When this driver would get you there. Goes by what's on their card, so it promises nothing. */
 export const arrivalWith = (run: Run, offer: Offer): number => run.clock + offer.away + rideMinutes(run, offer.driver);
@@ -27,14 +40,20 @@ const conditionsHere = (run: Run) => conditionsAt(run.conditions, nodeAt(run.jou
 
 /* Who turns up */
 
+const nightsOnly = (d: Driver): boolean => traitsOf(d).some((trait) => trait.nightsOnly);
+
+/** Whether they're working at all right now. */
+const working = (run: Run, d: Driver): boolean => run.journey.night || !nightsOnly(d);
+
 function chooseDriver(run: Run): DriverId | null {
-  const { market, journey } = run;
+  const { market } = run;
+  const about = DRIVERS.filter((d) => working(run, d));
   const visible = market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
-  const found = pickWeighted(run, DRIVERS, (d) => {
+  const found = pickWeighted(run, about, (d) => {
     if (visible.includes(d.id) || market.recent.includes(d.id)) return 0;
-    const nights = traitsOf(d).some((trait) => trait.nightsOnly);
-    if (nights) return journey.night ? 2 : 0;
-    return MARKET.mix[d.stars];
+    if (nightsOnly(d)) return MARKET.nights;
+    // Everybody with the same rating shares it, so taking somebody on doesn't make it any commoner.
+    return MARKET.mix[d.stars] / about.filter((other) => other.stars === d.stars && !nightsOnly(other)).length;
   });
   return found?.id ?? null;
 }
@@ -43,7 +62,8 @@ function askingPrice(run: Run, d: Driver): number {
   const local = conditionsHere(run).reduce((all, condition) => all * (condition.prices ?? 1), 1);
   const going = FARE.flat + FARE.perMinute * wayOf(run.journey).minutes;
   const nudge = between(run, 1 - FARE.spread, 1 + FARE.spread);
-  return Math.max(4, Math.round(going * FARE.stars[d.stars] * d.price * run.journey.surge * local * nudge));
+  const rate = traitsOf(d).reduce((all, { price = 1, nightPrice = 1 }) => all * price * (run.journey.night ? nightPrice : 1), d.price);
+  return Math.max(FARE.least, Math.round(going * FARE.stars[d.stars] * rate * run.journey.surge * local * nudge));
 }
 
 function addDriver(run: Run, slot: number): void {
@@ -63,7 +83,7 @@ function addDriver(run: Run, slot: number): void {
     left: stay,
     stay,
     node,
-    away: Math.max(1, minutesFor(findRoute(node, journey.from), run.conditions) * driveFactor(id)),
+    away: Math.max(1, minutesWith(run, id, findRoute(node, journey.from))),
     patience: d.patience,
     says: null,
     saysFor: 0,
@@ -185,13 +205,16 @@ function book(run: Run, offer: Offer, amount: number): void {
   if (!run.met.includes(d.id)) run.met.push(d.id);
   run.rode.push(d.id);
   run.market.recent = [...run.market.recent, d.id].slice(-MARKET.memory);
+  const [quickest, slowest] = wanderOf(d.id);
+  // Asked only of people who wander, so it doesn't change anybody else's day.
+  const wandering = quickest === slowest ? 1 : between(run, quickest, slowest) / ((quickest + slowest) / 2);
   run.ride = {
     driver: d.id,
     fare: amount,
     asked: priceOf(offer),
     refunded: 0,
     route: wayOf(run.journey).route,
-    left: rideMinutes(run, d.id),
+    left: rideMinutes(run, d.id) * wandering,
     done: 0,
     stops: [],
     pickup: {
@@ -205,6 +228,7 @@ function book(run: Run, offer: Offer, amount: number): void {
     saved: false,
     mood: 'calm',
     says: pick(run, d.accept),
+    ...atFirst(run, d.id),
   };
   run.notice = null;
   run.phase = 'pickup';

@@ -134,39 +134,355 @@ export type TraitId =
   | 'readsLips'
   | 'perfectPitch'
   | 'everyTurning'
-  | 'smallTalk';
+  | 'smallTalk'
+  | 'almostFree'
+  | 'questionableVehicle'
+  | 'surpriseDetours'
+  | 'protection'
+  | 'familyBusiness'
+  | 'noQuestionsAsked'
+  | 'knowsEveryone'
+  | 'greekTime'
+  | 'unofficialShortcut'
+  | 'ridiculouslyFast'
+  | 'impatient'
+  | 'objectCollector'
+  | 'battleCry'
+  | 'fearless'
+  | 'noGps'
+  | 'discipline'
+  | 'formation'
+  | 'allRoads'
+  | 'showstopper'
+  | 'drama'
+  | 'crowdFavourite'
+  | 'adaptable'
+  | 'unpredictable'
+  | 'playlistRoulette'
+  | 'calmPresence'
+  | 'protective'
+  | 'softSpot'
+  | 'roadRage'
+  | 'heavyMetal'
+  | 'efficiency'
+  | 'overtime'
+  | 'precision'
+  | 'resourceful'
+  | 'negotiator'
+  | 'localNetwork'
+  | 'precisionDriving'
+  | 'drift'
+  | 'oldSchool'
+  | 'wisdom'
+  | 'calm'
+  | 'unexpectedAdvice'
+  | 'comboStreak'
+  | 'rageQuit'
+  | 'reactionTime'
+  | 'liveStream'
+  | 'attentionSeeker'
+  | 'sponsoredRide'
+  | 'knowsTheTruth'
+  | 'paranoia'
+  | 'preparedFolder'
+  | 'noFear'
+  | 'funeralDiscount'
+  | 'grimHumour'
+  | 'runwayMentality'
+  | 'turbulence'
+  | 'autopilot'
+  | 'halfAsleep'
+  | 'sleepsLucky'
+  | 'unconscious'
+  | 'temporalShift'
+  | 'futureKnowledge'
+  | 'paradox'
+  | 'strict'
+  | 'constantCommentary'
+  | 'safetyFirst'
+  | 'charisma'
+  | 'distraction'
+  | 'poetry'
+  | 'berserker'
+  | 'collateralDamage'
+  | 'ironWill'
+  | 'powerSurge'
+  | 'overcharge'
+  | 'hungry'
+  | 'precisionRacing'
+  | 'turboBoost'
+  | 'showmanship'
+  | 'lightningReflexes'
+  | 'overshoots'
+  | 'timeDilation'
+  | 'escapeArtist'
+  | 'noBrakes'
+  | 'tunnelVision'
+  | 'electricBoost'
+  | 'overload'
+  | 'staticShock'
+  | 'silentArrival'
+  | 'ancientKnees'
+  | 'reflexes'
+  | 'wishGranted'
+  | 'contractualObligation'
+  | 'dreadAccumulation'
+  | 'temptingOffer'
+  | 'tinyPrint'
+  | 'cuteDistraction'
+  | 'alternateMode'
+  | 'mechanicalWear'
+  | 'passengerSafety'
+  | 'combatProtocols'
+  | 'powerBudget'
+  | 'commandPresence'
+  | 'snackPower'
+  | 'bottomlessAppetite'
+  | 'unexplainedPotential';
 
-export interface Trait {
-  id: TraitId;
-  name: string;
-  /** What it does to you, in the player's terms. */
-  blurb: string;
+/** What can be true when the dice go, for anyone who drives differently because of it. */
+export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'night';
+
+/**
+ * What a trait does. What a driver has turned into, a deal they've struck and a debt they've left
+ * you with are made of the same things, so the rules only ever add these up. All of it is numbers
+ * and lists, and a new trait is usually a new mixture.
+ */
+export interface Effects {
   /** Multiplies the time the ride takes. */
   drive?: number;
+  /** The same, but only for the road in these districts. */
+  pace?: Partial<Record<DistrictId, number>>;
+  /** Nothing going on in the city slows them down, or takes anything off a roll. */
+  unbothered?: boolean;
+
   /** Multiplies how likely encounters with these tags are. */
   weights?: Partial<Record<Tag, number>>;
+  /** The chance that one with these tags, or any at all, never gets as far as the player. */
+  avoids?: { chance: number; tags?: readonly Tag[]; text: string };
+
   /** Added to rolls on encounters with these tags. */
   mods?: Partial<Record<Tag, number>>;
-  /** Rolls a third die and keeps the best two. */
-  bestOfThree?: boolean;
-  /** On these tags there is no middle: every roll is a disaster or brilliant. */
-  extremes?: readonly Tag[];
-  /** Turns the first disaster of a ride into something merely fine. */
-  saves?: { text: string; news: string };
+  /** Added to every roll while something's true. */
+  when?: Partial<Record<Moment, number>>;
+  /** Added to every roll in these districts. */
+  places?: Partial<Record<DistrictId, number>>;
   /** Added to every roll after the first one of the ride. */
   laterRolls?: number;
   /** Added when the player takes the first or the second option. */
   optionMods?: readonly [number, number];
+  /** One of these is added to every roll, and nobody knows which. */
+  whim?: readonly number[];
+  /** Rolls a third die and keeps the best two. */
+  bestOfThree?: boolean;
+  /** On these tags there is no middle: every roll is a disaster or brilliant. */
+  extremes?: readonly Tag[];
+  /** Disasters on these tags are only rough. `true` for every one. */
+  softens?: readonly Tag[] | true;
+  /** They've seen how the dice land, and say so before the player chooses. */
+  foresight?: boolean;
+  /** Won't hear of the second option on these tags. `true` for any. */
+  refuses?: readonly Tag[] | true;
+  /** The chance that a bad result comes to nothing. */
+  shrugs?: { chance: number; text: string; news: string };
+
+  /** Minutes: `lost` multiplies the ones an encounter costs, then every stop, or every roll that goes well, adds these. */
+  minutes?: { lost?: number; stop?: number; good?: number };
+  /** Florins for a roll that goes well or badly. Negative costs the player. */
+  tips?: { good?: number; bad?: number; tags?: readonly Tag[]; label: string };
+  /** Florins at every stop, however it goes. */
+  stops?: { money: number; label: string };
+  /** Multiplies whatever an encounter charges the player. */
+  charges?: number;
+  /** Florins the player pays for every whole five minutes an encounter loses. */
+  overtime?: number;
+  /** Said under a result that one of the last few changed. */
+  aside?: string;
+}
+
+export interface Trait extends Effects {
+  id: TraitId;
+  name: string;
+  /** What it does to you, in the player's terms. */
+  blurb: string;
+  /** Turns the first disaster of a ride into something merely fine. */
+  saves?: { text: string; news: string };
   /** Share of the fare handed back whenever a roll goes badly. */
   guilt?: number;
   /** Share of the fare handed back on arrival if the ride had no disasters. */
   generous?: number;
-  /** Multiplies fines and other charges. */
+  /** Florins on arrival. */
+  bonus?: { money: number; label: string; text: string; news: string };
+  /** Multiplies police fines. */
   fines?: number;
+  /** Multiplies the asking price, or only the one after dark. */
+  price?: number;
+  nightPrice?: number;
+  /** The ride takes somewhere between these many times as long, and nobody knows until they're in it. */
+  wander?: readonly [number, number];
   /** Accepts exactly the asking price or more, and nothing less. */
   fixedPrice?: boolean;
   /** Only turns up after dark. */
   nightsOnly?: boolean;
+}
+
+/** What a driver can turn into, or get into a state about. The portrait goes by it as well. */
+export type FormId =
+  | 'calm'
+  | 'irritated'
+  | 'berserker'
+  | 'roadRage'
+  | 'hungryBarry'
+  | 'barry'
+  | 'superBarry'
+  | 'megaBarry'
+  | 'beyondReason'
+  | 'noCombo'
+  | 'combo'
+  | 'bigCombo'
+  | 'fullCombo'
+  | 'idle'
+  | 'charged'
+  | 'overloaded'
+  | 'smiling'
+  | 'strained'
+  | 'dread'
+  | 'purring'
+  | 'sulking'
+  | 'taxiMode'
+  | 'robotMode'
+  | 'heavyMode'
+  | 'sound'
+  | 'worn'
+  | 'standby'
+  | 'drained'
+  | 'mobility'
+  | 'defence'
+  | 'analysis'
+  | 'fed'
+  | 'peckish'
+  | 'starving';
+
+export interface Form extends Effects {
+  id: FormId;
+  name: string;
+  /** Exactly what it does, short enough to go under the meter. Empty when it does nothing. */
+  does: string;
+  /** The trait it's part of, which gets the credit and the blame. */
+  trait: TraitId;
+  /** Added to the meter at every stop while they're in it. */
+  meter?: number;
+}
+
+/** Something about a driver that goes up and down, in plain sight. */
+export interface Meter {
+  name: string;
+  most: number;
+  start: number;
+  /** Which way the player wants it to go. */
+  better: 'up' | 'down';
+  /** What an encounter adds to it: any at all, one where the dice go well or badly, and then more for the best and the worst. */
+  adds?: { stop?: number; good?: number; brilliant?: number; bad?: number; disaster?: number };
+  /** They're the same as you left them if you get them again today. Otherwise it starts again with every ride. */
+  keeps?: boolean;
+  /** It says how many times over the player owes them, and nothing else moves it. */
+  owed?: boolean;
+  /** Lowest first. They're in the last one they've got enough for. */
+  forms: readonly { from: number; form: FormId }[];
+}
+
+export type MoveId =
+  | 'pasty'
+  | 'roast'
+  | 'beyond'
+  | 'earth'
+  | 'wish'
+  | 'quietWord'
+  | 'luckyPaw'
+  | 'nineLives'
+  | 'earRub'
+  | 'tinyRewind'
+  | 'toTaxi'
+  | 'toRobot'
+  | 'toHeavy'
+  | 'service'
+  | 'mobility'
+  | 'defence'
+  | 'analysis'
+  | 'bun'
+  | 'cake';
+
+/** Before setting off, on the road, before the dice, or once they've gone badly. */
+export type MoveTime = 'start' | 'road' | 'setup' | 'bad';
+
+/** Something the player can ask of a driver like that. Everything it costs is on the button: see `movesNow`. */
+export interface Move {
+  id: MoveId;
+  label: string;
+  /** What it's for. What it costs, and what it does to the meter, are worked out from the rest. */
+  does: string;
+  /** What they've got to say about it. */
+  says: string;
+  trait: TraitId;
+  at: readonly MoveTime[];
+  /** Florins, now. */
+  price?: number;
+  /** Florins, on arrival. */
+  bill?: { money: number; label: string };
+  /** Minutes on the road ahead. */
+  minutes?: number;
+  /** Added to the meter. */
+  meter?: number;
+  /** Only when the meter says at least this. */
+  from?: number;
+  /** The same two, for asking once they've set off. */
+  late?: { meter: number; from: number };
+  /** Times a ride. As often as you like when left out. */
+  limit?: number;
+  /** Turns them into this, instead of the last thing or as well as it. */
+  form?: FormId;
+  also?: boolean;
+  /** Works on this many rolls, and it's what they look like until then. */
+  boost?: { rolls: number; effects: Effects; form?: FormId };
+  /** One of these as well, and nobody knows which. */
+  surprises?: readonly { says: string; minutes?: number; boost?: Effects; money?: number }[];
+  /** The result goes this way instead. Without an outcome it's the encounter's best one. */
+  rescues?: { tags?: readonly Tag[]; outcome?: Outcome };
+  /** Rolls again. */
+  again?: boolean;
+  /** Leaves the player owing them. */
+  owes?: boolean;
+}
+
+/** What makes a driver more than their traits. */
+export interface Power {
+  meter?: Meter;
+  /** What they set off as, for anyone who can be told. */
+  form?: FormId;
+  moves: readonly MoveId[];
+  /** Won't set off until the player's picked one. The clock waits. */
+  asks?: string;
+}
+
+/** What it's like to owe somebody. It follows the player into other people's cars. */
+export interface Owing extends Effects {
+  to: DriverId;
+  name: string;
+  /** Florins to settle the first, how much more the next one is each time, and how many there can be. */
+  first: number;
+  more: number;
+  most: number;
+  /** What it does until it's settled. */
+  does: string;
+}
+
+export interface Debt {
+  to: DriverId;
+  amount: number;
+  /** How many times over. */
+  count: number;
+  /** The journey it started on. */
+  since: number;
 }
 
 export interface Pronouns {
@@ -212,6 +528,11 @@ export interface Driver {
   cancelReason: string;
   /** The same, as the paper has it. */
   cancelNews: string;
+  /**
+   * What they say when they drop you off. With `quote`, on their card, and `says.default`, when
+   * something happens, that's their three catchphrases.
+   */
+  farewell?: string;
   review: { good: string; bad: string };
 }
 
@@ -321,6 +642,8 @@ export interface Encounter {
   onlyTrait?: TraitId;
   /** Never happens with these drivers. */
   not?: readonly DriverId[];
+  /** Happens before anything else when the player owes this driver from an earlier journey, and settles it. */
+  settles?: DriverId;
   /** How common it is. 1 when left out. */
   weight?: number;
 }
@@ -556,6 +879,12 @@ export interface ActiveEncounter {
   rerolled: boolean;
   /** Something a trait did on top of the outcome. */
   aside: string | null;
+  /** Money that comes or goes on top of the outcome's. */
+  extras?: LedgerLine[];
+  /** How it went in the end, once a trait's had its say. */
+  went?: Band | null;
+  /** Thrown before the player chose, by somebody who's seen it already. */
+  dice?: number[];
   /** Set when this is the moment a hidden trait came out. */
   revealed: TraitId | null;
   /** Conditions in force where this happened. */
@@ -581,6 +910,19 @@ export interface Ride {
   saved: boolean;
   mood: 'calm' | 'good' | 'bad';
   says: string;
+  /** Only for drivers with a `Power`. What the meter says. */
+  gauge?: number;
+  /** What they've been told to turn into. */
+  forms?: FormId[];
+  /** How the dice went last time. */
+  last?: 'good' | 'bad';
+  /** Moves made so far, and the ones still working. */
+  moves?: MoveId[];
+  boosts?: { move: MoveId; rolls: number; effects: Effects; form?: FormId }[];
+  /** Due on arrival. */
+  bills?: LedgerLine[];
+  /** They won't set off until they've had an answer. */
+  asking?: boolean;
 }
 
 export interface LedgerLine {
@@ -683,6 +1025,10 @@ export interface Run {
   results: JourneyResult[];
   notice: Notice | null;
   ending: Ending | null;
+  /** Who the player owes. */
+  debts?: Debt[];
+  /** Where today's meters were left. */
+  gauges?: Partial<Record<DriverId, number>>;
 }
 
 export type Action =
@@ -694,5 +1040,7 @@ export type Action =
   | { type: 'refresh' }
   | { type: 'ability'; ability: AbilityId }
   | { type: 'skip' }
+  | { type: 'repay'; to: DriverId }
+  | { type: 'move'; move: MoveId }
   | { type: 'choose'; choice: number }
   | { type: 'continue' };
