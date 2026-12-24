@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.19.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Three people can play on one phone now, and each has their own progress. Yours is the first.', ticket: 'COS-618', issue: 35 },
+      { says: '“Start from scratch” has gone. To start again, tap “Switch passenger” by your photo.', ticket: 'COS-618', issue: 35 },
+      { says: 'You can delete a passenger, and undo it until somebody new takes their place.', ticket: 'COS-618', issue: 35 },
+    ],
+  },
+  {
     version: '0.18.4',
     date: '2026-12-24',
     changes: [{ says: 'Grit’s called Ruts now. He hasn’t said why, and nobody’s asked twice.', ticket: 'COS-619', issue: 36 }],
