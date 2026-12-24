@@ -391,6 +391,56 @@ const ABOUT: About = {
       ['The gulls grow bold', '{news}. In the old harbour, a gull took off its hat.'],
     ],
   },
+  'two-suits': {
+    good: [
+      ['Two men offer to save taxi from two men', '{news}. It is quicker if the danger and the guard are the same person.', 'Who protects the protection?'],
+      ['Two gentlemen of business are received', '{news}. Extortion was formerly a matter for barons. There was a banquet, and a receipt.'],
+    ],
+    bad: [
+      ['Protection turns out to be what it was from', '{news}. A suit is a kind of armour, but for lunch.', 'Who protects the protection?'],
+      ['A demand is made upon a carriage', '{news}. The barons used to do this in person, on a horse, and ask after the family.'],
+    ],
+  },
+  'double-parked': {
+    good: [
+      ['Cart waits outside robbery, with its lights on', '{news}. A getaway car is an ordinary car that already knows how it ends.', 'If it is for getting away, why had it stopped?'],
+      ['A robbery, and nowhere to leave the carriage', '{news}. The highwaymen had stables. It is always the small things that go first.'],
+    ],
+    bad: [
+      ['Robbery gets in the way of road', '{news}. Crime does not pay, and it turns out that it does not park either.', 'If it is for getting away, why had it stopped?'],
+      ['The road is closed, on account of a robbery', '{news}. In the old king’s time robbers used the tradesmen’s entrance.'],
+    ],
+  },
+  'horses-head': {
+    good: [
+      ['Front of horse found to be made of paper', '{news}. It is the part of a horse that does the thinking, so it was mostly empty.', 'If it is only the head, is it still a horse?'],
+      ['A horse’s head is received, in paper', '{news}. The first Duke was a horse, and we will not hear a word against them.'],
+    ],
+    bad: [
+      ['Horse arrives in taxi, but not all of it', '{news}. It came with a note, because a head cannot do much on its own.', 'If it is only the head, is it still a horse?'],
+      ['A warning is sent, and it is only paper', '{news}. A threat was once carved in oak, and handed down.'],
+    ],
+  },
+  'new-border': {
+    good: [
+      ['Two gangs find edge of each other', '{news}. A border is a line that is only there if everybody looks at it.', 'Which side of a line is the line on?'],
+      ['The boundaries are discussed without us', '{news}. The city was last divided in 1402, between two brothers and a goose.'],
+    ],
+    bad: [
+      ['Two gangs cannot find middle of city', '{news}. The middle is only where all the edges have given up.', 'Which side of a line is the line on?'],
+      ['A border is attempted by amateurs', '{news}. The men who built the city wall took nine years, and they had string.'],
+    ],
+  },
+  'cheap-money': {
+    good: [
+      ['Man sells money, and wants money for it', '{news}. Money is paper that everybody has agreed not to laugh at.', 'How much did the first money cost?'],
+      ['Coin of the realm is sold from a stall', '{news}. The Mint used to have a moat, and the moat had a man.'],
+    ],
+    bad: [
+      ['Passenger buys money, and now has less', '{news}. Money is the only thing that has its price on the front.', 'How much did the first money cost?'],
+      ['A banknote of doubtful family', '{news}. The old king clipped his own coins, and everybody was too polite to say so.'],
+    ],
+  },
 };
 
 export const FANTASY: Press = { city: 'Fantasy City', titles: [BENT_QUILL, ROYAL_CHRONICLE], covers: {}, about: ABOUT };

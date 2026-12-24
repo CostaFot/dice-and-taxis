@@ -1116,6 +1116,160 @@ const COVERS: Covers = {
     ['Bows exchanged at the harbour', 'Mr Vesper went first, and the creature answered in full. There was a lot of it, and all of it was correct.'],
   ],
 
+  /* Two men in suits */
+  'Tenth protection is free': [
+    ['Protection racket has loyalty card!', 'Pay for NINE and the TENTH is FREE! Nine WHAT? We asked our BUTCHER for the same deal. He said NO.'],
+    ['Two gentlemen reward a regular', 'The passenger paid, and had a card stamped. The tenth protection is free. One’s dressmaker has never offered as much.'],
+  ],
+  'Men in suits remove four wheels': [
+    ['Four wheels gone! In SUITS!', 'The passenger asked “Protection from WHAT?” So they SHOWED them. It’s the first straight answer this city’s had in YEARS!'],
+    ['Taxi relieved of its wheels', 'Two men in suits took all four, and it needed both of them. So few people dress for work any more.'],
+  ],
+  'Protection racket has slides': [
+    ['Gang makes taxi sit through slides!', 'They explained CRIME from the BEGINNING. With SLIDES. Whatever happened to a BRICK through the WINDOW?'],
+    ['A presentation, with menaces', 'Two men explained their protection scheme from the beginning, and there were slides. One has been to weddings with fewer.'],
+  ],
+  'Racket goes away to think': [
+    ['Protection from what? Gang stumped!', 'Nobody had ever ASKED them! They’ve gone off to TALK about it. That’s what the COUNCIL says. EVERY time.'],
+    ['Two men are asked a good question', 'It was what the protection was from. They have gone away to discuss it. One does the same with bills.'],
+  ],
+  'Passenger sells racket protection': [
+    ['Passenger runs protection racket!', 'Two crooks came to SELL it and went home having BOUGHT it! So who’s protecting US? Is there a DISCOUNT?'],
+    ['Racket found to be unprotected', 'They had none themselves, so the passenger sold them some. One once sold a cousin his own piano in much the same way.'],
+  ],
+  'Gangsters say sorry to taxi': [
+    ['Thugs say sorry! To a CAR!', 'Doris Pickett took her GLASSES off. They said SORRY to HER, and then to the TAXI. When does a taxi say sorry to US?'],
+    ['Doris Pickett meets an old acquaintance', 'She took off her glasses and said “Hello, Nigel.” Both men apologised to her, and then to the car. That is breeding.'],
+  ],
+  'Racket offers protection to police': [
+    ['Gang picks on the wrong cabbie!', 'Two crooks offered PROTECTION to Steve Normal. He NICKED them. BOTH of them! Since when can a CABBIE do THAT?'],
+    ['Mr Normal is offered protection', 'It turns out that he has the police. The two men who asked him now have them as well.'],
+  ],
+  'Racket asks {driver} for protection': [
+    ['Gang begs {driver} for protection!', 'Two men in suits tried to FRIGHTEN a cabbie. Then the cabbie got OUT. Now THEY want protection! So do WE! From CABBIES!'],
+    ['{driver} gets out, and is asked for help', 'Two men in suits had been offering protection. On reflection, they would rather have some.'],
+  ],
+
+  /* A bank robbery */
+  'Robbers go back for pens': [
+    ['They took the money! They took the PENS!', 'The robbers came OUT, went back IN, and took the PENS. Then they WAVED. How do we fill in the FORMS now?'],
+    ['Robbers forget something, and go back', 'It was the pens. They already had the money. They did wave. One has had guests leave with less and say nothing at all.'],
+  ],
+  'Robbers hold talk on manners': [
+    ['Bank robbers demand an apology!', 'A taxi BEEPED. They stopped the ROBBERY to talk about MANNERS. Everybody had to say SORRY. Even the TAXI? GOOD!'],
+    ['A beep is rightly resented', 'The robbers put down their work and spoke to the taxi about manners. One is entirely on their side.'],
+  ],
+  'Robbers, police and taxi all stuck': [
+    ['Cops stuck! Robbers stuck! Guess why!', 'A TAXI! It blocked in the ROBBERS. They blocked in the TAXI. The POLICE blocked in EVERYBODY. Ban PARKING!'],
+    ['A robbery that nobody could leave', 'The robbers, the taxi and the police had all parked each other in. One has been to that party, and also blamed the cars.'],
+  ],
+  'Getaway driver parks properly': [
+    ['Crook parks better than cabbies!', 'The getaway driver said SORRY, went round the CORNER and PARKED. A CRIMINAL did that! What’s the TAXIS’ excuse?'],
+    ['Getaway driver thinks better of it', 'The driver mouthed “sorry”, went round the corner and parked properly. One hopes that the bank was as well treated.'],
+  ],
+  'Robber directs traffic, very well': [
+    ['Bank robber fixes the traffic!', 'He came OUT, he directed the TRAFFIC and it MOVED. The council’s had YEARS. HE was in the middle of a ROBBERY!'],
+    ['Robber shows a gift for traffic', 'He came out of the bank to direct it, and was very good. One had assumed that people robbed banks for want of a hobby.'],
+  ],
+  'Getaway car parked by taxi driver': [
+    ['Cabbie parks getaway car! In ONE go!', 'Doris Pickett did it BACKWARDS. The robbers had HEARD of her. What have they HEARD? Why haven’t WE?'],
+    ['Doris Pickett parks it for them', 'It was the getaway car, and she reversed it in at the first attempt. The robbers had heard of her. One is beginning to.'],
+  ],
+  'Getaway car arrested for parking': [
+    ['At last! A car’s been arrested!', 'Steve Normal nicked the ROBBERS. Then he nicked the CAR, for PARKING. That’s ONE! Now do the TAXIS!'],
+    ['A car is taken into custody', 'Mr Normal arrested everybody, and then the getaway car, for its parking. He does not like to leave anyone out.'],
+  ],
+
+  /* A warning */
+  'Horse’s head won’t fit in boot': [
+    ['Horse’s head STARES at passenger!', 'It wouldn’t go in the boot FORWARDS. It wouldn’t go in BACKWARDS. It went in SIDEWAYS, and it’s still LOOKING!'],
+    ['A horse’s head is difficult to place', 'It would not go in forwards or backwards. It is in the boot sideways, watching. One has seated uncles with less trouble.'],
+  ],
+  'Gang threatens wrong taxi, explains': [
+    ['Wrong taxi! Gang bungles threat!', 'The horse’s head was for the taxi BEHIND. They’re very EMBARRASSED. Do BOTH taxis! Do ALL the taxis!'],
+    ['A threat goes to the wrong address', 'It was meant for the taxi behind. The gang was mortified, and explained at length. One always checks the envelope.'],
+  ],
+  'Gang only has one horse’s head': [
+    ['One horse’s head! Between a whole gang!', 'They want it BACK. They’ve got three more WARNINGS to do TODAY. This is CUTS! This is what CUTS look like!'],
+    ['A horse’s head is asked for back', 'The gang has only the one, and three more warnings to deliver today. One does the same with a good hat.'],
+  ],
+  'Gang opens petting zoo': [
+    ['Gang goes soft! Opens petting zoo!', 'A horse’s HEAD! With a WARNING on it! And it was for a PETTING ZOO! What HAPPENED at the petting zoo?'],
+    ['No threat was intended', 'The horse’s head was to do with a petting zoo, which the gang has just opened. One has had worse invitations.'],
+  ],
+  'Pantomime horse gets its front back': [
+    ['Half a horse found in taxi!', 'It’s the FRONT half. The BACK half’s been walking round since TUESDAY with its arms OUT. And NOBODY rang US?'],
+    ['A couple is reunited', 'The front of a pantomime horse has been returned to the back, who had been looking since Tuesday, with both arms out.'],
+  ],
+  'Message from horses has two sides': [
+    ['It’s the horses! Norman read the note!', 'He read out the FRONT. Then he read out the BACK. What was ON the back? What do the horses WANT?'],
+    ['Norman Flatley hears from the horses', 'He read out the note, and then the other side of it. One never reads the other side. That is where people are sincere.'],
+  ],
+  'Glitter leads police to gang': [
+    ['Gang signs its own horse’s head!', 'With a NAME! And an ADDRESS! And GLITTER! Steve Normal checked it for FINGERPRINTS. They’d WRITTEN IT DOWN, Steve!'],
+    ['The address was on the horse', 'Mr Normal dusted it for fingerprints, and found a name, an address and glitter. Few invitations are so complete.'],
+  ],
+
+  /* A map in the road */
+  'Gangs agree to agree on Thursday': [
+    ['City’s fate to be decided Thursday!', 'Two gangs are sharing it OUT. On a MAP. In the ROAD. They’ll decide on THURSDAY. Who’s asking US? NOBODY!'],
+    ['No decision about the city till Thursday', 'Two gangs looked at a map for a long time, and then put it off. They would do very well on a committee.'],
+  ],
+  'Gang border goes through mum’s kitchen': [
+    ['Passenger cuts mum’s kitchen in half!', 'One LINE on a MAP and it went through BOTH gangs’ mums’ KITCHENS! They had to ring HOME! Who gets the KETTLE?'],
+    ['Border runs through two kitchens', 'They belong to the gangs’ mothers, and both sides had to telephone home. One would have paid to be the telephone.'],
+  ],
+  'Two gangs, one ruler': [
+    ['One ruler! Between TWO gangs!', 'They want the border STRAIGHTER and somebody only brought ONE RULER. This is meant to be ORGANISED crime!'],
+    ['A shortage of rulers', 'Two gangs would like a straighter border, and have one ruler between them. History is mostly this.'],
+  ],
+  'Gangs agree for first time since bins': [
+    ['What did the gangs agree about the bins?', 'They like the new BORDER. They both NODDED. It’s the first time since the BINS. WHAT about the BINS? TELL US!'],
+    ['Both gangs nod', 'They approved of the passenger’s border. It is the first thing they have agreed on since the bins, which one missed.'],
+  ],
+  'Gangs get a roundabout each': [
+    ['Roundabouts given away! To GANGS!', 'One EACH! They CLAPPED! They stopped the TRAFFIC! We’ve wanted rid of roundabouts for YEARS! Not like THIS!'],
+    ['A roundabout each, and applause', 'The passenger shared out the city, and both gangs clapped. One has seen an inheritance divided with less grace.'],
+  ],
+  'Both gangs do as taxi driver says': [
+    ['Doris Pickett tells gangs what’s what!', 'She drew the BORDER. She said it went THERE in her DAY. They said “YES, DORIS.” BOTH of them! WHO IS SHE?'],
+    ['Doris Pickett remembers where it went', 'She drew the border where it was in her day, and two gangs said “Yes, Doris.” One would like her at the next family lunch.'],
+  ],
+  'Gangs sign city over to police': [
+    ['Gangs hand whole city to police!', 'Steve Normal drew round the POLICE STATION. They both SIGNED it. READ IT FIRST! Nobody ever READS IT FIRST!'],
+    ['Two signatures are obtained', 'Mr Normal drew the border round the police station, and both gangs signed. One never signs anything before tea.'],
+  ],
+
+  /* A good deal */
+  'Forger’s leaflet very well printed': [
+    ['Fake money man has LEAFLETS!', 'The passenger said NO and got one ANYWAY. It’s very well PRINTED. It’s better than THIS! Who’s his PRINTER?'],
+    ['A leaflet is accepted', 'A man selling banknotes took no for an answer, and gave the passenger a leaflet. The printing was excellent. It would be.'],
+  ],
+  'Passenger’s face on fake note': [
+    ['Passenger’s face on dodgy cash!', 'Police want to know WHY. So do WE! They’ve never put a TAXI PASSENGER on the money. There’s a REASON for that!'],
+    ['Passenger appears on a banknote', 'It is a forgery, and the police have questions. One’s own family waited four generations to be on anything.'],
+  ],
+  'Fake note fools nobody, four times': [
+    ['Four shops! One fake note! No shame!', 'The passenger tried ALL FOUR. The last one asked for MORE. WHICH shop? We’ve got a DRAWER full!'],
+    ['Passenger’s money refused in four shops', 'It was a poor likeness. The last shop did ask if there were any more. There is always one that will take anybody.'],
+  ],
+  'Man sells real money at a loss': [
+    ['REAL money! Going CHEAP! In the ROAD!', 'He’s not even a FORGER! He’s just BAD at it! Somebody STOP him! But not till WE get there!'],
+    ['The money was real all along', 'He is not a forger. He simply sells money for less than it is worth. One has a brother in the same line.'],
+  ],
+  'Forger loses count, and money': [
+    ['Two for one! On MONEY!', 'He lost COUNT. He handed over TWO and they were both REAL. This man should be running the BANK! He’d be no WORSE!'],
+    ['Counting proves difficult', 'The man on the stall gave the passenger two banknotes instead of one. Both were real. One does not point these things out.'],
+  ],
+  'Taxi reports passenger to bank': [
+    ['Taxi grasses on its own passenger!', 'CABBY looked at a banknote and said it was PAPER. Then it REPORTED them! To the BANK! It’s been COUNTING!'],
+    ['CABBY is surprised by money', 'It has noticed that a banknote is paper, and has written to the bank about the passenger. Nobody had liked to tell it.'],
+  ],
+  'Money stall shut down by taxi driver': [
+    ['Cabbie arrests a STALL!', 'Steve Normal nicked the MAN. Then he nicked the STALL. He kept the SIGN, for “the OFFICE”. WHAT office? He drives a TAXI!'],
+    ['A stall is helping with enquiries', 'Mr Normal arrested the man, and then the stall. He has kept the sign. It said “GENUINE-ISH”, and one covets it.'],
+  ],
+
   /* What drivers do by themselves */
   'Nan turns up with spanner': [
     ['He rang his nan! She brought a spanner!', 'Kev Pickett was in TROUBLE and Doris TURNED UP. With a FLASK. Does every cabbie have one of these? WHY NOT?'],

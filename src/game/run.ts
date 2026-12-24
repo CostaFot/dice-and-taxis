@@ -8,6 +8,7 @@ import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { alongRoute, districtAt, findRoute, nodeAt, nodeNear, routeLength, stretches } from './city.ts';
 import { toFive } from './money.ts';
+import { forBeingEarly } from './perks.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
 import {
   CHEAPEST_RIDE,
@@ -322,6 +323,7 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
 
   if (onTime) {
     pay(run, appointment(journey.appointment).title, journey.pay, 'pay');
+    for (const { label, amount } of forBeingEarly(run.loadout, spare)) pay(run, label, amount, 'early');
   } else {
     run.misses += 1;
     if (arrived && ride && run.loadout.lateRefund > 0) {

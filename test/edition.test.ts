@@ -116,7 +116,8 @@ describe('what the two papers have written', () => {
     };
     for (const { where, paper, take, voice } of takes) {
       const blanks = [...take.join(' ').matchAll(/\{(\w+)\}/g)].map(([, blank]) => blank);
-      const allowed = voice ? (known[voice] ?? []) : ['news'];
+      // A headline with the driver in it has somebody to name.
+      const allowed = voice ? (known[voice] ?? []) : ['news', ...(where.includes('{driver}') ? ['driver'] : [])];
       expect(blanks.filter((blank) => !allowed.includes(blank as string)), `${paper}, ${where}: ${take[0]}`).toEqual([]);
     }
   });

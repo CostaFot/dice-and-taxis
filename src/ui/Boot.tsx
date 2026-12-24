@@ -2,7 +2,7 @@ import { type AnimationEvent, type CSSProperties, memo, type RefObject, useEffec
 import { BootGoose, BootLeak, CabBack, CabFront, Lamp, MOUTH } from '../art/Cab.tsx';
 import { Picture } from '../art/icons.tsx';
 import { driver } from '../content/drivers.ts';
-import { PERK_LIST } from '../content/perks.ts';
+import { PERK_LIST, perkAt } from '../content/perks.ts';
 import { getReady, setOff, still } from '../fx/Burst.tsx';
 import { fit } from '../fx/canvas.ts';
 import { paintBeams, paintRays } from '../fx/light.ts';
@@ -286,6 +286,7 @@ export function Boot({ save, who }: { save: Save; /** Whose taxi it is. */ who?:
         <div className="scroll perks">
           {choices.map((perk, i) => {
             const rank = (save.perks[perk.id] ?? 0) + 1;
+            const { title, blurb } = perkAt(perk, rank);
             return (
               <button
                 key={perk.id}
@@ -306,7 +307,8 @@ export function Boot({ save, who }: { save: Save; /** Whose taxi it is. */ who?:
                     {perk.name}
                     {perk.ranks > 1 && <small>{`${rank} of ${perk.ranks}`}</small>}
                   </strong>
-                  {perk.blurb}
+                  {title && <em>{title}</em>}
+                  {blurb}
                 </span>
               </button>
             );

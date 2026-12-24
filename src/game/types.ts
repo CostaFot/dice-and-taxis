@@ -251,7 +251,8 @@ export type TraitId =
   | 'unexplainedPotential';
 
 /** What can be true when the dice go, for anyone who drives differently because of it. */
-export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'night';
+/** `happening` is anything going on around the car, and `event` is when that's what they've run into. */
+export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'event' | 'night';
 
 /**
  * What a trait does. What a driver has turned into, a deal they've struck and a debt they've left
@@ -599,6 +600,11 @@ export type SceneId =
   | 'parade'
   | 'stranger'
   | 'loot'
+  | 'suits'
+  | 'getaway'
+  | 'horse'
+  | 'border'
+  | 'notes'
   | 'van'
   | 'toll'
   | 'briefcase'
@@ -697,17 +703,32 @@ export type PerkId =
   | 'excuse'
   | 'voucher'
   | 'airplane'
-  | 'backseat';
+  | 'backseat'
+  | 'godfather'
+  | 'earlyBird'
+  | 'letter'
+  | 'interest';
 
 export interface Perk {
   id: PerkId;
   name: string;
-  /** One line per rank would be noise: this says what each rank adds. */
-  blurb: string;
+  /** What each rank adds. One with titles says it there instead. */
+  blurb?: string;
   ranks: number;
   /** Not offered before this loyalty level. */
   fromLevel: number;
   unlocks?: AbilityId;
+  /** For one that's at work on every ride, what each rank makes the player. */
+  titles?: readonly Title[];
+}
+
+/** A rank with a name. It's made of the same things as a trait, and each one takes the place of the last. */
+export interface Title extends Effects {
+  /** It goes on the dice, so it's what the player sees when it's done something. */
+  name: string;
+  blurb: string;
+  /** Florins for every so many whole minutes early. */
+  early?: { every: number; pays: number };
 }
 
 /** What the player walks into a run with. Built from permanent perks. */
@@ -723,6 +744,8 @@ export interface Loadout {
   acceptBonus: number;
   /** Share of the fare you get back when you arrive late. */
   lateRefund: number;
+  /** How far they've got with each perk, for the ones with titles. */
+  perks?: Partial<Record<PerkId, number>>;
 }
 
 export type SkinId = 'one' | 'two' | 'three' | 'four' | 'five' | 'six';
@@ -940,7 +963,7 @@ export interface Ride {
 }
 
 /** What a line on the receipt is for, which is also the order they're printed in. */
-export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay';
+export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay' | 'early';
 
 /** Money on its way in or out, before it's happened. */
 export interface Due {

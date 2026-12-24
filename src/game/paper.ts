@@ -56,8 +56,11 @@ export type Kind = (typeof SELLS)[number][number];
 /** How much has to go wrong with one driver, or on the way to one appointment, to be a story of its own. */
 const TOO_MUCH = { things: 3, disasters: 2 };
 
-/** Coming home with this many times what they left with is suspicious. */
-const RICH = 2.5;
+/**
+ * Coming home with this many times what they left with is suspicious, if they also picked up this many
+ * times that on the way. Somebody with a lot of perks gets paid more, and there's nothing odd about that.
+ */
+const RICH = { home: 2, onTheWay: 1.75 };
 
 interface Item extends Story {
   kind: Kind;
@@ -126,7 +129,10 @@ export function troubleOf(run: Run): { id: DriverId; all: Trouble[] } | undefine
 }
 
 /** Whether they came home with suspiciously more than they left with. */
-export const gotRich = (run: Run): boolean => run.money >= run.loadout.money * RICH;
+export function gotRich({ money, loadout, results }: Run): boolean {
+  const picked = results.flatMap(({ ledger }) => ledger).reduce((sum, { kind, amount }) => sum + (kind === 'reward' ? amount : 0), 0);
+  return money >= loadout.money * RICH.home && picked >= loadout.money * RICH.onTheWay;
+}
 
 /** What only shows once you look at the whole day. */
 function overall(run: Run, dice: Rng): Item[] {

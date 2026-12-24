@@ -243,7 +243,7 @@ const ABOUT: About = {
   loot: {
     good: [
       ['Financial services go fully mobile', '{news}. Money has never left a bank so efficiently.'],
-      ['the sack said loot. it was a small sack', '“{news}.” A small robber gets a sack. A big one gets [a tower with his name on].'],
+      ['the sack said loot. it was a small sack', '“{news}.” A small robber gets a sack. A big one gets [a tower].'],
     ],
     bad: [
       ['Disruption reaches the banking sector', '{news}. Crime is what innovation looks like before the paperwork.'],
@@ -388,6 +388,56 @@ const ABOUT: About = {
     bad: [
       ['Seabird takes ownership of customer journey', '{news}. It has asked for no salary, only everything.'],
       ['that is not a gull', '“{news}.” Gulls don’t scroll. And who’s paying for its [data]?'],
+    ],
+  },
+  'two-suits': {
+    good: [
+      ['Passenger offered personal safety package', '{news}. A full range of risks is available, and delivery is included.'],
+      ['protection from who? they never say', '“{news}.” Two men, two suits. Now ask who [ironed] them. It’s never the men.'],
+    ],
+    bad: [
+      ['Security sector reaches out to passenger', '{news}. Customer protection has never been so proactive.'],
+      ['two men in suits. it’s always two', '“{news}.” One does the talking. The other one’s there to remember [what was said].'],
+    ],
+  },
+  'double-parked': {
+    good: [
+      ['Bank attracts highly motivated visitors', '{news}. Hazard lights were used throughout, in line with best practice.'],
+      ['who double-parks at a robbery?', '“{news}.” Somebody who wanted to be [looked at]. So what was going on round the back?'],
+    ],
+    bad: [
+      ['Robbery and traffic now fully integrated', '{news}. Two separate waits have been combined into one.'],
+      ['the hazard lights were a message', '“{news}.” On, off. On, off. I wrote it all down. It says [on, off].'],
+    ],
+  },
+  'horses-head': {
+    good: [
+      ['Taxi receives bespoke equine content', '{news}. The message was in papier-mâché, and came with a smile.'],
+      ['papier-mâché. made out of which papers?', '“{news}.” Old news, stuck together and painted over. Same as the [new] news.'],
+    ],
+    bad: [
+      ['Passenger singled out for personal message', '{news}. Engagement with the horse remains high.'],
+      ['why was the horse smiling?', '“{news}.” Everybody’s asking about the note. Nobody’s asking about the [smile].'],
+    ],
+  },
+  'new-border': {
+    good: [
+      ['City to enjoy a choice of managements', '{news}. Residents will not have to do anything, as is our custom.'],
+      ['they had a map. who printed the map?', '“{news}.” Whoever prints it decides where the fold goes. Now look what’s [under the fold].'],
+    ],
+    bad: [
+      ['Stakeholders co-create the city in the road', '{news}. A boundary is simply an opportunity with a line round it.'],
+      ['two gangs. now count the pens', '“{news}.” There were two pens. Somebody brought them. Somebody always brings [the pens].'],
+    ],
+  },
+  'cheap-money': {
+    good: [
+      ['Money now available at the roadside', '{news}. Analysts agree that it has never been better value.'],
+      ['the sign said genuine-ish', '“{news}.” That’s all of it. That’s every note there is. He’s just the first one to put it on a [sign].'],
+    ],
+    bad: [
+      ['Passenger invests in emerging currency', '{news}. The value of money may go down as well as out.'],
+      ['hold it up to the light. see that face?', '“{news}.” There’s always somebody on the note. Has anybody ever [met] one of them?'],
     ],
   },
 };
