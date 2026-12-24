@@ -102,7 +102,7 @@ describe('the singers', () => {
     const run = warmedUp('viola');
     const next = after(run);
     const heard = (music: boolean) => {
-      const day: State = { save: newSave(), run, screen: 'day', finished: null, dossier: null, sound: { on: true, music } };
+      const day: State = { who: 0, save: newSave(), run, screen: 'day', finished: null, dossier: null, sound: { on: true, music } };
       return cuesFor(day, { ...day, run: next }).filter((cue) => 'sings' in cue || 'says' in cue);
     };
     expect(heard(true)).toEqual([expect.objectContaining({ by: 'viola', sings: rideOf(next).sings })]);
