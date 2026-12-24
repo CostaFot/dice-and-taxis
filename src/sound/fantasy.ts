@@ -317,6 +317,24 @@ const chosen: Sound = (k, t) => {
   return 2;
 };
 
+/** She's doing it herself. The horse only does the walking. */
+const lantern: Sound = (k, t) => {
+  for (let i = 0; i < 4; i++) {
+    const [hz, vowel] = i % 2 ? ([311, 'o'] as const) : ([415, 'i'] as const);
+    mouth(k, t + i * 0.31, { hz: [[0, hz * 0.97], [0.05, hz]], vol: [[0.03, 0.9], [0.24, 0.75], [0.3, 0]], says: [[0, 'm'], [0.06, vowel], [0.28, vowel]], size: 0.85, breath: 0.12 });
+  }
+  for (const [i, hz] of [780, 560, 780].entries()) knock(k, t + 1.3 + i * 0.15, hz, 1.6);
+  return 1.75;
+};
+
+/** He'd like a fanfare, and he'd like nobody to hear it. */
+const king: Sound = (k, t) => {
+  playLine({ ...k, out: through(k, t, [['lowpass', 1100], ['peaking', 700, 1, 5]]) }, t, brass, 'C4 . C4 C4 F4 . . A4', 0.1, 1);
+  hiss(k, t + 0.92, { vol: [[0.05, 0.42], [0.36, 0.3], [0.52, 0]], pass: [['bandpass', 3300, 0.9]] });
+  for (const at of [1.5, 1.62]) ding(k, t + at, 2637, 0.2, 0.5);
+  return 1.85;
+};
+
 /** After you. No. After you. */
 const guildMen: Sound = (k, t) => {
   ahem(k, t, 98, 1.1, 0.3);
@@ -358,7 +376,7 @@ const brokenCart: Sound = (k, t) => {
 
 /** For the ones that stop a car. */
 export const FANTASY_SOUNDS = {
-  frogs, pumpkin, breeze, wishForm, glitter, hex, youngDragon, twoProcessions, portal, trollBridge, broomKnot, deadMeeting, broomCheck, daisies, giveWay, shyStreet, swordStone, potions, chosen, guildMen, gargoyle, cabbage, brokenCart,
+  frogs, pumpkin, breeze, wishForm, glitter, hex, youngDragon, twoProcessions, portal, trollBridge, broomKnot, deadMeeting, broomCheck, daisies, giveWay, shyStreet, swordStone, potions, chosen, king, lantern, guildMen, gargoyle, cabbage, brokenCart,
 };
 
 /* What's on the news */

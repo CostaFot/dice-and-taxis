@@ -13,6 +13,7 @@ import { Logo } from './art/Logo.tsx';
 import { cityOf, findRoute, nodeAt } from './game/city.ts';
 import { appointment } from './content/appointments.ts';
 import { ABILITIES } from './content/abilities.ts';
+import { CITIES } from './content/cities.ts';
 import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
 import type { Press, TitleId } from './game/edition.ts';
 import { PERKS } from './content/perks.ts';
@@ -23,7 +24,7 @@ import { GOSSIP } from './content/gossip.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
-import type { CityId, DriverId, Expression, Feeling, FormId, SceneId, You } from './game/types.ts';
+import type { CityId, ConditionId, DriverId, Expression, Feeling, FormId, SceneId, You } from './game/types.ts';
 import { LOOKS } from './content/looks.ts';
 import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
@@ -73,7 +74,10 @@ const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barr
 /** Where it happens. The ones that can happen anywhere go by `stage`. */
 const cityOfScene = (id: SceneId): CityId => {
   const stage = (query.get('stage') ?? 'normal') as CityId;
-  const own = ENCOUNTERS.filter(({ scene }) => scene === id).map(({ needs: [first] = [], cities }) => (first ? [CONDITIONS[first].city] : cities));
+  const own = ENCOUNTERS.flatMap(({ scene, needs: [first] = [], cities, variants = [] }) => [
+    ...(scene === id ? [first ? [CONDITIONS[first].city] : cities] : []),
+    ...variants.filter((variant) => variant.scene === id).map(({ when }) => (when in CITIES ? [when as CityId] : [CONDITIONS[when as ConditionId].city])),
+  ]);
   return own.some((cities) => !cities || cities.includes(stage)) ? stage : (own[0]?.[0] as CityId);
 };
 

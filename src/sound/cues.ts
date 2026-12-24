@@ -4,11 +4,11 @@ import { offerBy, priceOf } from '../game/booking.ts';
 import { slipIn } from '../game/familiar.ts';
 import { stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
+import { tale } from '../game/ride.ts';
 import { cityFor, droppedBy } from '../game/run.ts';
 import { LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, FormId, JourneyResult, MoveId, Run, SceneId } from '../game/types.ts';
-import { encounter as encounterById } from '../content/encounters.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
@@ -131,7 +131,7 @@ function rollCues(run: Run, active: ActiveEncounter): Cue[] {
 function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
   const before = was.encounter;
   const who = run.ride?.driver;
-  if (!before && who) return [{ play: 'scratch' }, { then: -0.1, scene: encounterById(active.id).scene }, { then: -0.25, who, says: active.says }];
+  if (!before && who) return [{ play: 'scratch' }, { then: -0.1, scene: tale(run, active).scene }, { then: -0.25, who, says: active.says }];
   if (!before) return [];
   if (before.stage === active.stage) return askedCues(was, run);
   // Some of the choices cost money.

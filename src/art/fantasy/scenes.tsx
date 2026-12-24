@@ -596,6 +596,64 @@ export const FANTASY_SCENES = {
       </>
     ),
   },
+  lantern: {
+    outside: () => (
+      <>
+        <g className="flash-a">
+          <rect x={-10} y={0} width={380} height={200} fill="var(--blue)" opacity={0.16} />
+        </g>
+        <Horse x={164} y={200} s={1.22} coat="#EDE6E2" mane="#5A5F86" />
+        <At x={164} y={86}>
+          <Ink width={2.4}>
+            <path d="M-9-24c0-12 18-12 18 0" fill="none" strokeWidth={3} />
+            <path d="M-9-21H9V0H-9z" fill="#BFE4FF" />
+            <path className="flash-a" d="M-9-21H9V0H-9z" fill="var(--blue)" />
+            <path d="M-12-25h24v5h-24zM-12-1h24v5h-24z" fill="#8A93A8" />
+            <path d="M0-20V-1" strokeWidth={1.8} />
+          </Ink>
+        </At>
+        <Person x={80} y={198} s={1.85} top="#23276B" legs="#241A4A" skin="#E8B08A" arms="hold" look="happy">
+          <path d="M-13-64c-3-14 8-18 13-18s16 4 13 18z" fill="#713C19" />
+          <path d="M-14-70c-1-26 29-26 28 0-8 3-20 3-28 0z" fill="#23276B" />
+          <path d="M-16-70q16 4 32 0" strokeWidth={4.4} />
+          <path d="M0-87l2 4 4.4.6-3.2 3 .8 4.4-4-2-4 2 .8-4.4-3.2-3 4.4-.6z" fill="var(--steel)" strokeWidth={1.6} />
+          <path d="M0-47v13" strokeWidth={1.8} />
+          <path d="M-14-29h28" stroke="var(--cab)" strokeWidth={3.4} />
+          <path d="M0-43v.1M0-36v.1" stroke="var(--cab)" strokeWidth={3.4} />
+        </Person>
+        <Said x={112} y={12} w={62} h={26} to={112} size={14} words="NEE-NAW" />
+      </>
+    ),
+  },
+  king: {
+    outside: () => (
+      <At x={164} y={180}>
+        <Limb d="M0 0v-108" color="#A8632B" width={5} edge={2.4} />
+        <Ink width={2.6}>
+          <path d="M-26-106h46l11 11-11 11h-46z" fill="#FFF6DC" />
+          <path d="M26-78h-54l-11 11 11 11h54z" fill="#FFF6DC" />
+        </Ink>
+        <Words x={0} y={-95} size={13} lines={['CASTLE']} />
+        <Words x={-4} y={-67} size={11.5} lines={['NOT CASTLE']} />
+      </At>
+    ),
+    inside: () => (
+      <>
+        <Person x={68} y={346} s={2.95} top="#A82445" skin="#E8B08A" look="flat">
+          <path d="M-16-47c5 7 27 7 32 0l3 8c-7 10-31 10-38 0z" fill="#FFF" />
+          <path d="M-11-39l1 4M0-36v4M11-39l-1 4" strokeWidth={2} />
+          <path d="M-14-68l-4-18 9.5 7L0-91l8.5 12 9.5-7-4 18q-14 5-28 0z" fill="var(--cab)" />
+          <path d="M-14.5-71.5q14.5 5 29 0" strokeWidth={2} />
+          <circle cx={0} cy={-76} r={2.6} fill="var(--flame)" strokeWidth={1.6} />
+          <circle cx={-9} cy={-76.5} r={1.8} fill="var(--teal)" strokeWidth={1.4} />
+          <circle cx={9} cy={-76.5} r={1.8} fill="var(--teal)" strokeWidth={1.4} />
+          {/* It's coming off at one end. */}
+          <path transform="rotate(17 -8 -56)" d="M-10-55q4-6 10-2 6-4 10 2-5 3-10 1-5 2-10-1z" fill={INK} strokeWidth={1.4} />
+        </Person>
+        <Suitcase x={150} y={244} s={1.7} color="var(--violet)" />
+      </>
+    ),
+  },
   guildMen: {
     outside: () => {
       const card = (fill: string) => (

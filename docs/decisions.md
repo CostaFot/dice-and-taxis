@@ -250,9 +250,9 @@ note calls the City of Unreason. You pick one before the day starts.
   a tunnel half. At full length nobody was ever sent up or down one, and two of Future City's events are
   about being unable to. Now three in ten of the ways across the city use a skyway.
 - **They're about as hard as each other.** Over 400 days somebody new finishes 37% of them in Normal City,
-  46% in Future City and 36% in Fantasy City. Future City was 54% before the storms there were as slow as
-  the ones here. Fantasy City's a bit kinder than the others to anybody careful with money, and a bit
-  harder on anybody who isn't.
+  46% in Future City and 42% in Fantasy City. Future City was 54% before the storms there were as slow as
+  the ones here. Fantasy City's where you're likeliest to run out of money, so it's kindest to anybody
+  who's careful with it.
 - **A portal is a road that takes no time.** You go in at one ring and out of the other, and rides that can
   use it do. It never shuts anything, so it's the one thing in any city that's good news to be sent
   through. What it costs you is 1 off rolls about finding the way, because it takes a moment to work out

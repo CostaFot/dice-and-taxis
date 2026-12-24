@@ -43,7 +43,11 @@ const list: readonly Encounter[] = [
     variants: [
       { when: 'zombies', setup: 'Blue lights in the mirror. An officer walks over. She’d like to check everybody’s pulse.' },
       { when: 'derby', setup: 'Blue lights in the mirror. The officer’s got a scarf on. It’s a different blue from the lights.' },
-      { when: 'fantasy', setup: 'There’s a blue lantern in the mirror. An officer walks over slowly, enjoying it.' },
+      {
+        when: 'fantasy',
+        scene: 'lantern',
+        setup: 'There’s a blue lantern in the mirror, and somebody saying “nee-naw”. An officer walks over slowly, enjoying it.',
+      },
     ],
     specials: [
       {
@@ -274,7 +278,6 @@ const list: readonly Encounter[] = [
     tags: ['mechanical'],
     scene: 'engine',
     press: { section: 'Motoring', shows: 'The engine' },
-    cities: ['normal', 'future'],
     setup: 'The car’s making a noise like a duck being lied to.',
     choices: [
       { label: 'Turn the radio up' },
@@ -405,7 +408,6 @@ const list: readonly Encounter[] = [
     tags: ['conversation', 'opportunity'],
     scene: 'stranger',
     press: { section: 'People', shows: 'A stranger' },
-    cities: ['normal', 'future'],
     setup: 'At the lights a man opens your door, sits down next to you and says “Station, please.”',
     choices: [
       { label: 'Offer to split the fare' },
@@ -423,6 +425,17 @@ const list: readonly Encounter[] = [
         setup: 'At the lights a man gets in, sits down next to you and says “Station, please.” There are no trains. He just likes it there.',
       },
       { when: 'zombies', setup: 'At the lights a man gets in, sits down next to you and says “Station, please.” He’s very cold.' },
+      {
+        when: 'fantasy',
+        scene: 'king',
+        setup: 'At the crossroads a man in a crown and a false moustache gets in, sits down next to you and says “Castle, please. Round the back.”',
+        outcomes: {
+          disaster: { text: 'He’s with his brother. His brother’s with an army.', news: 'Taxi now mostly army', minutes: 8 },
+          rough: { text: 'He falls asleep on you. There’s a law about waking him.', news: 'King asleep on passenger', minutes: 5 },
+          fine: { text: 'He pays his half. He holds each coin up next to his face, so that you can check.', news: 'King matches coins, pays half', refund: 0.5 },
+          brilliant: { text: 'He pays for the whole thing, and makes you a duke. There’s one already. You’ll have to share.', news: 'Passenger made duke, has to share', refund: 1 },
+        },
+      },
     ],
     specials: [
       {
@@ -498,7 +511,6 @@ const list: readonly Encounter[] = [
     tags: ['crime'],
     scene: 'suits',
     press: { section: 'Crime', shows: 'Two businessmen' },
-    cities: ['normal', 'future'],
     setup: 'Two men in suits ask if {driver} has protection. It’d be a shame if something happened to the taxi. They look at each wheel in turn.',
     choices: [
       { label: '“Protection from what?”' },
@@ -937,7 +949,6 @@ const list: readonly Encounter[] = [
     tags: ['opportunity'],
     scene: 'briefcase',
     press: { section: 'Lost property', shows: 'The briefcase' },
-    cities: ['normal', 'future'],
     setup: 'Somebody’s left a briefcase in the back. It’s warm.',
     choices: [
       { label: 'Open it' },

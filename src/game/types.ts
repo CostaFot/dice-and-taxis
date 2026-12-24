@@ -881,6 +881,8 @@ export type SceneId =
   | 'swordStone'
   | 'potions'
   | 'chosen'
+  | 'king'
+  | 'lantern'
   | 'guildMen'
   | 'gargoyle'
   | 'cabbage'

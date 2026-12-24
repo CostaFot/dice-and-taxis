@@ -151,6 +151,8 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'scene/swordStone': 0.85,
   'scene/potions': 1.2,
   'scene/chosen': 0.46,
+  'scene/king': 0.84,
+  'scene/lantern': 0.35,
   'scene/guildMen': 0.65,
   'scene/gargoyle': 0.53,
   'scene/cabbage': 0.71,
