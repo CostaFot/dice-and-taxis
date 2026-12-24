@@ -475,3 +475,80 @@
     transform: scaleY(0.75);
   }
 }
+
+/* Whose photo that is, and everybody else's. */
+
+.level > .not-you {
+  grid-column: 1 / -1;
+  margin: -4px 0 -8px;
+  font-size: 15px;
+}
+
+.passengers {
+  display: grid;
+  gap: 8px;
+}
+
+.passenger {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 84px;
+  padding: 10px;
+  border-radius: var(--round);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.passenger.picked {
+  background: var(--field);
+}
+
+.passenger h2 {
+  font-size: 24px;
+}
+
+.passenger h2 small {
+  font: 700 15px/1 var(--text);
+}
+
+.passenger-here {
+  font-weight: 700;
+}
+
+/* The whole row's for picking them, and this is on top of it. */
+.passenger > .link {
+  position: relative;
+  z-index: 2;
+}
+
+.passenger-new .photo {
+  display: grid;
+  place-items: center;
+}
+
+.passenger-gone > .photo {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.passenger-gone > div {
+  grid-column: 2 / -1;
+}
+
+.passenger-gone > .passenger-asks {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.passenger-asks .button {
+  min-height: 44px;
+}
