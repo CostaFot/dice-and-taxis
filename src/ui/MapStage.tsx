@@ -9,7 +9,7 @@ import { alongRoute, cityOf, nodeAt, routeLength } from '../game/city.ts';
 import { troubleOf } from '../game/trouble.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { lightFor } from './format.ts';
-import { useShape } from './hooks.ts';
+import { UNMEASURED, useShape } from './hooks.ts';
 import { Sight, useSight } from './Sights.tsx';
 
 /** What the top bar and the checker strip cover, plus a little air. */
@@ -27,12 +27,13 @@ const CLOSE_UP = 470;
 const THERE = 0.005;
 const nearly = (view: View, width: number) => Math.abs(width - view.width) < width * THERE;
 
-/** Follows a moving target smoothly. Still views are left to CSS. */
-function useCamera(target: View, following: boolean): View {
-  const camera = useRef<View>(target);
+/** Follows a moving target smoothly, from wherever it is once the map's been `measured`. Still views are left to CSS. */
+function useCamera(target: View, following: boolean, measured: boolean): View {
+  const camera = useRef<View>(null);
   const then = useRef(0);
   const now = performance.now();
-  if (!following) {
+  if (!measured) return target;
+  if (!following || !camera.current) {
     camera.current = target;
   } else {
     const ease = 1 - Math.exp((-Math.min(100, now - then.current) / 1000) * 3.2);
@@ -72,6 +73,7 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
   } else if (phase === 'pickup' && ride) {
     // As close up as the ride's going to be, if they're near enough. Then there's nothing to zoom when it starts, which is slow.
     target = viewOf([...ride.pickup.route.map(nodeAt), here].map((p) => ({ ...p, above: 16, beside: 16 })), shape, inset, shape.width / CLOSE_UP);
+    if (nearly(target, CLOSE_UP)) target.width = CLOSE_UP;
   } else if (phase === 'booking' && tight) {
     // Getting everybody in would park them on top of each other.
     const scale = 0.32;
@@ -98,7 +100,8 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
       target.x = Math.max(...ways.map((spot) => spot.x)) + BESIDE.half * (target.width / shape.width);
     }
   }
-  const view = useCamera(target, riding);
+  const measured = shape !== UNMEASURED;
+  const view = useCamera(target, riding, measured);
   const k = view.width / shape.width;
   const pickup = phase === 'pickup' && ride ? alongRoute(ride.pickup.route, 1 - ride.pickup.left / ride.pickup.total) : null;
 
@@ -129,48 +132,50 @@ export function MapStage({ run, selected, children }: { run: Run; selected?: Off
 
   return (
     <div className="stage" ref={frame} onClick={ask}>
-      <CityMap
-        city={city}
-        view={view}
-        shape={shape}
-        light={light}
-        conditions={run.conditions}
-        place={there}
-        focus={car ?? pickup ?? (arrived ? there : here)}
-        smooth={!riding}
-        close={riding || (phase === 'pickup' && nearly(view, CLOSE_UP)) ? { ...view, width: CLOSE_UP } : phase === 'pickup' ? closeUp(here) : undefined}
-        routes={routes}
-        along={[...others, route, ...(theirs ? [theirs] : [])]}
-      >
-        {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
-        {phase === 'booking' &&
-          market.slots.map((offer) => {
-            if (!offer) return null;
-            const spot = nodeAt(offer.node);
-            const next = routeToYou(run, offer.node)[1];
-            const facing = next === undefined ? here : nodeAt(next);
-            const angle = (Math.atan2(facing.y - spot.y, facing.x - spot.x) * 180) / Math.PI;
-            return (
-              <CarMarker
-                key={offer.key}
-                city={city}
-                x={spot.x}
-                y={spot.y}
-                angle={angle}
-                k={k}
-                color={driver(offer.driver).car}
-                chosen={offer.key === selected?.key}
-              />
-            );
-          })}
-        {pickup && ride && <CarMarker city={city} {...pickup} k={k * 1.25} color={driver(ride.driver).car} />}
-        {him && (
-          <g className="inspector-marker" style={{ transform: `translate(${him.x}px, ${him.y}px) rotate(${him.angle}deg) scale(${k * 1.5})` }}>
-            <FromAbove city={city} />
-          </g>
-        )}
-        {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} />}
-      </CityMap>
+      {measured && (
+        <CityMap
+          city={city}
+          view={view}
+          shape={shape}
+          light={light}
+          conditions={run.conditions}
+          place={there}
+          focus={car ?? pickup ?? (arrived ? there : here)}
+          smooth={!riding}
+          close={riding || (phase === 'pickup' && view.width === CLOSE_UP) ? { ...view, width: CLOSE_UP } : phase === 'pickup' ? closeUp(here) : undefined}
+          routes={routes}
+          along={[...others, route, ...(theirs ? [theirs] : [])]}
+        >
+          {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
+          {phase === 'booking' &&
+            market.slots.map((offer) => {
+              if (!offer) return null;
+              const spot = nodeAt(offer.node);
+              const next = routeToYou(run, offer.node)[1];
+              const facing = next === undefined ? here : nodeAt(next);
+              const angle = (Math.atan2(facing.y - spot.y, facing.x - spot.x) * 180) / Math.PI;
+              return (
+                <CarMarker
+                  key={offer.key}
+                  city={city}
+                  x={spot.x}
+                  y={spot.y}
+                  angle={angle}
+                  k={k}
+                  color={driver(offer.driver).car}
+                  chosen={offer.key === selected?.key}
+                />
+              );
+            })}
+          {pickup && ride && <CarMarker city={city} {...pickup} k={k * 1.25} color={driver(ride.driver).car} />}
+          {him && (
+            <g className="inspector-marker" style={{ transform: `translate(${him.x}px, ${him.y}px) rotate(${him.angle}deg) scale(${k * 1.5})` }}>
+              <FromAbove city={city} />
+            </g>
+          )}
+          {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} />}
+        </CityMap>
+      )}
       {children}
       {sight && !tight && <Sight of={sight} />}
     </div>
