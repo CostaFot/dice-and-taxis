@@ -24,7 +24,7 @@ const EARS: Biquad[] = [
 ];
 
 /** Fourth-order, so there's nothing much left under 450 Hz. */
-const SPEAKER: Biquad[] = [0.5412, 1.3066].map((q) => {
+export const SPEAKER: Biquad[] = [0.5412, 1.3066].map((q) => {
   const w = (2 * Math.PI * 450) / RATE;
   const alpha = Math.sin(w) / (2 * q);
   const cos = Math.cos(w);
@@ -32,7 +32,7 @@ const SPEAKER: Biquad[] = [0.5412, 1.3066].map((q) => {
   return [(1 + cos) / 2 / a0, -(1 + cos) / a0, (1 + cos) / 2 / a0, (-2 * cos) / a0, (1 - alpha) / a0];
 });
 
-function filtered(data: Float32Array, filters: Biquad[]): Float32Array {
+export function filtered(data: Float32Array, filters: Biquad[]): Float32Array {
   let from = data;
   for (const [b0, b1, b2, a1, a2] of filters) {
     const to = new Float32Array(from.length);
@@ -54,8 +54,15 @@ function filtered(data: Float32Array, filters: Biquad[]): Float32Array {
   return from;
 }
 
+/** All of it, on average. */
+export function loudness(data: Float32Array): number {
+  let sum = 0;
+  for (const value of filtered(data, EARS)) sum += value * value;
+  return -0.691 + 10 * Math.log10(sum / data.length + 1e-12);
+}
+
 /** The loudest 0.4 seconds. Shorter sounds count as quieter, which is how they're heard. */
-function loudness(data: Float32Array): number {
+export function loudest(data: Float32Array): number {
   const heard = filtered(data, EARS);
   const size = 0.4 * RATE;
   let most = 0;
@@ -111,8 +118,8 @@ export async function measure(id: string, save: boolean, n?: number): Promise<Me
     says,
     lasts: end / RATE - 0.05,
     peak,
-    loud: loudness(data),
-    phone: loudness(filtered(data, SPEAKER)),
+    loud: loudest(data),
+    phone: loudest(filtered(data, SPEAKER)),
     ...(save ? { wav: toWav(cut) } : {}),
   };
 }
