@@ -22,13 +22,13 @@ export const DRIVERS: readonly Driver[] = [
     car: '#5CC8F2',
     dice: '#B778F5',
     quote: 'I’ve not had an accident since the last one.',
-    accept: ['Hop in, love. Mind the knitting.', 'Lovely. I’ll just find my glasses.'],
+    accept: ['Hop in, love. Mind the knitting.', 'Lovely. I’ll just change the number plates.'],
     reject: ['Ooh, no. I’ve got a cat to feed on that.', 'I’m old, love, not daft.'],
     leave: 'Doris has gone home for her programme.',
     idle: [
       'I used to do this road at ninety. With the money in the back.',
       'Boiled sweet? They’re from before the war. Not that war.',
-      'Is that a red light or a shop?',
+      'Lovely bank, that. We were only in there four minutes.',
     ],
     says: {
       default: 'Well, isn’t this nice.',
@@ -37,11 +37,11 @@ export const DRIVERS: readonly Driver[] = [
       mechanical: 'It’s only the engine. We don’t need all of it.',
       animal: 'Hello, my darlings.',
     },
-    good: ['Still got it.', 'There we are.'],
+    good: ['Still got it.', 'There we are. Not a fingerprint on it.'],
     bad: ['Oh, bother.', 'You’d have hanged for that in my day.'],
-    cancelReason: 'Fell asleep at the lights',
-    cancelNews: 'Taxi driver nods off at lights',
-    review: { good: 'Lovely manners. Ate the sweet.', bad: 'Nice enough. Screams a lot.' },
+    cancelReason: 'Stopped to help a man with his safe',
+    cancelNews: 'Pensioner helps man with safe',
+    review: { good: 'Lovely manners. Ate the sweet.', bad: 'Nice enough. Asked about the boot.' },
   },
   {
     id: 'kev',
@@ -59,12 +59,12 @@ export const DRIVERS: readonly Driver[] = [
     car: '#C4F000',
     dice: '#C4F000',
     quote: 'Seatbelts are for people who plan on stopping.',
-    accept: ['Get in. Leave the door, there’s no time.', 'Full send.'],
+    accept: ['Get in. Leave the door, there’s no time.', 'Deal. You’ll want both hands free.'],
     reject: ['That’d get you to the first corner.', 'I wouldn’t start the engine for that. And it’s on.'],
     leave: 'Kev has gone. He left most of a tyre.',
     idle: [
       'My nan taught me to drive. She won’t say where she learned.',
-      'That light was orange. Reddish orange.',
+      'Nine points on my licence. Three more and I win something.',
       'Brakes just make it go on for longer.',
     ],
     says: {
@@ -73,7 +73,7 @@ export const DRIVERS: readonly Driver[] = [
       traffic: 'There’s a gap. There’s nearly a gap.',
       mechanical: 'That’s meant to happen. That’s aftermarket.',
     },
-    good: ['Told you.', 'Easy.'],
+    good: ['I’m telling my nan about that one.', 'Did you film that? Nobody ever films it.'],
     bad: ['That was there on purpose.', 'Don’t tell my nan.'],
     cancelReason: 'Overtook you by mistake',
     cancelNews: 'Driver overtakes own passenger',
@@ -99,7 +99,7 @@ export const DRIVERS: readonly Driver[] = [
     reject: ['That’s exactly the number they’d offer.', 'No. And I know who told you to ask.'],
     leave: 'Norman has changed cars. Twice.',
     idle: [
-      'Ever seen a baby pigeon? Exactly.',
+      'I asked who numbers the buses. Next day there was a 12A.',
       'That lamp post wasn’t there yesterday. None of them were.',
       'Left is a direction they made up.',
     ],
@@ -134,10 +134,10 @@ export const DRIVERS: readonly Driver[] = [
     quote: 'He’s my co-pilot. He doesn’t do directions.',
     accept: ['Bless you. Seatbelt.', 'In you get, my child. Quickly, it’s a bus lane.'],
     reject: ['I took a vow of poverty, not stupidity.', 'I’ll pray for you. I won’t drive you.'],
-    leave: 'Sister Bernadette has been called away. From above.',
+    leave: 'Sister Bernadette has gone to the bingo. They’ve asked her not to.',
     idle: [
       'I’m not speeding. I’m ascending.',
-      'He moves in mysterious ways. So does this clutch.',
+      'I only gamble for the choir. The choir’s got a helicopter.',
       'I give up swearing for Lent. It’s a long drive to Easter.',
     ],
     says: {
@@ -146,7 +146,7 @@ export const DRIVERS: readonly Driver[] = [
       animal: 'They’re all His creatures. Even that one.',
       crime: 'Thou shalt not. Not in my cab.',
     },
-    good: ['Thanks be.', 'Somebody up there drives.'],
+    good: ['That was all me. I’ll say it was Him, to be polite.', 'Somebody up there drives.'],
     bad: ['Well. That’s a test.', 'I’ll be having words. Upwards.'],
     cancelReason: 'Sudden miracle, can’t discuss it',
     cancelNews: 'Taxi called away to miracle',
@@ -204,8 +204,8 @@ export const DRIVERS: readonly Driver[] = [
     car: '#FF7FB0',
     dice: '#FF2E7E',
     quote: 'Is that someone? No. Is THAT someone?',
-    accept: ['Get in, darling. Chin up. Other chin.', 'Fine. But if I see a duke, you’re walking.'],
-    reject: ['Darling, I’ve been paid more to leave.', 'Not at that price. Are you anyone?'],
+    accept: ['Coat over your head, darling. They’ll think you’re someone.', 'Fine. But if I see a duke, you’re walking.'],
+    reject: ['Sorry, darling. I’m waiting for a bishop to trip.', 'Not at that price. Are you anyone?'],
     leave: 'Gloria saw a hat she recognised.',
     idle: [
       'I once photographed a duke eating a normal sandwich.',
@@ -276,7 +276,7 @@ export const DRIVERS: readonly Driver[] = [
     car: '#F2E9DF',
     dice: '#2E8BFF',
     quote: 'Hello. I drive a taxi, like a civilian.',
-    accept: ['Affirmative. I mean yes, mate.', 'Copy that. As people say.'],
+    accept: ['Affirmative. I mean yes, mate.', 'Great. Could you say that again, into the air freshener?'],
     reject: ['Negative. I’ve got a normal mortgage to think of.', 'I’d have to clear that with my wife. Who exists.'],
     leave: 'Steve has gone to do a normal hobby.',
     idle: [
@@ -353,7 +353,7 @@ export const DRIVERS: readonly Driver[] = [
     leave: 'Dr Voss has been paged. Loudly.',
     idle: [
       'I’m a very good surgeon. This is a separate skill.',
-      'Does that mole run in your family?',
+      'If the cool box moves, leave it. It’s only settling.',
       'What day is it? Don’t tell me. I’ll only worry.',
     ],
     says: {
@@ -366,7 +366,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['We did everything we could.', 'Nobody write that down.'],
     cancelReason: 'He woke up',
     cancelNews: 'Patient wakes up',
-    review: { good: 'Stable.', bad: 'Loses colour easily. Get that checked.' },
+    review: { good: 'Stable.', bad: 'Pulse like a rabbit. Get that checked.' },
   },
   {
     id: 'dunmores',
@@ -402,7 +402,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['“Don’t say it.” “I’m not saying it.”', '“My mother warned me.” “She warned me too.”'],
     cancelReason: '“We can’t find it.” “We’re in it.”',
     cancelNews: 'Couple can’t find car they’re in',
-    review: { good: '“Nice.” “Too thin.”', bad: '“Took your side.” “Nobody takes my side.”' },
+    review: { good: '“Nice.” “You never call me nice.”', bad: '“Took your side.” “Nobody takes my side.”' },
   },
   {
     id: 'cabby',
