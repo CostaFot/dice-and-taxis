@@ -1891,6 +1891,13 @@ strong {
   line-height: 1.05;
 }
 
+/* What it makes you. */
+.perk em,
+.owned em {
+  display: block;
+  font: italic 700 17px/1.15 var(--display);
+}
+
 /* Home */
 
 .stage-home {

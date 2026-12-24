@@ -65,6 +65,8 @@ pull request (Costa, 23 December 2026).
     debts. `atWork(run, ride)` is the list of everything that counts right now, traits included, and
     the rest of the rules only ever add that list up. `movesNow(run)` is what the player can ask of
     them, with what it costs.
+  - `perks.ts` is the perks that are at work on a ride. They're in that list too, so a perk can do
+    anything a trait can.
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
   - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
@@ -121,6 +123,9 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   meter, some moves, or both. What they turn into is a `Form` and what the player can ask for is a
   `Move`, and those are made of `Effects` too. The buttons work out what a move costs from its numbers.
   A debt goes in `OWING`, and follows the player from cab to cab until it's paid.
+- **A perk:** its id in `PerkId`, an entry in `perks.ts` and a picture in `icons.tsx`. One that's at work
+  on a ride has `titles`: for each rank, a name, what it does and the same `Effects` a trait has. Those
+  need nothing else. One that changes what you start with goes in `loadoutFor` (`progress.ts`).
 - **An encounter:** an entry in `encounters.ts`. `needs` ties it to a condition, `districts` to a
   place, `onlyTrait` to a driver, `settles` to a debt, and `specials` is where a trait beats the dice.
   Reuse a scene or add one to `scenes.tsx` and `SceneId`, with a second or two of sound in

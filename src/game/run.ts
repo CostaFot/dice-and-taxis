@@ -6,6 +6,7 @@ import { driver } from '../content/drivers.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { findRoute, nodeAt, nodeNear, routeLength, stretches } from './city.ts';
+import { forBeingEarly } from './perks.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
 import {
   CHEAPEST_RIDE,
@@ -278,6 +279,7 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
 
   if (onTime) {
     pay(run, appointment(journey.appointment).title, journey.pay);
+    pay(run, `${Math.floor(spare)} minutes early`, forBeingEarly(run.loadout, spare));
   } else {
     run.misses += 1;
     if (arrived && ride && run.loadout.lateRefund > 0) {

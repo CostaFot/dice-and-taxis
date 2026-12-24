@@ -3,6 +3,7 @@ import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { Burst } from '../fx/Burst.tsx';
+import { forBeingLeft } from '../game/perks.ts';
 import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
 import { mins, money } from './format.ts';
@@ -50,6 +51,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
 export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
   const d = driver(ride.driver);
   const left = run.journey.deadline - run.clock;
+  const sorry = forBeingLeft(run.loadout);
   return (
     <>
       <MapStage run={run}>
@@ -63,7 +65,7 @@ export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
           <p className="small">Reason given</p>
           <Speech className="speech-plain">{d.cancelReason}</Speech>
           <p className="lead">
-            You’ve got your {money(ride.fare)} back, and {mins(left)} left.
+            You’ve got your {money(ride.fare)} back, {sorry > 0 && `${money(sorry)} compensation `}and {mins(left)} left.
           </p>
         </div>
         <footer className="actions">

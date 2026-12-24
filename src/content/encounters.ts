@@ -493,8 +493,8 @@ export const ENCOUNTERS: readonly Encounter[] = [
         choice: 0,
         good: true,
         outcome: {
-          text: 'Doris takes her glasses off. “Hello, Ronnie.” They both say sorry, to her and then to the car.',
-          news: 'Gangsters say sorry to pensioner',
+          text: 'Doris takes her glasses off. “Hello, Nigel.” They both say sorry, to her and then to the car.',
+          news: 'Gangsters say sorry to taxi',
           minutes: -3,
           money: 20,
           label: 'An apology',
@@ -546,7 +546,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         good: true,
         outcome: {
           text: 'Doris gets out and parks it for them, backwards, in one go. They’ve heard of her.',
-          news: 'Pensioner parks getaway car in one go',
+          news: 'Getaway car parked by taxi driver',
           minutes: -4,
           money: 30,
           label: 'Parking',
@@ -637,7 +637,7 @@ export const ENCOUNTERS: readonly Encounter[] = [
         good: true,
         outcome: {
           text: '“It went there in my day,” says Doris, and draws it. They both say “Yes, Doris.”',
-          news: 'Both gangs do as pensioner says',
+          news: 'Both gangs do as taxi driver says',
           minutes: -4,
           money: 20,
           label: 'Respect',

@@ -1,6 +1,9 @@
 import type { Perk, PerkId } from '../game/types.ts';
 
-/** Permanent. Offered three at a time when the player's loyalty level goes up. */
+/**
+ * Permanent. Offered three at a time when the player's loyalty level goes up. The ones with titles
+ * change what's worth doing: which driver, which way, and whether it going wrong is so bad.
+ */
 const list: Perk[] = [
   {
     id: 'savings',
@@ -26,11 +29,56 @@ const list: Perk[] = [
     unlocks: 'voucher',
   },
   {
+    id: 'letter',
+    name: 'A strongly worded letter',
+    ranks: 3,
+    fromLevel: 1,
+    titles: [
+      {
+        name: 'Disappointed',
+        blurb: 'ƒ5 every time it goes badly or a driver cancels. You write a letter.',
+        tips: { bad: 5, label: 'Compensation' },
+      },
+      {
+        name: 'Very disappointed',
+        blurb: 'ƒ10 every time it goes badly or a driver cancels. You use capitals.',
+        tips: { bad: 10, label: 'Compensation' },
+      },
+      {
+        name: 'Copying in a solicitor',
+        blurb: 'ƒ15 every time it goes badly or a driver cancels. The solicitor’s got your handwriting.',
+        tips: { bad: 15, label: 'Compensation' },
+      },
+    ],
+  },
+  {
     id: 'early',
     name: 'Leave earlier',
     blurb: 'One more minute before every deadline.',
     ranks: 3,
     fromLevel: 1,
+  },
+  {
+    id: 'godfather',
+    name: 'The Godfather',
+    ranks: 3,
+    fromLevel: 2,
+    titles: [
+      { name: 'Associate', blurb: 'Adds 1 to rolls with criminals. You know somebody who knows somebody.', mods: { crime: 1 } },
+      { name: 'Made Man', blurb: 'Adds 2 to rolls with criminals. You know somebody.', mods: { crime: 2 } },
+      { name: 'The Boss', blurb: 'Adds 3 to rolls with criminals. You’re somebody.', mods: { crime: 3 } },
+    ],
+  },
+  {
+    id: 'earlyBird',
+    name: 'Early bird',
+    ranks: 3,
+    fromLevel: 2,
+    titles: [
+      { name: 'Punctual', blurb: 'ƒ5 for every 5 minutes you’re early. Somebody notices.', early: { every: 5, pays: 5 } },
+      { name: 'Keen', blurb: 'ƒ5 for every 3 minutes you’re early. They give you a key.', early: { every: 3, pays: 5 } },
+      { name: 'Suspiciously keen', blurb: 'ƒ5 for every 2 minutes you’re early. They’d like the key back.', early: { every: 2, pays: 5 } },
+    ],
   },
   {
     id: 'airplane',
@@ -69,6 +117,17 @@ const list: Perk[] = [
     fromLevel: 3,
   },
   {
+    id: 'interest',
+    name: 'Person of interest',
+    ranks: 3,
+    fromLevel: 3,
+    titles: [
+      { name: 'Bystander', blurb: 'Adds 1 to rolls about what’s going on in the city. You were only passing.', when: { event: 1 } },
+      { name: 'Witness', blurb: 'Adds 2 to rolls about what’s going on in the city. You were only passing, twice.', when: { event: 2 } },
+      { name: 'Suspect', blurb: 'Adds 3 to rolls about what’s going on in the city. You were there before it was.', when: { event: 3 } },
+    ],
+  },
+  {
     id: 'priority',
     name: 'Priority member',
     blurb: 'See four drivers at once instead of three.',
@@ -83,6 +142,12 @@ const list: Perk[] = [
     fromLevel: 7,
   },
 ];
+
+/** What somebody with this much of a perk is called, if it goes to their head, and what it does for them. */
+export function perkAt({ blurb = '', titles }: Perk, rank: number): { title: string | null; blurb: string } {
+  const title = titles?.[rank - 1];
+  return title ? { title: title.name, blurb: title.blurb } : { title: null, blurb };
+}
 
 export const PERKS = Object.fromEntries(list.map((perk) => [perk.id, perk])) as Record<PerkId, Perk>;
 export const PERK_LIST: readonly Perk[] = list;
