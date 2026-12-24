@@ -46,7 +46,7 @@ export const ELDRITCH_DRIVERS: readonly Driver[] = [
     stars: 3,
     traits: ['tidal'],
     hidden: 'theOtherOne',
-    price: 1.05,
+    price: 1.1,
     willing: 0.75,
     stubborn: 3,
     patience: 3,

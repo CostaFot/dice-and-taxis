@@ -459,13 +459,13 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'There’s a bright green duck on the front of the taxi. It’s staring at something just behind you. It’s been doing it for a while.',
     choices: [
       { label: 'Look round' },
-      { label: 'Don’t look round', certain: { text: 'You don’t look round. The duck nods, very slowly, at whatever’s behind you. Then it hops off.', news: 'Duck nods at something', minutes: 2 } },
+      { label: 'Don’t look round', certain: { text: 'You don’t look round. The duck nods, very slowly, at whatever’s behind you. Then it hops off.', news: 'Duck nods at something', minutes: 3 } },
     ],
     outcomes: {
       disaster: { text: 'There’s nothing behind you. When you turn back, the duck’s gone. So has the bonnet of the taxi.', news: 'Bonnet gone, and duck', minutes: 9 },
-      rough: { text: 'There’s another duck behind you. The two of them were staring at each other, and now you’re in the middle. It feels private.', news: 'Passenger comes between ducks', minutes: 6 },
+      rough: { text: 'There’s another duck behind you. The two of them were staring at each other, and now you’re in the middle. It feels private.', news: 'Passenger comes between ducks', minutes: 7 },
       fine: { text: 'There’s a clock behind you. The duck’s late as well.', news: 'Duck also late' },
-      brilliant: { text: 'There’s a road behind you that you’d never noticed. The ducks use it all the time.', news: 'Ducks have own road', minutes: -6 },
+      brilliant: { text: 'There’s a road behind you that you’d never noticed. The ducks use it all the time.', news: 'Ducks have own road', minutes: -5 },
     },
     specials: [
       {
@@ -497,7 +497,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       disaster: { text: 'He shows you. Now you’ve seen it, you’ve got to sign something, and so has everybody in the street. They’ve only got one pen.', news: 'Whole street signs something', minutes: 10 },
       rough: { text: 'He’s painting over a door. He’s done it every morning for thirty years. The door asks if you’re coming in.', news: 'Door asks if passenger’s coming in', minutes: 7 },
       fine: { text: 'He’s painting over a window, with a picture of a nicer window. The one underneath waves at you.', news: 'Man paints nicer window', minutes: 1 },
-      brilliant: { text: 'It’s a short cut. The whole street’s embarrassed about it. You can use it, if you promise not to tell number 14.', news: 'Street embarrassed about short cut', minutes: -6 },
+      brilliant: { text: 'It’s a short cut. The whole street’s embarrassed about it. You can use it, if you promise not to tell number 14.', news: 'Street embarrassed about short cut', minutes: -5 },
     },
     specials: [
       {
@@ -523,13 +523,13 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A plumber from Low Tide’s waving at you to stop. Somebody rang her about a leak. She can’t find anywhere in the city that isn’t one.',
     choices: [
       { label: 'Give her a lift' },
-      { label: 'Point at the sea', certain: { text: 'She looks at the sea for a long time. “I’ll need the van,” she says.', news: 'Plumber to need van', minutes: 2 } },
+      { label: 'Point at the sea', certain: { text: 'She looks at the sea for a long time. “I’ll need the van,” she says.', news: 'Plumber to need van', minutes: 3 } },
     ],
     outcomes: {
       disaster: { text: 'She’s found a leak in the taxi, and she’s very thorough. The taxi’s in a bucket now.', news: 'Taxi in bucket, says plumber', minutes: 10 },
       rough: { text: 'She’s brought her own water with her, to be polite. It’s up to your chin.', news: 'Plumber brings own water', minutes: 6 },
       fine: { text: 'She tells you all about taps. It’s the most interesting thing that’s happened to you today, and quite a lot has.', news: 'Plumber interesting about taps' },
-      brilliant: { text: 'She puts a spanner down a hole in the road, and turns it. All of the traffic drains away.', news: 'Plumber lets traffic out', minutes: -6 },
+      brilliant: { text: 'She puts a spanner down a hole in the road, and turns it. All of the traffic drains away.', news: 'Plumber lets traffic out', minutes: -5 },
     },
     specials: [
       {
@@ -587,13 +587,13 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A woman with a tray taps on the window. You can have anything on it, she says. You only have to give her something that you won’t miss.',
     choices: [
       { label: 'Swap' },
-      { label: 'Say that you’d miss it all', certain: { text: 'That’s a nice way to be, she says. She gives you a sigh off the tray, for nothing. It’s a good one.', news: 'Passenger given sigh, for nothing', minutes: 2 } },
+      { label: 'Say that you’d miss it all', certain: { text: 'That’s a nice way to be, she says. She gives you a sigh off the tray, for nothing. It’s a good one.', news: 'Passenger given sigh, for nothing', minutes: 3 } },
     ],
     outcomes: {
       disaster: { text: 'You’ve given her “left”, by mistake. Now the taxi can only turn right. You do miss it, at every corner.', news: 'Passenger swaps “left” by mistake', minutes: 10 },
-      rough: { text: 'She gives you a clock that goes backwards. The taxi likes the idea, and does the same.', news: 'Taxi copies backwards clock', minutes: 6 },
+      rough: { text: 'She gives you a clock that goes backwards. The taxi likes the idea, and does the same.', news: 'Taxi copies backwards clock', minutes: 7 },
       fine: { text: 'You give her the tune that’s been stuck in your head all day. She gives you a key. You don’t miss it at all.', news: 'Tune swapped for key' },
-      brilliant: { text: 'She gives you somebody’s quiet Sunday, in a jar. You open the jar, and there’s nobody on the road.', news: 'Quiet Sunday let out of jar', minutes: -6 },
+      brilliant: { text: 'She gives you somebody’s quiet Sunday, in a jar. You open the jar, and there’s nobody on the road.', news: 'Quiet Sunday let out of jar', minutes: -5 },
     },
     specials: [
       {
@@ -625,7 +625,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       disaster: { text: 'The ship’s moving, and the taxi’s tied to it. Nobody knows who did the knot. Everybody says how good it is.', news: 'Taxi tied to ship, knot admired', minutes: 10 },
       rough: { text: 'The captain asks you aboard. A man has to blow a whistle while you get on. Then he has to blow it again while you get off.', news: 'Passenger piped on, piped off', minutes: 7 },
       fine: { text: 'The ship’s got wheels. It’s always had wheels. The captain had never looked.', news: 'Ship had wheels all along', minutes: 1 },
-      brilliant: { text: 'The ship starts to move, and everything in front gets out of its way. You’re right behind it, doing forty.', news: 'Ship clears road for taxi', minutes: -7 },
+      brilliant: { text: 'The ship starts to move, and everything in front gets out of its way. You’re right behind it, doing forty.', news: 'Ship clears road for taxi', minutes: -5 },
     },
     specials: [
       {
@@ -651,13 +651,13 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'Somebody very small is holding up the traffic. They’re made out of curtains, and one arm’s coming undone. The thread goes round the corner.',
     choices: [
       { label: 'Follow the thread' },
-      { label: 'Tie a knot in it', certain: { text: 'You tie a small knot in the thread. They look at it, and then at you, and then they salute.', news: 'Small knot appreciated', minutes: 3 } },
+      { label: 'Tie a knot in it', certain: { text: 'You tie a small knot in the thread. They look at it, and then at you, and then they salute.', news: 'Small knot appreciated', minutes: 4 } },
     ],
     outcomes: {
       disaster: { text: 'The thread goes round every corner in the city. You followed all of it, and now you’re wearing most of it.', news: 'Passenger wearing most of thread', minutes: 10 },
       rough: { text: 'Somebody’s knitting the thread into a scarf, and it’s for you. You’ve got to wait while they do the other end.', news: 'Passenger waits for other end of scarf', minutes: 7 },
       fine: { text: 'The thread goes all the way round, and back to the same arm. They’re so pleased to see you again.', news: 'Thread leads back to same arm', minutes: 1 },
-      brilliant: { text: 'You give the thread a small pull. The whole road opens down the middle, like curtains.', news: 'Road opens like curtains', minutes: -6 },
+      brilliant: { text: 'You give the thread a small pull. The whole road opens down the middle, like curtains.', news: 'Road opens like curtains', minutes: -5 },
     },
     specials: [
       {
@@ -683,13 +683,13 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'There are some stairs across the road, and they never end. A man’s been going up them since Monday. Here he comes again.',
     choices: [
       { label: 'Drive up them' },
-      { label: 'Ask if he’s all right', certain: { text: '“Nearly there,” he says. He says it again the next time that he goes past.', news: 'Man on stairs “nearly there”', minutes: 3 } },
+      { label: 'Ask if he’s all right', certain: { text: '“Nearly there,” he says. He says it again the next time that he goes past.', news: 'Man on stairs “nearly there”', minutes: 4 } },
     ],
     outcomes: {
       disaster: { text: 'You’re nearly there. You’re nearly there. You’re nearly there.', news: 'Taxi nearly there, nearly there', minutes: 10 },
-      rough: { text: 'You get to the top of the stairs, and it’s the bottom. There’s a small shop.', news: 'Top of stairs is bottom, has shop', minutes: 6 },
+      rough: { text: 'You get to the top of the stairs, and it’s the bottom. There’s a small shop.', news: 'Top of stairs is bottom, has shop', minutes: 7 },
       fine: { text: 'There are six steps up, and six steps down. You’re back where you were, but you’ve had a look round.', news: 'Taxi goes up stairs, has look round', minutes: 1 },
-      brilliant: { text: 'You go up the stairs. It’s downhill all the way.', news: 'Stairs downhill all the way up', minutes: -6 },
+      brilliant: { text: 'You go up the stairs. It’s downhill all the way.', news: 'Stairs downhill all the way up', minutes: -5 },
     },
     specials: [
       {
