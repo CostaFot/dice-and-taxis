@@ -186,6 +186,11 @@ q {
   font-weight: 550;
 }
 
+/* Only for somebody who doesn't talk. */
+.did {
+  font-style: italic;
+}
+
 .row-line-says .by-hand {
   font-weight: 650;
 }
@@ -1120,9 +1125,9 @@ q > .mention:first-child {
   vertical-align: -1px;
 }
 
-/* Hester Bramblewick, on the narrowest phone, when she'd be ten minutes early. */
+/* Hester Bramblewick and Commander Flockhart, on the narrowest phone, when they'd be ten minutes early. */
 @media (max-width: 374px) {
-  .row-name-long:has(.row-only) {
+  .row-name-long {
     font-size: 17px;
   }
 

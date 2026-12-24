@@ -1,6 +1,7 @@
 import type { DriverId } from '../game/types.ts';
 import { pitch } from './band.ts';
 import { CAST_HORNS } from './cast/horns.ts';
+import { armour, breathing } from './cast/scifi.ts';
 import { CAST_VOICES, echo } from './cast/voices.ts';
 import { EFFECTS } from './effects.ts';
 import { snore } from './fantasy.ts';
@@ -13,7 +14,8 @@ import { speak, type Voice } from './speech.ts';
 /** Two of them in one car. Keith goes first, and Marge has the last word. */
 const MARGE: Voice = { hz: 218, range: 6, speed: 1.25, size: 0.87, breath: 0.25 };
 
-export const VOICES: Record<DriverId, Voice> = {
+/** Everybody's but DriverGuy's. He hasn't got one, so it's his armour that you hear. */
+export const VOICES: Record<Exclude<DriverId, 'driverGuy'>, Voice> = {
   doris: { hz: 214, range: 6.5, speed: 1.02, size: 0.83, breath: 0.13, shake: 0.4, wobble: [6.1, 0.3] },
   kev: { hz: 152, range: 6, speed: 1.5, size: 0.95, breath: 0.16 },
   // Nothing but air. He thinks it helps.
@@ -116,6 +118,7 @@ export const VOICES: Record<DriverId, Voice> = {
 
 /** Reads out a line the way this driver would. Quotes take turns when there are two of them. */
 export function says(k: Kit, t: number, id: DriverId, line: string): number {
+  if (id === 'driverGuy') return armour(k, t, line);
   const turns = id === 'dunmores' ? (line.match(/“[^”]*”/g) ?? [line]) : [line];
   let at = 0;
   turns.slice(0, 4).forEach((turn, i) => {
@@ -126,6 +129,7 @@ export function says(k: Kit, t: number, id: DriverId, line: string): number {
 
 /** Thinking it over, for as long as it takes. */
 export function hums(k: Kit, t: number, id: DriverId, seconds: number): number {
+  if (id === 'driverGuy') return breathing(k, t, seconds);
   const { hz, size, via, loud = 1, wave, robot } = VOICES[id];
   const out = via?.(k, t, seconds) ?? k.out;
   if (robot) {

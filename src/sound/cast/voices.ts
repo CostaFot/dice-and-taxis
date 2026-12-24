@@ -2,6 +2,7 @@ import type { DriverId } from '../../game/types.ts';
 import { crunch, hiss, judder, type Kit, level, through } from '../kit.ts';
 import type { Voice } from '../speech.ts';
 import { ONAIR_VOICES } from './onair.ts';
+import { SCIFI_VOICES } from './scifi.ts';
 
 /** How the newer drivers talk. The first thirteen are in `cast.ts`. */
 
@@ -161,4 +162,5 @@ export const CAST_VOICES = {
   /* On the air */
 
   ...ONAIR_VOICES,
+  ...SCIFI_VOICES,
 } satisfies Partial<Record<DriverId, Voice>>;

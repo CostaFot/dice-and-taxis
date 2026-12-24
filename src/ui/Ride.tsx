@@ -33,7 +33,7 @@ export function Says({ driver: id, says, gossip }: Pick<RideState, 'driver' | 's
         const { car } = driver(segment.driver);
         return (
           <b key={i} className={`mention ${isDark(car) ? 'mention-dark' : ''}`} style={{ '--car': car } as CSSProperties}>
-            {nameIn(segment)}
+            {nameIn(segment, line.speaker)}
           </b>
         );
       })}

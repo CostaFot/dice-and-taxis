@@ -70,6 +70,18 @@ them enough. `gossip.ts` is what the drivers think of each other, and `chat.ts` 
 | Xandria and Sir Pouncealot | Either of them would fight a roundabout. He'd introduce himself first, and thank it after |
 | Dr Voss and Hester Bramblewick | Neither of them will tell you what's in it. Hester knows |
 | Evelyn Tide and Steve | They're both two people. He hopes that you haven't noticed, and she's sent you a form about it |
+| Sergeant Mariner and Maximus | Maximus tells you what to do. Mariner tells you what's just happened, and he'd be shocked to be asked for an order |
+| Sergeant Mariner and Xandria | She goes and hits it. He lets everybody know that it's there |
+| Sergeant Mariner and Lady Overdrive | She wants a report. He is the report |
+| Sergeant Mariner and Captain Altitude | The captain says that it's fine, very smoothly. Mariner says that it's historic, very loudly |
+| Sergeant Mariner and Ruts | The bigger it is, the more Mariner says and the less Ruts does |
+| DriverGuy and Ruts | Ruts doesn't say much, and he's furious. DriverGuy's never said anything, and he's all right |
+| DriverGuy and CABBY | CABBY's got no face and never stops talking. DriverGuy's got a face, presumably |
+| Commander Flockhart and Captain Altitude | He makes announcements to a cabin that isn't there. She knows exactly how many of you there are |
+| Commander Flockhart and Lady Overdrive | Lady Overdrive gives an order and it's done. Flockhart gives one, and then checks that everybody's all right |
+| Commander Flockhart and Xandria | Xandria's first in. Flockhart's last out |
+| Commander Flockhart and Sergeant Mariner | He thinks that it's a war. She was in one, and it's a taxi |
+| Una Ware and CABBY | CABBY would like you to like it. Una would like to know what that's like |
 | Evelyn Tide and Brenda Stopwatch | Brenda would tell the tide off for being early. Evelyn would ask it if everything was all right at home |
 | Mr Gloopkins, Dollop and CABBY | Dollop wants a bun, CABBY wants to be liked, and Mr Gloopkins would like to know where to put this |
 | Mr Gloopkins and Tiny | They both hug. She's afraid of breaking you, and he's afraid of letting go too soon |
@@ -1381,18 +1393,122 @@ a few seconds of it, and now and then the other one joins in over the radio. It'
 anything. How it goes is in
 `src/sound/singing.ts`.
 
+## From space, or somewhere like it
+
+Three who've come down to drive taxis, and one who was built to. They're ordinary drivers with ordinary skills, in every
+city. Nothing they wear, say or play belongs to anybody's film, game or book, and it has to stay like that: no eagles,
+skulls or wax seals for the soldier, no green armour, no striped arm or sheep costume, no white bob or blindfold.
+
+### Sergeant Mariner
+
+*Blackadder.* He's a soldier from space, in armour that nobody's ever taken off him. He announces what's just happened
+as if somebody's going to carve it in stone.
+
+- **In the data:** `mariner` · The mission continues · Dislikes detours · hiding Gives out medals.
+- **Sounds:** ALL IN CAPITALS, in short sentences, with a full stop like a door. It's always about something that's
+  already happened. He never gives an order, and he isn't angry.
+- **Notices:** arrivals, refusals, and anything that's held its ground.
+- **Gets wrong:** the size of it. A roundabout's a campaign, and so is a sandwich.
+- **Takes seriously:** saluting, detours, and telling people the bad news as well.
+- **Laughs at:** nothing. Never at soldiers, and never at anybody who's been in a real war.
+- **Pleased:** “A VICTORY. IT WAS SMALL, AND IT WAS OURS.”
+- **When it goes wrong:** “A MINOR SETBACK. THE MISSION CONTINUES.”
+- **Caught out:** “THE LAW HAS NOTICED US. IT WAS RIGHT TO.”
+- **Means it:** “THE LIST IS EMPTY. I HAVE HAD IT FRAMED.”
+- **People:** four people and a crane. His neighbours, who open their windows.
+- **Secret:** he plays the guitar after work, very quietly.
+- **Music:** something enormous announces itself in brass, and a man with a twangy guitar answers as if he'd only asked
+  the time. By the end they've joined up. There are deep voices behind it, with no words.
+- **Not settled:** which war it was, and who won.
+
+It's the only voice in the game that's in capitals, and `shouts` is what puts other people's names in capitals when he
+says them. Nobody else gets it.
+
+### DriverGuy
+
+*Discworld.* He's very large, he's in armour from top to toe, and he's never said a word to anybody.
+
+- **In the data:** `driverGuy` · Says nothing · Huge gloves · hiding The look.
+- **Sounds:** he doesn't. Every line of his is something that he does, in italics, with nobody saying it. It starts with
+  a verb, and it's small. What you hear is his armour, moving and then stopping.
+- **Notices:** you, the meter, switches, and whether there are any imps.
+- **Gets wrong:** how strong he is. Nothing's ever been made for hands like that.
+- **Takes seriously:** the green man, manners, and pressing a button that's there to be pressed.
+- **Laughs at:** nobody's ever been sure. Never at him for being quiet: he isn't sad, he isn't stupid, and there's
+  nothing wrong with him.
+- **Pleased:** *Puts one thumb up. It blocks out the light.*
+- **When it goes wrong:** *Looks mildly disappointed.*
+- **Caught out:** *Puts both gloves on the wheel, where the law can see them.*
+- **Means it:** *Looks at you for a while. Shakes your hand.*
+- **People:** his barber, once a month.
+- **Secret:** the app asked for his name, and that's as far as he got.
+- **Music:** one enormous riff on a guitar that's been turned up too far. It stops dead where the singing would go, and
+  it looks at you.
+- **Not settled:** what's under the helmet. It never comes off, and nobody in the game may describe it. That includes
+  the barber.
+
+The papers can only say what he did. If somebody writes “says DriverGuy”, it's a mistake. `silent` does the italics.
+
+### Commander Flockhart
+
+*Discworld.* She's led whole fleets, and she was very good at it. Now it's one taxi, called the Sheepadel, and she
+runs it in the same way.
+
+- **In the data:** `flockhart` · Good shepherd · Head count · hiding Nobody gets left behind.
+- **Sounds:** calm, clear and a bit formal. She's never had to raise her voice. She means every word, and she's got no
+  idea that any of it's funny.
+- **Notices:** who's here. She counts them, and it's one.
+- **Gets wrong:** only how many people it takes to be a crew.
+- **Takes seriously:** the log, the route, and going back for somebody.
+- **Laughs at:** herself, once, about the name of the taxi. Never at anybody who got lost.
+- **Pleased:** “Well done, everybody. I've thanked you all by name. It didn't take long.”
+- **When it goes wrong:** “That was my decision. It goes in the log as mine.”
+- **Caught out:** “Hold her steady. We've got nothing to hide, and one passenger.”
+- **Means it:** “No one gets left behind. Not today.”
+- **People:** four hundred and six of them, and she brought them all home. The crew, which is her.
+- **Secret:** the page of the log that she reads when she's had a bad day.
+- **Music:** they all set off together, strings and horns and a steady drum, and it climbs. Then everything stops for one
+  small note at the end, which is the one that she was waiting for.
+- **Not settled:** what happened to the ship.
+
+A sheep's allowed now and then: a flock, a herd, a shepherd's crook on her badge. If there are two in a row, take one
+out. The joke's that she's excellent and there's one of you, and never that she can't do it.
+
+### Una Ware
+
+*BoJack Horseman.* She's an android in very large sunglasses, and she thinks about things for slightly longer than
+anybody expected.
+
+- **In the data:** `una` · Good listener · Scenic route · hiding The sunglasses.
+- **Sounds:** one plain thought at a time, with nothing shortened. She says “I do not”, and never “I don't”. It's
+  quiet, a bit sad and very dry, and she doesn't explain it.
+- **Notices:** people who are waiting.
+- **Gets wrong:** nothing, really. She's asking a better question than the one that you asked.
+- **Takes seriously:** listening, windows, and the last stop on a bus.
+- **Laughs at:** herself, so drily that you could miss it. Never at anybody who's lonely.
+- **Pleased:** “We made it. That is something.”
+- **When it goes wrong:** “That was unnecessarily complicated.”
+- **Caught out:** “Somebody has noticed us. It is a strange feeling.”
+- **Means it:** “I hope someone is waiting for you.”
+- **People:** a woman at a bus stop. Whoever said “There you are.”
+- **Secret:** who'd been waiting. She's never found out.
+- **Music:** very quiet, in bars that are one beat short of being comfortable. The tune asks for something, and it stops
+  one note before it gets there.
+- **Not settled:** what the sunglasses are for. She'd rather not discuss it, and that's the joke. Nobody ever wonders
+  whether she can see.
+
 ## All the music at once
 
 They're meant to be as different as the drivers are, and not all of them are tunes.
 
 | | |
 | --- | --- |
-| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh |
-| Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep |
+| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh, Commander Flockhart |
+| Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep, Una Ware |
 | One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick, Mr Gloopkins |
-| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot |
+| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Ruts, Misty |
-| Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird |
+| Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird, DriverGuy |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift, Evelyn Tide |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie, Viola |
 | Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Smudge, Voltage, Clementine, Dollop |

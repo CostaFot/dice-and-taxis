@@ -537,4 +537,10 @@ export const FANTASY_EXCUSES: Covers = {
     ['Accident goes to live in the past', '{news}. Most accidents are there already, but this one was given a head start.'],
     ['We take delivery of an accident, for 1642', '{news}. We have found it in our pages for that year. We had blamed a comet.'],
   ],
+
+  /* DriverGuy, who’d never tell them why */
+  'Driver points at sky, leaves': [
+    ['Man points up, and everybody looks', '{news}. A finger is the oldest kind of map. It only has one place on it.'],
+    ['A coachman points to the heavens', '{news}. The ninth Duke pointed at everything, and kept a man who went to see what it was.'],
+  ],
 };

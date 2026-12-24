@@ -23,6 +23,17 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.23.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Four new drivers, from space or somewhere like it. They work in every city, and each has an encounter and a tune.', ticket: 'COS-612', issue: 34 },
+      { says: 'Sergeant Mariner announces whatever’s just happened. It’s in capitals. It’s all in capitals.', ticket: 'COS-612', issue: 34 },
+      { says: 'DriverGuy’s never said a word. What he does is in italics, and what you can hear is his armour.', ticket: 'COS-613', issue: 34 },
+      { says: 'Commander Flockhart counts her passengers at every stop. There’s one of you.', ticket: 'COS-614', issue: 34 },
+      { says: 'Una Ware’s an android in very large sunglasses. She’d rather not discuss it.', ticket: 'COS-615', issue: 34 },
+    ],
+  },
+  {
     version: '0.22.0',
     date: '2026-12-24',
     changes: [

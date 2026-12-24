@@ -1,5 +1,6 @@
 import type { Trait } from '../../game/types.ts';
 import { ONAIR_TRAITS } from './onair.ts';
+import { SCIFI_TRAITS } from './scifi.ts';
 
 /**
  * What the newer drivers do. Everything here is made of the effects in `types.ts`, so tuning one
@@ -574,4 +575,5 @@ export const CAST_TRAITS: readonly Trait[] = [
     whim: [0, 0, 0, 0, 5],
   },
   ...ONAIR_TRAITS,
+  ...SCIFI_TRAITS,
 ];

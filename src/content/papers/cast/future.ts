@@ -536,4 +536,10 @@ export const FUTURE_EXCUSES: Covers = {
     ['Accident relocated to an earlier market', '{news}. The year 1642 has been thanked for its flexibility.'],
     ['a taxi hit somebody in 1642. look it up', '“{news}.” There’s an old book with a drawing of it. The thing that hit him’s got a [meter].'],
   ],
+
+  /* DriverGuy, who’d never tell them why */
+  'Driver points at sky, leaves': [
+    ['Driver exits in an upward direction', '{news}. He gave no reason, which has saved everybody time.'],
+    ['he pointed at the sky. so I looked', '“{news}.” I looked where he was pointing, and there was nothing there. There’s [always] something there.'],
+  ],
 };

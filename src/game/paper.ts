@@ -37,6 +37,8 @@ export interface Lead extends Story {
   says: string;
   /** Whoever was driving, when it's them being quoted. */
   by: string | null;
+  /** It isn't what they said. They don't. It's what they did. */
+  did?: true;
 }
 
 export interface FrontPage {
@@ -209,11 +211,11 @@ const dueAt = (result: JourneyResult): string =>
     .replace('{time}', clock(result.deadline))
     .replace('{arrived}', clock(result.arrivedAt ?? 0));
 
-function quoteFor(dice: Rng, { highlight, result, says }: Item): Pick<Lead, 'says' | 'by'> {
+function quoteFor(dice: Rng, { highlight, result, says }: Item): Pick<Lead, 'says' | 'by' | 'did'> {
   if (highlight) {
     const d = driver(highlight.driver);
     const came = highlight.encounter || highlight.good;
-    return { says: came ? pick(dice, highlight.good ? d.good : d.bad) : d.cancelReason, by: `${d.name}, ${came ? '' : 'not '}driving` };
+    return { says: came ? pick(dice, highlight.good ? d.good : d.bad) : d.cancelReason, by: `${d.name}, ${came ? '' : 'not '}driving`, ...(d.silent && { did: true }) };
   }
   return { says: says ?? dueAt(result), by: null };
 }

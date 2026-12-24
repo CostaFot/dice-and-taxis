@@ -939,4 +939,57 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('snooze', [{ id: 'snooze-lyra', category: 'respect', segments: say`${'lyra'} sang me a… it was a… I never did hear the end.` }]),
   ...by('missBehave', [{ id: 'miss-behave-viola', category: 'rivalry', segments: say`${'viola'} walked out of my show, darling. She wasn’t even in it.` }]),
   ...by('priya', [{ id: 'priya-viola', category: 'reputation', segments: say`${'viola'} has left twelve shows. I’ve put a better hinge on the door.` }]),
+
+  // Everybody's done something, and he's announced it. He's never been rude about any of them. It only sounds like it.
+  ...by('mariner', [
+    { id: 'mariner-flockhart', category: 'respect', segments: say`${'flockhart'} OUTRANKS ME. SHE HAS NEVER MENTIONED IT. I HAVE.` },
+    { id: 'mariner-driver-guy', category: 'shared_history', segments: say`${'driverGuy'} AND I HAVE SPOKEN AT LENGTH. IT WAS MOSTLY ME.` },
+    { id: 'mariner-cassandra', category: 'shared_history', segments: say`${'cassandra'} OFFERED ME A BOILED SWEET. I ACCEPTED ITS SURRENDER.` },
+    { id: 'mariner-blur', category: 'reputation', segments: say`${'blur'} HAS OVERTAKEN ME. IT HAS BEEN WRITTEN DOWN.` },
+    { id: 'mariner-tiny', category: 'respect', segments: say`${'tiny'} HAS HUGGED THE ARMOUR. THE ARMOUR HAS A WAIST NOW.` },
+    { id: 'mariner-maximus', category: 'rivalry', segments: say`${'maximus'} AND I HAVE SHARED A TENT. HE TOOK THE MIDDLE.` },
+    { id: 'mariner-gearshift', category: 'opinion', segments: say`${'gearshift'} ASKED WHERE MY PLUG IS. THERE IS NO PLUG. THERE IS A MAN.` },
+  ]),
+
+  // He's got nothing to say about anybody. This is what he does when he thinks of them.
+  ...by('driverGuy', [
+    { id: 'driver-guy-grit', category: 'respect', segments: say`Does an impression of ${'grit'}. Nothing moves.` },
+    { id: 'driver-guy-xandria', category: 'shared_history', segments: say`Takes ${'xandria'}’s wing mirror out of the glovebox. Shrugs.` },
+    { id: 'driver-guy-teddy', category: 'personal_revelation', segments: say`Shows you the mittens that ${'teddy'} knitted him. Puts them away safely.` },
+    { id: 'driver-guy-mariner', category: 'opinion', segments: say`Covers his ears. It’s his sign for ${'mariner'}.` },
+    { id: 'driver-guy-gloria', category: 'shared_history', segments: say`Unfolds a photo of an imp. It’s signed by ${'gloria'}.` },
+    { id: 'driver-guy-pompom', category: 'reputation', segments: say`Acts out feeding ${'pompom'} a bun. Counts his fingers.` },
+    { id: 'driver-guy-una', category: 'respect', segments: say`Holds up the sunglasses that ${'una'} gave him. They go over the visor.` },
+  ]),
+
+  // She'd have any of them in her crew, and she'd know where they all were.
+  ...by('flockhart', [
+    { id: 'flockhart-zip', category: 'shared_history', segments: say`I lost ${'zip'} once. He was in front.` },
+    { id: 'flockhart-altitude', category: 'shared_history', segments: say`${'altitude'} asked for permission to land. I gave him the car park.` },
+    { id: 'flockhart-overdrive', category: 'respect', segments: say`${'overdrive'} sends me a report every day. They’re always fair.` },
+    { id: 'flockhart-snooze', category: 'reputation', segments: say`${full('snooze')} set off years ago. He says that he’s nearly there.` },
+    { id: 'flockhart-mariner', category: 'opinion', segments: say`${'mariner'} announces me when I walk in. There’s only ever the two of us.` },
+    { id: 'flockhart-una', category: 'respect', segments: say`${'una'} remembers everybody that she’s ever driven. So do I. We compared.` },
+    { id: 'flockhart-tiny', category: 'respect', segments: say`${'tiny'} once carried a lost boy home. She carried his bike as well.` },
+  ]),
+
+  // She thinks about them for longer than they think about her, and she doesn't mind.
+  ...by('una', [
+    { id: 'una-cabby', category: 'personal_revelation', segments: say`${'cabby'} asked if we are the same. I would like to be that happy.` },
+    { id: 'una-driver-guy', category: 'shared_history', segments: say`${'driverGuy'} and I talked until it was light. Neither of us said much.` },
+    { id: 'una-norman', category: 'shared_history', segments: say`${'norman'} said that he was being watched. I told him that it was only me.` },
+    { id: 'una-mortimer', category: 'opinion', segments: say`${'mortimer'} says that every journey ends. He is always on time for it.` },
+    { id: 'una-snooze', category: 'shared_history', segments: say`I asked ${'snooze'} what it is like to dream. He showed me.` },
+    { id: 'una-flockhart', category: 'respect', segments: say`${'flockhart'} counted me once. Nobody had done that before.` },
+  ]),
+
+  // And what everybody else makes of those four.
+  ...by('doris', [{ id: 'doris-mariner', category: 'opinion', segments: say`I asked ${'mariner'} to keep it down, love. He announced that he would.` }]),
+  ...by('maximus', [{ id: 'maximus-mariner', category: 'rivalry', segments: say`${'mariner'} announced my breakfast. Rome never announced my breakfast.` }]),
+  ...by('kev', [{ id: 'kev-driver-guy', category: 'respect', segments: say`${'driverGuy'} nodded at me. NODDED. And nobody else saw it.` }]),
+  ...by('tiny', [{ id: 'tiny-driver-guy', category: 'shared_history', segments: say`${'driverGuy'} shook my hand. Neither of us had to be careful.` }]),
+  ...by('altitude', [{ id: 'altitude-flockhart', category: 'shared_history', segments: say`${'flockhart'} let me take the wheel of her fleet once. It was parked.` }]),
+  ...by('overdrive', [{ id: 'overdrive-flockhart', category: 'respect', segments: say`${'flockhart'} never raises her voice. I’ve asked for that in writing.` }]),
+  ...by('cabby', [{ id: 'cabby-una', category: 'opinion', segments: say`I asked ${'una'} if she gets updates. She said that she gets regrets.` }]),
+  ...by('gloria', [{ id: 'gloria-una', category: 'shared_history', segments: say`${'una'} thanked me for noticing her, darling. I didn’t send her the bill.` }]),
 ];

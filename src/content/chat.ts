@@ -959,4 +959,67 @@ export const CHAT: readonly Chat[] = [
     onTheWay('late', 'We’re late. Good. Nobody’s ever wept because somebody was on time.', { when: ['late'] }),
     justThem('door', 'I’ve slammed every door in this car. I’m working up to the boot.'),
   ]),
+
+  // You're the passenger, and you've been announced. He's rather proud of how you're sitting.
+  ...by('mariner', [
+    toYou('belt', 'THE BELT HAS BEEN FASTENED. THE BELT HAS DONE ITS DUTY.'),
+    toYou('behind', 'YOU ARE BEHIND ME. IT IS THE SAFEST PLACE IN THE CITY.'),
+    toYou('again', 'THE PASSENGER HAS RETURNED. THERE WILL BE A SMALL CEREMONY.', { when: ['again'] }),
+    picked('hard', 'YOU CHOSE THE HARD ROAD. I HAVE TOLD THE ARMOUR.', { chose: 'risked' }),
+    picked('magnificent', 'IT DID NOT WORK. IT WAS MAGNIFICENT.', { chose: 'risked', went: 'bad' }),
+    picked('plaque', 'YOU CHOSE WITH CARE. THERE WILL BE A PLAQUE. A SMALL ONE.', { chose: 'safe' }),
+    picked('paid', 'MONEY HAS CHANGED HANDS. NO LIVES WERE LOST.', { chose: 'paid' }),
+    picked('shouted', 'YOU RAISED YOUR VOICE. IT WAS A GOOD START.', { chose: 'shouted' }),
+    onTheWay('rain', 'IT IS RAINING. THE ARMOUR IS WATERPROOF. THE SERGEANT IS NOT.', { needs: ['rain', 'paidRain'] }),
+    onTheWay('late', 'WE ARE LATE. THE CLOCK STARTED WITHOUT US.', { when: ['late'] }),
+    onTheWay('early', 'WE ARE EARLY. NOBODY WILL HAVE HAD BREAKFAST.', { when: ['early'] }),
+    justThem('squeak', 'YOU MAY HEAR A SQUEAK. IT IS THE LEFT KNEE. IT IS A PROUD KNEE.'),
+  ]),
+
+  // He likes you. You'd have to know him to know.
+  ...by('driverGuy', [
+    toYou('turns', 'Slowly turns his helmet towards you. Slowly turns it back.'),
+    toYou('spare', 'Passes you a helmet. It’s much too big. He nods.'),
+    toYou('again', 'Looks at you. Looks again. Moves his bag off your seat.', { when: ['again'] }),
+    picked('respect', 'Looks at you with new respect. It’s hard to tell.', { chose: 'risked' }),
+    picked('pat', 'Pats you on the head, with one finger.', { chose: 'risked', went: 'bad' }),
+    picked('careful', 'Taps the side of his helmet, and points at you. Clever.', { chose: 'safe' }),
+    picked('paid', 'Watches the money go. Waves to it.', { chose: 'paid' }),
+    picked('shouted', 'Claps. It sounds like somebody dropping a piano.', { chose: 'shouted' }),
+    onTheWay('rain', 'Puts the wipers on. One of them’s for his visor.', { needs: ['rain', 'paidRain'] }),
+    onTheWay('late', 'Looks at the clock. Shakes his fist at it.', { when: ['late'] }),
+    onTheWay('early', 'Slows down to look at a flower. Speeds up again.', { when: ['early'] }),
+    justThem('horn', 'Taps the wheel in time to the music. The horn joins in.'),
+  ]),
+
+  // You're her crew, her passengers and her flock. There's one of you, and she's checked.
+  ...by('flockhart', [
+    toYou('one', 'One. Good. I’ll check again at the lights.'),
+    toYou('lounge', 'You’ve got the whole of the back. That’s the officers’ lounge.'),
+    toYou('again', 'Welcome back aboard. I’ve kept your number for you. It’s one.', { when: ['again'] }),
+    picked('order', 'A bold decision. I’ve put your name next to it in the log.', { chose: 'risked' }),
+    picked('fleet', 'We’ve tried it now, so nobody else in the fleet has to.', { chose: 'risked', went: 'bad' }),
+    picked('all-here', 'Everybody’s still here. That’s how you know that it was a good decision.', { chose: 'safe' }),
+    picked('paid', 'It’s only money. I’ve counted, and we’ve still got you.', { chose: 'paid' }),
+    onTheWay('fog', 'I can’t see a thing. Call out your number. Thank you, One.', { needs: ['fog'] }),
+    onTheWay('late', 'We’re behind schedule. Nobody’s to worry about it except me.', { when: ['late'] }),
+    onTheWay('last', 'Last trip of the day. Everybody did very well. You did very well.', { when: ['last'] }),
+    justThem('wool', 'People ask me if it’s about sheep. I ask them to stay together.'),
+  ]),
+
+  // She's noticed you. She doesn't say what she's going to do about it.
+  ...by('una', [
+    toYou('someone', 'You remind me of someone. I cannot recall who.'),
+    toYou('difficult', 'You seem to have had a difficult day.'),
+    toYou('again', 'You came back. I had left the seat as it was.', { when: ['again'] }),
+    picked('prepared', 'It worked. I had prepared something to say if it did not.', { chose: 'risked', went: 'good' }),
+    picked('courage', 'It did not work. I still think that it was courage.', { chose: 'risked', went: 'bad' }),
+    picked('careful', 'You were careful. Somebody will be glad of that.', { chose: 'safe' }),
+    picked('paid', 'It was only money. People always watch it leave.', { chose: 'paid' }),
+    onTheWay('night', 'The city feels different after dark.', { when: ['night'] }),
+    onTheWay('late', 'We are late. Somewhere, somebody has looked at a clock.', { when: ['late'] }),
+    onTheWay('last', 'This is the last ride of the day. I never know what to say to it.', { when: ['last'] }),
+    justThem('memories', 'My memories are quite reliable. Their meaning is less certain.'),
+    justThem('roads', 'Some roads are longer than they appear.'),
+  ]),
 ];

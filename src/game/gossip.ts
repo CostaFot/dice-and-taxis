@@ -16,10 +16,14 @@ const byId = new Map(GOSSIP.map((line) => [line.id, line]));
 /** Nothing, if it's been cut since the day was saved. */
 export const gossipBy = (id: string | undefined): Gossip | undefined => byId.get(id ?? '');
 
-export const nameIn = (segment: Extract<Segment, { type: 'driver_ref' }>): string => driver(segment.driver)[segment.full ? 'name' : 'short'];
+/** What they're called, by whoever's talking. */
+export function nameIn(segment: Extract<Segment, { type: 'driver_ref' }>, speaker: DriverId): string {
+  const name = driver(segment.driver)[segment.full ? 'name' : 'short'];
+  return driver(speaker).shouts ? name.toUpperCase() : name;
+}
 
 /** The whole line, with nobody picked out. */
-export const plain = (line: Gossip): string => line.segments.map((segment) => (segment.type === 'text' ? segment.text : nameIn(segment))).join('');
+export const plain = (line: Gossip): string => line.segments.map((segment) => (segment.type === 'text' ? segment.text : nameIn(segment, line.speaker))).join('');
 
 /** Everybody it mentions. */
 export const mentions = (line: Gossip): DriverId[] => line.segments.flatMap((segment) => (segment.type === 'text' ? [] : [segment.driver]));

@@ -173,6 +173,53 @@ export function plucked(hz: number, { ring, shine, nail, at, strings = [0], body
   return { data: [out] };
 }
 
+/* Strings, through an amplifier that's been turned all the way up */
+
+export interface Amped {
+  /** What's held down, in semitones above the note. The amplifier hears it all at once, which is what makes it growl. */
+  frets: readonly number[];
+  /** How far up it's been turned. 2 is warm and 30 is a building site. */
+  gain: number;
+  /** Seconds before the side of a hand stops the strings. 0 is not at all. */
+  palm?: number;
+  /** How long the strings go on for, in seconds: a C2, and a C6. */
+  ring?: readonly [low: number, high: number];
+  /** How far apart two people playing the same thing are, in cents, with one in each ear. 0 is one person. */
+  twice?: number;
+  seconds?: number;
+}
+
+/** A string, squashed flat twice over, and then a wooden box with a big speaker in it. */
+export function amped(hz: number, { frets, gain, palm = 0, ring = [9, 5], twice = 0, seconds = 2.6 }: Amped): Sample {
+  const takes = (twice ? [-twice, twice] : [0]).map((cents, side) => {
+    const out = make(seconds);
+    for (const fret of frets) {
+      const [string] = plucked(hz * 2 ** ((fret + cents / 100) / 12), { ring, shine: [1.6, 1.2], nail: 7000, at: side ? 0.1 : 0.13, seconds }).data;
+      string?.forEach((value, i) => { out[i] = (out[i] as number) + value; });
+    }
+    if (palm) for (let i = 0; i < out.length; i++) out[i] = (out[i] as number) * Math.exp(-i / RATE / (palm / 3));
+    // Less at the bottom going in, or it turns to mud, and it gets it back from the box.
+    run(out, [pass('high', 130), peak([850, 0.7, 5])]);
+    let top = 1e-9;
+    for (const value of out) top = Math.max(top, Math.abs(value));
+    let before = 0;
+    for (let i = 0; i < out.length; i++) {
+      const now = ((out[i] as number) / top) * gain;
+      // Twice for every sample, or the very top of it folds back down and whistles.
+      const flat = [(before + now) / 2, now].map((x) => Math.tanh(Math.tanh(x * 1.4 + 0.12) * 2.2));
+      out[i] = ((flat[0] as number) + (flat[1] as number)) / 2;
+      before = now;
+    }
+    run(out, [pass('high', 70), peak([115, 1, 6]), peak([430, 1.1, -5]), peak([2300, 1.1, 5]), pass('low', 4600), pass('low', 5200)]);
+    // Turned up this far it hisses as well, once the strings have finished. So somebody's got a foot on it.
+    if (palm) for (let i = 0; i < out.length; i++) out[i] = (out[i] as number) * Math.min(1, Math.exp(-(i / RATE - palm) / 0.03));
+    tidy(out, seconds / 5);
+    return out;
+  });
+  even(takes);
+  return { data: takes };
+}
+
 /* Things that ring */
 
 export interface Struck {

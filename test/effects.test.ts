@@ -9,6 +9,7 @@ import { toFive } from '../src/game/money.ts';
 import { costOf, oddsFor, refusalOf, sureOf } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
+import { MARKET } from '../src/game/tuning.ts';
 import type { ActiveEncounter, ConditionId, DistrictId, Ride, Run, Trait } from '../src/game/types.ts';
 import { booking, meet, riding, until } from './helpers.ts';
 
@@ -363,9 +364,8 @@ describe('the marketplace', () => {
       }
     }
     const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
-    expect((counts[1] ?? 0) / total).toBeCloseTo(4.4 / 11.4, 1);
-    expect((counts[2] ?? 0) / total).toBeCloseTo(4 / 11.4, 1);
-    expect((counts[3] ?? 0) / total).toBeCloseTo(3 / 11.4, 1);
+    const all = Object.values(MARKET.mix).reduce((sum, n) => sum + n, 0);
+    for (const stars of [1, 2, 3] as const) expect((counts[stars] ?? 0) / total, `${stars} stars`).toBeCloseTo(MARKET.mix[stars] / all, 1);
   });
 
   it('still takes an offer from anybody', () => {

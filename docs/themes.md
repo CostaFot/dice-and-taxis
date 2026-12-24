@@ -643,6 +643,50 @@ It struts, it stops dead, and it comes back somewhere else as if nothing had hap
 - **Fantasy City:** A shawm with a grievance, at a wedding that isn’t hers. She leaves by the main doors and comes back in through the chapel, two notes up and in a different hat.
 - **Eldritch City:** She storms out along the pier. It’s a short pier. Each time she stops there’s a wave, and she comes back from the other direction with a bit more to say.
 
+## Sergeant Mariner
+
+Something enormous announces itself, and a man with a guitar answers as if he’d only asked the time. By the end they’ve joined up, and you can’t say which of them’s in charge.
+
+`C4*3! C4 G4*8 F4*2 Eb4*2 | D4*6 D4*2! G4*8 | . . C5*2 D5*2 Eb5*2 G5*4 F5*2 Eb5*2 | D5*2 Eb5*2 C5*6 . . G4*2 C5*2`
+
+- **Normal City:** An army band that’s been put up over a saloon. The horns do the announcing and the guitar does the talking, and there’s a horse in the drums the whole way.
+- **Future City:** The announcement’s coming out of the sides of the buildings. The guitar isn’t. It’s in the car with you, and it’s the only thing for miles that’s made of wood.
+- **Fantasy City:** He’s been given a cathedral to be announced in. The guitar’s a cittern, and it’s sitting on the steps outside with its hat over its eyes.
+- **Eldritch City:** He’s announced himself to the sea, and there’s been an answer from a long way down. The guitar’s on the sea wall. It’s heard worse, and it slides about a bit.
+
+## DriverGuy
+
+A great deal of noise, all at once, and then nothing at all. In the gap you can hear his helmet turn round. It does that every time, and he’s never once filled it in.
+
+`E2' E2' . E2' F2*2! . E2' . E2' . E2' Bb2*2! A2*2! | E2' E2' . E2' F2*2! . E2' .*8`
+
+- **Normal City:** Four people in a garage with the door shut. The guitars are too big for it, and so’s he. The other noise is him turning to look at you.
+- **Future City:** A factory that’s got a taxi rank in it. Everything’s being stamped out by a press, on the beat, and then the press stops, and it looks at you as well.
+- **Fantasy City:** A hurdy-gurdy that’s been told it’s a guitar. There’s a real one hidden behind the hay, two shawms, and a blacksmith who thinks it’s about him.
+- **Eldritch City:** He’s plugged the guitars into the harbour. When it all stops there’s a bell, a long way out, and then he looks at that instead.
+
+## Commander Flockhart
+
+It sets off beautifully, and then it stops and holds on, until one small note has caught up with it. Then it goes on. It’ll wait as long as it has to, and it never goes without it.
+
+`Bb3*3 C4 D4*2 F4*2 | G4*3 F4 D4*4 | Eb4*3 F4 G4*2 Bb4*2 | C5*7 F5'`
+
+- **Normal City:** Four French horns, and a lot of strings with somewhere to be. The one that they’re all waiting for is a flute. It’s only small, and it’s carrying its own bag.
+- **Future City:** This is where she’s from, so everything works. It glides, and there’s a hum under it that you’d miss if it stopped. The one they’re waiting for’s a blip on a screen.
+- **Fantasy City:** She’s got a fleet, and it’s eleven carts and a boat. A hunting horn goes in front, and it won’t go round the corner until there’s been a small recorder from the back.
+- **Eldritch City:** It’s foggy, so she’s got the horn out. The whole fleet drops anchor, and nobody moves until there’s one small bell from somewhere behind. It’s always the right bell.
+
+## Una Ware
+
+A question, in five, that always stops one note before the end of it. It isn’t sad about that. It’s been looking at the gap for a long time, and as you get out it plays the note.
+
+`E4*3 G4*2 F#4*5 | B3*3 D4*2 C#4*5`
+
+- **Normal City:** An electric piano in a hotel bar, after everybody’s gone up. There’s a double bass, and somebody moving a brush about. Nobody’s listening, so nobody’s in a hurry.
+- **Future City:** It’s one clear tone, in a very large building with the lights off. Something a long way down is keeping count. She thinks that it might be her.
+- **Fantasy City:** One viol in a stone room, and somebody humming who might be the room. They’ve asked if it’s a curse. She’s told them that it’s only Tuesday.
+- **Eldritch City:** The piano’s under the water and she isn’t. She plays it a question, and what comes back is the same question, off the bottom. She says that it’s nice to be asked.
+
 ## Inspector Yesterday
 
 This one goes under whatever the driver's playing, in their time and in a key that suits it. Low, slow and in no doubt at all, because he’s got the form. It’s the same backwards as forwards, and so’s his clockwork. He never hurries. There just gets to be more of him.
