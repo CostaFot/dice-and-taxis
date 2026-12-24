@@ -22,6 +22,7 @@ const LINES = {
   mute: <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5" />,
   noMusic: <path d="M9 13v4.5M9 8V5.5l10-2v8M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM4 4l16 16" />,
   music: <path d="M9 17.5V5.5l10-2v12M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />,
+  folder: <path d="M3 18.5V6h6.5l2.2 2.8H21v9.7z" />,
   up: <path d="M12 20V5M5.5 11L12 4.5l6.5 6.5" strokeWidth={3.4} />,
   down: <path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5" strokeWidth={3.4} />,
   pencil: <path d="M4 20l1.2-4.6L16.4 4.2l3.4 3.4L8.6 18.8zM13.6 7l3.4 3.4" />,

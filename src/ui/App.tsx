@@ -3,6 +3,7 @@ import { Booking } from './Booking.tsx';
 import { Brief } from './Brief.tsx';
 import { Boundary, Broken } from './Broken.tsx';
 import { DayOver } from './DayOver.tsx';
+import { Dossier } from './Dossier.tsx';
 import { Encounter } from './Encounter.tsx';
 import { lightFor } from './format.ts';
 import { Home } from './Home.tsx';
@@ -36,7 +37,7 @@ function Screen({ save, run, screen, finished }: State) {
 
 export function App() {
   const state = useStore();
-  const { run, screen } = state;
+  const { run, screen, dossier } = state;
   const today = screen === 'over' ? state.finished?.run : screen === 'day' ? run : null;
   const light = today ? lightFor(today) : 'day';
   useStatusBar(screen === 'day' || screen === 'over' ? STRIP : FIELD[light]);
@@ -45,6 +46,7 @@ export function App() {
       <main className="phone">
         <Boundary key={screen}>
           <Screen {...state} />
+          {dossier && <Dossier key={dossier.id} {...dossier} />}
         </Boundary>
         <Air />
       </main>

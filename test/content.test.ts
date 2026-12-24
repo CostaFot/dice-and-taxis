@@ -5,11 +5,12 @@ import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { DISTRICT_CENTRES, districtAt, nodeAt, nodeNear } from '../src/game/city.ts';
+import { traitIdsOf } from '../src/game/familiar.ts';
 import { fill } from '../src/game/ride.ts';
 import type { TraitId } from '../src/game/types.ts';
 import { outcomesOf } from './helpers.ts';
 
-const held = new Set<TraitId>(DRIVERS.flatMap((driver) => [...driver.traits, driver.hidden]));
+const held = new Set<TraitId>(DRIVERS.flatMap(traitIdsOf));
 
 describe('the cast', () => {
   it('gives everyone a secret they are not already showing', () => {

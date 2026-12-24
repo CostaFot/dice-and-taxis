@@ -346,4 +346,5 @@ function Gallery() {
 
 // The rest of the app's styles would only get in the way of the drawings.
 if (only === 'paper' || only === 'gossip') await import('./styles/app.css');
+if (only === 'gossip') await import('./styles/dossier.css');
 createRoot(document.getElementById('root') as HTMLElement).render(<Gallery />);

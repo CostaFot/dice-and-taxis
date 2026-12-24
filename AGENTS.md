@@ -80,6 +80,8 @@ pull request (Costa, 23 December 2026).
     photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
   - `gossip.ts` is when a driver says something about one of the others, and which thing. It has dice of its
     own, so it can't change how a day goes.
+  - `familiar.ts` says how well the player knows each driver, what's come out about them and what's new.
+    It's a count of the journeys they've finished together, and it never changes how anybody drives.
   - `likely.ts` turns a chance into High, Even or Low. That's all a player is ever told about one.
     `stakes.ts` is the time and money an option can win or lose, which is the rest of what's on its button.
   - `outlook.ts` is when a driver would get you there and what you'd have then, if nothing happens.
@@ -88,7 +90,8 @@ pull request (Costa, 23 December 2026).
     moves any.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
-  looks for the player. Data only. `powers.ts` is the drivers who change, make deals or need feeding.
+  looks for the player. Data only. `powers.ts` is the drivers who change, make deals or need feeding,
+  and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `gossip.ts` is what the drivers say about each other, and what they make of each other.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths. `bits.ts` is
@@ -103,9 +106,11 @@ pull request (Costa, 23 December 2026).
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
+  `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
+  something to tap. Every picture of one gets it.
 - `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `countdown.css`
-  the time running out, `you.css` the player, `paper.css` the front page, `map.css` and `art.css` the
-  drawings.
+  the time running out, `you.css` the player, `paper.css` the front page, `dossier.css` the drivers'
+  dossiers, `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
@@ -127,13 +132,18 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   Then an id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
   `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
   a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
-  `cancelNews` is what the paper says when they don't turn up. Then give them something to say about at least
-  five of the others, and three of the others something to say about them.
+  `cancelNews` is what the paper says when they don't turn up. Who they are goes in `dossiers.ts`, with
+  three facts in the order they come out. The titles are on show from the start, so they can't give
+  anything away. Then give them something to say about at least five of the others, and three of the
+  others something to say about them.
 - **Something one driver says about another:** a line under them in `gossip.ts`, with `${'kev'}` where the name
   goes, or `${full('kev')}` for all of it. Never type a name: the game puts it in, in the colour of their car.
   `needs` ties a line to a condition. It has to fit three lines of the bubble on a phone 360 wide, which is
   about 60 letters, and `npm run screens` says if it doesn't. If it's a story, it goes under “Stories they
   tell” in [docs/cast.md](docs/cast.md), so that anybody else who tells it gets it right.
+- **A talent:** `talent` on the driver, and how they came by it in `dossiers.ts`. It's an ordinary trait
+  that's always at work, and nobody's told about it until they've done enough journeys. Keep it to about
+  2, on something their other traits don't help with, and keep it to a few drivers.
 - **A trait:** its id in `TraitId`, an entry in `traits.ts` and somebody who has it. What it does is a
   mixture of `Effects` (`types.ts`), and the comments there say what each of them is. Something that
   isn't in there needs a rule in `ride.ts` or `booking.ts` and a test in `effects.test.ts`, but look

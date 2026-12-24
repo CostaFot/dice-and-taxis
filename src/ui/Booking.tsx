@@ -9,6 +9,7 @@ import { outlookFor } from '../game/outlook.ts';
 import { hurryFor } from '../game/time.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
+import { Opens } from './Dossier.tsx';
 import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { MapStage } from './MapStage.tsx';
@@ -309,7 +310,10 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
         <div className="rows" style={{ '--slots': market.slots.length } as CSSProperties}>
           {market.slots.map((offer, i) =>
             offer ? (
-              <DriverRow key={offer.key} run={run} offer={offer} selected={offer.key === market.selected} />
+              <div key={offer.key} className="row-slot">
+                <DriverRow run={run} offer={offer} selected={offer.key === market.selected} />
+                <Opens id={offer.driver} first={() => offer.key !== market.selected && game.act({ type: 'select', key: offer.key })} />
+              </div>
             ) : (
               <EmptyRow key={`empty-${i}`} i={i} />
             ),

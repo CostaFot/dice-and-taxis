@@ -128,7 +128,8 @@
 }
 
 /* The paper: newsprint, whatever the time. */
-.paper {
+.paper,
+.cutting {
   --card: #fdf6e7;
   --ink: var(--outline);
   --ink-2: #6f4a50;
