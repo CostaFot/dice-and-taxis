@@ -3,6 +3,7 @@ import {
   bass, brass, chip, clap, clarinet, cowbell, cymbal, flute, guitar, harp, harpsichord, hat, kazoo, keys, kick, musicBox, openHat, piano, pizzicato, type Player,
   rave, rim, shaker, snare, squeezebox, strings, timpani, tom, tuba, wah,
 } from '../band.ts';
+import { gloop } from '../eldritch.ts';
 import { ding } from '../props.ts';
 import {
   beep, boot, cabin, chug, clockwork, fans, hum, lead, mains, march, monks, purr, rain, recite, riser, slam, smash, squeal, static_, swipe, thunder,
@@ -531,6 +532,29 @@ export const CAST_RADIO = {
       part(cowbell, 0.14, '. . x . . . x .'),
       part(kick, 0.4, 'X . . . X . . .'),
       part(small, 0.7, `${nothing(3)} . X . . . . . .`),
+    ],
+  },
+  /** Ours. It's what they play you on hold at Unusual Affairs, and somebody reading out the tides. */
+  evelyn: {
+    step: 0.19,
+    bend: (step) => Math.sin(step / 9) * 0.14,
+    parts: [
+      part(musicBox, 0.42, `C5 . D5 E5 . D5 C5 . | A4 - - - . . . . | C5 . D5 E5 . D5 B4 . | G4 - - - . . . . | A4 . B4 C5 . B4 A4 . | F4 - - - . . . . | G4 . A4 B4 . A4 F4 . | E4 - - - . . . .`),
+      part(keys, 0.2, comp('C4+E4+G4 | A3+C4+E4 | C4+E4+G4 | G3+B3+D4 | A3+C4+F4 | F3+A3+C4 | G3+B3+F4 | C4+E4+G4', '. . x . . x . .')),
+      part(bass, 0.5, 'C3 . . G2 C3 . . . | A2 . . E3 A2 . . . | C3 . . G2 C3 . . . | G2 . . D3 G2 . . . | F2 . . C3 F2 . . . | F2 . . C3 F2 . . . | G2 . . D3 G2 . . . | C3 . . G2 C3 . . .'),
+      part(shaker, 0.22, 'x . x . x . x .'),
+      part(recite({ ...CAST_VOICES.evelyn, range: 1.6 }, ['high water', 'six fifteen', 'low water', 'please hold']), 0.75, `${nothing(1)} C3 . . . . . . . | ${nothing(1)} C#3 . . . . . . . | ${nothing(1)} D3 . . . . . . . | ${nothing(1)} D#3 . . . . . . .`),
+    ],
+  },
+  /** Ours, and all of it's him. Somebody told him to put the radio on. */
+  shoggoth: {
+    step: 0.2,
+    swing: 0.18,
+    parts: [
+      part(hum, 0.95, `G3 - . G3 A3 - G3 . | E3 - - - . . . . | G3 - . G3 A3 - C4 . | D4 - - - . . . . | E4 - . D4 C4 - A3 . | G3 - . E3 G3 - - . | A3 - . G3 E3 - D3 . | C3 - - - . . . .`),
+      part(gloop, 0.8, 'C2 . . . G2 . . . | C2 . . . G2 . G2 . | C2 . . . E2 . . . | G2 . . . D2 . D2 . | A2 . . . F2 . . . | C2 . . . E2 . . . | F2 . . . G2 . . . | C2 . G2 . C2 . . .'),
+      part(gloop, 0.4, `${nothing(1)} . . . . C4 . E4 . | ${nothing(1)} . . . . G4 . B4 . | ${nothing(1)} . . . . C5 . . . | ${nothing(1)} . . . . E4 . C4 .`),
+      part(boot, 0.4, 'X . . . . . X .'),
     ],
   },
 } satisfies Partial<Record<DriverId, Tune>>;

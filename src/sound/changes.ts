@@ -1,6 +1,7 @@
 import type { FormId, MoveId } from '../game/types.ts';
 import { brass, chip, harp, pitch, playLine, strings, timpani } from './band.ts';
 import { latch, munch, servo, zap } from './cast/horns.ts';
+import { bowed, drip, foghorn, wave } from './eldritch.ts';
 import { about, crunch, hiss, judder, type Kit, knocks, mouth, type Points, type Sound, struck, through, tone, up, type Vowel } from './kit.ts';
 import { purr } from './oddities.ts';
 import { bubbles, clang, coins, ding, door, engine, glass, hubcap, splash, thud, whoosh } from './props.ts';
@@ -260,6 +261,29 @@ export const FORM_SOUNDS: Record<FormId, Sound> = {
     mouth(k, t + 0.6, { hz: [[0, 700], [0.18, 880], [0.6, 430]], wobble: [8, 1.1], vol: [[0.04, 0.8], [0.45, 0.6], [0.62, 0]], says: [[0, 'o'], [0.3, 'u'], [0.62, 'm']], size: 0.55 });
     return 1.3;
   },
+
+  /* Evelyn */
+  // Heels, a filing cabinet, and nothing dripping.
+  lowWater: (k, t) => {
+    for (const at of [0, 0.17]) struck(k, t + at, 1250, [[1, 0.6, 0.05], [2.4, 0.3, 0.025]]);
+    ding(k, t + 0.4, 2093, 0.5, 0.45);
+    drip(k, t + 0.62, 0.25);
+    return 0.85;
+  },
+  halfTide: (k, t) => {
+    wave(k, t, 0.9, 0.7);
+    for (const [i, at] of [0.3, 0.48, 0.62].entries()) drip(k, t + at, 0.6, 700 + i * 160);
+    bubbles(k, t + 0.55, 5, 0.3, 0.45, 320);
+    return 1;
+  },
+  // She's got the afternoon off. The other one hasn't.
+  highWater: (k, t) => {
+    wave(k, t, 1.3, 1);
+    foghorn(k, t + 0.25, 87, 0.75, 0.6);
+    bubbles(k, t + 0.5, 10, 0.6, 0.5, 260);
+    bowed(k, t + 0.6, 440, 0.8, 0.4);
+    return 1.45;
+  },
 };
 
 /** Every move that doesn't turn them into something, which would have its own. */
@@ -345,5 +369,17 @@ export const MOVE_SOUNDS: Partial<Record<MoveId, Sound>> = {
     // There was a coin in it.
     coins(k, t + 1.4, 1, 0.02, 0.5);
     return 1.65;
+  },
+  towel: (k, t) => {
+    hiss(k, t, { vol: knocks([[0, 0.7], [0.13, 0.9], [0.26, 0.7], [0.39, 0.9]], 0.12), pass: [['bandpass', 1700, 0.8]] });
+    drip(k, t + 0.6, 0.5);
+    return 0.75;
+  },
+  // All of it, and then the last bit.
+  jugOfWater: (k, t) => {
+    hiss(k, t, { vol: [[0.06, 0.5], [0.6, 0.4], [0.72, 0]], pass: [['bandpass', [[0, 800], [0.7, 1500]], 1.1]], to: judder(k, t, 0.75, [[0, 9], [0.7, 15]], 0.6) });
+    bubbles(k, t + 0.04, 9, 0.62, 0.7, 260);
+    drip(k, t + 0.82, 0.6);
+    return 0.98;
   },
 };

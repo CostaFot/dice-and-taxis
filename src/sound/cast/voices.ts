@@ -134,4 +134,26 @@ export const CAST_VOICES = {
     },
   },
   pompom: { hz: 392, range: 8, speed: 1.2, size: 0.56, breath: 0.16 },
+
+  /* From Eldritch City */
+
+  // Personnel. There's a bit of water in it, and it's gone before you're sure.
+  evelyn: {
+    hz: 190, range: 3.4, speed: 1.04, size: 0.85, breath: 0.14,
+    via: (k, t, seconds) => {
+      const mouth = level(k, 0.85);
+      mouth.connect(through(k, t, [['bandpass', 900, 0.8]], judder(k, t, seconds + 0.1, 6.5, 0.8, level(k, 0.5, k.hall))));
+      return mouth;
+    },
+  },
+  // There's a lot of him, and it doesn't all get there at once.
+  shoggoth: {
+    hz: 86, range: 5.5, speed: 0.8, size: 1.3, breath: 0.24, shake: 0.5, loud: 1.2,
+    via: (k) => {
+      const mouth = level(k, 0.8);
+      again(k, mouth, 0.045, 0.4);
+      again(k, mouth, 0.09, 0.22);
+      return mouth;
+    },
+  },
 } satisfies Partial<Record<DriverId, Voice>>;
