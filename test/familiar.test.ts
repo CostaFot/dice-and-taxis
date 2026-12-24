@@ -177,6 +177,10 @@ describe('history', () => {
 describe('the dossiers', () => {
   const entries = Object.entries(DOSSIERS) as [DriverId, NonNullable<(typeof DOSSIERS)[DriverId]>][];
 
+  it('are there for everybody', () => {
+    for (const d of DRIVERS) expect(DOSSIERS[d.id], d.name).toBeDefined();
+  });
+
   it('have a talent exactly when the driver does', () => {
     for (const [id, dossier] of entries) expect(Boolean(dossier.talent), id).toBe(driver(id).talent !== undefined);
   });

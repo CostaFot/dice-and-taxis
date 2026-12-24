@@ -1,4 +1,5 @@
 import type { DriverId } from '../game/types.ts';
+import { CAST_DOSSIERS } from './cast/dossiers.ts';
 
 /** Something that comes out about a driver, once the player's ridden with them enough. */
 export interface Fact {
@@ -357,4 +358,5 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
     ],
   },
+  ...CAST_DOSSIERS,
 };
