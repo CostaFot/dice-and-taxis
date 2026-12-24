@@ -22,6 +22,9 @@ import { DebtBadges } from './Power.tsx';
 import { game } from './store.ts';
 import { Traits } from './Traits.tsx';
 
+/** How many letters a city's mark takes up, next to a name. */
+const MARK = 3;
+
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
   const d = driver(offer.driver);
   const known = run.known.includes(d.id);
@@ -47,7 +50,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
         )}
       </Ring>
       <span className="row-who">
-        <span className={d.name.length > 18 ? 'row-name row-name-long' : 'row-name'}>
+        <span className={d.name.length + (d.city ? MARK : 0) > 18 ? 'row-name row-name-long' : 'row-name'}>
           {d.name}
           {d.city && (
             <span className="row-only" role="img" aria-label={`Only in ${CITIES[d.city].name}`}>
