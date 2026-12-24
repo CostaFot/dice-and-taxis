@@ -329,6 +329,8 @@ const spoken = ({ driver: id, says, sings }: Ride, music: boolean): Cue => (sing
 export function cuesFor(before: State, after: State): Cue[] {
   if (after.screen === 'broken') return before.screen === 'broken' ? [] : [{ play: 'broken' }];
   if (after.screen === 'over' && before.screen !== 'over') return overCues(after);
+  // Nobody's had their photo taken. It's somebody else.
+  if (after.who !== before.who) return [];
   if (after.save.you && after.save.you !== before.save.you) return [{ play: 'photo' }];
   if (after.dossier && after.dossier !== before.dossier) {
     const { id } = after.dossier;

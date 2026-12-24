@@ -1,26 +1,24 @@
 import { useSyncExternalStore } from 'react';
-import { appointment } from '../content/appointments.ts';
 import { OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
-import { driver } from '../content/drivers.ts';
-import { encounter } from '../content/encounters.ts';
-import { drivable } from '../game/city.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
-import { bank, chaseFor, loadoutFor, newSave, type Save, takePerk, tripsIn } from '../game/progress.ts';
+import { bank, chaseFor, loadoutFor, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
 import { STEP } from '../game/tuning.ts';
 import type { Action, CityId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
-import { recognise } from '../game/you.ts';
 import { reading, watchCards } from './cards.ts';
 import { sideways } from './hooks.ts';
 import { atRedLight } from './lights.ts';
+import * as slots from './slots.ts';
 
 /**
  * The only place that holds state. The rules in `src/game` change a run directly, so they're
  * given a copy each time: React sees a new object, and nothing on screen changes underneath it.
  */
 export interface State {
+  /** Which of the three passengers it is. */
+  who: number;
   save: Save;
   /** The day in progress, if there is one. Kept when the player goes back to the home screen. */
   run: Run | null;
@@ -32,7 +30,7 @@ export interface State {
   sound: SoundChoice;
 }
 
-/** Belongs to the phone and not to the player's progress, so starting from scratch leaves it alone. */
+/** Belongs to the phone and not to anybody's progress, so it's the same for all three passengers. */
 export interface SoundChoice {
   /** Nobody's asked yet when it's null, and that's as good as no. */
   on: boolean | null;
@@ -41,54 +39,17 @@ export interface SoundChoice {
   glow?: boolean;
 }
 
-// The game's old name. Changing these would lose everybody's progress.
-const SAVE_KEY = 'dice-and-taxis:save';
-const RUN_KEY = 'dice-and-taxis:run';
 const SOUND_KEY = 'dice-and-taxis:sound';
 
-function read<T>(key: string, valid: (value: T) => boolean): T | null {
-  try {
-    const value = JSON.parse(localStorage.getItem(key) ?? 'null') as T | null;
-    return value !== null && valid(value) ? value : null;
-  } catch {
-    // Storage can be blocked, or hold something from an old version. Either way, start clean.
-    return null;
-  }
-}
-
-function write(key: string, value: unknown): void {
-  try {
-    if (value === null) localStorage.removeItem(key);
-    else localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Private windows can refuse. The game still works, it just won't be remembered.
-  }
-}
-
-/** A day saved by an older version can mention things that have gone. Looking them up throws, and the day is dropped. */
-function playable(run: Run): boolean {
-  if (run.version !== 2 || run.phase === 'over') return false;
-  appointment(run.journey.appointment);
-  // The streets have been moved about since some days started.
-  const routes = [...run.journey.ways.map((way) => way.route), ...(run.ride ? [run.ride.route, run.ride.pickup.route] : []), ...run.market.slots.flatMap((offer) => (offer ? [[offer.node]] : []))];
-  if (!routes.every(drivable)) return false;
-  for (const offer of run.market.slots) if (offer) driver(offer.driver);
-  if (run.ride) driver(run.ride.driver);
-  if (run.encounter) encounter(run.encounter.id);
-  for (const item of [...run.results.flatMap((result) => result.highlights), ...run.highlights]) if (item.encounter) encounter(item.encounter.id);
-  return run.conditions.every(({ id }) => id in CONDITIONS);
-}
-
-// Anything added to a save since it was written starts out empty.
-const saved: Save = { ...newSave(), ...read<Save>(SAVE_KEY, (value) => value.version === 1) };
+const first = slots.lastSeen();
 
 let state: State = {
-  save: { ...saved, you: recognise(saved.you) },
-  run: read(RUN_KEY, playable),
+  who: first,
+  ...slots.sitIn(first),
   screen: 'home',
   finished: null,
   dossier: null,
-  sound: read<SoundChoice>(SOUND_KEY, (value) => typeof value.on === 'boolean') ?? { on: null, music: true },
+  sound: slots.read<SoundChoice>(SOUND_KEY, (value) => typeof value.on === 'boolean') ?? { on: null, music: true },
 };
 
 const listeners = new Set<() => void>();
@@ -107,7 +68,14 @@ export const subscribe = (listener: () => void) => {
 
 export const useStore = (): State => useSyncExternalStore(subscribe, now);
 
-const keep = () => write(RUN_KEY, state.run);
+/** Writes the day down, wherever it's got to. */
+const keep = () => slots.keep(state.who, { run: state.run });
+
+/** The same for what they get to keep. */
+function remember(save: Save): void {
+  set({ save });
+  slots.keep(state.who, { save });
+}
 
 /** Milliseconds a new screen ignores you for, so a second tap meant for the last one doesn't press something on it. */
 const SETTLES = 350;
@@ -130,8 +98,7 @@ function update(change: (run: Run) => void): void {
     const before = state.save;
     const save = bank(before, run);
     set({ save, run: null, screen: 'over', finished: { run, before } });
-    write(SAVE_KEY, save);
-    keep();
+    slots.keep(state.who, { save, run: null });
     return;
   }
   if (screenOf(run) !== screenOf(state.run)) changed = performance.now();
@@ -190,20 +157,16 @@ export const game = {
     keep();
   },
   perk(id: PerkId): void {
-    const save = takePerk(state.save, id);
-    set({ save });
-    write(SAVE_KEY, save);
+    remember(takePerk(state.save, id));
   },
   sound(change: Partial<SoundChoice>): void {
     const sound = { ...state.sound, ...change };
     set({ sound });
-    write(SOUND_KEY, sound);
+    slots.write(SOUND_KEY, sound);
   },
   /** A new photo of the player. */
   pose(you: You): void {
-    const save = { ...state.save, you };
-    set({ save });
-    write(SAVE_KEY, save);
+    remember({ ...state.save, you });
   },
   /** Opens somebody's dossier. Whatever's new in it is only new once. */
   open(id: DriverId): void {
@@ -214,22 +177,30 @@ export const game = {
       return;
     }
     const save = { ...state.save, read: { ...state.save.read, [id]: all } };
-    set({ dossier: { id, read: seen }, save });
-    write(SAVE_KEY, save);
+    set({ dossier: { id, read: seen } });
+    remember(save);
   },
   shut: (): void => set({ dossier: null }),
   /** They've read how a gauge works, so it doesn't have to open by itself again. */
   explain(id: MeterId): void {
     if (state.save.explained.includes(id)) return;
-    const save = { ...state.save, explained: [...state.save.explained, id] };
-    set({ save });
-    write(SAVE_KEY, save);
+    remember({ ...state.save, explained: [...state.save.explained, id] });
   },
-  /** Everything: levels, perks, who you've met and what you look like. */
-  forget(): void {
-    set({ save: newSave(), run: null, screen: 'home', finished: null });
-    write(SAVE_KEY, null);
+  /** Somebody else on the same phone. Whoever it was keeps everything, and the day they were in the middle of. */
+  switchTo(who: number): void {
     keep();
+    slots.switchTo(who);
+    set({ who, ...slots.sitIn(who), screen: 'home', finished: null, dossier: null });
+  },
+  /** Deletes one of them. It can be undone until somebody new starts there. */
+  remove(who: number): void {
+    keep();
+    slots.remove(who);
+    set(who === state.who ? slots.sitIn(who) : {});
+  },
+  bringBack(who: number): void {
+    slots.bringBack(who);
+    set(who === state.who ? slots.sitIn(who) : {});
   },
 };
 

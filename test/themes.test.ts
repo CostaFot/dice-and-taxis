@@ -69,7 +69,7 @@ describe('drivers’ themes', () => {
 });
 
 describe('the ride', () => {
-  const at = (run: Run) => scoreFor({ save: newSave(), run, screen: 'day', finished: null, dossier: null, sound: { on: true, music: true } } satisfies State);
+  const at = (run: Run) => scoreFor({ who: 0, save: newSave(), run, screen: 'day', finished: null, dossier: null, sound: { on: true, music: true } } satisfies State);
 
   it('has the radio on until you’re in, and then it’s their own band', () => {
     const run = riding('doris');

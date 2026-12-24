@@ -115,8 +115,8 @@ export const ELDRITCH: Plan = {
     // Ordinary Heights. There’s nothing to see, and there’s a road named after it.
     { name: 'Beige Street', kind: 'side', via: [[-900, 500], [-200, 512], [0, 516], [66, 520], [160, 500], [250, 520], [330, 506]] },
     { name: 'Nothing to See Street', kind: 'side', via: [[50, 620], [140, 650], [230, 640], [310, 654], [430, 650], [482, 640]] },
-    { name: 'Curtain Close', kind: 'lane', via: [[160, 500], [176, 570], [160, 648]] },
-    { name: 'Quite Lane', kind: 'lane', via: [[250, 520], [262, 580], [240, 640]] },
+    { name: 'Quite Close', kind: 'lane', via: [[160, 500], [176, 570], [160, 648]] },
+    { name: 'Tidy Lane', kind: 'lane', via: [[250, 520], [262, 580], [240, 640]] },
     { name: 'As You Were Lane', kind: 'lane', via: [[40, 440], [120, 452], [160, 500]] },
     { name: 'Home Street', kind: 'side', via: [[330, 506], [352, 600], [356, 652], [346, 728]] },
     { name: 'Sunday Lane', kind: 'lane', via: [[140, 650], [150, 730]] },

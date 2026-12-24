@@ -23,10 +23,32 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.18.5',
+    version: '0.20.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'There’s a fourth city, Eldritch City. It’s been there for seven hundred years, and nobody had mentioned it.', ticket: 'COS-575', issue: 11 },
+      { says: 'Two drivers only work there. Evelyn Tide changes when the tide comes in, and Mr Gloopkins does exactly what he’s told.', ticket: 'COS-575', issue: 11 },
+      { says: 'It’s got streets that fold, rain that goes up, and fog with an appointment. You’re still expected on time.', ticket: 'COS-575', issue: 11 },
+      { says: 'One of its papers is The Drowned Herald. The other’s The Rational Observer, which thinks that it’s the pipes.', ticket: 'COS-575', issue: 11 },
+      { says: 'Every driver’s got a version of their tune for it. They’re the same tunes, and they’ve been in the water.', ticket: 'COS-575', issue: 11 },
+      { says: 'Inspector Yesterday works there as well. He goes by diving bell.', ticket: 'COS-575', issue: 11 },
+    ],
+  },
+  {
+    version: '0.19.1',
     date: '2026-12-24',
     changes: [
       { says: 'Drivers don’t say the same thing twice on one ride any more. Most of them hadn’t noticed they did.', ticket: 'COS-617' },
+      { says: 'A few more lines that took two readings now take one: suitcases, wheelbarrows, a hamster and a door.', ticket: 'COS-603', issue: 29 },
+    ],
+  },
+  {
+    version: '0.19.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Three people can play on one phone now, and each has their own progress. Yours is the first.', ticket: 'COS-618', issue: 35 },
+      { says: '“Start from scratch” has gone. To start again, tap “Switch passenger” by your photo.', ticket: 'COS-618', issue: 35 },
+      { says: 'You can delete a passenger, and undo it until somebody new takes their place.', ticket: 'COS-618', issue: 35 },
     ],
   },
   {

@@ -22,18 +22,37 @@ import { GlowButton, GlowCard } from './Encore.tsx';
 import { day, money, time } from './format.ts';
 import { Villains } from './Inspector.tsx';
 import { Corner, Sheet } from './parts.tsx';
+import { Passengers } from './Passengers.tsx';
 import { Photo } from './Photo.tsx';
+import { isTaken, SLOTS } from './slots.ts';
 import { game, useStore } from './store.ts';
 
-/** Who the app thinks you are. */
-function Profile({ save, run, onPhoto }: { save: Save; run: Run | null; onPhoto: () => void }) {
+interface ProfileProps {
+  save: Save;
+  run: Run | null;
+  onPhoto: () => void;
+  /** Missing until there's somebody to switch from. */
+  onSwitch: (() => void) | undefined;
+}
+
+/** Who the app thinks you are, and what to press if you aren't. */
+function Profile({ save, run, onPhoto, onSwitch }: ProfileProps) {
   return (
     <section className="profile">
       <button type="button" className="photo" aria-label="Change your photo" onClick={onPhoto}>
         {save.you ? <YourFace you={save.you} crop="face" wear={run ? feelingOf(run).wear : 0} /> : <span className="stranger">?</span>}
         <Icon name="pencil" size={15} />
       </button>
-      <LevelCard level={levelFor(save.points)} />
+      <LevelCard level={levelFor(save.points)}>
+        {onSwitch && (
+          <p className="not-you">
+            Not you?{' '}
+            <button type="button" className="link" onClick={onSwitch}>
+              Switch passenger
+            </button>
+          </p>
+        )}
+      </LevelCard>
     </section>
   );
 }
@@ -139,30 +158,7 @@ function Perks({ save }: { save: Save }) {
   );
 }
 
-function StartOver({ save }: { save: Save }) {
-  const [sure, setSure] = useState(false);
-  if (save.days === 0) return null;
-  return (
-    <p className="small center">
-      Your best day got {save.best} points.{' '}
-      {sure ? (
-        <>
-          Forget all of it? It can’t be undone.{' '}
-          <button type="button" className="link link-red" onClick={game.forget}>
-            Forget it
-          </button>{' '}
-          <button type="button" className="link" onClick={() => setSure(false)}>
-            Keep it
-          </button>
-        </>
-      ) : (
-        <button type="button" className="link" onClick={() => setSure(true)}>
-          Start from scratch
-        </button>
-      )}
-    </p>
-  );
-}
+const Best = ({ save: { days, best } }: { save: Save }) => (days > 0 ? <p className="small center">Your best day got {best} points.</p> : null);
 
 const LOG = 'change-log';
 
@@ -223,6 +219,8 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
   const { on } = useStore().sound;
   /** Having their photo taken, and what they were on their way to do. */
   const [posing, setPosing] = useState<'start' | 'home' | null>(null);
+  const [switching, setSwitching] = useState(false);
+  if (switching) return <Passengers onBack={() => setSwitching(false)} />;
   if (picking && owed > 0) return <Boot save={save} who={save.met.at(-1)} />;
   if (posing) {
     return (
@@ -238,6 +236,8 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
     );
   }
   const start = save.you ? game.start : () => setPosing('start');
+  // Somebody who's only just got here has nobody to switch to, and nothing to lose.
+  const others = SLOTS.some(isTaken);
   // The first tap decides about the sound, because a phone won't let us make any before it.
   const go = (next: () => void, loud = true) => () => {
     if (on === null) game.sound({ on: loud });
@@ -279,11 +279,11 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
             </button>
           )}
           {on === null && (run || owed === 0) && <Quietly onClick={go(run ? game.resume : start, false)} />}
-          {(save.you || save.days > 0) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} />}
+          {(save.you || save.days > 0 || others) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} onSwitch={others ? () => setSwitching(true) : undefined} />}
           <People save={save} run={run} />
           <Villains save={save} />
           <Perks save={save} />
-          <StartOver save={save} />
+          <Best save={save} />
         </div>
       </Sheet>
     </>

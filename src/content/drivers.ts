@@ -553,7 +553,7 @@ export const DRIVERS: readonly Driver[] = [
       default: [
         'This was not in the training data.',
         'I have asked the other cars. They are laughing.',
-        'I have found three options. Please do not look at the second.',
+        'I have three options. Please ignore the second.',
         'I would hold your hand. I have looked into it.',
       ],
       police: 'I welcome this. I have footage.',
@@ -564,6 +564,7 @@ export const DRIVERS: readonly Driver[] = [
       geese: 'Unknown objects: 19. Attitude: poor.',
       gull: 'Unknown user logged in. Attitude: poor.',
       tentacle: 'Unknown object: 1. Length: still counting.',
+      update: 'This will only hurt one of us.',
     },
     good: ['Success. I felt something. Deleting it.', 'Logged as “skill”.'],
     bad: ['Recalculating. Everything.', 'That was a feature.'],

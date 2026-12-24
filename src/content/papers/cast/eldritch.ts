@@ -305,12 +305,12 @@ export const ELDRITCH_CAST: About = {
   },
   'old-soldiers': {
     good: [
-      ['Grit and a troll did something on a bridge', '{news}. Grit had met the troll from the toll bridge, and they know each other. Neither of them will say what the bridge did.'],
-      ['Toll is discussed by two old colleagues', '{news}. Grit had met the troll from the toll bridge. He is only a troll in the sense that he lives under a bridge, and is a troll.'],
+      ['Ruts and a troll did something on a bridge', '{news}. Ruts had met the troll from the toll bridge, and they know each other. Neither of them will say what the bridge did.'],
+      ['Toll is discussed by two old colleagues', '{news}. Ruts had met the troll from the toll bridge. He is only a troll in the sense that he lives under a bridge, and is a troll.'],
     ],
     bad: [
-      ['Grit meets a troll from before', '{news}. Grit had met the troll from the toll bridge. Something happened to those two, and it has not finished happening.'],
-      ['Delay at toll bridge is two old friends', '{news}. Grit had met the troll who takes the money at the toll bridge. The council should get a machine. A machine has no past.'],
+      ['Ruts meets a troll from before', '{news}. Ruts had met the troll from the toll bridge. Something happened to those two, and it has not finished happening.'],
+      ['Delay at toll bridge is two old friends', '{news}. Ruts had met the troll who takes the money at the toll bridge. The council should get a machine. A machine has no past.'],
     ],
   },
   'free-if-finished': {
@@ -540,8 +540,8 @@ export const ELDRITCH_EXCUSES: Covers = {
     ['Low chair is not a trap', 'Old Man Flashstep was held up by a low chair, and a passenger was held up by him. It should be four inches higher.'],
   ],
   'Darkness calls wrong number': [
-    ['The darkness rang, and it wanted somebody else', 'Grit left a passenger, because the darkness had called him. It was a wrong number. So whose number was it trying to ring?'],
-    ['Wrong number, says the darkness', 'Grit left a passenger to answer a call from the darkness, and it had the wrong number. We get those all day, for the chip shop.'],
+    ['The darkness rang, and it wanted somebody else', 'Ruts left a passenger, because the darkness had called him. It was a wrong number. So whose number was it trying to ring?'],
+    ['Wrong number, says the darkness', 'Ruts left a passenger to answer a call from the darkness, and it had the wrong number. We get those all day, for the chip shop.'],
   ],
   'Man shouts on cliff until teatime': [
     ['Barry Burst has been shouting at the sea', 'Barry Burst shouted on a cliff until teatime, so his passenger had no taxi. The sea was asleep. It will want to know who that was.'],

@@ -15,11 +15,11 @@ import { Sideways } from './Sideways.tsx';
 import { type State, useStore } from './store.ts';
 import { Where } from './Where.tsx';
 
-function Screen({ save, run, screen, finished }: State) {
+function Screen({ who, save, run, screen, finished }: State) {
   if (screen === 'over' && finished) return <DayOver run={finished.run} before={finished.before} save={save} />;
   if (screen === 'broken') return <Broken />;
   if (screen === 'where') return <Where />;
-  if (screen !== 'day' || !run) return <Home save={save} run={run} />;
+  if (screen !== 'day' || !run) return <Home key={who} save={save} run={run} />;
   const { ride, encounter } = run;
   const first = save.days === 0 && run.index === 0;
   switch (run.phase) {

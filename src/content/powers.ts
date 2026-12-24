@@ -166,6 +166,7 @@ const forms: Form[] = [
     name: 'High water',
     does: 'Adds 3 to animals, traffic, engines and finding the way. Takes 2 off conversations.',
     mods: { animal: 3, traffic: 3, mechanical: 3, route: 3, conversation: -2 },
+    report: { still: 'The tide’s in, so Evelyn’s changed. Her badge has a photo of each of her.', was: 'The tide came in, so Evelyn changed. She’s back, and she’s signed for it.' },
   },
 
   ...ONAIR_FORMS,

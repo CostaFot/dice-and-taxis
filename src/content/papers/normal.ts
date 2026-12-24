@@ -1913,7 +1913,7 @@ const COVERS: Covers = {
     ['Meterborough robbed by Meterborough!', 'One lot walked out on the other in 1911, and they still cannot be in the same ground without somebody losing. It is always us.'],
     ['Meterborough lose, and also win', 'One side left the other in 1911, and they still have to meet. It is so much like visiting one’s mother.'],
   ],
-  'Drivers want what drivers have': [
+  'Bus drivers want what cabbies have': [
     ['Bus drivers want to be treated like cabbies!', 'There are no buses until drivers get the same treatment. We have seen how cabbies are treated, because it is mostly us.'],
     ['Buses and trains stop out of envy', 'The drivers want what the drivers have. One’s own staff tried it, and there was a very difficult Thursday.'],
   ],

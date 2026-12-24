@@ -33,7 +33,7 @@ export const FUTURE_CONDITIONS: readonly Condition[] = [
     group: 'weather',
     outdoors: true,
     headline: 'The corporation assures residents the rain is within acceptable acidity parameters.',
-    news: 'Rain within limits, say what’s left',
+    news: 'Rain is safe, says what’s left of sign',
     effects: [
       { good: false, text: 'Above ground, rides are slower and finding the way is harder.' },
       { good: true, text: 'Anyone who’s good with technology or engines adds 1 to every roll.' },

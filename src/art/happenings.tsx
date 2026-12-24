@@ -426,9 +426,10 @@ export const HAPPENING: Record<ConditionId, ReactNode> = {
   ),
   longThing: (
     <>
-      <path d="M-2 22C6 22 7 9 16 9s10 13 18 13" strokeWidth={13} />
-      <path d="M-2 22C6 22 7 9 16 9s10 13 18 13" stroke="#4F86B8" strokeWidth={8.5} />
-      <path d="M7.5 13.5l5 3M16 5.5v7M24.5 13.5l-5 3" stroke="#CFE3EE" strokeWidth={2.6} />
+      <path d="M7 23C7 4.5 25 4.5 25 23" strokeWidth={12} />
+      <path d="M7 23C7 4.5 25 4.5 25 23" stroke="#4F86B8" strokeWidth={7.4} />
+      <path d="M8.6 12.6l3 2M16 7.4v3.4M23.4 12.6l-3 2" stroke="#CFE3EE" strokeWidth={2.4} />
+      <path d="M4 29a3.6 3.6 0 0 1-.6-7 4.6 4.6 0 0 1 8.6-.6A3.9 3.9 0 0 1 11.6 29zM28 29a3.6 3.6 0 0 0 .6-7 4.6 4.6 0 0 0-8.6-.6A3.9 3.9 0 0 0 20.4 29z" fill="#fff" strokeWidth={2.2} />
     </>
   ),
   regatta: (
