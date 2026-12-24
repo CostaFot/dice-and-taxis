@@ -19,6 +19,8 @@ export interface Part {
   pan?: number;
   /** How much of the room gets in, if it isn't the usual for that instrument. */
   wet?: number;
+  /** Out of tune, in hundredths of a note, for whoever's meant to be. Under 50, or it's a different note. */
+  off?: number;
 }
 
 export interface Arrangement {
@@ -104,7 +106,11 @@ export interface Section {
 }
 
 export function readSection(parts: readonly Part[]): Section {
-  const read = parts.map((part) => ({ part, ...readLine(part.line) }));
+  const read = parts.map((part) => {
+    const { notes, steps } = readLine(part.line);
+    const { off } = part;
+    return { part, steps, notes: off ? notes.map((note) => ({ ...note, hz: note.hz.map((hz) => hz * 2 ** (off / 1200)) })) : notes };
+  });
   const steps = Math.max(1, ...read.map((it) => it.steps));
   const events = read.flatMap(({ part, notes, steps: long }) => {
     if (long === 0) return [];
