@@ -25,7 +25,8 @@ first language might not be English.
 - **Every sentence is a whole one,** with somebody in it doing something. Short is good. “No soul. Good shoes.” is
   fine as well, because it's how people talk and nobody has to guess the rest. “Rang his nan. Spanner.” isn't.
 - **“It”, “that”, “one” and “they” have something to point at,** and it's in the same piece of text. A line gets read
-  by itself, so it can't lean on the heading above it or on the line that came before it last time.
+  by itself, so it can't lean on the line that came before it last time. A heading only helps if it's always right there,
+  the way a fact's is in a dossier.
 - **Everyday words, and one meaning at a time.** A pun's fine if the plain meaning works without it. An idiom that
   only makes sense in Britain has to be clear from what's round it.
 - **A clear line isn't a flat one.** Keep the voice and the odd detail, and fix the sentence round them. If it's

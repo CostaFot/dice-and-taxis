@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.8.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Every driver’s file has been read again, slowly, and is easier to follow. They’re exactly as odd as they were.', ticket: 'COS-603', issue: 29 },
+    ],
+  },
+  {
     version: '0.8.0',
     date: '2026-12-24',
     changes: [
