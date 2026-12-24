@@ -309,7 +309,11 @@ async function papers(page: Page): Promise<void> {
   }
 }
 
-/** Both papers in every city, on the days when one of them had the most to say. They set themselves again when the phone changes. */
+/**
+ * Both papers in every city, on the days when one of them had the most to say. They set themselves again when
+ * the phone changes. They do it by measuring, which goes wrong if anything's still on its way from one size to
+ * another, so every other day is for somebody who's asked for less movement.
+ */
 async function editions(page: Page): Promise<void> {
   for (const city of Object.keys(PRESSES) as CityId[]) {
     const press = await PRESSES[city]();
@@ -320,18 +324,22 @@ async function editions(page: Page): Promise<void> {
       return { run, words: leads.map(({ headline, story }) => headline.length * 2 + story.length), small: extra.headline.length + extra.story.length };
     });
     const most = (by: (day: (typeof days)[number]) => number) => [...days].sort((a, b) => by(b) - by(a)).slice(0, 4);
-    for (const { run } of new Set([...most(({ words }) => words[0] ?? 0), ...most(({ words }) => words[1] ?? 0), ...most(({ small }) => small)])) {
+    const longest = new Set([...most(({ words }) => words[0] ?? 0), ...most(({ words }) => words[1] ?? 0), ...most(({ small }) => small)]);
+    for (const [i, { run }] of [...longest].entries()) {
+      const calm = i % 2 === 1;
       const [first] = PHONES;
       await page.size(first[0], first[1]);
+      await page.calm(calm);
       await printed(page, run, save, '.edition-lands');
       for (const [width, height] of PHONES) {
         await page.size(width, height);
         await sleep(120);
         await settle(page);
-        await check(page, `${width}×${height}, the papers in ${press.city} on day ${run.seed}`);
+        await check(page, `${width}×${height}, the papers in ${press.city} on day ${run.seed}${calm ? ', keeping still' : ''}`);
       }
     }
   }
+  await page.calm(false);
 }
 
 /** Presses one of these at random, if there are any. */

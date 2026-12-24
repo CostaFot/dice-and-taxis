@@ -118,6 +118,16 @@
   margin: 8px var(--side) 0;
 }
 
+/*
+ * Every size gets tried and measured straight away. Whoever's asked for less movement has a very short
+ * transition on everything, and it'd still be on its way from the last one.
+ */
+.rival,
+.rival *,
+.rival *::before {
+  transition-property: none;
+}
+
 /* Whoever wrote it takes up whatever's left. */
 .rival-by {
   display: flex;

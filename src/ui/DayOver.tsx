@@ -106,7 +106,7 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
         </Sheet>
       </>
     );
-    if (rivals === 'coming') return paper('edition', <div className="edition" />);
+    if (rivals === 'coming') return paper('edition', <div style={{ flex: 1 }} />);
     if (rivals) {
       const { Edition, press } = rivals;
       return paper(

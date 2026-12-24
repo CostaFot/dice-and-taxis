@@ -86,12 +86,12 @@ function told(story: string, paper: TitleId, cut = false): ReactNode {
 
 const headlineFor = (paper: TitleId, headline: string): string => (CAPITALS.has(paper) ? inCapitals(headline) : headline);
 
-function Masthead({ id, name }: Pick<Title, 'id' | 'name'>) {
+function Masthead({ id }: Pick<Title, 'id'>) {
   const [small, big] = NAMES[id];
   return (
-    <header className="rival-name" aria-label={name}>
+    <header className="rival-name" aria-hidden="true">
       <Emblem of={id} />
-      <span aria-hidden="true" data-name={big}>
+      <span data-name={big}>
         {small && <small>{small}</small>}
         {big}
       </span>
@@ -101,8 +101,8 @@ function Masthead({ id, name }: Pick<Title, 'id' | 'name'>) {
 
 function Rival({ title: { id, name, by, stamp }, piece: { headline, story, mark, cut } }: { title: Title; piece: Piece }) {
   return (
-    <article className={`rival rival-${id}`}>
-      <Masthead id={id} name={name} />
+    <article className={`rival rival-${id}`} aria-label={name}>
+      <Masthead id={id} />
       <h2>{headlineFor(id, headline)}</h2>
       <div className="rival-by">
         <div className="rival-face">

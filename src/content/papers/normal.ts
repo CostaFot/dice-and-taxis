@@ -170,7 +170,7 @@ const COVERS: Covers = {
 
   /* Flash */
   'Passenger looks worse in second photo': [
-    ['Flashed twice! Camera shows no mercy!', 'TWO flashes. TWO photos. The second one is WORSE. We could print it. We have STANDARDS. (See page 9.)'],
+    ['Flashed twice! Camera shows no mercy!', 'TWO flashes. TWO photos. The second one is WORSE. Who’s TAKING these? Sack that CAMERA!'],
     ['Passenger sits for two portraits', 'Both were taken at the roadside, by the police. The sitter might try a third, with somebody who likes them.'],
   ],
   'Passengers to pay speeding fines': [
