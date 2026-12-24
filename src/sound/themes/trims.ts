@@ -92,6 +92,10 @@ export const TRIMS: Readonly<Record<string, number>> = {
   bitLute: 1.1,
   backwards: 0.59,
   robots: 1.1,
+  sunk: 0.8,
+  harmonium: 1.1,
+  saw: 0.9,
+  buoy: 1.4,
   thump: 1.4,
   stomp: 1.6,
   snare: 1.2,
@@ -129,4 +133,6 @@ export const TRIMS: Readonly<Record<string, number>> = {
   pen: 1,
   tape: 1,
   clock: 1.2,
+  tide: 0.2,
+  drip: 1,
 };
