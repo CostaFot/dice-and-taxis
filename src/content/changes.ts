@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.3.1',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Drivers you know everything about have a tick on the home screen. There’s a count, for anybody who’s counting.', ticket: 'COS-566', issue: 2 },
+    ],
+  },
+  {
     version: '0.3.0',
     date: '2026-12-24',
     changes: [

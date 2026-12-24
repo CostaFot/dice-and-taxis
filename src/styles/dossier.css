@@ -29,6 +29,40 @@
   color: var(--card);
 }
 
+/* Nothing left to find out. */
+.opens-done {
+  width: 18px;
+  height: 18px;
+  background: var(--good);
+  color: var(--card);
+}
+
+.opens-done svg {
+  width: 13px;
+  height: 13px;
+}
+
+.met-known::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--good);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.known {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.known > .opens-tab {
+  position: static;
+  flex: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .opens-new {
     animation: opens-new 2.4s ease-in-out 2;
@@ -84,8 +118,8 @@
   width: 100%;
 }
 
-/* Too small to say it on, so only when there's news. */
-:is(.met, .highlight-face, .debt) .opens-tab:not(.opens-new) {
+/* Too small to say it on, so only when there's news, or never will be again. */
+:is(.met, .highlight-face, .debt) .opens-tab:not(.opens-new, .opens-done) {
   display: none;
 }
 

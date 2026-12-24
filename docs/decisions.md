@@ -452,6 +452,9 @@ From the design notes on driver dossiers, December 2026.
   a new player to the end of the day about one time more in a hundred. Nobody needs one to finish.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
+- **Once there's nothing left to find out they get a tick on the home screen,** and a frame, and it says how
+  many of them you know everything about (Costa's brother, 24 December). Anything unread comes first, so the
+  tick's what you get for reading the last of it. It's for looking at: it isn't worth anything.
 - **“You and Doris” only has things that happened:** the first journey and the latest, the last thing she
   said about you, and the biggest story you've been in together, in the paper's own words. Progress from
   before this starts at nothing, because nobody had been counting.
