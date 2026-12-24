@@ -7,6 +7,7 @@ import { ENCOUNTERS } from '../content/encounters.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { type City, cityOf, cityWith, findRoute, nodeAt, routeLength, spotOn, stretches } from './city.ts';
+import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
 import { forBeingEarly } from './perks.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
@@ -298,6 +299,7 @@ export interface StartOptions {
   loadout: Loadout;
   known?: Run['known'];
   met?: Run['met'];
+  /** Encounters and gossip together, the way they're saved. */
   heard?: Run['heard'];
   trips?: Run['trips'];
   /** The very first day starts quietly. */
@@ -340,7 +342,8 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
     trips: { ...trips },
     conditions: conditions ? conditions.map((id) => ({ id, left: ALL_DAY, since: 0 })) : [],
     seen: [],
-    heard: [...heard],
+    heard: heard.filter((id) => !gossipBy(id)),
+    overheard: heard.filter((id) => gossipBy(id)),
     ledger: [],
     highlights: [],
     rode: [],

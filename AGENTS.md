@@ -26,7 +26,7 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
-| `npm run screens` | Every driver, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and both papers in every city on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about ten minutes. `ONLY=cast,papers` does part of it |
+| `npm run screens` | Every driver, everything they say about each other, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and both papers in every city on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about ten minutes. `ONLY=cast,papers` does part of it |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and about ten seconds |
 | `npm run build` | Typecheck, then build to `dist/` |
 
@@ -42,6 +42,8 @@ For looking at rare things while developing:
   `market@2` picks which of its places, and `&stage=normal` the city.
 - `/gallery.html?only=paper` is the front page after eight days that the bots played. `&seed=24,27`
   picks the days, `&style=1` which bot, and `&size=375x553` the phone.
+- `/gallery.html?only=gossip` is everything the drivers say about each other, in the bubble. `&who=doris,kev`
+  picks who's talking, and `&size=360` how wide the phone is.
 - `/gallery.html?only=editions&stage=normal,future,fantasy` is the two papers in each city, and takes the
   same `seed`, `style` and `size`. `?only=journalists` is who writes them.
 
@@ -84,6 +86,8 @@ pull request (Costa, 23 December 2026).
     the rules looks at it. `you.ts` is who they are.
   - `paper.ts` reads a finished day the way the local paper would: which story leads, who's in the
     photo and what else goes in. It's the same kind of thing, and nothing in the rules looks at it.
+  - `gossip.ts` is when a driver says something about one of the others, and which thing. It has dice of its
+    own, so it can't change how a day goes.
   - `edition.ts` does the same for the two papers that come out instead on a day worth remembering.
     `milestoneOf` in `progress.ts` says which days those are.
   - `familiar.ts` says how well the player knows each driver, what's come out about them and what's new.
@@ -100,6 +104,7 @@ pull request (Costa, 23 December 2026).
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `papers/` has a file for each city, with everything its two papers have ever written.
+  `gossip.ts` is what the drivers say about each other, and what they make of each other.
   - `normal/`, `future/` and `fantasy/` have what belongs to one city: its streets and landmarks in
     `map.ts`, what goes on there in `conditions.ts` and what comes of it in `encounters.ts`. Its
     pictures are in the folder with the same name in `src/art/`, its sounds in `src/sound/normal.ts`
@@ -150,7 +155,13 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
   `cancelNews` is what the paper says when they don't turn up. With a `city` they only work there. Who
   they are goes in `dossiers.ts`, with three facts in the order they come out. The titles are on show from
-  the start, so they can't give anything away.
+  the start, so they can't give anything away. Then give them something to say about at least five of the
+  others, and three of the others something to say about them.
+- **Something one driver says about another:** a line under them in `gossip.ts`, with `${'kev'}` where the name
+  goes, or `${full('kev')}` for all of it. Never type a name: the game puts it in, in the colour of their car.
+  `needs` ties a line to a condition. It has to fit three lines of the bubble on a phone 360 wide, which is
+  about 60 letters, and `npm run screens` says if it doesn't. If it's a story, it goes under “Stories they
+  tell” in [docs/cast.md](docs/cast.md), so that anybody else who tells it gets it right.
 - **A talent:** `talent` on the driver, and how they came by it in `dossiers.ts`. It's an ordinary trait
   that's always at work, and nobody's told about it until they've done enough journeys. Keep it to about
   2, on something their other traits don't help with, and keep it to a few drivers.

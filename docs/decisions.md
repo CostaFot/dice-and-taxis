@@ -46,6 +46,24 @@ everybody is is in [cast.md](cast.md).
   somebody having a hard time.
 - **A good line stays.** Fewer and better beats more.
 
+## What they say about each other
+
+From Costa's brief on gossip, 24 December 2026.
+
+- **It's in the bubble they already talk in,** on about one ride in three, in place of what they'd have said
+  as they set off. It waits for a stretch of road that's long enough to read it on.
+- **It never changes anything.** Nobody's fare, dice or stars depend on it, there's nothing to answer and
+  nothing keeps score. A day goes the same way with it as it would have without.
+- **Names are in the colour of that driver's car,** in heavier type with a line round them, so they stand out
+  without the colour as well.
+- **Everybody has an opinion and sticks to it.** Two of them can tell the same story differently. Nobody's
+  everybody's favourite, and nobody's the one they all pick on.
+- **It's never about the passenger,** and it can't say that something's happened today when it might not have.
+  The weather's the exception, because it asks first.
+- **It can hint at what somebody's hiding.** It can't say it.
+- **You hear all of somebody's lines before any of them comes round again.** They're remembered in the same
+  list as the encounters.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It

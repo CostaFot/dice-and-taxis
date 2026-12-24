@@ -1062,6 +1062,23 @@ export interface ActiveEncounter {
   conditions: ConditionId[];
 }
 
+export type GossipCategory = 'opinion' | 'rivalry' | 'respect' | 'reputation' | 'shared_history' | 'rumour' | 'personal_revelation';
+
+/** A piece of a line: some words, or somebody else's name, which gets drawn in the colour of their car. */
+export type Segment = { type: 'text'; text: string } | { type: 'driver_ref'; driver: DriverId; full?: true };
+
+/** Something one driver says about another. */
+export interface Gossip {
+  id: string;
+  speaker: DriverId;
+  category: GossipCategory;
+  segments: readonly Segment[];
+  /** Only said while all of these are going on. */
+  needs?: readonly ConditionId[];
+  /** How likely it is. 1 when left out. */
+  weight?: number;
+}
+
 export interface Ride {
   driver: DriverId;
   fare: number;
@@ -1081,6 +1098,8 @@ export interface Ride {
   saved: boolean;
   mood: 'calm' | 'good' | 'bad';
   says: string;
+  /** Which line of gossip that is, if it's one. */
+  gossip?: string;
   /** Only for drivers with a `Power`. What the meter says. */
   gauge?: number;
   /** What they've been told to turn into. */
@@ -1200,6 +1219,8 @@ export interface Run {
   seen: string[];
   /** The ones from earlier days, latest last. */
   heard: string[];
+  /** Gossip the player's been told, today and before, latest last. */
+  overheard?: string[];
   /** This journey's paperwork, turned into a result on arrival. */
   ledger: LedgerLine[];
   highlights: Highlight[];

@@ -3,16 +3,18 @@ import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
 import { edition } from '../src/game/edition.ts';
+import { nameIn, plain } from '../src/game/gossip.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
-import type { CityId, ConditionId, Driver, DriverId, Run } from '../src/game/types.ts';
+import type { CityId, ConditionId, Driver, DriverId, Gossip, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { fork, meet, riding } from '../test/helpers.ts';
@@ -20,7 +22,7 @@ import { fork, meet, riding } from '../test/helpers.ts';
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, everything that can be going on, the biggest sums, every choice, every driver and their dossier, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, everything that can be going on, the biggest sums, every choice, every driver, their dossier and everything they say about each other, the photo, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -402,6 +404,26 @@ async function papers(page: Page): Promise<void> {
   }
 }
 
+/** Everything they say about each other, in the bubble on a real ride. If one's too long, the map jumps when it's said. */
+async function gossip(page: Page): Promise<void> {
+  const [first] = GOSSIP as readonly [Gossip];
+  const run = riding(first.speaker);
+  Object.assign(run.ride as Ride, { says: plain(first), gossip: first.id });
+  const lines = GOSSIP.map(({ segments }) => segments.map((each) => (each.type === 'text' ? each.text : `<b class="mention">${nameIn(each)}</b>`)).join(''));
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    await open(page, run);
+    const tooLong = await page.ask<string[]>(`document.fonts.ready.then(() => {
+      const bubble = document.querySelector('.driving .speech:has(.mention)');
+      return ${JSON.stringify(lines)}.filter((line) => {
+        bubble.firstChild.innerHTML = line;
+        return bubble.offsetHeight > parseFloat(getComputedStyle(bubble).minHeight) || bubble.scrollWidth > bubble.clientWidth;
+      });
+    })`);
+    for (const line of tooLong) report(`too long for the bubble: ${line.replace(/<[^>]*>/g, '')}`, `${width}×${height}`);
+  }
+}
+
 /**
  * Both papers in every city, on the days when one of them had the most to say. They set themselves again when
  * the phone changes. They do it by measuring, which goes wrong if anything's still on its way from one size to
@@ -486,7 +508,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, dossiers, papers, editions, photo })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, sums, choices, cast, dossiers, papers, editions, gossip, photo })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

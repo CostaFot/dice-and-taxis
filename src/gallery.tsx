@@ -15,6 +15,7 @@ import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
 import type { Press, TitleId } from './game/edition.ts';
 import { PERKS } from './content/perks.ts';
 import { DRIVERS } from './content/drivers.ts';
+import { GOSSIP } from './content/gossip.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
@@ -28,9 +29,11 @@ import { lightFor } from './ui/format.ts';
 import { PRESSES } from './content/papers/index.ts';
 import { Edition } from './ui/Edition.tsx';
 import { FrontPage } from './ui/FrontPage.tsx';
-import { SoundButton } from './ui/parts.tsx';
+import { Says } from './ui/Ride.tsx';
+import { SoundButton, Speech } from './ui/parts.tsx';
 import { game } from './ui/store.ts';
 import { play, STYLES } from '../scripts/bot.ts';
+import { plain } from './game/gossip.ts';
 import { loadoutFor, newSave } from './game/progress.ts';
 import { startRun } from './game/run.ts';
 import { keyOf, streetsNow, unkey } from './game/trouble.ts';
@@ -39,6 +42,7 @@ import '@fontsource/barlow-condensed/800-italic.css';
 import '@fontsource/barlow-condensed/900.css';
 import '@fontsource/barlow-semi-condensed/500.css';
 import '@fontsource/barlow-semi-condensed/700.css';
+import '@fontsource-variable/shantell-sans';
 import './styles/palette.css';
 import './styles/cities.css';
 import './styles/art.css';
@@ -306,6 +310,33 @@ function Papers() {
   );
 }
 
+/** Everything the drivers say about each other, as it looks on the way. `?only=gossip&who=doris,kev&size=360x640&light=night`. */
+function Overheard() {
+  const width = parseInt(query.get('size') ?? '390', 10);
+  const who = query.get('who')?.split(',');
+  return (
+    <div className="row">
+      {DRIVERS.filter(({ id }) => !who || who.includes(id)).map((d) => (
+        <div key={d.id} className={`app app-${light}`} style={{ flexShrink: 0, width, height: 'auto' }}>
+          <section className="sheet" style={{ gap: 10, maxHeight: 'none' }}>
+            {GOSSIP.filter(({ speaker }) => speaker === d.id).map((line) => (
+              <div key={line.id} className="driving" title={`${line.id}, ${line.category}`}>
+                <Portrait id={d.id} className="portrait-big" />
+                <div className="driving-who">
+                  <h1>{d.name}</h1>
+                </div>
+                <Speech>
+                  <Says says={plain(line)} gossip={line.id} />
+                </Speech>
+              </div>
+            ))}
+          </section>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /**
  * Both papers after a day somebody else played, in as many cities as you like.
  * `?only=editions&stage=normal,future,fantasy&seed=40,41&style=1&size=375x553`. A seed's edition is also how many there've been.
@@ -389,6 +420,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
       {only === 'events' && <Events />}
       {(!only || only === 'bursts') && <Bursts />}
       {only === 'paper' && <Papers />}
+      {only === 'gossip' && <Overheard />}
       {only === 'editions' && <Editions presses={presses} />}
       {(!only || only === 'press') && (
         <div className="row">
@@ -420,7 +452,8 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
 }
 
 // The rest of the app's styles would only get in the way of the drawings.
-if (only === 'paper' || only === 'editions') await import('./styles/app.css');
+if (only === 'paper' || only === 'editions' || only === 'gossip') await import('./styles/app.css');
+if (only === 'gossip') await import('./styles/dossier.css');
 const stages = (query.get('stage')?.split(',') ?? ['normal']) as CityId[];
 const presses = only === 'editions' ? await Promise.all(stages.map(async (city) => [city, await PRESSES[city]()] as const)) : [];
 createRoot(document.getElementById('root') as HTMLElement).render(<Gallery presses={presses} />);

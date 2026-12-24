@@ -35,7 +35,7 @@ export interface Save {
   /** Drivers whose hidden trait is known, and drivers ridden with. */
   known: DriverId[];
   met: DriverId[];
-  /** Encounters they've had, latest last. */
+  /** Encounters they've had and gossip they've been told, latest last. */
   heard: string[];
   days: number;
   best: number;
@@ -202,13 +202,14 @@ export const tripsIn = (save: Save): NonNullable<Run['trips']> =>
 /** Banks a finished run. Even a terrible day is worth something. */
 export function bank(save: Save, run: Run): Save {
   const { total } = scoreRun(run);
+  const had = [...(run.overheard ?? []), ...run.seen];
   const city = cityOf(run);
   return {
     ...save,
     points: save.points + total,
     known: [...new Set([...save.known, ...run.known])],
     met: [...new Set([...save.met, ...run.met])],
-    heard: [...save.heard.filter((id) => !run.seen.includes(id)), ...run.seen],
+    heard: [...save.heard.filter((id) => !had.includes(id)), ...had],
     history: historyWith(save, run),
     days: save.days + 1,
     best: Math.max(save.best, total),
