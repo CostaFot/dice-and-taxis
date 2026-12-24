@@ -274,7 +274,7 @@ export function listen(): void {
   document.addEventListener(
     'click',
     ({ target }) => {
-      const on = target instanceof Element ? target.closest('button:not(:disabled), .way input') : null;
+      const on = target instanceof Element ? target.closest('button:not(:disabled)') : null;
       if (on?.closest('.stepper, .mute')) return;
       // Nearly everything sounds the same. A button that shouldn't says so.
       if (on instanceof HTMLElement) play([{ play: (on.dataset.sound ?? 'tap') as EffectId }]);
