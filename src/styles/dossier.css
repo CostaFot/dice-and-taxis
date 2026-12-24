@@ -186,6 +186,12 @@
   }
 }
 
+/* A few of the cars are nearly as pale as a card. */
+.dossier-top .speech,
+.dossier-shut span {
+  box-shadow: 0 0 0 1.5px var(--line);
+}
+
 .dossier-top .speech {
   margin: 48px 12px 14px 0;
   border-bottom-left-radius: 0;

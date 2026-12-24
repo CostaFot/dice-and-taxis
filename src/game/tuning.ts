@@ -194,7 +194,7 @@ export const levelCost = (level: number): number => 250 + 160 * (level - 1);
 
 /**
  * How many journeys a driver has to finish with you before each thing about them comes out, and
- * then their talent. Four or five journeys get finished in a day, out of 48 people who might turn up,
+ * then their talent. Four or five journeys get finished in a day, out of 50 people who might turn up,
  * so after ten days you've ridden with about ten of them twice, five three times and two or three four
  * times. Somebody who picks people they know gets to the end of a first dossier in about five days.
  */
