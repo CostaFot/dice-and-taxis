@@ -1424,7 +1424,19 @@ q > .mention:first-child {
   line-height: 1.1;
 }
 
-.ability-icon .ability-wait {
+/* “free” is wider than a price, and there's no room next to it for that. */
+.abilities:has(> :nth-child(5)) .ability-icon small {
+  right: -19px;
+  left: auto;
+  padding-inline: 3px;
+  font-size: 11.5px;
+}
+
+.abilities:has(> :nth-child(5)) .ability-icon .ability-wait {
+  right: auto;
+}
+
+.abilities .ability-icon.ability-icon .ability-wait {
   top: 50%;
   left: 50%;
   translate: -50% -50%;
@@ -1831,7 +1843,7 @@ q > .mention:first-child {
 .sheet-encounter {
   --tip: 0px;
   --says: 0px;
-  --words: calc(414px + var(--tip) + var(--says));
+  --words: calc(425px + var(--tip) + var(--says));
   --least: 140px;
   --room: max(var(--least) - var(--tip) - var(--says), 100cqh - var(--strip) - var(--words));
   /* How far the drawing goes up under the roof. */
@@ -2760,13 +2772,9 @@ q > .mention:first-child {
 
 @container phone (max-height: 650px) {
   .rows {
-    gap: 4px;
-  }
-}
-
-@container phone (max-height: 600px) {
-  .rows {
     --least: 56px;
+
+    gap: 4px;
   }
   .ability {
     height: 50px;
@@ -2780,9 +2788,12 @@ q > .mention:first-child {
   .ability-icon svg {
     height: 20px;
   }
+}
+
+@container phone (max-height: 600px) {
   .view,
   .sheet-encounter {
-    --least: 134px;
+    --least: 123px;
     --top: 13px;
   }
   .speech-up {
