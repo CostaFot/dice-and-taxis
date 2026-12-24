@@ -23,6 +23,17 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.26.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'You start in Normal City with 46 drivers. 12 more can turn up from level 4, and the other cities open at 5, 6 and 7.', ticket: 'COS-628', issue: 37 },
+      { says: 'If you’d played before this version, you keep all four cities and every driver.', ticket: 'COS-628', issue: 37 },
+      { says: 'A day with anything new in it ends with a page of cards. Tap one to turn it over. If you don’t, they turn over by themselves.', ticket: 'COS-628', issue: 37 },
+      { says: 'The clock waits for you on the first booking of the day, until you tap a driver. The rest of the day doesn’t.', ticket: 'COS-628', issue: 37 },
+      { says: 'Every city has an emblem: a cone, a chip, a castle or an octopus. They’re next to the names when you pick one.', ticket: 'COS-628', issue: 38 },
+    ],
+  },
+  {
     version: '0.24.0',
     date: '2026-12-25',
     changes: [
