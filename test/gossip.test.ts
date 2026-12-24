@@ -43,8 +43,8 @@ describe('what the drivers say about each other', () => {
   it('joins up into a line that reads properly', () => {
     for (const line of GOSSIP) {
       expect(line.segments.every((segment) => segment.type !== 'text' || segment.text !== ''), line.id).toBe(true);
-      expect(plain(line), line.id).toMatch(/^[“A-Z].*[.?”]$/);
-      expect(plain(line), line.id).not.toMatch(/ {2}|["']| [.,?]|undefined/);
+      expect(plain(line), line.id).toMatch(/^[“‘A-Z].*[.?!’”]$/);
+      expect(plain(line), line.id).not.toMatch(/ {2}|["']| [.,?!]|undefined/);
     }
     expect(plain(gossipBy('norman-picketts') as Gossip)).toBe('Doris Pickett and Kev Pickett. One surname. Lazy.');
     expect(plain(gossipBy('dunmores-tiny') as Gossip)).toBe('“Tiny gave us a push once.” “We were parked, Keith.”');

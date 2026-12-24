@@ -42,6 +42,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'doris-gloria', category: 'shared_history', segments: say`${'gloria'} took my picture, bless her. I took the camera.` },
     { id: 'doris-voss', category: 'personal_revelation', segments: say`${'voss'} asked if I’d had anything removed. Only from banks.` },
     { id: 'doris-dunmores', category: 'reputation', segments: say`If I’m followed I ask ${full('dunmores')} the way. Nobody gets past.` },
+    { id: 'doris-roxie', category: 'respect', segments: say`${'roxie'} swears like a docker, bless her. I’ve borrowed two.` },
+    { id: 'doris-vito', category: 'reputation', segments: say`I’ve never met ${'vito'}, dear. He sends his love.` },
+    { id: 'doris-hexa', category: 'shared_history', segments: say`${'hexa'} offered me the whole world. I said no, dear, I’ve got a cat.` },
+    { id: 'doris-cardboard-rain', category: 'shared_history', needs: ['rain'], segments: say`${'cardboard'}’s car was out in the rain. I’ve hung it on the line.` },
   ]),
 
   // Scared of nobody but Doris. Respects anybody who can keep up, or keep hold of their soup.
@@ -57,6 +61,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'kev-handbrake', category: 'opinion', segments: say`Whole car to pick from, and ${'handbrake'} goes with that bit.` },
     { id: 'kev-vesper', category: 'shared_history', segments: say`Gave ${'vesper'} a lift. He said he felt alive. He wasn’t happy.` },
     { id: 'kev-cabby-rain', category: 'rivalry', needs: ['rain'], segments: say`${'cabby'} brakes for water. I love racing it in this.` },
+    { id: 'kev-kenji', category: 'respect', segments: say`${'kenji'} overtook me sideways. Looking at me. With a cup of TEA.` },
+    { id: 'kev-roxie', category: 'shared_history', segments: say`${'roxie'} told me to stand up straight. I was driving. I did it.` },
+    { id: 'kev-singh', category: 'shared_history', segments: say`${'singh'} taught me. He said I’d go far. I got there by lunch.` },
+    { id: 'kev-momentum', category: 'rivalry', segments: say`${'momentum'} beat me through a shop. I didn’t know you could.` },
   ]),
 
   // Trusts nobody but Steve. He's got all the evidence, and he's wrong about every one of them.
@@ -74,6 +82,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'norman-barry', category: 'reputation', segments: say`${'barry'} says it’s only soup. It’s always only soup.` },
     { id: 'norman-cabby-aliens', category: 'rumour', needs: ['aliens'], segments: say`They’ve got everybody looking up. Nobody’s watching ${'cabby'}.` },
     { id: 'norman-doris-festival', category: 'rumour', needs: ['festival'], segments: say`I asked ${'doris'} why it’s lids. She offered me a sweet. She knows.` },
+    { id: 'norman-cassandra', category: 'rivalry', segments: say`${'cassandra'} blames pigeons. That’s what lamp posts want.` },
+    { id: 'norman-pompom', category: 'rumour', segments: say`Nobody knows what ${'pompom'} is. Somebody knows.` },
+    { id: 'norman-flashstep', category: 'opinion', segments: say`${'flashstep'} has never once followed me. That’s how I know.` },
+    { id: 'norman-examiner', category: 'respect', segments: say`${'examiner'} writes it all down. At last. Somebody’s owned up.` },
   ]),
 
   // On good terms with all of them, and keeping score. Handbrake's the competition and Vesper's a work in progress.
@@ -89,6 +101,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'bernadette-voss', category: 'respect', segments: say`${'voss'} calls it medicine. She still rings me before a big one.` },
     { id: 'bernadette-dunmores', category: 'shared_history', segments: say`${full('dunmores')} came to renew their vows. Three are in dispute.` },
     { id: 'bernadette-barry', category: 'personal_revelation', segments: say`I let ${'barry'} win at cards. He’d bet his lunch.` },
+    { id: 'bernadette-pompom', category: 'rumour', segments: say`I’ve asked upstairs what ${'pompom'} is. They’re checking.` },
+    { id: 'bernadette-hexa', category: 'rivalry', segments: say`${'hexa'} offered for my soul. I said it’s on loan.` },
+    { id: 'bernadette-mortimer', category: 'shared_history', segments: say`${'mortimer'} and I go back. He did the lid. I did the lift.` },
+    { id: 'bernadette-miss-behave', category: 'opinion', segments: say`${'missBehave'} and I both do evenings. She gets the bigger crowd.` },
   ]),
 
   // Likes everybody, and has eaten something of theirs. Never notices that it's odd.
@@ -104,6 +120,9 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'barry-gloria', category: 'reputation', segments: say`${'gloria'} says I’m in all her photos. I was only in the queue.` },
     { id: 'barry-steve', category: 'shared_history', segments: say`I took ${'steve'} for a pie once. He asked the man for one food.` },
     { id: 'barry-voss-deep', category: 'shared_history', needs: ['deepOne'], segments: say`I asked ${'voss'} if you can eat the harbour thing. “Which bit?”` },
+    { id: 'barry-burst', category: 'opinion', segments: say`${'burst'} says nine of his rules are lunch. I’ve got the same nine.` },
+    { id: 'barry-stavros', category: 'respect', segments: say`${'stavros'} asked if I’d eaten. I had. He asked again. I love him.` },
+    { id: 'barry-pompom', category: 'personal_revelation', segments: say`I shared a pie with ${'pompom'}. I want that known. I shared.` },
   ]),
 
   // Everybody's a picture. Soft on Tiny, sweet on Vesper, and never anywhere Handbrake says he'll be.
@@ -119,6 +138,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'gloria-steve', category: 'opinion', segments: say`${'steve'} hides behind a newspaper. It’s upside down, darling.` },
     { id: 'gloria-doris', category: 'shared_history', segments: say`I photographed ${'doris'} once. I’ve not seen the camera since.` },
     { id: 'gloria-vesper-fog', category: 'personal_revelation', needs: ['fog'], segments: say`In this fog they all look like ${'vesper'}. I’ve waved at a bin.` },
+    { id: 'gloria-influencer', category: 'reputation', segments: say`${'influencer'} gets in all my pictures. I sell them as ‘Man, lost’.` },
+    { id: 'gloria-flashstep', category: 'opinion', segments: say`My best picture of ${'flashstep'}, darling? It’s a hedge.` },
+    { id: 'gloria-miss-behave', category: 'respect', segments: say`${'missBehave'} finds the light before I’ve found the lens, darling.` },
+    { id: 'gloria-blur', category: 'reputation', segments: say`${'blur'} is always just leaving, darling. I’ve got an album of elbow.` },
   ]),
 
   // Thinks they're all fans. In awe of Doris and jealous of CABBY, and he'd only admit to one of those.
@@ -132,6 +155,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'handbrake-norman', category: 'opinion', segments: say`${'norman'} plays my songs backwards. That’s still a play, mate.` },
     { id: 'handbrake-voss', category: 'reputation', segments: say`${'voss'} says my set’s a health risk. I put it on the poster.` },
     { id: 'handbrake-kev', category: 'respect', segments: say`${'kev'}’s driving got my hands in the air, mate. Then my feet.` },
+    { id: 'handbrake-roxie', category: 'shared_history', segments: say`${'roxie'} put my speaker in the canal, mate. What a drop.` },
+    { id: 'handbrake-alex', category: 'opinion', segments: say`${'alex'} heard my set and said ‘loud’. From them that’s a love song.` },
+    { id: 'handbrake-snooze', category: 'respect', segments: say`${'snooze'} slept through my set, mate. In time. He’s a natural.` },
+    { id: 'handbrake-jiyoon', category: 'shared_history', segments: say`${'jiyoon'} muted me, mate. In real life. I still don’t know how.` },
   ]),
 
   // Keeping an eye on all of them, and fonder of them than he's supposed to be.
@@ -147,6 +174,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'steve-kev', category: 'reputation', segments: say`${'kev'} told me how fast he goes. I’ve had to buy a new notebook.` },
     { id: 'steve-barry', category: 'shared_history', segments: say`${'barry'} took me for a pie, as mates do. I ordered it perfectly.` },
     { id: 'steve-tiny-derby', category: 'opinion', needs: ['derby'], segments: say`I love the derby. ${'tiny'} said she supports the referee, so I said same.` },
+    { id: 'steve-stavros', category: 'personal_revelation', segments: say`${'stavros'} introduced me to everybody. By name. I’d rather he hadn’t.` },
+    { id: 'steve-flashstep', category: 'opinion', segments: say`I’m keeping an eye on ${'flashstep'}. I think.` },
+    { id: 'steve-cassandra', category: 'shared_history', segments: say`${'cassandra'} showed me her folder. I’m in it. Under ‘normal’.` },
+    { id: 'steve-grit', category: 'shared_history', segments: say`I asked ${'grit'} about his weekend. ‘Long,’ he said. I wrote ‘long’.` },
   ]),
 
   // Remembers every kindness anybody's done her. There haven't been that many, so she's kept them all.
@@ -163,6 +194,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'tiny-gloria', category: 'personal_revelation', segments: say`${'gloria'} got one of me with nobody running. It’s on my fridge.` },
     { id: 'tiny-cabby', category: 'shared_history', segments: say`I patted ${'cabby'} to say well done. I’m paying for the roof.` },
     { id: 'tiny-steve-strike', category: 'opinion', needs: ['strike'], segments: say`${'steve'}’s got the name of everyone on strike. He’s sending cards.` },
+    { id: 'tiny-teddy', category: 'personal_revelation', segments: say`${'teddy'} asked who looks after me. Nobody. So he’s done a rota.` },
+    { id: 'tiny-hexa', category: 'opinion', segments: say`${'hexa'} says it’ll end the world. I’ve knitted it a little hat.` },
+    { id: 'tiny-xandria', category: 'shared_history', segments: say`${'xandria'} called me ‘a worthy foe’. I’ve had it put on a mug.` },
+    { id: 'tiny-madoria', category: 'shared_history', segments: say`${'madoria'} looked cold, so I walked behind her. Something left.` },
   ]),
 
   // Sees them all as patients, past or future. Admires Tiny's work. Isn't giving Sister Bernadette the credit.
@@ -179,6 +214,9 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'voss-gloria', category: 'opinion', segments: say`I told ${'gloria'} she had an excellent spleen. She’s had it framed.` },
     { id: 'voss-doris', category: 'reputation', segments: say`I asked ${'doris'} for her medical history. She asked for a solicitor.` },
     { id: 'voss-norman-zombies', category: 'rumour', needs: ['zombies'], segments: say`${'norman'} says the zombies are actors. I signed for two of them.` },
+    { id: 'voss-pompom', category: 'shared_history', segments: say`I X-rayed ${'pompom'}. I’ve got my shoe back.` },
+    { id: 'voss-mortimer', category: 'rivalry', segments: say`${'mortimer'} waited by my theatre. I saved people out of spite.` },
+    { id: 'voss-burst', category: 'shared_history', segments: say`${'burst'} said it was his aura. It was wind. I billed for aura.` },
   ]),
 
   // Keith thinks well of everybody. Marge was there.
@@ -195,6 +233,11 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'dunmores-steve', category: 'shared_history', segments: say`“${'steve'} asked where we were Tuesday.” “Lost.” “I said that.”` },
     { id: 'dunmores-gloria', category: 'shared_history', segments: say`“${'gloria'} took our photo.” “Speed camera, Keith.” “Nice one.”` },
     { id: 'dunmores-voss', category: 'opinion', segments: say`“${'voss'} says it’s my heart.” “She said HAVE a heart, Keith.”` },
+    { id: 'dunmores-tanaka', category: 'shared_history', segments: say`“${'tanaka'} sent us a timetable.” “Our row’s on it.” “Twenty past.”` },
+    { id: 'dunmores-grit', category: 'opinion', segments: say`“Nice chat with ${'grit'}.” “He said ‘no’.” “It was a nice ‘no’.”` },
+    { id: 'dunmores-singh', category: 'shared_history', segments: say`“${'singh'} gave us directions.” “He gave us a look.”` },
+    { id: 'dunmores-momentum', category: 'rumour', segments: say`“${'momentum'} asked the way.” “She asked a wall, Keith.”` },
+    { id: 'dunmores-chronos', category: 'rumour', segments: say`“${'chronos'} says we’ll get there.” “Ask her WHEN, Keith.”` },
   ]),
 
   // Would like to be liked, and keeps a record. Doris is at the top of it. Kev isn't on it, because of the leaf.
@@ -211,6 +254,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'cabby-gloria', category: 'opinion', segments: say`${'gloria'} said smile. I turned on every light. It was a good smile.` },
     { id: 'cabby-bernadette', category: 'respect', segments: say`${'bernadette'} has my manual. She is looking for the soul.` },
     { id: 'cabby-norman-aliens', category: 'respect', needs: ['aliens'], segments: say`If the ship invites me, I will say no. ${'norman'} would worry.` },
+    { id: 'cabby-gearshift', category: 'personal_revelation', segments: say`${'gearshift'} has knees. He says they hurt. I would like that.` },
+    { id: 'cabby-voltage', category: 'personal_revelation', segments: say`${'voltage'} charged me. I could hear colours. Again, please.` },
+    { id: 'cabby-examiner', category: 'respect', segments: say`${'examiner'} gave me forty faults. I have learned them all.` },
+    { id: 'cabby-cassandra', category: 'shared_history', segments: say`${'cassandra'} asked if I listen. I said always. She cheered.` },
   ]),
 
   // Courteous about all of them, which takes some doing with Norman. Tiny surprised him, and very little does.
@@ -227,5 +274,356 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'vesper-doris', category: 'respect', segments: say`${'doris'} saves me the red sweets. We’ve never discussed it.` },
     { id: 'vesper-steve', category: 'shared_history', segments: say`${'steve'} wanted my life story. He’s only brought the one pen.` },
     { id: 'vesper-handbrake', category: 'rivalry', segments: say`${'handbrake'} put a ‘drop’ in a minuet. I knew the composer.` },
+    { id: 'vesper-mortimer', category: 'respect', segments: say`${'mortimer'} admired my box. He asked who did the hinges.` },
+    { id: 'vesper-teddy', category: 'personal_revelation', segments: say`${'teddy'} knitted me mittens. I was feared, once. One wears them.` },
+    { id: 'vesper-chronos', category: 'shared_history', segments: say`${'chronos'} says we met in 1840. She still owes me a hat.` },
+    { id: 'vesper-hexa', category: 'opinion', segments: say`${'hexa'} says it’s older than I am. One does so enjoy being the boy.` },
+  ]),
+
+  // Sees them all as customers, suppliers or parts. Doesn't know why they're laughing.
+  ...by('cardboard', [
+    { id: 'cardboard-voltage', category: 'shared_history', segments: say`${'voltage'} gave my car a jump start. It’s a smaller car now.` },
+    { id: 'cardboard-norman', category: 'reputation', segments: say`${'norman'} and I share a supplier. He gets the foil. I get the tube.` },
+    { id: 'cardboard-tanaka', category: 'shared_history', segments: say`${'tanaka'} asked me for an invoice. I cut her one out of the door.` },
+    { id: 'cardboard-vito', category: 'personal_revelation', segments: say`${'vito'} said nice car, shame if it rained. How does he KNOW?` },
+    { id: 'cardboard-gearshift', category: 'rivalry', segments: say`${'gearshift'} folds up as well. People pay extra for his.` },
+    { id: 'cardboard-barry', category: 'shared_history', segments: say`I do a deal on ${'barry'}’s pie boxes. That’s most of the bonnet.` },
+    { id: 'cardboard-priya', category: 'shared_history', segments: say`${'priya'} looked at my car and cried. Then she fixed it with gum.` },
+  ]),
+
+  // Respects anybody with manners or paperwork. Never says anything twice, or quite says it once.
+  ...by('vito', [
+    { id: 'vito-cardboard', category: 'opinion', segments: say`${'cardboard'} has a nice car. A shame if it rained, I told him.` },
+    { id: 'vito-hexa', category: 'respect', segments: say`I read ${'hexa'}’s contract. All of it. I’d like to meet its mother.` },
+    { id: 'vito-teddy', category: 'personal_revelation', segments: say`${'teddy'} hugged me. In public. He’s under my protection now.` },
+    { id: 'vito-examiner', category: 'rivalry', segments: say`${'examiner'} took down my number plate. I took down hers.` },
+    { id: 'vito-doris', category: 'reputation', segments: say`${'doris'} and I have never met. We’ve both said so.` },
+  ]),
+
+  // Loves them all, and has fed most of them. Can't understand anybody who's on time.
+  ...by('stavros', [
+    { id: 'stavros-tanaka', category: 'shared_history', segments: say`I said two o’clock. ${'tanaka'} came at two! I was in the bath!` },
+    { id: 'stavros-vito', category: 'rivalry', segments: say`${'vito'} knows people. Please! I know who he’s scared of.` },
+    { id: 'stavros-steve', category: 'opinion', segments: say`${'steve'}? I know him very well. He’s never told me one thing.` },
+    { id: 'stavros-mortimer', category: 'rivalry', segments: say`${'mortimer'} knows more people than I do. But mine talk.` },
+    { id: 'stavros-momentum', category: 'shared_history', segments: say`${'momentum'} never stops to say hello. So I threw her a loaf.` },
+    { id: 'stavros-dunmores', category: 'shared_history', segments: say`${full('dunmores')}! I was at the wedding. They were late. Separately.` },
+    { id: 'stavros-grit', category: 'shared_history', segments: say`${'grit'} came for lunch. He said ‘Hm’. We’re still talking about it.` },
+  ]),
+
+  // Reviews everybody's entrance. Kind about most of them, and generous to Rex, who needs it.
+  ...by('missBehave', [
+    { id: 'miss-behave-flashstep', category: 'opinion', segments: say`${'flashstep'} made an entrance. Nobody saw. The WASTE, darling.` },
+    { id: 'miss-behave-bernadette', category: 'shared_history', segments: say`${'bernadette'} and I share a dressmaker. She went for the black.` },
+    { id: 'miss-behave-voltage', category: 'shared_history', segments: say`${'voltage'} did my lights once. Nobody could look. Heaven.` },
+    { id: 'miss-behave-rex', category: 'rivalry', segments: say`${'rex'} thinks it’s his crowd. Let him wave, darling.` },
+    { id: 'miss-behave-examiner', category: 'reputation', segments: say`${'examiner'} gave my entrance seven faults. One was ‘hat’.` },
+    { id: 'miss-behave-priya', category: 'respect', segments: say`I went on with no zip. ${'priya'} had string. Nobody knew, darling.` },
+  ]),
+
+  // Not bothered about any of them. Would be, if they left.
+  ...by('alex', [
+    { id: 'alex-handbrake', category: 'shared_history', segments: say`${'handbrake'} asked about his set. I said loud. He hugged me.` },
+    { id: 'alex-roxie', category: 'personal_revelation', segments: say`${'roxie'} gave me a satsuma. I’ve still got it. It’s a bad idea now.` },
+    { id: 'alex-pablo', category: 'personal_revelation', segments: say`${'pablo'} did a poem about a leaf. It’s fine. I’ve cried twice.` },
+    { id: 'alex-teddy', category: 'personal_revelation', segments: say`${'teddy'} waves till you’ve gone. I went round again. Twice.` },
+    { id: 'alex-singh', category: 'shared_history', segments: say`${'singh'} asked what I’d learned. I said ‘something’. He beamed.` },
+    { id: 'alex-snooze', category: 'respect', segments: say`${'snooze'} gets it.` },
+  ]),
+
+  // Worries about all of them, a little, and does something about it.
+  ...by('teddy', [
+    { id: 'teddy-grit', category: 'respect', segments: say`I ask ${'grit'} how the horse is. He says fine. One day he’ll tell me.` },
+    { id: 'teddy-vesper', category: 'opinion', segments: say`${'vesper'}’s hands are ever so cold. I’ve done him some mittens.` },
+    { id: 'teddy-roxie', category: 'reputation', segments: say`${'roxie'} shouts at everybody she likes. I’ve never felt so liked.` },
+    { id: 'teddy-snooze', category: 'shared_history', segments: say`I tucked ${'snooze'} in at the lights. You would, wouldn’t you?` },
+    { id: 'teddy-zip', category: 'shared_history', segments: say`${'zip'} sat still for me once. A whole second. I was ever so proud.` },
+    { id: 'teddy-alex', category: 'shared_history', segments: say`${'alex'} drove past three times, so I kept waving. It’s only polite.` },
+  ]),
+
+  // Treats them all like somebody's kids, which most of them need.
+  ...by('roxie', [
+    { id: 'roxie-kev', category: 'shared_history', segments: say`${'kev'} gave me lip. I gave him a satsuma. He said thank you.` },
+    { id: 'roxie-handbrake', category: 'rivalry', segments: say`${'handbrake'} says he plays live. He was eating a sandwich.` },
+    { id: 'roxie-alex', category: 'opinion', segments: say`${'alex'} says they’re not bothered. I’ve raised three. They’re bothered.` },
+    { id: 'roxie-influencer', category: 'shared_history', segments: say`${'influencer'} put me on the internet. I told him to put me back.` },
+    { id: 'roxie-examiner', category: 'rivalry', segments: say`${'examiner'} failed me for language. I hadn’t fucking started.` },
+  ]),
+
+  // Keeps minutes on them. Admires Priya, and has put it in writing.
+  ...by('tanaka', [
+    { id: 'tanaka-stavros', category: 'shared_history', segments: say`${'stavros'} said lunch at two. It was served at 18:40. Minuted.` },
+    { id: 'tanaka-zip', category: 'opinion', segments: say`${'zip'} is early for everything. That’s also wrong.` },
+    { id: 'tanaka-priya', category: 'respect', segments: say`${'priya'} had a plan I didn’t have. I’ve asked for the template.` },
+    { id: 'tanaka-dunmores', category: 'reputation', segments: say`${full('dunmores')} row at twenty past. They’ve never once been late.` },
+    { id: 'tanaka-overdrive', category: 'personal_revelation', segments: say`${'overdrive'} salutes me daily. I’ve scheduled it. 09:00.` },
+    { id: 'tanaka-chronos', category: 'respect', segments: say`${'chronos'} sent next year’s minutes. No errors.` },
+  ]),
+
+  // They're all a show that's about to go wrong, and she's fond of the show.
+  ...by('priya', [
+    { id: 'priya-miss-behave', category: 'reputation', segments: say`I gave ${'missBehave'} her two-minute call. That was a Monday.` },
+    { id: 'priya-cardboard', category: 'opinion', segments: say`${'cardboard'}’s car is a good set. Don’t lean on it.` },
+    { id: 'priya-dunmores', category: 'respect', segments: say`${full('dunmores')} are a two-hander. Thirty years. No interval.` },
+    { id: 'priya-madoria', category: 'shared_history', segments: say`${'madoria'}’s ribbons were coming loose. I gave her better string.` },
+    { id: 'priya-tanaka', category: 'rivalry', segments: say`${'tanaka'} has a plan. I’ve got five. Hers has a font.` },
+    { id: 'priya-pompom', category: 'shared_history', segments: say`${'pompom'} ate my prop cake. It’s plaster. It asked for the recipe.` },
+  ]),
+
+  // Only rates people on corners. Rex hasn't got one, Doris won't say, and Momentum Bird took one off him.
+  ...by('kenji', [
+    { id: 'kenji-rex', category: 'rivalry', segments: say`${'rex'} and I raced once. The back of my car won.` },
+    { id: 'kenji-doris', category: 'respect', segments: say`I’ve never raced ${'doris'}. I’ve seen her tyres.` },
+    { id: 'kenji-maximus', category: 'shared_history', segments: say`I took ${'maximus'} up the mountain. He asked who’d bent it.` },
+    { id: 'kenji-flashstep', category: 'reputation', segments: say`${'flashstep'} and I have tea. I’ve never seen him pour it.` },
+    { id: 'kenji-momentum', category: 'shared_history', segments: say`${'momentum'} took a corner with me. She’s still got it.` },
+  ]),
+
+  // Taught Kev. Would have liked to teach the rest of them.
+  ...by('singh', [
+    { id: 'singh-kev', category: 'shared_history', segments: say`I taught ${'kev'}. He knows where it all is. He’s just gone past it.` },
+    { id: 'singh-mortimer', category: 'opinion', segments: say`${'mortimer'} says we all get there in the end. I’d meant the bridge.` },
+    { id: 'singh-blur', category: 'reputation', segments: say`${'blur'} heard my lesson in one second. She says it dragged.` },
+    { id: 'singh-pablo', category: 'opinion', segments: say`There’s a lesson in ${'pablo'}’s poem. It’s about editing.` },
+    { id: 'singh-jiyoon', category: 'shared_history', segments: say`${'jiyoon'} asked who wins at life. Nobody, I said. ‘Lag,’ she said.` },
+    { id: 'singh-burst', category: 'shared_history', segments: say`I drew ${'burst'} a map of the right mountain. He ate it.` },
+  ]),
+
+  // They're all players, and she's worked out who's good.
+  ...by('jiyoon', [
+    { id: 'jiyoon-flashstep', category: 'reputation', segments: say`${'flashstep'}’s the final boss. You can tell. Nobody’s found him.` },
+    { id: 'jiyoon-snooze', category: 'rivalry', segments: say`${'snooze'}’s been paused since I met him. He’s still beating me.` },
+    { id: 'jiyoon-momentum', category: 'respect', segments: say`${'momentum'} never lets go of the button. Respect.` },
+    { id: 'jiyoon-rex', category: 'opinion', segments: say`${'rex'} still has a high score from 1974. I’d have a screenshot.` },
+    { id: 'jiyoon-bernadette', category: 'respect', segments: say`${'bernadette'} calls bingo ‘turn-based’. We talked all night.` },
+  ]),
+
+  // Content, all of them. Except Teddy, who switched it off.
+  ...by('influencer', [
+    { id: 'influencer-grit', category: 'shared_history', segments: say`${'grit'} said ‘no’ to a collab. Just ‘no’. My best numbers ever.` },
+    { id: 'influencer-flashstep', category: 'shared_history', segments: say`I made a video with ${'flashstep'}. It’s me, in a car park, talking.` },
+    { id: 'influencer-gloria', category: 'rivalry', segments: say`${'gloria'} won’t snap me. I’ve stood in front of everyone she has.` },
+    { id: 'influencer-teddy', category: 'personal_revelation', segments: say`${'teddy'} switched me off and asked how I was. No views. Weird.` },
+    { id: 'influencer-hexa', category: 'rivalry', segments: say`${'hexa'} has the eyes, the ears, the cape. Guys, who’s its AGENT?` },
+  ]),
+
+  // Has a page on each of them, and it's nearly always the wrong page. Thinks Norman's close, but it isn't lamp posts.
+  ...by('cassandra', [
+    { id: 'cassandra-norman', category: 'rivalry', segments: say`${'norman'} blames lamp posts, dear. And who sits on them? Pigeons.` },
+    { id: 'cassandra-altitude', category: 'rumour', segments: say`${'altitude'} says they were birds. Thirty years. Nobody told him.` },
+    { id: 'cassandra-cabby', category: 'opinion', segments: say`I asked ${'cabby'} if it was listening. ‘Always,’ it said. Lovely manners.` },
+    { id: 'cassandra-chronos', category: 'personal_revelation', segments: say`${'chronos'} knows which one I’m right about. ONE, dear?` },
+    { id: 'cassandra-pompom', category: 'rumour', segments: say`${'pompom'} says the moon’s a cake. I’ve started a new folder.` },
+  ]),
+
+  // Patient with all of them. Dr Voss is the competition.
+  ...by('mortimer', [
+    { id: 'mortimer-kev', category: 'opinion', segments: say`I wave to ${'kev'} every morning. He thinks I’m friendly. I’m patient.` },
+    { id: 'mortimer-vesper', category: 'shared_history', segments: say`${'vesper'} let me measure him. He said he’d already got one. Oak.` },
+    { id: 'mortimer-voss', category: 'rivalry', segments: say`${'voss'} sends me a card at Christmas. It says ‘Not yet’.` },
+    { id: 'mortimer-grit', category: 'respect', segments: say`I’ve measured ${'grit'} seven times. He keeps not needing it.` },
+    { id: 'mortimer-snooze', category: 'shared_history', segments: say`I came for ${'snooze'}. He was only asleep. We both apologised.` },
+    { id: 'mortimer-vito', category: 'rumour', segments: say`${'vito'} came to be measured. For somebody else.` },
+  ]),
+
+  // Reads them all out like the weather. Envies anybody who gets off the ground, and says so by accident.
+  ...by('altitude', [
+    { id: 'altitude-kev', category: 'personal_revelation', segments: say`${'kev'} hit take-off speed by the chemist’s. We did not take off.` },
+    { id: 'altitude-dunmores', category: 'opinion', segments: say`${full('dunmores')} are in a holding pattern. They think it’s a roundabout.` },
+    { id: 'altitude-momentum', category: 'rivalry', segments: say`${'momentum'} is a bird. We’ve spoken. We keep it professional.` },
+    { id: 'altitude-cassandra', category: 'shared_history', segments: say`${'cassandra'} asked if I ever hit a pigeon. ‘Did it beep?’` },
+    { id: 'altitude-snooze', category: 'personal_revelation', segments: say`I gave ${'snooze'} the safety talk. He slept through it. They all did.` },
+  ]),
+
+  // They're all in the dream. He isn't always sure which of them were also in the road.
+  ...by('snooze', [
+    { id: 'snooze-xandria', category: 'shared_history', segments: say`${'xandria'} was shouting in my dream. I woke up. She was shouting.` },
+    { id: 'snooze-pompom', category: 'rumour', segments: say`${'pompom'} ate one of the sheep. The others are doing his shifts.` },
+    { id: 'snooze-teddy', category: 'respect', segments: say`${'teddy'} tucked me in at some lights. They went green. Nobody beeped.` },
+    { id: 'snooze-altitude', category: 'opinion', segments: say`${'altitude'} does the announcements. We’re all flying. Shh.` },
+    { id: 'snooze-blur', category: 'rumour', segments: say`${'blur'} tidied my dream. I can’t find anything now.` },
+    { id: 'snooze-mortimer', category: 'opinion', segments: say`${'mortimer'} keeps measuring me. Such gentle hands.` },
+  ]),
+
+  // They've all failed. Gearshift made her sit down.
+  ...by('examiner', [
+    { id: 'examiner-momentum', category: 'reputation', segments: say`${'momentum'}’s test isn’t over. It began in March.` },
+    { id: 'examiner-gearshift', category: 'respect', segments: say`${'gearshift'} indicates before he transforms. I had to sit down.` },
+    { id: 'examiner-hexa', category: 'shared_history', segments: say`Nobody was driving ${'hexa'}’s car. Nobody checked the mirror.` },
+    { id: 'examiner-alex', category: 'opinion', segments: say`${'alex'} turned left because of the song. There’s no box for that.` },
+    { id: 'examiner-norman', category: 'rumour', segments: say`${'norman'} says somebody’s writing it all down. It’s me.` },
+    { id: 'examiner-altitude', category: 'reputation', segments: say`${'altitude'} asks permission to turn left. Nobody’s there. Tick.` },
+    { id: 'examiner-rex', category: 'opinion', segments: say`${'rex'} waved to the crowd. Both hands. It was a bus queue.` },
+  ]),
+
+  // Everybody's a verse. Nobody's asked to be.
+  ...by('pablo', [
+    { id: 'pablo-grit', category: 'shared_history', segments: say`I read ${'grit'} all nineteen verses. ‘Hm,’ he said. I wept.` },
+    { id: 'pablo-voltage', category: 'shared_history', segments: say`${'voltage'} shook my hand. I saw eternity! It doesn’t rhyme.` },
+    { id: 'pablo-singh', category: 'shared_history', segments: say`${'singh'} found the lesson in my poem! I’m adding ten verses.` },
+    { id: 'pablo-blur', category: 'opinion', segments: say`I began an ode to ${'blur'}. She’d gone by the comma.` },
+    { id: 'pablo-miss-behave', category: 'personal_revelation', segments: say`I asked ${'missBehave'} to be my muse. There’s a queue. It has a rope.` },
+    { id: 'pablo-roxie', category: 'respect', segments: say`${'roxie'} told me to get a job. It’s the best line in the poem.` },
+  ]),
+
+  // They're all so slow. Nice, though. Slow.
+  ...by('zip', [
+    { id: 'zip-snooze', category: 'opinion', segments: say`${'snooze'}! How? How’s he that slow? He’s LYING DOWN.` },
+    { id: 'zip-flashstep', category: 'shared_history', segments: say`${'flashstep'} says patience is a weapon. Didn’t hear the rest.` },
+    { id: 'zip-voltage', category: 'respect', segments: say`${'voltage'}’s got a light. It goes on. Then OFF. I went back. And back.` },
+    { id: 'zip-blur', category: 'rivalry', segments: say`${'blur'} beat me by nothing. NOTHING. Again. Now. Now?` },
+    { id: 'zip-gloria', category: 'opinion', segments: say`${'gloria'}’s earrings. That’s all. That’s the whole thing. Earrings.` },
+    { id: 'zip-teddy', category: 'opinion', segments: say`${'teddy'} says ‘no rush’. What does he MEAN? What’s he MEAN?` },
+    { id: 'zip-jiyoon', category: 'reputation', segments: say`${'jiyoon'} does it all with her thumbs. What’s the rest of her DOING?` },
+  ]),
+
+  // Would follow Roxie anywhere. Is at war with Maximus over a car park.
+  ...by('xandria', [
+    { id: 'xandria-roxie', category: 'respect', segments: say`${'roxie'} has three children and a battle cry. I would follow her.` },
+    { id: 'xandria-maximus', category: 'rivalry', segments: say`${'maximus'} holds the car park. I hold the trolleys. It cannot last.` },
+    { id: 'xandria-pompom', category: 'opinion', segments: say`I would ride ${'pompom'} into battle. It would eat the battle.` },
+    { id: 'xandria-grit', category: 'shared_history', segments: say`${'grit'} asked for no song. So I shouted it at him.` },
+    { id: 'xandria-cardboard', category: 'respect', segments: say`${'cardboard'} rides to war in cardboard. In the RAIN. A hero.` },
+  ]),
+
+  // Judges them by how straight they go. Momentum Bird's the best he's seen.
+  ...by('maximus', [
+    { id: 'maximus-momentum', category: 'respect', segments: say`${'momentum'} never bends. Rome would give her a legion.` },
+    { id: 'maximus-dunmores', category: 'opinion', segments: say`${full('dunmores')} go round and round. This is how empires fall.` },
+    { id: 'maximus-overdrive', category: 'rivalry', segments: say`${'overdrive'} had a machine nine storeys tall. A wall, then.` },
+    { id: 'maximus-kenji', category: 'rivalry', segments: say`${'kenji'} says a straight road gave up. We no longer speak.` },
+    { id: 'maximus-stavros', category: 'reputation', segments: say`All roads lead to ${'stavros'}’s cousin. I’ve marched down four.` },
+    { id: 'maximus-zip', category: 'shared_history', segments: say`${'zip'} broke formation. There were two of us.` },
+    { id: 'maximus-xandria', category: 'rivalry', segments: say`${'xandria'} has taken the trolleys. We’ll dig in by the parent and child.` },
+  ]),
+
+  // Knows how it ends for all of them, and drops hints.
+  ...by('chronos', [
+    { id: 'chronos-kev', category: 'rumour', segments: say`I’ve seen ${'kev'} at eighty. Miles an hour, and then years old.` },
+    { id: 'chronos-cassandra', category: 'rumour', segments: say`${'cassandra'}’s right about one of them. Don’t tell her.` },
+    { id: 'chronos-rex', category: 'shared_history', segments: say`${'rex'} won in 1974. I was there next week.` },
+    { id: 'chronos-blur', category: 'rivalry', segments: say`${'blur'} thinks she’s a second ahead. Sweet.` },
+    { id: 'chronos-mortimer', category: 'shared_history', segments: say`${'mortimer'} asked when. I said Thursday. He’d only meant lunch.` },
+    { id: 'chronos-maximus', category: 'personal_revelation', segments: say`I haven’t told ${'maximus'} about Rome. He’s so happy.` },
+  ]),
+
+  // They're all in the race, and he does the commentary. He's never noticed that he loses.
+  ...by('rex', [
+    { id: 'rex-kenji', category: 'rivalry', segments: say`${'kenji'} beat me sideways, folks! By a door! What a door!` },
+    { id: 'rex-momentum', category: 'shared_history', segments: say`${'momentum'} won the big one, folks! She hadn’t heard it was on!` },
+    { id: 'rex-singh', category: 'opinion', segments: say`${'singh'} says nobody wins, folks! Well. Not from there!` },
+    { id: 'rex-miss-behave', category: 'personal_revelation', segments: say`${'missBehave'} took my crowd, folks! They were facing her all along!` },
+    { id: 'rex-jiyoon', category: 'rivalry', segments: say`${'jiyoon'} races on a SOFA, folks! She’s never once waved!` },
+  ]),
+
+  // Has been and gone from all of them, and would have liked to stay.
+  ...by('blur', [
+    { id: 'blur-zip', category: 'rivalry', segments: say`I waited for ${'zip'} at the finish. I learned the cello.` },
+    { id: 'blur-snooze', category: 'personal_revelation', segments: say`${'snooze'} said good morning. I’ve got quite fond of the ‘m’.` },
+    { id: 'blur-flashstep', category: 'respect', segments: say`I’ve looked everywhere for ${'flashstep'}. He left me a mint.` },
+    { id: 'blur-teddy', category: 'personal_revelation', segments: say`${'teddy'} hugged me. It was four seconds. It was the whole summer.` },
+    { id: 'blur-tanaka', category: 'opinion', segments: say`${'tanaka'} was on time. I’d had six coffees by then.` },
+  ]),
+
+  // Has gone past all of them, and through some of them. No hard feelings.
+  ...by('momentum', [
+    { id: 'momentum-altitude', category: 'opinion', segments: say`${'altitude'} asked why I don’t fly. And put the car where?` },
+    { id: 'momentum-zip', category: 'shared_history', segments: say`I won a race against ${'zip'}. Nobody told me it was one.` },
+    { id: 'momentum-stavros', category: 'shared_history', segments: say`${'stavros'} said stop, sit, eat. I caught the bread.` },
+    { id: 'momentum-cardboard', category: 'reputation', segments: say`${'cardboard'}’s car? I took it for a box. It was a box.` },
+    { id: 'momentum-kenji', category: 'opinion', segments: say`${'kenji'} says corners have an inside. I went through that.` },
+    { id: 'momentum-examiner', category: 'shared_history', segments: say`${'examiner'} asked me to pull over. I’ve made a note.` },
+  ]),
+
+  // Would like to plug something into each of them.
+  ...by('voltage', [
+    { id: 'voltage-cardboard', category: 'shared_history', segments: say`${'cardboard'}’s car lit up beautifully. It wasn’t meant to.` },
+    { id: 'voltage-cassandra', category: 'shared_history', segments: say`${'cassandra'}’s hat was wool. I landed in the next street.` },
+    { id: 'voltage-handbrake', category: 'opinion', segments: say`${'handbrake'} plugged into me by mistake. Best set he’s ever done.` },
+    { id: 'voltage-gearshift', category: 'opinion', segments: say`${'gearshift'} won’t let me near his wiring. I only want to say hello.` },
+    { id: 'voltage-zip', category: 'shared_history', segments: say`${'zip'} keeps coming to look at my light. It’s the fridge.` },
+  ]),
+
+  // Has been standing behind most of them. Thinks they make a lot of noise.
+  ...by('flashstep', [
+    { id: 'flashstep-miss-behave', category: 'shared_history', segments: say`I taught ${'missBehave'} to enter unseen. She got applause.` },
+    { id: 'flashstep-zip', category: 'rivalry', segments: say`${'zip'} moves so fast that nobody sees him. Such a lot of effort.` },
+    { id: 'flashstep-kenji', category: 'respect', segments: say`${'kenji'} and I discuss corners. He goes round them. I wait in them.` },
+    { id: 'flashstep-blur', category: 'shared_history', segments: say`${'blur'} looked everywhere for me. I was in her car.` },
+    { id: 'flashstep-examiner', category: 'shared_history', segments: say`I took ${'examiner'}’s test. She’s still waiting for me to arrive.` },
+    { id: 'flashstep-xandria', category: 'personal_revelation', segments: say`${'xandria'} has a battle cry. I’ve got a battle cough. I hold it in.` },
+    { id: 'flashstep-steve', category: 'shared_history', segments: say`${'steve'} followed me. I followed him. We did the park twice.` },
+  ]),
+
+  // Doesn't say who he likes. It's whoever asked about the horse.
+  ...by('grit', [
+    { id: 'grit-stavros', category: 'shared_history', segments: say`${'stavros'} had me to lunch. I’ve been in shorter sieges.` },
+    { id: 'grit-teddy', category: 'personal_revelation', segments: say`${'teddy'} asked after the horse. Nobody asks after the horse.` },
+    { id: 'grit-pompom', category: 'respect', segments: say`${'pompom'} gave me a bun. It wanted the bun. I saw its face.` },
+    { id: 'grit-madoria', category: 'respect', segments: say`${'madoria'} said she was fine. I sat there till she was.` },
+    { id: 'grit-overdrive', category: 'personal_revelation', segments: say`${'overdrive'} lost something big. We don’t talk about it together.` },
+    { id: 'grit-burst', category: 'shared_history', segments: say`${'burst'} shouted at me for an hour. He had lunch in his teeth.` },
+  ]),
+
+  // Sizes them all up, out loud. Impressed by nearly everybody, and hungry.
+  ...by('burst', [
+    { id: 'burst-mortimer', category: 'rivalry', segments: say`${'mortimer'} beat me off the lights. I was still shouting.` },
+    { id: 'burst-barry', category: 'rivalry', segments: say`${'barry'}’s got my name, right. And now he’s got my PIE.` },
+    { id: 'burst-tiny', category: 'respect', segments: say`I sensed ${'tiny'}’s power level and fell over. She got me a cushion.` },
+    { id: 'burst-grit', category: 'shared_history', segments: say`I shouted at ${'grit'} for an hour. He asked if I’d finished.` },
+    { id: 'burst-hexa', category: 'opinion', segments: say`${'hexa'}’s an ancient evil, right, and it fits in MY LUNCHBOX.` },
+    { id: 'burst-pompom', category: 'shared_history', segments: say`${'pompom'} and me did a buffet. We owe them a building.` },
+  ]),
+
+  // Frightened for them, and a bit of them. Teddy's the only one who's never wanted anything.
+  ...by('madoria', [
+    { id: 'madoria-teddy', category: 'personal_revelation', segments: say`${'teddy'} gave me a sandwich and wanted NOTHING. I’ve checked.` },
+    { id: 'madoria-handbrake', category: 'shared_history', segments: say`${'handbrake'} wished it was Friday. It’s fine! I just miss Thursday.` },
+    { id: 'madoria-hexa', category: 'personal_revelation', segments: say`${'hexa'} read my contract. Twice. Then it gave me its biscuit.` },
+    { id: 'madoria-influencer', category: 'shared_history', segments: say`${'influencer'} filmed me. There were three of us. I said delete it.` },
+    { id: 'madoria-pompom', category: 'rumour', segments: say`${'pompom'} ate my shadow. It’s back now. It says it was warm.` },
+    { id: 'madoria-bernadette', category: 'opinion', segments: say`${'bernadette'} prays for me. I’ve asked her to whisper.` },
+  ]),
+
+  // Mortals, all of them. Teddy may live.
+  ...by('hexa', [
+    { id: 'hexa-vito', category: 'rivalry', segments: say`${'vito'} read the small print. NOBODY reads the small print.` },
+    { id: 'hexa-teddy', category: 'respect', segments: say`${'teddy'} rubs ears like a professional. I’ve spared his planet.` },
+    { id: 'hexa-influencer', category: 'opinion', segments: say`${'influencer'} asked how I got a following. Thunder, mainly.` },
+    { id: 'hexa-cassandra', category: 'rumour', segments: say`${'cassandra'} says something ancient runs this city. I wish.` },
+    { id: 'hexa-pompom', category: 'reputation', segments: say`I saw the stars born. I don’t know what ${'pompom'} is.` },
+    { id: 'hexa-bernadette', category: 'rivalry', segments: say`${'bernadette'} beat me down to a biscuit. I was a GOD.` },
+    { id: 'hexa-pablo', category: 'personal_revelation', segments: say`${'pablo'} called me ‘a pudding with ears’. In verse. I’ve kept it.` },
+  ]),
+
+  // Would like them all to arrive. Momentum Bird keeps him awake.
+  ...by('gearshift', [
+    { id: 'gearshift-pompom', category: 'shared_history', segments: say`${'pompom'} ate the safety leaflet. I’ve marked it as read.` },
+    { id: 'gearshift-overdrive', category: 'rivalry', segments: say`${'overdrive'} asked for my guns. I gave her an umbrella.` },
+    { id: 'gearshift-cabby', category: 'shared_history', segments: say`‘After you,’ I told ${'cabby'}. ‘After you,’ it said. It got dark.` },
+    { id: 'gearshift-momentum', category: 'opinion', segments: say`${'momentum'}’s brakes are in the boot. In the box. I lie awake.` },
+    { id: 'gearshift-examiner', category: 'respect', segments: say`${'examiner'} inspected me for two hours. I was so happy.` },
+    { id: 'gearshift-priya', category: 'respect', segments: say`${'priya'} mended my knee with a hairgrip. It’s my good knee now.` },
+  ]),
+
+  // Is putting a crew together. Can't forgive Gearshift for being a taxi on purpose.
+  ...by('overdrive', [
+    { id: 'overdrive-gearshift', category: 'rivalry', segments: say`${'gearshift'} turned down ‘battleship’. I can’t look at him.` },
+    { id: 'overdrive-maximus', category: 'shared_history', segments: say`${'maximus'} saluted me. At last! Then he asked where my horse was.` },
+    { id: 'overdrive-pompom', category: 'respect', segments: say`Nothing got past my guns. ${'pompom'} got my sandwich.` },
+    { id: 'overdrive-tanaka', category: 'shared_history', segments: say`${'tanaka'} approved my budget. All of it! I have a new wiper.` },
+    { id: 'overdrive-cardboard', category: 'respect', segments: say`${'cardboard'} built a vehicle under budget. I’ve asked for his file.` },
+    { id: 'overdrive-zip', category: 'opinion', segments: say`${'zip'} would make a superb scout. I briefed him. He’d gone.` },
+  ]),
+
+  // Friends! All friends! Some have pie.
+  ...by('pompom', [
+    { id: 'pompom-barry', category: 'respect', segments: say`${'barry'} is Pompom’s friend! He’s got pie in the GOOD pocket!` },
+    { id: 'pompom-stavros', category: 'shared_history', segments: say`Pompom went to ${'stavros'}’s for lunch! Pompom ate Sunday!` },
+    { id: 'pompom-mortimer', category: 'rumour', segments: say`${'mortimer'} has a long box! No snacks in it. Pompom looked.` },
+    { id: 'pompom-grit', category: 'shared_history', segments: say`${'grit'} was sad! Pompom gave him a bun. That was hard for Pompom.` },
+    { id: 'pompom-madoria', category: 'reputation', segments: say`${'madoria'} has a cold friend behind her! Pompom waved!` },
+    { id: 'pompom-hexa', category: 'opinion', segments: say`${'hexa'} says kneel! Pompom can’t! Pompom’s round!` },
+    { id: 'pompom-tanaka', category: 'shared_history', segments: say`${'tanaka'} says one bun at 16:00! What’s 16:00? Is it bun?` },
   ]),
 ];
