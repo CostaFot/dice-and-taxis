@@ -59,6 +59,12 @@ const BENT_QUILL: Title = {
   perfect: [
     ['Passenger does everything, and in order', 'They had five appointments, and went to five. A wizard has been asked to look into it.'],
     ['Person not late, all day', 'It happened five times in a row. Once is a clock. Five is a prophecy.'],
+    ['Five appointments end with somebody in them', 'The passenger went to them all. An appointment is a small box made of time, and they were the right size for it.'],
+    ['Every appointment is kept, nobody says where', 'There were five. We asked where they are being kept, and were told that it is not that sort of keeping.'],
+    ['Passenger is early enough to be on time', 'It worked five times. Being on time is when nobody says anything about it, so we are sorry to bring it up.'],
+    ['Day found to have no holes in it', 'The passenger was where they said, all five times. A day like that would hold water. What do people put in theirs?'],
+    ['Passenger does five things out of five', 'That was all of them. It would have been fewer with a bigger number.'],
+    ['Passenger and time seen together all day', 'They were at five places, and it was there each time. They looked happy. Has anybody told the moon?'],
   ],
   none: [
     ['Passenger visits none of the places', 'There were {count}, and they were not at any of them. It is hard to say which one they were not at most.'],
@@ -133,6 +139,12 @@ const ROYAL_CHRONICLE: Title = {
   perfect: [
     ['Five appointments kept, as people used to', 'Every one of them was on time. We have not had to set that sentence since the old king.'],
     ['The passenger does not disgrace us', 'They were punctual five times in a single day. A small bell will be rung.'],
+    ['A whole day without an apology', 'The passenger was punctual five times. The last to manage it was Queen Ottoline, in 1374, and she had a horse.'],
+    ['We find nothing to correct', 'Five appointments were kept, and all on time. We read the report four times, and had to sit down.'],
+    ['The trumpeter is sent for', 'Every appointment was kept. That calls for a fanfare, and in 1488 it got one. We are looking for the trumpet.'],
+    ['The passenger’s word is good five times', 'It was given at breakfast, and it had not gone off by supper. Words were better made in our day, but this one held.'],
+    ['Punctuality is seen again in the city', 'It was thought to have died out in 1703. It has been reported at five addresses, and should not be startled.'],
+    ['Nobody is kept waiting, or thanks us', 'All five appointments were kept. We have been asking for this since 1211, and should have liked a card.'],
   ],
   none: [
     ['{Count} absences in a single day', 'The passenger did not keep one appointment. The record had been held by a ghost.'],

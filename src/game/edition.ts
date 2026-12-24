@@ -113,7 +113,7 @@ function itemsOf(run: Run, milestone: Milestone): Item[] {
   const worst = troubleOf(run);
   if (worst) items.push({ kind: 'trouble', voice: 'trouble', news: `${driver(worst.id).short}, again`, driver: worst.id, count: worst.all.length });
   if (gotRich(run)) items.push({ kind: 'profit', voice: 'profit', news: 'Passenger comes home richer' });
-  if (milestone === 'perfect') items.push({ kind: 'perfect', voice: 'perfect', news: 'Every appointment kept', big: 4 });
+  if (milestone === 'perfect') items.push({ kind: 'perfect', voice: 'perfect', news: 'Every appointment kept', big: 0.5 });
   const { length: count } = run.results;
   if (milestone === 'none' && count > 1) items.push({ kind: 'none', voice: 'none', news: 'No appointment kept', count, big: 4 });
   return [...new Map(items.map((item) => [item.news, item])).values()];

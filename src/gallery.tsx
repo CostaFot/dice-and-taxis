@@ -12,6 +12,7 @@ import { Picture, type PictureId } from './art/icons.tsx';
 import { Logo } from './art/Logo.tsx';
 import { cityOf, findRoute, nodeAt } from './game/city.ts';
 import { ABILITIES } from './content/abilities.ts';
+import { OPEN } from './content/cities.ts';
 import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
 import type { Press, TitleId } from './game/edition.ts';
 import { PERKS } from './content/perks.ts';
@@ -411,7 +412,7 @@ function Editions({ presses }: { presses: readonly (readonly [CityId, Press])[] 
       {presses.flatMap(([city, press]) =>
         seeds.map((seed, i) => {
           const how = STYLES[styles[i % styles.length] ?? 0];
-          const run = startRun({ seed, loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
+          const run = startRun({ seed, city: OPEN.includes(city) ? city : 'normal', loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
           if (how) play(run, how);
           run.city = city;
           return (

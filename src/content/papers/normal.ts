@@ -54,6 +54,12 @@ const RED_LIGHT: Title = {
   perfect: [
     ['Five out of five! It’s a fix!', 'EVERY appointment! ON TIME! Nobody does that in this city. Somebody check the CLOCKS!'],
     ['On time all day! What’s their game?', 'Five appointments. FIVE! We can’t get a PLUMBER to do ONE!'],
+    ['Passenger on time five times! Show-off!', 'FIVE appointments, all on time! And the rest of us? We’ve been waiting in for a SOFA since MONDAY!'],
+    ['They went everywhere! Nothing went wrong!', 'We had a photographer at all FIVE places! He’s got five photos of somebody ARRIVING! What do we DO with those?'],
+    ['Taxis work! We’re as cross as anyone!', 'Five appointments, all on time! So they COULD do it! What have they been doing all these YEARS?'],
+    ['Perfect day! Where’s the scandal?', 'Every appointment kept! NOBODY’S to blame! We’ve looked! Has anybody checked UNDERNEATH?'],
+    ['On time! On time! On time! On time! On time!', 'That’s ALL of them! In ONE day! What are they going to do TOMORROW? There’s NOTHING LEFT to be late for!'],
+    ['Who needs five appointments? What for?', 'They kept ALL of them! Nobody’s asking the BIG question! What’s wrong with ONE appointment and a LIE-DOWN?'],
   ],
   none: [
     ['Not one! Every appointment missed!', '{Count} places expected them. {Count} places are STILL WAITING. Taxis did this. TAXIS!'],
@@ -116,6 +122,12 @@ const GILDED_GAZETTE: Title = {
   perfect: [
     ['Passenger punctual five times in one day', 'They kept every appointment they had. It is all rather eager.'],
     ['Passenger seen everywhere, on time', 'It was five engagements, and not one of them missed. One worries that they enjoy it.'],
+    ['Five engagements, and no excuse for any', 'The passenger was on time for them all. One looks for a flaw, and finds only the enthusiasm.'],
+    ['A flawless day, and how tiring for others', 'Every appointment was kept. One had an aunt who did that, and nobody ever asked her to stay.'],
+    ['Nobody was kept waiting, all day', 'Five places expected the passenger, and five received them. One had rather been counting on the gossip.'],
+    ['Passenger gives hosts no time to talk', 'They were punctual five times over. One needs at least ten minutes in which to discuss a guest before they come in.'],
+    ['The passenger will be asked again', 'Every appointment was kept, and nothing was broken. One would have them to dinner, but one would have to be ready.'],
+    ['A perfect day, worn a little loudly', 'It was five appointments, all of them on time. Once is manners. After three, one begins to take it personally.'],
   ],
   none: [
     ['Passenger expected in {count} places', 'They were seen at none of them. It is much the surest way to be talked about.'],

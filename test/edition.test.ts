@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { play, STYLES } from '../scripts/bot.ts';
 import { APPOINTMENTS, appointment } from '../src/content/appointments.ts';
+import { OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
@@ -40,13 +41,14 @@ const takes: { where: string; paper: string; take: Take; voice?: Voice }[] = pre
 
 const days = new Map<string, Run>();
 
-/** A day that somebody's been through. The same one's read in every city, because playing it takes a while. */
+/** A day that somebody's been through. A city with nothing to do in it yet gets one from Normal City. */
 const played = (seed: number, style = 0, city: CityId = 'normal'): Run => {
   const which = style % STYLES.length;
-  const name = `${seed} ${which}`;
+  const at = OPEN.includes(city) ? city : 'normal';
+  const name = `${at} ${seed} ${which}`;
   let run = days.get(name);
   if (!run) {
-    run = newRun({ seed, firstDay: false });
+    run = newRun({ seed, city: at, firstDay: false });
     play(run, STYLES[which] as (typeof STYLES)[number]);
     days.set(name, run);
   }
