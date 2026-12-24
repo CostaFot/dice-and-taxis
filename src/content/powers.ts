@@ -7,7 +7,7 @@ import type { DriverId, Form, FormId, Move, MoveId, Owing, Power } from '../game
  * `Effects` in types.ts), so nothing here needs a rule of its own.
  *
  * The buttons say what a move costs by themselves, from the numbers here. `does` is for what the
- * numbers can't say. The cards that explain it all are made in src/game/explain.ts, from the same numbers.
+ * numbers can't say. The cards that explain it all are made in src/ui/explain.ts, from the same numbers.
  */
 
 const forms: Form[] = [
