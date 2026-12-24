@@ -4,16 +4,17 @@ import { MOVES } from '../content/powers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
 import { behindBy, CLOSE, FAR, isChased } from '../game/chase.ts';
 import { slipIn } from '../game/familiar.ts';
-import { isTurn, stateOf } from '../game/powers.ts';
+import { formsOf, isTurn, stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { tale } from '../game/ride.ts';
 import { cityFor, droppedBy } from '../game/run.ts';
 import { clockLeft, LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, FormId, JourneyResult, MoveId, Ride, Run, SceneId } from '../game/types.ts';
+import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, Form, FormId, JourneyResult, MoveId, Ride, Run, SceneId } from '../game/types.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
+import { GOT_THERE, WON } from './march.ts';
 import { LATE, LOUNGE, RADIO, type Tune } from './tunes.ts';
 
 /**
@@ -150,8 +151,27 @@ function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
 
 /* Drivers who turn into things */
 
-/** Seconds until a driver turns into something, once they've carried on. The minutes and the money go first. */
-export const TURN = 1;
+/**
+ * The red light over the whole city, for somebody who's lost their temper (`redLight` on their form). It `starts` this
+ * many seconds after `startsRedLight` says so, and everything else is in seconds from there: when their eyes come and
+ * go, when the amber comes on, when it all starts to fade and when that's over. It's over sooner if the run's not in its
+ * `ride` phase any more, and it often is, so the amber can't be any later. Half the time there's only three seconds of
+ * road left. `RedLight.tsx` draws it.
+ */
+export const RED_LIGHT = { starts: 0.1, eyes: [0.35, 0.9], amber: 1.45, fades: 2.2, lasts: 3 } as const;
+
+/**
+ * Seconds until a driver turns into this, once they've carried on. The minutes and the money go first, unless there's a
+ * red light. Then they've changed by the time their eyes are on the map.
+ */
+export const turnsAfter = ({ redLight }: Form): number => (redLight ? RED_LIGHT.starts + RED_LIGHT.eyes[0] : 1);
+
+/** Whether they've just carried on with somebody who's turned into that, for the first time on this ride. */
+export function startsRedLight(was: Run, run: Run): boolean {
+  if (was.phase !== 'encounter' || run.phase !== 'ride' || !run.ride) return false;
+  const before = was.ride?.been ?? [];
+  return formsOf(run, run.ride).some(({ id, redLight }) => redLight && !before.includes(id));
+}
 
 /** What the meter's made of them, if it's something else now. */
 function turnCues(was: Run, run: Run): Cue[] {
@@ -160,7 +180,7 @@ function turnCues(was: Run, run: Run): Cue[] {
   const form = stateOf(run, ride);
   if (!form || form.id === stateOf(was, was.ride)?.id) return [];
   // There's something to see for this one, if they've just come from somewhere.
-  return [{ ...(isTurn(form) && was.phase !== run.phase ? { at: TURN } : { then: -0.1 }), form: form.id }];
+  return [{ ...(isTurn(form) && was.phase !== run.phase ? { at: turnsAfter(form) } : { then: -0.1 }), form: form.id }];
 }
 
 /** They've been asked to do something. */
@@ -403,9 +423,16 @@ function holding(run: Run): Score {
 /** How far he's got: 0 a couple of streets back, and 1 on their bumper. */
 const closeTo = (run: Run, ride: Ride): number => clamp((FAR - (behindBy(run, ride) ?? FAR)) / (FAR - CLOSE), 0, 1);
 
+/** Everybody who finished gets a march to read the paper to. Anybody who didn't is back on hold. */
+function marching({ run }: NonNullable<State['finished']>): Score {
+  if (run.ending !== 'complete') return LOBBY;
+  return run.misses === 0 ? { ...LOBBY, tune: WON, id: 'music/won' } : { ...LOBBY, tune: GOT_THERE, id: 'music/gotThere' };
+}
+
 /** What should be playing right now, if anything. */
-export function scoreFor({ screen, run }: State): Score | null {
+export function scoreFor({ screen, run, finished }: State): Score | null {
   if (screen === 'broken') return null;
+  if (screen === 'over' && finished) return marching(finished);
   if (screen !== 'day' || !run) return LOBBY;
   // Somebody who's cancelled has put you back on hold.
   if (run.phase === 'booking' || run.phase === 'cancelled') return holding(run);

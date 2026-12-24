@@ -367,6 +367,8 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'voice/pompom': 0.28,
   'music/lounge': 0.28,
   'music/late': 0.39,
+  'music/won': 0.58,
+  'music/gotThere': 0.64,
   'music/doris': 0.58,
   'music/kev': 0.5,
   'music/norman': 0.23,

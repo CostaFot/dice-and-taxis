@@ -389,6 +389,11 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   while it's still playing, and somebody cancelling puts you back on hold instead of leaving you in silence.
   It still ducks under a horn or a voice, but not so far that it sounds like it's stopped, because there's a
   horn every time you look at somebody.
+- **A day you've finished ends with a march.** It used to get a three-second fanfare and then the hold music, and Costa's
+  brother found that relaxing ([issue 27](https://github.com/CostaFot/dice-and-taxis/issues/27)). Now a brass band plays
+  the hold music as if it had won something. The fanfare is its first four notes, and the fourth lands with the paper. If
+  you missed any it's the same band, tired, and they find the last chord on the second go. It's every day you finish,
+  whatever happened in it. A lost day still gets the short sad one, and with the music off you still get the fanfare.
 - **Every driver has a theme of their own,** from the music brief, December 2026. It's one short tune, or a
   rhythm, or a gap in the right place, and it's the same in all three cities. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
@@ -612,6 +617,13 @@ look perfectly calm about it on the results.
   after two wishes, Gearshift in Robot or Heavy Mode, and Dollop starving. A combo or a sulk is on the gauge, and
   that's enough. Having a `report` in `content/powers.ts` is what makes it one.
 - **It's for looking at.** Nobody's any stronger, and nothing takes any longer.
+- **Grit gets the whole city.** The first time he's Livid on a ride the map goes dark red, his eyes go past,
+  and there's an eclipse over the streets. Then the amber comes on underneath it, and it was a traffic light.
+  Costa's brother asked for an eclipse, and a red one over a man in a rage is somebody else's picture, so this
+  is ours. It's over in three seconds, because half the time that's all the road there is. The first go took
+  six and a half, and only one in twenty got to the end of it. The way there, the signs, the names and the
+  taxi can be read all through it, nothing flashes, and there's none of it for anybody who's asked for less
+  movement or has hardly any map.
 
 ## Perks that change what's worth doing
 

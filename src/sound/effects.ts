@@ -1,6 +1,7 @@
 import { brass, chip, cymbal, flute, harp, kazoo, keys, kick, musicBox, pitch, playLine, snare, strings, timpani, tom, tuba } from './band.ts';
 import { pursued } from './inspector.ts';
 import { about, crunch, hiss, judder, knocks, level, mouth, type Points, type Sound, struck, through, tone, up, volume } from './kit.ts';
+import { fanfare, flatFanfare } from './march.ts';
 import { applause, bubbles, clang, coins, crowd, ding, door, engine, glass, hoot, hubcap, raspberry, settling, shutter, skid, thud } from './props.ts';
 
 /** What the app does, how a roll went, and how the day's going. `n` is explained where it's used. */
@@ -433,24 +434,6 @@ const power: Sound = (k, t) => {
   for (const [i, note] of ['C5', 'E5', 'G5', 'C6', 'E6', 'G6', 'C7'].entries()) chip(k, t + i * 0.06, pitch(note), 0.09, 0.6);
   tone(k, t + 0.42, { wave: 'square', hz: pitch('C7'), wobble: [14, 0.5], vol: [[0.01, 0.16], [0.35, 0]], to: through(k, t, [['lowpass', 5000]]) });
   return 0.8;
-};
-
-const fanfare: Sound = (k, t) => {
-  const step = 0.1;
-  playLine(k, t, brass, 'G4+C5+E5 . G4+C5+E5 G4+C5+E5 G4+C5+E5 - . Ab4+C5+Eb5 - . Bb4+D5+F5 - . . C5+E5+G5+C6 - - - - - - - -', step, 0.32);
-  playLine(k, t, timpani, 'C3 . C3 C3 C3 . . Ab2 . . Bb2 . C3 C3 C3', step, 0.6);
-  cymbal(k, t + 14 * step, 0, 1.4, 0.6);
-  crowd(k, t + 14 * step, { seconds: 1.3, loud: 0.4, says: ['e', 'e', 'i'], hz: 330, slide: 2, many: 8, size: 0.8 });
-  return 2.9;
-};
-
-/** The same band, after lunch. */
-const flatFanfare: Sound = (k, t) => {
-  const step = 0.12;
-  playLine(k, t, brass, 'G4+C5 . G4+C5 G4+C5 G4+C5 - . Ab4+C5 - . Bb4+C#5 - . . B4+Eb5 - - - - -', step, 0.42);
-  playLine(k, t, tuba, 'C3 . . . C3 . . Ab2 . . Bb2 . . . C3 - - - B2 -', step, 0.5);
-  hoot(k, t + 21 * step, [392, 440], 0.12, 0.45);
-  return 2.8;
 };
 
 /** For the day. It was so young. */

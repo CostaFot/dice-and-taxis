@@ -23,9 +23,24 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.14.0',
+    version: '0.16.0',
     date: '2026-12-24',
     changes: [{ says: 'Tap the dice under the sign and they bounce. It isn’t a roll, so don’t read anything into it.', ticket: 'COS-607', issue: 32 }],
+  },
+  {
+    version: '0.15.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'Finish a day and there’s a fanfare, and then a march to read the paper to. It’s the hold music, but it’s won something.', ticket: 'COS-605', issue: 27 },
+      { says: 'If you missed one or two, it’s the same band and they’re tired.', ticket: 'COS-605', issue: 27 },
+    ],
+  },
+  {
+    version: '0.14.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'The first time Grit’s livid on a ride, the city goes dark and something red comes up over it. Look twice.', ticket: 'COS-594', issue: 20 },
+    ],
   },
   {
     version: '0.13.1',
