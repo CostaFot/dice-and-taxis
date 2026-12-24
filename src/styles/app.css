@@ -1128,9 +1128,9 @@ q > .mention:first-child {
   vertical-align: -1px;
 }
 
-/* Hester Bramblewick, on the narrowest phone, when she'd be ten minutes early. */
+/* Hester Bramblewick and Commander Flockhart, on the narrowest phone, when they'd be ten minutes early. */
 @media (max-width: 374px) {
-  .row-name-long:has(.row-only) {
+  .row-name-long {
     font-size: 17px;
   }
 

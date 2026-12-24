@@ -10,11 +10,11 @@ import { he, she } from './pronouns.ts';
 export const SCIFI_TRAITS: readonly Trait[] = [
   /* Sergeant Mariner */
   { id: 'missionContinues', name: 'The mission continues', short: 'On a mission', blurb: 'Adds 2 to every roll after the first one of the ride.', laterRolls: 2 },
-  { id: 'noDetours', name: 'Dislikes detours', short: 'No detours', blurb: 'Takes 3 off finding the way. He won’t go round anything.', mods: { route: -3 } },
+  { id: 'noDetours', name: 'Dislikes detours', short: 'No detours', blurb: 'Takes 3 off finding the way. On principle.', mods: { route: -3 } },
   {
     id: 'medals',
     name: 'Gives out medals',
-    blurb: 'You get a medal at the end. You can sell it for ƒ10.',
+    blurb: 'You get one at the end. It sells for ƒ10.',
     bonus: { money: 10, label: 'One medal, sold', text: 'Sergeant Mariner gives you a medal for sitting down. The shop on the corner gives you ƒ10 for it.', news: 'Passenger gets medal for sitting' },
   },
 
@@ -22,30 +22,30 @@ export const SCIFI_TRAITS: readonly Trait[] = [
   {
     id: 'saysNothing',
     name: 'Says nothing',
-    blurb: 'Three conversations in four never start. Nobody knows what to say to him.',
+    blurb: 'Three conversations in four never start.',
     avoids: { chance: 0.75, tags: ['conversation'], text: 'Somebody was about to start a conversation. {driver} looked at them.' },
   },
   { id: 'hugeGloves', name: 'Huge gloves', blurb: 'Adds 4 to crime and 3 to traffic. Takes 3 off errands. He can’t pick anything up.', mods: { crime: 4, traffic: 3, errand: -3 } },
   {
     id: 'theLook',
     name: 'The look',
-    blurb: 'Three bad results in ten stop when he looks at them.',
+    blurb: 'Three bad results in ten stop when he looks.',
     shrugs: { chance: 0.3, text: 'DriverGuy turns his helmet and looks at it. It stops. You drive on, and nobody says anything.', news: 'Trouble stops when looked at' },
   },
 
   /* Commander Flockhart */
-  { id: 'goodShepherd', name: 'Good shepherd', blurb: 'Adds 3 to crowds and animals. They can tell who’s in charge.', mods: { crowd: 3, animal: 3 } },
+  { id: 'goodShepherd', name: 'Good shepherd', short: 'Shepherd', blurb: 'Adds 3 to crowds and animals.', mods: { crowd: 3, animal: 3 } },
   { id: 'headCount', name: 'Head count', blurb: 'Counts her passengers at every stop. It takes a minute. There’s one of you.', minutes: { stop: 1 } },
   {
     id: 'neverLeftBehind',
     name: 'Nobody gets left behind',
-    blurb: 'The first disaster of a ride doesn’t count. She comes back for you.',
+    blurb: 'The first disaster doesn’t count.',
     saves: { text: 'Commander Flockhart turns the Sheepadel round and comes back for you. You were about three steps behind her.', news: 'Commander turns back for one' },
   },
 
   /* Una Ware */
-  { id: 'goodListener', name: 'Good listener', blurb: 'Twice as many conversations. Adds 4 to them. People tell her things.', weights: { conversation: 2 }, mods: { conversation: 4 } },
-  { id: 'scenicRoute', name: 'Scenic route', blurb: 'Rides take a tenth longer. Adds 2 to finding the way.', drive: 1.1, mods: { route: 2 } },
+  { id: 'goodListener', name: 'Good listener', blurb: 'Twice the conversations. Adds 4 to them.', weights: { conversation: 2 }, mods: { conversation: 4 } },
+  { id: 'scenicRoute', name: 'Scenic route', blurb: 'A tenth longer. Adds 2 to finding the way.', drive: 1.1, mods: { route: 2 } },
   { id: 'sunglasses', name: 'The sunglasses', blurb: 'Adds 2 to police, crime and crowds. She would rather not discuss it.', mods: { police: 2, crime: 2, crowd: 2 } },
 ];
 
