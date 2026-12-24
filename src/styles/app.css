@@ -1843,7 +1843,7 @@ q > .mention:first-child {
 .sheet-encounter {
   --tip: 0px;
   --says: 0px;
-  --words: calc(425px + var(--tip) + var(--says));
+  --words: calc(429px + var(--tip) + var(--says));
   --least: 140px;
   --room: max(var(--least) - var(--tip) - var(--says), 100cqh - var(--strip) - var(--words));
   /* How far the drawing goes up under the roof. */
@@ -1890,6 +1890,12 @@ q > .mention:first-child {
   height: calc(min(65.6cqw, var(--room)) - var(--up) - 26cqw + var(--top));
   background: var(--card);
   clip-path: polygon(0 0, 100% 100%, 30% 100%);
+}
+
+/* A third one hangs where it'd go, so it goes round. */
+.view:has(.die-hit:nth-child(3)) + .sheet-encounter .speech-up::before {
+  right: 5px;
+  clip-path: polygon(56% 0, 100% 100%, 30% 100%);
 }
 
 .asks-you {
