@@ -966,13 +966,11 @@ q > .mention:first-child {
 }
 
 .rows {
+  --least: 58px;
+
   display: grid;
-  /* Tall enough for a joke first, then some map, then a bit more air. */
-  grid-auto-rows: clamp(
-    58px,
-    max(min(73px, (100cqh - 407px - var(--warning, 0px)) / var(--slots) - 6px), (100cqh - 422px - var(--warning, 0px)) / var(--slots) - 6px),
-    58px + 72px / var(--slots)
-  );
+  /* Some map first, then a bit more air. */
+  grid-auto-rows: clamp(var(--least), (100cqh - 440px - var(--warning, 0px)) / var(--slots) - 6px, 74px);
   gap: 6px;
   /* Only the very shortest phones ever need to scroll this, and the last one's edge would be cut off. */
   min-height: 0;
@@ -1240,7 +1238,6 @@ q > .mention:first-child {
 }
 
 @container row (max-height: 69px) {
-  .row-line:not(.row-line-says),
   .row-says .row-name {
     display: none;
   }
@@ -1271,17 +1268,6 @@ q > .mention:first-child {
 @container row (max-width: 340px) {
   .row-name:not(.row-name-long) {
     font-size: 20px;
-  }
-}
-
-/* Just enough for a joke doesn't leave much for the edge. */
-@container row (min-height: 70px) and (max-height: 77px) {
-  .row-who {
-    row-gap: 1px;
-    padding-bottom: 1px;
-  }
-  .row-line:not(.row-line-says) {
-    line-height: 1.07;
   }
 }
 
@@ -1332,38 +1318,12 @@ q > .mention:first-child {
   color: var(--star);
 }
 
-.row-there {
-  font-size: 13px;
-  line-height: 1.1;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-
 @container row (max-height: 69px) {
   .price {
     font-size: 24px;
   }
   .margin {
     font-size: 13px;
-  }
-  .row-there {
-    font-size: 12.5px;
-    line-height: 1.05;
-  }
-}
-
-/* The last line of it keeps clear of the edge. */
-@container row (max-height: 64px) {
-  .row-price {
-    gap: 0;
-    padding-bottom: 3px;
-  }
-  .row-price .price {
-    font-size: 23px;
-    line-height: 0.92;
-  }
-  .row-there {
-    line-height: 1;
   }
 }
 
@@ -1379,14 +1339,27 @@ q > .mention:first-child {
   background: var(--line);
 }
 
-.blank {
-  height: 14px;
+.row-next {
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--ink-2);
+}
+
+/* Fills up until they're here. */
+.coming {
+  width: 72%;
+  height: 7px;
+  margin-top: 5px;
+  overflow: hidden;
   border-radius: 4px;
   background: var(--line);
 }
 
-.blank-thin {
-  height: 11px;
+.coming span {
+  display: block;
+  height: 100%;
+  background: var(--ink-2);
+  transform-origin: 0;
 }
 
 .abilities {
@@ -1400,10 +1373,10 @@ q > .mention:first-child {
   display: grid;
   justify-items: center;
   align-content: center;
-  height: 46px;
+  height: 61px;
   border-radius: var(--round);
   background: var(--card);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
@@ -1412,6 +1385,24 @@ q > .mention:first-child {
 .ability:active:not([aria-disabled='true']),
 .ability[aria-disabled='true'] {
   background: var(--shade);
+}
+
+.ability-does {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* With every perk there is, there are five of them, and what they do takes two lines. */
+.abilities:has(> :nth-child(5)) .ability {
+  height: 68px;
+}
+
+.abilities:has(> :nth-child(5)) .ability-does {
+  font-size: 12px;
+  line-height: 0.98;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .ability-icon {
@@ -1473,23 +1464,42 @@ q > .mention:first-child {
   margin-top: auto;
 }
 
-/* What the buttons above it are for: a name, what it does, and what it takes. */
-.uses {
+/* Whoever's just turned up, saying hello. As tall as the longest of them, or what's under it would move. */
+.hello {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0 9px;
+  grid-template-columns: 46px 1fr;
+  align-items: center;
+  justify-items: start;
+  gap: 12px;
   width: 100%;
-  font-size: 14px;
+  min-height: 58px;
+}
+
+.hello .portrait {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--round);
+}
+
+.hello .speech {
+  font-size: 16px;
   font-weight: 500;
-  line-height: 1.24;
 }
 
-.uses li {
-  display: contents;
+/* Towards whoever's talking. */
+.hello .speech::before {
+  content: '';
+  position: absolute;
+  right: calc(100% - 1px);
+  top: calc(50% - 7px);
+  width: 10px;
+  height: 14px;
+  background: var(--card);
+  clip-path: polygon(100% 0, 0 60%, 100% 100%);
 }
 
-.uses span:last-child {
-  text-align: right;
+.panel-nobody .aside {
+  font-weight: 500;
 }
 
 .trait-line {
@@ -1597,7 +1607,7 @@ q > .mention:first-child {
     padding-block: 5px 7px;
   }
   .ability {
-    height: 44px;
+    height: 56px;
   }
   .panel {
     gap: 5px;
@@ -2754,9 +2764,20 @@ q > .mention:first-child {
 }
 
 @container phone (max-height: 600px) {
-  .sheet-booking {
-    gap: 5px;
-    padding-top: 14px;
+  .rows {
+    --least: 56px;
+  }
+  .ability {
+    height: 50px;
+  }
+  .abilities:has(> :nth-child(5)) .ability {
+    height: 60px;
+  }
+  .ability-icon {
+    height: 19px;
+  }
+  .ability-icon svg {
+    height: 20px;
   }
   .view,
   .sheet-encounter {

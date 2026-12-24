@@ -66,7 +66,8 @@ function look(): string[] {
     if (!element.closest('.row') && (box.right > phone.right + 1 || box.left < phone.left - 1)) say('off the side', element);
     if (!scrolls && box.bottom > phone.bottom + 1) say('off the bottom', element);
     if (element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0 && getComputedStyle(element).overflowX === 'hidden') say('cut short', element);
-    if (element.matches('.row-line, .gauge, .move, .choice') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
+    if (element.matches('.ability') && element.scrollWidth > element.clientWidth) say('cut short', element);
+    if (element.matches('.row-line, .gauge, .move, .choice, .ability') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
     // A badge can't be any taller without covering something else.
     const least = element.matches('.badge-trait') ? 26 : 43.5;
     if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait')) && box.height < least) say('too small to press', element);
@@ -440,6 +441,39 @@ async function waiting(page: Page): Promise<void> {
       await open(page, run);
       if (!(await page.ask<boolean>(`document.querySelector('.waiting') !== null`))) report('nobody’s asked to wait', name);
       await check(page, `${width}×${height}, having somebody wait, ${name}`);
+    }
+  }
+}
+
+/**
+ * The list of drivers before anybody's been tapped: with nobody in it, with every button there is, and with every
+ * driver in turn being the one who's just turned up. Whatever they say, nothing under it is allowed to move.
+ */
+async function kerb(page: Page): Promise<void> {
+  const link = `document.querySelector('.panel-nobody .link').getBoundingClientRect().top`;
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const [slots, abilities] of [[3, ['sobStory', 'check']], [4, ['sobStory', 'check', 'voucher']], [4, ['sobStory', 'check', 'voucher', 'airplane']]] as const) {
+      const where = `${width}×${height}, ${slots} drivers and ${abilities.length + 1} buttons`;
+      const run = startRun({ seed: 1, loadout: { ...loadoutFor(newSave()), slots, abilities: [...abilities] }, known: [] });
+      perform(run, { type: 'start' });
+      run.market.wave = 99;
+      run.market.fill = run.market.slots.map(() => 99);
+      const [offer] = run.market.slots;
+      if (!offer) throw new Error('Nobody about');
+      const nobody = structuredClone(run);
+      nobody.market.slots.fill(null);
+      await open(page, nobody, 0);
+      await check(page, `${where}, nobody there`);
+      const still = await page.ask<number>(link);
+      if ((await page.ask<number>(`document.querySelectorAll('.coming').length`)) !== slots) report('doesn’t say that somebody’s coming', where);
+      // They all have the same buttons over them, so once is enough.
+      for (const d of slots === 3 ? DRIVERS : DRIVERS.slice(0, 1)) {
+        run.market.slots = run.market.slots.map((_, i) => (i === 0 ? { ...offer, key: 1000, driver: d.id, left: 600, stay: 600 } : null));
+        await open(page, run, 0);
+        await check(page, `${where}, ${d.id} says hello`);
+        if (Math.abs((await page.ask<number>(link)) - still) > 0.5) report(`moves when they say hello: ${d.name}`, where);
+      }
     }
   }
 }
@@ -1101,7 +1135,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, reports, choices, swipes, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

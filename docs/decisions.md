@@ -192,8 +192,7 @@ From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the
   anybody can come back, and forty before they're as likely as they were. Nobody's ever kept away. Only which
   drivers changes and not how good they are, so the game's as hard as it was. There are eight with one star and
   they're the commonest, so they'll always be the faces you know best.
-- **A button you can't use says why when you press it.** While nobody's chosen, what each button does,
-  what it costs and how often you can have it are listed where the offer goes.
+- **A button you can't use says why when you press it.** What each one does is on it for good, in three words.
 - **Anything that changes your money or your time looks the same everywhere:** a coin or a clock, an
   arrow, how much, and a word. Up is always good for you, so losing three minutes points down.
 
@@ -319,6 +318,20 @@ them was you.
   say it after that.
 - **A swipe makes the dice swing,** both of them, the way the finger went. It's for show, like a tap, and neither does
   anything while they're rolling.
+
+## Choosing a driver, with the clock running
+
+Issue 37 again. There were about 95 words to read, and by the time you'd read about somebody they'd often gone. Now
+there are about 67.
+
+- **A card is who they are, what they want and how early you'd be.** The time they'd get you there is at the top once
+  you've tapped them, because it's the same thing said twice.
+- **One of them talks at a time.** Whoever's just turned up says hello under the buttons, next to their picture. So
+  everybody still gets their line, and there's only ever one to read. A no stays on their card, where you're looking.
+- **The buttons say what they do on themselves:** “Everyone goes”, “A likelier yes”, “What they hide”. He asked for
+  nothing to be lost, so it isn't an explanation that goes away or a question mark that brings it back.
+- **An empty place says that somebody else is coming, with a bar.** It's the real time, two and a half to seven
+  seconds. People thought that what they could see was all there'd ever be.
 
 ## Tapping you, and tapping the map
 
