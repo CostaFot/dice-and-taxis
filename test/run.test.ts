@@ -140,6 +140,21 @@ describe('city conditions', () => {
     }
   });
 
+  it('know when it’s dark', () => {
+    const run = newRun({ seed: 5 });
+    const seen = [0, JOURNEYS - 1].map((index) => {
+      run.index = index;
+      const found = new Set<string>();
+      for (let i = 0; i < 4000; i++) {
+        run.conditions = i % 2 ? [] : [{ id: 'golden', left: 3, since: 0 }];
+        for (const { id } of nextConditions(run, false, across)) found.add(id);
+      }
+      return found;
+    });
+    expect([seen[0]?.has('golden'), seen[0]?.has('schoolRun')]).toEqual([true, true]);
+    expect([seen[1]?.has('golden'), seen[1]?.has('schoolRun')]).toEqual([false, false]);
+  });
+
   it('turn up about as often as the brief asks', () => {
     const run = newRun({ seed: 11 });
     const started: Record<string, number> = {};

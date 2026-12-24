@@ -136,7 +136,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     setup: 'Forty enormous cars are dropping off forty small children. The lollipop lady wants to know which one’s yours.',
     choices: [
       { label: 'Point at one' },
-      { label: '“None of them.”', certain: { text: 'She writes that down. She makes you wait with the other people who aren’t parents.', news: 'Passenger isn’t a parent', minutes: 4 } },
+      { label: '“None of them.”', certain: { text: 'She writes that down. Then she lets all forty of them cross first, by name.', news: 'Forty children cross by name', minutes: 4 } },
     ],
     outcomes: {
       disaster: { text: 'He’s yours now. He’s called Oliver. He’s got a recorder, and he knows most of a song.', news: 'Passenger given child with recorder', minutes: 11 },
@@ -159,21 +159,21 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
   },
   {
     id: 'basement',
-    title: 'The man in the pothole',
+    title: 'Viewing today',
     tags: ['mechanical', 'conversation'],
     scene: 'basement',
     press: { section: 'Property', shows: 'The pothole' },
     needs: ['pothole'],
-    setup: 'There’s a man in the pothole. He’s been there since Tuesday. He’s put up shelves.',
+    setup: 'There’s an estate agent in the pothole. He’s put a lamp in. He’s got four couples coming to see it, and you’re early.',
     choices: [
       { label: 'Drive round the edge' },
-      { label: 'Wait for him to put the lid on', certain: { text: 'He’s got a lid. He made it. He’d like you to say something about it.', news: 'Man in pothole has made lid', minutes: 3 } },
+      { label: 'Let him show you round', certain: { text: 'It’s compact. It’s got character. He won’t be drawn on the damp.', news: 'Pothole has character, says agent', minutes: 3 } },
     ],
     outcomes: {
-      disaster: { text: 'You’re in it. He’s asked you to take your shoes off. The car’s stopping here, for the rent.', news: 'Taxi moves in with man', stranded: true, refund: 1 },
-      rough: { text: 'A wheel goes in. He hands it back up and says you’ve broken a lamp.', news: 'Wheel breaks lamp in pothole', minutes: 6 },
-      fine: { text: 'You squeeze past. He waves. He’s got curtains now.', news: 'Pothole gets curtains' },
-      brilliant: { text: 'He’s dug a back door. It comes out two streets further on, and he’s very reasonable about it.', news: 'Pothole has back door', minutes: -6 },
+      disaster: { text: 'You’re in it. He says it comes with a car now, and puts the price up. He’d like you to wait outside.', news: 'Pothole now comes with taxi', stranded: true, refund: 1 },
+      rough: { text: 'A wheel goes in. He measures it, hands it back up and says the room won’t take a double.', news: 'Pothole won’t take a double', minutes: 6 },
+      fine: { text: 'You squeeze past. There’s a couple at the edge with a tape measure, being brave about it.', news: 'Couple being brave about pothole' },
+      brilliant: { text: 'It’s got a back door. It comes out two streets further on. He’d like that kept quiet until they’ve signed.', news: 'Pothole has back door', minutes: -6 },
     },
     specials: [
       {

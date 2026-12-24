@@ -15,6 +15,7 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     name: 'Golden Hour',
     rarity: 'common',
     group: 'weather',
+    daylight: true,
     headline: 'The sun is out. The city has briefly remembered how to behave.',
     news: 'City behaves for an hour',
     effects: [
@@ -94,6 +95,7 @@ export const NORMAL_CONDITIONS: readonly Condition[] = [
     name: 'School Run Apocalypse',
     rarity: 'common',
     group: 'event',
+    daylight: true,
     headline: 'Every parent has selected the same shortcut.',
     news: 'Every parent finds same shortcut',
     effects: [

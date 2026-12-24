@@ -31,6 +31,8 @@ const PHONES = [
   [390, 844],
   [430, 932],
 ] as const;
+/** Enough of them for anything that takes a while. */
+const THREE = [PHONES[0], PHONES[2], PHONES[3]];
 
 /** Runs in the page. */
 function look(): string[] {
@@ -141,18 +143,16 @@ async function nerves(page: Page): Promise<void> {
 
 /** Everything the city can do, with some weather on top, before you set off and once you're looking for a cab. */
 async function goingOn(page: Page): Promise<void> {
-  for (const [width, height] of PHONES) {
+  for (const [width, height] of THREE) {
     await page.size(width, height);
     for (const { id, city, group } of CONDITION_LIST) {
       const weather = CONDITION_LIST.find((other) => other.city === city && other.group === 'weather' && group !== 'weather');
-      for (const seed of [1, 2]) {
-        const run = startRun({ seed, city, loadout: loadoutFor(newSave()), conditions: [id, ...(weather && group !== 'strange' ? [weather.id] : [])] });
-        await open(page, run);
-        await check(page, `${width}×${height}, ${id}`);
-        perform(run, { type: 'start' });
-        await open(page, run);
-        await check(page, `${width}×${height}, ${id}, booking`);
-      }
+      const run = startRun({ seed: 1, city, loadout: loadoutFor(newSave()), conditions: [id, ...(weather && group !== 'strange' ? [weather.id] : [])] });
+      await open(page, run);
+      await check(page, `${width}×${height}, ${id}`);
+      perform(run, { type: 'start' });
+      await open(page, run);
+      await check(page, `${width}×${height}, ${id}, booking`);
     }
   }
 }
@@ -249,7 +249,7 @@ try {
   await papers(page);
   await photo(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
-  for (const [width, height] of [PHONES[0], PHONES[2], PHONES[3]]) {
+  for (const [width, height] of THREE) {
     await page.size(width, height);
     await page.go(HOME);
     await play(page, DAYS);

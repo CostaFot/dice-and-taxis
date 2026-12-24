@@ -477,6 +477,7 @@ export const DRIVERS: readonly Driver[] = [
     review: { good: 'Delicious company.', bad: 'Thin-blooded.' },
   },
   // From here on they only work in the one city.
+  // Times everything, herself included. Being late is the one thing she's never found funny. Kind, by appointment.
   {
     id: 'brenda',
     city: 'normal',
@@ -501,6 +502,7 @@ export const DRIVERS: readonly Driver[] = [
       'I have accounted for traffic. I have not accounted for you.',
       'I’d allowed ninety seconds for small talk. That was it.',
       'I was born on the due date. Mother says it set the tone.',
+      'I was early for my sister’s wedding. So was she. We had a lovely hour.',
     ],
     says: {
       default: 'This isn’t in the plan. It’s in the appendix.',
@@ -515,6 +517,7 @@ export const DRIVERS: readonly Driver[] = [
     cancelNews: 'Passenger eleven seconds late',
     review: { good: 'Punctual. No further notes.', bad: 'Dawdled getting out.' },
   },
+  // Everybody's friend, whatever they say. He's never quite in the car, and he'd never not ring his mum back.
   {
     id: 'gary',
     city: 'normal',
@@ -539,6 +542,7 @@ export const DRIVERS: readonly Driver[] = [
       'You’re on speaker. Say hello to the group.',
       'That’s my mate Lee. He’ll say he doesn’t know me. He’s shy.',
       'I’ve got a lead that charges both of them. It’s holding the door on.',
+      'This one’s work, and this one’s my mum. I’ve never let that one ring out.',
     ],
     says: {
       default: 'Hang on. Somebody I know will know about this.',

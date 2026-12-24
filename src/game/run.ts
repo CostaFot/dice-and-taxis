@@ -95,11 +95,14 @@ function placed(run: Run, item: ActiveCondition, trip: Trip): ActiveCondition | 
   return site === null ? null : { ...item, site };
 }
 
+/** Whether it's the time of day for something. */
+const suits = (run: Run, id: ConditionId): boolean => !(CONDITIONS[id].daylight && tierOf(run).night);
+
 /** What's left of what was already going on. Whatever's set for the whole day keeps up with you. */
 function stillGoing(run: Run, trip: Trip): ActiveCondition[] {
   return run.conditions
     .map((item) => ({ ...item, left: item.left - 1 }))
-    .filter((item) => item.left > 0)
+    .filter((item) => item.left > 0 && suits(run, item.id))
     .flatMap((item) => (item.left > JOURNEYS ? (placed(run, item, trip) ?? []) : fair(item, trip) ? item : []));
 }
 
@@ -115,7 +118,7 @@ export function nextConditions(run: Run, quiet: boolean, trip: Trip): ActiveCond
     edge += CONDITION_ODDS[rarity];
     if (roll >= edge) continue;
     const found = pickWeighted(run, CONDITION_LIST, (condition) =>
-      condition.rarity === rarity && condition.city === cityFor(run).id && !active.some((item) => item.id === condition.id) ? 1 : 0,
+      condition.rarity === rarity && condition.city === cityFor(run).id && suits(run, condition.id) && !active.some((item) => item.id === condition.id) ? 1 : 0,
     );
     // Nothing ordinary competes with the dead walking.
     if (!found || (strange && found.group !== 'strange')) return active;

@@ -23,7 +23,7 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. Run it after touching `tuning.ts` |
-| `npm run screens` | Every driver and the wordiest front pages on five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps or gets cut short. Needs Chromium and about five minutes |
+| `npm run screens` | Every driver, everything that can be going on in the city and the wordiest front pages on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps or gets cut short. Needs Chromium and about five minutes |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and about ten seconds |
 | `npm run build` | Typecheck, then build to `dist/` |
 
@@ -35,6 +35,8 @@ For looking at rare things while developing:
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
   when you press them. It isn't part of the build.
+- `/gallery.html?only=events` is the map with things going on in it. `&city=market,flood` picks which,
+  `market@2` picks which of its places, and `&stage=normal` the city.
 - `/gallery.html?only=paper` is the front page after eight days that the bots played. `&seed=24,27`
   picks the days, `&style=1` which bot, and `&size=375x553` the phone.
 
@@ -60,7 +62,11 @@ pull request (Costa, 23 December 2026).
   - `engine.ts` has the only two ways in: `advance(run, seconds)` and `perform(run, action)`.
     Both change the run they're given.
   - `run.ts` is the day and its journeys, `booking.ts` the drivers on offer, `ride.ts` the drive
-    and its encounters, `city.ts` the map, `progress.ts` what's kept between days.
+    and its encounters, `progress.ts` what's kept between days.
+  - `city.ts` is the three cities and the way from one place to another in them. `streets.ts` turns
+    a list of named streets into junctions and roads. `trouble.ts` is what an event has done to them:
+    what's shut, what's slow and what's near enough to notice. Junctions have numbers, and each city
+    has a thousand of its own, so a route says which city it's in.
   - `powers.ts` is what a driver's up to besides driving: meters, what they've turned into, deals and
     debts. `atWork(run, ride)` is the list of everything that counts right now, traits included, and
     the rest of the rules only ever add that list up. `movesNow(run)` is what the player can ask of
@@ -77,9 +83,16 @@ pull request (Costa, 23 December 2026).
   looks for the player. Data only. `powers.ts` is the drivers who change, make deals or need feeding.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one.
+  - `normal/`, `future/` and `fantasy/` have what belongs to one city: its streets and landmarks in
+    `map.ts`, what goes on there in `conditions.ts` and what comes of it in `encounters.ts`. Its
+    pictures are in the folder with the same name in `src/art/`, its sounds in `src/sound/normal.ts`
+    and what moves on the map in `src/fx/normal.ts`. `good-at.ts` says who “anyone who knows the
+    city” is, and `districts.ts` which district in Normal City each of the others is most like.
 - `src/art/`: SVG drawn in code. `kit.tsx` has the shared strokes, eyes and mouths. `bits.ts` is
   the exception: small things that fly about, drawn on a canvas. `press.tsx` is what they used
   instead of you, for each appointment.
+  - The map is `CityMap.tsx`, with `buildings.ts`, `landmarks.tsx`, `taxis.tsx` and `happenings.tsx`,
+    which is what's in the road and the sign over it.
 - `src/fx/`: what flies about, and when. `bursts.ts` says what goes up at each moment, `air.ts` how
   it moves, and `Burst.tsx` sets it off. It's all drawn on one canvas in front of the phone, which
   does nothing while there's nothing in the air.
@@ -89,9 +102,9 @@ pull request (Costa, 23 December 2026).
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it to the phone. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
-- `src/styles/`: `palette.css` has every colour and typeface, `app.css` the layout, `countdown.css`
-  the time running out, `you.css` the player, `paper.css` the front page, `map.css` and `art.css` the
-  drawings.
+- `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
+  which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
+  player, `paper.css` the front page, `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
   - `effects.ts` is the app, the dice and how things went, `scenes.ts` what happens to the car,
@@ -112,7 +125,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A driver:** its id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
   `portraits.tsx`. Traits come from `traits.ts`. Every driver hides one. They also need a voice and
   a horn in `cast.ts` and a radio station in `tunes.ts`. They say their lines by themselves.
-  `cancelNews` is what the paper says when they don't turn up.
+  `cancelNews` is what the paper says when they don't turn up. With a `city` they only work there.
 - **A trait:** its id in `TraitId`, an entry in `traits.ts` and somebody who has it. What it does is a
   mixture of `Effects` (`types.ts`), and the comments there say what each of them is. Something that
   isn't in there needs a rule in `ride.ts` or `booking.ts` and a test in `effects.test.ts`, but look
@@ -132,6 +145,12 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   encounter that `needs` it, a headline in `news`, a sound in `NEWS_SOUNDS`, and something to see on
   the map, in `OUTSIDE` (`outside.ts`). Give it an upside. Look at the map with the whole city in view
   as well as close up, because there's only room for a few of anything from up there.
+  - One that's in the road has `sites`: a few places it can be, each with the roads that are shut, slow
+    or quick there. `{place}` in its effects is where it is today. It needs a picture in `HAPPENING`
+    (`happenings.tsx`). The tests drive round every one of them, and say so if a way round's too long.
+  - Who's good in it goes through `goodAt` (`good-at.ts`), so the same words always mean the same drivers.
+- **A street or a landmark:** a line in the city's `map.ts`. Streets on the same level have a junction
+  wherever they cross, and `npm test` finds anything you can't get to.
 - **A sound:** a function in one of the files in `src/sound/`, then `npm run sounds` to set its level,
   and a line in `cues.ts` for when to play it. Buttons all click by themselves, and one that shouldn't
   has `data-sound`. Make it, don't download it: the repo and the game are public, and the famous ones

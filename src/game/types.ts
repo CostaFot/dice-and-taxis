@@ -158,6 +158,8 @@ export interface Condition {
   sites?: readonly Site[];
   /** It doesn't reach tunnels and lower levels. */
   outdoors?: boolean;
+  /** It's over once the sun's gone down. */
+  daylight?: boolean;
   headline: string;
   /** What the paper says about it at the end of the day. */
   news: string;

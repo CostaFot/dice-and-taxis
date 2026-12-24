@@ -127,6 +127,30 @@ on slightly too long, and the last thing to stop is the one you're watching.
 - **Anyone who's asked their phone for less movement** gets none of it. The boot is open and the
   three perks are there.
 
+## Three cities
+
+From Costa's note on city stages, 24 December 2026: Normal City, Future City and the City of Unreason,
+picked before the day starts. Normal City is the one that's in the game. The other two have their
+streets and landmarks, and wait for something to happen in them.
+
+- **A city is somewhere else, and not another game.** The booking, the dice, the money and the length
+  of the day are the same everywhere. What's different is the roads, the landmarks, what's on, the
+  weather, two of the drivers and what the taxi looks like.
+- **What's in the road does something to the road.** Every event has a handful of places it can be, and
+  is at one of them. The roads there are shut or slow, rides go round what's shut, and every time on
+  the screen has counted it. There's always another way, and it's never more than seven minutes.
+- **It's usually in your way.** The city's big, and news about a road you were never going down isn't
+  news.
+- **A road that's shut has barriers across it,** one that's slow has a stripe down it, and what's to
+  blame has a sign over it. You can tell without reading the card.
+- **“Anyone who knows the city” is a list,** in `good-at.ts`, and a driver on it has the number next to
+  their trait while it counts. Nobody should have to guess who it means.
+- **The two locals turn up more than their share.** You'd have to be lucky to see them otherwise.
+- **The app points landmarks out as you pass them,** once each. Tap one to hear it again.
+- **What was there already stayed.** The festival, the derby, the strike, the dead, the ships and the
+  harbour are all Normal City's, so it has more going on than the other two.
+- **Golden Hour and the school run are over by dark.**
+
 ## What's going on outside
 
 Costa's brother again, the same day: when it's raining, you should see it on the map. So everything
@@ -136,8 +160,8 @@ that can be going on in the city is there to look at, and not only the weather.
   post through, a parade with lids, supporters walking to the ground, pickets at the junctions,
   zombies on their way to you, ships helping themselves to things, and something in the harbour
   that's watching.
-- **It's only for show.** None of it changes a rule or how long a road takes, and the rules don't know
-  it's there. A zombie you drive into gets up again.
+- **It's only for show.** The rules say which road's shut and the drawing goes by that, never the other
+  way round. A zombie you drive into gets up again.
 - **The taxi's in it too.** It splashes through puddles, pickets wave harder as it goes past, and one
   of the ships follows it about.
 - **The map still has to work.** Your route, the cars and the pin are drawn over everything on the
@@ -232,8 +256,9 @@ Nobody has played it for real yet, so expect these to move.
   eight are the brief's eight.
 - **Route exposure** is one rule: a condition counts where your line crosses it. The
   stretch of road inside an affected district is slower, and an encounter uses the
-  conditions of the district the car is in when it happens. Prices and driver supply
-  follow the district you're standing in.
+  conditions of the district the car is in when it happens. Something with a place of its own
+  counts on its own roads and a street or so either side. Prices and driver supply follow
+  where you're standing.
 - **Route choice** is one tap. When a district condition is in the way and there's a
   sensible detour, the player picks "through it" or "round it" before booking.
 - **Odds** are one draw per journey, not one per condition, so events can't pile up. At
@@ -241,4 +266,4 @@ Nobody has played it for real yet, so expect these to move.
   for as long as it lasts.
 - **In the prototype:** heavy rain, dense fog, the Festival of Lids (the parade), football
   derby, transport strike, zombie outbreak, alien invasion and the Deep One. The rest of
-  the brief's shortlist is on the board.
+  the brief's shortlist is on the board. (See "Three cities" for what's been added since.)

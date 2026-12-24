@@ -8,10 +8,10 @@ import { Face } from './portraits.tsx';
 import { At, Words } from './props.tsx';
 import { type SceneArt, SCENES } from './scenes.tsx';
 
-/** Things coming down, twice over, so they can slip by one windscreen and start again. */
+/** Things coming down, twice over, so they can slip by one windscreen and start again. The two numbers scatter them without any clumps. */
 const falling = (many: number, thing: (x: number, y: number, i: number) => ReactNode) =>
   Array.from({ length: many }, (_, i) => {
-    const [x, y] = [(i * 67) % 380, (i * 41) % 236];
+    const [x, y] = [Math.round(((i * 0.7549) % 1) * 370), Math.round(((i * 0.5698) % 1) * 236)];
     return (
       <g key={i}>
         {thing(x, y, i)}
@@ -22,9 +22,15 @@ const falling = (many: number, thing: (x: number, y: number, i: number) => React
 
 const LEAVES = ['#FFB21A', '#E07A1F', '#E5281E', '#FFD60A'];
 
-/** What the weather does to the light, and what it drops on the car. */
-const SKY: Partial<Record<ConditionId, { tint?: readonly [color: string, opacity: number]; falls?: ReactNode }>> = {
-  golden: { tint: ['#FFC21A', 0.24] },
+type Veil = readonly [color: string, opacity: number];
+
+/** What the weather does to the light behind whatever's happening, and in front of it, and what it drops on the car. */
+const SKY: Partial<Record<ConditionId, { far?: Veil; near?: Veil; falls?: ReactNode }>> = {
+  rain: { far: ['#54407E', 0.42] },
+  fog: { far: ['#F6E6E0', 0.62], near: ['#FFF0E6', 0.2] },
+  zombies: { near: ['var(--lime)', 0.17] },
+  deepOne: { near: ['var(--violet)', 0.2] },
+  golden: { far: ['#FFC21A', 0.26], near: ['#FFC21A', 0.08] },
   leaves: {
     falls: (
       <g className="flutter">
@@ -35,7 +41,7 @@ const SKY: Partial<Record<ConditionId, { tint?: readonly [color: string, opacity
     ),
   },
   snow: {
-    tint: ['#DDF0FF', 0.3],
+    far: ['#DDF0FF', 0.3],
     falls: (
       <g className="flutter" fill="#fff">
         {falling(40, (x, y, i) => (
@@ -46,21 +52,21 @@ const SKY: Partial<Record<ConditionId, { tint?: readonly [color: string, opacity
   },
 };
 
+const veil = ([color, opacity]: Veil) => <rect x={-60} y={-60} width={480} height={320} fill={color} opacity={opacity} />;
+
 /** What a city condition does to the view, on top of whatever's happening. */
 function Weather({ conditions }: { conditions: readonly ConditionId[] }) {
   return (
     <>
       {conditions.map((id) => {
-        const sky = SKY[id];
+        const { near, falls } = SKY[id] ?? {};
         return (
           <g key={id}>
-            {sky?.tint && <rect x={-20} y={-20} width={400} height={230} fill={sky.tint[0]} opacity={sky.tint[1]} />}
-            {sky?.falls}
+            {near && veil(near)}
+            {falls}
           </g>
         );
       })}
-      {conditions.includes('zombies') && <rect x={-20} y={-20} width={400} height={230} fill="var(--lime)" opacity={0.17} />}
-      {conditions.includes('deepOne') && <rect x={-20} y={-20} width={400} height={230} fill="var(--violet)" opacity={0.2} />}
       {conditions.includes('aliens') && (
         <g className="hover">
           {[[42, 30, 0.42], [168, 44, 0.3]].map(([x = 0, y = 0, s = 1]) => (
@@ -73,7 +79,6 @@ function Weather({ conditions }: { conditions: readonly ConditionId[] }) {
           ))}
         </g>
       )}
-      {conditions.includes('fog') && <rect x={-20} y={-20} width={400} height={230} fill="#FFF0E6" opacity={0.2} />}
       {conditions.includes('rain') && (
         <g className="rain" stroke="#fff" strokeWidth={2} strokeLinecap="round" opacity={0.75}>
           {Array.from({ length: 34 }, (_, i) => {
@@ -159,8 +164,10 @@ export const Outside = memo(function Outside({ scene, light, conditions }: { sce
   return (
     <g transform={art.lean ? `rotate(${art.lean} 180 120)` : undefined}>
       <Backdrop light={light} />
-      {conditions.includes('rain') && <rect x={-60} y={-60} width={480} height={320} fill="#54407E" opacity={0.42} />}
-      {conditions.includes('fog') && <rect x={-60} y={-60} width={480} height={320} fill="#F6E6E0" opacity={0.62} />}
+      {conditions.map((id) => {
+        const { far } = SKY[id] ?? {};
+        return far && <g key={id}>{veil(far)}</g>;
+      })}
       {art.outside?.({ light })}
       <Weather conditions={conditions} />
     </g>

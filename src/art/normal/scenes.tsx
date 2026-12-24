@@ -220,10 +220,10 @@ export const NORMAL_SCENES = {
               <path d="M42 190v-50" stroke="#C98B3C" strokeWidth={3} />
               <path className="glow" d="M24 142l8-24h20l8 24z" fill="#FFE27A" />
             </Ink>
-            <Person x={96} y={212} s={1.75} top="var(--teal)" arms="wave" look="happy" skin="#EFB48D">
-              <path d="M-13-66c0-16 26-16 26 0-8-5-18-5-26 0z" fill="#713C19" />
-              <path d="M-8-55q8 9 16 0" stroke="#713C19" strokeWidth={4} />
-              <path d="M-7-47l7 10 7-10" fill="#FFF" strokeWidth={2} />
+            <Person x={96} y={212} s={1.75} top="#2F4F9E" arms="wave" look="happy" skin="#EFB48D">
+              <path d="M-13-64c-1-17 24-20 27-4-6 2-12 0-16-3-2 4-6 6-11 7z" fill="#713C19" />
+              <path d="M-7-47l7 11 7-11" fill="#FFF" strokeWidth={2} />
+              <path d="M-2-46h4l2 13-4 5-4-5z" fill="var(--flame)" strokeWidth={1.6} />
             </Person>
           </g>
           <Ink width={3.2}>
