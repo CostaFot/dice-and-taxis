@@ -31,6 +31,21 @@ It was Dice & Taxis until then. The brief for it was irreverent, and not mediocr
 - **Under the icon on a phone it's “Fkin Taxi”,** because phones cut the whole name short.
 - **The sign is two lines tall.** The dice used to hang from the ampersand, and now they hang from the strip.
 
+## What's funny
+
+From Costa's notes on the comedy, 24 December 2026. How it's done is in [writing.md](writing.md), and who
+everybody is is in [cast.md](cast.md).
+
+- **The person comes first and the joke second.** Every driver has a way of being funny that's theirs. They
+  aren't all sarcastic, and not every line has to be a joke.
+- **It goes for all of it:** what drivers say to you, about each other, about what's just happened, and in
+  their reviews.
+- **Nobody's body, face, age or skin is a joke,** and neither is where they're from, what they believe or who
+  they love. What you've chosen to wear can get a kind word.
+- **Dark is fine** when it's about vanity, hypocrisy, forms and terrible ideas. It isn't when it's about
+  somebody having a hard time.
+- **A good line stays.** Fewer and better beats more.
+
 ## Where this departs from the brief
 
 - **The clock stops during encounters.** The brief has one deadline that never stops. It
