@@ -318,10 +318,16 @@ const VETERAN: Partial<Save> = { best: 1e9, editions: { normal: 1, future: 1, fa
 async function printed(page: Page, run: Run, save: Partial<Save>, paper: string): Promise<void> {
   await open(page, { ...run, phase: 'results', ending: null }, 1, save);
   await press(page, '.actions .button');
-  for (let tries = 0; tries < 100 && !(await page.ask<boolean>(`document.querySelector('${paper}') !== null`)); tries++) await sleep(30);
-  if (!(await page.ask<boolean>(`document.querySelector('${paper}') !== null`))) throw new Error(`No ${paper}, seed ${run.seed}`);
+  if (!(await landed(page, paper))) throw new Error(`No ${paper}, seed ${run.seed}`);
+}
+
+/** Whether this got printed, once there's been time for it to come in from wherever it comes in from. */
+async function landed(page: Page, paper: string): Promise<boolean> {
+  const there = () => page.ask<boolean>(`document.querySelector('${paper}') !== null`);
+  for (let tries = 0; tries < 100 && !(await there()); tries++) await sleep(30);
   await sleep(80);
   await settle(page);
+  return there();
 }
 
 /** Gets everything to where it's going, except whatever goes round for ever. */
@@ -403,6 +409,8 @@ async function play(page: Page, days: number): Promise<void> {
     const screen = await page.ask<string>(`document.querySelector('.sheet')?.className.match(/sheet-(?!page|encounter )([a-z0-9-]+)/)?.[1] ?? ''`);
     if (screen !== last) {
       await sleep(60);
+      // The two papers come in from the sides. If they don't come at all it's the Detour, which is a screen of its own.
+      if (screen === 'edition') await landed(page, '.edition-lands, .paper');
       await check(page, screen);
       if (screen === 'over' && !last.startsWith('perks')) over += 1;
       last = screen;
