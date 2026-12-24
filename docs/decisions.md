@@ -217,9 +217,8 @@ on slightly too long, and the last thing to stop is the one you're watching.
 
 ## Three cities
 
-From Costa's note on city stages, 24 December 2026: Normal City, Future City and the City of Unreason,
-picked before the day starts. The City of Unreason only has its streets and landmarks so far, so it
-isn't on the list yet.
+From Costa's note on city stages, 24 December 2026: Normal City, Future City and Fantasy City, which the
+note calls the City of Unreason. You pick one before the day starts.
 
 - **You pick one every day,** on a screen of its own after “Where to?”. One tap and you're there. A card
   shows the roads, a few of the landmarks and the two drivers who are only ever in that city. Those two
@@ -250,8 +249,16 @@ isn't on the list yet.
 - **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and
   a tunnel half. At full length nobody was ever sent up or down one, and two of Future City's events are
   about being unable to. Now three in ten of the ways across the city use a skyway.
-- **They're about as hard as each other.** Over 400 days somebody new finishes 37% of them in Normal City
-  and 46% in Future City. It was 54% before the storms there were as slow as the ones here.
+- **They're about as hard as each other.** Over 400 days somebody new finishes 37% of them in Normal City,
+  46% in Future City and 36% in Fantasy City. Future City was 54% before the storms there were as slow as
+  the ones here. Fantasy City's a bit kinder than the others to anybody careful with money, and a bit
+  harder on anybody who isn't.
+- **A portal is a road that takes no time.** You go in at one ring and out of the other, and rides that can
+  use it do. It never shuts anything, so it's the one thing in any city that's good news to be sent
+  through. What it costs you is 1 off rolls about finding the way, because it takes a moment to work out
+  where you are.
+- **Magic goes on a road like roadworks do.** A spell that lands on a street shuts it or slows it, has a
+  sign over it, and says so in words. Nothing about the map is ever a surprise that you couldn't have read.
 - **Where the note says a fare's slightly higher, it's a minus,** because it's the player who pays it.
 - **What was there already stayed.** The festival, the derby, the strike, the dead, the ships and the
   harbour are all Normal City's, so it has more going on than the other two.
