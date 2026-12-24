@@ -185,7 +185,7 @@ const list: Trait[] = [
   {
     id: 'timetable',
     name: 'Runs to a timetable',
-    blurb: 'Adds 2 to rolls about traffic or finding the way. Takes 2 off anything that isn’t on the timetable: errands, chats, making money.',
+    blurb: 'Adds 2 to rolls about traffic or finding the way. Takes 2 off errands, chats and making money.',
     mods: { traffic: 2, route: 2, errand: -2, conversation: -2, opportunity: -2 },
   },
   {

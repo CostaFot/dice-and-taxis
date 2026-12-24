@@ -1260,6 +1260,49 @@ strong {
   bottom: 42px;
 }
 
+/* The app, pointing things out. */
+.sight {
+  position: absolute;
+  z-index: 2;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(330px, calc(100% - 16px));
+  padding: 5px 11px 6px 7px;
+  border-radius: var(--round);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.16;
+  animation: sight 6s both;
+}
+
+.going ~ .sight {
+  bottom: 40px;
+}
+
+.sight > span:first-child {
+  flex: none;
+  height: 46px;
+}
+
+@keyframes sight {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  4%,
+  95% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .sheet-pickup,
 .sheet-ride {
   gap: 7px;

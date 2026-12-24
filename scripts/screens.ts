@@ -1,19 +1,20 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
+import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
-import type { DriverId, Run } from '../src/game/types.ts';
+import type { ConditionId, Driver, DriverId, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the countdown, every driver, the photo and the front page on every size of phone, then a few days played through the real buttons
+ * npm run screens          the countdown, everything that can be going on, every driver, the photo and the front page on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199.
@@ -82,19 +83,27 @@ async function open(page: Page, run: Run): Promise<void> {
   await sleep(80);
 }
 
+/** Something that helps or hurts this driver, for the little number after their trait. */
+const affects = ({ traits, hidden, city = 'normal' }: Driver): ConditionId[] =>
+  CONDITION_LIST.filter((item) => item.city === city && [...traits, hidden].some((id) => item.traitMods?.[id])).map(({ id }) => id).slice(0, 1);
+
 /** Everybody takes a turn at the top of the list, as a stranger, as a friend and saying no. */
 async function cast(page: Page): Promise<void> {
   for (const slots of [3, 4]) {
-    const day = startRun({ seed: 1, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
-    perform(day, { type: 'start' });
-    for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
+    const days = new Map([...new Set(DRIVERS.map(({ city }) => city ?? 'normal'))].map((city) => {
+      const day = startRun({ seed: 1, city, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
+      perform(day, { type: 'start' });
+      for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
+      return [city, day] as const;
+    }));
     for (const [width, height] of PHONES) {
       await page.size(width, height);
       for (const d of DRIVERS) {
-        const others = DRIVERS.filter((other) => other !== d).map((other) => other.id);
+        const others = DRIVERS.filter((other) => other !== d && !other.city).map((other) => other.id);
         for (const says of [null, 'known', ...d.reject]) {
-          const run = structuredClone(day);
+          const run = structuredClone(days.get(d.city ?? 'normal') as Run);
           run.known = says === 'known' ? DRIVERS.map((each) => each.id) : [];
+          for (const way of run.journey.ways) way.meets = affects(d);
           run.market.wave = 99;
           run.market.slots.forEach((offer, i) => {
             if (offer) Object.assign(offer, { driver: i === 0 ? d.id : (others[i] as DriverId), left: 60, stay: 60 });
@@ -125,6 +134,24 @@ async function nerves(page: Page): Promise<void> {
         run.clock += timeLeft(run).spare - spare;
         await open(page, run);
         await check(page, `${width}×${height}, ${spare} minutes to spare`);
+      }
+    }
+  }
+}
+
+/** Everything the city can do, with some weather on top, before you set off and once you're looking for a cab. */
+async function goingOn(page: Page): Promise<void> {
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const { id, city, group } of CONDITION_LIST) {
+      const weather = CONDITION_LIST.find((other) => other.city === city && other.group === 'weather' && group !== 'weather');
+      for (const seed of [1, 2]) {
+        const run = startRun({ seed, city, loadout: loadoutFor(newSave()), conditions: [id, ...(weather && group !== 'strange' ? [weather.id] : [])] });
+        await open(page, run);
+        await check(page, `${width}×${height}, ${id}`);
+        perform(run, { type: 'start' });
+        await open(page, run);
+        await check(page, `${width}×${height}, ${id}, booking`);
       }
     }
   }
@@ -217,6 +244,7 @@ try {
   await page.size(390, 844);
   await page.go(HOME);
   await nerves(page);
+  await goingOn(page);
   await cast(page);
   await papers(page);
   await photo(page);

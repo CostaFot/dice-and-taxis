@@ -38,10 +38,10 @@ export interface Tier {
 
 export const TIERS: readonly [Tier, Tier, Tier, Tier, Tier] = [
   { distance: [380, 720], slack: 20, pay: 18, surge: 1, encounters: 2, due: 9 * 60 + 40, night: false },
-  { distance: [380, 800], slack: 17, pay: 21, surge: 1.05, encounters: 2, due: 12 * 60 + 15, night: false },
-  { distance: [700, 1100], slack: 18.5, pay: 28, surge: 1.1, encounters: 3, due: 15 * 60 + 30, night: false },
-  { distance: [650, 1100], slack: 15.5, pay: 34, surge: 1.2, encounters: 3, due: 18 * 60 + 45, night: true },
-  { distance: [800, 1260], slack: 13.5, pay: 45, surge: 1.3, encounters: 3, due: 21 * 60 + 30, night: true },
+  { distance: [380, 800], slack: 18, pay: 21, surge: 1.05, encounters: 2, due: 12 * 60 + 15, night: false },
+  { distance: [700, 1100], slack: 16.5, pay: 28, surge: 1.1, encounters: 3, due: 15 * 60 + 30, night: false },
+  { distance: [650, 1100], slack: 14, pay: 34, surge: 1.2, encounters: 3, due: 18 * 60 + 45, night: true },
+  { distance: [800, 1260], slack: 12, pay: 45, surge: 1.3, encounters: 3, due: 21 * 60 + 30, night: true },
 ];
 
 export const FARE = {
