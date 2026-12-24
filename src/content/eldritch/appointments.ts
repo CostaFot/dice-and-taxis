@@ -22,8 +22,8 @@ export const ELDRITCH_APPOINTMENTS: readonly Appointment[] = [
     place: 'Department of Unusual Affairs',
     at: [676, 134],
     blurb: 'There’s something in your garden. The council’s asked you to bring it in.',
-    onTime: 'They’ve given it a job, and a desk by the window. It starts on Monday.',
-    late: 'It got tired of waiting, and came without you. It’s reported you.',
+    onTime: 'They’ve given the thing from your garden a job, and a desk by the window. It starts on Monday.',
+    late: 'The thing from your garden got tired of waiting, and came without you. It’s reported you.',
     press: { section: 'Council', onTime: 'Thing from garden starts Monday', late: 'Thing from garden reports owner', shows: 'The thing from the garden' },
   },
   {
@@ -71,7 +71,7 @@ export const ELDRITCH_APPOINTMENTS: readonly Appointment[] = [
     at: [1020, 196],
     blurb: 'The book’s eighty years late, and it isn’t even yours. It asked you nicely to take it home.',
     onTime: 'The book’s back on its shelf. It’s telling the other books about you. You can hear the pages.',
-    late: 'The book couldn’t wait, and went back by itself. It’s told them that you read it in the bath.',
+    late: 'The book couldn’t wait, and went back by itself. It’s told everybody that you read it in the bath.',
     press: { section: 'Books', onTime: 'Book home after eighty years', late: 'Book says it was read in bath', shows: 'The book' },
   },
   {
@@ -155,7 +155,7 @@ export const ELDRITCH_APPOINTMENTS: readonly Appointment[] = [
     at: [262, 910],
     blurb: 'You’re sitting with the bride’s family. They’ve got the deep side.',
     onTime: 'Everybody threw pebbles at the happy couple, for luck. You’ve still got some in your shoes.',
-    late: 'They were already under the water, having their photograph taken. You’re in it. You’re the shape at the top.',
+    late: 'The happy couple were already under the water, having their photograph taken. You’re in it. You’re the shape at the top.',
     press: { section: 'Weddings', onTime: 'Guests throw pebbles for luck', late: 'Guest in wedding photo, from below', shows: 'The happy couple' },
   },
   {
@@ -191,7 +191,7 @@ export const ELDRITCH_APPOINTMENTS: readonly Appointment[] = [
     at: [127, 231],
     blurb: 'They told you to come up to the second floor, and knock on the ceiling.',
     onTime: 'The table was on the ceiling, and so was everybody else. You were the only one who spilled soup upwards.',
-    late: 'They’d all gone down to the attic. You could hear them under the roof.',
+    late: 'Everybody had gone down to the attic. You could hear them under the roof.',
     press: { section: 'Food', onTime: 'Dinner guest spills soup upwards', late: 'Dinner moves down to attic', shows: 'The table' },
   },
   {
@@ -202,7 +202,7 @@ export const ELDRITCH_APPOINTMENTS: readonly Appointment[] = [
     place: 'Berth 0, Lost Cargo Street',
     at: [1200, 870],
     blurb: 'This ship sank in 1840, and it’s due in tonight. You’re holding a sign with somebody’s name on it.',
-    onTime: 'The ship came in, and he saw your sign. He’d like to know what he’s missed. You’ve said that you’ll write it down.',
+    onTime: 'The ship came in, and a man saw his name on your sign. He’d like to know what he’s missed. You’ve said that you’ll write it down.',
     late: 'Nobody was there to meet the ship, so it went back down. It’s left a review.',
     press: { section: 'Shipping', onTime: 'Ship in at last, asks what it missed', late: 'Sunken ship leaves review', shows: 'The ship' },
   },
