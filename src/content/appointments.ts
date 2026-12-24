@@ -18,7 +18,7 @@ const list: readonly Appointment[] = [
     tier: 0,
     title: 'A job interview',
     place: 'Pym & Pym',
-    at: [110, 330],
+    at: [54, 252],
     blurb: 'Consultants to other consultants. The role is “to be discussed”.',
     onTime: 'You got the job, did the job and left the job. They paid you.',
     late: 'They gave the job to the chair you would have sat in.',
