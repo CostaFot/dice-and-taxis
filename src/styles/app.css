@@ -1356,10 +1356,13 @@ strong {
   line-height: 1.16;
 }
 
-/* Has a background of its own because it turns up on every colour there is. */
+/* Has a background of its own because it turns up on every colour there is. It's no taller than the line, or
+   it covers the bottoms of the letters above it. */
 .trait-line .secret {
-  padding: 0 4px 1px;
-  margin-left: -4px;
+  display: inline-block;
+  padding: 0 4px 2px;
+  margin: 0 0 -1px -4px;
+  line-height: 1;
   border-radius: 4px;
   background: var(--secret-soft);
   color: var(--secret);
