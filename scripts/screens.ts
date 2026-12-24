@@ -384,7 +384,6 @@ async function choices(page: Page): Promise<void> {
     await page.size(width, height);
     for (const item of ENCOUNTERS) {
       const { id, needs, not, onlyTrait, choices } = item;
-      if (!choices) continue;
       // The way it usually goes, and every other way it's told.
       for (const { when, setup = item.setup } of [{ when: undefined }, ...(item.variants ?? [])]) {
         const because = CONDITION_LIST.find((condition) => condition.id === when);
@@ -404,7 +403,7 @@ async function choices(page: Page): Promise<void> {
           const where = `${width}×${height}, ${id} with ${d.id}${when ? ` in ${when}` : ''}`;
           await check(page, where);
           if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
-          if (when || d !== chatty || !choices.some(({ cost }) => cost)) continue;
+          if (when || d !== chatty || !choices?.some(({ cost }) => cost)) continue;
           // Not being able to afford one of them, and pressing it anyway.
           run.money = 0;
           await open(page, run);
