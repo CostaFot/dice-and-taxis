@@ -39,6 +39,7 @@ export function Results({ run }: { run: Run }) {
   const strikes = run.loadout.lives - run.misses;
   const once = `${run.seed} ${run.index}`;
   const slip = slipIn(run);
+  const cameOut = slip && <Discovery slip={slip} wait={1.6} />;
   return (
     <>
       <MapStage run={run}>
@@ -65,6 +66,8 @@ export function Results({ run }: { run: Run }) {
             </p>
           </div>
           <p className="lead">{result.onTime ? went.onTime : went.late}</p>
+          {/* Takes seven journeys and happens once, so it isn't waiting underneath the receipt. */}
+          {slip?.talent && cameOut}
 
           <section className="receipt">
             <h2>Receipt</h2>
@@ -141,7 +144,7 @@ export function Results({ run }: { run: Run }) {
               {TRAITS[result.learned.trait].blurb}
             </SecretCard>
           )}
-          {slip && <Discovery slip={slip} wait={1.6} />}
+          {!slip?.talent && cameOut}
 
           {!result.onTime && !over && (
             <p className="warning">

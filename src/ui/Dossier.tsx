@@ -154,13 +154,15 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
     const dialog = box.current;
     if (!dialog || dialog.open) return;
     dialog.showModal();
+    // Not on the first button, which is the one that shuts it.
+    dialog.focus();
     // Whatever's new might be further down.
     dialog.querySelector('.uncovered')?.closest('li, section')?.scrollIntoView({ block: 'nearest' });
   }, []);
 
   return (
     // A tap that isn't on anything inside is on what's behind it.
-    <dialog ref={box} className="dossier" aria-label={`${d.name}’s dossier`} onClose={game.shut} onClick={(event) => event.target === box.current && shut()}>
+    <dialog ref={box} className="dossier" tabIndex={-1} aria-label={`${d.name}’s dossier`} onClose={game.shut} onClick={(event) => event.target === box.current && shut()}>
       <div className="dossier-page">
         <header className="dossier-top" style={{ '--car': d.car } as CSSProperties}>
           <button type="button" className="dossier-shut" aria-label="Close" onClick={shut}>
@@ -237,15 +239,13 @@ export function Discovery({ slip, wait }: { slip: Slip; wait: number }) {
   }
   return (
     <section className="reveal meter" style={style}>
-      <span className="reveal-face">
-        <Portrait id={id} mood="good" />
-        <Opens id={id} />
-      </span>
+      <Portrait id={id} mood="good" />
       <p className="over">It turns out {short}’s good at something</p>
       <h2>{title}</h2>
       <p>{text}</p>
       <Speech className="speech-plain">{says}</Speech>
       <p className="talent-does">{TRAITS[talent].blurb}</p>
+      <Opens id={id} />
     </section>
   );
 }

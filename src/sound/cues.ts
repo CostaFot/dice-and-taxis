@@ -188,12 +188,16 @@ function resultCues(was: Run, run: Run): Cue[] {
   const cues: Cue[] = [{ at: STAMP, play: 'stamp' }, { at: STAMP, buzz: 40 }];
   for (let n = 0; n < result.stars; n++) cues.push({ at: STARS.first + STARS.gap * n, play: 'star', n });
   cues.push(...moneyCues(was, run, PAID));
+  // Something they've never told you before, in their own words.
   const slip = slipIn(run);
-  // What they'd been hiding all day, or what's come out about them since.
-  const out: Cue[] = slip ? [{ play: slip.talent ? 'heavens' : 'rip' }, { then: 0.1, who: slip.id, says: slip.says }] : result.learned && result.onTime ? [{ play: 'drama' }] : [];
-  const [first, ...rest] = out;
-  if (result.onTime) return first ? [...cues, { ...first, at: LEARNED }, ...rest] : cues;
-  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' }, ...(first ? [{ ...first, then: 0.1 }, ...rest] : []));
+  const slipped: Cue[] = slip ? [{ then: 0.1, who: slip.id, says: slip.says }] : [];
+  if (result.onTime) {
+    if (slip) cues.push({ at: LEARNED, play: slip.talent ? 'heavens' : 'rip' }, ...slipped);
+    // What they'd been hiding all day.
+    else if (result.learned) cues.push({ at: LEARNED, play: 'drama' });
+    return cues;
+  }
+  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' }, ...slipped);
   else if (result.missed === 'broke') cues.push({ then: 0.2, play: 'coin' }, { then: -0.4, play: 'violin' });
   else cues.push({ then: 0.25, play: 'crickets' }, { then: -0.9, play: 'cough' });
   return cues;

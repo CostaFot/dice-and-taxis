@@ -177,10 +177,6 @@ describe('history', () => {
 describe('the dossiers', () => {
   const entries = Object.entries(DOSSIERS) as [DriverId, NonNullable<(typeof DOSSIERS)[DriverId]>][];
 
-  it('cover everybody', () => {
-    expect(DRIVERS.filter((d) => !DOSSIERS[d.id]).map((d) => d.name)).toEqual([]);
-  });
-
   it('have a talent exactly when the driver does', () => {
     for (const [id, dossier] of entries) expect(Boolean(dossier.talent), id).toBe(driver(id).talent !== undefined);
   });

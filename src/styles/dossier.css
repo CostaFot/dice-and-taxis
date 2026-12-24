@@ -31,7 +31,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .opens-new {
-    animation: opens-new 2.4s ease-in-out infinite;
+    animation: opens-new 2.4s ease-in-out 2;
   }
 }
 
@@ -72,14 +72,13 @@
 
 .met,
 .gone,
-.highlight-face,
-.reveal-face {
+.highlight-face {
   position: relative;
   display: block;
   border-radius: var(--round);
 }
 
-:is(.met, .gone, .highlight-face, .reveal-face, .slip) > .opens {
+:is(.met, .gone, .highlight-face, .slip, .reveal) > .opens {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -112,6 +111,10 @@
   grid-area: 1 / 1;
 }
 
+.review > .opens {
+  align-self: stretch;
+}
+
 /* The mirror, which is where the windscreen's got their face. */
 .view > .opens {
   position: absolute;
@@ -119,6 +122,12 @@
   left: 52.2%;
   width: 41.2%;
   height: 21.7cqw;
+}
+
+/* The player's own picture hangs over the top of it on a short phone. */
+.view > .opens .opens-tab {
+  top: auto;
+  bottom: 5px;
 }
 
 /* The dossier */
@@ -131,6 +140,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 14px;
+  outline: 0;
   background: var(--field);
   color: var(--ink);
 }
@@ -434,7 +444,7 @@
   color: var(--secret);
 }
 
-.slip > .opens .opens-tab {
+:is(.slip, .reveal) > .opens .opens-tab {
   top: 9px;
   right: 9px;
   left: auto;
@@ -465,19 +475,10 @@
   mask: radial-gradient(circle, #000 60px, #0000 230px);
 }
 
-.reveal-face {
-  overflow: hidden;
+.reveal .portrait {
   width: 108px;
   height: 108px;
   border-radius: 50%;
-}
-
-.reveal-face .opens-tab {
-  top: auto;
-  right: 0;
-  bottom: 6px;
-  left: 0;
-  margin: 0 auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -487,7 +488,7 @@
   .reveal h2 {
     animation: reveal 0.5s var(--wait, 0s) cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
   }
-  .reveal-face {
+  .reveal .portrait {
     animation: reveal 0.45s calc(var(--wait, 0s) - 0.25s) cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
   }
 }
@@ -505,6 +506,6 @@
     --face: 120px;
   }
   .dossier-top .speech {
-    margin-block: 40px 10px;
+    margin-bottom: 10px;
   }
 }

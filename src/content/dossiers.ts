@@ -28,7 +28,7 @@ export interface Dossier {
 export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   doris: {
     role: 'Retired, officially',
-    about: 'A sweet old lady with boiled sweets and a very clean car. She leaves the engine running, and always parks facing out.',
+    about: 'She’s got boiled sweets, a cat and a very clean car. She leaves the engine running, and she always parks facing out.',
     facts: [
       {
         title: 'The scarf',
@@ -59,12 +59,12 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The hearse',
         text: 'He drove a hearse for one morning. He was so quick that he got there before the man had died.',
-        says: 'He’s fine now. He sends a card.',
+        says: 'He’s fine now, Derek. He rides in the front.',
       },
       {
         title: 'The driving test',
-        text: 'He failed it eleven times. The twelfth time he passed, in a cardigan and a grey wig, and called the examiner “dear”.',
-        says: 'People change.',
+        text: 'He failed it seven times. The eighth time he passed, in a cardigan and a grey wig, and called the examiner “dear”.',
+        says: 'That was me. Nan was at home. She told me to say that.',
       },
     ],
   },
@@ -90,7 +90,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     ],
   },
   bernadette: {
-    role: 'Nun, with a licence',
+    role: 'Nun, fully insured',
     about: 'A nun in a hurry. She took a vow of silence once. It lasted as far as the roundabout.',
     facts: [
       {
@@ -101,7 +101,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       {
         title: 'The car',
         text: 'She won it off a bishop, at cards. She’d have stopped at the hat, but he wanted to win it back.',
-        says: 'I let him keep his shoes. I’m not a monster.',
+        says: 'The Lord provides. That night it was three queens.',
       },
       {
         title: 'Thursdays',
@@ -111,8 +111,8 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     ],
   },
   barry: {
-    role: 'Driver, between meals',
-    about: 'A large, kind man who’s always in the middle of something. It’s always lunch.',
+    role: 'Driver, on his lunch',
+    about: 'A kind man who’s always in the middle of something. It’s always lunch.',
     facts: [
       {
         title: 'The cup holders',
@@ -142,8 +142,8 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The school photos',
-        text: 'She did school photos for nine years. There’s one of everybody in the city with their eyes shut. She’s kept them all, in case you get famous.',
-        says: 'You were the one in the jumper.',
+        text: 'She did school photos for eight years. There’s one of everybody in the city with their eyes shut. She’s kept them all, in case somebody gets famous.',
+        says: 'Yours is in the maybe drawer. Near the front.',
       },
       {
         title: 'The gallery',
@@ -158,7 +158,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   handbrake: {
     role: 'DJ, between bookings',
-    about: 'He’s a DJ who drives, or a driver who won’t stop. There are eleven speakers in the car and two seatbelts.',
+    about: 'He’s a DJ who drives, or a driver who won’t stop. There are ten speakers in the car and two seatbelts.',
     facts: [
       {
         title: 'The headphones',
@@ -167,8 +167,8 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The organ',
-        text: 'He used to play the organ for Sister Bernadette. He put a drop in the wedding march. It took out a window.',
-        says: 'It was a big window. It was a big drop.',
+        text: 'He was Sister Bernadette’s organist, for one wedding. He put a drop in the wedding march. It took out a window.',
+        says: 'She called it a sin. She never said it wasn’t a tune.',
       },
       {
         title: 'The fourth wedding',
@@ -204,7 +204,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   tiny: {
     role: 'World champion, retired',
-    about: 'Twice the wrestling champion of the world. They call her Tiny because she’s the small one in the family.',
+    about: 'Twice the wrestling champion of the world. She sent flowers both times.',
     facts: [
       {
         title: 'The birthday cards',
@@ -224,7 +224,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     ],
   },
   voss: {
-    role: 'Surgeon, between patients',
+    role: 'Surgeon, double-parked',
     about: 'She drives between operations, and sometimes during one. Nobody’s ever complained. Some of them couldn’t.',
     facts: [
       {
@@ -246,7 +246,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   },
   dunmores: {
     role: 'Married couple, one licence',
-    about: 'Keith steers. Marge does everything else, out loud.',
+    about: 'One of them drives. They’ve never agreed which.',
     facts: [
       {
         title: 'The map',
@@ -280,13 +280,13 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'Its first job',
-        text: 'It used to be a supermarket checkout. It still weighs everybody who sits down, and it still doesn’t believe them.',
-        says: 'Unexpected item in the seating area.',
+        text: 'It started out as a supermarket checkout. In six years, one person said thank you to it. It hadn’t been taught what to say back.',
+        says: 'Susan. Onions, milk, one candle. You are welcome, Susan.',
       },
       {
         title: 'Norman’s recordings',
         text: 'Norman says that it’s recording him. It is. It’s got nine hundred hours of him, and it plays them while it’s charging, for the company.',
-        says: 'He is right about the pigeons.',
+        says: 'He is right about the lamp posts.',
       },
     ],
     talent: {
@@ -300,12 +300,12 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
     facts: [
       {
         title: 'The licence',
-        text: 'He’s renewed it eleven times. The photo always comes out blank, and nobody at the counter’s liked to say.',
+        text: 'He’s renewed it twelve times. The photo always comes out blank, and nobody at the counter’s liked to say.',
         says: 'They told me not to smile. I didn’t.',
       },
       {
         title: 'The blood bank',
-        text: 'He used to work nights at the blood bank. He left just before the stocktake. Dr Voss wrote him a lovely reference.',
+        text: 'He worked nights at the blood bank, right up to the stocktake. Dr Voss wrote him a lovely reference.',
         says: 'I miss the canteen.',
       },
       {

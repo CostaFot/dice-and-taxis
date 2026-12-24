@@ -212,6 +212,30 @@ thing that happened is the headline. It's called the Daily Detour.
   and neither is the long way round, because they were asked to.
 - **It's for laughs.** It isn't worth points and no rule looks at it.
 
+## Getting to know the drivers
+
+From the design notes on driver dossiers, December 2026.
+
+- **Tap any picture of a driver for their dossier.** It opens over whatever you were doing and shuts
+  again without anything having moved. The clock stops while it's open, so reading about somebody
+  never costs you a ride.
+- **You know somebody by how many journeys you've finished together,** and nothing else. Late counts. A
+  cancellation or a breakdown doesn't. There are no points for it and no levels.
+- **It never makes anybody better.** Nobody's faster, cheaper or kinder because you know them. What you
+  get for coming back is finding out who they are.
+- **Everybody has three things on file,** blacked out, with a title to wonder about. A habit comes out
+  after two journeys, where they came from after three, and the thing they don't tell people after five.
+  It's never two at once, and never on the first journey, which is when you learn what they're hiding.
+- **A few turn out to be good at something,** after seven. They always were. It's been in the sums as
+  “Something” since the first time you got in, and all that changes is that you know what it is. One is
+  worth no more than an ordinary trait. Between them they get a new player to the end of the day about
+  two times more in a hundred, and nobody needs one to finish.
+- **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
+  picture stays purple until you've read it.
+- **“You and Doris” only has things that happened:** the first journey and the latest, the last thing she
+  said about you, and the biggest story you've been in together, in the paper's own words. Progress from
+  before this starts at nothing, because nobody had been counting.
+
 ## How hard it is
 
 Measured with `npm run simulate`, which plays thousands of days with bots that only see what
