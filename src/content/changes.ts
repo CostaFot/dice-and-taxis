@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.4.0',
+    date: '2026-12-24',
+    changes: [
+      { says: 'A new perk, Keep the meter running. Pay ƒ10 when a ride’s over and that driver’s on your next list.', ticket: 'COS-563', issue: 1 },
+    ],
+  },
+  {
     version: '0.3.2',
     date: '2026-12-24',
     changes: [

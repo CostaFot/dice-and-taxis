@@ -227,6 +227,15 @@ const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch' | 'ga
       <path d="M27 5v6M24 8h6M5 9v5M2.5 11.5h5" stroke="var(--cab)" strokeWidth={2.4} />
     </>
   ),
+  meter: (
+    <>
+      <path d="M5 11h22v16H5z" fill="var(--flame)" />
+      <path d="M8.5 14.5h15v7h-15z" fill="#2B0B1E" strokeWidth={2} />
+      <path d="M12 18h.01M16 18h.01M20 18h.01" stroke="var(--cab)" strokeWidth={3} />
+      <path d="M16 11V4h9v4h-9" fill="var(--cab)" />
+      <path d="M10 27v2M22 27v2" strokeWidth={3} />
+    </>
+  ),
   excuse: (
     <>
       <path d="M4 5h24v16H15l-7 7v-7H4z" fill="#FFF" />

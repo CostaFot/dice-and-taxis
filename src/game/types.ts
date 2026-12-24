@@ -984,6 +984,7 @@ export type PerkId =
   | 'earlyBird'
   | 'letter'
   | 'interest'
+  | 'meter'
   | 'unofficialPen'
   | 'filingDevice'
   | 'rubberStamp';
@@ -1025,6 +1026,8 @@ export interface Loadout {
   acceptBonus: number;
   /** Share of the fare you get back when you arrive late. */
   lateRefund: number;
+  /** Whether whoever brought you can be paid to wait. A day that started before anybody could hasn't got it. */
+  waits?: boolean;
   /** How far they've got with each perk, for the ones with titles. */
   perks?: Partial<Record<PerkId, number>>;
 }
@@ -1389,6 +1392,8 @@ export interface Run {
   ending: Ending | null;
   /** Who the player owes. */
   debts?: Debt[];
+  /** Somebody who's been paid to be on the next list. */
+  waiting?: DriverId;
   /** Where today's meters were left. */
   gauges?: Partial<Record<DriverId, number>>;
   /** Only on the rare day that somebody's after them. */
@@ -1405,6 +1410,8 @@ export type Action =
   | { type: 'ability'; ability: AbilityId }
   | { type: 'skip' }
   | { type: 'repay'; to: DriverId }
+  /** Has whoever brought you wait for the next one. */
+  | { type: 'wait' }
   | { type: 'move'; move: MoveId }
   | { type: 'choose'; choice: number }
   | { type: 'continue' };

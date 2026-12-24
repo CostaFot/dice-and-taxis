@@ -1,15 +1,17 @@
 import { useEffect } from 'react';
-import { Icon } from '../art/icons.tsx';
+import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { nearestTo } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
+import { PERKS } from '../content/perks.ts';
+import { canWait, couldWait } from '../game/booking.ts';
 import { droppedBy } from '../game/run.ts';
 import { TRAITS } from '../content/traits.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { slipIn } from '../game/familiar.ts';
 import { cityOf } from '../game/progress.ts';
-import { JOURNEYS } from '../game/tuning.ts';
+import { JOURNEYS, MARKET } from '../game/tuning.ts';
 import type { JourneyResult, LedgerKind, Run } from '../game/types.ts';
 import { Discovery, Opens } from './Dossier.tsx';
 import { count, money, signed } from './format.ts';
@@ -71,6 +73,34 @@ function Receipt({ result }: { result: JourneyResult }) {
         </div>
       </dl>
     </section>
+  );
+}
+
+/** For anybody with the perk: having whoever brought them wait for the next one. */
+function Waiting({ run }: { run: Run }) {
+  const id = run.waiting ?? couldWait(run);
+  if (!id) return null;
+  const { short } = driver(id);
+  const left = run.money - MARKET.waitCost;
+  return (
+    <article className="condition waiting">
+      <Picture name="meter" size={34} />
+      <div>
+        <h3>{PERKS.meter.name}</h3>
+        <p>
+          {run.waiting
+            ? `${short} agreed to wait round the corner.`
+            : canWait(run)
+              ? `${short} will be on your next list. The fare’s extra.`
+              : `You’d have ${money(left)} left, and nobody drives for that.`}
+        </p>
+      </div>
+      {!run.waiting && (
+        <button type="button" className="button button-pay" aria-disabled={!canWait(run)} onClick={() => game.act({ type: 'wait' })}>
+          Pay {money(MARKET.waitCost)}
+        </button>
+      )}
+    </article>
   );
 }
 
@@ -143,6 +173,8 @@ export function Results({ run }: { run: Run }) {
               </div>
             </section>
           )}
+
+          <Waiting run={run} />
 
           {result.learned && (
             <SecretCard who={driver(result.learned.driver).short} name={TRAITS[result.learned.trait].name} wait={1.6} once={`${once} secret`}>

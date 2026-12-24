@@ -292,6 +292,29 @@ async function powers(page: Page): Promise<void> {
   }
 }
 
+/** The end of a ride with somebody who could be paid to wait: before, after, and when there isn't the money. */
+async function waiting(page: Page): Promise<void> {
+  const longest = DRIVERS.reduce((a, b) => (b.short.length > a.short.length ? b : a)).id;
+  const there = riding(longest, { loadout: loadoutFor({ ...newSave(), perks: { meter: 1 } }) });
+  if (there.ride) there.ride.stops = [];
+  until(there, () => there.phase === 'results');
+  const states: Record<string, (run: Run) => void> = {
+    asking: () => {},
+    agreed: (run) => perform(run, { type: 'wait' }),
+    'not enough money': (run) => Object.assign(run, { money: 15 }),
+  };
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const [name, set] of Object.entries(states)) {
+      const run = structuredClone(there);
+      set(run);
+      await open(page, run);
+      if (!(await page.ask<boolean>(`document.querySelector('.waiting') !== null`))) report('nobody’s asked to wait', name);
+      await check(page, `${width}×${height}, having somebody wait, ${name}`);
+    }
+  }
+}
+
 /** More money than anybody's going to have, with every button there is: on offer, haggled over, being thought about, and with nobody chosen. */
 async function sums(page: Page): Promise<void> {
   const perks = Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks]));
@@ -708,7 +731,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, choices, cast, powers, dossiers, papers, editions, gossip, photo, home, where })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, choices, cast, powers, dossiers, papers, editions, gossip, photo, home, where })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

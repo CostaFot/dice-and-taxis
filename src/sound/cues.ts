@@ -316,6 +316,7 @@ export function cuesFor(before: State, after: State): Cue[] {
   if (run.phase === was.phase) {
     if (run.phase === 'booking') return bookingCues(was, run, after.sound.music);
     if (run.phase === 'encounter' && run.encounter) return encounterCues(was, run, run.encounter);
+    if (run.phase === 'results') return moneyCues(was, run);
     return drivingCues(was, run);
   }
   switch (run.phase) {

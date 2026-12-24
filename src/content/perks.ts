@@ -134,6 +134,13 @@ const list: Perk[] = [
     ranks: 1,
     fromLevel: 3,
   },
+  {
+    id: 'meter',
+    name: 'Keep the meter running',
+    blurb: 'When a ride’s over, pay ƒ10 to have that driver on your next list.',
+    ranks: 1,
+    fromLevel: 2,
+  },
   // One from each city he's been met in, and that's all there is for him.
   {
     id: 'unofficialPen',

@@ -531,7 +531,15 @@ way. Four more do.
   worth it as well, if you've got the time.
 - **Each rank has a name, and takes the place of the last.** The name is what goes on the dice, so you
   can see when it was you and not the driver.
-- **There isn't one for sticking with the same drivers.** Nobody should lose out by trying somebody new.
+- **Nothing pays you for sticking with the same drivers.** Nobody should lose out by trying somebody new.
+  **Keep the meter running** lets you, and charges for it: ƒ10 when a ride's over, and whoever brought you
+  is on the next list. The fare's still extra. It was Mike's idea.
+  - They take one of the usual places, stay as long as they ever would, and come back even if they
+    otherwise wouldn't have yet. It's for that one list, so new faces or a shift change can lose them.
+  - It goes on the receipt you're looking at. You can't pay it if that leaves too little for any ride,
+    and it isn't offered after the last journey or when nobody got you there.
+  - Paying for somebody good with ƒ100 or more in hand gets a new player a perfect day about two more
+    times in a hundred. From ƒ60 it's no help, because more days end with no money.
 - **None of them is the one to have.** On its own, all three ranks of the first three get a new player to
   the end of about one more day in ten. Leaving three minutes earlier is still worth twice that. The
   letter hardly helps with finishing. You just lose with more money.
