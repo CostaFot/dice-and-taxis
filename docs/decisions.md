@@ -301,7 +301,10 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   empties, and the last three minutes are In the Hall of the Mountain King, getting faster. Then a
   cuckoo clock, and the hold music comes back as if nothing had happened. Every driver has their own
   radio, which you hear coming. With the music off there's a clock ticking.
-- **The music only changes when something has.** Costa's brother found it cut out too often. Near the deadline it was
+- **The music's about 7 dB under the sound effects,** which is 4 closer than it was, because Costa's brother
+  found it too quiet. Only the music was turned up, all of it by the same amount. There's no slider: there's one button
+  for the music and one for everything, and a third thing to set wouldn't help anybody who never looks for it.
+- **The music only changes when something has.** He found it cut out too often. Near the deadline it was
   going by whichever driver you were looking at, so comparing three of them started the Mountain King three
   times. Now which tune it is goes by the clock (`clockLeft`), and how fast it goes is still about the driver
   you've picked. The hold music and the Mountain King take over from each other at the end of a bar, a radio fades out

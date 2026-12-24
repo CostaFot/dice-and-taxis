@@ -229,8 +229,8 @@ export function test(id: string, sound: Sound): void {
 
 /* Music */
 
-/** Turns a driver's own music down until it's about as loud as their radio was. */
-const THEIRS = 0.5;
+/** Turns a driver's own music down until it's about as loud as their radio was. How loud that is is in `scripts/sounds.ts`, so change both together. */
+const THEIRS = 0.8;
 
 const pit = () => import('./themes/pit.ts');
 
