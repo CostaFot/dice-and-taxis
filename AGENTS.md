@@ -30,8 +30,8 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and up to three minutes |
 | `npm run themes` | Reads every driver's theme and says what's wrong with it on paper. Then it plays them all, turns each one up or down until they're as loud as each other (`src/sound/themes/volumes.ts`), and writes [docs/themes.md](docs/themes.md). `npm run themes -- doris kev` does only those, `--paper` doesn't play anything, and `--save=folder` keeps the recordings with a picture of each. Run it after touching one. Needs Chromium and up to ten minutes |
 | `npm run instruments` | The same for what the themes are played on (`src/sound/themes/trims.ts`). Then run `npm run themes` |
-| `npm run listen` | Makes a page with every theme in every city, to listen to and mark. It's `/listen.html` while you're developing |
-| `npm run build` | Typecheck, then build to `dist/` |
+| `npm run listen` | Makes a page with every theme in every city, to listen to and mark. It's `/listen.html` while you're developing, and `/listen/` on the site |
+| `npm run build` | Typecheck, then build to `dist/`, with the listening page in `dist/listen/` |
 | `npm run ship` | Brings in main, builds, tests, tags the version and puts it live. See Shipping |
 
 For looking at rare things while developing:
@@ -72,6 +72,8 @@ pull request (Costa, 23 December 2026), and by `npm run ship` and never by `git 
   and a phone that asked for the code in the middle of a push would keep that page in place of it for a
   year. The script in `index.html` is for the few seconds when half of the site's new: it gets what's missing
   again and starts over, five times at most.
+- The listening page is at `/listen/`, so that Costa's brother can hear the drivers' music (issue 39). Nothing in the
+  game links to it, and it's built separately, so the game's own files don't change because of it.
 - Progress lives in the browser and belongs to the address, so a new address starts everybody from
   scratch. Costa wants people to be able to sign in one day and have it kept for them, so `slots.ts` is the
   only file that knows where it goes.
@@ -208,7 +210,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
-  `report.css` the driver report, `buttons.css` the edge round anything you can press,
+  `report.css` the driver report, `brief.css` the five stamps, the next appointment and whatever's going on,
+  `buttons.css` the edge round anything you can press,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
@@ -315,6 +318,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   encounter that `needs` it, a headline in `news`, a sound in `NEWS_SOUNDS`, and something to see on
   the map, in `OUTSIDE` (`outside.ts`). Give it an upside. Look at the map with the whole city in view
   as well as close up, because there's only room for a few of anything from up there.
+  - One or two of its effects have a `short`, in two or three words, which is all that the appointment says about it until
+    it's tapped. An effect with `anywhere` counts even when the rest of it isn't on the way.
   - One that's in some districts, or slows some roads down, can be worth going round. Give it `ways`: what the
     two buttons say. It needs an encounter of its own for whoever goes through.
   - One that's in the road has `sites`: a few places it can be, each with the roads that are shut, slow
