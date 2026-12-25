@@ -24,6 +24,7 @@ import './styles/dossier.css';
 import './styles/soundtest.css';
 import './styles/report.css';
 import './styles/sideways.css';
+import './styles/brief.css';
 import './styles/buttons.css';
 import { listen } from './sound/desk.ts';
 import { App } from './ui/App.tsx';
