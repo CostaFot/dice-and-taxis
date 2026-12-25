@@ -283,6 +283,8 @@ sweat, like the portrait in Doom's status bar.
   days in ten end at the last stage, and so do about half of the ones you get through.
 - **Sweat follows the countdown**, up and down, so the face and the clock never disagree. Tapping a
   driver who's too slow is enough to bring it on.
+- **In Eldritch City they look behind them now and again,** while nothing's happening. There's never anything there,
+  and it stops when the clock gets nervous.
 - **It changes nothing.** No rule reads it, and it isn't kept with the day.
 - **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin,
   freckles and hair colour don't, and the headscarf and the turban get kind ones.

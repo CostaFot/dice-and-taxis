@@ -4,7 +4,7 @@ import { LOOKS } from '../src/content/looks.ts';
 import { perform } from '../src/game/engine.ts';
 import { feelingOf } from '../src/game/feeling.ts';
 import { timeLeft } from '../src/game/time.ts';
-import type { Feeling, Outcome, Run, You } from '../src/game/types.ts';
+import type { CityId, Feeling, Outcome, Run, You } from '../src/game/types.ts';
 import { anybody, recognise, SOMEBODY } from '../src/game/you.ts';
 import { booking, meet, newRun, riding, until } from './helpers.ts';
 
@@ -104,6 +104,17 @@ describe('the day shows on the player', () => {
     expect(['glad', 'grin']).toContain(face(run));
     encounter.revealed = 'undercover';
     expect(face(run)).toBe('gasp');
+  });
+
+  it('who looks behind them in Eldritch City, now and again, and nowhere else', () => {
+    const looks = (city: CityId): number => {
+      const run = riding('doris', { city });
+      const clock = run.clock;
+      return Array.from({ length: 90 }, (_, i) => face({ ...run, clock: clock + i / 5 })).filter((it) => it === 'behind').length;
+    };
+    expect(looks('normal')).toBe(0);
+    expect(looks('eldritch')).toBeGreaterThan(4);
+    expect(looks('eldritch')).toBeLessThan(30);
   });
 
   it('who starts sweating as soon as they hear the bad news', () => {

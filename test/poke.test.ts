@@ -7,7 +7,7 @@ import { cityOf } from '../src/game/city.ts';
 import { ENOUGH, poked, type Reaction } from '../src/game/poke.ts';
 import type { Expression } from '../src/game/types.ts';
 
-const FACES: Expression[] = ['fine', 'glad', 'grin', 'sour', 'wary', 'plead', 'cross', 'gasp', 'wince', 'ouch', 'tense', 'panic', 'calm', 'out', 'golden'];
+const FACES: Expression[] = ['fine', 'glad', 'grin', 'sour', 'wary', 'plead', 'cross', 'gasp', 'wince', 'ouch', 'tense', 'panic', 'calm', 'out', 'golden', 'behind'];
 
 describe('poking the player', () => {
   it.each(FACES)('always shows on a face that’s %s, and is never the same twice running', (face) => {

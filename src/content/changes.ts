@@ -31,6 +31,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'Agent Morrow looks into the impossible. A lot of it never reaches you, and she puts it down as the wind.', ticket: 'COS-621', issue: 11 },
       { says: 'Madame Vellum’s magic always works. There’s always one condition, and it’s in the terms.', ticket: 'COS-621', issue: 11 },
       { says: 'Reverend Tuesday’s bringing the moon down for an afternoon. There’s a raffle.', ticket: 'COS-621', issue: 11 },
+      { says: 'In Eldritch City, you look behind you now and again. It’s nothing.', ticket: 'COS-621', issue: 11 },
     ],
   },
   {

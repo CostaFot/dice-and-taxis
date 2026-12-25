@@ -17,7 +17,7 @@ const MOODS: Record<Expression, Mood> = {
   fine: 'fine', calm: 'fine', look: 'fine', blink: 'fine', wink: 'fine', huh: 'fine', rolls: 'fine',
   glad: 'well', grin: 'well', golden: 'well',
   sour: 'badly', cross: 'badly', ouch: 'badly', out: 'badly',
-  wary: 'scared', plead: 'scared', gasp: 'scared', wince: 'scared', tense: 'scared',
+  wary: 'scared', plead: 'scared', gasp: 'scared', wince: 'scared', tense: 'scared', behind: 'scared',
   panic: 'late',
 };
 

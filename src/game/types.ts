@@ -1249,6 +1249,7 @@ export type Expression =
   | 'calm'
   | 'out'
   | 'golden'
+  | 'behind'
   // Only when they've been poked.
   | 'look'
   | 'blink'
