@@ -23,11 +23,21 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.33.4',
+    version: '0.33.5',
     date: '2026-12-25',
     changes: [
       { says: 'The taxi doesn’t zoom off after an encounter. You get 2.5 seconds or more to see what happened, or what your driver’s become.', ticket: 'COS-655', issue: 50 },
       { says: 'Your time isn’t touched. You arrive on the same minute as before.', ticket: 'COS-655', issue: 50 },
+    ],
+  },
+  {
+    version: '0.33.4',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Big Teddy’s got a tune to go with his two chords. Everybody else in it is in a hurry, and he’s spoken to them.', ticket: 'COS-542', issue: 39 },
+      { says: 'Tiny Morwenna’s music does ballet now. Only one thing gets knocked over.', ticket: 'COS-542', issue: 39 },
+      { says: 'Alex plays the whole tune straight away. When they lose interest, the band finishes it.', ticket: 'COS-542', issue: 39 },
+      { says: 'You can hear Gearshift’s tune over the rest of Gearshift. He had the parts for it.', ticket: 'COS-542', issue: 39 },
     ],
   },
   {
