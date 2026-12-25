@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.32.2',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The taxi slows down on the map where the road’s slow, and makes it up where it isn’t. You arrive when you always did.', ticket: 'COS-548' },
+    ],
+  },
+  {
     version: '0.32.1',
     date: '2026-12-25',
     changes: [

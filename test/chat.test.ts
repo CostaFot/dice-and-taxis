@@ -410,5 +410,5 @@ describe('what the player remembers', () => {
 
 it('knows how long there is', () => {
   const run = settingOff(called('norman'), 12);
-  expect(untilNext(run.ride as Ride)).toBeCloseTo(12);
+  expect(untilNext(run, run.ride as Ride)).toBeCloseTo(12);
 });

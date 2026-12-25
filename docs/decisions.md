@@ -474,6 +474,9 @@ that one is further down. You pick one before the day starts.
   the screen has counted it. There's always another way, and it's never more than seven minutes.
 - **Slow is half as long again.** Any slower and going round is always quicker, so nobody would ever go
   through, and there'd be nothing to decide.
+- **You can see it being slow.** The taxi takes as long over each street as the clock says it does, on its way to you
+  as well, so it crawls through the roadworks and makes the time up afterwards. Things still happen in the streets they
+  would have. It's when you get to them that's different, by a second or so, and when you arrive isn't.
 - **It's usually in your way,** and best of all where there's a choice about it. The city's big, and news
   about a road you were never going down isn't news. So it gets three goes at finding a place, and the
   best one's kept. Over 400 days there was something in the road on 31% of journeys. It was in the way

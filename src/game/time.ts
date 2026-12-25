@@ -1,4 +1,5 @@
-import { offerBy, rideMinutes } from './booking.ts';
+import { legsNow, offerBy, rideMinutes } from './booking.ts';
+import { timeAt } from './pace.ts';
 import { tierOf, wayOf } from './run.ts';
 import { CLOCK } from './tuning.ts';
 import type { Ride, Run } from './types.ts';
@@ -44,8 +45,11 @@ export function timeLeft(run: Run): TimeLeft {
 export const clockLeft = (run: Run): TimeLeft => timeLeft({ ...run, market: { ...run.market, selected: null } });
 
 /** Seconds of road before something happens, or they're there. */
-export const untilNext = (ride: Pick<Ride, 'stops' | 'done' | 'left'>): number =>
-  (((ride.stops[0] ?? 1) - ride.done) / (1 - ride.done)) * (ride.left / CLOCK.driving);
+export function untilNext(run: Run, ride: Ride): number {
+  const legs = legsNow(run, ride);
+  const gone = timeAt(legs, ride.done);
+  return ((timeAt(legs, ride.stops[0] ?? 1) - gone) / (1 - gone)) * (ride.left / CLOCK.driving);
+}
 
 /** Seconds to notice that somebody's talking, and how many letters get read in one. */
 const READING = { notice: 0.5, letters: 18 };

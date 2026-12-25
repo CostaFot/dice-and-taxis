@@ -38,7 +38,7 @@ export function gossip(run: Run, ride: Ride): void {
   const dice = { rng: run.seed + 7919 * run.index + 104729 * run.rode.length };
   if (!chance(dice, CHANCE)) return;
 
-  const seconds = untilNext(ride);
+  const seconds = untilNext(run, ride);
   // What's been said to them is remembered in the same list.
   const heard = run.overheard ?? [];
   const told = heard.filter((id) => byId.has(id));
