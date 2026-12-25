@@ -196,7 +196,7 @@ function Icons() {
       {['app-day', 'app-dusk', 'app-night'].flatMap((theme) =>
         ['card', 'field'].map((on) => (
           <div key={theme + on} className={`${theme} emblems`} style={{ display: 'inline-flex', gap: 12, alignItems: 'center', padding: 10, background: `var(--${on})` }}>
-            {[14, 19, 24, 44].flatMap((size) => (Object.keys(CITIES) as CityId[]).map((id) => <Emblem key={id + size} id={id} size={size} />))}
+            {[18, 19, 22, 24, 44].flatMap((size) => (Object.keys(CITIES) as CityId[]).map((id) => <Emblem key={id + size} id={id} size={size} />))}
           </div>
         )),
       )}

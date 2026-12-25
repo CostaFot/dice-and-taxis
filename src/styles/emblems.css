@@ -1,0 +1,88 @@
+/* A city's emblem, wherever its name isn't written next to it, and the name for when somebody asks. See `CityEmblem.tsx`. */
+
+/* There's more of it to tap than there is to see. */
+.city-emblem {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+/* The same everywhere and at any time of day, whatever it ends up on top of. */
+.city-name {
+  position: fixed;
+  inset: auto;
+  overflow: visible;
+  margin: 0;
+  padding: 5px 10px 7px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--outline);
+  box-shadow: 0 0 0 1.5px var(--cream);
+  color: var(--cream);
+  font: italic 800 20px/1 var(--display);
+  white-space: nowrap;
+}
+
+/* Towards the emblem. */
+.city-name::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 0.5px);
+  left: calc(var(--at) - 7px);
+  width: 14px;
+  height: 7px;
+  background: var(--outline);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.city-name-under::after {
+  top: auto;
+  bottom: calc(100% - 0.5px);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .city-name:popover-open {
+    animation: about 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+}
+
+/* Next to somebody's name. It's as tall as the letters are, so the line stays the height it was. */
+.row-name .city-emblem {
+  width: 26px;
+  margin: -6px -1px -6px 2px;
+  vertical-align: middle;
+}
+
+/* All the ones somebody drives in, on a tag in the corner of their picture, next to the button that closes it. */
+.dossier-cities {
+  position: absolute;
+  top: 8px;
+  right: 50px;
+  display: flex;
+  height: 34px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--card);
+  box-shadow: 0 0 0 1.5px var(--line);
+}
+
+.dossier-cities .city-emblem {
+  height: 34px;
+}
+
+/* In the corner of somebody you haven't met. */
+.unmet {
+  position: relative;
+}
+
+.unmet .city-emblem {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 26px;
+  height: 26px;
+}

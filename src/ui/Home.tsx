@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CityMark, Icon, Picture } from '../art/icons.tsx';
+import { Icon, Picture } from '../art/icons.tsx';
 import { Logo } from '../art/Logo.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
@@ -16,6 +16,7 @@ import { FAMILIAR, JOURNEYS, OPENS_AT } from '../game/tuning.ts';
 import type { CityId, Driver, DriverId, Run } from '../game/types.ts';
 import { bounce } from '../sound/desk.ts';
 import { Boot } from './Boot.tsx';
+import { CityEmblem } from './CityEmblem.tsx';
 import { CityStage } from './CityStage.tsx';
 import { LevelCard } from './DayOver.tsx';
 import { Companies } from './Companies.tsx';
@@ -120,7 +121,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
             <span key={d.id} className={known.has(d.id) ? 'met met-known' : 'met'}>
               <Portrait id={d.id} />
               <Steps out={facts} />
-              <Opens id={d.id} out={facts} done={known.has(d.id)} />
+              <Opens id={d.id} out={facts} done={known.has(d.id)} among={met.map(({ id }) => id)} />
             </span>
           );
         })}
@@ -134,10 +135,12 @@ function People({ save, run }: { save: Save; run: Run | null }) {
       {open && (
         <div className="people-grid">
           {strangers.map((d) => (
-            <button key={d.id} type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={`unmet-${whereabouts(d, save)}`}>
-              ?
-              {d.city && <CityMark id={d.city} />}
-            </button>
+            <span key={d.id} className="unmet">
+              <button type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={`unmet-${whereabouts(d, save)}`}>
+                ?
+              </button>
+              {d.city && <CityEmblem id={d.city} size={18} says={CITIES[d.city].name} />}
+            </span>
           ))}
         </div>
       )}

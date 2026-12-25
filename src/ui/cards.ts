@@ -3,13 +3,16 @@ import { useSyncExternalStore } from 'react';
 /**
  * The cards that explain things: gauges, badges, debts, whatever's going on in the city. They're all popovers, so the
  * browser opens and closes them, one at a time. This only keeps an eye on it, because the clock waits while somebody's
- * reading, however the card was opened and however it goes away.
+ * reading, however the card was opened and however it goes away. One that isn't there to be read is `manual`, like what a
+ * mouse gets for going past an emblem, and none of this knows about it.
  */
 
 let card: Element | null = null;
 
+const CARD = '[popover="auto"]';
+
 /** Whether there's a card open. One that's gone from the page isn't, so nothing can leave the clock stopped. */
-export const reading = (): boolean => card?.matches(':popover-open') === true;
+export const reading = (): boolean => card?.matches(`${CARD}:popover-open`) === true;
 
 export const useReading = (): boolean =>
   useSyncExternalStore((changed) => {
@@ -28,7 +31,7 @@ export function watchCards(): void {
   document.addEventListener(
     'beforetoggle',
     (event) => {
-      if (event.newState === 'open' && event.target instanceof Element && event.target.matches('[popover]')) card = event.target;
+      if (event.newState === 'open' && event.target instanceof Element && event.target.matches(CARD)) card = event.target;
     },
     true,
   );

@@ -29,6 +29,7 @@
 .badge > span,
 .badge-trait .trait,
 .dossier-shut span,
+.dossier-turn span,
 .opens > .opens-tab,
 .pursuit > span,
 .top > button:not(.me)::before,
@@ -61,7 +62,7 @@
 :is(.button, .where-to, .where-city, .unlock-back, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company):active:not(:disabled, [aria-disabled='true']),
 :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
 :is(.row-slot, .passenger):has(> .row-pick:active, > .row > .row-pick:active),
-:is(.log-open, .badge, .dossier-shut, .pursuit):active > span,
+:is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
 .badge-trait:active .trait,
 .opens:active .opens-tab,
 :is(.top > button:not(.me), .mute):active {
@@ -70,7 +71,7 @@
 
 :is(.button, .where-to, .where-city, .unlock-back, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .row-pick):active:not(:disabled, [aria-disabled='true']),
 :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
-:is(.log-open, .badge, .dossier-shut, .pursuit):active > span,
+:is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
 .badge-trait:active .trait,
 .opens:active .opens-tab,
 :is(.top > button:not(.me), .mute):active::before {

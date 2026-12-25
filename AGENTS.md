@@ -201,7 +201,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Edition.tsx` is the two papers, and measures itself instead. It comes in a piece of its own with its
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
-  something to tap. Every picture of one gets it.
+  something to tap. Every picture of one gets it. Give it `among` and there are arrows from each of those to the next.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Companies.tsx` is the three taxi companies: their cards on the home screen, and the line about them in the driver
   report. `WorksFor.tsx` is the one in a dossier. None of them shows before the fourth day.
@@ -212,14 +212,15 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   Whatever a driver says goes through `Words` or `Speech` (`parts.tsx`), which puts it in quote marks. `byHand` on a
   driver is for one who writes instead.
   `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
-  from the numbers, so it can't be wrong about them. `cards.ts` stops the clock for anything with `popover` on it
+  from the numbers, so it can't be wrong about them. `CityEmblem.tsx` is a city's emblem and the label with its name on.
+  `cards.ts` stops the clock for anything with `popover="auto"` on it
   and makes sure that a tap to close one doesn't press what's behind.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
   `report.css` the driver report, `companies.css` the taxi companies, `brief.css` the five stamps, the next appointment
-  and whatever's going on, `where.css` choosing a city, `unlocks.css` what's new, `buttons.css` the edge round anything
-  you can press,
+  and whatever's going on, `where.css` choosing a city, `unlocks.css` what's new, `emblems.css` the cities' emblems,
+  `buttons.css` the edge round anything you can press,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
@@ -317,8 +318,9 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   voice, which is at the top of its file. No new facts and no amounts.
 - **A city's papers:** a file in `papers/`, two ids in `TitleId`, two journalists, two mastheads, and what
   each of them looks like in `edition.css`.
-- **A city** needs a mark in `MARKS` (`icons.tsx`), for whoever only drives there. It's one solid shape that works at 14px.
-  The same thing in colour goes in `EMBLEMS`, and the level it opens at in `OPENS_AT` (`tuning.ts`).
+- **A city** needs an emblem in `EMBLEMS` (`icons.tsx`): one shape with an outline, which nobody could take for one of the
+  others at 18px, or in grey. `Emblem` is the picture, for next to the name. Anywhere else it's a `CityEmblem`, which says
+  the name when it's tapped. The level it opens at goes in `OPENS_AT` (`tuning.ts`).
   It also needs its own inspector: an entry in `INSPECTOR` and one in `AGAIN` (`inspector.ts`), a variant of his
   encounter, a scene, him from above in `src/art/inspector.tsx`, a perk with `after`, and a few lines in
   `papers/inspector.ts`. `ONLY=inspector npm run screens` looks at every screen he's on. It needs a band for him as
