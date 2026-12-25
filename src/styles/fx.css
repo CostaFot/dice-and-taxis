@@ -469,13 +469,13 @@
   opacity: 0;
 }
 
-/* One slow pulse a bar, for two bars and the last note. It gets fainter in between, and it never goes out. */
+/* One slow pulse a bar, for as many as there are and the last note. It gets fainter in between, and it never goes out. */
 .encore i {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   opacity: 0;
-  animation: encore var(--bar) ease-in-out var(--late) 3 forwards;
+  animation: encore var(--bar) ease-in-out var(--late) var(--bars) forwards;
 }
 
 .encore i::before,
