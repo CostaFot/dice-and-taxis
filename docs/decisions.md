@@ -1044,7 +1044,7 @@ How it came out, from simulated players over 40 days each. They get days finishe
 The first two rows are 160 players each, on version 0.31.0. The last is 40 for each company, on 0.29.0, so it's rougher: a
 few days either way don't mean anything.
 
-- **They help most in the second week,** by about 7 finished days in a hundred. After that it's about 3. There's nothing
+- **They help most on days 5 to 12,** by about 7 finished days in a hundred. After that it's about 3. There's nothing
   in the first days, because that's when nobody's introduced.
 - **All three together are worth about 8 finished days in a hundred to somebody new,** over 400 days. One by itself is
   too small to measure that way.
