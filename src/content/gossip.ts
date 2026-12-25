@@ -1068,7 +1068,7 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('shoggoth', [{ id: 'shoggoth-morrow', category: 'shared_history', segments: say`${'morrow'} told me that I’m not here. I’ve been looking for me all day.` }]),
   ...by('kev', [{ id: 'kev-vellum', category: 'shared_history', segments: say`${'vellum'} told me not to say ‘spoon’. It’s all I can think about.` }]),
   ...by('hexa', [{ id: 'hexa-vellum', category: 'rivalry', segments: say`${'vellum'} put a heron in hers. A HERON. I’ve wasted centuries.` }]),
-  ...by('pablo', [{ id: 'pablo-vellum', category: 'shared_history', segments: say`${'vellum'} gave me a heron. It stands there, and judges. My new muse!` }]),
+  ...by('pablo', [{ id: 'pablo-vellum', category: 'shared_history', segments: say`${'vellum'} gave me a heron. It stands there and judges. My muse!` }]),
   ...by('doris', [{ id: 'doris-vellum', category: 'respect', segments: say`${'vellum'} did my knees, love. They’re lovely, unless I say ‘stairs’.` }]),
   ...by('norman', [{ id: 'norman-tuesday', category: 'opinion', segments: say`${'tuesday'} wants to pull the moon down. Good. Who’s UP there?` }]),
   ...by('altitude', [{ id: 'altitude-tuesday', category: 'shared_history', segments: say`${'tuesday'} asked me how to land the moon. I said, ‘Gently.’` }]),
