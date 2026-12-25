@@ -30,6 +30,7 @@ import './styles/brief.css';
 import './styles/buttons.css';
 import { listen } from './sound/desk.ts';
 import { App } from './ui/App.tsx';
+import { shakeHeads } from './ui/nope.ts';
 import { run } from './ui/store.ts';
 
 createRoot(document.getElementById('root') as HTMLElement).render(
@@ -38,4 +39,5 @@ createRoot(document.getElementById('root') as HTMLElement).render(
   </StrictMode>,
 );
 listen();
+shakeHeads();
 run();

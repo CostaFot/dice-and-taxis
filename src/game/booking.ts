@@ -454,7 +454,9 @@ export function advanceBooking(run: Run, seconds: number): void {
     // Nobody walks off halfway through thinking about it.
     if (market.bid?.key === offer.key) return;
     offer.left -= seconds;
-    if (offer.left <= 0) {
+    // They can see you're looking at them. If they've been insulted, they can't.
+    const stays = market.selected === offer.key && offer.patience > 0 ? (run.grace ?? 0) : 0;
+    if (offer.left <= -stays) {
       if (market.selected === offer.key) notify(run, driver(offer.driver).leave);
       vacate(run, slot);
     }

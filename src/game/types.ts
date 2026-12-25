@@ -1634,6 +1634,8 @@ export interface Run {
   sobStory: boolean;
   /** Seconds the clock stays stopped. */
   paused: number;
+  /** Seconds that somebody who's been picked stays after their time's up. Nobody does unless it's being tried out (`feel.ts`). */
+  grace?: number;
   known: DriverId[];
   met: DriverId[];
   /** Journeys each driver had finished with the player before today. A day that started before anybody counted hasn't got any. */

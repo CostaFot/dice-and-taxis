@@ -1062,8 +1062,27 @@ q > .mention:first-child {
   background: var(--field);
 }
 
-.row:has(.row-pick:disabled) {
+.row-waits {
   opacity: 0.55;
+}
+
+/* Whoever's next, if the one who's thinking about it says no. */
+.row-after {
+  outline: 3px dashed var(--ink);
+  outline-offset: -5px;
+}
+
+.face-picked.face-after {
+  right: auto;
+  left: 50%;
+  width: auto;
+  height: 20px;
+  padding: 0 6px;
+  border-color: var(--card);
+  border-radius: 10px;
+  color: var(--card);
+  font: 700 13px/1 var(--text);
+  translate: -50%;
 }
 
 .row-says .face {

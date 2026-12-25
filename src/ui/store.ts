@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
-import type { FeelId, Feels } from '../feel.ts';
+import { FEEL, type FeelId, type Feels } from '../feel.ts';
 import { isHeld } from '../fx/hold.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
@@ -36,6 +36,8 @@ export interface State {
   sound: SoundChoice;
   /** What's being tried out on this phone (`feel.ts`). */
   feel: Feels;
+  /** Who they've tapped while somebody else is making their mind up, and until when that counts. They're next if it's a no. */
+  next: { key: number; until: number } | null;
 }
 
 /** Belongs to the phone and not to anybody's progress, so it's the same for all three passengers. */
@@ -60,6 +62,7 @@ let state: State = {
   dossier: null,
   sound: slots.read<SoundChoice>(SOUND_KEY, (value) => typeof value.on === 'boolean') ?? { on: null, music: true },
   feel: slots.read<Feels>(FEEL_KEY, (value) => typeof value === 'object') ?? {},
+  next: null,
 };
 
 const listeners = new Set<() => void>();
@@ -91,14 +94,36 @@ function remember(save: Save): void {
 const SETTLES = 350;
 let changed = -SETTLES;
 
+/** Until then nothing looks like it can be pressed either, which is for the styles. */
+function settle(): void {
+  changed = performance.now();
+  if (!state.feel.taps) return;
+  const { dataset } = document.documentElement;
+  dataset.settling = '';
+  setTimeout(() => performance.now() - changed >= SETTLES - 5 && delete dataset.settling, SETTLES);
+}
+
+/** Once a driver's said no, whoever they tapped in the meantime is the one they've picked. It says who's still next. */
+function nextUp(run: Run): State['next'] {
+  const { next } = state;
+  if (!next || run.phase !== 'booking' || performance.now() > next.until) return null;
+  if (run.market.bid) return next;
+  perform(run, { type: 'select', key: next.key });
+  return null;
+}
+
 const screenOf = ({ phase, encounter }: Run): string => `${phase} ${encounter?.stage ?? ''}`;
 
 function update(change: (run: Run) => void): void {
   if (!state.run) return;
   const run = structuredClone(state.run);
   const { phase } = run;
+  let next: State['next'];
+  if (state.feel.taps) run.grace = FEEL.taps.stays;
+  else delete run.grace;
   try {
     change(run);
+    next = nextUp(run);
   } catch (error) {
     console.error(error);
     game.breakDown();
@@ -111,9 +136,9 @@ function update(change: (run: Run) => void): void {
     slots.keep(state.who, { save, run: null });
     return;
   }
-  if (screenOf(run) !== screenOf(state.run)) changed = performance.now();
+  if (screenOf(run) !== screenOf(state.run)) settle();
   if (run.phase === 'ride' && phase !== 'ride') onTheRoad = 0;
-  set({ run });
+  set({ run, next });
   if (run.phase !== phase) keep();
 }
 
@@ -185,6 +210,11 @@ export const game = {
     if (performance.now() - changed < SETTLES) return;
     update((run) => perform(run, action));
     keep();
+  },
+  /** Somebody else, for if the one who's thinking about it says no. */
+  after(key: number): void {
+    if (performance.now() - changed < SETTLES) return;
+    set({ next: { key, until: performance.now() + FEEL.taps.remembers * 1000 } });
   },
   perk(id: PerkId): void {
     remember(takePerk(state.save, id));

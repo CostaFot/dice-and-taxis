@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.40.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'You can tap another driver while the first one’s thinking, and they’re next if it’s a no. That’s switched off, like the others.', ticket: 'COS-663' },
+      { says: 'Buttons that can’t be used can shake their heads. So is that.', ticket: 'COS-663' },
+    ],
+  },
+  {
     version: '0.39.0',
     date: '2026-12-25',
     changes: [

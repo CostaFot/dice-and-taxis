@@ -1,6 +1,6 @@
 /**
- * Every number that decides how the game feels. How hard it is stays in `game/tuning.ts`, and nothing in the rules
- * knows about any of this. Seconds are real ones, unless it says they're seconds of road, which is how long that much of
+ * Every number that decides how the game feels. How hard it is stays in `game/tuning.ts`, and the rules don't know about
+ * any of this, except that they get told how long somebody who's been picked will `stays` for. Seconds are real ones, unless it says they're seconds of road, which is how long that much of
  * it would take at full speed.
  *
  * Each of these has a switch on the card at `/?feel`, and they're all off until somebody's turned them on there (COS-663).
@@ -42,6 +42,15 @@ export const FEEL = {
     /** How closely the map follows. Without this it's `FOLLOWS` in `camera.ts`, and further behind. */
     follows: 5,
   },
+  /** A finger always gets an answer. */
+  taps: {
+    /** How long a tap on somebody else is remembered for, while a driver's making their mind up. That takes 2.2 seconds at most. */
+    remembers: 2.5,
+    /** How much longer a driver stays if you've picked them. It's the only one of all these that's a rule (`grace` on a run). */
+    stays: 1,
+    /** How long a button that can't be used shakes its head for. */
+    shakes: 0.3,
+  },
 } as const;
 
 export type FeelId = keyof typeof FEEL;
@@ -65,5 +74,10 @@ export const SWITCHES: Record<FeelId, { name: string; says: string; look: string
     name: 'The map looks ahead',
     says: 'You see more of the road in front of the taxi than of the road behind it.',
     look: 'Take a long ride with a lot of corners. Can you see them coming? Does it ever make you feel seasick?',
+  },
+  taps: {
+    name: 'Every tap counts',
+    says: 'Tap somebody else while a driver’s thinking, and they’re next if it’s a no. A driver you’ve picked stays a second longer. Buttons that can’t be used shake.',
+    look: 'Make a low offer, then tap another driver straight away. Then pick somebody whose ring is nearly empty.',
   },
 };

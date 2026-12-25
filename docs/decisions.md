@@ -476,6 +476,13 @@ December 2026).
 - **The map looks ahead** (`ahead`), by 12% of its width or 8% of its height. It goes by where the road will have got to in
   about two seconds, so it's already swinging round when the taxi gets to a corner, and the taxi's back in the middle as it
   arrives. It's half as far with the inspector behind you, and not at all at a red light, which hangs over the taxi.
+- **Every tap counts** (`taps`). A tap on somebody else while a driver's thinking used to do nothing. Now they're marked
+  Next, and they're picked if it's a no. It's forgotten after 2.5 seconds, and nobody takes longer than 2.2 to answer.
+- **A driver you've picked stays a second longer** than their ring says, unless you've insulted them. It's the only one of
+  these the rules know about, and the store tells them (`grace` on a run). Over 400 days for each kind of player it makes
+  no difference to speak of: 41% of a new player's days finished and not 40%.
+- **Buttons that can't be used shake for 0.3 seconds.** The third of a second when a new screen ignores you is still
+  there, but nothing sinks or clicks during it, so it doesn't look as if you'd pressed something.
 
 ## What opens, and when
 

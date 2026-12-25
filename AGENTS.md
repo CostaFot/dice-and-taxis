@@ -154,8 +154,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     moves any.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/feel.ts`: every number that decides how it feels, and what's on the card at `/?feel`. Nothing in the rules looks
-  at it. How fast the taxi goes is worked out in `src/ui/driving.ts`, what a loss does in `losses.ts`, and
-  where the map's looking in `camera.ts`.
+  at it, and the one number they need gets put on the run (`grace`). How fast the taxi goes is worked out in `src/ui/driving.ts`, what a loss does in `losses.ts`, and
+  where the map's looking in `camera.ts`. `nope.ts` shakes the buttons that can't be used.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
   looks for the player. Data only. `changes.ts` is the change log, and the version. `companies.ts` is the taxi companies and who drives for them. `powers.ts` is the drivers who change, make deals or need feeding,
   and `dossiers.ts` is who they all are once you get to know them.

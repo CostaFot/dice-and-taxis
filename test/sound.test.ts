@@ -19,7 +19,7 @@ import { LATE, LOUNGE, RADIO } from '../src/sound/tunes.ts';
 import type { State } from '../src/ui/store.ts';
 import { booking, meet, riding, until } from './helpers.ts';
 
-const home: State = { who: 0, save: newSave(), run: null, screen: 'home', finished: null, dossier: null, sound: { on: true, music: true }, feel: {} };
+const home: State = { who: 0, save: newSave(), run: null, screen: 'home', finished: null, dossier: null, sound: { on: true, music: true }, feel: {}, next: null };
 
 /** Plays the way the app does, a copy at a time, and keeps what it would have played. */
 function play(seed: number) {
@@ -113,7 +113,7 @@ describe('cues', () => {
       for (let was = run; was.phase === 'ride'; ) {
         const next = structuredClone(was);
         advance(next, 1 / 60);
-        const on = { ...home, screen: 'day' as const, feel: { brakes } };
+        const on = { ...home, screen: 'day' as const, feel: { brakes }, next: null };
         heard.push(...cuesFor({ ...on, run: was }, { ...on, run: next }));
         was = next;
       }
@@ -185,7 +185,7 @@ describe('cues', () => {
         const next = structuredClone(run);
         advance(next, 0.1);
         next.market.slots.fill(null);
-        const state = { ...home, screen: 'day', sound: { on: true, music }, feel: {} } as const;
+        const state = { ...home, screen: 'day', sound: { on: true, music }, feel: {}, next: null } as const;
         heard.push(...names(cuesFor({ ...state, run }, { ...state, run: next })));
         run = next;
       }

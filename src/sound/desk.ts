@@ -657,6 +657,8 @@ export function listen(): void {
     ({ target }) => {
       const on = target instanceof Element ? target.closest('button:not(:disabled)') : null;
       if (on?.closest('.stepper, .mute')) return;
+      // It's not listening yet, so it doesn't make out that it is.
+      if (document.documentElement.dataset.settling !== undefined) return;
       // Nearly everything sounds the same. A button that shouldn't says so.
       if (on instanceof HTMLElement) play([{ play: (on.dataset.sound ?? 'tap') as EffectId }]);
     },

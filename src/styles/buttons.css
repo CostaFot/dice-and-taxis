@@ -61,23 +61,24 @@
   --rim: 1px;
 }
 
-/* Down. The face has a button of its own on top of the row, and has to go with it. */
-:is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .suitor):active:not(:disabled, [aria-disabled='true']),
-:is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
-:is(.row-slot, .passenger):has(> .row-pick:active, > .row > .row-pick:active),
-:is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
-.badge-trait:active .trait,
-.opens:active .opens-tab,
-:is(.top > button:not(.me), .mute):active {
+/* Down. The face has a button of its own on top of the row, and has to go with it.
+   Nothing does while a new screen's still ignoring everybody (`settle` in store.ts), if that's being tried out. */
+:root:not([data-settling]) :is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .suitor):active:not(:disabled, [aria-disabled='true']),
+:root:not([data-settling]) :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
+:root:not([data-settling]) :is(.row-slot, .passenger):has(> .row-pick:active, > .row > .row-pick:active),
+:root:not([data-settling]) :is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
+:root:not([data-settling]) .badge-trait:active .trait,
+:root:not([data-settling]) .opens:active .opens-tab,
+:root:not([data-settling]) :is(.top > button:not(.me), .mute):active {
   transform: translateY(var(--deep, 2px));
 }
 
-:is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .suitor, .row-pick):active:not(:disabled, [aria-disabled='true']),
-:is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
-:is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
-.badge-trait:active .trait,
-.opens:active .opens-tab,
-:is(.top > button:not(.me), .mute):active::before {
+:root:not([data-settling]) :is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .suitor, .row-pick):active:not(:disabled, [aria-disabled='true']),
+:root:not([data-settling]) :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
+:root:not([data-settling]) :is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
+:root:not([data-settling]) .badge-trait:active .trait,
+:root:not([data-settling]) .opens:active .opens-tab,
+:root:not([data-settling]) :is(.top > button:not(.me), .mute):active::before {
   box-shadow: inset 0 0 0 var(--rim) var(--lip);
 }
 

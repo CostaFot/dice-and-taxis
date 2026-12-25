@@ -21,7 +21,7 @@ import { Pursuit, UnusualBadge } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Chance, Change, Conditions, Ring, Sheet, Speech, Tip, Toast, TopBar, TraitLine, Words } from './parts.tsx';
 import { DebtBadges } from './Power.tsx';
-import { game } from './store.ts';
+import { game, useStore } from './store.ts';
 import { Traits } from './Traits.tsx';
 import { WorksForMark } from './WorksFor.tsx';
 
@@ -34,23 +34,28 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
   const pending = run.market.bid?.key === offer.key;
   const price = priceOf(offer);
   const { arrival, spare, roughly } = outlookFor(run, offer, price);
+  const { feel, next: after } = useStore();
+  // Somebody else is thinking about it. They can be next, if that's being tried out.
+  const waits = run.market.bid !== null && !pending;
+  const next = waits && after?.key === offer.key;
   return (
-    <div className={`row ${selected ? 'picked' : ''} ${offer.says ? 'row-says' : ''}`}>
+    <div className={`row ${selected ? 'picked' : ''} ${offer.says ? 'row-says' : ''} ${next ? 'row-after' : waits ? 'row-waits' : ''}`}>
       {/* Over everything but the badges, which have something of their own to say. */}
       <button
         type="button"
         className="row-pick"
-        aria-label={`${d.name}, ${money(price)}, ${margin(spare)}, ${roughly ? 'about' : 'arriving'} ${arriving(arrival)}`}
+        aria-label={`${d.name}, ${money(price)}, ${margin(spare)}, ${roughly ? 'about' : 'arriving'} ${arriving(arrival)}${next ? ', next if it’s a no' : ''}`}
         aria-pressed={selected}
-        disabled={run.market.bid !== null && !pending}
-        onClick={() => game.act({ type: 'select', key: offer.key })}
+        disabled={waits && !feel.taps}
+        onClick={() => (waits ? game.after(offer.key) : game.act({ type: 'select', key: offer.key }))}
       />
-      <Ring id={d.id} share={pending ? 1 : offer.left / offer.stay} mood={offer.says ? 'bad' : 'calm'} forms={formsAtFirst(run, d.id).map(({ id }) => id)}>
+      <Ring id={d.id} share={pending ? 1 : Math.max(0, offer.left / offer.stay)} mood={offer.says ? 'bad' : 'calm'} forms={formsAtFirst(run, d.id).map(({ id }) => id)}>
         {selected && (
           <span className="face-picked">
             <Icon name="check" size={15} />
           </span>
         )}
+        {next && <span className="face-picked face-after">Next</span>}
         <WorksForMark id={d.id} loadout={run.loadout} />
       </Ring>
       <span className="row-who">

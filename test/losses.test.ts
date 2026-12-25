@@ -91,7 +91,7 @@ describe('the buzz', () => {
     const run = riding('steve');
     meet(run, 'geese');
     Object.assign(run.encounter ?? {}, { dice });
-    const state = (at: Run): State => ({ who: 0, save: newSave(), run: at, screen: 'day', finished: null, dossier: null, sound: { on: true, music: true }, feel: { losses } });
+    const state = (at: Run): State => ({ who: 0, save: newSave(), run: at, screen: 'day', finished: null, dossier: null, sound: { on: true, music: true }, feel: { losses }, next: null });
     const heard: (number | number[])[] = [];
     let was = structuredClone(run);
     const listen = () => {
