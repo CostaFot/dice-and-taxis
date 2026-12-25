@@ -214,6 +214,38 @@ A big soft step, and another one, and then a squeeze. Then all of it again, beca
 
 - **Eldritch City:** A tuba and a drum take two big, soft steps. Somebody drops their keys, and they copy that as well.
 
+## Professor Gillworthy
+
+He plays you something, and then he plays it again, correctly. Anybody who joins in gets put right as well. By the end he’s nearly enjoying himself, and he’d like that left out of the notes.
+
+`D4*2 F#4' A4' B4*2 A4' . | G4*2 E4' F4' . . . . | D4*2 F#4' A4' C#5^B4*2 A4' . | G4*2 E4' F#4' D4*2! . .`
+
+- **Eldritch City:** A bassoon plays the tune, and then it plays it again, correctly. A saw at the back whistles it, and gets put right.
+
+## Agent Morrow
+
+Something creeps up the stairs, one step at a time, and stops outside the door. Then there’s a sigh and a rubber stamp. It’s never what you were afraid of, and it’s always another form.
+
+`C4' . Eb4' . D4' . F4' . | Eb4' . G4' . F#4*2 . .`
+
+- **Eldritch City:** Plucked strings creep up the stairs and stop at the door. A clarinet sighs, and somebody stamps the form.
+
+## Madame Vellum
+
+An elegant dance with a clause in it. Whenever she gets to the top note, the whole room has to stop. She lets them wait, she signs something, and then they may carry on.
+
+`A4*3 G#4 A4 B4 | C5*2 B4*2 E5*2 | D5*3 C5 D5 F5 | A5*4 . .`
+
+- **Eldritch City:** An oboe leads a very good waltz. On its top note the whole band has to stop, until something’s been signed.
+
+## Reverend Tuesday
+
+A jolly tune for a lot of people on one rope. It goes up a step each time they pull, and something very big and very low comes down a step to meet it. They let go, and everybody claps, and there’s tea.
+
+`G4' B4' D5' G4' E5*2! D5' . | C5' A4' B4' F#4' G4*2! . .`
+
+- **Eldritch City:** An accordion goes up a step with every pull. A horn comes down a step to meet it, and it doesn’t sound worried.
+
 ## Uncle Cardboard
 
 Three notes, used for everything, because they still work. The last one’s been put back slightly wrong and there are seven beats to a bar, so the whole thing leans.

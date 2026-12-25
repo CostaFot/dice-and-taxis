@@ -427,6 +427,22 @@ export const ELDRITCH_EXCUSES: Covers = {
     ['Somebody told Mr Gloopkins to hold the line', 'Mr Gloopkins is still holding the line, so his passenger had no taxi. Something is on the other end of it, and it is pulling.'],
     ['Mr Gloopkins holds telephone line, as asked', 'Mr Gloopkins had been asked to hold the line, so he never got to his passenger. No telephone line has been held so well.'],
   ],
+  'Professor disappointed by fish': [
+    ['Fish let Professor Gillworthy down', 'Professor Gillworthy was marking, so nobody came for a passenger. His students are fish. They know more than they wrote down.'],
+    ['Professor’s students hand in wet homework', 'Professor Gillworthy left a passenger waiting, to mark some homework. His students are fish. It was never going to be dry.'],
+  ],
+  'Wardrobe asks for driver by name': [
+    ['Wardrobe asks to speak to Agent Morrow', 'A wardrobe asked for Agent Morrow by name, so her passenger had no taxi. Ours has only ever asked for the cat.'],
+    ['Man in wardrobe asks for taxi driver', 'Agent Morrow left a passenger waiting, because a wardrobe had asked for her. There was a man in it. There usually is.'],
+  ],
+  'Taxi stops working at word “spoon”': [
+    ['Taxi stops because somebody says “spoon”', 'Somebody said “spoon”, and Madame Vellum’s taxi stopped, so her passenger had to wait. We have put ours away, to be safe.'],
+    ['Taxi with a flat battery blames a spoon', 'Madame Vellum says that her taxi stopped because somebody said “spoon”. It was the battery. They go flat in the damp.'],
+  ],
+  'Somebody lets go of the rope': [
+    ['We heard a club let go of the rope', 'Somebody in Reverend Tuesday’s club let go of the rope, so he never got to his passenger. Something up there said “Oh”.'],
+    ['Reverend Tuesday is held up by a rope', 'Somebody let go of a rope, and Reverend Tuesday left a passenger waiting. He was on the other end of it. It is only physics.'],
+  ],
   'Taxi goes soggy': [
     ['The damp has got Uncle Cardboard’s taxi', 'Uncle Cardboard’s taxi went soggy, so a passenger had to go without one. The water always starts with whatever is made of boxes.'],
     ['Damp is confirmed in cardboard taxi', 'Uncle Cardboard left a passenger waiting, because his taxi had gone soggy. It is damp. We have waited years to be this right.'],

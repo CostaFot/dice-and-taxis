@@ -342,9 +342,56 @@ const noStopping: Sound = (k, t) => {
   return 2.05;
 };
 
+/** Chalk, and then a class of three. One of them's got a question. No, it hasn't. */
+const fieldWork: Sound = (k, t) => {
+  pen(k, t, [[0, 0.9], [0.13, 0.7], [0.22, 1], [0.42, 0.6], [0.49, 0.9]], 1.3);
+  // “Why?”
+  for (const at of [0.74, 0.86]) tap(k, t + at, 1750, 0.8);
+  bubbles(k, t + 1.08, 3, 0.2, 0.7, 420);
+  bubbles(k, t + 1.42, 1, 0.06, 0.7, 640);
+  ahem(k, t + 1.6, 150, 0.8, 0.25);
+  return 2.1;
+};
+
+/** Knock knock. She heard. */
+const bootKnock: Sound = (k, t) => {
+  for (const [at, loud] of [[0, 0.8], [0.19, 0.9], [0.78, 0.9], [0.97, 1]] as const) {
+    thud(k, t + at, loud * 0.8, 128);
+    struck(k, t + at, 310, [[1, 0.5, 0.09], [1.7, 0.35, 0.06], [2.9, 0.2, 0.03]], loud);
+  }
+  // It's the third one today.
+  mouth(k, t + 1.24, { hz: [[0, 196], [0.12, 204], [0.55, 142]], vol: [[0.08, 0.55], [0.3, 0.4], [0.58, 0]], says: [[0, 'a'], [0.3, 'er'], [0.56, 'u']], breath: 0.75, size: 0.92 });
+  for (const at of [1.78, 1.86]) pen(k, t + at, [[0, 1]], 1.4);
+  return 2.1;
+};
+
+/** Forty pages, and the road does as it's told. Then something with a beak says so. */
+const shortWay: Sound = (k, t) => {
+  paper(k, t, 0.4, 0.8, 3000);
+  pen(k, t + 0.42, [[0, 0.8], [0.1, 1], [0.24, 0.7]], 1.3);
+  for (const [i, note] of ['A5', 'C#6', 'F6', 'A6'].entries()) musicBox(k, t + 0.72 + i * 0.09, pitch(note), 0.5, 0.42);
+  whoosh(k, t + 0.86, 0.5, 0.8, 420, 2600);
+  thud(k, t + 1.34, 0.6, 96);
+  for (const [at, hz] of [[1.56, 270], [1.76, 240]] as const) mouth(k, t + at, { hz: [[0, hz], [0.05, hz * 1.3], [0.16, hz * 0.8]], vol: [[0.012, 0.8], [0.1, 0.5], [0.17, 0]], says: [[0, 'e'], [0.16, 'a']], size: 0.66, breath: 0.5, shake: 3 });
+  return 2.05;
+};
+
+/** One, two, and. It moved! Tea. */
+const moonRope: Sound = (k, t) => {
+  tone(k, t, { wave: [1, 0.1], hz: 2080, wobble: [31, 0.8], vol: [[0.012, 0.28], [0.2, 0.24], [0.24, 0]] });
+  for (const at of [0.34, 0.86]) {
+    crowd(k, t + at, { seconds: 0.4, loud: 0.8, says: ['i', 'e', 'o'], hz: 178, slide: 3, many: 9, late: 0.04 });
+    groaning(k, t + at + 0.08, 0.42, 0.8, at > 0.5 ? 84 : 70);
+  }
+  // From a long way up. It's only surprised.
+  for (const [to, share] of near(k)) mouth({ ...k, out: to }, t + 1.4, { hz: [[0, 92], [0.16, 150], [0.5, 112]], vol: [[0.06, 0.9 * share], [0.35, 0.7 * share], [0.55, 0]], says: [[0, 'u'], [0.2, 'o'], [0.5, 'u']], size: 1.4, breath: 0.16 });
+  for (const at of [1.72, 1.86]) ding(k, t + at, 2350, 0.3, 0.3);
+  return 2.15;
+};
+
 export const ELDRITCH_SOUNDS = {
   fogGuest, twoMoons, rainUp, starRobes, greenBeach, tideGuest, streetFold, armchair, longThing, wardrobeRace, librarians, streetDoor, roofCount, greenDuck, nothingToSee,
-  lowTidePlumber, noSuchForm, swapTray, inlandShip, curtainPerson, endlessStairs, changeForm, noStopping,
+  lowTidePlumber, noSuchForm, swapTray, inlandShip, curtainPerson, endlessStairs, changeForm, noStopping, fieldWork, bootKnock, shortWay, moonRope,
 };
 
 /* What's on the news */

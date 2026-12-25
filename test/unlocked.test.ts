@@ -73,8 +73,8 @@ describe('what a day’s brought', () => {
     }
   });
 
-  it('says that two people only work in each city, so there had better be two', () => {
-    for (const opening of OPENINGS) if ('city' in opening) expect(DRIVERS.filter(({ city }) => city === opening.city)).toHaveLength(2);
+  it('shows you two people who only work in a city, so there had better be two', () => {
+    for (const opening of OPENINGS) if ('city' in opening) expect(DRIVERS.filter(({ city }) => city === opening.city).length).toBeGreaterThanOrEqual(2);
   });
 });
 

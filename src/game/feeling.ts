@@ -17,6 +17,9 @@ const SWEAT: Record<Hurry, Feeling['sweat']> = { calm: 0, soon: 1, last: 2, late
 /** Minutes for a face to get over a driver saying yes. */
 const NEWS = 2.5;
 
+/** Eldritch City only. How many minutes they can go without checking what's behind them, and how long it takes. */
+const BEHIND = { every: 9, takes: 1.6 };
+
 function wearOf(run: Run): Feeling['wear'] {
   // Once a journey's written up, its own list is a copy of the last result's.
   const current = run.results.length > run.index ? [] : run.highlights;
@@ -52,6 +55,8 @@ function faceOf(run: Run, sweat: Feeling['sweat']): Expression {
     case 'cancelled':
       return 'cross';
     case 'ride':
+      // Nothing. It's never anything.
+      if (sweat < 2 && ride?.mood === 'calm' && run.city === 'eldritch' && run.clock % BEHIND.every < BEHIND.takes) return 'behind';
       if (sweat > 1 || !ride || ride.mood === 'calm') return underPressure(sweat);
       return ride.mood === 'good' ? 'glad' : 'sour';
     case 'encounter':

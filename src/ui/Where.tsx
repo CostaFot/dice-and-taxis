@@ -19,8 +19,10 @@ const SCALE = 0.34;
 /** The skyline's own size. Whatever it's on shows as much of it as there's room for. */
 const SKYLINE = { width: 300, height: 92 };
 
-/** The two who only drive here. */
+/** Who only drives here. */
 export const localsOf = (id: CityId) => DRIVERS.filter(({ city }) => city === id);
+/** The first two are the city's faces. If there are any more, you find that out when you get there. */
+export const facesOf = (id: CityId) => localsOf(id).slice(0, 2);
 
 /** What stands along the front of a city, all in one colour. */
 const Skyline = ({ id }: { id: CityId }) => (
@@ -55,10 +57,10 @@ export function FromAfar({ id }: { id: CityId }) {
   );
 }
 
-/** The two who only drive here have no dossiers to open, because the whole card is one button. */
+/** The two on its card have no dossiers to open, because the whole card is one button. */
 function City({ id, unusual }: { id: CityId; unusual: boolean }) {
   const { name, line } = CITIES[id];
-  const locals = localsOf(id);
+  const faces = facesOf(id);
   return (
     <button type="button" className="where-city" onClick={() => game.go(id)}>
       <FromAfar id={id} />
@@ -75,8 +77,8 @@ function City({ id, unusual }: { id: CityId; unusual: boolean }) {
         </strong>
         <span>{line}</span>
       </span>
-      <span className="where-locals" role="img" aria-label={`${locals.map((d) => d.name).join(' and ')} only drive here`}>
-        {locals.map((d) => (
+      <span className="where-locals" role="img" aria-label={`${faces.map((d) => d.name).join(' and ')} only drive here`}>
+        {faces.map((d) => (
           <Portrait key={d.id} id={d.id} />
         ))}
       </span>

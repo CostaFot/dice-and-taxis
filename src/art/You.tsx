@@ -556,6 +556,7 @@ const POSES: Record<Expression, Pose> = {
   calm: { eyes: 'shut', brows: 'up', mouth: 'smile' },
   out: { eyes: 'crosses', brows: 'low', mouth: 'dead' },
   golden: { eyes: 'golden', brows: 'angry', mouth: 'grin' },
+  behind: { eyes: { r: 8.8, pupil: 3.4, at: [-4.6, 0.6] }, brows: 'worried', mouth: 'small' },
   look: { eyes: { r: 8.6, pupil: 4.6, at: [0, 0] }, brows: 'up', mouth: 'smile' },
   blink: { eyes: 'shut', brows: 'rest', mouth: 'smile' },
   wink: { eyes: 'wink', brows: 'one', mouth: 'smile' },

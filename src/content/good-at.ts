@@ -9,9 +9,9 @@ const GOOD_AT = {
   technology: ['selfDriving', 'rightOfWay', 'backDoors', 'comboStreak', 'alternateMode', 'combatProtocols', 'feelGood', 'sympathyVote', 'sunglasses'],
   electricity: ['selfDriving', 'rightOfWay', 'backDoors', 'electricBoost', 'alternateMode'],
   lowerLevels: ['getaway', 'nightsOnly', 'backDoors', 'familyBusiness', 'unofficialShortcut', 'silentArrival', 'theLook'],
-  magic: ['hedgeMagic', 'nightsOnly', 'wishGranted', 'temptingOffer', 'temporalShift'],
+  magic: ['hedgeMagic', 'nightsOnly', 'wishGranted', 'temptingOffer', 'temporalShift', 'successFee'],
   heavyVehicles: ['grandma', 'bickering', 'greekTime', 'alternateMode', 'noFear', 'knightErrant', 'missionContinues', 'hugeGloves'],
-  stayingDry: ['selfDriving', 'rightOfWay', 'nightsOnly', 'noFear', 'efficiency', 'runwayMentality', 'tidal', 'straightThrough', 'neverLeftBehind'],
+  stayingDry: ['selfDriving', 'rightOfWay', 'nightsOnly', 'noFear', 'efficiency', 'runwayMentality', 'tidal', 'straightThrough', 'neverLeftBehind', 'fieldNotes'],
 } as const satisfies Record<string, readonly TraitId[]>;
 
 /** For a condition's `traitMods`: everybody who's good at this adds so much to every roll. */

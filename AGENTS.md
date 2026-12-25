@@ -163,7 +163,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     of them are in `src/art/cast/`, in files with the same names, and what they sound like is in `src/sound/cast/`.
   - `normal/`, `future/`, `fantasy/` and `eldritch/` have what belongs to one city: its streets and landmarks in
     `map.ts`, what goes on there in `conditions.ts` and what comes of it in `encounters.ts`. `eldritch/cast.ts` has
-    its own two drivers as well. What can't go in Eldritch City is in [docs/decisions.md](docs/decisions.md). Its
+    its own six drivers as well. What can't go in Eldritch City is in [docs/decisions.md](docs/decisions.md). Its
     pictures are in the folder with the same name in `src/art/`, and there's a file with that name in
     `src/sound/` for its sounds and in `src/fx/` for what moves on the map. What Normal City had before
     there were others is still in the files they share. `cities.ts` has their cards and which are open:

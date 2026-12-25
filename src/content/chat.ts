@@ -353,6 +353,66 @@ export const CHAT: readonly Chat[] = [
     justThem('feet', 'Somebody told me to find my feet. I’ve found six so far.'),
   ]),
 
+  // You're the subject, and you're going very well.
+  ...by('gillworthy', [
+    toYou('notebook', 'Don’t mind the notebook. It’s only about you.'),
+    toYou('belt', 'You’ve tied yourself to a chair, and nobody even asked you to. Lovely.'),
+    toYou('again', 'You came back to the same place, like a salmon. Good for you.', { when: ['again'] }),
+    picked('graph', 'You took a risk! I’ve got a graph for that. It goes down.', { chose: 'risked' }),
+    picked('result', 'It didn’t work? Don’t be sad. It’s a very good result for me.', { chose: 'risked', went: 'bad' }),
+    picked('limpet', 'You kept still until it was over. A limpet would be proud of you.', { chose: 'safe' }),
+    picked('circles', 'You gave them small metal circles, and they were pleased. Remarkable.', { chose: 'paid' }),
+    onTheWay('tide', 'It’s high tide, and everybody’s run upstairs. It’s only my family.', { needs: ['highTide'] }),
+    onTheWay('rain', 'Even the rain’s going home. It’s had a look at you all, and it’s off.', { needs: ['risingRain'] }),
+    onTheWay('late', 'We’re late. Only people can be late. Fish just aren’t there yet.', { when: ['late'] }),
+    justThem('tie', 'I wear a tie, so that people will listen. I don’t know how it works.'),
+  ]),
+
+  // You're the most ordinary thing that's happened to her this week, and she means that kindly.
+  ...by('morrow', [
+    toYou('shadow', 'You’ve only got one shadow. I checked. You’ve no idea how nice that is.'),
+    toYou('ordinary', 'You’re very ordinary. Where I work, there’s nothing nicer to be.'),
+    toYou('again', 'It’s you again, and you’re the same as last time. Thank you for that.', { when: ['again'] }),
+    picked('cabinet', 'You took a chance. I’ve got a whole cabinet of people who did that.', { chose: 'risked' }),
+    picked('normally', 'It went wrong, but it went wrong NORMALLY. I’m so proud of you.', { chose: 'risked', went: 'bad' }),
+    picked('job', 'You left it alone. Have you ever thought about working for us?', { chose: 'safe' }),
+    picked('money', 'They only wanted money? Not a year of your life? Oh, that’s lovely.', { chose: 'paid' }),
+    onTheWay('fog', 'I know that fog. We went on a course together.', { needs: ['visitingFog'] }),
+    onTheWay('stars', 'The stars are right. They’re always right when it’s my day off.', { needs: ['starsRight'] }),
+    onTheWay('late', 'We’re late. I could say that time stopped. It’s only two pages.', { when: ['late'] }),
+    justThem('plant', 'I’ve got a plant on my desk. It’s fine. It only moves at weekends.'),
+  ]),
+
+  // You're a client. It's a very good thing to be, as long as nobody says a certain word.
+  ...by('vellum', [
+    toYou('client', 'You’re my client until you get out, or until a cow looks at you.'),
+    toYou('page-one', 'You look like somebody who reads page one, and then signs page forty.'),
+    toYou('again', 'A returning client. You’ll find that I’ve added a page.', { when: ['again'] }),
+    picked('house', 'You didn’t read it first. People like you have bought me a house.', { chose: 'risked' }),
+    picked('ducks', 'It worked. Don’t tell any ducks, and it’ll go on working.', { chose: 'risked', went: 'good' }),
+    picked('leaflet', 'How sensible. If everybody did that, I’d have to go back to curses.', { chose: 'safe' }),
+    picked('sing', 'You paid, and nobody had to sing? I must ask them how they do it.', { chose: 'paid' }),
+    onTheWay('map', 'Somebody’s folded the map wrong. It wasn’t me. Mine would be a swan.', { needs: ['refolded'] }),
+    onTheWay('returns', 'It’s Returns Day. I don’t do returns. I do add conditions.', { needs: ['returnsDay'] }),
+    onTheWay('late', 'We’re late. I can stop the clocks, but then it’s ten to four for ever.', { when: ['late'] }),
+    justThem('hat', 'I’ve still got the pointed hat. It’s for meetings.'),
+  ]),
+
+  // They're one short on the rope. He'd never push.
+  ...by('tuesday', [
+    toYou('spring', 'Are you busy in the spring? No reason! We’re only one person short.'),
+    toYou('badge', 'Would you like a badge? It says ‘Ask Me About the Rope’.'),
+    toYou('again', 'You came back! I’ll move you from ‘maybe’ to ‘probably’.', { when: ['again'] }),
+    picked('spirit', 'You went for it! That’s the spirit we need at the heavy end.', { chose: 'risked' }),
+    picked('chimney', 'Oh dear! Well, nobody’s lost a chimney. That’s how I look at it.', { chose: 'risked', went: 'bad' }),
+    picked('assessment', 'So careful! You could check our risk assessment. Nobody’s dared to.', { chose: 'safe' }),
+    picked('tin', 'You paid for that? But we’ve got a tin! Oh. It’s got a button in it.', { chose: 'paid' }),
+    onTheWay('moons', 'Two moons! That’s twice as many sandwiches. I’ll have to ring round.', { needs: ['secondMoon'] }),
+    onTheWay('long-thing', 'Is that long thing a rope? Does it belong to anybody?', { needs: ['longThing'] }),
+    onTheWay('late', 'We’re late! So’s the moon, to be honest. We did say the spring.', { when: ['late'] }),
+    justThem('letter', 'We’ve written to the moon, to say that we’re coming. It’s only polite.'),
+  ]),
+
   // Sold as seen, and he'd like you to have seen it.
   ...by('cardboard', [
     toYou('receipt', 'Keep your receipt. I need it for the wing mirror.'),

@@ -260,6 +260,26 @@ const LOCAL_SAYINGS: Partial<Record<DriverId, readonly string[]>> = {
     'I’ve made a new friend today. It’s you. I was going to tell you later.',
     'I helped! Did you see which bit was me?',
   ],
+  gillworthy: [
+    'Most of this planet’s sea, and you’ve all gone to live on the other bit.',
+    'You carry a small roof on a stick, and it turns inside out. You’ve had three hundred years to look at that.',
+    'Excellent. I may have to move you up a chapter.',
+  ],
+  morrow: [
+    'It’s nearly always the wind. I can’t tell you how much I like the wind.',
+    'Is it a cat? Say that it’s a cat.',
+    'And nobody vanished. That’s a good day, where I work.',
+  ],
+  vellum: [
+    'It works until somebody says ‘spoon’. I’d stay out of kitchens.',
+    'I used to do curses. Now I do consultancy. It’s the same work, but they thank me.',
+    'Delivered on time, and nobody had to kiss anybody.',
+  ],
+  tuesday: [
+    'We’re bringing the moon down, just for an afternoon. There’ll be sandwiches.',
+    'We did think about the sun, but Joan’s got a conservatory.',
+    'If it goes dark one afternoon, that’s us. Don’t worry, and do wave.',
+  ],
 };
 
 /** Every number in one of these that somebody would want to be told, without its sign. */

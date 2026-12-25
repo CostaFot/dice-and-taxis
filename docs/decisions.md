@@ -283,6 +283,8 @@ sweat, like the portrait in Doom's status bar.
   days in ten end at the last stage, and so do about half of the ones you get through.
 - **Sweat follows the countdown**, up and down, so the face and the clock never disagree. Tapping a
   driver who's too slow is enough to bring it on.
+- **In Eldritch City they look behind them now and again,** while nothing's happening. There's never anything there,
+  and it stops when the clock gets nervous.
 - **It changes nothing.** No rule reads it, and it isn't kept with the day.
 - **The jokes are about jumpers.** Haircuts and hats that are somebody's own doing get a remark. Skin,
   freckles and hair colour don't, and the headscarf and the turban get kind ones.
@@ -462,13 +464,13 @@ note calls the City of Unreason. Eldritch City came later that day, from his bro
 that one is further down. You pick one before the day starts.
 
 - **You pick one every day,** on a screen of its own after “Start day 1”. One tap and you're there. A card
-  shows the roads, a few of the landmarks and the two drivers who are only ever in that city. Those two
+  shows the roads, a few of the landmarks and two of the drivers who are only ever in that city. Those two
   don't open their dossiers from here, because the whole card's one button.
 - **Your level, your perks and who you know go with you.** It's your level that opens them, wherever you got it, and
   there's nothing one of them is better for.
 - **A city is somewhere else, and not another game.** The booking, the dice, the money and the length
   of the day are the same everywhere. What's different is the roads, the landmarks, what's on, the
-  weather, two of the drivers and what the taxi looks like.
+  weather, a few of the drivers and what the taxi looks like.
 - **What's in the road does something to the road.** Every event has a handful of places it can be, and
   is at one of them. The roads there are shut or slow, rides go round what's shut, and every time on
   the screen has counted it. There's always another way, and it's never more than seven minutes.
@@ -484,8 +486,9 @@ that one is further down. You pick one before the day starts.
   blame has a sign over it. You can tell without reading the card.
 - **“Anyone who knows the city” is a list,** in `good-at.ts`, and a driver on it has the number next to
   their trait while it counts. Nobody should have to guess who it means.
-- **The two locals turn up more than their share.** You'd have to be lucky to see them otherwise. Since they
-  started taking turns like everybody else it's twice their share and not four times.
+- **The locals turn up more than their share.** You'd have to be lucky to see them otherwise. Where there are two of
+  them it's about twice their share. Eldritch City has six, and they get a bit less each (`MARKET.locals`), or nearly
+  half of who's on offer there would be one of them. It's a third.
 - **The app points landmarks out as you pass them,** once each. Tap one to hear it again. It's a line of small
   type with no picture, because the landmark's right there, and it keeps quiet while there's news on the map.
 - **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and
@@ -494,8 +497,9 @@ that one is further down. You pick one before the day starts.
   on it wherever it goes up or down a level, because a road that goes over another looks a lot like one
   that joins it.
 - **They're about as hard as each other.** Over 1,200 days somebody new finishes 36% of them in Normal City,
-  and 44% in Future City and Fantasy City. In Eldritch City it's 46%, over 2,400. Future City was 54% before the
-  storms there were as slow as the ones here, and Eldritch City was 52% before its fog and its rain were.
+  and 44% in Future City and Fantasy City. In Eldritch City it's 43%, now that there are six drivers of its own.
+  Future City was 54% before the storms there were as slow as the ones here, and Eldritch City was 52% before its
+  fog and its rain were.
   Fantasy City's where you're likeliest to run out of money, so it's kindest to anybody who's careful with it.
 - **A portal joins two streets that aren't next to each other.** You go in at one ring and you're at the
   other, so nobody ever gets out halfway. Rides that can use it do, which is two journeys in three while
@@ -528,8 +532,15 @@ for it.
   counts it and nothing moves it. Anybody can say that they feel a bit odd today.
 - **None of it's a new rule.** Evelyn's tide is a gauge like the others, the wrong doors are a portal, and what's in
   the road does what it does in any other city.
-- **Two drivers to start with.** Evelyn Tide and Mr Gloopkins came first. Professor Gilliam, Agent Morrow, Madame
-  Vellum and Reverend Tuesday are a second round.
+- **It's got six drivers of its own.** Evelyn Tide and Mr Gloopkins came first. Professor Gillworthy, Agent Morrow,
+  Madame Vellum and Reverend Tuesday came the day after. The professor was Gilliam in Costa's brother's notes, which
+  is the name of somebody who makes films. “Which city?” still only shows the first two, and so does the page that
+  says that it's open.
+- **None of the four needed a new rule either.** No gauge, no favour and no debt. The professor is slow and hardly
+  anything goes badly wrong, Agent Morrow gets better when there's more going on, Madame Vellum charges for it when it
+  works, and Reverend Tuesday is cheap, likes a crowd and has a raffle.
+- **Nobody believes in Reverend Tuesday's moon.** It's a hobby with a rota. There's no church in it and no end of the
+  world, and the joke is only ever how well organised they are.
 - **When Evelyn changes, what's funny is the paperwork.** She keeps her glasses and her badge on, whichever of them she
   is, and neither of them's any worse to be driven by.
 - **The inspector hasn't got a perk there.** He's in a diving bell, and the three perks from the other cities work on
@@ -1007,7 +1018,7 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
 - **It's in the prices, the times and the dice that were already there.** A company's name goes on the dice the way a
   perk's does. There's nothing to spend and nothing to manage.
 - **Everybody's in the company that suits who they are,** and nobody was changed to fit. Each has as many drivers with
-  one star, two and three as the others, or one fewer. The reasons for all 64 are
+  one star, two and three as the others, or one fewer. The reasons for the first 64 are
   [on the issue](https://github.com/CostaFot/dice-and-taxis/issues/3#issuecomment-8050079080).
 - **Somebody who was already playing starts from nothing,** because nobody had been counting. The companies introduce
   themselves after their next day. `companiesAfter` on a save is how many days that is.

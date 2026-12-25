@@ -55,6 +55,7 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   cardboard: 'guild',
   pablo: 'guild',
   misty: 'guild',
+  tuesday: 'guild',
 
   // Two.
   steve: 'crown',
@@ -80,6 +81,7 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   cassandra: 'guild',
   altitude: 'guild',
   maximus: 'guild',
+  gillworthy: 'guild',
 
   // Three.
   doris: 'crown',
@@ -104,6 +106,7 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   blur: 'velocity',
   burst: 'velocity',
   lyra: 'velocity',
+  vellum: 'velocity',
   bernadette: 'guild',
   hester: 'guild',
   xandria: 'guild',
@@ -114,4 +117,5 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   pompom: 'guild',
   mariner: 'guild',
   driverGuy: 'guild',
+  morrow: 'guild',
 };
