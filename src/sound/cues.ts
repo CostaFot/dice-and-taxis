@@ -1,3 +1,4 @@
+import { COMPANY_IDS } from '../content/companies.ts';
 import { driver } from '../content/drivers.ts';
 import { INSPECTOR } from '../content/inspector.ts';
 import { MOVES } from '../content/powers.ts';
@@ -11,6 +12,7 @@ import { cityFor } from '../game/run.ts';
 import { partingFrom } from '../game/singing.ts';
 import { clockLeft, LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
+import type { Unlock } from '../game/unlocked.ts';
 import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, Form, FormId, MoveId, Ride, Run, SceneId, SongId } from '../game/types.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
@@ -47,7 +49,7 @@ export type Cue = {
 );
 
 /** Little things that are always on top of whatever else is going on. */
-const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo', 'poke', 'toot', 'bounce']);
+const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo', 'poke', 'toot', 'bounce', 'unlock', 'arrivals']);
 export const isSmall = (cue: Cue): boolean => 'buzz' in cue || cue.over === true || ('play' in cue && SMALL.has(cue.play));
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
@@ -312,6 +314,18 @@ export function levelCues(from: number, to: number): Cue[] {
     last = level;
   }
   return cues;
+}
+
+/** Seconds from a card turning over to whoever's on it turning up. */
+export const TURNS = 0.15;
+
+/** Something new, once its card's turned over. `n` is how many there were before it. */
+export function unlockCues(unlock: Unlock, n: number): Cue[] {
+  const pop: Cue = { play: 'unlock', n };
+  if ('city' in unlock) return [pop, { at: 0, buzz: [30, 50, 90] }, { at: TURNS, play: 'tada' }];
+  if ('companies' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: COMPANY_IDS.length }];
+  if ('drivers' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: unlock.drivers.length }];
+  return [pop, { at: 0, buzz: 30 }];
 }
 
 /** Seconds for the paper to hit the mat. The same as in `paper.css`. */

@@ -40,6 +40,8 @@ For looking at rare things while developing:
   and `/?seed=7` repeats a day. `/?chase=1` has the inspector on the first journey, and `&again` is for
   somebody he's met. `/?unusual` marks a city and puts him in it, as on the days he could come. They apply
   when a day starts, so finish the current one first, or switch to an empty passenger.
+- `/?open` has every city and driver open, whatever level you're on. A passenger from before 25 December 2026 has that
+  anyway, so to see how it starts for somebody new, use an empty one.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
@@ -134,6 +136,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     made. It never lands on a ride with gossip in it. `overheard` on a run is both, and they're told apart by id.
   - `edition.ts` does the same for the two papers that come out instead on a day worth remembering.
     `milestoneOf` in `progress.ts` says which days those are.
+  - What opens at which level is `OPENS_AT` in `tuning.ts`, and `citiesFor` and `onBasics` in `progress.ts` say what
+    that comes to. `unlocked.ts` is everything a day's brought that wasn't there before.
   - `familiar.ts` says how well the player knows each driver, what's come out about them and what's new.
     It's a count of the journeys they've finished together, and it never changes how anybody drives.
   - `likely.ts` turns a chance into High, Even or Low. That's all a player is ever told about one.
@@ -191,7 +195,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it with `slots.ts`, which has a place for each of the three passengers. A
   passenger is one piece with everything in it, and what's only about the phone (who's playing, the sound) isn't in
-  there. `Passengers.tsx` is the list to pick one from. `Where.tsx` is where you pick a city. `FrontPage.tsx` is the paper and `headline.ts`
+  there. `Passengers.tsx` is the list to pick one from. `Where.tsx` is where you pick a city. `Unlocks.tsx` is the page
+  with everything new on it, after a day. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
   `Edition.tsx` is the two papers, and measures itself instead. It comes in a piece of its own with its
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
@@ -212,8 +217,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
-  `report.css` the driver report, `companies.css` the taxi companies, `brief.css` the five stamps, the next appointment and whatever's going on,
-  `buttons.css` the edge round anything you can press,
+  `report.css` the driver report, `companies.css` the taxi companies, `brief.css` the five stamps, the next appointment
+  and whatever's going on, `where.css` choosing a city, `unlocks.css` what's new, `buttons.css` the edge round anything
+  you can press,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
@@ -287,6 +293,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   A meter needs an id in `MeterId`, because its card opens by itself once and a save remembers which have.
   A debt goes in `OWING`, and follows the player from cab to cab until it's paid. Their portrait gets `forms`,
   so somebody who turns into something can look like it. Every form and move has a sound in `changes.ts`.
+  They don't turn up until level 4, unless they come with a city.
   A form that `shakes` the screen should be one that costs something to get to. One with a `report` is one you couldn't
   miss: `Turn.tsx` makes something of the moment, and the results have a line about it. `redLight` darkens the whole
   map as well, and there should only ever be one of those.
@@ -311,6 +318,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A city's papers:** a file in `papers/`, two ids in `TitleId`, two journalists, two mastheads, and what
   each of them looks like in `edition.css`.
 - **A city** needs a mark in `MARKS` (`icons.tsx`), for whoever only drives there. It's one solid shape that works at 14px.
+  The same thing in colour goes in `EMBLEMS`, and the level it opens at in `OPENS_AT` (`tuning.ts`).
   It also needs its own inspector: an entry in `INSPECTOR` and one in `AGAIN` (`inspector.ts`), a variant of his
   encounter, a scene, him from above in `src/art/inspector.tsx`, a perk with `after`, and a few lines in
   `papers/inspector.ts`. `ONLY=inspector npm run screens` looks at every screen he's on. It needs a band for him as
@@ -355,7 +363,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 - **A burst:** an entry in `bursts.ts`, then `<Burst of="…" />` inside whatever it comes out of, or
   `setOff('…', element)`. Give it `once` with a name if coming back to the screen shouldn't set it
   off again. A new thing to throw goes in `bits.ts`. Colours are asked for by name, because a canvas
-  can't read `var(--pink)`.
+  can't read `var(--pink)`. `'car'` is whatever colour the burst's given, for one that's about a driver.
 
 `npm test` catches the usual slips: text too long for a phone, a blank left in a sentence, a
 condition with no encounter, a trait nobody has, a headline that doesn't fit, money that isn't in fives.

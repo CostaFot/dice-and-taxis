@@ -316,6 +316,8 @@ export interface StartOptions {
   shown?: Run['market']['recent'];
   /** The very first day starts quietly. */
   firstDay?: boolean;
+  /** Only drivers who just drive. */
+  basics?: boolean;
   /** The inspector could be here today. That's all they're told. */
   unusual?: true;
   /** On a day the inspector's due. `again` is whether they've met, and `on` forces him onto a journey, counting from 0. */
@@ -324,7 +326,7 @@ export interface StartOptions {
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], firstDay = false, unusual, chase, conditions }: StartOptions): Run {
+export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], firstDay = false, basics = false, unusual, chase, conditions }: StartOptions): Run {
   const run: Run = {
     version: 2,
     city,
@@ -367,6 +369,7 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
     notice: null,
     ending: null,
   };
+  if (basics) run.basics = true;
   if (unusual) run.unusual = true;
   if (chase) run.chase = { on: chase.on ?? journeyFor(seed), again: chase.again };
   beginJourney(run, cityOf(city).near(...cityOf(city).plan.home), HOME, firstDay || conditions !== undefined);

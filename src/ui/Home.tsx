@@ -8,11 +8,12 @@ import { RELEASES, VERSION } from '../content/changes.ts';
 import { CITIES } from '../content/cities.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import { PERK_GROUPS, perkAt } from '../content/perks.ts';
+import { POWERS } from '../content/powers.ts';
 import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
-import { levelFor, perksOwed, type Save } from '../game/progress.ts';
-import { FAMILIAR, JOURNEYS } from '../game/tuning.ts';
-import type { CityId, DriverId, Run } from '../game/types.ts';
+import { citiesFor, onBasics, perksOwed, type Save } from '../game/progress.ts';
+import { FAMILIAR, JOURNEYS, OPENS_AT } from '../game/tuning.ts';
+import type { CityId, Driver, DriverId, Run } from '../game/types.ts';
 import { bounce } from '../sound/desk.ts';
 import { Boot } from './Boot.tsx';
 import { CityStage } from './CityStage.tsx';
@@ -44,7 +45,7 @@ function Profile({ save, run, onPhoto, onSwitch }: ProfileProps) {
         {save.you ? <YourFace you={save.you} crop="face" wear={run ? feelingOf(run).wear : 0} /> : <span className="stranger">?</span>}
         <Icon name="pencil" size={15} />
       </button>
-      <LevelCard level={levelFor(save.points)}>
+      <LevelCard save={save}>
         {onSwitch && (
           <p className="not-you">
             Not you?{' '}
@@ -67,12 +68,22 @@ const Steps = ({ out }: { out: number }) => (
   </span>
 );
 
-/** Where the ones you haven't met could be. */
-const UNMET = [undefined, ...(Object.keys(CITIES) as CityId[])].map((city) => ({
-  city,
-  says: city ? `They only work in ${CITIES[city].name}.` : 'They could turn up in any city.',
-}));
-const unmetIn = (city?: CityId): string => `unmet-${city ?? 'anywhere'}`;
+/** Where somebody you haven't met could be: in one city, in any of them, or in any of them once you've got a bit further. */
+type Whereabouts = CityId | 'anywhere' | 'later';
+const whereabouts = ({ id, city }: Driver, save: Save): Whereabouts => city ?? (POWERS[id] && onBasics(save) ? 'later' : 'anywhere');
+
+function unmet(where: Whereabouts, save: Save): string {
+  if (where === 'anywhere') return 'They could turn up in any city.';
+  if (where === 'later') return `They could turn up in any city, once you’re on level ${OPENS_AT.powers}.`;
+  return `They only work in ${CITIES[where].name}${citiesFor(save).includes(where) ? '' : `, which opens at level ${OPENS_AT.cities[where]}`}.`;
+}
+const WHEREABOUTS: readonly Whereabouts[] = ['anywhere', 'later', ...(Object.keys(CITIES) as CityId[])];
+
+/** Whether somebody could turn up today, in one of the cities that are open. */
+function isAbout(d: Driver, save: Save): boolean {
+  const where = whereabouts(d, save);
+  return where === 'anywhere' || (where !== 'later' && citiesFor(save).includes(where));
+}
 
 function People({ save, run }: { save: Save; run: Run | null }) {
   const trips = (id: DriverId): number => tripsSoFar(save, run, id);
@@ -84,7 +95,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
   if (save.days === 0) {
     return (
       <p className="lead">
-        There are {DRIVERS.length} drivers to meet. You only need {JOURNEYS === 5 ? 'five' : JOURNEYS}.
+        There are {DRIVERS.filter((d) => isAbout(d, save)).length} drivers to meet. You only need {JOURNEYS === 5 ? 'five' : JOURNEYS}.
       </p>
     );
   }
@@ -123,18 +134,18 @@ function People({ save, run }: { save: Save; run: Run | null }) {
       {open && (
         <div className="people-grid">
           {strangers.map((d) => (
-            <button key={d.id} type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={unmetIn(d.city)}>
+            <button key={d.id} type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={`unmet-${whereabouts(d, save)}`}>
               ?
               {d.city && <CityMark id={d.city} />}
             </button>
           ))}
         </div>
       )}
-      {UNMET.map(({ city, says }) => (
-        <div key={unmetIn(city)} id={unmetIn(city)} className="about" popover="auto">
+      {WHEREABOUTS.map((where) => (
+        <div key={where} id={`unmet-${where}`} className="about" popover="auto">
           <article className="rules-card">
             <h3>Somebody you haven’t met</h3>
-            <p>{says}</p>
+            <p>{unmet(where, save)}</p>
           </article>
         </div>
       ))}

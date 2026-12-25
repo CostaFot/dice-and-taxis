@@ -407,6 +407,52 @@ on slightly too long, and the last thing to stop is the one you're watching.
 - **Anyone who's asked their phone for less movement** gets none of it. The boot is open and the
   three perks are there.
 
+## What opens, and when
+
+From MikeFot's notes on issue 37, 25 December 2026. Somebody new got everything at once: four cities and 64
+drivers, a dozen of them with a gauge or favours to explain. He wants people to have played two or three days before they
+see the complicated parts.
+
+- **You start in Normal City with 46 drivers,** and all they do is drive. At level 4 the other 12 can turn up as well: the
+  ones with a gauge, favours to ask for or something you'd owe them. Future City opens at level 5, Fantasy City at 6 and
+  Eldritch City at 7. It's one thing at a time, and `OPENS_AT` in `tuning.ts` has the levels. The line about how many
+  drivers there are to meet, on day 1, only counts the ones who could turn up.
+- **It doesn't take long.** In simulated games half of new players had the 12 after two days and nine in ten after three.
+  For the cities it's three and four days, four and five, and five and seven.
+- **It isn't there to make it easier,** and it doesn't. With it and the wait below, over 1,000 days for each of three
+  kinds of player, they finished 38%, 35% and 49% of their days. Before, it was 39%, 32% and 48%.
+- **Nobody's asked which city while there's only one.** After that the closed ones are on the list too, lying flat, with
+  the level they open at. You can press one. It says no, and that's all it does.
+- **There's always a line about what's next** under your level, at home and with the points, until it's all open.
+- **Anybody who'd played before this kept everything.** `allOpen` on a save is what says so.
+- **The inspector only goes to a city that's open.**
+- **The first booking of every day waits for you.** The clock and the drivers stand still until you've tapped one of them,
+  so there's time to look at it. MikeFot asked for that always, which is every day and not only the first. The other four
+  bookings don't wait.
+
+## What's new today
+
+MikeFot's idea, from the same issue: a page after the day with everything that's new on it, popping up one after
+another, with Vampire Survivors as the example again.
+
+- **It's the last page of the day, and only there when something's new.** The points come first, then a perk if
+  there's one to pick, because that belongs with the level that's just gone up. After a perk you never go back
+  to the points.
+- **It goes from small to big:** everybody you rode with for the first time, every dossier you finished, the 12 drivers
+  on one card, and then a city, with the biggest burst. Each pop's a note higher than the one before it.
+- **They're cards that lie face down.** Tap one and it turns over. After a second and a half they start doing it
+  by themselves, two a second. The button opens the rest, and then it's “Another day”, so nobody in a hurry has
+  to sit through it.
+- **Nothing moves when they turn over,** because every card's the size it'll be from the start. Six people, the 12
+  and a city fit on a phone 360 by 640 without scrolling. More than that scrolls to whichever's turning.
+- **The 12 stay question marks at home** until you've ridden with them. Here you only see their faces.
+- **It keeps to two flashes a second,** and three's the most there can be. That's filmed at night, when they're
+  brightest, and counted a frame at a time: when they open by themselves, all together, and with somebody
+  tapping eight of them as fast as they can, from either end. The rings are a lot of it, so there are two a
+  second at most. A city and the 12 faces never go off together: whichever's tapped second shakes until the
+  first one's finished, which is a second at most. Count again after changing it.
+- **With less movement asked for,** everything's face up from the start.
+
 ## Four cities
 
 From Costa's note on city stages, 24 December 2026: Normal City, Future City and Fantasy City, which the
@@ -416,8 +462,8 @@ that one is further down. You pick one before the day starts.
 - **You pick one every day,** on a screen of its own after “Start day 1”. One tap and you're there. A card
   shows the roads, a few of the landmarks and the two drivers who are only ever in that city. Those two
   don't open their dossiers from here, because the whole card's one button.
-- **Your level, your perks and who you know go with you.** There's nothing to unlock in one city by playing
-  in another, and nothing one of them is better for.
+- **Your level, your perks and who you know go with you.** It's your level that opens them, wherever you got it, and
+  there's nothing one of them is better for.
 - **A city is somewhere else, and not another game.** The booking, the dice, the money and the length
   of the day are the same everywhere. What's different is the roads, the landmarks, what's on, the
   weather, two of the drivers and what the taxi looks like.
@@ -1004,14 +1050,14 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
 Measured with `npm run simulate`, which plays thousands of days with bots that only see what
 a player sees. The "human" one is the one to balance for.
 
-- A new player gets to the end of about one day in three, and keeps all five appointments on
-  about one in nine. Losing is the normal result, and still earns points.
+- A new player gets to the end of about two days in five, and keeps all five appointments on
+  about one in six. Losing is the normal result, and still earns points.
 - The first two appointments are gentle, and the last one is the hardest. The usual first
   finished day is the second.
-- With every perk, nearly every day is finished and more than half are perfect. Perks make the
+- With every perk, nearly every day is finished and about seven in ten are perfect. Perks make the
   end reachable. They don't make it automatic.
 
-Nobody has played it for real yet, so expect these to move.
+That's from 300 days of each on 25 December 2026.
 
 ## How the open questions in the city brief were answered
 

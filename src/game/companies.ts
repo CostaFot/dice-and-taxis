@@ -1,4 +1,5 @@
 import { COMPANIES, COMPANY_IDS, STANDINGS, WORKS_FOR } from '../content/companies.ts';
+import type { Save } from './progress.ts';
 import { LOYALTY } from './tuning.ts';
 import type { Benefit, CompanyId, DriverId, JourneyResult, Loadout, Loyalty, Review } from './types.ts';
 
@@ -39,7 +40,7 @@ export const loyaltyAfter = (before: Loyalty, results: readonly Pick<JourneyResu
 export const standingAt = (points: number): number => Math.min(STANDINGS.length - 1, Math.floor(points / LOYALTY.step));
 
 /** Whether they've been told that there are any companies. Before that nothing on the screen lets on. */
-export const introduced = (days: number): boolean => days >= LOYALTY.quiet;
+export const introduced = ({ days, companiesAfter }: Pick<Save, 'days' | 'companiesAfter'>): boolean => days >= companiesAfter;
 
 /** One company after the latest journey: what it gave them or took back, and where they stand if that's changed. */
 export interface Moved {
@@ -61,8 +62,8 @@ export function movedBy(morning: Loyalty, results: readonly Pick<JourneyResult, 
 }
 
 /** Who does something for them on their next day, for the loadout. It's settled before the day starts, and stays that way until it's over. */
-export const knownBy = (loyalty: Loyalty, days: number): NonNullable<Loadout['companies']> =>
-  !introduced(days) ? {} : Object.fromEntries(COMPANY_IDS.filter((id) => standingAt(loyalty[id]) > 0).map((id) => [id, 1]));
+export const knownBy = (save: Pick<Save, 'days' | 'companiesAfter' | 'loyalty'>): NonNullable<Loadout['companies']> =>
+  !introduced(save) ? {} : Object.fromEntries(COMPANY_IDS.filter((id) => standingAt(save.loyalty[id]) > 0).map((id) => [id, 1]));
 
 /** What this driver does for them because of who they drive for, under the company's name. Nobody else's company counts. */
 export function benefitsFrom({ companies = {} }: Loadout, id: DriverId): (Benefit & { name: string })[] {

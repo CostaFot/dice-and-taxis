@@ -1,6 +1,7 @@
 import { ABILITIES } from '../content/abilities.ts';
 import { forDistrict } from '../content/districts.ts';
 import { DRIVERS, driver } from '../content/drivers.ts';
+import { POWERS } from '../content/powers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
 import { findRoute, junctionsWithin, nodeAt } from './city.ts';
@@ -56,8 +57,9 @@ export const routeToYou = (run: Run, node: NodeId): NodeId[] => findRoute(node, 
 
 const nightsOnly = (d: Driver): boolean => traitsOf(d).some((trait) => trait.nightsOnly);
 
-/** Whether they're working at all right now. */
-const working = (run: Run, d: Driver): boolean => (run.journey.night || !nightsOnly(d)) && (!d.city || d.city === cityFor(run).id);
+/** Whether they're working at all right now. Anybody there's more to leaves a beginner alone, unless it's their own city. */
+const working = (run: Run, d: Driver): boolean =>
+  (run.journey.night || !nightsOnly(d)) && (d.city ? d.city === cityFor(run).id : !run.basics || !POWERS[d.id]);
 
 /** Puts somebody at the end of the list of who's been about, which outlasts the day. */
 function seen({ market }: Run, id: DriverId): void {
@@ -160,6 +162,8 @@ export function openMarket(run: Run): void {
   market.selected = null;
   market.bid = null;
   market.amount = 0;
+  // Everybody gets as long as they like to look round, once a day.
+  market.held = run.index === 0 && run.rode.length === 0;
   // They're one of the ones who'd have been there anyway, so nobody else has any less of a chance.
   for (let slot = 0; slot < MARKET.atStart; slot++) addDriver(run, slot, slot === 0 ? waiting : undefined);
   if (waiting) notify(run, `${driver(waiting).short} waited, as agreed.`);
@@ -224,6 +228,7 @@ export function refreshCost(run: Run): number {
 export function select(run: Run, key: number): void {
   const offer = offerBy(run, key);
   if (!offer || run.market.bid) return;
+  run.market.held = false;
   run.market.selected = key;
   run.market.amount = Math.min(run.money, priceOf(offer));
 }
@@ -395,6 +400,9 @@ export function useBookingAbility(run: Run, id: AbilityId): void {
 
 export function advanceBooking(run: Run, seconds: number): void {
   const { market, journey } = run;
+
+  // There's nothing to wait for once they can't pay anybody.
+  if (market.held && run.money >= CHEAPEST_RIDE) return;
 
   if (run.paused > 0) {
     run.paused = Math.max(0, run.paused - seconds);

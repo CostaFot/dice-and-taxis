@@ -68,6 +68,55 @@ export const CityMark = ({ id, size = 14 }: { id: CityId; size?: number }) => (
   </svg>
 );
 
+/**
+ * The same four things in colour, for anywhere there's room to see them (issue 38). Each has an outline of its own, and
+ * they're told apart by that and not by the colour. Nothing in them is thinner than a pixel at 19px.
+ */
+const EMBLEMS: Record<CityId, ReactNode> = {
+  normal: (
+    <>
+      <path d="M10.3 2.2h3.4L18 18.4H6z" fill="var(--orange)" />
+      <path d="M8.9 7.6h6.2l1.3 4.9H7.6z" fill="#FFF" stroke="none" />
+      <path d="M10.3 2.2h3.4L18 18.4H6z" />
+      <path d="M2.8 18.4h18.4v3.4H2.8z" fill="var(--orange)" />
+    </>
+  ),
+  future: (
+    <>
+      <path d="M8 1.6v3M12 1.6v3M16 1.6v3M8 19.4v3M12 19.4v3M16 19.4v3M1.6 8h3M1.6 12h3M1.6 16h3M19.4 8h3M19.4 12h3M19.4 16h3" />
+      <rect x={4.6} y={4.6} width={14.8} height={14.8} rx={2.4} fill="var(--violet)" />
+      <rect x={9} y={9} width={6} height={6} rx={0.8} fill="#6EF3FF" />
+    </>
+  ),
+  fantasy: (
+    <>
+      <path d="M2.8 2.8h4.3v3h2.8v-3h4.2v3h2.8v-3h4.3v8l-2.2 2v9H5v-9l-2.2-2z" fill="var(--flame)" />
+      <path d="M9.1 21.8v-4.2a2.9 2.9 0 0 1 5.8 0v4.2z" fill="var(--cab)" />
+    </>
+  ),
+  eldritch: (
+    <>
+      <path
+        d="M12 1.6a7.5 7.5 0 0 1 7.5 7.5c0 2.6-1 3.9-1 5.3 0 1.8 1.2 2.4 2.3 2.4 1 0 1.7.8 1.7 1.7 0 1-.8 1.7-1.9 1.7-2.4 0-3.8-1.3-4.4-3-.1 2.2.2 5-1.7 5-1.2 0-1.6-1-1.6-2.2v-2.2h-1.8V20c0 1.2-.4 2.2-1.6 2.2-1.9 0-1.6-2.8-1.7-5-.6 1.7-2 3-4.4 3-1.1 0-1.9-.7-1.9-1.7 0-.9.7-1.7 1.7-1.7 1.1 0 2.3-.6 2.3-2.4 0-1.4-1-2.7-1-5.3A7.5 7.5 0 0 1 12 1.6z"
+        fill="var(--teal)"
+      />
+      <g stroke="none">
+        <circle cx={9.1} cy={9.7} r={2.1} fill="#FFF" />
+        <circle cx={14.9} cy={9.7} r={2.1} fill="#FFF" />
+        <circle cx={9.5} cy={10} r={1.05} fill={INK} />
+        <circle cx={14.5} cy={10} r={1.05} fill={INK} />
+      </g>
+    </>
+  ),
+};
+
+/** A city, for as long as there's no need to say which out loud. Whatever it's in has to say that for anybody who can't see it. */
+export const Emblem = ({ id, size = 19 }: { id: CityId; size?: number }) => (
+  <svg className="emblem" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke={INK} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+    {EMBLEMS[id]}
+  </svg>
+);
+
 /** Filled in, or only the outline of one. */
 export function Star({ on = true, size = 14 }: { on?: boolean; size?: number }) {
   return (

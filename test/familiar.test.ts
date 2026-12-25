@@ -5,7 +5,7 @@ import { DRIVERS, driver } from '../src/content/drivers.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { perform } from '../src/game/engine.ts';
 import { isOpenBook, knownTraits, knowsTalent, outAfter, traitIdsOf, tripsWith } from '../src/game/familiar.ts';
-import { bank, historyWith, newSave, type Save, tripsIn } from '../src/game/progress.ts';
+import { bank, citiesWith, type History, historyWith, newSave, type Save, tripsIn } from '../src/game/progress.ts';
 import { oddsFor } from '../src/game/ride.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
 import type { DriverId, Run } from '../src/game/types.ts';
@@ -68,6 +68,26 @@ describe('knowing a driver', () => {
 
   it('never brings anything out on the first journey, which has a hidden trait to get through', () => {
     for (const d of DRIVERS) expect(outAfter(d.id, 1).all).toBe(0);
+  });
+});
+
+describe('where they’ve driven you', () => {
+  it('is every city you’ve finished a journey in, once each', () => {
+    let save = newSave();
+    for (const city of ['future', 'normal', 'future'] as const) save = bank(save, arrive(riding('doris', { city })));
+    expect(save.history.doris).toMatchObject({ trips: 3, cities: ['future', 'normal'] });
+  });
+
+  it('is Normal City for journeys from before anybody kept track, unless they’ve only ever been in another one', () => {
+    const save = bank(bank(newSave(), arrive(riding('kev'))), arrive(riding('evelyn', { city: 'eldritch' })));
+    for (const history of Object.values(save.history)) delete history.cities;
+    expect(citiesWith('kev', save.history.kev as History)).toEqual(['normal']);
+    expect(citiesWith('evelyn', save.history.evelyn as History)).toEqual(['eldritch']);
+    expect(bank(save, arrive(riding('kev', { city: 'fantasy' }))).history.kev).toMatchObject({ trips: 2, cities: ['normal', 'fantasy'] });
+  });
+
+  it('is nowhere for somebody who’s been in the paper and never got you there', () => {
+    expect(citiesWith('kev', { trips: 0, first: null, last: null, review: null, news: null })).toEqual([]);
   });
 });
 

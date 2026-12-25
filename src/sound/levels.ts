@@ -48,6 +48,8 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'app/star': 0.85,
   'app/level': 1.4,
   'app/levelUp': 0.51,
+  'app/unlock': 0.84,
+  'app/arrivals': 0.67,
   'app/power': 0.67,
   'app/fanfare': 0.49,
   'app/flatFanfare': 1.1,

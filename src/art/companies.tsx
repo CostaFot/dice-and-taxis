@@ -56,7 +56,7 @@ const Wheel = (
 
 const EMBLEMS: Record<CompanyId, ReactNode> = { crown: Crown, velocity: Dial, guild: Wheel };
 
-export const Emblem = ({ id, size = 20 }: { id: CompanyId; size?: number }) => (
+export const CompanyMark = ({ id, size = 20 }: { id: CompanyId; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
     {EMBLEMS[id]}
   </svg>

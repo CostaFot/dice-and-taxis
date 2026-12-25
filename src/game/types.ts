@@ -1348,6 +1348,8 @@ export interface Market {
   selected: number | null;
   amount: number;
   bid: Bid | null;
+  /** It's the day's first booking and nobody's been tapped yet, so nothing moves. Missing from days that started before it ever waited. */
+  held?: boolean;
   refreshes: number;
   /** Drivers seen lately, latest last, so the same faces don't come straight back. It starts with whoever was about the day before. */
   recent: DriverId[];
@@ -1633,6 +1635,8 @@ export interface Run {
   waiting?: DriverId;
   /** Where today's meters were left. */
   gauges?: Partial<Record<DriverId, number>>;
+  /** It's one of somebody's first days, so only drivers who just drive turn up. */
+  basics?: true;
   /** It's the city that's marked today, whether or not there's anybody in it. See `markedIn`. */
   unusual?: true;
   /** Only on the rare day that somebody's after them. */

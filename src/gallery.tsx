@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { type BitId, BITS, draw, STAMP_ROOM } from './art/bits.ts';
 import { Face, Portrait } from './art/portraits.tsx';
-import { Emblem, MascotOf } from './art/companies.tsx';
+import { CompanyMark, MascotOf } from './art/companies.tsx';
 import { Journalist } from './art/journalists.tsx';
 import { Missed, PRESS } from './art/press.tsx';
 import { SCENES } from './art/scenes.tsx';
@@ -9,7 +9,7 @@ import { backdropOf } from './art/views.ts';
 import type { BackdropId, Light } from './art/backdrops.tsx';
 import { Windscreen } from './art/Windscreen.tsx';
 import { CarMarker, CityMap, Route, viewOf, YouMarker } from './art/CityMap.tsx';
-import { Picture, type PictureId } from './art/icons.tsx';
+import { Emblem, Picture, type PictureId } from './art/icons.tsx';
 import { Logo } from './art/Logo.tsx';
 import { cityOf, findRoute, nodeAt } from './game/city.ts';
 import { appointment } from './content/appointments.ts';
@@ -192,6 +192,14 @@ function Icons() {
           </div>
         ))}
       </div>
+      {/* The cities, at every size they're used, on anything they could be on. */}
+      {['app-day', 'app-dusk', 'app-night'].flatMap((theme) =>
+        ['card', 'field'].map((on) => (
+          <div key={theme + on} className={`${theme} emblems`} style={{ display: 'inline-flex', gap: 12, alignItems: 'center', padding: 10, background: `var(--${on})` }}>
+            {[14, 19, 24, 44].flatMap((size) => (Object.keys(CITIES) as CityId[]).map((id) => <Emblem key={id + size} id={id} size={size} />))}
+          </div>
+        )),
+      )}
       <div style={{ width: 330, marginTop: 20 }}>
         <Logo />
       </div>
@@ -206,13 +214,13 @@ function Companies() {
       <h2>{COMPANIES[id].name}</h2>
       <div className="row" style={{ alignItems: 'center' }}>
         {[160, 40, 28, 19, 14].map((size) => (
-          <Emblem key={size} id={id} size={size} />
+          <CompanyMark key={size} id={id} size={size} />
         ))}
         {(['day', 'dusk', 'night'] as const).map((time) => (
           <div key={time} className={`app-${time} row`} style={{ padding: 12, background: 'var(--field)' }}>
             <div className="row" style={{ padding: 10, background: 'var(--card)', alignItems: 'center' }}>
               {[40, 28, 19].map((size) => (
-                <Emblem key={size} id={id} size={size} />
+                <CompanyMark key={size} id={id} size={size} />
               ))}
             </div>
           </div>
@@ -276,7 +284,7 @@ function Bursts() {
       </div>
       <div className="row" style={{ margin: '120px 40px', gap: 90 }}>
         {(Object.keys(BURSTS) as BurstId[]).map((id) => (
-          <button key={id} type="button" style={{ width: 120, height: 60 }} onClick={(event) => setOff(id, event.currentTarget)}>
+          <button key={id} type="button" style={{ width: 120, height: 60 }} onClick={(event) => setOff(id, event.currentTarget, 0, '#25B7F2')}>
             {id}
           </button>
         ))}

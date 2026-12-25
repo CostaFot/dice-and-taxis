@@ -1,6 +1,7 @@
-import { loadoutFor, newSave } from '../src/game/progress.ts';
+import { loadoutFor, newSave, type Save } from '../src/game/progress.ts';
 import { startRun, type StartOptions } from '../src/game/run.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { levelCost } from '../src/game/tuning.ts';
 import { CONDITIONS } from '../src/content/conditions.ts';
 import type { ConditionId, DriverId, Encounter, Outcome, Run } from '../src/game/types.ts';
 
@@ -15,13 +16,17 @@ export const outcomesOf = (item: Encounter): Outcome[] => [
   ...(item.specials ?? []).map((special) => special.outcome),
 ];
 
+/** Somebody new who's got as far as this level, and not a point further. */
+export const at = (level: number): Save => ({ ...newSave(), points: Array.from({ length: level - 1 }, (_, i) => levelCost(i + 1)).reduce((sum, cost) => sum + cost, 0) });
+
 export const newRun = (options: Partial<StartOptions> = {}): Run =>
   startRun({ seed: 1, loadout: loadoutFor(newSave()), firstDay: true, ...options });
 
-/** A run with the market open. */
+/** A run with the market open, and the clock going. They've had a look round. */
 export function booking(options: Partial<StartOptions> = {}): Run {
   const run = newRun(options);
   perform(run, { type: 'start' });
+  run.market.held = false;
   return run;
 }
 

@@ -132,7 +132,7 @@ describe('what the results say about it', () => {
   });
 
   it('waits until they’ve been introduced', () => {
-    expect([0, 1, 2, 3, 4].map(introduced)).toEqual([false, false, false, true, true]);
+    expect([0, 1, 2, 3, 4].map((days) => introduced({ ...newSave(), days }))).toEqual([false, false, false, true, true]);
   });
 });
 
@@ -153,7 +153,7 @@ describe('what a company does for somebody it knows', () => {
   it('starts at the first standing, and not in the first three days', () => {
     expect(day(points(19, 20, 100), LOYALTY.quiet)).toEqual({ velocity: 1, guild: 1 });
     expect(day(points(100, 100, 100), LOYALTY.quiet - 1)).toEqual({});
-    expect(knownBy(NOBODY, 50)).toEqual({});
+    expect(knownBy({ ...newSave(), days: 50 })).toEqual({});
   });
 
   it('is settled before the day starts, whatever happens during it', () => {

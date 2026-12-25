@@ -287,7 +287,7 @@ function Nobody({ run, first }: { run: Run; first: boolean }) {
             <Portrait id={latest.driver} />
             <Speech key={latest.key} by={latest.driver} says={driver(latest.driver).quote} />
           </div>
-          <p>Tap a driver to make an offer.</p>
+          <p>{run.market.held ? 'Tap a driver. The clock starts when you do.' : 'Tap a driver to make an offer.'}</p>
         </>
       ) : (
         <>

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadoutFor, newSave, type Save } from '../src/game/progress.ts';
+import { citiesFor, loadoutFor, newSave, type Save } from '../src/game/progress.ts';
+import { introduced } from '../src/game/companies.ts';
 import { startRun } from '../src/game/run.ts';
 import { anybody } from '../src/game/you.ts';
 
@@ -62,6 +63,77 @@ describe('progress from before there were three passengers', () => {
     full = true;
     expect((await visit()).now().save).toEqual(had(5));
     expect([...phone.keys()]).toEqual(['dice-and-taxis:save']);
+  });
+});
+
+describe('somebody who was here before anything had to be opened', () => {
+  /** The way it was written down then. */
+  const from = (days: number) => {
+    const { allOpen: _, ...old } = had(days);
+    return old as Save;
+  };
+
+  it('has it all open, whatever level they’re on, and it stays that way', async () => {
+    put(0, from(1));
+    // They'd had their photo taken, and that was it.
+    put(1, { ...from(0), points: 0 });
+    phone.set('dice-and-taxis:who', '0');
+    for (const time of ['first', 'second']) {
+      const { game, now } = await visit();
+      for (const who of [0, 1]) {
+        game.switchTo(who);
+        expect(citiesFor(now().save), `${time}, ${who}`).toHaveLength(4);
+        game.pose(somebody(3));
+      }
+      game.switchTo(0);
+    }
+  });
+
+  it('is the same if there was only one of them then', async () => {
+    phone.set('dice-and-taxis:save', JSON.stringify(from(5)));
+    const { game, now } = await visit();
+    expect(now().save).toEqual({ ...had(5), allOpen: true });
+    game.start();
+    expect(now().screen).toBe('where');
+  });
+
+  it('doesn’t open anything for whoever plays next', async () => {
+    put(0, from(5));
+    const { game, now } = await visit();
+    game.switchTo(1);
+    expect(now().save.allOpen).toBe(false);
+    game.pose(somebody(2));
+    game.switchTo(0);
+    game.remove(0);
+    expect(now().save.allOpen).toBe(false);
+    expect(citiesFor((await visit()).now().save)).toEqual(['normal']);
+  });
+});
+
+describe('starting a day', () => {
+  it('goes straight there while there’s one city, and asks once there are two', async () => {
+    const { game, now } = await visit();
+    game.start();
+    expect(now()).toMatchObject({ screen: 'day', run: { city: 'normal', basics: true } });
+    put(1, { ...had(3), points: 1960 });
+    game.switchTo(1);
+    game.start();
+    expect(now()).toMatchObject({ screen: 'where', run: null });
+    game.go('future');
+    expect(now().run?.city).toBe('future');
+    expect(now().run?.basics).toBeUndefined();
+  });
+
+  it('brings in everybody else at level 4', async () => {
+    put(0, { ...had(3), points: 1229 });
+    put(1, { ...had(3), points: 1230 });
+    const { game, now } = await visit();
+    for (const [who, basics] of [[0, true], [1, undefined]] as const) {
+      game.switchTo(who);
+      game.start();
+      expect(now().run?.city).toBe('normal');
+      expect(now().run?.basics).toBe(basics);
+    }
   });
 });
 
@@ -207,5 +279,26 @@ describe('deleting one', () => {
     other.game.home();
     game.bringBack(0);
     expect(now().save).toEqual(had(5));
+  });
+});
+
+describe('somebody who was here before the taxi companies were', () => {
+  const from = (days: number) => {
+    const { loyalty: _, companiesAfter: __, ...old } = had(days);
+    return old as Save;
+  };
+
+  it('starts from nothing, and meets them after one more day, or after three if they’ve hardly started', async () => {
+    for (const [days, after] of [[0, 3], [1, 3], [2, 3], [3, 4], [40, 41]] as const) {
+      put(0, from(days));
+      const { game, now } = await visit();
+      expect(now().save, `${days}`).toMatchObject({ loyalty: { crown: 0, velocity: 0, guild: 0 }, companiesAfter: after });
+      expect(introduced(now().save), `${days}`).toBe(false);
+      // Once it's been written down it stays put.
+      game.pose(somebody(3));
+      const kept = JSON.parse(phone.get('dice-and-taxis:passenger-1') as string) as { save: Save };
+      put(0, { ...kept.save, days: days + 1 });
+      expect((await visit()).now().save.companiesAfter, `${days}`).toBe(after);
+    }
   });
 });

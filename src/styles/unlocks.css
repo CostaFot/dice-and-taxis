@@ -1,0 +1,268 @@
+/* What's new at the end of a day. Every card's the size of what's on it before it's been turned over, and they share
+   whatever height there is. See `src/ui/Unlocks.tsx`. */
+
+.sheet-unlocks {
+  gap: 10px;
+}
+
+/* The buttons in the corner are next to it. */
+.sheet-unlocks > h1 {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+/* The least each of them can manage with, and the most they need. For somebody that's a picture as wide as their card. */
+.unlocks {
+  --person: 88px;
+  --person-most: calc((100cqw - 2 * var(--edge) - 8px * (var(--people) - 1)) / var(--people) + 39px);
+  --trio: 140px;
+  --trio-most: 196px;
+  --crowd: 144px;
+  --crowd-most: 176px;
+  --place: 112px;
+  --place-most: 220px;
+
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: repeat(calc(2 * var(--people)), minmax(0, 1fr));
+  align-content: safe center;
+  gap: 8px;
+  min-height: 0;
+  /* Room for one to wobble in, and for the edge along the bottom of the last. */
+  margin: -5px;
+  padding: 5px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.unlocks::-webkit-scrollbar {
+  display: none;
+}
+
+.unlock {
+  position: relative;
+  grid-column: 1 / -1;
+  container: unlock / size;
+}
+
+.unlock-person {
+  grid-column-end: span 2;
+  grid-column-start: auto;
+}
+
+.unlock-front,
+.unlock-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: var(--round);
+}
+
+/* Drawn from the start, so there's less to do when it turns over. */
+.unlock-front {
+  overflow: hidden;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.unlock:not(.unlock-open) > .unlock-front {
+  visibility: hidden;
+}
+
+.unlock-back {
+  background: var(--card);
+  color: var(--star);
+  font: italic 800 min(72px, 56cqh)/1 var(--display);
+}
+
+.unlock-back:active,
+.unlock-asked > .unlock-back {
+  background: var(--shade);
+}
+
+.unlock strong {
+  font: italic 800 21px/1.05 var(--display);
+}
+
+.unlock-front > span {
+  font-size: 14.5px;
+  line-height: 1.2;
+}
+
+/* Somebody. Their picture takes whatever the two lines under it don't. */
+.unlock-person > .unlock-front {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  padding: 5px 3px 6px;
+  text-align: center;
+}
+
+.unlock-person .met {
+  --words: 53px;
+
+  width: min(100cqw - 14px, 100cqh - var(--words));
+  margin-bottom: 2px;
+}
+
+.unlock-person .portrait {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--round);
+}
+
+/* A long name gets smaller letters and not another line. */
+.unlock-person strong {
+  font-size: min(21px, (100cqw - 8px) / var(--letters) / 0.42);
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+/* With hardly any room, seeing who it is matters more than why they're here. */
+@container unlock (max-height: 104px) {
+  .unlock-person .met {
+    --words: 35px;
+  }
+
+  .unlock-person .met ~ span {
+    display: none;
+  }
+}
+
+/* A lot of them. */
+.unlock-crowd > .unlock-front {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: 7px 11px 9px;
+}
+
+.unlock-crowd ul {
+  display: grid;
+  grid-template-columns: repeat(var(--across), 1fr);
+  grid-auto-rows: 1fr;
+}
+
+.unlock-crowd li {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Tapping next to one still counts, because they're small. */
+.unlock-crowd .met {
+  position: static;
+  width: min((100cqw - 22px) / var(--across) - 4px, (100cqh - 57px) / 2 - 4px);
+}
+
+.unlock-crowd .portrait {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 7px;
+}
+
+/* The taxi companies. Their mascots take whatever the words don't. */
+.unlock-trio > .unlock-front {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: 7px 11px 6px;
+}
+
+.unlock-trio ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.unlock-trio li {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  font-size: 13.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.unlock-trio li svg {
+  width: min(100%, 100cqh - 92px);
+  aspect-ratio: 1;
+}
+
+.unlock-trio b {
+  font: italic 800 17px/1.1 var(--display);
+}
+
+/* A city, the way it looks on “Which city?”. */
+.unlock-place > .unlock-front {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.unlock-place .where-locals .portrait {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .unlock-open > .unlock-front {
+    animation: unlock-turn 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  .unlock-open li {
+    animation: unlock-arrive 0.3s backwards cubic-bezier(0.2, 0.9, 0.3, 1.6);
+  }
+
+  /* The next one can't wait. A wide one doesn't have to turn as far for anybody to notice. */
+  .unlock-next > .unlock-back:not(:active) {
+    --turn: 2.4deg;
+    animation: unlock-waits 1.5s infinite;
+  }
+
+  .unlock-next:not(.unlock-person) > .unlock-back {
+    --turn: 0.8deg;
+  }
+
+  /* It's been tapped, and it's going as soon as it can. */
+  .unlock-asked > .unlock-back {
+    animation: unlock-shakes 0.14s infinite alternate linear;
+  }
+}
+
+@keyframes unlock-turn {
+  from {
+    transform: perspective(700px) rotateY(90deg) scale(0.86);
+  }
+}
+
+@keyframes unlock-arrive {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes unlock-shakes {
+  from {
+    transform: rotate(-0.7deg) scale(1.01);
+  }
+  to {
+    transform: rotate(0.7deg) scale(1.01);
+  }
+}
+
+@keyframes unlock-waits {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  70% {
+    transform: rotate(calc(-1 * var(--turn))) scale(1.03);
+  }
+  80% {
+    transform: rotate(var(--turn)) scale(1.03);
+  }
+  90% {
+    transform: rotate(calc(-0.4 * var(--turn)));
+  }
+}
