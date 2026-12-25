@@ -855,8 +855,19 @@ Tantrum. They drive taxis in every city like anybody else, and he settled which 
   road left after it. So a song that starts on the last stretch carries on over the results. With another stop a couple of
   seconds ahead they wait for the one after, and if one starts in the middle of a song, that's the end of the song. Nobody
   sings with the inspector behind them.
+- **You get the whole song at the end, if you've earned it.** His brother liked Lyra's and said it was short (issue
+  39). On the road there's hardly ever room for more, so that one stays at five seconds. When she gives you 4 stars or
+  more, she sings all of it on the results screen: twelve seconds, with the tune twice, a different second half and an
+  ending. It takes the place of her goodbye. If she's got something new to tell you she says that first, and if she's
+  still singing from the road she finishes that first. Leaving the screen or turning the sound off stops it. The other
+  one still joins in one time in three.
+- **She breaks into it when she talks as well.** Each of them has a few lines with a “la” in them: when she says yes, on
+  the way, and as a second goodbye for the rides that didn't earn a song. Anything that's written as “la” is sung, on
+  the first notes of her own song, and the longer it's written the longer it's held. Their first goodbyes are his, word
+  for word, so those are as they were.
 - **It's the only thing you can hear while it lasts.** The theme makes way, whoever's singing doesn't talk over herself,
-  and tapping her gets nothing out of her. With the music off there's no song, and she says it like anything else.
+  and tapping her gets nothing out of her. With the music off nobody sings anything, and she says it all like anybody
+  else.
 - **The screen glows round the edge while they're at it:** lime for Lyra, violet for Viola, and half each for a duet. It
   keeps time with the music, so without the music there's no glow. It never says anything that isn't in her bubble too,
   so nobody needs the colours. It's never there for the streamers, or for anything else in the game.
@@ -864,6 +875,10 @@ Tantrum. They drive taxis in every city like anybody else, and he settled which 
   which is about one every two seconds, for three pulses. The limit is three flashes in a second. It never goes out in
   between, neither colour's a red, and it's a line three pixels wide with a soft edge. That was working it out and not a
   certified test, so work it out again before making it faster, wider or brighter.
+- **It was worked out again for the whole song,** which is the same pulse seven times instead of three. If one song runs
+  straight into the other, the two pulses nearest to each other are 1.3 seconds apart, so it's still less than one a
+  second. What's new is that it's on for longer than five seconds, and anything that moves by itself for that long needs
+  a way to stop it (WCAG 2.2.2). There are two: the sound button on that same screen, and the switch below.
 - **There's a switch,** called Music Border Effect because that's what he asked for, next to the button for the music on
   Home. It opens a card first, because a picture of a glow doesn't explain itself. It's on until somebody turns it off,
   and the phone remembers. If the phone's been asked for less movement it's off, and the card says why.

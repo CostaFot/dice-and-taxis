@@ -7,11 +7,12 @@ import { slipIn } from '../game/familiar.ts';
 import { formsOf, isTurn, stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { tale } from '../game/ride.ts';
-import { cityFor, droppedBy } from '../game/run.ts';
+import { cityFor } from '../game/run.ts';
+import { partingFrom } from '../game/singing.ts';
 import { clockLeft, LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
 import type { Unlock } from '../game/unlocked.ts';
-import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, Form, FormId, JourneyResult, MoveId, Ride, Run, SceneId, SongId } from '../game/types.ts';
+import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, Form, FormId, MoveId, Ride, Run, SceneId, SongId } from '../game/types.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
@@ -40,7 +41,8 @@ export type Cue = {
   | { move: MoveId }
   | { who: DriverId; says: string }
   | { who: DriverId; hums: number }
-  | { by: DriverId; sings: SongId }
+  /** A bit of it on the way, and the whole song once you're there. */
+  | { by: DriverId; sings: SongId; whole?: boolean }
   /** For phones that can. iPhones can't. */
   | { buzz: number | number[] }
 );
@@ -254,21 +256,24 @@ const newsFor = (run: Run): Cue[] => [
   ...(isChased(run) ? [{ then: 0.1, play: 'pursued' } satisfies Cue] : []),
 ];
 
-/** What they say on the way out, for the ones who say anything. */
-function farewellCues(result: JourneyResult): Cue[] {
-  const { id, farewell } = droppedBy(result) ?? {};
-  return id && farewell ? [{ then: 0.2, who: id, says: farewell }] : [];
+/** What they say on the way out, for the ones who say anything. If it's a song, it's the whole song, and it waits for anything they've got to say first. */
+function partingCues(run: Run, music: boolean): Cue[] {
+  // Something they've never told you before, in their own words. Otherwise it's whatever they say at the kerb.
+  const slip = slipIn(run);
+  const parting = partingFrom(run);
+  const told: Cue[] = slip ? [{ then: 0.1, who: slip.id, says: slip.says }] : [];
+  if (parting?.sings && music) return [...told, { then: 0.2, by: parting.id, sings: parting.sings, whole: true }];
+  return slip || !parting ? told : [{ then: 0.2, who: parting.id, says: parting.says }];
 }
 
-function resultCues(was: Run, run: Run): Cue[] {
+function resultCues(was: Run, run: Run, music: boolean): Cue[] {
   const result = run.results.at(-1);
   if (!result) return [];
   const cues: Cue[] = [{ at: STAMP, play: 'stamp' }, { at: STAMP, buzz: 40 }];
   for (let n = 0; n < result.stars; n++) cues.push({ at: STARS.first + STARS.gap * n, play: 'star', n });
   cues.push(...moneyCues(was, run, PAID));
-  // Something they've never told you before, in their own words. Otherwise it's whatever they say at the kerb.
   const slip = slipIn(run);
-  const said: Cue[] = slip ? [{ then: 0.1, who: slip.id, says: slip.says }] : farewellCues(result);
+  const said = partingCues(run, music);
   if (result.onTime) {
     if (slip) cues.push({ at: LEARNED, play: slip.talent ? 'heavens' : 'rip' });
     // What they'd been hiding all day.
@@ -379,7 +384,7 @@ export function cuesFor(before: State, after: State): Cue[] {
     case 'encounter':
       return run.encounter ? encounterCues(was, run, run.encounter) : [];
     case 'results':
-      return resultCues(was, run);
+      return resultCues(was, run, after.sound.music);
     default:
       return [];
   }
