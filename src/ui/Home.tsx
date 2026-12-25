@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CityMark, Icon, Picture } from '../art/icons.tsx';
+import { Icon, Picture } from '../art/icons.tsx';
 import { Logo } from '../art/Logo.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
@@ -16,6 +16,7 @@ import { FAMILIAR, JOURNEYS, OPENS_AT } from '../game/tuning.ts';
 import type { CityId, Driver, DriverId, Run } from '../game/types.ts';
 import { bounce } from '../sound/desk.ts';
 import { Boot } from './Boot.tsx';
+import { CityEmblem } from './CityEmblem.tsx';
 import { CityStage } from './CityStage.tsx';
 import { LevelCard } from './DayOver.tsx';
 import { Opens } from './Dossier.tsx';
@@ -100,10 +101,12 @@ function People({ save, run }: { save: Save; run: Run | null }) {
         {DRIVERS.map((d) => {
           if (!save.met.includes(d.id)) {
             return (
-              <button key={d.id} type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={`unmet-${whereabouts(d, save)}`}>
-                ?
-                {d.city && <CityMark id={d.city} />}
-              </button>
+              <span key={d.id} className="unmet">
+                <button type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={`unmet-${whereabouts(d, save)}`}>
+                  ?
+                </button>
+                {d.city && <CityEmblem id={d.city} size={18} says={CITIES[d.city].name} />}
+              </span>
             );
           }
           const { facts } = outAfter(d.id, trips(d.id));

@@ -1,7 +1,7 @@
 import { createServer } from 'vite';
 import { APPOINTMENTS } from '../src/content/appointments.ts';
 import { CHAT } from '../src/content/chat.ts';
-import { OPEN } from '../src/content/cities.ts';
+import { CITIES, OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { driver, DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
@@ -30,7 +30,7 @@ import { at, booking, called, fork, meet, newRun, riding, until } from '../test/
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier and everything they say about each other and to the player, the photo, who's travelling, everything a day can bring, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier, the emblems that say where they drive and everything they say about each other and to the player, the photo, who's travelling, everything a day can bring, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -68,13 +68,13 @@ function look(): string[] {
     if (element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0 && getComputedStyle(element).overflowX === 'hidden') say('cut short', element);
     if (element.matches('.ability') && element.scrollWidth > element.clientWidth) say('cut short', element);
     if (element.matches('.row-line, .gauge, .move, .choice, .ability') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
-    // A badge can't be any taller without covering something else.
-    const least = element.matches('.badge-trait') ? 26 : 43.5;
-    if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait')) && box.height < least) say('too small to press', element);
+    // A badge can't be any bigger without covering something else, and neither can an emblem.
+    const least = element.matches('.badge-trait') ? 26 : element.matches('.city-emblem') ? 24 : 43.5;
+    if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait, .city-emblem')) && box.height < least) say('too small to press', element);
   }
   // Whatever can be pressed has an edge, which could be on something inside it. Pictures and underlined words are neither here nor there.
   const shadow = (element: Element, part?: string) => getComputedStyle(element, part).boxShadow;
-  for (const button of document.querySelectorAll<HTMLElement>('.app button:not(.link, .opens, .me, .photo-top .me, .profile .photo, .stranger, .villain > button, .dossier-face, .switch)')) {
+  for (const button of document.querySelectorAll<HTMLElement>('.app button:not(.link, .opens, .me, .photo-top .me, .profile .photo, .stranger, .city-emblem, .villain > button, .dossier-face, .switch)')) {
     if (button.getClientRects().length === 0) continue;
     if ([button, ...button.querySelectorAll('span')].every((part) => shadow(part) === 'none') && shadow(button, '::before') === 'none') say('doesn’t look like a button', button);
   }
@@ -721,12 +721,109 @@ async function swipes(page: Page): Promise<void> {
   }
 }
 
+/** Whether one thing's on top of another. */
+const touching = (a: string, b: string) => `(() => {
+  const [one, other] = [${JSON.stringify(a)}, ${JSON.stringify(b)}].map((which) => document.querySelector(which)?.getBoundingClientRect());
+  return Boolean(one && other && one.right > other.left && one.left < other.right && one.bottom > other.top && one.top < other.bottom);
+})()`;
+
+/**
+ * An emblem says which city it is, wherever the name isn't next to it: in a dossier, on the card of somebody who only
+ * drives in one of them, and on a question mark at home. The name has to be on the phone and next to the emblem. A tap
+ * anywhere puts it away and does nothing else.
+ */
+async function emblems(page: Page): Promise<void> {
+  const NAME = '.city-name:popover-open';
+  const says = () => page.ask<string | null>(`document.querySelector('${NAME}')?.textContent ?? null`);
+  /** Taps this one and sees what it's called, then taps something else, which shouldn't notice. */
+  const named = async (emblem: string, city: CityId, elsewhere: string, noticed: string, where: string) => {
+    await page.tap(...(await middle(page, emblem)));
+    await sleep(60);
+    await settle(page);
+    if ((await says()) !== CITIES[city].name) return report(`it says ${await says()}`, `${where}, ${city}`);
+    const off = await page.ask<boolean>(`(() => {
+      const [name, phone] = ['${NAME}', '.phone'].map((which) => document.querySelector(which).getBoundingClientRect());
+      return name.left < phone.left || name.right > phone.right || name.top < phone.top || name.bottom > phone.bottom;
+    })()`);
+    if (off) report('the name’s off the phone', `${where}, ${city}`);
+    if (await page.ask<boolean>(touching(NAME, `${emblem} svg`))) report('the name’s on top of its emblem', `${where}, ${city}`);
+    const was = await page.ask<string>(noticed);
+    await page.tap(...(await middle(page, elsewhere)));
+    await sleep(60);
+    if ((await says()) !== null) report('the name won’t go away', `${where}, ${city}`);
+    if ((await page.ask<string>(noticed)) !== was) report('putting a name away presses what’s behind it', `${where}, ${city}`);
+  };
+
+  const met = DRIVERS.map((d) => d.id);
+  const locals = DRIVERS.flatMap((d) => (d.city ? [{ id: d.id, city: d.city }] : []));
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    const phone = `${width}×${height}, emblems`;
+    await start(page, { ...newSave(), days: 9, met, allOpen: true });
+    // Everybody who drives in all of them has the same tag, so one of them will do.
+    for (const { id, cities } of [{ id: met.find((each) => !driver(each).city) as DriverId, cities: OPEN }, ...locals.map((d) => ({ id: d.id, cities: [d.city] }))]) {
+      await page.ask(`document.querySelectorAll('.met .opens')[${met.indexOf(id)}].click()`);
+      await settle(page);
+      const where = `${phone}, ${id}’s dossier`;
+      if ((await page.ask<number>(`document.querySelectorAll('.dossier-cities .city-emblem').length`)) !== cities.length) report('not the cities they drive in', where);
+      for (const [i, city] of cities.entries()) await named(`.dossier-cities .city-emblem:nth-of-type(${i + 1})`, city, '.dossier-face', `document.querySelector('.dossier .speech').textContent`, where);
+      await page.ask(`document.querySelector('.dossier-shut').click()`);
+      for (let waited = 0; waited < 50 && (await page.ask<boolean>(`document.querySelector('.dossier') !== null`)); waited++) await sleep(20);
+    }
+    for (const { id, city } of locals) {
+      const run = booking({ city, firstDay: false });
+      const [offer] = run.market.slots;
+      if (!offer) throw new Error('Nobody about');
+      run.market.wave = 99;
+      run.market.slots = run.market.slots.map((_, i) => (i === 1 ? { ...offer, key: 99, driver: id, left: 600, stay: 600 } : null));
+      await open(page, run);
+      await settle(page);
+      await named('.row .city-emblem', city, '.row-price', `String(document.querySelector('.row.picked') !== null)`, `${phone}, ${id}’s card`);
+    }
+    // Nobody's met any of them, so there are two for each city.
+    await start(page, { ...newSave(), days: 9, allOpen: true });
+    for (const [i, { city }] of locals.entries()) {
+      await page.ask(`document.querySelectorAll('.unmet:has(.city-emblem)')[${i}].id = 'this'; document.getElementById('this').scrollIntoView({ block: 'center' })`);
+      await sleep(40);
+      await named('#this .city-emblem', city, '#this .stranger', `String(document.querySelector('.about:popover-open') !== null)`, `${phone}, home`);
+      await page.ask(`document.getElementById('this').removeAttribute('id')`);
+    }
+  }
+
+  // The clock waits for somebody who's tapped one, and not for a mouse that's only on its way past.
+  await page.size(390, 844);
+  const run = booking({ city: 'eldritch', firstDay: false });
+  const [offer] = run.market.slots;
+  if (!offer) throw new Error('Nobody about');
+  run.market.slots = [{ ...offer, driver: 'evelyn', left: 60, stay: 60 }, null, null];
+  await open(page, run);
+  await sleep(300);
+  const at = await middle(page, '.row .city-emblem');
+  const ticks = async () => {
+    const clock = `document.querySelector('.coming > span').style.scale`;
+    const was = await page.ask<string>(clock);
+    await sleep(700);
+    return (await page.ask<string>(clock)) !== was;
+  };
+  if (!(await ticks())) report('the clock isn’t going', 'emblems, before any of them');
+  await page.tap(...at);
+  await sleep(100);
+  if (await ticks()) report('the clock goes on behind a name', 'emblems');
+  await page.tap(...at);
+  await sleep(100);
+  if ((await says()) !== null) report('a second tap doesn’t put the name away', 'emblems');
+  if (!(await ticks())) report('the clock never starts again', 'emblems');
+  await page.point(...at);
+  await sleep(100);
+  if ((await says()) !== CITIES.eldritch.name) report('pointing at one doesn’t say what it is', 'emblems');
+  if (!(await ticks())) report('the clock stops for a mouse that’s going past', 'emblems');
+  await page.point(5, 5);
+  await sleep(100);
+  if ((await says()) !== null) report('the name stays after the mouse has gone', 'emblems');
+}
+
 /** The inspector, everywhere he is that isn't his encounter, and that as well for somebody he's met. */
 async function inspector(page: Page): Promise<void> {
-  const touching = (a: string, b: string) => `(() => {
-    const [one, other] = [${JSON.stringify(a)}, ${JSON.stringify(b)}].map((which) => document.querySelector(which)?.getBoundingClientRect());
-    return Boolean(one && other && one.right > other.left && one.left < other.right && one.bottom > other.top && one.top < other.bottom);
-  })()`;
   const known = Object.fromEntries(OPEN.map((city) => [city, 1]));
   for (const [width, height] of PHONES) {
     await page.size(width, height);
@@ -1216,7 +1313,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, emblems, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

@@ -1,8 +1,8 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
-import { CityMark, Icon } from '../art/icons.tsx';
+import { Icon } from '../art/icons.tsx';
 import type { Mood } from '../art/kit.tsx';
 import { Portrait } from '../art/portraits.tsx';
-import { CITIES } from '../content/cities.ts';
+import { CITIES, OPEN } from '../content/cities.ts';
 import { DOSSIERS, type Fact } from '../content/dossiers.ts';
 import { driver } from '../content/drivers.ts';
 import { PAPER } from '../content/paper.ts';
@@ -13,6 +13,7 @@ import { type History, historyWith, type Trip } from '../game/progress.ts';
 import { FAMILIAR, REVIEW } from '../game/tuning.ts';
 import type { Driver, DriverId } from '../game/types.ts';
 import { say } from '../sound/desk.ts';
+import { CityEmblem } from './CityEmblem.tsx';
 import { Speech, Stars, TraitLine } from './parts.tsx';
 import { game, useStore } from './store.ts';
 
@@ -186,6 +187,11 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
               <Icon name="cross" size={20} />
             </span>
           </button>
+          <div className="dossier-cities" role="group" aria-label={`Where ${d.short} drives`}>
+            {(d.city ? [d.city] : OPEN).map((id) => (
+              <CityEmblem key={id} id={id} size={22} says={CITIES[id].name} />
+            ))}
+          </div>
           <button type="button" className="dossier-face" aria-label={`Poke ${d.short}`} onClick={poke}>
             <Portrait key={pokes} id={id} mood={pokes === 0 ? moodOf(history) : pokes % PATIENCE === 0 ? 'bad' : 'good'} forms={forms} />
           </button>
@@ -196,11 +202,6 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
           <p>
             <Stars n={d.stars} size={15} /> {file?.role}
           </p>
-          {d.city && (
-            <p className="dossier-only">
-              <CityMark id={d.city} /> Only in {CITIES[d.city].name}
-            </p>
-          )}
           <p className="dossier-trips">
             <strong>{trips}</strong> {trips === 1 ? 'journey' : 'journeys'}
           </p>

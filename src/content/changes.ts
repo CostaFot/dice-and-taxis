@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.27.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Dossiers show where somebody drives with the cities’ emblems. They used to say it in words, and only for eight of them.', ticket: 'COS-635', issue: 38 },
+      { says: 'Tap an emblem and it says which city it is. With a mouse, you only have to point.', ticket: 'COS-635', issue: 38 },
+      { says: 'Drivers who only work in one city have its emblem by their name, in colour. It used to be a very small stamp.', ticket: 'COS-635', issue: 38 },
+    ],
+  },
+  {
     version: '0.26.0',
     date: '2026-12-25',
     changes: [

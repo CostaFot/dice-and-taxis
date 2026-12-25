@@ -320,10 +320,6 @@
   line-height: 1.15;
 }
 
-.dossier-only svg {
-  margin: 0 2px -1.5px 0;
-}
-
 .dossier-trips {
   grid-area: 1 / 2 / span 2 / auto;
   text-align: center;
