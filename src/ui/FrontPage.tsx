@@ -98,13 +98,7 @@ export function FrontPage({ run, you, number, rivals = null }: FrontPageProps) {
         </p>
         <strong>{scoreRun(run).total} points</strong>
       </div>
-      {comments ? (
-        comments.also && (
-          <p className="paper-also">
-            <em>Also today</em> {comments.also}
-          </p>
-        )
-      ) : (
+      {!comments && (
         <>
           <ul className="paper-stories">
             {stories.map(({ section, news }) => (

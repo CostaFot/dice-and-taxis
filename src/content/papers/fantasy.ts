@@ -9,8 +9,18 @@ export const FANTASY: Press = {
   covers: {
     'Troll brings out whiteboard': [
       'A passenger got the bridge troll’s riddle wrong, and the troll explained why on a whiteboard.',
-      'If you are wrong next to a whiteboard for long enough, it is called a school.',
+      'If you are wrong beside a whiteboard for long enough, that is a school.',
       'In 1304 a wrong answer got you eaten. People studied harder.',
+    ],
+    'Horse never told about handbrake': [
+      'A cart had broken down because its handbrake was on, and nobody had told the horse that it had one.',
+      'Horses have one too, but it’s inside, and only the horse can reach it.',
+      'We wrote to the horse about it in 1402. It has not been opening its post.',
+    ],
+    'Certificate for not moving sword': [
+      'A passenger could not pull the sword out of the stone, and was given a small certificate.',
+      'If you collect ten of those certificates, the sword has to come to you.',
+      'In 1388 nobody got a certificate. They got the stone, to carry home.',
     ],
   },
 };

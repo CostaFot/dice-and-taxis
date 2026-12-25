@@ -453,12 +453,13 @@ function Overheard() {
   );
 }
 
-/** The front page with the city's two papers commenting, for everything they've got something to say about. `?only=comments&stage=normal,future&size=375x553`. */
+/** The front page with the city's two papers commenting, for everything they've got something to say about. `?only=comments&stage=normal,future&size=375x553`, and `&about=duck,mayor` is only some of it. */
 function Commented({ presses }: { presses: readonly (readonly [CityId, Press])[] }) {
+  const about = (query.get('about') ?? '').toLowerCase().split(',');
   return (
     <div className="row">
       {presses.filter(([city]) => stages.includes(city)).flatMap(([city, press]) =>
-        Object.keys(press.covers).map((news, i) => <Page key={news} name={news} run={dayWith(news, city, press)} number={i + 1} rivals={{ Comments, press }} />),
+        Object.keys(press.covers).filter((news) => about.some((part) => news.toLowerCase().includes(part))).map((news, i) => <Page key={news} name={news} run={dayWith(news, city, press)} number={i + 1} rivals={{ Comments, press }} />),
       )}
     </div>
   );

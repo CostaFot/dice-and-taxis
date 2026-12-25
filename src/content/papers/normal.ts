@@ -10,7 +10,17 @@ export const NORMAL: Press = {
     'Engine noise was a duck': [
       'The noise in a taxi’s engine turned out to be a duck, and the taxi went much faster without it.',
       'How many more taxis are hiding ducks? We demand a search of every engine!',
-      'One knows the feeling. Every dinner party goes faster once a certain guest has left.',
+      'Dinner parties also improve once a certain guest has left.',
+    ],
+    'Robbers go back for pens': [
+      'Bank robbers came out with the money, went back in for the pens, and waved to a taxi.',
+      'The bank chains up its pens and not its money. Heads must roll!',
+      'They waved as they left. One’s nephew takes far more, and never waves.',
+    ],
+    'Gang only has one horse’s head': [
+      'A gang left a horse’s head in a taxi as a threat, and then asked for it back, because they only had one.',
+      'One head between a whole gang? This is what cuts have done to crime!',
+      'One never asks for a gift back. One waits to be invited, and takes it.',
     ],
   },
 };

@@ -48,8 +48,6 @@ export interface Comments {
   happened: string;
   /** What each of the city's two papers makes of it, in the order they come in. */
   says: readonly [string, string];
-  /** One other thing that really happened, if anything did. */
-  also: string | null;
 }
 
 export interface FrontPage {
@@ -254,19 +252,9 @@ export function frontPage(run: Run, press: Press | null = null): FrontPage {
   const mixed = [missed1, other1, city1, other2, ...moreMissed, other3, ...moreCity, ...moreOthers, ...quiet];
   const stories = [...new Map(mixed.flatMap((story) => (story ? [[story.news, { section: story.section, news: story.news }] as const] : []))).values()].slice(0, ROOM);
 
-  let comments: Comments | null = null;
-  if (covered?.cover) {
-    const [happened, ...says] = covered.cover;
-    // Something that really happened, so none of the fillers. From another journey if there was one, and not about a
-    // driver's whole day, or it's likely to be the same thing again.
-    const real = rest.filter(({ kind }) => kind !== 'trouble');
-    const also = real.find(({ journey }) => journey !== lead.journey) ?? real[0] ?? city[0];
-    comments = { happened, says, also: also?.news ?? null };
-  }
-
   return {
     lead: { section: lead.section, news: lead.news, photo: photoOf(run, lead), ...quoteFor(dice, lead) },
-    comments,
+    comments: covered?.cover ? { happened: covered.cover[0], says: [covered.cover[1], covered.cover[2]] } : null,
     stories,
     ad: pick(dice, ADS),
   };

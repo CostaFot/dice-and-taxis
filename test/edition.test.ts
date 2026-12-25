@@ -6,7 +6,6 @@ import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { INSPECTOR } from '../src/content/inspector.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
-import { FILLERS } from '../src/content/paper.ts';
 import { MOVES } from '../src/content/powers.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { perform } from '../src/game/engine.ts';
@@ -92,7 +91,7 @@ describe('what the two papers have to say', () => {
   it('is two short lines each, finished and properly punctuated', () => {
     for (const { paper, news, words } of comments) {
       const name = `${paper}, ${news}: ${words}`;
-      expect(words.length, name).toBeLessThanOrEqual(90);
+      expect(words.length, name).toBeLessThanOrEqual(73);
       expect(words.split(/[.!?…]+(?:\s|$)/).filter(Boolean).length, name).toBeLessThanOrEqual(2);
       // They're in quotes already, and nobody can say what anything cost, because it goes by the driver.
       expect(words, name).not.toMatch(/["'“”\n]| {2}|^\s|\s$|[–—]|ƒ\d|\bflorins?\b/i);
@@ -151,33 +150,6 @@ describe('a front page with their comments on it', () => {
       expect(page.lead.news).toBe(last);
       expect(page.comments).toMatchObject({ happened: 'It happened.', says: ['It’s a scandal.', 'One saw it.'] });
     }
-  });
-
-  it('has one other thing at the bottom that really happened, on another journey if there was one', () => {
-    const made = new Set(FILLERS.map(({ news }) => news));
-    for (const { city } of presses) {
-      for (let seed = 0; seed < 100; seed++) {
-        const run = played(seed, seed, city);
-        const { lead, comments } = frontPage(run, about(...happened(run)));
-        const also = comments?.also as string;
-        expect(also, `${city} ${seed}`).toBeTruthy();
-        expect(also).not.toBe(lead.news);
-        expect(made).not.toContain(also);
-        const where = run.results.findIndex((result) => happened({ ...run, results: [result] }).includes(lead.news));
-        const elsewhere = happened({ ...run, results: run.results.filter((_, i) => i !== where) });
-        // Coming home rich is about the whole day.
-        if (run.results.length > 1 && !/money|richer|wallet/i.test(also)) expect(elsewhere, `${city} ${seed}: ${lead.news}`).toContain(also);
-      }
-    }
-  });
-
-  it('leaves the bottom of the page alone if nothing else happened', () => {
-    const run = played(3);
-    const [first] = run.results;
-    if (!first) throw new Error('No journey');
-    const quiet: Run = { ...run, money: 0, results: [{ ...first, highlights: [], conditions: [] }] };
-    const [only] = happened(quiet) as [string];
-    expect(frontPage(quiet, about(only)).comments).toMatchObject({ also: null });
   });
 
   it('puts the driver’s name in, if the headline’s got one', () => {

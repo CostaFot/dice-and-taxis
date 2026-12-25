@@ -236,21 +236,8 @@
   padding: 6px var(--gutter) 8px;
 }
 
-/* Nothing else happened, so there's nothing under it. */
-.paper-comments .paper-result:last-child {
-  margin-bottom: calc(var(--tooth) + 8px);
-}
-
-.paper-also {
-  padding: 8px var(--gutter) calc(var(--tooth) + 8px);
-  font: 700 18px/1 var(--display);
-  text-wrap: balance;
-}
-
-.paper-also em {
-  margin-right: 3px;
-  color: var(--bad);
-  font: 700 13.5px/1 var(--text);
+.paper-comments .paper-result {
+  margin-bottom: calc(var(--tooth) + 7px);
 }
 
 /* There's room for six stories on the tallest phones. On a short one the advert goes before the photo does. */
@@ -299,10 +286,6 @@
   .paper-comments .paper-result {
     padding-block: 5px;
     font-size: 18px;
-  }
-  .paper-also {
-    padding-top: 7px;
-    font-size: 17px;
   }
 }
 
