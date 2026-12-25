@@ -5,7 +5,9 @@ import { INSPECTOR } from '../src/content/inspector.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
 import { NOBODY, standingAt } from '../src/game/companies.ts';
 import { bank, chaseFor, levelFor, loadoutFor, markedIn, newSave, onBasics, OPENINGS, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
+import { pick } from '../src/game/rng.ts';
 import { startRun } from '../src/game/run.ts';
+import { chooseCompany, promisedIn } from '../src/game/track.ts';
 import { CHASE, JOURNEYS, LOYALTY } from '../src/game/tuning.ts';
 import type { CompanyId, Run } from '../src/game/types.ts';
 import { play, STYLES, type Style, type Trace } from './bot.ts';
@@ -106,11 +108,13 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   for (let day = 1; day <= 20; day++) {
     const { known, met, heard } = save;
     // They only ever go to the one city, so he always comes to that.
-    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1, basics: basics(save), ...chaseFor(save, markedIn(save) ?? CITY) });
+    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1, basics: basics(save), ...chaseFor(save, markedIn(save) ?? CITY), promised: promisedIn(save, CITY) });
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
     const before = save.loyalty;
     save = bank(save, run);
+    // They don't mind which.
+    if (save.wanted[0]) save = chooseCompany(save, pick({ rng: career * 1000 + day }, save.wanted));
     finished.push(run.ending === 'complete' ? 1 : 0);
     loyalty.push(COMPANY_IDS.map((id) => save.loyalty[id]));
     slips += COMPANY_IDS.filter((id) => standingAt(save.loyalty[id]) < standingAt(before[id])).length;

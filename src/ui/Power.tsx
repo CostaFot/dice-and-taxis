@@ -6,13 +6,13 @@ import { FORMS, OWING, POWERS } from '../content/powers.ts';
 import { afterwards, formsOf, gaugeOf, movesNow, type Offered, owingSays, stateOf } from '../game/powers.ts';
 import type { Range } from '../game/stakes.ts';
 import type { Debt, Driver, Form, FormId, Meter, Owing, Ride, Run } from '../game/types.ts';
-import { Card } from './Card.tsx';
+import { About, Card } from './Card.tsx';
 import { useReading } from './cards.ts';
 import { Opens } from './Dossier.tsx';
-import { formSays, meterSays, owedSays, owedTable } from './explain.ts';
+import { formSays, meterMoves, meterStarts, owedSays, owedTable } from './explain.ts';
 import { money, signed } from './format.ts';
 import { useSideways } from './hooks.ts';
-import { Change } from './parts.tsx';
+import { Change, Result } from './parts.tsx';
 import { game, useStore } from './store.ts';
 
 /**
@@ -152,9 +152,14 @@ function Owed({ owing, driver, count }: { owing: Owing; driver: Driver; count: n
           ))}
         </tbody>
       </table>
-      {owedSays(owing, driver).map((text) => (
-        <p key={text}>{text}</p>
-      ))}
+      <ul className="exactly">
+        {owedSays(owing).map((text) => (
+          <li key={text}>
+            <i />
+            {text}
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
@@ -173,13 +178,17 @@ interface MeterRulesProps {
   named?: boolean;
 }
 
-/** All there is to know about a meter: what they turn into and when, and what moves it. It's the same wherever it's asked. */
+/**
+ * All there is to know about a meter: what they turn into and when, then what moves it, a line for each. It's the same
+ * wherever it's asked. How a roll went is the same label as on the dice, so that's one thing to learn and not two.
+ */
 export function MeterRules({ run, driver, meter, gauge, state, offered, named }: MeterRulesProps) {
   const owing = meter.owed ? OWING[driver.id] : undefined;
+  const moves = meterMoves(run, driver, meter, offered);
+  const [rolls, others] = [moves.filter(({ band }) => band !== undefined), moves.filter(({ band }) => band === undefined)];
   return (
     <section className="meter-rules">
       {named && <h4>{meter.name}</h4>}
-      {meter.about && <p>{meter.about}</p>}
       {owing ? (
         <Owed owing={owing} driver={driver} count={gauge ?? 0} />
       ) : (
@@ -194,14 +203,29 @@ export function MeterRules({ run, driver, meter, gauge, state, offered, named }:
           ))}
         </ol>
       )}
-      {meterSays(run, driver, meter, offered).map((text) => (
-        <p key={text} className="small">
-          {text}
-        </p>
-      ))}
+      <h4>What moves it</h4>
+      <div className="moves-it">
+        {[rolls, others].map(
+          (some, i) =>
+            some.length > 0 && (
+              <ul key={i}>
+                {some.map(({ band, what, by }) => (
+                  <li key={`${band} ${what}`}>
+                    {band !== undefined && <Result of={band} />}
+                    {what && <span>{what}</span>}
+                    <b>{by}</b>
+                  </li>
+                ))}
+              </ul>
+            ),
+        )}
+      </div>
     </section>
   );
 }
+
+/** Where it starts, and anything else about it, for the end of whichever card it's on. */
+export const startsAt = (meter: Meter): string => [meterStarts(meter), meter.about].filter(Boolean).join(' ');
 
 /** Seconds on the screen before a card opens by itself, so they've seen what it's about. */
 const NOTICE = 0.7;
@@ -231,20 +255,25 @@ function GaugeCard({ run, ride, meter, first, children }: GaugeCardProps) {
 
   const after = afterwards(run, ride);
   const gauge = gaugeOf(run, after) ?? 0;
+  const state = stateOf(run, after);
   return (
     <Card
       ref={ref}
       id={CARD}
       name={meter.name}
-      aside={`${gauge} of ${meter.most}`}
+      small={startsAt(meter)}
       // Not until it's closed. If the phone rings before that, they haven't read it.
       onBeforeToggle={({ newState }) => newState === 'closed' && game.explain(meter.id)}
     >
-      <div className="meter">
+      <div className="meter gauge-now">
+        <b>
+          {gauge} of {meter.most}
+        </b>
+        {state && <strong>{state.name}</strong>}
         <Pegs meter={meter} gauge={gauge} />
       </div>
       {children && <div className="choices">{children}</div>}
-      <MeterRules run={run} driver={driver(ride.driver)} meter={meter} gauge={gauge} state={stateOf(run, after)?.id} offered={children !== undefined} />
+      <MeterRules run={run} driver={driver(ride.driver)} meter={meter} gauge={gauge} state={state?.id} offered={children !== undefined} />
     </Card>
   );
 }
@@ -384,8 +413,8 @@ export const DebtBadges = ({ run }: { run: Run }) =>
           <b>{money(debt.amount)}</b>
         </span>
       </button>
-      <div id={`owed-${debt.to}`} className="about" popover="auto">
+      <About id={`owed-${debt.to}`}>
         <DebtCard run={run} debt={debt} />
-      </div>
+      </About>
     </li>
   ));

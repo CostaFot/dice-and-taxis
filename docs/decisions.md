@@ -259,8 +259,15 @@ than it's tall. Once the game's on somebody's home screen it stays upright by it
 during the day: a badge, a gauge, a debt, the inspector and whatever's going on in the city. A tap outside one
 closes it and does nothing else. It used to press whatever was behind it too, which could be “Offer”.
 
+**A stopwatch with a red line through it is the clock not going** (issue 45). It's in the top right corner of every card
+there is during the day, by the time whenever that isn't moving, at a red light as well, and next to “Which way?”. The
+same sentence used to be at the bottom of every card. The words are next to it until somebody's closed a card, made
+their first choice or picked a way, and then they're gone for good.
+
 **A badge says exactly what it does.** The blurb comes first and it's still the joke. Under it is whatever the
-blurb was too short to say, worked out from the numbers the rules use: how much, how often and about what. When
+blurb was too short to say, worked out from the numbers the rules use: how much, how often and about what. How fast
+somebody drives is a percentage, “Drives 15% faster”, because “a seventh faster” had to be read twice (issue 45). It's
+the time that it goes by, so 25% faster is a 20 minute ride in 15. Only chances never get a number. When
 the blurb's said it all, there's nothing under it. In the list of drivers a tap on a badge opens its card and
 anywhere else picks the driver. “Hidden” has a card as well, and all it says is how to find out.
 
@@ -325,12 +332,35 @@ them was you.
   the only thing on the screen that isn't us or you.
 - **The choices are yours,** so your face is next to “What do you do?” right above them. They stay one above the other:
   side by side, the second one ran off a phone unless both said a lot less.
-- **8 is a place on the dice track,** with a line and the number, every time. Only the first encounter anybody gets
-  says it in words, while the dice are in the air.
-- **The clock's stopped, and that's said under the clock,** also only the first time. The two bars in front of the time
-  say it after that.
+- **8 is a place on the dice track,** with a line and “8+” on the end of it, every time. The number was in the bar, next
+  to “Fine”, and it looked like part of the word (issue 44). It's what the line's called, so it's under the line. Only
+  the first encounter anybody gets says it in words, while the dice are in the air.
+- **Under that is the sum:** “Rolled 5”, what's been added and taken off, and what it comes to. It was “9 dice”, and
+  there were only ever two.
+- **The clock's stopped, and that's said under the clock,** also only the first time. The watch in front of the time
+  says it after that.
+- **Something that comes to nothing isn't mentioned.** You can't lose ƒ10 when you've got ƒ0, so nobody's told “±ƒ0 A
+  street light”. The receipt only says what an appointment came to if it came to something.
 - **A swipe makes the dice swing,** both of them, the way the finger went. It's for show, like a tap, and neither does
   anything while they're rolling.
+
+## Disaster, Rough, Fine, Brilliant
+
+Issues 44, 45 and 46. Somebody who played it asked what “Rough” meant. It was orange on the dice, red in the heading
+right underneath, a sentence in the results and “a roll that goes badly” on a card.
+
+- **There are four names, in four colours, and they're the same everywhere:** on the dice, in the heading, in “What
+  happened” and on the cards that say what moves a gauge. They don't change with the time of day, because by then
+  somebody's learned them. There are no pictures to go with them, which would have been four more things to learn.
+- **A label says what the dice came to and nothing else.** It's kept with everything that happens, so nobody works it
+  out from what it cost. About three in a hundred look odd because of that: Kev's nan can turn a disaster into
+  something good, and it still says Disaster, because that's what was rolled. On the encounter itself the heading's the
+  name of whatever stepped in.
+- **“No roll” is grey,** and it's about one in four: something certain, somebody cancelling, or a bonus at the end.
+- **They're all as wide as “Brilliant”,** so the names after them start in the same place, whoever's face is there.
+
+If people still ask what “Rough” is, plainer names are the next thing to try: Disaster, Bad, Good and Brilliant.
+Costa's brother said yes to “No roll” and to keeping the faces. Claude picked “8+” and what the watch looks like.
 
 ## Choosing a driver, with the clock running
 
@@ -371,7 +401,9 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
 - **While you're choosing, how early or late you'd be hangs under the clock** (issue 43). The countdown isn't on that
   screen, and “6–9 min lost” means nothing without it. Same words and colours as the countdown, and it's there again if
   somebody offers to put right what's just gone wrong.
-- **The end of a journey starts with what happened,** in the order it did, with numbers. What you made or lost on it is
+- **The end of a journey starts with what happened,** in the order it did: how it went, what it was, and the time and
+  money (issue 46). What was said about it was on the screen when it happened, so it isn't there again. The faces are
+  only there when more than one driver took you. What you made or lost on it is
   next to your money, so that the receipt's only there for anybody who wants to check. The button says what's next, or
   why nothing is.
 - **None of this changes the day.** The money, the dice, the times and what can happen are the same.
@@ -454,7 +486,8 @@ another, with Vampire Survivors as the example again.
   there's one to pick, because that belongs with the level that's just gone up. After a perk you never go back
   to the points.
 - **It goes from small to big:** everybody you rode with for the first time, every dossier you finished, the taxi
-  companies on the one day they're there, the 12 drivers on one card, and then a city, with the biggest burst. Each
+  companies on the one day they're there or whoever's picked you every fourth day, the 12 drivers on one card, and then
+  a city, with the biggest burst. Each
   pop's a note higher than the one before it.
 - **They're cards that lie face down.** Tap one and it turns over. After a second and a half they start doing it
   by themselves, two a second. The button opens the rest, and then it's “Another day”, so nobody in a hurry has
@@ -492,6 +525,11 @@ that one is further down. You pick one before the day starts.
 - **You can see it being slow.** The taxi takes as long over each street as the clock says it does, on its way to you
   as well, so it crawls through the roadworks and makes the time up afterwards. Things still happen in the streets they
   would have. It's when you get to them that's different, by a second or so, and when you arrive isn't.
+- **There are always 2.5 seconds after something's over** before the next thing, or before you're there (issue 50, 25 December
+  2026). One ride in six used to end in under half a second, because saved minutes come off the road that's left, and
+  nobody saw what the driver had turned into. If they're turning into something it's 3.8 seconds, which is until its
+  name has gone. The day's clock slows down for it, so you arrive on the same minute with the same time saved. It adds
+  about four seconds to a day (`LULL`).
 - **It's usually in your way,** and best of all where there's a choice about it. The city's big, and news
   about a road you were never going down isn't news. So it gets three goes at finding a place, and the
   best one's kept. Over 400 days there was something in the road on 31% of journeys. It was in the way
@@ -846,6 +884,10 @@ thirteen who were there first. Booking, the road and the money work the way they
   gauge, now and later. One you can't use says why. If all it does is move the gauge, and the gauge can't go any
   further, you can't use it, so nobody pays for a sandwich that does nothing. A bun does more than that, so Dollop
   can always have one.
+- **A gauge's card is always in the same order** (issue 45): where it is now, what each step does, and what moves it, with
+  a line for each. What moves it is the four results and a number, from the best to the worst, and next to those whatever
+  you can ask for. Each number is everything that happens at a stop like that. Ruts gets angrier at every stop and more
+  so at a bad one, and it says “Rough +2” and not “+1, and 1 more”.
 - **Some gauges are how you left them** when you get in again later the same day. Barry Burst stays fed,
   Gearshift stays worn out, Dollop stays hungry and Jiyoon keeps her streak. The next day it's forgotten.
 - **What you owe follows you.** A wish from Clementine takes 1 off every roll, whoever's driving, until it's
@@ -1091,6 +1133,51 @@ few days either way don't mean anything.
 - **Picking the right driver beats sticking to one company** once they've all been introduced, by 3 to 12 days in a hundred.
 - **All three like you in the end.** After 12 days you've got 70 to 90 points with each, and after 20 it's a hundred. A
   company thinks less of you about once in 20 days. Costa's brother has been told, and asked if he minds.
+
+## Four days that go round
+
+The other half of [issue 3](https://github.com/CostaFot/dice-and-taxis/issues/3). His brief has a track of four days: the
+third has a special event, and at the end of the fourth a company recognises you. The rest is Claude's, 25 December 2026.
+The rules are `track.ts` and the numbers are `TRACK`.
+
+- **A day is a game.** His brief says the track resets when the run ends, and a run here is one day. So it's any four days
+  you play, one after another, and then it starts again. He was asked, and that's how he meant it. A bad day counts as much
+  as a good one, and a week off changes nothing.
+- **It starts when the companies introduce themselves.** That's day 4 for somebody new, so the first big event is on day 6
+  and the first favourite's picked at the end of day 7.
+- **On the third day something big is on, and it's on the way to your first appointment.** The appointment's chosen so that
+  it is. After that the day goes on like any other. It takes the place of whatever would have been drawn for that journey.
+- **Something big is an event or something strange** that isn't common. Weather and strikes are everywhere, so they aren't
+  on the way to anything. The two things that hardly ever happen can't be promised, or they'd happen all the time.
+- **Each city has its own,** and “Which city?” says what it is where the line about the city usually goes. It goes
+  through all of them before one comes back, and starts with any that have never happened to you.
+- **After the fourth day, the company that likes you most makes you its favourite,** and what its drivers do for you is
+  doubled: ƒ10 off, about two minutes, or 2 more on the first roll. It's for four days, whatever the points do in the
+  meantime. The other two carry on as they were.
+- **If it's a tie, you choose,** on “New today”. You can't start another day until you have, and if you leave, the home
+  screen asks again. Once all three are at a hundred it's a tie every time, so in the end it's always your choice.
+- **If you're a stranger to all of them, it's ƒ20** to start the next day with, once. The fourth day's never nothing. The
+  card doesn't mention it, because hardly anybody will ever see it, and “New today” says what it's for when they do.
+- **It's one strip above the companies on the home screen:** four stops on a road, with what's coming up next to them. The
+  day's own number and its five stamps are at the top, so the strip only says “Day 1 of 4” when nothing's going on.
+- **A favourite has a heart.** Stars are what drivers give you. “Favoured” is his name for the top step and it isn't the
+  same thing, so the card says “Favourite” in its place, and the points stay where they were.
+
+How it came out, from 100 simulated players over 32 days each, on version 0.33.0. They get days finished out of a hundred:
+
+| Days | 1–4 | 5–12 | 13–24 | 25–32 |
+| --- | --- | --- | --- | --- |
+| The companies, and no four days | 44 | 68 | 85 | 92 |
+| With the big event | 44 | 71 | 86 | 92 |
+| With the favourite | 44 | 71 | 88 | 93 |
+| With both | 44 | 72 | 87 | 93 |
+
+- **It's worth 2 to 4 finished days in a hundred,** until about day 24. A couple of days either way don't mean anything
+  with this many players.
+- **The day with the big event is no harder than the others.** They finish it as often, with about as much money.
+- **It's a tie about three times in five,** and nearly always between all three, because everybody likes you in the end.
+  So choosing is what usually happens, and not the exception.
+- **Nobody ever got the ƒ20.** By the seventh day somebody always knows you. It's there for a run of very bad days.
 
 ## The inspector
 

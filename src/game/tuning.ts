@@ -10,6 +10,13 @@ import type { CityId, Rarity, Stars } from './types.ts';
 /** Game minutes per real second. */
 export const CLOCK = { booking: 0.2, driving: 1.25 };
 
+/**
+ * Seconds before the next thing can happen once something's over, so that there's time to see what came of it. If
+ * there isn't the road for them the day's clock slows down, so they get there no later than they would have. When the
+ * driver's `turning` into something, it's until the name of it has gone again.
+ */
+export const LULL = { least: 2.5, turning: 3.8 };
+
 /** Seconds per step of the game loop. */
 export const STEP = 0.1;
 
@@ -224,6 +231,16 @@ export const LOYALTY = {
   step: 20,
   /** Days before any of it does anything. The points count from the first one. */
   quiet: 3,
+} as const;
+
+/** The four days that go round and round. */
+export const TRACK = {
+  /** How many there are. A company picks its favourite at the end of the last one. */
+  days: 4,
+  /** Which of them has something big going on. */
+  event: 3,
+  /** What they get to start the next day with if no company knows them yet. */
+  welcome: 20,
 } as const;
 
 export const SCORE = {

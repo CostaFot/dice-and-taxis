@@ -1,4 +1,4 @@
-import { Icon, Picture } from '../art/icons.tsx';
+import { Icon, Picture, StoppedClock } from '../art/icons.tsx';
 import { appointment } from '../content/appointments.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
@@ -7,7 +7,7 @@ import { nodeAt } from '../game/city.ts';
 import { wayOf } from '../game/run.ts';
 import { PICKUP, timeLeft } from '../game/time.ts';
 import type { Journey, Run } from '../game/types.ts';
-import { Card } from './Card.tsx';
+import { Card, useToldOfClock } from './Card.tsx';
 import { money, time } from './format.ts';
 import { Warning } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
@@ -17,6 +17,7 @@ import { game } from './store.ts';
 
 /** How to get going: one button, or one for each way when it's a real choice. Whatever you press, you're off. */
 function SetOff({ journey: { ways, event } }: { journey: Journey }) {
+  const told = useToldOfClock();
   const roads = event && CONDITIONS[event].ways;
   if (!roads) {
     return (
@@ -26,14 +27,18 @@ function SetOff({ journey: { ways, event } }: { journey: Journey }) {
       </button>
     );
   }
+  const pick = (way: number) => {
+    game.explain('clock');
+    game.act({ type: 'start', way });
+  };
   return (
     <>
       <p className="which-way">
-        <strong>Which way?</strong> The clock starts when you pick one.
+        <StoppedClock size={19} /> <strong>Which way?</strong> {!told && 'The clock starts when you pick one.'}
       </p>
       <div className="choices">
         {[roads.through, roads.round].map(({ label, text }, i) => (
-          <Choice key={label} label={label} aside={`${Math.round(ways[i]?.minutes ?? 0)} min`} onPick={() => game.act({ type: 'start', way: i })}>
+          <Choice key={label} label={label} aside={`${Math.round(ways[i]?.minutes ?? 0)} min`} onPick={() => pick(i)}>
             <span className="choice-says">{text}</span>
           </Choice>
         ))}
@@ -59,8 +64,12 @@ function BeThere({ run }: { run: Run }) {
         <small>Be there by</small>
         <strong>{by}</strong>
       </button>
-      <Card id="about-time" name={`Be there by ${by}`} aside={`It’s ${time(run.clock)} now`}>
+      <Card id="about-time" name={`Be there by ${by}`}>
         <dl className="adds-up">
+          <div>
+            <dt>It’s now</dt>
+            <dd>{time(run.clock)}</dd>
+          </div>
           <div>
             <dt>Waiting for the taxi, about</dt>
             <dd>{PICKUP} min</dd>

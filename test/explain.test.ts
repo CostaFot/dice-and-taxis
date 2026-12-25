@@ -6,10 +6,10 @@ import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { FORMS, MOVES, OWING, POWERS } from '../src/content/powers.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { perform } from '../src/game/engine.ts';
-import { owedFor, owingSays, repay } from '../src/game/powers.ts';
+import { meterMove, owedFor, owingSays, repay } from '../src/game/powers.ts';
 import { bank, newSave } from '../src/game/progress.ts';
-import type { DriverId, Meter, TraitId } from '../src/game/types.ts';
-import { explain, formSays, meterFor, meterSays, owedSays, owedTable, unsaid } from '../src/ui/explain.ts';
+import type { Band, DriverId, Effects, Meter, Run, Trait, TraitId } from '../src/game/types.ts';
+import { explain, formSays, meterFor, meterMoves, meterStarts, owedSays, owedTable, unsaid } from '../src/ui/explain.ts';
 import { called, meet, newRun, riding, until } from './helpers.ts';
 
 const clementine = driver('madoria');
@@ -20,6 +20,9 @@ const card = (id: TraitId, run = newRun(), d = DRIVERS.find((each) => [...each.t
   return [blurb, ...lines.map(({ text }) => text), ...moves.map(({ label, says }) => `${label}. ${says}`)].join(' ');
 };
 
+/** Everything on a card that moves a gauge, in one piece. */
+const moves = (run: Run, id: DriverId, meter: Meter): string => meterMoves(run, driver(id), meter).map(({ band, what, by }) => [band, what, by].filter(Boolean).join(' ')).join('. ');
+
 describe('Clementine’s wishes', () => {
   it('cost what the card says, one, two and three times over', () => {
     expect(owedTable(wishes)).toEqual([
@@ -27,7 +30,7 @@ describe('Clementine’s wishes', () => {
       { count: 2, pay: 50, theirs: 4, others: 2 },
       { count: 3, pay: 90, theirs: 5, others: 3 },
     ]);
-    expect(owedSays(wishes, clementine)[0]).toBe('Those are totals: the first is ƒ20, the second ƒ30 and the third ƒ40. At 3 she grants no more.');
+    expect(owedSays(wishes)[0]).toBe('Those are totals: ƒ20 for the first, then ƒ30 and ƒ40.');
   });
 
   it('take off a roll what the table says, in her cab and in somebody else’s', () => {
@@ -61,6 +64,15 @@ describe('Clementine’s wishes', () => {
 });
 
 describe('a badge', () => {
+  it('says how fast somebody is as a percentage, and gets it right', () => {
+    const all: (Effects & Partial<Pick<Trait, 'wander'>> & { name: string; words: string })[] = [...Object.values(TRAITS).map((trait) => ({ ...trait, words: trait.blurb })), ...Object.values(FORMS).map((form) => ({ ...form, words: form.does }))];
+    for (const { name, words, drive, wander } of all) {
+      expect(words, name).not.toMatch(/(tenth|seventh|fifths?|quarter|third|half)( of the time)? (faster|slower|longer|less time)/i);
+      for (const by of [...(drive && name !== 'Extremely Vanilla' ? [drive] : []), ...(wander ?? [])]) expect(words, name).toContain(`${Math.round(Math.abs(1 - by) * 100)}% ${by < 1 ? 'faster' : 'slower'}`);
+    }
+    expect(card('precisionRacing')).toContain('Drives 25% faster in ');
+  });
+
   it('leaves nothing out that the blurb doesn’t say', () => {
     expect(card('getaway')).toContain('You run into crime four times as often.');
     expect(card('speedDemon')).toContain('Takes 2 off rolls about the police.');
@@ -116,7 +128,7 @@ describe('a badge', () => {
     for (const d of DRIVERS) {
       const meter = POWERS[d.id]?.meter;
       if (!meter) continue;
-      for (const id of POWERS[d.id]?.moves ?? []) if (MOVES[id].trait === d.hidden) expect(meterSays(newRun(), d, meter).join(' '), d.name).not.toContain(MOVES[id].label);
+      for (const id of POWERS[d.id]?.moves ?? []) if (MOVES[id].trait === d.hidden) expect(moves(newRun(), d.id, meter), d.name).not.toContain(MOVES[id].label);
       for (const id of d.traits) if (meterFor(newRun(), d, id)) expect(meter.forms.map(({ form }) => FORMS[form].trait), d.name).not.toContain(d.hidden);
     }
   });
@@ -125,10 +137,10 @@ describe('a badge', () => {
     const run = riding('hexa');
     const { meter } = POWERS.hexa ?? {};
     if (!run.ride || !meter) throw new Error('Hexa hasn’t got a gauge');
-    const says = () => meterSays(run, driver('hexa'), meter).join(' ');
+    const says = () => moves(run, 'hexa', meter);
     expect(says()).not.toContain('Rub its ears');
     run.ride.gauge = 2;
-    expect(says()).toContain('−2, for any of these: Lucky paw, Nine lives, Rub its ears and Tiny rewind.');
+    expect(says()).toContain('Lucky paw, Nine lives, Rub its ears, Tiny rewind −2');
   });
 });
 
@@ -141,12 +153,41 @@ describe('a gauge', () => {
 
   it('says what moves it and where it starts', () => {
     for (const [id, meter] of meters) {
-      const says = [meter.about ?? '', ...meterSays(newRun(), driver(id), meter)].join(' ');
-      const { good, bad, stop } = meter.adds ?? {};
-      for (const by of [good, bad, stop]) if (by) expect(says, id).toContain(`${by > 0 ? '+' : '−'}${Math.abs(by)}`);
-      if (!meter.owed) expect(says, id).toMatch(meter.keeps ? /where you left it/ : new RegExp(`starts at ${meter.start} every ride`));
-      expect(says.length, id).toBeGreaterThan(20);
+      expect(moves({ ...newRun(), known: [id] }, id, meter), id).not.toBe('');
+      if (!meter.owed) expect(meterStarts(meter), id).toMatch(new RegExp(`^Starts at ${meter.start}${meter.keeps ? ', then it’s where you left it' : ' every ride'}`));
       for (const { form } of meter.forms) expect(formSays(form), form).not.toBe('');
+    }
+  });
+
+  it('moves by what the card says it does, however a roll went', () => {
+    const WENT: Band[] = ['disaster', 'rough', 'fine', 'brilliant'];
+    for (const [id, meter] of meters) {
+      if (meter.owed) continue;
+      // With room to go either way, and nothing they've turned into that burns any of it.
+      const wide = { ...meter, most: 100 };
+      const power = POWERS[id];
+      if (!power) throw new Error(id);
+      power.meter = wide;
+      try {
+        const run = riding(id);
+        const { ride } = run;
+        if (!ride) throw new Error(id);
+        const from = [...meter.forms].map(({ from }) => from).filter((at) => ![...meter.forms].some((form) => form.from === at && (FORMS[form.form].meter || FORMS[form.form].spends)));
+        ride.gauge = from[0] === 0 ? Math.max(0, (from[1] ?? meter.most) - 1) : (from[0] ?? 0);
+        const says = meterMoves(run, driver(id), wide, true);
+        const other = says.find(({ band }) => band === undefined)?.by ?? '0';
+        const least = -ride.gauge;
+        const number = (by: string) => Math.max(least, Number(by.replace('−', '-')));
+        for (const went of WENT) {
+          const good = went === 'fine' || went === 'brilliant';
+          const by = says.find(({ band, what }) => band === went && !what)?.by ?? other;
+          expect(meterMove(run, ride, { good, went, outcome: null, rolled: true }), `${id}, ${went}`).toBeCloseTo(number(by));
+          const without = says.find(({ band, what }) => band === null && what?.endsWith(good ? 'well' : 'badly'))?.by ?? other;
+          expect(meterMove(run, ride, { good, went: null, outcome: null, rolled: false }), `${id}, ${went} without a roll`).toBeCloseTo(number(without));
+        }
+      } finally {
+        power.meter = meter;
+      }
     }
   });
 
@@ -177,6 +218,6 @@ describe('a gauge', () => {
   it('is explained once, and older saves haven’t had any of them explained', () => {
     expect(newSave().explained).toEqual([]);
     const run = called('grit');
-    expect(bank({ ...newSave(), explained: ['rage'] }, run).explained).toEqual(['rage']);
+    expect(bank({ ...newSave(), explained: ['rage', 'clock'] }, run).explained).toEqual(['rage', 'clock']);
   });
 });

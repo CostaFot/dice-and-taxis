@@ -432,7 +432,7 @@ q > .mention:first-child {
   color: var(--bad);
 }
 
-/* No room for both above whatever the driver's got a gauge for. The two bars by the time say that it's stopped. */
+/* No room for both above whatever the driver's got a gauge for. The watch by the time says that it's stopped. */
 @container phone (max-height: 600px) {
   .clock-note strong + span {
     display: none;
@@ -544,6 +544,51 @@ q > .mention:first-child {
   border-radius: var(--round);
   background: var(--card);
   color: var(--ink);
+}
+
+/* What's stopped, in the corner of anything that stops it. It's always in the same place, so that's where to look. The first
+   time it has a line to itself, because there are words with it. */
+.about-clock {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-first {
+  padding-top: 25px;
+}
+
+.about-timed:not(.about-first) h3 {
+  padding-right: 24px;
+}
+
+.stopped-clock {
+  flex: none;
+  --behind: var(--card);
+}
+
+.top .stopped-clock {
+  --behind: var(--field);
+}
+
+.which-way .stopped-clock {
+  --behind: var(--field);
+  margin: -4px 0;
+  vertical-align: -3px;
+}
+
+.stopped-gap {
+  stroke: var(--behind);
+}
+
+.stopped-line {
+  stroke: var(--bad);
 }
 
 /* When it's opened itself it's got the focus, so that it gets read out. There's nothing to press Enter on. */
@@ -2011,6 +2056,8 @@ q > .mention:first-child {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2px;
+  /* What the line's called. */
+  margin-bottom: 18px;
 }
 
 .track-extreme .track-zones {
@@ -2036,24 +2083,38 @@ q > .mention:first-child {
 }
 
 .zone-disaster {
-  --zone: #ff6b52;
+  --zone: var(--disaster);
 }
 .zone-rough {
-  --zone: #ffa12e;
+  --zone: var(--rough);
 }
 .zone-fine {
-  --zone: var(--lime);
+  --zone: var(--fine);
 }
 .zone-brilliant {
-  --zone: #2fe08a;
+  --zone: var(--brilliant);
 }
 
-/* From here on it's gone well. */
+/* From here on it's gone well. The number's on the end of the line and not in the bar, because it's what the line's called. */
 .track-goal {
   position: absolute;
-  inset: -5px auto -4px calc(50% - 1px);
-  padding: 9px 0 0 6px;
-  border-left: 2px solid var(--ink);
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.track-goal::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  width: 2px;
+  height: 33px;
+  margin-left: -1px;
+  background: var(--ink);
 }
 
 .track-hint {
@@ -2144,6 +2205,50 @@ q > .mention:first-child {
   display: grid;
   gap: 8px;
   animation: speak 0.3s;
+}
+
+/* How a roll went. The same five words, colours and size in every list there is, so they line up and the names after them do. */
+.result {
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 70px;
+  padding: 2px 0 3px;
+  --result: var(--no-roll);
+  /* Where it stops, on a light card. It isn't a button's edge, so it's the label's own colour and only darker. */
+  border: 1px solid color-mix(in srgb, var(--result), var(--outline));
+  border-radius: 5px;
+  background: var(--result);
+  color: var(--outline);
+  font: 700 14px/1.15 var(--text);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.result-disaster {
+  --result: var(--disaster);
+}
+.result-rough {
+  --result: var(--rough);
+}
+.result-fine {
+  --result: var(--fine);
+}
+.result-brilliant {
+  --result: var(--brilliant);
+}
+
+/* The only one there is on the screen, so it's as big as what it's instead of. */
+.went {
+  justify-self: start;
+}
+
+.went .result {
+  width: auto;
+  padding: 1px 11px 4px 9px;
+  border: 2px solid var(--outline);
+  border-radius: 6px;
+  font: inherit;
 }
 
 /* On whatever colour the sheet is, so these carry their own. */
@@ -2350,32 +2455,19 @@ q > .mention:first-child {
 
 .highlight {
   display: flex;
+  align-items: center;
   gap: 10px;
-  padding: 7px 12px 8px;
+  padding: 7px 12px 8px 10px;
   background: var(--card);
   font-size: 15px;
   line-height: 1.22;
 }
 
-/* They happened in this order. Whatever somebody turned into is part of the one before it. */
-.highlights {
-  counter-reset: happened;
-}
-
-.highlight:not(.highlight-turned) {
-  counter-increment: happened;
-}
-
-.highlight::before {
-  content: counter(happened);
-  flex: none;
-  width: 14px;
-  font: italic 800 20px/0.95 var(--display);
-  text-align: center;
-}
-
+/* Whatever somebody turned into is part of the one before it, so there's nothing in front of it. */
 .highlight-turned::before {
   content: '';
+  flex: none;
+  width: 70px;
 }
 
 .highlight .portrait {
@@ -2835,6 +2927,13 @@ q > .mention:first-child {
   .sheet-encounter {
     --least: 123px;
     --top: 13px;
+  }
+  .track {
+    gap: 5px;
+    padding-block: 34px 7px;
+  }
+  .track-zones {
+    margin-bottom: 15px;
   }
   .speech-up {
     margin-bottom: 5px;

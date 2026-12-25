@@ -10,8 +10,9 @@ import { knownBy, loyaltyAfter, NOBODY } from './companies.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import type { StartOptions } from './run.ts';
-import { CHASE, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
-import type { AbilityId, CityId, DriverId, Highlight, Loadout, Loyalty, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
+import { trackAfter } from './track.ts';
+import { CHASE, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, START_MONEY, TRACK } from './tuning.ts';
+import type { AbilityId, CityId, CompanyId, ConditionId, DriverId, Highlight, Loadout, Loyalty, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
   /** Which of the player's days it was, counting from 1. */
@@ -70,12 +71,20 @@ export interface Save {
   inspectorSince: number | null;
   /** The city that gets marked next. */
   inspectorNext: CityId;
-  /** The gauges they've read the card for. The rest open theirs by themselves. Missing from older saves, which haven't had any opened for them. */
-  explained: MeterId[];
+  /** The gauges they've read the card for, and `clock` once they've read what a stopped one looks like. The rest open theirs by themselves. Missing from older saves, which haven't had any opened for them. */
+  explained: (MeterId | 'clock')[];
   /** What each taxi company makes of them. Older saves haven't got it, and start from nothing. */
   loyalty: Loyalty;
   /** How many days they'll have had when the companies introduce themselves. */
   companiesAfter: number;
+  /** Whose favourite they are, since the last fourth day. See `track.ts`. */
+  favourite: CompanyId | null;
+  /** The companies that like them best, when it's a tie and they haven't chosen yet. */
+  wanted: CompanyId[];
+  /** Their next day starts with a bit more, because no company knows them yet. */
+  welcome: boolean;
+  /** The big events they've been promised and had, latest last. */
+  promised: ConditionId[];
   /** They were here before anything had to be opened, so it all is. Their saves don't mention it, which is how you can tell. */
   allOpen: boolean;
 }
@@ -102,6 +111,10 @@ export const newSave = (): Save => ({
   explained: [],
   loyalty: NOBODY,
   companiesAfter: LOYALTY.quiet,
+  favourite: null,
+  wanted: [],
+  welcome: false,
+  promised: [],
   allOpen: false,
 });
 
@@ -180,7 +193,7 @@ export function loadoutFor(save: Save): Loadout {
     if (perk.unlocks && rank(save, perk.id) > 0) abilities.push(perk.unlocks);
   }
   return {
-    money: START_MONEY + SAVINGS * rank(save, 'savings'),
+    money: START_MONEY + SAVINGS * rank(save, 'savings') + (save.welcome ? TRACK.welcome : 0),
     slots: MARKET.slots + rank(save, 'priority'),
     abilities: abilities.filter((id) => ABILITIES[id]),
     cooldownScale: 0.85 ** rank(save, 'shameless'),
@@ -331,6 +344,7 @@ export function bank(save: Save, run: Run): Save {
   const had = [...(run.overheard ?? []), ...run.seen];
   const city = cityOf(run);
   const day = save.days + 1;
+  const loyalty = loyaltyAfter(save.loyalty, run.results);
   return {
     ...save,
     ...inspectorAfter(save, run),
@@ -343,6 +357,7 @@ export function bank(save: Save, run: Run): Save {
     best: Math.max(save.best, total),
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
     shown: run.market.recent,
-    loyalty: loyaltyAfter(save.loyalty, run.results),
+    loyalty,
+    ...trackAfter(save, run, loyalty),
   };
 }

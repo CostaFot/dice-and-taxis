@@ -9,7 +9,7 @@ import { driver } from '../content/drivers.ts';
 import { Burst, getReady, setOff, still } from '../fx/Burst.tsx';
 import type { Car, Paint } from '../fx/paint.ts';
 import { standingAt } from '../game/companies.ts';
-import type { CityId, DriverId, Loyalty } from '../game/types.ts';
+import type { CityId, CompanyId, DriverId, Loyalty } from '../game/types.ts';
 import type { Unlock } from '../game/unlocked.ts';
 import { TURNS, unlockCues } from '../sound/cues.ts';
 import { play } from '../sound/desk.ts';
@@ -18,6 +18,7 @@ import { Opens } from './Dossier.tsx';
 import { FIELD, useStatusBar } from './hooks.ts';
 import { Corner, Sheet } from './parts.tsx';
 import { game, useStore } from './store.ts';
+import { Chosen, ONLY_ONE, Suitors, wantedBy, Welcome } from './Track.tsx';
 import { facesOf, FromAfar, localsOf } from './Where.tsx';
 
 /**
@@ -95,6 +96,15 @@ const Trio = ({ loyalty, open }: { loyalty: Loyalty; open: boolean }) => (
   </>
 );
 
+/** More than one of them likes you best, so it's up to you. */
+const Tie = ({ wanted, open }: { wanted: readonly CompanyId[]; open: boolean }) => (
+  <>
+    <strong>{wantedBy(wanted)}</strong>
+    <span>{ONLY_ONE}</span>
+    <Suitors wanted={wanted}>{(_, i) => open && <Burst of="arrives" wait={TURNS + i * ARRIVE} />}</Suitors>
+  </>
+);
+
 const Place = ({ id }: { id: CityId }) => (
   <>
     <FromAfar id={id} />
@@ -113,15 +123,18 @@ const Place = ({ id }: { id: CityId }) => (
   </>
 );
 
-type Size = 'person' | 'trio' | 'crowd' | 'place';
-const sizeOf = (unlock: Unlock): Size => ('city' in unlock ? 'place' : 'companies' in unlock ? 'trio' : 'drivers' in unlock ? 'crowd' : 'person');
+type Size = 'person' | 'note' | 'trio' | 'crowd' | 'place';
+const sizeOf = (unlock: Unlock): Size => ('city' in unlock ? 'place' : 'companies' in unlock || 'wanted' in unlock ? 'trio' : 'favourite' in unlock || 'welcome' in unlock ? 'note' : 'drivers' in unlock ? 'crowd' : 'person');
 const isBig = (unlock: Unlock): boolean => sizeOf(unlock) !== 'person';
-const keyOf = (unlock: Unlock): string => ('city' in unlock ? unlock.city : 'drivers' in unlock ? 'crowd' : 'companies' in unlock ? 'trio' : 'met' in unlock ? `met-${unlock.met}` : `known-${unlock.known}`);
+const keyOf = (unlock: Unlock): string => ('city' in unlock ? unlock.city : 'drivers' in unlock ? 'crowd' : 'companies' in unlock ? 'trio' : 'wanted' in unlock || 'favourite' in unlock || 'welcome' in unlock ? 'verdict' : 'met' in unlock ? `met-${unlock.met}` : `known-${unlock.known}`);
 
 function Front({ unlock, open }: { unlock: Unlock; open: boolean }) {
   if ('city' in unlock) return <Place id={unlock.city} />;
   if ('drivers' in unlock) return <Crowd drivers={unlock.drivers} open={open} />;
   if ('companies' in unlock) return <Trio loyalty={unlock.companies} open={open} />;
+  if ('favourite' in unlock) return <Chosen id={unlock.favourite} />;
+  if ('welcome' in unlock) return <Welcome amount={unlock.welcome} />;
+  if ('wanted' in unlock) return <Tie wanted={unlock.wanted} open={open} />;
   return 'met' in unlock ? <Person id={unlock.met} /> : <Person id={unlock.known} done />;
 }
 
@@ -188,6 +201,8 @@ export function Unlocks({ unlocks, light }: { unlocks: readonly Unlock[]; light:
     setHurrying(true);
   };
 
+  // There's nothing to go on to until they've picked somebody.
+  const choosing = next < 0 && unlocks.some((unlock) => 'wanted' in unlock);
   const people = unlocks.filter((unlock) => sizeOf(unlock) === 'person').length;
   const across = acrossFor(people);
   const over = people % across;
@@ -228,8 +243,8 @@ export function Unlocks({ unlocks, light }: { unlocks: readonly Unlock[]; light:
         })}
       </ul>
       <footer className="actions">
-        <button type="button" className="button" onClick={onwards}>
-          {next < 0 || hurrying ? 'Another day' : unlocks.length - opened.length > 1 ? 'Open them all' : 'Open it'}
+        <button type="button" className="button" disabled={choosing} onClick={onwards}>
+          {choosing ? 'Pick a company first' : next < 0 || hurrying ? 'Another day' : unlocks.length - opened.length > 1 ? 'Open them all' : 'Open it'}
         </button>
         <button type="button" className="link center" onClick={game.home}>
           Home screen

@@ -9,6 +9,7 @@ import { inspectorIn, isChased, isUnusual, losing } from '../game/chase.ts';
 import { atFirst } from '../game/powers.ts';
 import { caughtIn, type Save } from '../game/progress.ts';
 import type { CityId, DriverId, Run } from '../game/types.ts';
+import { About } from './Card.tsx';
 import { Chance, Effect, GoingOn } from './parts.tsx';
 
 /** Inspector Yesterday, wherever he isn't an encounter: on the front door, in the mirror, and on the home screen. */
@@ -26,7 +27,7 @@ export function Warning({ run }: { run: Run }) {
         <Effect good={false}>Can cost 15 min</Effect>
         <Effect good>Quick taxis help</Effect>
       </GoingOn>
-      <div id="about-inspector" className="about" popover="auto">
+      <About id="about-inspector">
         <article className="condition">
           <Notice size={40} />
           <div>
@@ -44,7 +45,7 @@ export function Warning({ run }: { run: Run }) {
             </ul>
           </div>
         </article>
-      </div>
+      </About>
     </>
   );
 }
@@ -81,7 +82,7 @@ export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
           </small>
         </span>
       </button>
-      <div id="about-inspector" className="about" popover="auto">
+      <About id="about-inspector">
         <article className="condition">
           <Notice size={40} />
           <div>
@@ -89,7 +90,7 @@ export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
             <p>{lost ? `${now}. He’ll be looking for you again tomorrow.` : `He’s after you on this journey, about a permit. ${HOW}`}</p>
           </div>
         </article>
-      </div>
+      </About>
     </>
   );
 }
@@ -112,7 +113,7 @@ export function UnusualBadge({ run }: { run: Run }) {
           <Notice size={24} />
         </span>
       </button>
-      <div id="about-unusual" className="about" popover="auto">
+      <About id="about-unusual">
         <article className="condition">
           <Notice size={40} />
           <div>
@@ -120,7 +121,7 @@ export function UnusualBadge({ run }: { run: Run }) {
             <p>{back ? 'You lost him yesterday, so he’s come to look for you. He’ll be after you later today.' : 'Somebody’s been asking taxi drivers for their paperwork. It may be nothing.'}</p>
           </div>
         </article>
-      </div>
+      </About>
     </li>
   );
 }

@@ -10,15 +10,15 @@ import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { gossip } from './gossip.ts';
 import { refundOf, toFive } from './money.ts';
 import { shareAt, timeAt } from './pace.ts';
-import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove } from './powers.ts';
+import { atWork, changing, covers, formsOf, isTurn, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
 import { hasSaid, remark, unsaid } from './remark.ts';
 import { cityFor, facing, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
 import { sing } from './singing.ts';
-import { timeLeft } from './time.ts';
+import { drivingPace, timeLeft } from './time.ts';
 import { conditionsAt } from './trouble.ts';
-import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD } from './tuning.ts';
+import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD, LULL } from './tuning.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import type {
   ActiveEncounter,
@@ -119,7 +119,8 @@ function further(run: Run, ride: Ride, part: number): number {
 export function advanceRide(run: Run, seconds: number): void {
   const { ride } = run;
   if (!ride) return;
-  const minutes = Math.min(ride.left, seconds * CLOCK.driving);
+  const minutes = Math.min(ride.left, seconds * drivingPace(run, ride));
+  if (ride.lull) ride.lull = Math.max(0, ride.lull - seconds);
   passMinutes(run, minutes);
   ride.done = ride.left > 0 ? further(run, ride, minutes / ride.left) : 1;
   ride.left -= minutes;
@@ -672,6 +673,12 @@ export function makeMove(run: Run, id: MoveId): void {
     return;
   }
   run.notice = null;
+  if (run.phase === 'ride') {
+    lulled(run, ride, () => {
+      ride.says = useMove(run, ride, move);
+    });
+    return;
+  }
   const says = useMove(run, ride, move);
   if (!active) {
     ride.says = says;
@@ -704,6 +711,14 @@ export function advanceEncounter(run: Run, seconds: number): void {
   if (active.stage === 'rolling') settle(run, ride, active);
 }
 
+/** Does something that could change the driver, and leaves time to see it before anything else happens. */
+function lulled(run: Run, ride: Ride, act: () => void): void {
+  const turns = () => formsOf(run, ride).filter(isTurn).map(({ id }) => id);
+  const before = turns();
+  act();
+  ride.lull = Math.max(ride.lull ?? 0, turns().some((id) => !before.includes(id)) ? LULL.turning : LULL.least);
+}
+
 /** Applies the outcome and gets the car moving again. */
 export function closeEncounter(run: Run): void {
   const { ride, encounter: active } = run;
@@ -726,7 +741,7 @@ export function closeEncounter(run: Run): void {
   if (active.because && TRAITS[active.because].saves) ride.saved = true;
   else if (active.went === 'disaster' && !active.good) ride.disasters += 1;
   const before = stateOf(run, ride);
-  changing(run, ride, () => takeStock(run, ride));
+  lulled(run, ride, () => changing(run, ride, () => takeStock(run, ride)));
   const now = stateOf(run, ride);
 
   run.highlights.push({
