@@ -493,7 +493,7 @@ that one is further down. You pick one before the day starts.
   on it wherever it goes up or down a level, because a road that goes over another looks a lot like one
   that joins it.
 - **They're about as hard as each other.** Over 1,200 days somebody new finishes 36% of them in Normal City,
-  and 44% in Future City and Fantasy City. In Eldritch City it's 46%, over 2,400. Future City was 54% before the
+  and 44% in Future City and Fantasy City. In Eldritch City it's 43%, now that there are six drivers. Future City was 54% before the
   storms there were as slow as the ones here, and Eldritch City was 52% before its fog and its rain were.
   Fantasy City's where you're likeliest to run out of money, so it's kindest to anybody who's careful with it.
 - **A portal joins two streets that aren't next to each other.** You go in at one ring and you're at the
