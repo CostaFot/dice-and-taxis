@@ -1,0 +1,112 @@
+import type { Company, CompanyId, DriverId } from '../game/types.ts';
+
+/**
+ * The three taxi companies, which are the same ones in every city, and who drives for each of them. This is the only
+ * place their names are written down.
+ */
+export const COMPANIES: Record<CompanyId, Company> = {
+  crown: {
+    id: 'crown',
+    name: 'Crown & Co.',
+    short: 'Crown & Co.',
+    rival: 'velocity',
+    does: [{ off: 5 }],
+  },
+  velocity: {
+    id: 'velocity',
+    name: 'Velocity Unlimited',
+    short: 'Velocity',
+    rival: 'guild',
+    // About a minute, on most rides.
+    does: [{ drive: 0.95 }],
+  },
+  guild: {
+    id: 'guild',
+    // There's more of it to come. MikeFot's choosing the rest (issue 3).
+    name: 'The Guild',
+    short: 'The Guild',
+    rival: 'crown',
+    does: [{ when: { first: 1 } }],
+  },
+};
+
+export const COMPANY_IDS = Object.keys(COMPANIES) as CompanyId[];
+
+/** What a company calls somebody, every `LOYALTY.step` points. Only the first step up changes what it does for them. */
+export const STANDINGS = ['Stranger', 'Recognised', 'Preferred', 'Trusted', 'Favoured'] as const;
+
+/**
+ * Everybody has one, and it's the one that suits who they already are. Each company has as many drivers with one star,
+ * two and three as the others, or as near as it goes, so nobody's is the one to have. The tests count them.
+ */
+export const WORKS_FOR: Record<DriverId, CompanyId> = {
+  // One star.
+  barry: 'crown',
+  cabby: 'crown',
+  snooze: 'crown',
+  kev: 'velocity',
+  handbrake: 'velocity',
+  influencer: 'velocity',
+  cardboard: 'guild',
+  pablo: 'guild',
+  misty: 'guild',
+
+  // Two.
+  steve: 'crown',
+  dunmores: 'crown',
+  unit404: 'crown',
+  pouncealot: 'crown',
+  singh: 'crown',
+  mortimer: 'crown',
+  examiner: 'crown',
+  una: 'crown',
+  gloria: 'velocity',
+  gary: 'velocity',
+  alex: 'velocity',
+  jiyoon: 'velocity',
+  momentum: 'velocity',
+  voltage: 'velocity',
+  tattie: 'velocity',
+  viola: 'velocity',
+  norman: 'guild',
+  shoggoth: 'guild',
+  stavros: 'guild',
+  teddy: 'guild',
+  cassandra: 'guild',
+  altitude: 'guild',
+  maximus: 'guild',
+
+  // Three.
+  doris: 'crown',
+  voss: 'crown',
+  vesper: 'crown',
+  brenda: 'crown',
+  evelyn: 'crown',
+  vito: 'crown',
+  tanaka: 'crown',
+  chronos: 'crown',
+  gearshift: 'crown',
+  overdrive: 'crown',
+  flockhart: 'crown',
+  tiny: 'velocity',
+  nyx: 'velocity',
+  missBehave: 'velocity',
+  roxie: 'velocity',
+  priya: 'velocity',
+  kenji: 'velocity',
+  zip: 'velocity',
+  rex: 'velocity',
+  blur: 'velocity',
+  burst: 'velocity',
+  lyra: 'velocity',
+  bernadette: 'guild',
+  hester: 'guild',
+  xandria: 'guild',
+  flashstep: 'guild',
+  grit: 'guild',
+  madoria: 'guild',
+  hexa: 'guild',
+  pompom: 'guild',
+  mariner: 'guild',
+  driverGuy: 'guild',
+};

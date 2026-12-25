@@ -1,11 +1,13 @@
 import { OPEN } from '../src/content/cities.ts';
+import { COMPANIES, COMPANY_IDS } from '../src/content/companies.ts';
 import { CONDITIONS } from '../src/content/conditions.ts';
 import { INSPECTOR } from '../src/content/inspector.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
+import { NOBODY, standingAt } from '../src/game/companies.ts';
 import { bank, chaseFor, levelFor, loadoutFor, markedIn, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
-import { CHASE, JOURNEYS } from '../src/game/tuning.ts';
-import type { Run } from '../src/game/types.ts';
+import { CHASE, JOURNEYS, LOYALTY } from '../src/game/tuning.ts';
+import type { CompanyId, Run } from '../src/game/types.ts';
 import { play, STYLES, type Style, type Trace } from './bot.ts';
 
 /**
@@ -53,6 +55,12 @@ console.log();
 for (const style of STYLES) report(`${style.name}, every perk`, maxed, style);
 
 const human = STYLES[0] as Style;
+/** Somebody new, apart from these companies having heard of them. */
+const knownTo = (ids: readonly CompanyId[]): Save => ({ ...newSave(), days: LOYALTY.quiet, loyalty: { ...NOBODY, ...Object.fromEntries(ids.map((id) => [id, LOYALTY.step])) } });
+console.log();
+for (const id of COMPANY_IDS) report(`human, ${COMPANIES[id].short}`, knownTo([id]), human);
+report('human, all three', knownTo(COMPANY_IDS), human);
+
 const { runs, traces } = report('\nhuman again', newSave(), human);
 
 const journeys = runs.flatMap((run) => run.results);
@@ -89,20 +97,30 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   let firstWin = 0;
   const levels: number[] = [];
   const repeats: number[] = [];
+  const finished: number[] = [];
+  const loyalty: number[][] = [];
+  let slips = 0;
   for (let day = 1; day <= 20; day++) {
     const { known, met, heard } = save;
     // They only ever go to the one city, so he always comes to that.
     const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1, ...chaseFor(save, markedIn(save) ?? CITY) });
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
+    const before = save.loyalty;
     save = bank(save, run);
+    finished.push(run.ending === 'complete' ? 1 : 0);
+    loyalty.push(COMPANY_IDS.map((id) => save.loyalty[id]));
+    slips += COMPANY_IDS.filter((id) => standingAt(save.loyalty[id]) < standingAt(before[id])).length;
     while (perksOwed(save) > 0) save = takePerk(save, (perkChoices(save)[0] as { id: Parameters<typeof takePerk>[1] }).id);
     levels.push(levelFor(save.points).number);
     if (!firstWin && run.ending === 'complete') firstWin = day;
   }
-  return { firstWin, levels, repeats };
+  return { firstWin, levels, repeats, finished, loyalty, slips };
 });
 const wins = careers.map((career) => career.firstWin).filter((day) => day > 0).sort((a, b) => a - b);
 console.log(`\ncareers: first finished day is day ${wins[Math.floor(wins.length / 2)]} (median), ${percent(wins.length / careers.length)} manage it within 20`);
 console.log('level after day 1, 3, 5, 10, 20:', [0, 2, 4, 9, 19].map((i) => mean(careers.map((c) => c.levels[i] ?? 0)).toFixed(1)).join(', '));
 console.log('encounters they’ve had before, on day 2, 3, 4, 5, 10:', [1, 2, 3, 4, 9].map((i) => percent(mean(careers.map((c) => c.repeats[i] ?? 0))).trim()).join(', '));
+console.log('finished on days 1–4, 5–12, 13–20:', [[0, 4], [4, 12], [12, 20]].map(([from, to]) => percent(mean(careers.flatMap((c) => c.finished.slice(from, to)))).trim()).join(', '));
+console.log(`points with ${COMPANY_IDS.map((id) => COMPANIES[id].short).join(', ')} after day 4, 8, 12, 20:`, [3, 7, 11, 19].map((i) => COMPANY_IDS.map((_, which) => mean(careers.map((c) => c.loyalty[i]?.[which] ?? 0)).toFixed(0)).join('/')).join(', '));
+console.log(`a company thinks less of them ${mean(careers.map((c) => c.slips)).toFixed(1)} times in 20 days`);

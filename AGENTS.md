@@ -116,6 +116,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     them, with what it costs.
   - `perks.ts` is the perks that are at work on a ride. They're in that list too, so a perk can do
     anything a trait can.
+  - `companies.ts` is what the three taxi companies make of the player, and what their drivers do about it. That's in
+    the list as well. The points are added up when the day's banked, from the stars on each result.
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
   - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
@@ -138,7 +140,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     moves any.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
-  looks for the player. Data only. `changes.ts` is the change log, and the version. `powers.ts` is the drivers who change, make deals or need feeding,
+  looks for the player. Data only. `changes.ts` is the change log, and the version. `companies.ts` is the taxi companies and who drives for them. `powers.ts` is the drivers who change, make deals or need feeding,
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `papers/` has a file for each city, with everything its two papers have ever written, and
@@ -239,6 +241,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   or more, because nobody says the same thing twice on a ride until they've run out. They also need a voice and
   a horn in `cast.ts`, a radio station in `tunes.ts` and a theme. They say their lines by themselves.
   (There are a lot of them, so each of those files gets most of its drivers from a `cast/` folder.)
+  They drive for one of the three companies, in `WORKS_FOR` (`companies.ts`). Pick the one that suits who they already
+  are, out of the ones with the fewest drivers with as many stars, because the tests keep those level.
   A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
   one for that encounter's id. Where hardly anybody's would, the encounter's `about` leaves the tag out.
   `cancelNews` is what the paper says when they don't turn up. `farewell` is for as you get out, and can't

@@ -831,7 +831,8 @@ way. Four more do.
   worth it as well, if you've got the time.
 - **Each rank has a name, and takes the place of the last.** The name is what goes on the dice, so you
   can see when it was you and not the driver.
-- **Nothing pays you for sticking with the same drivers.** Nobody should lose out by trying somebody new.
+- **Nothing pays you for sticking with the same driver.** Nobody should lose out by trying somebody new. The taxi
+  companies come closest, and each of those is a third of the drivers there are (see below).
   **Keep the meter running** lets you, and charges for it: ƒ10 when a ride's over, and whoever brought you
   is on the next list. The fare's still extra. It was Mike's idea.
   - They take one of the usual places, stay as long as they ever would, and come back even if they
@@ -853,6 +854,50 @@ at: picking a perk and what it does are the same as before.
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
 Anybody who'd have a word to say to them has one. Don Meteretti's got one in all five, because he knows them.
+
+## Three taxi companies
+
+From Costa's brother, in [issue 3](https://github.com/CostaFot/dice-and-taxis/issues/3). Every driver works for one of
+three companies, and they're the same three in every city. What they're like, who's whose rival and the quarter are his.
+The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`.
+
+| | Rival | What its drivers do for you |
+| --- | --- | --- |
+| Crown & Co. | Velocity | ƒ5 off what they ask for, and never less than ƒ10 |
+| Velocity Unlimited | The Guild | Everything takes a twentieth less time, which is about a minute |
+| The Guild | Crown & Co. | 1 more on the first roll of a ride |
+
+- **It's the stars you got from the driver that count,** and not the ones the driver's got. Five is 8 points, four is 4
+  and anything less is nothing. It's once for each journey you finish, late or not, and nothing for one you didn't.
+- **The rival takes back a quarter of what was really given,** rounded down. So it's 2 or 1, and nobody ever has to
+  wonder where half a point went. If there was only room for two points, it's nothing. The third company never minds.
+- **Points go from nothing to a hundred,** with a name for every twenty: Stranger, Recognised, Preferred, Trusted and
+  Favoured. Only the first step changes what they do for you. After that it's what they call you.
+- **It only works with that company's own drivers.** So there's never more than one of them on a ride, however many
+  companies like you, and who's driving still matters more than who they drive for.
+- **It's settled before the day starts.** Points from today count from tomorrow, so no price changes halfway through.
+- **None of it does anything for the first three days.** The points count from the first one. Somebody new has enough to
+  learn, and on the fourth day the companies introduce themselves.
+- **It's in the prices, the times and the dice that were already there.** A company's name goes on the dice the way a
+  perk's does. There's nothing to spend and nothing to manage.
+- **Everybody's in the company that suits who they are,** and nobody was changed to fit. Each has as many drivers with
+  one star, two and three as the others, or one fewer. The reasons for all 64 are
+  [on the issue](https://github.com/CostaFot/dice-and-taxis/issues/3#issuecomment-8050079080).
+- **Somebody who was already playing starts from nothing,** because nobody had been counting.
+- **The Guild's got the rest of its name to come.** The one in the brief belongs to two other games, and he's choosing.
+
+How it came out, from 40 simulated players over 40 days each. They get days finished out of a hundred:
+
+| Days | 1–4 | 5–12 | 13–24 | 25–40 |
+| --- | --- | --- | --- | --- |
+| No companies | 50 | 66 | 79 | 93 |
+| With them | 51 | 75 | 85 | 93 |
+| Always the same company, whichever it is | 31–35 | 59–66 | 74–75 | 88–90 |
+
+- **One company's worth 3 to 6 more finished days in a hundred to somebody new,** and all three 8. That's about a perk.
+- **Picking the right driver beats sticking to one company,** by 17 days in a hundred at the start and 4 by the end.
+- **All three like you in the end.** After 12 days you've got about 80 points with each, and after 20 it's a hundred. A
+  company thinks less of you about once in 20 days. Costa's brother has been told, and asked if he minds.
 
 ## The inspector
 
