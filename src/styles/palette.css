@@ -180,12 +180,6 @@
   --lip: var(--outline);
 }
 
-/* What comes out of the mirror. It goes over the dashboard, which is as dark as a card is at night. */
-.app-night .speech-up {
-  --card: var(--cream);
-  --ink: var(--outline);
-}
-
 /* The map, which follows the sky and not the theme. */
 
 .map {

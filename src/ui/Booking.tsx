@@ -1,6 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
 import { Icon, Picture, Star } from '../art/icons.tsx';
-import { Portrait } from '../art/portraits.tsx';
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { CITIES } from '../content/cities.ts';
@@ -19,7 +18,7 @@ import { arriving, margin, mins, money, time } from './format.ts';
 import { useHold } from './hooks.ts';
 import { Pursuit, UnusualBadge } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
-import { Chance, Change, Conditions, Ring, Sheet, Speech, Tip, Toast, TopBar, TraitLine, Words } from './parts.tsx';
+import { Chance, Change, Conditions, Ring, Sheet, Speaking, Tip, Toast, TopBar, TraitLine, Words } from './parts.tsx';
 import { DebtBadges } from './Power.tsx';
 import { game, useStore } from './store.ts';
 import { Traits } from './Traits.tsx';
@@ -287,10 +286,7 @@ function Nobody({ run, first }: { run: Run; first: boolean }) {
     <div className="panel panel-nobody">
       {latest ? (
         <>
-          <div className="hello">
-            <Portrait id={latest.driver} />
-            <Speech key={latest.key} by={latest.driver} says={driver(latest.driver).quote} />
-          </div>
+          <Speaking key={latest.key} by={latest.driver} says={driver(latest.driver).quote} className="hello" />
           <p>{run.market.held ? 'Tap a driver. The clock starts when you do.' : 'Tap a driver to make an offer.'}</p>
         </>
       ) : (

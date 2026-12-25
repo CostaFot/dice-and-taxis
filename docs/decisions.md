@@ -328,9 +328,11 @@ driver said, a hint and a choice were all the same white card.
 Issue 37 again. The driver's line, our hint and the choices were three white cards in a row, and nothing said which of
 them was you.
 
-- **What the driver says comes out of the mirror,** in a bubble with a tail that goes all the way up to their face. It's
-  the only thing on the screen that isn't us or you.
-- **The choices are yours,** so your face is next to “What do you do?” right above them. They stay one above the other:
+- **What the driver says is next to their face,** in a bubble that points at it. The bubble came out of the mirror to
+  start with, with a tail that went all the way up there, and on a tall phone that was a white spike over the dice and
+  the dashboard (issue 52). They're still in the mirror as well. It's the same bubble and the same tail wherever
+  somebody's talking next to their own picture: here, on the road and while you're booking.
+- **The choices are yours,** so your face is next to “What do you do?” right above them, the same size as theirs. They stay one above the other:
   side by side, the second one ran off a phone unless both said a lot less.
 - **8 is a place on the dice track,** with a line and “8+” on the end of it, every time. The number was in the bar, next
   to “Fine”, and it looked like part of the word (issue 44). It's what the line's called, so it's under the line. Only

@@ -168,6 +168,21 @@ export const Speech = ({ className = '', ...spoken }: SpokenProps & { className?
   </p>
 );
 
+interface SpeakingProps extends SpokenProps {
+  /** How they look while they say it, which is how they look everywhere else on the screen. */
+  mood?: Mood;
+  forms?: readonly FormId[];
+  className?: string;
+}
+
+/** The same again, next to the face of whoever's saying it. */
+export const Speaking = ({ by, mood, forms, className = '', ...spoken }: SpeakingProps) => (
+  <div className={`speaking ${className}`}>
+    <Portrait id={by} mood={mood} forms={forms} />
+    <Speech by={by} {...spoken} />
+  </div>
+);
+
 /** Reminders on the map of what's going on. Tapping one says what it does, for anyone who's forgotten. */
 export function Conditions({ run, children }: { run: Run; children?: ReactNode }) {
   if (run.conditions.length === 0 && !run.debts?.length && !isUnusual(run)) return null;

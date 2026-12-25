@@ -248,6 +248,39 @@ q > .mention:first-child {
   }
 }
 
+/* Whoever's talking, and what they're saying. */
+.speaking {
+  --face: 34px;
+
+  display: grid;
+  grid-template-columns: var(--face) minmax(0, 1fr);
+  align-items: center;
+  justify-items: start;
+  gap: 12px;
+}
+
+.speaking > .portrait {
+  width: var(--face);
+  height: var(--face);
+  border-radius: var(--round);
+}
+
+.speaking > .speech {
+  transform-origin: 0 50%;
+}
+
+/* Towards whoever that is. */
+:is(.speaking, .driving) > .speech::before {
+  content: '';
+  position: absolute;
+  right: calc(100% - 1px);
+  top: calc(50% - 7px);
+  width: 10px;
+  height: 14px;
+  background: var(--card);
+  clip-path: polygon(100% 0, 0 60%, 100% 100%);
+}
+
 .stars {
   display: inline-flex;
   gap: 1px;
@@ -1523,36 +1556,15 @@ q > .mention:first-child {
 
 /* Whoever's just turned up, saying hello. As tall as the longest of them, or what's under it would move. */
 .hello {
-  display: grid;
-  grid-template-columns: 46px 1fr;
-  align-items: center;
-  justify-items: start;
-  gap: 12px;
+  --face: 46px;
+
   width: 100%;
   min-height: 58px;
-}
-
-.hello .portrait {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--round);
 }
 
 .hello .speech {
   font-size: 16px;
   font-weight: 500;
-}
-
-/* Towards whoever's talking. */
-.hello .speech::before {
-  content: '';
-  position: absolute;
-  right: calc(100% - 1px);
-  top: calc(50% - 7px);
-  width: 10px;
-  height: 14px;
-  background: var(--card);
-  clip-path: polygon(100% 0, 0 60%, 100% 100%);
 }
 
 .panel-nobody .aside {
@@ -1841,7 +1853,6 @@ q > .mention:first-child {
   align-items: center;
   min-height: 74px;
   padding: 7px 11px 8px;
-  border-bottom-left-radius: 0;
   font-size: 16.5px;
   line-height: 1.19;
 }
@@ -1917,30 +1928,8 @@ q > .mention:first-child {
   flex: 1 1 auto;
 }
 
-/* It comes out of the mirror, which is where they are. */
-.speech-up {
-  align-self: end;
+.sheet-encounter .speaking {
   margin-bottom: 9px;
-  min-width: 36%;
-  color: var(--ink);
-}
-
-/* From the middle of the mirror's bottom edge, over the dashboard and the stripe, to the bubble. */
-.speech-up::before {
-  content: '';
-  position: absolute;
-  right: 18px;
-  bottom: calc(100% - 1px);
-  width: 34px;
-  height: calc(min(65.6cqw, var(--room)) - var(--up) - 26cqw + var(--top));
-  background: var(--card);
-  clip-path: polygon(0 0, 100% 100%, 30% 100%);
-}
-
-/* A third one hangs where it'd go, so it goes round. */
-.view:has(.die-hit:nth-child(3)) + .sheet-encounter .speech-up::before {
-  right: 5px;
-  clip-path: polygon(56% 0, 100% 100%, 30% 100%);
 }
 
 .asks-you {
@@ -2961,8 +2950,10 @@ q > .mention:first-child {
   .track-zones {
     margin-bottom: 15px;
   }
-  .speech-up {
+  .sheet-encounter .speaking {
     margin-bottom: 5px;
+  }
+  .sheet-encounter .speech {
     padding-block: 5px 6px;
   }
   .asks-you {

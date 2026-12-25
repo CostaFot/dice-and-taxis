@@ -24,7 +24,7 @@ import { freezeFor, lossIn, weightOf } from './losses.ts';
 import { MapStage } from './MapStage.tsx';
 import { Gauge, MoveChoices, Moves } from './Power.tsx';
 import { useToldOfClock } from './Card.tsx';
-import { Chance, Change, Choice, Result, SecretCard, Sheet, Speech, Toast, TopBar, YourPhoto } from './parts.tsx';
+import { Chance, Change, Choice, Result, SecretCard, Sheet, Speaking, Toast, TopBar, YourPhoto } from './parts.tsx';
 import { game, useStore } from './store.ts';
 import { TurnName, useTurn } from './Turn.tsx';
 
@@ -310,7 +310,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
         <Toast notice={run.notice} />
       </div>
       <Sheet name={`encounter-${active.stage}`} className="sheet-encounter">
-        {active.stage === 'setup' && <Speech by={d.id} says={active.says} className="speech-up" />}
+        {active.stage === 'setup' && <Speaking by={d.id} says={active.says} mood={mood} forms={forms.map(({ id }) => id)} />}
         <div className="scroll">
           {active.stage === 'setup' && (
             <>
