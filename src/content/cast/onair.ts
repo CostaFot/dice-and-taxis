@@ -26,7 +26,7 @@ export const ONAIR_TRAITS: readonly Trait[] = [
 
   /* Lyra Limelight */
   { id: 'goodEar', name: 'Good ear', blurb: 'Adds 3 to car trouble and 2 to conversations. She can hear what’s wrong.', mods: { mechanical: 3, conversation: 2 } },
-  { id: 'perfectionist', name: 'Perfectionist', blurb: 'Rides take a tenth longer. She redoes bits.', drive: 1.1 },
+  { id: 'perfectionist', name: 'Perfectionist', blurb: 'Drives 10% slower. She redoes bits.', drive: 1.1 },
   {
     id: 'straightThrough',
     name: 'Straight through',

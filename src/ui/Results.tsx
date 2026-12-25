@@ -14,7 +14,7 @@ import type { Ending, Highlight, JourneyResult, LedgerKind, Run } from '../game/
 import { Opens } from './Dossier.tsx';
 import { count, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Change, DaySoFar, Purse, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
+import { Change, DaySoFar, Purse, Result, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
 import { DriverReport, TurnLine } from './Report.tsx';
 import { sendFor } from './rivals.ts';
 import { game } from './store.ts';
@@ -55,6 +55,7 @@ const NO_MORE: Record<Ending, string> = {
 function Receipt({ result }: { result: JourneyResult }) {
   const lines = [...result.ledger].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
   const why = { ...WHY, early: verdict(result) };
+  const made = madeOn(result);
   return (
     <section className="receipt">
       <h2>Receipt</h2>
@@ -68,11 +69,11 @@ function Receipt({ result }: { result: JourneyResult }) {
             <dd className={amount > 0 ? 'in' : 'out'}>{amount > 0 ? `+${money(amount)}` : money(amount)}</dd>
           </div>
         ))}
-        {lines.length > 0 && (
+        {made !== 0 && (
           <div className="receipt-net">
             <dt>This appointment</dt>
             <dd>
-              <Change money={madeOn(result)} />
+              <Change money={made} />
             </dd>
           </div>
         )}
@@ -190,12 +191,12 @@ export function Results({ run }: { run: Run }) {
               <ol className="highlights">
                 {result.highlights.map((item, i) => (
                   <Fragment key={i}>
-                    <li className={item.good ? 'highlight highlight-good' : 'highlight highlight-bad'}>
+                    <li className="highlight">
+                      <Result of={item.encounter?.band ?? null} />
                       {/* Faces only help when there was more than one. */}
                       {result.drivers.length > 1 && <Face of={item} result={result} />}
                       <p>
-                        <strong>{/[.?!…]$/.test(item.title) ? item.title : `${item.title}.`}</strong> {item.text}{' '}
-                        {item.minutes !== 0 && <Change minutes={item.minutes} />} {item.money !== 0 && <Change money={item.money} />}
+                        <strong>{item.title}</strong> {item.minutes !== 0 && <Change minutes={item.minutes} />} {item.money !== 0 && <Change money={item.money} />}
                       </p>
                     </li>
                     <Turned after={i} result={result} />

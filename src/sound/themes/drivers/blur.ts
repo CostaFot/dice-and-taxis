@@ -84,7 +84,7 @@ export const theme: Theme = {
             ...gone('crystal', 0.95, [0]),
             ...gone('pulse', 0.42, [0]),
             { by: 'haze', line: cloud('Am9'), loud: 0.34 },
-            { by: 'sub', line: 'A1*36 . . . .', loud: 0.7 },
+            { by: 'sub', line: 'A1*36 . . . .', loud: 0.42 },
             { by: 'chip', line: pulse, loud: 0.36, pan: 0.3 },
           ],
           body: [
@@ -92,7 +92,7 @@ export const theme: Theme = {
             ...gone('pulse', 0.34, [0, 5, -2, null, null, 3, 0, -4]),
             { by: 'sine', line: `${rest(120)} | ${SLOWLY} | ${rest(120)}`, loud: 0.76 },
             { by: 'haze', line: `${cloud('Am9 Dm9 G69')} ${comp('Am7 Fmaj9 C69 E7sus4', 'x*20', { mid: 'A3', size: 4 })} | ${cloud('Cmaj9 Am9 Fmaj9')}`, loud: 0.3 },
-            { by: 'sub', line: 'A1*36 . . . . | D2*36 . . . . | G1*36 . . . . | A1*18 . . F1*18 . . | C2*18 . . E1*18 . . | C2*36 . . . . | A1*36 . . . . | F1*36 . . . .', loud: 0.56 },
+            { by: 'sub', line: 'A1*36 . . . . | D2*36 . . . . | G1*36 . . . . | A1*18 . . F1*18 . . | C2*18 . . E1*18 . . | C2*36 . . . . | A1*36 . . . . | F1*36 . . . .', loud: 0.38 },
             { by: 'chip', line: pulse, loud: 0.28, pan: 0.3 },
           ],
           close: [

@@ -62,8 +62,8 @@ export function movedBy(morning: Loyalty, results: readonly Pick<JourneyResult, 
 }
 
 /** Who does something for them on their next day, for the loadout. It's settled before the day starts, and stays that way until it's over. */
-export const knownBy = (save: Pick<Save, 'days' | 'companiesAfter' | 'loyalty'>): NonNullable<Loadout['companies']> =>
-  !introduced(save) ? {} : Object.fromEntries(COMPANY_IDS.filter((id) => standingAt(save.loyalty[id]) > 0).map((id) => [id, 1]));
+export const knownBy = (save: Pick<Save, 'days' | 'companiesAfter' | 'loyalty' | 'favourite'>): NonNullable<Loadout['companies']> =>
+  !introduced(save) ? {} : Object.fromEntries(COMPANY_IDS.flatMap((id) => (id === save.favourite ? [[id, 2]] : standingAt(save.loyalty[id]) > 0 ? [[id, 1]] : [])));
 
 /** What this driver does for them because of who they drive for, under the company's name. Nobody else's company counts. */
 export function benefitsFrom({ companies = {} }: Loadout, id: DriverId): (Benefit & { name: string })[] {

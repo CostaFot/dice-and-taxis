@@ -14,8 +14,8 @@ import type { DriverId, Ride, Run, SongId } from './types.ts';
 export const SINGING = {
   /** Stops that have to go well first. */
   stops: 2,
-  /** Seconds there have to be before the next stop, or it'd be over before it had started. There's no hurry if that was the last one, because they can finish it at the kerb. */
-  road: 2.5,
+  /** Seconds there have to be before the next stop, or it'd be over before it had started. It's more than there always is (`LULL`). There's no hurry if that was the last one, because they can finish it at the kerb. */
+  road: 3,
   /** How often it's both of them. */
   duet: 1 / 3,
   /** How often it's their other goodbye, on a ride that didn't earn a song. */

@@ -79,9 +79,14 @@
   border-radius: 6px;
 }
 
-.company-card > .button {
-  min-height: 44px;
-  font-size: 21px;
+/* What a rating's worth, with the names on the left. */
+.company-moves th:first-child {
+  text-align: left;
+}
+
+.company-moves tbody th svg {
+  margin-right: 5px;
+  vertical-align: -5px;
 }
 
 /* What the last ride did about it, in the driver report. */

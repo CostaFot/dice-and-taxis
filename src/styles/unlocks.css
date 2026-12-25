@@ -17,6 +17,8 @@
 .unlocks {
   --person: 88px;
   --person-most: calc((100cqw - 2 * var(--edge) - 8px * (var(--people) - 1)) / var(--people) + 39px);
+  --note: 92px;
+  --note-most: 112px;
   --trio: 140px;
   --trio-most: 196px;
   --crowd: 144px;

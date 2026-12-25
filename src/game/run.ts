@@ -120,6 +120,14 @@ function stillGoing(run: Run, trip: Trip): ActiveCondition[] {
     .flatMap((item) => (item.left > JOURNEYS ? (placed(run, item, trip) ?? []) : fair(item, trip) ? item : []));
 }
 
+/** Everywhere it could be and still be on the way there. Nowhere, if it can't. */
+function onTheWay(run: Run, id: ConditionId, { from, to }: Trip): ActiveCondition[] {
+  const { sites, lasts } = CONDITIONS[id];
+  const item: ActiveCondition = { id, left: lasts[1], since: run.index };
+  const places = sites ? [...sites.keys()].map((site) => ({ ...item, site })) : [item];
+  return places.filter((there) => fair(there, { from, to }) && waysBetween(from, to, [there], run.seen).ways[0]?.meets.includes(id));
+}
+
 /**
  * One draw per journey. A new condition replaces its own kind, then the oldest. News about a street you're not
  * going down isn't news, so it has a few goes at finding something that you are.
@@ -268,7 +276,8 @@ const payBoost = (active: readonly ActiveCondition[]): number =>
 
 /* Journeys */
 
-function nextAppointment(run: Run, from: NodeId): Appointment {
+/** Somewhere to be. With something big promised, it's somewhere that has it on the way. */
+function nextAppointment(run: Run, from: NodeId, promised?: ConditionId): Appointment {
   const tier = tierOf(run);
   const [shortest, longest] = tier.distance;
   const city = cityFor(run);
@@ -278,6 +287,8 @@ function nextAppointment(run: Run, from: NodeId): Appointment {
     return { item, miss };
   });
   const fits = options.filter((option) => option.miss === 0);
+  const past = promised ? fits.filter(({ item }) => onTheWay(run, promised, { from, to: city.near(...item.at) }).length > 0) : [];
+  if (past.length > 0) return pick(run, past).item;
   if (fits.length > 0) return pick(run, fits).item;
   return options.reduce((best, option) => (option.miss < best.miss ? option : best)).item;
 }
@@ -329,11 +340,13 @@ export interface StartOptions {
   unusual?: true;
   /** On a day the inspector's due. `on` forces him onto a journey, counting from 0. For the other two see `Chase`. */
   chase?: { again: boolean; back?: true; on?: number };
+  /** Something that's certain to be on, and on the way to the first appointment. */
+  promised?: ConditionId | null;
   /** Forces conditions for the whole day, for testing. */
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], firstDay = false, basics = false, unusual, chase, conditions }: StartOptions): Run {
+export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], firstDay = false, basics = false, unusual, chase, promised, conditions }: StartOptions): Run {
   const run: Run = {
     version: 2,
     city,
@@ -379,15 +392,18 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
   if (basics) run.basics = true;
   if (unusual) run.unusual = true;
   if (chase) run.chase = { ...chase, on: chase.on ?? journeyFor(seed) };
+  if (promised && !conditions) run.promised = promised;
   beginJourney(run, cityOf(city).near(...cityOf(city).plan.home), HOME, firstDay || conditions !== undefined);
   return run;
 }
 
 /** Where you're going comes first, so that what's going on can get in the way of it. */
 function beginJourney(run: Run, from: NodeId, fromName: string, quiet = false): void {
-  const going = nextAppointment(run, from);
+  const promised = run.index === 0 ? run.promised : undefined;
+  const going = nextAppointment(run, from, promised);
   const trip = { from, to: cityFor(run).near(...going.at) };
-  run.conditions = nextConditions(run, quiet, trip);
+  const big = promised ? onTheWay(run, promised, trip) : [];
+  run.conditions = big.length > 0 ? [pick(run, big)] : nextConditions(run, quiet, trip);
   run.journey = planJourney(run, going, trip, fromName);
   run.clock = run.journey.startsAt;
   run.phase = 'brief';

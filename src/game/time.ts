@@ -44,12 +44,18 @@ export function timeLeft(run: Run): TimeLeft {
 /** The same, whoever you're looking at. It only goes down while you're finding a car, so it's for whatever shouldn't change its mind with every tap. */
 export const clockLeft = (run: Run): TimeLeft => timeLeft({ ...run, market: { ...run.market, selected: null } });
 
-/** Seconds of road before something happens, or they're there. */
-export function untilNext(run: Run, ride: Ride): number {
+/** Minutes of road before something happens, or they're there. */
+function roadToNext(run: Run, ride: Ride): number {
   const legs = legsNow(run, ride);
   const gone = timeAt(legs, ride.done);
-  return ((timeAt(legs, ride.stops[0] ?? 1) - gone) / (1 - gone)) * (ride.left / CLOCK.driving);
+  return ((timeAt(legs, ride.stops[0] ?? 1) - gone) / (1 - gone)) * ride.left;
 }
+
+/** Minutes that go by in a second of driving. It's fewer when there's something to look at and hardly any road to do it on. */
+export const drivingPace = (run: Run, ride: Ride): number => (ride.lull ? Math.min(CLOCK.driving, roadToNext(run, ride) / ride.lull) : CLOCK.driving);
+
+/** Seconds before something happens, or they're there. */
+export const untilNext = (run: Run, ride: Ride): number => Math.max(ride.lull ?? 0, roadToNext(run, ride) / CLOCK.driving);
 
 /** Seconds to notice that somebody's talking, and how many letters get read in one. */
 const READING = { notice: 0.5, letters: 18 };
