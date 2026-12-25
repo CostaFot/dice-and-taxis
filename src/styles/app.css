@@ -417,6 +417,28 @@ q > .mention:first-child {
   line-height: 1.2;
 }
 
+/* The same colours as the countdown, which isn't there while you're choosing. */
+.clock-note strong {
+  display: block;
+  font-size: 17px;
+  color: var(--good);
+}
+
+.clock-note .spare-soon {
+  color: var(--warn);
+}
+
+.clock-note :is(.spare-last, .spare-late) {
+  color: var(--bad);
+}
+
+/* No room for both above whatever the driver's got a gauge for. The two bars by the time say that it's stopped. */
+@container phone (max-height: 600px) {
+  .clock-note strong + span {
+    display: none;
+  }
+}
+
 .pill-last,
 .pill-late {
   background: var(--flame);

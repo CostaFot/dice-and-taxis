@@ -87,6 +87,13 @@ function look(): string[] {
   // The minutes left are on the map, which isn't much of one on a short phone.
   const [sign, face] = ['.going', '.me'].map((which) => document.querySelector(which)?.getBoundingClientRect());
   if (sign && face && sign.top < face.bottom && sign.right > face.left) say('behind your face', document.querySelector('.going') as Element);
+  // So are the ones you've got while you're choosing, and those hang down over whatever's in the windscreen.
+  const note = document.querySelector('.clock-note');
+  const under = note?.getBoundingClientRect();
+  for (const other of note ? document.querySelectorAll('.me, .view .gauge, .view .opens') : []) {
+    const box = other.getBoundingClientRect();
+    if (under && under.right > box.left && under.left < box.right && under.bottom > box.top && under.top < box.bottom) say('runs into the minutes left', other);
+  }
   for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
   // The paper hides whatever's off the bottom of it, and the photo gives way before that. It might still
   // be on its way in, so these go by the size it's going to be.
@@ -679,6 +686,7 @@ async function choices(page: Page): Promise<void> {
           const where = `${width}×${height}, ${id} with ${d.id}${when ? ` in ${when}` : ''}`;
           await check(page, where);
           if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
+          if (choices && !(await page.ask<boolean>(`document.querySelector('.clock-note strong') !== null`))) report('nothing about how long there is while you choose', where);
           if (when || d !== chatty || !choices?.some(({ cost }) => cost)) continue;
           // Not being able to afford one of them, and pressing it anyway.
           run.money = 0;

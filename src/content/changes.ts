@@ -32,6 +32,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'Whatever’s going on in the city is one line, with a + or a −. Tap it for the whole story.', ticket: 'COS-624', issue: 37 },
       { says: 'How long the ride takes is on the map, on the road it’s about.', ticket: 'COS-624', issue: 37 },
       { says: 'In the car it says where you’re going, by when, and how early that’s going to be.', ticket: 'COS-624', issue: 37 },
+      { says: 'When something happens, how early or late you are hangs under the clock while you choose.', ticket: 'COS-624', issue: 43 },
       { says: 'The end of a journey starts with what happened, in the order it happened.', ticket: 'COS-624', issue: 37 },
       { says: 'Drivers you haven’t met wait behind a button on the home screen. They don’t mind.', ticket: 'COS-624', issue: 37 },
     ],

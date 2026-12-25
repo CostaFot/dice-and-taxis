@@ -353,6 +353,9 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
   in every city, the inspector, and the prices going up. Tapping it says all of it, as it did before. One that isn't on
   your way says so and nothing else, unless it's got something that counts wherever you are.
 - **The time at the top says “now” over it,** because there are three other times it could be.
+- **While you're choosing, how early or late you'd be hangs under the clock** (issue 43). The countdown isn't on that
+  screen, and “6–9 min lost” means nothing without it. Same words and colours as the countdown, and it's there again if
+  somebody offers to put right what's just gone wrong.
 - **The end of a journey starts with what happened,** in the order it did, with numbers. What you made or lost on it is
   next to your money, so that the receipt's only there for anybody who wants to check. The button says what's next, or
   why nothing is.

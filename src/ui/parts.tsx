@@ -13,12 +13,13 @@ import { useRise } from '../fx/rise.ts';
 import { isUnusual } from '../game/chase.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { likely } from '../game/likely.ts';
-import { timeLeft } from '../game/time.ts';
+import { movesNow } from '../game/powers.ts';
+import { hurryFor, timeLeft } from '../game/time.ts';
 import { told, troubleOf } from '../game/trouble.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, CityId, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
-import { isDialogue, money, nested, time } from './format.ts';
+import { isDialogue, margin, money, nested, time } from './format.ts';
 import { type Poked, usePoke } from './poke.ts';
 import { game, useStore } from './store.ts';
 
@@ -293,12 +294,18 @@ function Money({ from, to, wait = 0, className = '' }: Omit<PurseProps, 'run'> &
 export function TopBar({ run, note, onHome }: { run: Run; /** Something about the clock, under the clock. */ note?: string; onHome: () => void }) {
   const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled' || run.ride?.asking === true;
   const paused = run.paused > 0;
+  const { spare, hurry } = timeLeft(run);
+  const { stage, outcome } = (run.phase === 'encounter' && run.encounter) || {};
+  // Somebody who can put it right asks you after it's gone wrong, as well. What that's lost you hasn't come off yet, and
+  // when it's lost you the taxi there's no telling.
+  const choosing = stage === 'setup' || (stage === 'result' && !outcome?.stranded && movesNow(run).length > 0);
+  const left = spare - (stage === 'result' ? (outcome?.minutes ?? 0) : 0);
   return (
     <header className="top">
       <button type="button" className="pill-home" onClick={onHome} aria-label="Pause and go to the home screen">
         <Icon name="back" size={22} />
       </button>
-      <span className={`pill pill-clock pill-${paused ? 'paused' : stopped ? 'stopped' : timeLeft(run).hurry}`}>
+      <span className={`pill pill-clock pill-${paused ? 'paused' : stopped ? 'stopped' : hurry}`}>
         {paused && <Picture name="airplane" size={18} />}
         {stopped && <Icon name="pause" size={13} />}
         <span>
@@ -306,7 +313,13 @@ export function TopBar({ run, note, onHome }: { run: Run; /** Something about th
           {time(run.clock)}
         </span>
       </span>
-      {note && <p className="clock-note">{note}</p>}
+      {(choosing || note) && (
+        <p className="clock-note">
+          {/* What there is to lose, next to what losing it would look like. */}
+          {choosing && <strong className={`spare-${hurryFor(left)}`}>{margin(left)}</strong>}
+          {note && <span>{note}</span>}
+        </p>
+      )}
       <Me run={run} />
       <Purse run={run} className="pill pill-money" />
       <SoundButton />
