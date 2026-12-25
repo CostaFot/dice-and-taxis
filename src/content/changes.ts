@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.33.2',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Drivers you’ve never ridden with turn up more often, until you ride with them.', ticket: 'COS-651', issue: 48 },
+      { says: 'Three-star drivers are rarer, most of all in the morning. They also ask for a little less money.', ticket: 'COS-651', issue: 48 },
+    ],
+  },
+  {
     version: '0.33.1',
     date: '2026-12-25',
     changes: [
