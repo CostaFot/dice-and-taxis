@@ -2,7 +2,6 @@ import { createRoot } from 'react-dom/client';
 import { type BitId, BITS, draw, STAMP_ROOM } from './art/bits.ts';
 import { Face, Portrait } from './art/portraits.tsx';
 import { CompanyMark, MascotOf } from './art/companies.tsx';
-import { Journalist } from './art/journalists.tsx';
 import { Missed, PRESS } from './art/press.tsx';
 import { SCENES } from './art/scenes.tsx';
 import { backdropOf } from './art/views.ts';
@@ -17,7 +16,7 @@ import { ABILITIES } from './content/abilities.ts';
 import { CITIES } from './content/cities.ts';
 import { COMPANY_IDS, COMPANIES } from './content/companies.ts';
 import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
-import type { Press, TitleId } from './game/edition.ts';
+import type { Press } from './game/edition.ts';
 import { PERKS } from './content/perks.ts';
 import { FORMS, MOVES, POWERS } from './content/powers.ts';
 import { DRIVERS } from './content/drivers.ts';
@@ -27,7 +26,7 @@ import { GOSSIP } from './content/gossip.ts';
 import { Air, setOff } from './fx/Burst.tsx';
 import { type BurstId, BURSTS } from './fx/bursts.ts';
 import { paints } from './fx/paint.ts';
-import type { CityId, ConditionId, DriverId, Expression, Feeling, FormId, SceneId, You } from './game/types.ts';
+import type { CityId, ConditionId, DriverId, Expression, Feeling, FormId, Run, SceneId, You } from './game/types.ts';
 import { LOOKS } from './content/looks.ts';
 import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
@@ -35,12 +34,13 @@ import { SOUNDS } from './sound/all.ts';
 import { test } from './sound/desk.ts';
 import { lightFor } from './ui/format.ts';
 import { PRESSES } from './content/papers/index.ts';
-import { Edition } from './ui/Edition.tsx';
+import { Comments } from './ui/Comments.tsx';
 import { FrontPage } from './ui/FrontPage.tsx';
 import { Says } from './ui/Ride.tsx';
 import { SoundButton } from './ui/parts.tsx';
+import type { Rivals } from './ui/rivals.ts';
 import { game } from './ui/store.ts';
-import { play, STYLES } from '../scripts/bot.ts';
+import { dayWith, play, STYLES } from '../scripts/bot.ts';
 import { plain } from './game/gossip.ts';
 import { loadoutFor, newSave } from './game/progress.ts';
 import { startRun } from './game/run.ts';
@@ -70,9 +70,6 @@ const light = (query.get('light') ?? 'day') as Light;
 const active = (query.get('city')?.split(',') ?? []).map((key) => ({ ...unkey(key), left: 1, since: 0 }));
 const conditions = active.map(({ id }) => id);
 const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('scene') || query.get('scene')?.split(',').includes(id));
-
-/** Everybody who writes for the two papers in each city. */
-const TITLES: TitleId[] = ['redLight', 'gildedGazette', 'optimisedTimes', 'nullSignal', 'bentQuill', 'royalChronicle', 'drownedHerald', 'rationalObserver'];
 
 /** Scenes that only happen with one driver. */
 const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', crossing: 'madoria', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx', daisies: 'hester', giveWay: 'pouncealot', chipVan: 'tattie', greenLights: 'misty', statue: 'mariner', bigSwitch: 'driverGuy', searchParty: 'flockhart', closedStop: 'una', changeForm: 'evelyn', noStopping: 'shoggoth', fieldWork: 'gillworthy', bootKnock: 'morrow', shortWay: 'vellum', moonRope: 'tuesday' };
@@ -355,9 +352,33 @@ function Player() {
   );
 }
 
+/** A front page the way it is at the end of the day, on a phone this size. */
+function Page({ name, run, number, rivals }: { name: string; run: Run; number: number; rivals?: Rivals }) {
+  const [width, height] = (query.get('size') ?? '390x844').split('x').map(Number);
+  return (
+    <div className={`app app-${lightFor(run)}`} style={{ width, height }}>
+      <main className="phone" style={{ height, borderRadius: 0, boxShadow: 'none' }}>
+        <header className="top results-top">
+          <strong>{name}</strong>
+          <SoundButton />
+        </header>
+        <section className="sheet sheet-page sheet-paper">
+          <div className="paper-lands">
+            <FrontPage run={run} you={somebody(number)} number={number} rivals={rivals ?? null} />
+          </div>
+          <footer className="actions">
+            <button type="button" className="button">
+              Turn the page
+            </button>
+          </footer>
+        </section>
+      </main>
+    </div>
+  );
+}
+
 /** The front page after a day somebody else played. `?only=paper&seed=40,41&style=1&size=375x553`. Styles are the bots', 0 to 4. */
 function Papers() {
-  const [width, height] = (query.get('size') ?? '390x844').split('x').map(Number);
   const seeds = query.get('seed')?.split(',').map(Number) ?? [1, 2, 3, 4, 5, 6, 7, 8];
   const styles = query.get('style')?.split(',').map(Number) ?? [0];
   return (
@@ -366,26 +387,7 @@ function Papers() {
         const how = STYLES[styles[i % styles.length] ?? 0];
         const run = startRun({ seed, loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
         if (how) play(run, how);
-        return (
-          <div key={seed} className={`app app-${lightFor(run)}`} style={{ width, height }}>
-            <main className="phone" style={{ height, borderRadius: 0, boxShadow: 'none' }}>
-              <header className="top results-top">
-                <strong>Seed {seed}</strong>
-                <SoundButton />
-              </header>
-              <section className="sheet sheet-page sheet-paper">
-                <div className="paper-lands">
-                  <FrontPage run={run} you={somebody(seed)} number={seed} />
-                </div>
-                <footer className="actions">
-                  <button type="button" className="button">
-                    Turn the page
-                  </button>
-                </footer>
-              </section>
-            </main>
-          </div>
-        );
+        return <Page key={seed} name={`Seed ${seed}`} run={run} number={seed} />;
       })}
     </div>
   );
@@ -451,41 +453,12 @@ function Overheard() {
   );
 }
 
-/**
- * Both papers after a day somebody else played, in as many cities as you like.
- * `?only=editions&stage=normal,eldritch&seed=40,41&style=1&size=375x553`. A seed's edition is also how many there've been.
- */
-function Editions({ presses }: { presses: readonly (readonly [CityId, Press])[] }) {
-  const [width, height] = (query.get('size') ?? '390x844').split('x').map(Number);
-  const seeds = query.get('seed')?.split(',').map(Number) ?? [1, 2, 3, 4];
-  const styles = query.get('style')?.split(',').map(Number) ?? [0];
+/** The front page with the city's two papers commenting, for everything they've got something to say about. `?only=comments&stage=normal,future&size=375x553`. */
+function Commented({ presses }: { presses: readonly (readonly [CityId, Press])[] }) {
   return (
     <div className="row">
-      {presses.flatMap(([city, press]) =>
-        seeds.map((seed, i) => {
-          const how = STYLES[styles[i % styles.length] ?? 0];
-          const run = startRun({ seed, city: city, loadout: loadoutFor(newSave()), ...(conditions.length > 0 && { conditions }) });
-          if (how) play(run, how);
-          run.city = city;
-          return (
-            <div key={`${city} ${seed}`} className={`app app-${lightFor(run)}`} style={{ width, height }}>
-              <main className="phone" style={{ height, borderRadius: 0, boxShadow: 'none' }}>
-                <header className="top results-top">
-                  <strong>Seed {seed}</strong>
-                  <SoundButton />
-                </header>
-                <section className="sheet sheet-page sheet-edition">
-                  <Edition run={run} before={{ ...newSave(), editions: { [city]: seed }, days: seed }} city={city} press={press} number={seed} />
-                  <footer className="actions">
-                    <button type="button" className="button">
-                      Turn the page
-                    </button>
-                  </footer>
-                </section>
-              </main>
-            </div>
-          );
-        }),
+      {presses.filter(([city]) => stages.includes(city)).flatMap(([city, press]) =>
+        Object.keys(press.covers).map((news, i) => <Page key={news} name={news} run={dayWith(news, city, press)} number={i + 1} rivals={{ Comments, press }} />),
       )}
     </div>
   );
@@ -524,10 +497,9 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
       {(!only || only === 'companies') && <Companies />}
       {(!only || only === 'journalists') && (
         <div className="row">
-          {TITLES.map((id) => (
-            <div key={id} className={`rival-${id} rival`} style={{ width: 260 }}>
-              <Journalist of={id} />
-              {id}
+          {presses.map(([city, { titles }]) => (
+            <div key={city} style={{ width: 340, font: '500 16px var(--text)' }}>
+              <Comments titles={titles} says={['It’s a sentence or two, and this is about how long they get to say it.', 'It’s a sentence or two, and this is about how long they get to say it.']} />
             </div>
           ))}
         </div>
@@ -538,7 +510,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
       {(!only || only === 'bursts') && <Bursts />}
       {only === 'paper' && <Papers />}
       {(only === 'gossip' || only === 'chat') && <Overheard />}
-      {only === 'editions' && <Editions presses={presses} />}
+      {only === 'comments' && <Commented presses={presses} />}
       {(!only || only === 'press') && (
         <div className="row">
           {Object.keys(PRESS).filter((id) => !query.get('stage') || query.get('stage') === (appointment(id).city ?? 'normal')).map((id) => (
@@ -569,8 +541,8 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
 }
 
 // The rest of the app's styles would only get in the way of the drawings.
-if (only === 'paper' || only === 'editions' || only === 'gossip' || only === 'chat') await import('./styles/app.css');
+if (only === 'paper' || only === 'comments' || only === 'gossip' || only === 'chat') await import('./styles/app.css');
 if (only === 'gossip' || only === 'chat') await import('./styles/dossier.css');
 const stages = (query.get('stage')?.split(',') ?? ['normal']) as CityId[];
-const presses = only === 'editions' ? await Promise.all(stages.map(async (city) => [city, await PRESSES[city]()] as const)) : [];
+const presses = await Promise.all((Object.keys(PRESSES) as CityId[]).map(async (city) => [city, await PRESSES[city]()] as const));
 createRoot(document.getElementById('root') as HTMLElement).render(<Gallery presses={presses} />);

@@ -4,6 +4,7 @@ import { driver } from '../content/drivers.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import { ADS, DUE, ELSEWHERE, FILLERS, NO_TAXI, NUMBERS, PROFIT, SHAMBLES, TROUBLE } from '../content/paper.ts';
 import { TRAITS } from '../content/traits.ts';
+import { coverOf, type Press } from './edition.ts';
 import { feelingOf } from './feeling.ts';
 import { fill, tale } from './ride.ts';
 import { pick, type Rng, shuffled } from './rng.ts';
@@ -41,8 +42,20 @@ export interface Lead extends Story {
   did?: true;
 }
 
+/** What goes under the photo on a day worth remembering, in place of the driver and the rest of the news. */
+export interface Comments {
+  /** What the lead's about, in one sentence, before anybody has an opinion. */
+  happened: string;
+  /** What each of the city's two papers makes of it, in the order they come in. */
+  says: readonly [string, string];
+  /** One other thing that really happened, if anything did. */
+  also: string | null;
+}
+
 export interface FrontPage {
   lead: Lead;
+  /** Null on most days. */
+  comments: Comments | null;
   /** Best first. The last few only go in if there's room. */
   stories: Story[];
   ad: string;
@@ -220,11 +233,13 @@ function quoteFor(dice: Rng, { highlight, result, says }: Item): Pick<Lead, 'say
   return { says: says ?? dueAt(result), by: null };
 }
 
-export function frontPage(run: Run): FrontPage {
+/** The day's paper. If the city's two others are asked as well, it leads with the biggest thing they've both got something to say about. */
+export function frontPage(run: Run, press: Press | null = null): FrontPage {
   const dice: Rng = { rng: run.seed };
   const items = shuffled(dice, [...run.results.flatMap(itemsOf), ...overall(run, dice)]);
   const ranked = SELLS.flatMap((kinds) => items.filter(({ kind }) => (kinds as readonly Kind[]).includes(kind)));
-  const lead = ranked[0] as Item;
+  const covered = press && ranked.map((item) => ({ item, cover: coverOf(press, item.news, item.highlight) })).find(({ cover }) => cover);
+  const lead = covered?.item ?? (ranked[0] as Item);
 
   const rest = ranked.filter((item) => item.news !== lead.news);
   const isMissed = ({ kind }: Item) => kind === 'missed' || kind === 'shambles';
@@ -239,8 +254,19 @@ export function frontPage(run: Run): FrontPage {
   const mixed = [missed1, other1, city1, other2, ...moreMissed, other3, ...moreCity, ...moreOthers, ...quiet];
   const stories = [...new Map(mixed.flatMap((story) => (story ? [[story.news, { section: story.section, news: story.news }] as const] : []))).values()].slice(0, ROOM);
 
+  let comments: Comments | null = null;
+  if (covered?.cover) {
+    const [happened, ...says] = covered.cover;
+    // Something that really happened, so none of the fillers. From another journey if there was one, and not about a
+    // driver's whole day, or it's likely to be the same thing again.
+    const real = rest.filter(({ kind }) => kind !== 'trouble');
+    const also = real.find(({ journey }) => journey !== lead.journey) ?? real[0] ?? city[0];
+    comments = { happened, says, also: also?.news ?? null };
+  }
+
   return {
     lead: { section: lead.section, news: lead.news, photo: photoOf(run, lead), ...quoteFor(dice, lead) },
+    comments,
     stories,
     ad: pick(dice, ADS),
   };

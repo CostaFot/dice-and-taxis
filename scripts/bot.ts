@@ -1,18 +1,21 @@
 import { driver } from '../src/content/drivers.ts';
-import { encounter } from '../src/content/encounters.ts';
+import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, couldWait, offerBy, priceOf, ready } from '../src/game/booking.ts';
 import { benefitsFrom } from '../src/game/companies.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import type { Press } from '../src/game/edition.ts';
 import { knownTraits } from '../src/game/familiar.ts';
 import { type Likely, likely } from '../src/game/likely.ts';
+import { frontPage } from '../src/game/paper.ts';
 import { movesNow, type Offered } from '../src/game/powers.ts';
+import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { canChoose, oddsFor, refusalOf } from '../src/game/ride.ts';
-import { wayOf } from '../src/game/run.ts';
+import { startRun, wayOf } from '../src/game/run.ts';
 import { type Range, type Stake, stakesFor } from '../src/game/stakes.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { START_MONEY } from '../src/game/tuning.ts';
-import type { Offer, Run, Stars } from '../src/game/types.ts';
+import type { Band, CityId, Highlight, Offer, Run, Stars } from '../src/game/types.ts';
 
 /**
  * Players made of numbers, for balancing. They only use what a person could see on screen:
@@ -278,4 +281,33 @@ export function play(run: Run, style: Style, watch?: (run: Run) => void): Trace 
     }
   }
   return trace;
+}
+
+/** Which encounter ends with this headline, and how it got there. */
+function endingOf(news: string): Highlight['encounter'] & { good: boolean } {
+  for (const { id, outcomes, choices = [], variants = [], specials = [] } of ENCOUNTERS) {
+    const conditions = [...(ENCOUNTERS.find((item) => item.id === id)?.needs ?? [])];
+    const special = specials.find(({ outcome }) => outcome.news === news);
+    if (special) return { id, band: null, because: special.trait, conditions, good: (special.outcome.minutes ?? 0) <= 0 };
+    if (choices.some(({ certain }) => certain?.news === news)) return { id, band: null, because: null, conditions, good: true };
+    for (const ways of [outcomes, ...[...choices, ...variants].map((each) => each.outcomes ?? {})]) {
+      const band = Object.entries(ways).find(([, outcome]) => outcome.news === news)?.[0] as Band | undefined;
+      if (band) return { id, band, because: null, conditions, good: band === 'fine' || band === 'brilliant' };
+    }
+  }
+  throw new Error(`No encounter ends with “${news}”`);
+}
+
+/** A day in this city that leads with exactly this, by its headline. It's one that somebody played, with one thing in it swapped. */
+export function dayWith(news: string, city: CityId, press: Press): Run {
+  const { good, ...encounter } = endingOf(news);
+  for (let seed = 1; seed < 100; seed++) {
+    const run = startRun({ seed, city, loadout: loadoutFor(newSave()) });
+    play(run, STYLES[seed % STYLES.length] as Style);
+    const highlight = run.results.flatMap(({ highlights }) => highlights).find((each) => each.encounter);
+    if (!highlight) continue;
+    Object.assign(highlight, { news, encounter, good });
+    if (frontPage(run, press).lead.news === news) return run;
+  }
+  throw new Error(`Nothing leads with “${news}”`);
 }

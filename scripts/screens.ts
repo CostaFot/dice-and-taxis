@@ -13,7 +13,6 @@ import { SONGS } from '../src/content/songs.ts';
 import { cityOf } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
-import { edition } from '../src/game/edition.ts';
 import { nameIn, plain } from '../src/game/gossip.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { isTurn, movesNow, owe } from '../src/game/powers.ts';
@@ -29,17 +28,17 @@ import { isDialogue } from '../src/ui/format.ts';
 import { COMPANIES, COMPANY_IDS, WORKS_FOR } from '../src/content/companies.ts';
 import { FAMILIAR, LOYALTY, OPENS_AT } from '../src/game/tuning.ts';
 import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
-import { play as playedBy, type Style, STYLES } from './bot.ts';
+import { dayWith, play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { at, booking, called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier, the emblems that say where they drive and everything they say about each other and to the player, the photo, who's travelling, everything a day can bring, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier, the emblems that say where they drive and everything they say about each other and to the player, the photo, who's travelling, everything a day can bring, a phone on its side, the front page with and without the city's two papers commenting on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
- * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
+ * Set PORT if something else is using 5199, and ONLY=papers,comments,play for some of it.
  */
 const DAYS = Number(process.argv[2] ?? 3);
 const PORT = Number(process.env.PORT ?? 5199);
@@ -104,19 +103,12 @@ function look(): string[] {
   // be on its way in, so these go by the size it's going to be.
   const paper = document.querySelector('.paper');
   if (paper && paper.scrollHeight > paper.clientHeight + 1) say('off the paper', paper);
-  if (paper && (paper.querySelector('.press') as HTMLElement).offsetHeight < 110) say('no room for the photo', paper);
-  // When there are two papers they hide it as well, and one of them has a very long name.
-  for (const rival of document.querySelectorAll<HTMLElement>('.rival')) {
-    if (rival.scrollHeight > rival.clientHeight + 1) say('off its paper', rival);
-    const headline = rival.querySelector('h2, h3') as HTMLElement;
-    if (headline.scrollWidth > headline.clientWidth + 1) say('headline off the side', rival);
-    const box = rival.getBoundingClientRect();
-    if ([...rival.querySelectorAll('.rival-name > *')].some((part) => part.getBoundingClientRect().right > box.right || part.getBoundingClientRect().left < box.left)) say('name off its paper', rival);
-    const by = rival.querySelector<HTMLElement>('.rival-by');
-    if (by && (by.scrollHeight > by.clientHeight + 4 || by.scrollWidth > by.clientWidth + 1)) say('no room for whoever wrote it', rival);
+  // With two comments and what happened under it there's only so much to give.
+  if (paper && (paper.querySelector('.press') as HTMLElement).offsetHeight < (paper.matches('.paper-comments') ? 90 : 110)) say('no room for the photo', paper);
+  // Two names on a line there, and one of the papers has a very long one.
+  for (const line of document.querySelectorAll<HTMLElement>('.rival > figcaption')) {
+    if (line.scrollWidth > line.clientWidth + 1 || line.scrollHeight > line.clientHeight + 1) say('no room for the names', line);
   }
-  const papers = document.querySelector('.edition');
-  if (papers && getComputedStyle(papers).visibility === 'hidden') say('never came out', papers);
   // Whatever they're saying goes under the button, however much of it there is.
   const shut = document.querySelector('.dossier-shut span');
   const bubble = document.querySelector('.dossier .speech');
@@ -1541,36 +1533,20 @@ async function chat(page: Page): Promise<void> {
   await inBubble(page, riding('doris'), '.driving .speech', CHAT.map(({ speaker, says }) => spoken(speaker, says)));
 }
 
-/**
- * Both papers in every city, on the days when one of them had the most to say. They set themselves again when
- * the phone changes. They do it by measuring, which goes wrong if anything's still on its way from one size to
- * another, so every other day is for somebody who's asked for less movement.
- */
-async function editions(page: Page): Promise<void> {
-  for (const city of Object.keys(PRESSES) as CityId[]) {
+/** Everything the city's two papers have something to say about, on a first day in each city. */
+async function comments(page: Page): Promise<void> {
+  const save = { editions: {}, days: 1 };
+  for (const city of OPEN) {
     const press = await PRESSES[city]();
-    const save = { editions: {}, days: 1 };
-    const days = played.filter((run) => run.city === city).map((run) => {
-      const { leads, extra } = edition(run, { ...newSave(), ...save }, press);
-      return { run, words: leads.map(({ headline, story }) => headline.length * 2 + story.length), small: extra.headline.length };
-    });
-    const most = (by: (day: (typeof days)[number]) => number) => [...days].sort((a, b) => by(b) - by(a)).slice(0, 4);
-    const longest = new Set([...most(({ words }) => words[0] ?? 0), ...most(({ words }) => words[1] ?? 0), ...most(({ small }) => small)]);
-    for (const [i, { run }] of [...longest].entries()) {
-      const calm = i % 2 === 1;
-      const [first] = PHONES;
-      await page.size(first[0], first[1]);
-      await page.calm(calm);
-      await printed(page, run, save, '.edition-lands');
-      for (const [width, height] of PHONES) {
-        await page.size(width, height);
-        await sleep(120);
-        await settle(page);
-        await check(page, `${width}×${height}, the papers in ${press.city} on day ${run.seed}${calm ? ', keeping still' : ''}`);
+    const days = Object.keys(press.covers).map((news) => dayWith(news, city, press));
+    for (const [width, height] of PHONES) {
+      await page.size(width, height);
+      for (const run of days) {
+        await printed(page, run, save, '.paper-comments');
+        await check(page, `${width}×${height}, ${frontPage(run, press).lead.news}, in ${city}`);
       }
     }
   }
-  await page.calm(false);
 }
 
 /** Presses one of these at random, if there are any. */
@@ -1590,8 +1566,8 @@ async function play(page: Page, days: number): Promise<void> {
     const screen = await page.ask<string>(`document.querySelector('.sheet')?.className.match(/sheet-(?!page|encounter )([a-z0-9-]+)/)?.[1] ?? ''`);
     if (screen !== last) {
       await sleep(60);
-      // The two papers come in from the sides. If they don't come at all it's the Detour, which is a screen of its own.
-      if (screen === 'edition') await landed(page, '.edition-lands, .paper');
+      // What the city's two papers say comes in a piece of its own, and the page waits for it.
+      if (screen === 'paper') await landed(page, '.paper');
       // A disaster shakes the car, and whatever's at the edge of it goes over. On a slow machine it's still rolling then.
       if (screen === 'encounter-result' || screen === 'encounter-rolling') await settle(page);
       await check(page, screen);
@@ -1634,7 +1610,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, places, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, tunes, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, places, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, tunes, papers, comments, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

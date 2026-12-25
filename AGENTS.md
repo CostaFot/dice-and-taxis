@@ -26,7 +26,7 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. `-- 400 future` plays them there. Run it after touching `tuning.ts`, or what any condition does |
-| `npm run screens` | Every city to choose from, every driver, everything they can turn into, everything they say about each other, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and both papers in every city on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about half an hour. `ONLY=cast,choices npm run screens` does just those parts, and the parts are at the bottom of the script |
+| `npm run screens` | Every city to choose from, every driver, everything they can turn into, everything they say about each other, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages and every one with the city's two papers commenting on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about half an hour. `ONLY=cast,choices npm run screens` does just those parts, and the parts are at the bottom of the script |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and up to three minutes |
 | `npm run themes` | Reads every driver's theme and says what's wrong with it on paper. Then it plays them all, turns each one up or down until they're as loud as each other (`src/sound/themes/volumes.ts`), and writes [docs/themes.md](docs/themes.md). `npm run themes -- doris kev` does only those, `--paper` doesn't play anything, and `--save=folder` keeps the recordings with a picture of each. Run it after touching one. Needs Chromium and up to ten minutes |
 | `npm run instruments` | The same for what the themes are played on (`src/sound/themes/trims.ts`). Then run `npm run themes` |
@@ -56,8 +56,8 @@ For looking at rare things while developing:
   picks the days, `&style=1` which bot, and `&size=375x553` the phone.
 - `/gallery.html?only=gossip` is everything the drivers say about each other, in the bubble. `&who=doris,kev`
   picks who's talking, and `&size=360` how wide the phone is. `?only=chat` is everything they say to the player.
-- `/gallery.html?only=editions&stage=normal,future,fantasy,eldritch` is the two papers in each city, and takes the
-  same `seed`, `style` and `size`. `?only=journalists` is who writes them.
+- `/gallery.html?only=comments&stage=normal,future,fantasy,eldritch` is the front page for everything the two papers
+  in each city have something to say about, and takes the same `size`. `?only=journalists` is who writes for them.
 
 ## Hosting
 
@@ -135,8 +135,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     own, so it can't change how a day goes.
   - `chat.ts` is the same for what a driver says to the player: as they set off, or about a choice that's just been
     made. It never lands on a ride with gossip in it. `overheard` on a run is both, and they're told apart by id.
-  - `edition.ts` does the same for the two papers that come out instead on a day worth remembering.
-    `milestoneOf` in `progress.ts` says which days those are.
+  - `edition.ts` is the city's two other papers. They don't come out: on a day worth remembering `paper.ts` asks them
+    what they make of its story. `milestoneOf` in `progress.ts` says which days those are.
   - What opens at which level is `OPENS_AT` in `tuning.ts`, and `citiesFor` and `onBasics` in `progress.ts` say what
     that comes to. `unlocked.ts` is everything a day's brought that wasn't there before.
   - `familiar.ts` says how well the player knows each driver, what's come out about them and what's new.
@@ -152,9 +152,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   looks for the player. Data only. `changes.ts` is the change log, and the version. `companies.ts` is the taxi companies and who drives for them. `powers.ts` is the drivers who change, make deals or need feeding,
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
-  a quiet one. `papers/` has a file for each city, with everything its two papers have ever written, and
-  another each in `papers/cast/` for the 35 drivers who came later. `papers/local/` is what they make of
-  whatever only ever happens in Future City, Fantasy City or Eldritch City.
+  a quiet one. `papers/` has a file for each city, with everything its two papers have to say.
   `gossip.ts` is what the drivers say about each other, and what they make of each other. `chat.ts` is what they
   say to the player.
   - `cast/` is the 35 drivers who came later: `town.ts` is people from round here, `legends.ts` champions and
@@ -199,8 +197,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   there. `Passengers.tsx` is the list to pick one from. `Where.tsx` is where you pick a city. `Unlocks.tsx` is the page
   with everything new on it, after a day. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
-  `Edition.tsx` is the two papers, and measures itself instead. It comes in a piece of its own with its
-  typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
+  `Comments.tsx` is what the city's two papers say on it. It comes in a piece of its own with their
+  typefaces, and `rivals.ts` sends for it, so don't import it from anything that's always there.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it. Give it `among` and there are arrows from each of those to the next.
   `SoundTest.tsx` is the part of it that plays their music. `request` and `send` in `desk.ts` start it and stop it.
@@ -221,7 +219,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   and makes sure that a tap to close one doesn't press what's behind.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
-  player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
+  player, `power.css` gauges and debts, `paper.css` the front page, `comments.css` what the two papers say on it, `dossier.css` the drivers' dossiers,
   `report.css` the driver report, `companies.css` the taxi companies, `brief.css` the five stamps, the next appointment
   and whatever's going on, `where.css` choosing a city, `unlocks.css` what's new, `emblems.css` the cities' emblems,
   `soundtest.css` the sound test, `buttons.css` the edge round anything you can press,
@@ -314,20 +312,19 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   outcome costs has to be fair (see Choices).
 - **A headline:** 38 letters at most, hardly ever a “the”, no full stop, and never “you”, who the
   paper calls the passenger. It says what happened and doesn't let on that it's funny.
-- **What the two papers make of it:** nothing, unless you want to. A headline they've never seen goes in a
-  sentence they keep for that. One that's been written for has a pair in `covers` (`papers/normal.ts`),
-  under the headline word for word, so change both together or the tests will tell you which. Something that
-  only happens in one of the other two cities has its pair in `papers/local/`. `about` is
-  for a whole encounter, with a pair for when it went well and one for when it didn't. Each paper has a
-  voice, which is at the top of its file. No new facts and no amounts.
+- **What the two papers make of it:** nothing, unless you want to. Then it can't lead on a day worth remembering, and
+  something else does. If they've got something to say, it's in `covers` (`papers/normal.ts`), under the headline word
+  for word: one sentence on what happened, then a line or two from each of them about exactly that. Change the headline
+  and the tests will tell you. Something that can happen in every city needs its own in each. Read all four together.
+  [docs/writing.md](docs/writing.md) has who's who.
 - **A city's papers:** a file in `papers/`, two ids in `TitleId`, two journalists, two mastheads, and what
-  each of them looks like in `edition.css`.
+  each of them looks like in `comments.css`.
 - **A city** needs an emblem in `EMBLEMS` (`icons.tsx`): one shape with an outline, which nobody could take for one of the
   others at 18px, or in grey. `Emblem` is the picture, for next to the name. Anywhere else it's a `CityEmblem`, which says
   the name when it's tapped. The level it opens at goes in `OPENS_AT` (`tuning.ts`).
   It also needs its own inspector: an entry in `INSPECTOR` and one in `AGAIN` (`inspector.ts`), a variant of his
-  encounter, a scene, him from above in `src/art/inspector.tsx`, a perk with `after`, and a few lines in
-  `papers/inspector.ts`. `ONLY=inspector npm run screens` looks at every screen he's on. It needs a band for him as
+  encounter, a scene, him from above in `src/art/inspector.tsx`, a perk with `after`, and something for
+  the city's two papers to say about each way it can go. `ONLY=inspector npm run screens` looks at every screen he's on. It needs a band for him as
   well, in `INSPECTOR_THEME` (`sound/themes/inspector.ts`): the same tune on whatever they play there, written in D minor.
   `npm run themes -- inspector` turns it up or down.
 - **A condition:** its id in `ConditionId`, an entry in `conditions.ts`, an icon in `icons.tsx`, an

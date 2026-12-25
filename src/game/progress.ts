@@ -54,7 +54,7 @@ export interface Save {
   history: Partial<Record<DriverId, History>>;
   /** How much of each driver's dossier they've looked at, out of what's come out. */
   read: Partial<Record<DriverId, number>>;
-  /** How often each city's two papers have come out. */
+  /** How often each city's two papers have been asked to comment. */
   editions: Partial<Record<CityId, number>>;
   /** Drivers who've been on offer lately, latest last. */
   shown: DriverId[];
@@ -226,7 +226,7 @@ export const cityOf = (run: Run): CityId => run.city ?? 'normal';
 export type Milestone = 'perfect' | 'first' | 'best' | 'none';
 
 /**
- * Whether a finished day gets both of the city's papers, and why. It's about one in three: the first in
+ * Whether both of the city's papers get to comment on a finished day, and why. It's about one in three: the first in
  * each city, five out of five, the best one yet, and the ones where nobody got anywhere.
  */
 export function milestoneOf(run: Run, before: Save): Milestone | null {

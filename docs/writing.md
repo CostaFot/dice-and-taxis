@@ -88,54 +88,49 @@ gets cut short on somebody's phone.
 - **It's never unkind to the player.** It can report that it went badly. It can't have an opinion about it.
 - **An encounter's text is 150 letters at most,** and a headline's 38. `npm test` counts.
 
-## Writing the two papers
+## Writing for the two papers
 
-They come out on a day worth remembering, and every line is somebody's. They can be wrong about what it
-means and never about what happened. If two of them could have written it, it needs another go.
+The city's two papers comment on the Detour's story on a day worth remembering, and every line is somebody's. They can
+be wrong about what it means and never about what happened. If two of them could have written it, it needs another go.
 
 | | | |
 | --- | --- | --- |
 | The Red Light | Rex Ruckus | Sensationalist. It's a scandal, an outrage or a cover-up, and it's usually the taxis' fault. He demands inquiries, he has sources, and he's always cross about the wrong part. He's writing it and not shouting it |
 | The Gilded Gazette | Penelope Worthington | Refined, restrained and politely cutting. “One”, and never “I”. Reviews a disaster as if she'd been to dinner there. She's fond of anybody with manners, robbers included |
 | The Optimised Times | Vera Voltage | It's all good news, and there's an official word for it. She doesn't lie. She just won't call it a crash |
-| Null Signal | Patch Null | Small letters in the headline, short sentences, and it's no accident. They're suspicious of the thing next to the thing |
+| Null Signal | Patch Null | Short sentences, and it's no accident. They're suspicious of the thing next to the thing |
 | The Bent Quill | Marnie Thistle | Explains what everybody knows, carefully and wrong. Never sarcastic, never mean, and often left with a question |
 | The Royal Chronicle | Barnaby Scribble | “We”. It was done properly once, with a trumpet. He gives the year |
 | The Drowned Herald | Cordelia Dredge | “We”. Whoever's under the harbour is about to get up, and has been for thirty years. She's never frightened. She's looking forward to having them round, and she's thought about where they'd sit |
 | The Rational Observer | Leonard Plinth | “We”. There's an ordinary reason for everything, and it's usually the pipes. It's always harder to believe than what happened. He's patient about it |
 
-These go for all of them, and for any paper that comes later. Costa's brother found the first lot clunky (issue 13),
-and each of these is a reason why.
+These go for all of them, and for any paper that comes later. Costa's brother's rule for the page is on issue 49: make
+the event clear, make the reporting funny, then stop writing.
 
-- **The headline says who did what, by itself.** It's in the biggest type and it's read first, by somebody who hasn't
-  read the story (issue 41). Name the driver or the thing, and what happened to it, and be funny about that. “Somebody's
-  Sunday has been let out” was a riddle until you'd read about the jar. “Jar empties every road in the city” isn't, and
-  it's odder. To check, read thirty headlines in a row with the stories covered up.
-- **The story's clear the first time,** as above. Somebody who didn't see it happen knows who did what by the end of the
-  first sentence, whether or not they read the headline: “It was a wardrobe” has to say what was. It doesn't say the
-  headline again.
-- **Whole sentences, short ones included.** “Kev Pickett telephoned his” has lost a grandmother. A question's fine.
-- **First the news, then what this paper makes of it, then stop.** If the last sentence says why the one before it
-  was funny, it goes. “The flask was for afterwards. That is planning.” was finished after “afterwards”.
-- **The personality's in what they say.** Nobody types a word in capitals, unless that's its name. There's one
-  exclamation mark at most in a piece, headline included, and only in The Red Light. Most of his don't need it.
-- **A headline is one a newspaper would print.** Somebody does something, in the present: “Grandmother comes to taxi
-  driver’s rescue”, and not “A grandmother is sent for”. Formal is fine if it's on purpose, and it still has to be
-  how a person would put it.
-- **Only what happened.** They can have opinions, theories and long memories. They can't add anything to the
-  day.
-- **They don't all end the same way.** Not every story in the Gazette needs a “one” in it, and not every one of
+- **It's one piece of writing.** The headline, what happened, and then the two of them. Read all four together, in that
+  order, and by the end of the second everybody knows what went on.
+- **What happened is one plain sentence** that says who did what, for somebody who wasn't there. No joke, no opinion,
+  and nothing that the encounter didn't say. 115 letters at most.
+- **A comment's one or two short sentences,** 90 letters at most. It's about that event, and it makes sense without
+  guessing what the journalist means. If it would do for another event as well, it isn't finished.
+- **Two different ways of being wrong.** If both of them are being sarcastic, one of them's out of character. The joke
+  comes from who's talking and what they always think, and not from an odd detail that's been added.
+- **If there's only one good comment in it, leave it out.** Something else will lead that day. Nothing has to be covered.
+- **Whole sentences, short ones included.** A question's fine. If the last one says why the one before it was funny, it goes.
+- **The personality's in what they say.** Nobody types a word in capitals, unless that's its name. One exclamation mark
+  at most, and only in The Red Light. Most of his don't need it.
+- **Only what happened.** They can have opinions, theories and long memories. They can't add anything to the day.
+- **They don't all end the same way.** Not every line in the Gazette needs a “one” in it, and not every one of
   Rex's ends with a question. Read ten in a row.
 
-The same thing in both of Normal City's papers, before and after:
+One of each, the way it's printed:
 
-| | It was | It is |
-| --- | --- | --- |
-| The Red Light | He rang his nan! She brought a spanner! Kev Pickett was in TROUBLE and Doris TURNED UP. With a FLASK. Does every cabbie have one of these? WHY NOT? | Cabbie’s nan shames every garage in the city. Kev Pickett rang his nan for help, and Doris arrived with a spanner and a flask. No garage in this city has ever brought us a flask. |
-| The Gilded Gazette | A grandmother is sent for. Kev Pickett telephoned his, and she came with a spanner and a flask. The flask was for afterwards. That is planning. | Grandmother comes to taxi driver’s rescue. Doris Pickett went to her grandson Kev’s aid with a spanner and a flask. One’s own mechanic has never thought to bring refreshments. |
-
-A headline's 48 letters at most and a story's 132. The headline has to be clear and funny on its own, because that's
-all the third story gets. Say who or what it's about: “go back” isn't one, and “go back for the washing machine” is.
+| | |
+| --- | --- |
+| The headline | Engine noise was a duck |
+| What happened | The noise in a taxi’s engine turned out to be a duck, and the taxi went much faster without it. |
+| Rex Ruckus | “How many more taxis are hiding ducks? We demand a search of every engine!” |
+| Penelope Worthington | “One knows the feeling. Every dinner party goes faster once a certain guest has left.” |
 
 ## Drivers on each other
 

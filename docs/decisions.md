@@ -660,44 +660,35 @@ thing that happened is the headline. It's called the Daily Detour.
 - **It's the same colours at any hour,** because it's printed. On a short phone the advert makes way for
   the photo.
 
-## The two papers
+## What the two papers say
 
-From the brief on rival newspapers, December 2026. Every city has two papers that can't stand each
-other, and on a day worth remembering both of them cover it. The Red Light and The Gilded Gazette in
-Normal City, The Optimised Times and Null Signal in Future City, The Bent Quill and The Royal Chronicle
-in Fantasy City, and The Drowned Herald and The Rational Observer in Eldritch City.
+Every city has two papers that can't stand each other: The Red Light and The Gilded Gazette in Normal City, The
+Optimised Times and Null Signal in Future City, The Bent Quill and The Royal Chronicle in Fantasy City, and The Drowned
+Herald and The Rational Observer in Eldritch City. They came out themselves for two days in December 2026, side by side
+in the Detour's place. Costa's brother kept having to work out what they were about, and on 25 December he asked for
+one page (issue 49): make the event clear, make the reporting funny, then stop writing.
 
-- **They come out about one day in three, in the Detour's place.** The first day in each city, five out
-  of five, none at all, and your best day yet. Every other day still ends on the Detour, so it's never
-  two papers' worth of reading in a row. Somebody who was already playing gets theirs after their next day.
-- **Three stories and nothing to press.** One lead each, the same size, and a third that goes to each
-  paper in turn. The third's a headline and the paper's name, with nothing under it (Costa's brother, 24 December),
-  so it's always one that was written about exactly what happened, if there is one. They nearly always lead on different things. About one time in four it's the same thing,
-  told two ways.
-- **Different versions of the truth, and the same facts.** Every story is about something that happened
-  that day, and starts from the Detour's headline for it. They can be wrong about how much it matters
-  and never about what happened. They don't say what anything cost, and never give away a trait nobody's
-  found out about.
-- **Anything that only happens in one city has a version from each of its papers.** So does everything
-  else, in Normal City. In the other two, whatever can happen anywhere has one for when it goes well and
-  one for when it doesn't, and there's one for why each of the 35 later drivers didn't turn up. Whatever's
-  new, or hasn't got one yet, goes in a sentence they keep for the purpose, with the real headline inside.
-- **Everything in them is clear the first time.** Whole sentences that say who did what, headlines a
-  newspaper would print, no word in capitals, and at most one exclamation mark, which only The Red Light
-  gets. Every piece was gone over for it (Costa's brother, 24 December). The tests check the capitals and the
-  exclamation marks, and [writing.md](writing.md) has the rest.
-- **Five out of five isn't always the story.** Somebody who's good at this has a lot of those days, so
-  something that happened on the way usually beats it. When it does lead, each paper has eight ways to
-  say so.
-- **What each of them does to a page** (the stamp, the footnote, the black bars, the question at the
-  bottom) turns up a bit less than half the time, and is the first thing to go on a short phone. The
-  slogans are the last.
-- **The headline takes whatever room there is.** Each paper is set on the phone, with the biggest
-  headline that leaves everything else on the page. Nothing scrolls, down to 375 × 553.
-- **They only arrive when they're needed,** with their typefaces, during the last receipt. If they don't
-  turn up in two and a half seconds the day ends on the Detour, and nobody's told.
+- **There's one newspaper, and it's the Daily Detour.** On a day worth remembering both of the city's papers comment on
+  its story, one or two short sentences each, next to whoever wrote it and the name the way that paper prints it. The
+  long stories, the stamps, the footnotes, the slogans and the black pen went.
+- **The days are the ones they used to come out on,** about one in three. The first in each city, five out of five, none
+  at all, and your best day yet. On all the others the Detour comes without them, so that it stays special and the
+  jokes don't come round again so soon.
+- **What happened is said first,** in one plain sentence under the photo, where the driver's quote usually is. Nobody
+  has to guess what a comment's about.
+- **They only comment on something written for exactly that ending.** There are no lines that would do for anything,
+  and none that two endings share. That's why they were never clear. So on those days the Detour leads with the biggest
+  thing that both of them have got something to say about. If there isn't one, it's an ordinary Detour.
+- **One more headline at the bottom,** and nothing under it. It's something else that really happened, from another
+  journey if there was one. The rest of the news and the advert make way.
+- **The page is the game's and the names are theirs.** The reading's all in the game's own type. Each paper gets a strip
+  of its own colour, its name in its own typeface, and its journalist, and the two of them face each other.
+- **On a short phone what's under the headline comes first.** The date goes, then the photo gets shorter, and on the
+  shortest the points go as well. They're at the top of the next page.
+- **What they say only arrives when it's needed,** with the typefaces, during the last receipt. If it doesn't turn up in
+  two and a half seconds it's an ordinary Detour, and nobody's told.
 - **It isn't a system.** Nobody's counting readers, the journalists don't remember you, and nothing in
-  the rules looks at it. All that's kept is how many editions there have been in each city.
+  the rules looks at it. All that's kept is how many of those days there have been in each city.
 
 ## What the driver thinks of you
 
@@ -938,11 +929,10 @@ Ware. A lot of their lines are his, and so are their colours.
   of them must never wear is at the top of their part of [cast.md](cast.md).
 - **Mariner's in capitals,** all of it, and nobody else ever is. His lines are shorter to make up for it, and
   `shouts` puts a name in capitals when he's the one saying it. Where the game's talking about him it doesn't shout. In a
-  headline the papers keep to their own style.
+  headline he's written like anybody else.
 - **DriverGuy never speaks.** `silent` puts what he does in italics wherever anybody else would be quoted, and with no
   quotation marks: the card, the ride, the results, the front page, the chat and the gossip. You hear his armour instead of
-  a voice, one move for each sentence. He's left out of two encounters where the driver says something, and the
-  papers have a piece of their own for when he cancels, because the usual ones quote the driver.
+  a voice, one move for each sentence. He's left out of two encounters where the driver says something.
 - **Una's sunglasses are never explained,** and there's never a joke about what she can see.
 - **DriverGuy's guitar is made the way that a real one is:** a string, turned up far too loud, squashed flat twice, and out
   through a speaker in a wooden box. It's in code like everything else that you hear, and the phone makes it once.

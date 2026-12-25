@@ -5,7 +5,7 @@ import { INK, Ink, Puff } from './kit.tsx';
 /**
  * Whoever writes for the two papers. They're printed, so each one is drawn in their own paper's ink
  * on their own paper's stock, plus the one or two colours it can afford. The paints are set on
- * `.rival` in edition.css: `--stock`, `--spot` and `--tint`, with `--outline` for the ink.
+ * `.rival` in comments.css: `--stock`, `--spot` and `--tint`, with `--outline` for the ink.
  */
 
 const STOCK = 'var(--stock)';

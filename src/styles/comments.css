@@ -1,0 +1,270 @@
+/*
+ * What the city's two papers make of the Detour's story. The page is the Detour's. Theirs is a strip of
+ * their own paper each, with whoever wrote it, and the name the way they print it at home.
+ */
+
+.comments {
+  display: grid;
+  gap: 6px;
+  margin: 0 var(--gutter) 9px;
+}
+
+.rival {
+  --outline: var(--print);
+  /* What the name's printed on. */
+  --band: var(--stock);
+  --name: var(--print);
+  --face: 64px;
+  display: grid;
+  grid-template-columns: var(--face) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  margin: 0;
+  border: 2px solid var(--ink);
+  background: var(--stock);
+  color: var(--print);
+}
+
+/* They face each other, which is as close as they get. */
+.rival:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) var(--face);
+}
+
+.rival > svg {
+  grid-row: 1 / 3;
+  align-self: end;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: var(--face);
+  background: var(--tint);
+}
+
+.rival:nth-child(even) > svg {
+  grid-column: 2;
+}
+
+.rival:nth-child(even) > :is(figcaption, blockquote) {
+  grid-column: 1;
+}
+
+.rival > figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 23px;
+  padding: 0 8px;
+  background: var(--band);
+  color: var(--name);
+  white-space: nowrap;
+}
+
+.rival:nth-child(even) > figcaption {
+  grid-row: 1;
+}
+
+.rival-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rival-name svg {
+  flex: none;
+  height: 19px;
+}
+
+.rival-by {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.rival > blockquote {
+  align-self: center;
+  margin: 0;
+  padding: 4px 8px 5px;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.14;
+  text-wrap: pretty;
+}
+
+/* The Red Light: whatever ink was left. */
+
+.rival-redLight {
+  --stock: #f2d7a0;
+  --print: #171717;
+  --spot: #b52227;
+  --tint: #e0a868;
+  --band: var(--spot);
+  --name: #f5f0e6;
+}
+
+.rival-redLight .rival-name {
+  font: 400 16px/1 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+/* The Gilded Gazette: a gold line under everything, including the reader. */
+
+.rival-gildedGazette {
+  --stock: #fbf5e6;
+  --print: #2b2320;
+  --spot: #a37f2c;
+  --tint: #ece0c0;
+}
+
+.rival-gildedGazette > figcaption {
+  box-shadow: inset 0 -1.5px 0 var(--spot);
+}
+
+.rival-gildedGazette .rival-name {
+  font: italic 800 min(4.2cqw, 17px) / 1 'Playfair Display', Georgia, serif;
+}
+
+/* Hers is the longest name there is. */
+.rival-gildedGazette .rival-by {
+  font-size: min(3.2cqw, 12.5px);
+}
+
+/* The Optimised Times: clean and bright. */
+
+.rival-optimisedTimes {
+  --stock: #f1f6f9;
+  --print: #10182b;
+  --spot: #00d9d0;
+  --tint: #d8e5ec;
+  --band: linear-gradient(90deg, var(--spot) 68%, #2c3b5c 0) bottom / 100% 3px no-repeat #10182b;
+  --name: #fff;
+}
+
+.rival-optimisedTimes .rival-name {
+  font: 400 12px/1 Michroma, 'Arial Black', sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.rival-optimisedTimes .rival-name svg {
+  height: 15px;
+}
+
+/* Null Signal: this isn't here. */
+
+.rival-nullSignal {
+  --stock: #10182b;
+  --print: #dfe8f2;
+  --spot: #f02c91;
+  --tint: #2b3757;
+  --name: #fff;
+}
+
+/* The drawing's still in black. */
+.rival-nullSignal > svg {
+  --outline: #05080f;
+}
+
+.rival-nullSignal > figcaption {
+  border-bottom: 2px dashed var(--spot);
+}
+
+/* It's been printed three times. */
+.rival-nullSignal .rival-name {
+  font: 400 24px/1 VT323, monospace;
+  letter-spacing: -0.02em;
+  text-shadow:
+    -1.5px 0 var(--spot),
+    1.5px 0 #1fb9b2;
+  text-transform: uppercase;
+}
+
+/* The Bent Quill: cut out of a plank. */
+
+.rival-bentQuill {
+  --stock: #e8d6ae;
+  --print: #493b31;
+  --spot: #315b48;
+  --tint: #cdb07a;
+  --band: var(--spot);
+  --name: #f3e8cb;
+}
+
+.rival-bentQuill .rival-name {
+  font: 700 19px/1 Almendra, Georgia, serif;
+}
+
+.rival-bentQuill .rival-name svg {
+  --outline: #f3e8cb;
+  --stock: var(--spot);
+}
+
+/* The Royal Chronicle: it's always looked like this, and it always will. */
+
+.rival-royalChronicle {
+  --stock: #f4e9cd;
+  --print: #493b31;
+  --spot: #9a653f;
+  --tint: #dcc79c;
+}
+
+.rival-royalChronicle > figcaption {
+  border-bottom: 3px double var(--spot);
+}
+
+.rival-royalChronicle .rival-name {
+  font: 700 min(4.4cqw, 18px) / 1 UnifrakturCook, Georgia, serif;
+}
+
+/* The Drowned Herald: it was down there for a while, and it's dried out nicely. */
+
+.rival-drownedHerald {
+  --stock: #dcebdf;
+  --print: #12343a;
+  --spot: #1f7d7f;
+  --tint: #a5d2c2;
+  --band: var(--print);
+  --name: #eaf6ee;
+}
+
+.rival-drownedHerald .rival-name {
+  font: 400 17px/1 Spirax, Georgia, serif;
+}
+
+.rival-drownedHerald .rival-name svg {
+  --outline: #eaf6ee;
+  --stock: var(--spot);
+}
+
+/* The Rational Observer: straight lines, and nothing wrong with the corner. */
+
+.rival-rationalObserver {
+  --stock: #ece8dc;
+  --print: #2c2b2f;
+  --spot: #8a6f4d;
+  --tint: #cfd0c4;
+}
+
+.rival-rationalObserver > figcaption {
+  border-bottom: 2.5px solid var(--print);
+}
+
+.rival-rationalObserver .rival-name {
+  font: 700 16px/1 'Zilla Slab', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+@container phone (max-height: 740px) {
+  .comments {
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  .rival {
+    --face: 56px;
+  }
+  .rival > figcaption {
+    height: 21px;
+    padding-inline: 7px;
+  }
+  .rival > blockquote {
+    padding: 3px 7px 4px;
+    font-size: 14.5px;
+  }
+}

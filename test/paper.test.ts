@@ -70,7 +70,10 @@ describe('headlines', () => {
   });
 
   it('fill the width on every phone, and never go over it', () => {
-    for (const [width, height] of [[316, 100], [331, 83], [331, 105], [346, 141], [386, 158]] as const) {
+    // The second lot are what's left for it when the city's other papers are on the page as well.
+    const without = [[316, 100], [331, 83], [331, 105], [346, 141], [386, 158]] as const;
+    const under = [[316, 65], [331, 54], [331, 68], [346, 92], [386, 103]] as const;
+    for (const [width, height, least] of [...without.map((size) => [...size, 0.5] as const), ...under.map((size) => [...size, 0.25] as const)]) {
       for (const news of written) {
         const lines = setHeadline(news, width, height);
         const tall = lines.reduce((sum, { size }) => sum + size * CAPITAL, 0) + GAP * width * (lines.length - 1);
@@ -80,7 +83,8 @@ describe('headlines', () => {
           expect(widthOf(text) * size, news).toBeLessThanOrEqual(width + 0.01);
           expect(size, `${news} at ${width}`).toBeGreaterThan(26);
         }
-        expect(Math.max(...lines.map(({ text, size }) => widthOf(text) * size)) / width, news).toBeGreaterThan(0.5);
+        // “Bees” can only get so wide when it can't get any taller.
+        expect(Math.max(...lines.map(({ text, size }) => widthOf(text) * size)) / width, news).toBeGreaterThan(least);
       }
     }
   });

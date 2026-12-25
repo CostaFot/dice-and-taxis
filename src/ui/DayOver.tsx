@@ -29,7 +29,7 @@ const WORDS = {
 /** When the points go up. The band's already been, for the paper. */
 const RISE = { wait: BAR.waits, takes: BAR.fills };
 
-/** Seconds for the paper to get here. It's in paper.css and edition.css as well. */
+/** Seconds for the paper to get here. It's in paper.css as well. */
 const LANDS = 0.9;
 
 /** Fills the bar from where it was, one level at a time. */
@@ -106,7 +106,7 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   const kept = run.results.filter((result) => result.onTime).length;
   const words = WORDS[run.ending === 'complete' ? (kept === JOURNEYS ? 'perfect' : 'complete') : (run.ending ?? 'late')];
   const owed = perksOwed(save);
-  // On a day worth remembering both the city's papers come out. On all the others there's the Detour, and if they don't turn up.
+  // On a day worth remembering the city's two papers get to comment. If they don't turn up it's an ordinary Detour.
   const rivals = useRivals(milestoneOf(run, before) && cityOf(run));
   const unlocks = unlockedBy(before, save);
   const [page, setPage] = useState<Page>('paper');
@@ -124,17 +124,19 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
       play([{ play: 'shuffle' }, ...levelCues(before.points, save.points)]);
       setPage('points');
     };
-    const party = (
-      <>
-        {run.ending === 'complete' && <Salute of={kept === JOURNEYS ? 'perfect' : 'done'} wait={LANDS} once={`${run.seed} over`} />}
-        {run.ending === 'broke' && <Burst of="moth" wait={LANDS} once={`${run.seed} over`} />}
-      </>
-    );
-    const paper = (name: string, page: ReactNode) => (
+    return (
       <>
         {strip}
-        <Sheet name={name} className="sheet-page">
-          {page}
+        <Sheet name="paper" className="sheet-page">
+          {rivals === 'coming' ? (
+            <div style={{ flex: 1 }} />
+          ) : (
+            <div className="paper-lands">
+              <FrontPage run={run} you={save.you ?? SOMEBODY} number={save.days} rivals={rivals} />
+              {run.ending === 'complete' && <Salute of={kept === JOURNEYS ? 'perfect' : 'done'} wait={LANDS} once={`${run.seed} over`} />}
+              {run.ending === 'broke' && <Burst of="moth" wait={LANDS} once={`${run.seed} over`} />}
+            </div>
+          )}
           <footer className="actions">
             <button type="button" className="button" onClick={turn}>
               Turn the page
@@ -142,23 +144,6 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
           </footer>
         </Sheet>
       </>
-    );
-    if (rivals === 'coming') return paper('edition', <div style={{ flex: 1 }} />);
-    if (rivals) {
-      const { Edition, press } = rivals;
-      return paper(
-        'edition',
-        <Edition run={run} before={before} city={cityOf(run)} press={press} number={save.days}>
-          {party}
-        </Edition>,
-      );
-    }
-    return paper(
-      'paper',
-      <div className="paper-lands">
-        <FrontPage run={run} you={save.you ?? SOMEBODY} number={save.days} />
-        {party}
-      </div>,
     );
   }
   const [next, onwards] = owed > 0 ? ['Pick a perk', () => setPage('perks')] : unlocks.length > 0 ? ['See what’s new', () => setPage('unlocks')] : ['Another day', game.start];
