@@ -23,6 +23,34 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.34.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Every four days, a taxi company makes you its favourite. Its drivers do twice as much for you for the next four.', ticket: 'COS-570', issue: 3 },
+      { says: 'It’s the company that likes you most. If it’s a tie, you choose.', ticket: 'COS-570', issue: 3 },
+      { says: 'On the third day something big is on, and it’s on the way to your first appointment. “Which city?” says what it is.', ticket: 'COS-570', issue: 3 },
+      { says: 'The home screen shows which of the four days it is, above the companies. Only days you play count.', ticket: 'COS-570', issue: 3 },
+    ],
+  },
+  {
+    version: '0.33.2',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The home screen has a different line about today’s 5 appointments every day. It blames you for most of them.', ticket: 'COS-650', issue: 47 },
+      { says: 'During the day it says how it’s going, like “2 down, 3 to go”.', ticket: 'COS-650', issue: 47 },
+    ],
+  },
+  {
+    version: '0.33.1',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The music’s louder, and it doesn’t get out of the way of encounters any more. Encounters have been informed.', ticket: 'COS-652', issue: 39 },
+      { says: 'Your driver’s tune carries on over the results, until you press “Next appointment”.', ticket: 'COS-652', issue: 39 },
+      { says: 'Gearshift’s tune starts with the good part. He’s checked it.', ticket: 'COS-542', issue: 39 },
+      { says: 'Viola still stops in the middle of her tune, but not for as long. She had more to say.', ticket: 'COS-542', issue: 39 },
+    ],
+  },
+  {
     version: '0.33.0',
     date: '2026-12-25',
     changes: [

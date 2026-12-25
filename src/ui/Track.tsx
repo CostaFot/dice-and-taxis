@@ -17,7 +17,7 @@ import { game, open } from './store.ts';
  * end of the last one when it's a tie.
  */
 
-const TRACK_CARD = 'four-days';
+const TRACK_CARD = 'every-four-days';
 
 /** What's on today, once it's settled which city that's in. */
 function eventToday(save: Save, run: Run | null): string | null {
@@ -36,9 +36,9 @@ function sayDay(day: number, save: Save, run: Run | null): [string, string] {
 /** The four of them, with something else on the two that are different. */
 function Days({ day }: { day: number }) {
   return (
-    <span className="track-days" aria-hidden="true">
+    <span className="four-stops" aria-hidden="true">
       {Array.from({ length: TRACK.days }, (_, i) => (
-        <span key={i} className={i + 1 < day ? 'track-gone' : i + 1 === day ? 'track-now' : undefined}>
+        <span key={i} className={i + 1 < day ? 'stop-gone' : i + 1 === day ? 'stop-now' : undefined}>
           {i + 1 === TRACK.event ? '!' : i + 1 === TRACK.days ? <Icon name="heart" size={15} /> : i + 1}
         </span>
       ))}
@@ -53,7 +53,7 @@ export function Track({ save, run }: { save: Save; run: Run | null }) {
   const [what, more] = sayDay(day, save, run);
   return (
     <>
-      <button type="button" className="track" popoverTarget={TRACK_CARD}>
+      <button type="button" className="four-days" popoverTarget={TRACK_CARD}>
         <Days day={day} />
         <span>
           <strong>{what}</strong>
@@ -61,7 +61,7 @@ export function Track({ save, run }: { save: Save; run: Run | null }) {
         </span>
       </button>
       <div id={TRACK_CARD} className="about" popover="auto" role="dialog" aria-label="Every four days" tabIndex={-1}>
-        <article className="rules-card track-card">
+        <article className="rules-card four-card">
           <h3>Every four days</h3>
           <dl>
             <dt>

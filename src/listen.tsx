@@ -137,8 +137,8 @@ function playRadio(id: DriverId, tell: (state: Going['state'] | null) => void): 
   current?.stop();
   const desk = speaker();
   const out = desk.ctx.createGain();
-  // The radio's meant to be a bit quieter than this in the game. Here it's as loud as the themes.
-  out.gain.value = (LEVELS[`music/${id}`] ?? 0.2) * 1.41;
+  // The radio's a bit quieter than the themes in the game. Here it's as loud.
+  out.gain.value = (LEVELS[`music/${id}`] ?? 0.2) * 1.12;
   out.connect(desk.master);
   const tune = RADIO[id];
   const began = desk.ctx.currentTime + 0.06;

@@ -7,7 +7,7 @@ import { driver, DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
-import { SURGE_REASONS } from '../src/content/words.ts';
+import { EVERY_DAY, SURGE_REASONS } from '../src/content/words.ts';
 import { FORMS, MOVES, POWERS } from '../src/content/powers.ts';
 import { SONGS } from '../src/content/songs.ts';
 import { cityOf } from '../src/game/city.ts';
@@ -27,6 +27,7 @@ import { bigIn } from '../src/game/track.ts';
 import { SOMEBODY } from '../src/game/you.ts';
 import type { Theme } from '../src/sound/themes/theme.ts';
 import { isDialogue } from '../src/ui/format.ts';
+import { sayToday } from '../src/ui/today.ts';
 import { COMPANIES, COMPANY_IDS, WORKS_FOR } from '../src/content/companies.ts';
 import { FAMILIAR, LOYALTY, OPENS_AT } from '../src/game/tuning.ts';
 import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Loyalty, Ride, Run } from '../src/game/types.ts';
@@ -1258,11 +1259,11 @@ async function home(page: Page): Promise<void> {
         await check(page, `${where}, ${id}’s card`);
         await page.ask(`document.querySelector(':popover-open')?.hidePopover()`);
       }
-      if ((await page.ask<number>(`document.querySelectorAll('.track').length`)) !== (save.days < LOYALTY.quiet ? 0 : 1)) report('the four days should be there once the companies are', where);
+      if ((await page.ask<number>(`document.querySelectorAll('.four-days').length`)) !== (save.days < LOYALTY.quiet ? 0 : 1)) report('the four days should be there once the companies are', where);
       if (save.days >= LOYALTY.quiet) {
-        await page.ask(`document.querySelector('.track').click()`);
+        await page.ask(`document.querySelector('.four-days').click()`);
         await sleep(30);
-        if (await page.ask<boolean>(`(() => { const card = document.querySelector(':popover-open .track-card'); return !card || card.scrollHeight > card.clientHeight + 1; })()`)) report('has to scroll the card about the four days', where);
+        if (await page.ask<boolean>(`(() => { const card = document.querySelector(':popover-open .four-card'); return !card || card.scrollHeight > card.clientHeight + 1; })()`)) report('has to scroll the card about the four days', where);
         await check(page, `${where}, the four days’ card`);
         await page.ask(`document.querySelector(':popover-open')?.hidePopover()`);
       }
@@ -1284,6 +1285,26 @@ async function home(page: Page): Promise<void> {
       else if (card[0] < 0 || card[1] > height || card[2] > card[1]) report('the change log’s too tall', where);
       await glowSwitch(page, where);
     }
+  }
+  // What it says about today, where there's the least room for it. The button that gets them into a taxi has to be there under it.
+  const [width, height] = PHONES[0];
+  await page.size(width, height);
+  const says = async (day: number, how: string, run?: Run) => {
+    await start(page, { ...newSave(), days: day - 1, you: SOMEBODY }, run);
+    await sleep(40);
+    const where = `${width}×${height}, home on day ${day}${how}`;
+    await check(page, where);
+    const [said, button] = await page.ask<[string, number]>(`[document.querySelector('.today .lead').textContent, document.querySelector('.where-to').getBoundingClientRect().bottom]`);
+    if (said !== sayToday(day, run ?? null)) report('doesn’t say what today’s like', where);
+    if (button > height) report('the button’s under the edge of the phone', where);
+  };
+  for (let day = 1; day < 2 + EVERY_DAY.length; day++) await says(day, '');
+  for (const went of ['y', 'yy', 'yyy', 'yyyy', 'n', 'yn', 'yyyn']) {
+    const run = newRun();
+    run.results = [...went].map((made) => ({ onTime: made === 'y', highlights: [] as Highlight[] }) as Run['results'][number]);
+    run.misses = run.results.filter(({ onTime }) => !onTime).length;
+    run.index = went.length;
+    await says(2, `, after ${went}`, run);
   }
 }
 
