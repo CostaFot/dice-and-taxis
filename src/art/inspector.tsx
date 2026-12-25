@@ -377,6 +377,60 @@ export const FromAbove = ({ city }: { city: CityId }) => (
   </g>
 );
 
+/** What's more important than you are, once you've lost him. The other things on the map stand up, so these do. */
+const STOPPED_FOR: Record<CityId, ReactNode> = {
+  // With its ticket.
+  normal: (
+    <>
+      <path d="M-13-8h26l-4 15H-9z" fill="#F2B21C" />
+      <path d="M-14-10h28v4h-28z" fill="#FFD460" />
+      <path d="M-8-10l5-6 6 3 4-3 2 6z" fill="#8797A8" />
+      <path d="M-3-3h7v8h-7z" fill="#FFF" strokeWidth={1.4} />
+      <path d="M-1 0h3M-1 2.5h3" stroke={OXBLOOD} strokeWidth={1.2} />
+    </>
+  ),
+  future: (
+    <>
+      <path d="M-9-17H9V9H-9z" fill="#E0407E" />
+      <path d="M-6-14h8v14h-8z" fill="#8CFFEA" strokeWidth={1.4} />
+      <path d="M-6-9.5h8M-6-5h8" strokeWidth={1.2} />
+      <path d="M-6 3h8v3h-8z" fill="#17060C" strokeWidth={1.2} />
+      <circle cx={5.5} cy={-10} r={1.3} fill="#FFF" strokeWidth={1} />
+    </>
+  ),
+  fantasy: (
+    <>
+      {[[-11, 3], [1, -4], [11, 5]].map(([x, y]) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <path d="M-6 0q0 5 6 5t6-6l-5 1-1-4q-1-4-4-3t-2 4z" fill="#FFF" strokeWidth={1.6} />
+          <path d="M-4-4l-4 1 4 1" fill="#FF9A0A" strokeWidth={1.2} />
+        </g>
+      ))}
+    </>
+  ),
+  // He's got a stick. It isn't long enough.
+  eldritch: (
+    <>
+      <path d="M-15 3q-1-7 8-6 5-5 11-1 11-1 11 5 0 6-12 6-6 3-10 0-8 1-8-4z" fill="#4FB4D8" />
+      <path d="M-8 3q4-2 8 0M3 0q3-1.5 6 0" stroke="#FFF" strokeWidth={1.4} />
+      <path d="M0 4V-17" strokeWidth={4} />
+      <path d="M0 3V-17" stroke="#FFE9B0" strokeWidth={1.6} />
+    </>
+  ),
+};
+
+/** By the side of the road, a little way in front of him. */
+export function StoppedFor({ city, angle }: { city: CityId; angle: number }) {
+  const turn = ((angle + 48) * Math.PI) / 180;
+  return (
+    <g transform={`translate(${(Math.cos(turn) * 34).toFixed(1)} ${(Math.sin(turn) * 34).toFixed(1)})`}>
+      <g className="stopped-for" fill="none" stroke={INK} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round">
+        {STOPPED_FOR[city]}
+      </g>
+    </g>
+  );
+}
+
 /** For the things he leaves on doors, at any size. */
 export const Notice = ({ size }: { size: number }) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">

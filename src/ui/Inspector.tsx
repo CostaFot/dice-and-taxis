@@ -1,16 +1,19 @@
 import { Icon } from '../art/icons.tsx';
-import { Notice } from '../art/inspector.tsx';
+import { INSPECTOR_SCENES, Notice } from '../art/inspector.tsx';
+import { INK } from '../art/kit.tsx';
 import { Outside } from '../art/Windscreen.tsx';
 import { CITIES } from '../content/cities.ts';
 import { INSPECTOR } from '../content/inspector.ts';
+import { Burst } from '../fx/Burst.tsx';
 import { inspectorIn, isChased, isUnusual, losing } from '../game/chase.ts';
 import { atFirst } from '../game/powers.ts';
-import type { Save } from '../game/progress.ts';
+import { caughtIn, type Save } from '../game/progress.ts';
 import type { CityId, DriverId, Run } from '../game/types.ts';
 import { Chance, Effect, GoingOn } from './parts.tsx';
 
 /** Inspector Yesterday, wherever he isn't an encounter: on the front door, in the mirror, and on the home screen. */
 
+const LOST = 'You’ve lost him';
 const HOW = 'A quicker taxi’s likelier to lose him. None of them can promise.';
 
 /** Fair warning, before there's a clock to worry about. */
@@ -28,7 +31,7 @@ export function Warning({ run }: { run: Run }) {
           <Notice size={40} />
           <div>
             <h3>{INSPECTOR.name}</h3>
-            <p>{run.chase?.again ? again : first}</p>
+            <p>{run.chase?.again || run.chase?.back ? again : first}</p>
             <ul>
               <li className="effect-bad">
                 <Icon name="minus" size={14} />
@@ -48,19 +51,25 @@ export function Warning({ run }: { run: Run }) {
 
 /**
  * It's about the journey and not about anybody in it, so the first line's the same whoever's being looked at. The
- * second is how it's likely to go with them. It has a place of its own between the map and the sheet.
+ * second is how it's likely to go with them. It has a place of its own between the map and the sheet, and it keeps it
+ * once they've lost him, until they get out.
  */
 export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
-  if (!isChased(run)) return null;
   const { ride } = run;
+  const lost = ride?.lost !== undefined;
+  if (!isChased(run) && !lost) return null;
+  const { now } = inspectorIn(run).away;
   return (
     <>
-      <button type="button" className="pursuit" popoverTarget="about-inspector">
+      <button type="button" className={`pursuit ${lost ? 'pursuit-lost' : ''}`} popoverTarget="about-inspector">
         <span>
           <Notice size={30} />
-          <strong>Inspector activity detected</strong>
+          {lost && <Burst of="yes" beside once={`${run.seed} ${run.index} lost him`} />}
+          <strong>{lost ? LOST : 'Inspector activity detected'}</strong>
           <small>
-            {id ? (
+            {lost ? (
+              now
+            ) : id ? (
               <>
                 <Chance of={losing(run, ride ?? { driver: id, ...atFirst(run, id) }, false)} /> of losing him
               </>
@@ -76,8 +85,8 @@ export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
         <article className="condition">
           <Notice size={40} />
           <div>
-            <h3>{INSPECTOR.name}</h3>
-            <p>He’s after you on this journey, about a permit. {HOW}</p>
+            <h3>{lost ? LOST : INSPECTOR.name}</h3>
+            <p>{lost ? `${now}. He’ll be looking for you again tomorrow.` : `He’s after you on this journey, about a permit. ${HOW}`}</p>
           </div>
         </article>
       </div>
@@ -85,15 +94,20 @@ export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
   );
 }
 
-/** What it says about a city he might be in. It's never more than that: he often isn't. */
-export const UNUSUAL = 'Unusual activity detected';
+/** What it says about a city he might be in. It's never more than that, because he often isn't. */
+const UNUSUAL = 'Unusual activity detected';
+/** And about the one he's in, for somebody who lost him yesterday. They know who it is by now. */
+const LOOKING = 'The inspector’s looking for you';
+
+export const markFor = (back: boolean): string => (back ? LOOKING : UNUSUAL);
 
 /** The same on the day's map, with whatever else is going on. */
 export function UnusualBadge({ run }: { run: Run }) {
   if (!isUnusual(run)) return null;
+  const back = run.chase?.back === true;
   return (
     <li>
-      <button type="button" className="badge badge-unusual" aria-label={UNUSUAL} popoverTarget="about-unusual">
+      <button type="button" className="badge badge-unusual" aria-label={markFor(back)} popoverTarget="about-unusual">
         <span>
           <Notice size={24} />
         </span>
@@ -102,8 +116,8 @@ export function UnusualBadge({ run }: { run: Run }) {
         <article className="condition">
           <Notice size={40} />
           <div>
-            <h3>{UNUSUAL}</h3>
-            <p>Somebody’s been asking taxi drivers for their paperwork. It may be nothing.</p>
+            <h3>{markFor(back)}</h3>
+            <p>{back ? 'You lost him yesterday, so he’s come here. He’ll be after you later today.' : 'Somebody’s been asking taxi drivers for their paperwork. It may be nothing.'}</p>
           </div>
         </article>
       </div>
@@ -111,10 +125,33 @@ export function UnusualBadge({ run }: { run: Run }) {
   );
 }
 
+const ART = '0 12 206 178';
+
+/** Somewhere they've only ever lost him. It's all they saw of him, so there's nothing to read about him either. */
+function Shadow({ id }: { id: CityId }) {
+  const { outside: Him } = INSPECTOR_SCENES[INSPECTOR.cities[id].scene as keyof typeof INSPECTOR_SCENES];
+  return (
+    <span className="villain">
+      <svg className="villain-shadow" viewBox={ART} aria-hidden="true">
+        <filter id={`shadow-${id}`}>
+          <feFlood floodColor={INK} />
+          <feComposite in2="SourceAlpha" operator="in" />
+        </filter>
+        <g filter={`url(#shadow-${id})`}>
+          <Him />
+        </g>
+      </svg>
+      <span className="villain-where">
+        {CITIES[id].name} <strong>You got away</strong>
+      </span>
+    </span>
+  );
+}
+
 function Villain({ id }: { id: CityId }) {
   const { vehicle, scene, blurb, quote } = INSPECTOR.cities[id];
   const art = (
-    <svg viewBox="0 12 206 178" aria-hidden="true">
+    <svg viewBox={ART} aria-hidden="true">
       <Outside scene={scene} city={id} light="day" conditions={[]} />
     </svg>
   );
@@ -139,19 +176,21 @@ function Villain({ id }: { id: CityId }) {
   );
 }
 
-/** Who's been after them, and where. There's nothing to win here. It's only so you know the face. */
+/** Who's caught them, and where. There's nothing to win here. It's only so you know the face. */
 export function Villains({ save }: { save: Save }) {
   const cities = Object.keys(INSPECTOR.cities) as CityId[];
-  const seen = cities.filter((id) => save.inspector[id] !== undefined);
+  const caught = caughtIn(save);
   return (
     <section className="people">
       <h2>
-        Villains <span>{seen.length} of {cities.length}</span>
+        Villains <span>{caught.length} of {cities.length}</span>
       </h2>
       <div className="villains">
         {cities.map((id) =>
-          seen.includes(id) ? (
+          caught.includes(id) ? (
             <Villain key={id} id={id} />
+          ) : save.inspector[id] !== undefined ? (
+            <Shadow key={id} id={id} />
           ) : (
             <span key={id} className="stranger" aria-hidden="true">
               ?

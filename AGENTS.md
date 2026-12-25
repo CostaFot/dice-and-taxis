@@ -38,8 +38,9 @@ For looking at rare things while developing:
 
 - `/?stage=future` starts days in that city without asking, `/?city=aliens,rain` with those conditions,
   and `/?seed=7` repeats a day. `/?chase=1` has the inspector on the first journey, and `&again` is for
-  somebody he's met. `/?unusual` marks a city and puts him in it, as on the days he could come. They apply
-  when a day starts, so finish the current one first, or switch to an empty passenger.
+  somebody he's met. `/?unusual` marks a city and puts him in it, as on the days he could come, and `&again` is
+  for the day after somebody's lost him. They apply when a day starts, so finish the current one first, or switch to
+  an empty passenger.
 - `/?open` has every city and driver open, whatever level you're on. A passenger from before 25 December 2026 has that
   anyway, so to see how it starts for somebody new, use an empty one.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
