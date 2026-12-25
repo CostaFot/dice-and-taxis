@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ABILITIES } from '../src/content/abilities.ts';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
@@ -76,6 +77,15 @@ describe('encounters', () => {
 
   it('always have something to choose when there’s no money', () => {
     for (const { id, choices } of ENCOUNTERS) if (choices) expect(choices.some(({ cost }) => !cost), id).toBe(true);
+  });
+});
+
+describe('the buttons under the drivers', () => {
+  it('say what they do in three words, because that’s all there’s room for', () => {
+    for (const { does, name } of Object.values(ABILITIES)) {
+      expect(does.split(' ').length, name).toBe(3);
+      expect(does.length, name).toBeLessThanOrEqual(15);
+    }
   });
 });
 
