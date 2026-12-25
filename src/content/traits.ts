@@ -10,7 +10,7 @@ const list: Trait[] = [
   {
     id: 'grandma',
     name: 'Grandma mode',
-    blurb: 'Rides take a quarter longer. Police and engines leave her alone.',
+    blurb: 'Drives 25% slower. Police and engines leave her alone.',
     drive: 1.25,
     weights: { police: 0.35, mechanical: 0.2 },
   },
@@ -23,7 +23,7 @@ const list: Trait[] = [
   {
     id: 'speedDemon',
     name: 'Speed demon',
-    blurb: 'Rides take a quarter less time. The police notice.',
+    blurb: 'Drives 25% faster. The police notice.',
     drive: 0.75,
     weights: { police: 2 },
     mods: { police: -2 },
@@ -151,7 +151,7 @@ const list: Trait[] = [
   {
     id: 'bickering',
     name: 'Bickering',
-    blurb: 'Rides take a tenth longer. Nobody wants to interrupt.',
+    blurb: 'Drives 10% slower. Nobody wants to interrupt.',
     drive: 1.1,
     mods: { conflict: 3 },
   },
@@ -230,7 +230,7 @@ const list: Trait[] = [
   {
     id: 'backDoors',
     name: 'Knows the tunnels',
-    blurb: 'Rides take a fifth less time. Adds 3 to rolls about finding the way.',
+    blurb: 'Drives 20% faster. Adds 3 to rolls about finding the way.',
     drive: 0.8,
     mods: { route: 3 },
   },

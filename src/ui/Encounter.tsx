@@ -14,18 +14,18 @@ import { allOrNothing, canChoose, costOf, fill, oddsFor, refusalOf, rollSeconds,
 import { cityFor } from '../game/run.ts';
 import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
-import type { ActiveEncounter, Band, Choice as Option, DriverId, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
+import type { ActiveEncounter, Choice as Option, DriverId, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
+import { RESULTS } from '../content/words.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { bounce } from '../sound/desk.ts';
 import { Opens } from './Dossier.tsx';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Gauge, MoveChoices, Moves } from './Power.tsx';
-import { Chance, Change, Choice, SecretCard, Sheet, Speech, Toast, TopBar, YourPhoto } from './parts.tsx';
+import { useToldOfClock } from './Card.tsx';
+import { Chance, Change, Choice, Result, SecretCard, Sheet, Speech, Toast, TopBar, YourPhoto } from './parts.tsx';
 import { game, useStore } from './store.ts';
 import { TurnName, useTurn } from './Turn.tsx';
-
-const BANDS: Record<Band, string> = { disaster: 'Disaster', rough: 'Rough', fine: 'Fine', brilliant: 'Brilliant' };
 
 /** How far through a roll we are: null while the dice are in the air, then steps landed. */
 function landed(active: ActiveEncounter): number | null {
@@ -58,8 +58,8 @@ function Track({ roll, shown, extreme, live, first }: TrackProps) {
       <div className="track-zones" aria-hidden="true">
         {(extreme ? (['disaster', 'brilliant'] as const) : (['disaster', 'rough', 'fine', 'brilliant'] as const)).map((band) => (
           <span key={band} className={`zone zone-${band} ${done && roll.band === band ? 'zone-on' : ''}`}>
-            {band === (extreme ? 'brilliant' : 'fine') && <span className="track-goal">{DICE.fine}</span>}
-            {BANDS[band]}
+            {band === (extreme ? 'brilliant' : 'fine') && <span className="track-goal">{DICE.fine}+</span>}
+            {RESULTS[band]}
             {live && done && roll.band === band && <Burst of={band} />}
           </span>
         ))}
@@ -73,7 +73,13 @@ function Track({ roll, shown, extreme, live, first }: TrackProps) {
       </div>
       <ul className="sums">
         <li className={shown === null ? 'sum' : 'sum sum-in'}>
-          <strong>{shown === null ? '?' : dice}</strong> dice
+          {shown === null ? (
+            'Rolling'
+          ) : (
+            <>
+              Rolled <strong>{dice}</strong>
+            </>
+          )}
         </li>
         {roll.steps.map((step, i) => (
           <li key={step.label} className={`sum ${shown !== null && i < shown ? 'sum-in' : ''} ${step.value > 0 ? 'sum-up' : 'sum-down'}`}>
@@ -192,10 +198,15 @@ function Prospects({ run, option, choice }: { run: Run; option: Option; choice: 
 
 function Choices({ run, item }: { run: Run; item: Item }) {
   const d = driver((run.ride as Ride).driver);
+  const choose = (choice: number) => {
+    // It says that it's stopped until the first one of these has been answered.
+    game.explain('clock');
+    game.act({ type: 'choose', choice });
+  };
   return (
     <div className="choices">
       {optionsFor(run, item).map((option, i) => (
-        <Choice key={option.label} label={fill(option.label, d)} disabled={!canChoose(run, option) || refusalOf(run, i) !== null} onPick={() => game.act({ type: 'choose', choice: i })}>
+        <Choice key={option.label} label={fill(option.label, d)} disabled={!canChoose(run, option) || refusalOf(run, i) !== null} onPick={() => choose(i)}>
           <Prospects run={run} option={option} choice={item.choices ? i : null} />
         </Choice>
       ))}
@@ -217,7 +228,9 @@ function Effects({ run, ride, active, outcome }: { run: Run; ride: Ride; active:
   if (lost > 0) list.push({ what: <Change minutes={lost} />, good: false });
   if (lost > minutes) list.push({ what: <Change minutes={minutes - lost} />, good: true });
   for (const [i, { label: what, amount }] of sums.entries()) {
-    if (amount !== 0) list.push({ what: <Change money={changes[i] ?? 0}>{what}</Change>, good: amount > 0 });
+    const took = changes[i] ?? 0;
+    // With nothing in your pocket a street light costs you nothing, and there's nothing to say about it.
+    if (took !== 0) list.push({ what: <Change money={took}>{what}</Change>, good: amount > 0 });
   }
   const meter = POWERS[ride.driver]?.meter;
   const by = meterMove(run, ride, { ...active, rolled: active.roll !== null });
@@ -237,6 +250,7 @@ function Effects({ run, ride, active, outcome }: { run: Run; ride: Ride; active:
 
 export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; active: ActiveEncounter; first: boolean }) {
   const { you } = useStore().save;
+  const told = useToldOfClock();
   const d = driver(ride.driver);
   const item = tale(run, active);
   const shown = landed(active);
@@ -256,7 +270,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   return (
     <>
       <MapStage run={run}>
-        <TopBar run={run} note={first && active.stage === 'setup' ? 'The clock’s stopped' : undefined} onHome={game.home} />
+        <TopBar run={run} note={!told && active.stage === 'setup' ? 'The clock’s stopped' : undefined} onHome={game.home} />
       </MapStage>
       <div className={`view ${more ? 'view-more' : ''} ${wordy ? 'view-wordy' : ''} ${bursting ? 'view-bursting' : ''}`}>
         <Windscreen
@@ -303,8 +317,8 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
               {secret ? (
                 <SecretCard who={d.short} name={secret.name} />
               ) : (
-                <h1 className={active.good ? 'went-well' : 'went-badly'}>
-                  {cause?.name ?? (active.roll ? BANDS[active.roll.band] : item.title)}
+                <h1 className={cause || !active.roll ? (active.good ? 'went-well' : 'went-badly') : 'went'}>
+                  {cause?.name ?? (active.roll ? <Result of={active.roll.band} /> : item.title)}
                   {live.current && !active.roll && <Burst of={active.good ? 'fine' : 'rough'} />}
                 </h1>
               )}

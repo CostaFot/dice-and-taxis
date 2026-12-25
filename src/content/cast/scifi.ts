@@ -25,7 +25,7 @@ export const SCIFI_TRAITS: readonly Trait[] = [
     blurb: 'Three conversations in four never start.',
     avoids: { chance: 0.75, tags: ['conversation'], text: 'Somebody was about to start a conversation. {driver} looked at them.' },
   },
-  { id: 'hugeGloves', name: 'Huge gloves', blurb: 'Adds 4 to crime and 3 to traffic. Takes 3 off errands. He can’t pick anything up.', mods: { crime: 4, traffic: 3, errand: -3 } },
+  { id: 'hugeGloves', name: 'Huge gloves', short: 'Gloves', blurb: 'Adds 4 to crime and 3 to traffic. Takes 3 off errands. He can’t pick anything up.', mods: { crime: 4, traffic: 3, errand: -3 } },
   {
     id: 'theLook',
     name: 'The look',
@@ -45,7 +45,7 @@ export const SCIFI_TRAITS: readonly Trait[] = [
 
   /* Una Ware */
   { id: 'goodListener', name: 'Good listener', blurb: 'Twice the conversations. Adds 4 to them.', weights: { conversation: 2 }, mods: { conversation: 4 } },
-  { id: 'scenicRoute', name: 'Scenic route', blurb: 'A tenth longer. Adds 2 to finding the way.', drive: 1.1, mods: { route: 2 } },
+  { id: 'scenicRoute', name: 'Scenic route', blurb: 'Drives 10% slower. Adds 2 to finding the way.', drive: 1.1, mods: { route: 2 } },
   { id: 'sunglasses', name: 'The sunglasses', blurb: 'Adds 2 to police, crime and crowds. She would rather not discuss it.', mods: { police: 2, crime: 2, crowd: 2 } },
 ];
 

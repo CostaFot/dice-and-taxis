@@ -6,7 +6,7 @@ import { wayOf } from '../game/run.ts';
 import type { Driver, Run, TraitId } from '../game/types.ts';
 import { Card } from './Card.tsx';
 import { explain, meterFor } from './explain.ts';
-import { MeterRules } from './Power.tsx';
+import { MeterRules, startsAt } from './Power.tsx';
 
 /** What today's weather and so on add to this one's rolls on the way, or take off them. */
 function Today({ run, id }: { run: Run; id: TraitId }) {
@@ -27,7 +27,7 @@ function Badge({ run, driver, id, secret = false }: { run: Run; driver: Driver; 
           <Today run={run} id={id} />
         </span>
       </button>
-      <Card id={card} name={name} aside={driver.short}>
+      <Card id={card} name={name} aside={driver.short} small={meter && startsAt(meter)}>
         <p>{blurb}</p>
         {lines.length > 0 && (
           <ul className="exactly">

@@ -38,13 +38,13 @@ const forms: Form[] = [
   },
 
   // Barry Burst. Runs on success and pasties.
-  { id: 'hungryBarry', trait: 'hungry', name: 'Barry, hungry', does: 'Takes 2 off every roll until he’s fed.', when: { always: -2 } },
+  { id: 'hungryBarry', trait: 'hungry', name: 'Barry, hungry', does: 'Takes 2 off every roll until fed.', when: { always: -2 } },
   { id: 'barry', trait: 'powerSurge', name: 'Barry', does: 'Mint at 5 Power.' },
   {
     id: 'superBarry',
     trait: 'powerSurge',
     name: 'Mint Barry',
-    does: 'Adds 2 to every roll, and a tenth faster. Strawberry at 8.',
+    does: 'Adds 2 to every roll, and drives 10% faster. Strawberry at 8.',
     when: { always: 2 },
     drive: 0.9,
     report: { still: 'Things are going well for Barry, so his hair’s gone mint.', was: 'Barry’s hair goes mint when things go well. They did, for a while.' },
@@ -53,7 +53,7 @@ const forms: Form[] = [
     id: 'megaBarry',
     trait: 'powerSurge',
     name: 'Strawbarry',
-    does: 'Adds 3 to every roll, and a fifth faster. Burns 1 Power a stop.',
+    does: 'Adds 3 to every roll, and drives 20% faster. Burns 1 Power a stop.',
     when: { always: 3 },
     drive: 0.8,
     meter: -1,
@@ -77,12 +77,12 @@ const forms: Form[] = [
 
   // Voltage. More is more, up to a point.
   { id: 'idle', trait: 'electricBoost', name: 'Idling', does: 'Charged at 2, overloaded at 4.' },
-  { id: 'charged', trait: 'electricBoost', name: 'Charged', does: 'Adds 1 to every roll, and a seventh faster.', when: { always: 1 }, drive: 0.85 },
+  { id: 'charged', trait: 'electricBoost', name: 'Charged', does: 'Adds 1 to every roll, and drives 15% faster.', when: { always: 1 }, drive: 0.85 },
   {
     id: 'overloaded',
     trait: 'overload',
     name: 'Overloaded',
-    does: 'Adds 3 to every roll, and nearly a third faster. Burns 1 Charge and ƒ10 of fuses a stop.',
+    does: 'Adds 3 to every roll, and drives 30% faster. Burns 1 Charge and ƒ10 of fuses a stop.',
     when: { always: 3 },
     drive: 0.7,
     stops: { money: -10, label: 'Fuses' },
@@ -107,12 +107,12 @@ const forms: Form[] = [
   { id: 'sulking', trait: 'cuteDistraction', name: 'Sulking', does: 'Takes 1 off every roll. Wants its ears rubbed.', when: { always: -1 } },
 
   // Gearshift. Certified in three configurations.
-  { id: 'taxiMode', trait: 'alternateMode', name: 'Taxi Mode', does: 'A tenth faster.', drive: 0.9 },
+  { id: 'taxiMode', trait: 'alternateMode', name: 'Taxi Mode', does: 'Drives 10% faster.', drive: 0.9 },
   {
     id: 'robotMode',
     trait: 'alternateMode',
     name: 'Robot Mode',
-    does: 'Adds 4 against people and animals. A tenth slower.',
+    does: 'Adds 4 against people and animals. Drives 10% slower.',
     drive: 1.1,
     mods: { crime: 4, conflict: 4, medical: 4, crowd: 4, animal: 4, police: 4 },
     report: { still: 'Gearshift turned into a robot and walked here. You were inside.', was: 'Gearshift was a robot for part of the way. You were inside.' },
@@ -121,7 +121,7 @@ const forms: Form[] = [
     id: 'heavyMode',
     trait: 'alternateMode',
     name: 'Heavy Mode',
-    does: 'Adds 4 to roads and engines, but takes 3 off in narrow streets. A quarter slower.',
+    does: 'Adds 4 to roads and engines, but takes 3 off in narrow streets. Drives 25% slower.',
     drive: 1.25,
     mods: { mechanical: 4, traffic: 4, route: 4 },
     places: { oldToll: -3, muchHonking: -3 },
@@ -140,7 +140,7 @@ const forms: Form[] = [
   // Lady Overdrive. The budget is the enemy.
   { id: 'standby', trait: 'powerBudget', name: 'Power available', does: 'Another protocol takes 2 of it.' },
   { id: 'drained', trait: 'powerBudget', name: 'Power gone', does: 'Takes 1 off every roll.', when: { always: -1 } },
-  { id: 'mobility', trait: 'combatProtocols', name: 'Mobility', does: 'A quarter faster, and delays are halved.', drive: 0.75, minutes: { lost: 0.5 } },
+  { id: 'mobility', trait: 'combatProtocols', name: 'Mobility', does: 'Drives 25% faster, and delays are halved.', drive: 0.75, minutes: { lost: 0.5 } },
   { id: 'defence', trait: 'combatProtocols', name: 'Defence', does: 'Adds 1 to every roll. No disasters, and half the charges.', softens: true, charges: 0.5, when: { always: 1 } },
   { id: 'analysis', trait: 'combatProtocols', name: 'Target Analysis', does: 'Tells you how the dice will land.', foresight: true },
 
@@ -276,7 +276,7 @@ const moves: Move[] = [
     id: 'mobility',
     trait: 'combatProtocols',
     label: 'Mobility',
-    does: 'A quarter faster, and delays are halved',
+    does: 'Drives 25% faster, and delays are halved',
     says: 'Mobility it is. Brace. That’s an order, and a suggestion.',
     at: ['start', ...ANY_TIME],
     from: 1,
@@ -432,7 +432,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
     meter: {
       id: 'wishes',
       name: 'Wishes owed',
-      about: 'When a roll goes badly she can make it go perfectly instead, once a ride. That’s one more wish you owe her.',
+      about: 'Once a ride, she can make a bad roll go perfectly.',
       most: 3,
       start: 0,
       better: 'down',

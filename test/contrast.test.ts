@@ -65,6 +65,26 @@ describe('the colours', () => {
     for (const on of ['field', 'card']) expect(contrast(hex(colours, 'lip'), hex(colours, on)), `--lip on --${on}`).toBeGreaterThanOrEqual(3);
   });
 
+  /** What the writing's on, and the edge that `.result` in app.css makes out of it, which is half of each. */
+  const LABELS = ['disaster', 'rough', 'fine', 'brilliant', 'no-roll'];
+  const between = (one: string, other: string) =>
+    `#${[1, 3, 5].map((at) => Math.round((parseInt(one.slice(at, at + 2), 16) + parseInt(other.slice(at, at + 2), 16)) / 2).toString(16).padStart(2, '0')).join('')}`;
+
+  it.each(Object.entries(SURFACES))('of how a roll went can be read, and seen, on %s', (_, colours) => {
+    const ink = hex(colours, 'outline');
+    for (const label of LABELS) {
+      const of = hex(colours, label);
+      expect(contrast(ink, of), `the words on --${label}`).toBeGreaterThanOrEqual(READABLE);
+      // Either it stands out by itself or its edge does. The one that's a heading has a darker edge, and it's on the field.
+      expect(Math.max(contrast(of, hex(colours, 'card')), contrast(between(of, ink), hex(colours, 'card'))), `--${label} on --card`).toBeGreaterThanOrEqual(3);
+      expect(Math.max(contrast(of, hex(colours, 'field')), contrast(ink, hex(colours, 'field'))), `--${label} on --field`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('of how a roll went never depend on the time of day', () => {
+    for (const label of LABELS) expect(new Set(Object.values(SURFACES).map((colours) => hex(colours, label))).size, label).toBe(1);
+  });
+
   it.each(Object.entries(SURFACES))('of money, minutes and news can be read on a card on %s', (_, colours) => {
     for (const ink of ['good', 'bad', 'secret']) expect(contrast(hex(colours, ink), hex(colours, 'card')), `--${ink}`).toBeGreaterThanOrEqual(READABLE);
     expect(contrast(hex(colours, 'secret'), hex(colours, 'secret-soft'))).toBeGreaterThanOrEqual(READABLE);

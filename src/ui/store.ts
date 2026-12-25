@@ -204,8 +204,8 @@ export const game = {
     remember(save);
   },
   shut: (): void => set({ dossier: null }),
-  /** They've read how a gauge works, so it doesn't have to open by itself again. */
-  explain(id: MeterId): void {
+  /** They've read how a gauge works, so it doesn't have to open by itself again. Or what a stopped clock looks like. */
+  explain(id: MeterId | 'clock'): void {
     if (state.save.explained.includes(id)) return;
     remember({ ...state.save, explained: [...state.save.explained, id] });
   },

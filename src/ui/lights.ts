@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { RED_LIGHT } from '../sound/cues.ts';
 
 /**
@@ -14,10 +15,27 @@ export const redFor = (now = performance.now()): number => Math.max(0, until - n
 
 export const atRedLight = (): boolean => redFor() > 0;
 
+const watching = new Set<() => void>();
+const changed = () => {
+  for (const tell of watching) tell();
+};
+
+/** The same, for whatever has to look different while it's red. Nothing else is moving, so nothing else would say. */
+export const useRedLight = (): boolean =>
+  useSyncExternalStore((tell) => {
+    watching.add(tell);
+    return () => watching.delete(tell);
+  }, atRedLight);
+
 /** It's on the map. Call what comes back when it's been taken away. */
 export function turnRed(now = performance.now()): () => void {
-  until = now + (RED_LIGHT.starts + RED_LIGHT.lasts) * 1000;
+  const lasts = (RED_LIGHT.starts + RED_LIGHT.lasts) * 1000;
+  until = now + lasts;
+  changed();
+  const green = setTimeout(changed, lasts + 1);
   return () => {
+    clearTimeout(green);
     until = 0;
+    changed();
   };
 }

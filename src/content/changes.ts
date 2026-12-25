@@ -23,11 +23,25 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.33.5',
+    version: '0.34.1',
     date: '2026-12-25',
     changes: [
       { says: 'The taxi doesn’t zoom off after an encounter. You get 2.5 seconds or more to see what happened, or what your driver’s become.', ticket: 'COS-655', issue: 50 },
       { says: 'Your time isn’t touched. You arrive on the same minute as before.', ticket: 'COS-655', issue: 50 },
+    ],
+  },
+  {
+    version: '0.34.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Disaster, Rough, Fine and Brilliant have a colour each. It’s the same one on the dice, in “What happened” and on the cards.', ticket: 'COS-649', issue: 46 },
+      { says: '“What happened” is a list now: how it went, what it was, and what it cost you. You were there for the rest.', ticket: 'COS-649', issue: 46 },
+      { says: 'The 8 on the dice track is under its line, and it’s an “8+”. From there on, it’s gone well.', ticket: 'COS-647', issue: 44 },
+      { says: 'If something costs money and you haven’t got any, we’ve stopped sending you a receipt for ƒ0.', ticket: 'COS-647', issue: 44 },
+      { says: 'The cards about gauges have a line for each thing: where it is, what it does, and what moves it.', ticket: 'COS-648', issue: 45 },
+      { says: 'Fast drivers say how fast. “A seventh faster” is “Drives 15% faster”.', ticket: 'COS-648', issue: 45 },
+      { says: 'A stopwatch with a red line through it means that the clock’s stopped. It’s always in the same corner.', ticket: 'COS-648', issue: 45 },
+      { says: 'Seven badges have shorter names, so that they fit when the weather’s got something to add.', ticket: 'COS-649' },
     ],
   },
   {

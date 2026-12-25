@@ -8,7 +8,7 @@ import { movesNow, owedFor } from '../game/powers.ts';
 import { fill } from '../game/ride.ts';
 import { cityFor, wayOf } from '../game/run.ts';
 import { SOON } from '../game/time.ts';
-import type { CityId, DistrictId, Driver, Form, FormId, Meter, Moment, Move, Owing, Run, Tag, Trait, TraitId } from '../game/types.ts';
+import type { Band, CityId, DistrictId, Driver, Form, FormId, Meter, Moment, Move, Owing, Run, Tag, Trait, TraitId } from '../game/types.ts';
 import { money, signed } from './format.ts';
 
 /**
@@ -112,7 +112,8 @@ const placed = (ids: readonly DistrictId[]): string => list(ids.map((id) => DIST
 /** “Adds 3 to”, or “Takes 2 off”. */
 const roll = (by: number, what: string): string => (by > 0 ? `Adds ${by} to ${what}.` : `Takes ${-by} off ${what}.`);
 
-const longer = (drive: number): string => `${part(Math.abs(1 - drive))} ${drive < 1 ? 'less time' : 'longer'}`;
+/** Something that takes 0.85 of the time is 15% faster. Everybody knows what that means, and nobody could picture a seventh. */
+const faster = (drive: number): string => `${Math.round(Math.abs(1 - drive) * 100)}% ${drive < 1 ? 'faster' : 'slower'}`;
 
 const WHEN: Record<Moment, [string, RegExp]> = {
   always: ['every roll', /every roll/i],
@@ -137,10 +138,10 @@ type Working = Numbers & Pick<Form, 'spends'>;
 
 /** How to say each of them. Anything new that a trait can do has to be here before it'll compile. */
 const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, all: Working) => Fact[] } = {
-  drive: (drive) => [{ text: `Rides take ${longer(drive)}.`, good: drive < 1, said: [new RegExp(`${part(Math.abs(1 - drive))} (of the time|less|longer|faster|slower)`, 'i')] }],
+  drive: (drive) => [{ text: `Drives ${faster(drive)}.`, good: drive < 1, said: [new RegExp(`(?<!\\d)${faster(drive)}`)] }],
   pace: (pace) =>
     grouped(pace).map(([drive, ids]) => ({
-      text: `Takes ${longer(drive)} to get through ${placed(ids)}.`,
+      text: `Drives ${faster(drive)} in ${placed(ids)}.`,
       good: drive < 1,
       said: ids.map((id) => new RegExp(DISTRICTS[id].name, 'i')),
     })),
@@ -207,7 +208,7 @@ const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, a
   fines: (times) => [{ text: times === 0 ? 'Never pays a fine.' : `Fines are ${times === 2 ? 'doubled' : `${times} times what they were`}.`, good: times < 1, said: [/\bfines?\b/i] }],
   price: (times) => [{ text: `Asks for about ${part(times)} of what a ride usually costs.`, good: true, said: [/of what/i] }],
   nightPrice: (times) => [{ text: `Asks for ${part(1 - times)} less after dark.`, good: true, said: [/after dark/i] }],
-  wander: ([least, most]) => [{ text: `Rides take anything from ${longer(least)} to ${longer(most)}.`, said: [/less|half/i, /more/i] }],
+  wander: ([least, most]) => [{ text: `Drives anything from ${faster(least)} to ${faster(most)}.`, said: [/faster/i, /slower/i] }],
   fixedPrice: () => [{ text: 'Takes the asking price and nothing less.', said: [/asking price/i] }],
   nightsOnly: () => [{ text: 'Only turns up after dark.', said: [/dusk|dark/i] }],
 };
@@ -264,52 +265,68 @@ function exactly(id: FormId): string {
   return factsOf(effects).map(({ text }) => text).join(' ');
 }
 
-/** What moves the meter by itself. */
-function movesByItself({ adds = {}, undiced }: Meter): string {
+/** One thing that moves a meter, and by how much. */
+export interface Moves {
+  /** How a roll went, if that's what does it. Null is a stop where nobody had to roll. */
+  band?: Band | null;
+  /** Anything else that does, or what else there is to it. */
+  what?: string;
+  by: string;
+}
+
+/** What moves the meter by itself. Each of them's everything that happens at a stop like that, so nobody has to add any of it up. */
+function movesByItself({ adds = {}, undiced }: Meter): Moves[] {
   const { good = 0, brilliant = 0, bad = 0, disaster = 0, stop = 0 } = adds;
-  const more = stop ? ' more' : '';
-  const what = undiced ? 'a stop' : 'a roll';
-  const says = [
-    stop && `${signed(stop)} at every stop`,
-    good && `${signed(good)} when ${what} goes well`,
-    brilliant && `${signed(good + brilliant)} when it goes brilliantly`,
-    bad && `${signed(bad)}${more} when ${good ? 'it' : what} goes badly`,
-    disaster && `${signed(bad + disaster)}${more} for a disaster`,
-  ].filter(Boolean);
-  return says.length > 0 ? `${says.join(', ')}.` : '';
+  const rolls: [Band, number][] = [
+    ['brilliant', good + brilliant],
+    ['fine', good],
+    ['rough', bad],
+    ['disaster', bad + disaster],
+  ];
+  const says: Moves[] = rolls.flatMap(([band, by]) => (by ? [{ band, by: signed(stop + by) }] : []));
+  if (undiced && good) says.push({ band: null, what: 'that goes well', by: signed(stop + good) });
+  if (undiced && bad) says.push({ band: null, what: 'that goes badly', by: signed(stop + bad) });
+  if (stop) says.push({ what: says.length > 0 ? 'Any other stop' : 'Every stop', by: signed(stop) });
+  return says;
 }
 
 /** What the player can do about it. Nothing about whatever they haven't found out, unless there's a button for it on the screen. */
-function movesByAsking(run: Run, d: Driver): string {
+function movesByAsking(run: Run, d: Driver): Moves[] {
   const known = knownTraits(run, d);
   const buttons = run.ride?.driver === d.id ? movesNow(run).map(({ move }) => move.id) : [];
-  const says = (POWERS[d.id]?.moves ?? []).flatMap((id) => {
+  const says = new Map<string, string[]>();
+  for (const id of POWERS[d.id]?.moves ?? []) {
     const { label, trait, meter, late } = MOVES[id];
-    return meter && (known.includes(trait) || buttons.includes(id)) ? [{ label, by: late ? `${signed(meter)}, or ${signed(late.meter)} once you’ve set off` : signed(meter) }] : [];
-  });
+    if (!meter || !(known.includes(trait) || buttons.includes(id))) continue;
+    const by = late ? `${signed(meter)}, or ${signed(late.meter)} once you’ve set off` : signed(meter);
+    says.set(by, [...(says.get(by) ?? []), label]);
+  }
   // Three protocols that all cost the same are one thing to know.
-  if (says.length > 2 && says.every(({ by }) => by === says[0]?.by)) return `${says[0]?.by}, for any of these: ${list(says.map(({ label }) => label))}.`;
-  return says.length > 0 ? `${says.map(({ label, by }) => `${label}: ${by}`).join('. ')}.` : '';
+  return [...says].map(([by, labels]) => ({ what: labels.join(', '), by }));
 }
 
-/** Everything that moves a meter, and where it'll be next time. `offered` is when what you can ask for is on the same card already. */
-export function meterSays(run: Run, d: Driver, meter: Meter, offered = false): string[] {
-  if (meter.owed) return [];
-  const stays = meter.keeps ? `If you get {them} again today, it’s where you left it.` : `It starts at ${meter.start} every ride.`;
-  return [movesByItself(meter), offered ? '' : movesByAsking(run, d), fill(stays, d)].filter(Boolean);
+/** Everything that moves a meter. `offered` is when what you can ask for is on the same card already. */
+export function meterMoves(run: Run, d: Driver, meter: Meter, offered = false): Moves[] {
+  if (meter.owed) return [{ what: 'Each wish', by: `+1, up to ${meter.most}` }, { what: 'Paying up', by: 'back to 0' }];
+  return [...movesByItself(meter), ...(offered ? [] : movesByAsking(run, d))];
+}
+
+/** Where it starts, and where it'll be next time. */
+export function meterStarts({ start, keeps, owed }: Meter): string {
+  if (owed) return '';
+  return keeps ? `Starts at ${start}, then it’s where you left it.` : `Starts at ${start} every ride.`;
 }
 
 /** Every number of times over that somebody can be owed, and what it comes to. */
 export const owedTable = (owing: Owing) => Array.from({ length: owing.most }, (_, i) => owedFor(owing, i + 1));
 
-const NTH = ['first', 'second', 'third', 'fourth'];
-
 /** What the table can't say. */
-export function owedSays(owing: Owing, d: Driver): string[] {
-  const each = Array.from({ length: owing.most }, (_, i) => `the ${NTH[i]} ${i === 0 ? 'is ' : ''}${money(owing.first + owing.more * i)}`);
+export function owedSays({ first, more, most }: Owing): string[] {
+  const rest = Array.from({ length: most - 1 }, (_, i) => money(first + more * (i + 1)));
   return [
-    `Those are totals: ${list(each)}. At ${owing.most} ${d.pronouns.they} grants no more.`,
-    'Paying clears the lot, and you can do it before any journey. Whatever’s still owed at the end of the day comes out of what you’ve got left.',
+    `Those are totals: ${money(first)} for the first${rest.length > 0 ? `, then ${list(rest)}` : ''}.`,
+    'You can pay before any journey. It clears the lot.',
+    'Anything still owed at the end of the day comes out of your money.',
   ];
 }
 
@@ -364,7 +381,7 @@ export function explain(run: Run, d: Driver, id: TraitId): Explained {
   return {
     name,
     blurb: says(blurb),
-    lines: [...always(id), ...today(run, id)].map((line) => ({ ...line, text: says(line.text) })),
+    lines: [...today(run, id), ...always(id)].map((line) => ({ ...line, text: says(line.text) })),
     moves: (POWERS[d.id]?.moves ?? []).filter((move) => MOVES[move].trait === id).map((move) => ({ label: MOVES[move].label, says: moveSays(MOVES[move], d) })),
   };
 }

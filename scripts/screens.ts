@@ -29,7 +29,7 @@ import { isDialogue } from '../src/ui/format.ts';
 import { sayToday } from '../src/ui/today.ts';
 import { COMPANIES, COMPANY_IDS, WORKS_FOR } from '../src/content/companies.ts';
 import { FAMILIAR, LOYALTY, OPENS_AT } from '../src/game/tuning.ts';
-import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
+import type { Band, CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { at, booking, called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
@@ -56,6 +56,8 @@ const PHONES = [
 ] as const;
 /** Enough of them for anything that takes a while. */
 const THREE = [PHONES[0], PHONES[2], PHONES[3]];
+
+const BANDS: readonly Band[] = ['disaster', 'rough', 'fine', 'brilliant'];
 
 /** Something in each city that you can go through or round, on the first journey of the day. */
 const CROSSROADS: Partial<Record<CityId, ConditionId>> = { normal: 'pigeons', future: 'parkingRevolt', fantasy: 'dragon', eldritch: 'roofCount' };
@@ -100,6 +102,18 @@ function look(): string[] {
     const box = other.getBoundingClientRect();
     if (under && under.right > box.left && under.left < box.right && under.bottom > box.top && under.top < box.bottom) say('runs into the minutes left', other);
   }
+  // However a list of results went, they're all the same size and what they're about starts in the same place.
+  for (const list of document.querySelectorAll('.highlights, .moves-it')) {
+    const labels = [...list.querySelectorAll<HTMLElement>('.result')];
+    if (new Set(labels.map((label) => [label.offsetWidth, label.offsetHeight].join('×'))).size > 1) say('results of different sizes', list);
+    if (new Set([...list.querySelectorAll('.highlight > p')].map((words) => Math.round(words.getBoundingClientRect().left))).size > 1) say('titles that don’t line up', list);
+    for (const label of labels) if (label.scrollWidth > label.clientWidth + 1) say('cut short', label);
+  }
+  // What a ride would leave you with is the exception, because no better and no worse is an answer.
+  for (const change of document.querySelectorAll('.change:not(.wallet *)')) if (/±|[+−]ƒ0(?!\d)/.test(change.textContent)) say('comes to nothing', change);
+  // The 8 belongs to the line, so nothing else is allowed near it.
+  const goal = document.querySelector('.track-goal')?.getBoundingClientRect();
+  for (const sum of goal ? document.querySelectorAll('.sums > li') : []) if (goal && sum.getBoundingClientRect().top < goal.bottom - 1) say('runs into the 8', sum);
   for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
   // The paper hides whatever's off the bottom of it, and the photo gives way before that. It might still
   // be on its way in, so these go by the size it's going to be.
@@ -157,7 +171,11 @@ async function start(page: Page, save: Save, run?: Run): Promise<void> {
 }
 
 /** Every gauge there is, for somebody who's been told about them all. Otherwise they'd open while something else was being looked at. */
-const TOLD = Object.values(POWERS).flatMap(({ meter }) => meter?.id ?? []);
+const GAUGES = Object.values(POWERS).flatMap(({ meter }) => meter?.id ?? []);
+/** And about the stopped clock, which has words next to it until they have. */
+const TOLD: Save['explained'] = [...GAUGES, 'clock'];
+/** How much taller those make a card. */
+const FIRST = 25;
 
 /** The same, for somebody who's had this many days already. */
 async function open(page: Page, run: Run, days = 1, rest: Partial<Save> = {}): Promise<void> {
@@ -230,9 +248,27 @@ async function cast(page: Page): Promise<void> {
       }
     }
   }
-  // Once you're in, their name's next to what they're charging, and at the end of a bad day that's three figures.
   const [narrowest] = PHONES;
   await page.size(...narrowest);
+  // Anything that's going on puts a number on somebody's badge, and most drivers can turn up in any city.
+  for (const { id, city, traitMods } of CONDITION_LIST) {
+    if (!traitMods) continue;
+    const run = startRun({ seed: 1, city, loadout: loadoutFor(newSave()), known: [] });
+    perform(run, { type: 'start' });
+    run.market.held = false;
+    for (let i = 0; i < 400 && !run.market.slots.some(Boolean); i++) advance(run, 0.1);
+    const offer = run.market.slots.find(Boolean);
+    if (!offer) throw new Error('Nobody about');
+    run.market.wave = 99;
+    for (const way of run.journey.ways) way.meets = [id];
+    const people = DRIVERS.filter((d) => (d.city ?? city) === city && [...d.traits, d.hidden].some((trait) => traitMods[trait]));
+    run.market.slots = people.map((d, i) => ({ ...offer, key: 1000 + i, driver: d.id, left: 600, stay: 600 }));
+    await open(page, run);
+    await sleep(400);
+    const short = await page.ask<string[]>(`[...document.querySelectorAll('.rows .trait')].filter((badge) => badge.getClientRects().length > 0 && badge.scrollWidth > badge.clientWidth + 1).map((badge) => badge.closest('.row').querySelector('.row-name').textContent + ', ' + badge.textContent)`);
+    for (const each of short) report(`cut short: ${each}`, id);
+  }
+  // Once you're in, their name's next to what they're charging, and at the end of a bad day that's three figures.
   for (const d of DRIVERS) {
     const run = riding(d.id, d.city ? { city: d.city } : {});
     (run.ride as Ride).fare = 125;
@@ -341,7 +377,7 @@ async function powers(page: Page): Promise<void> {
       // Everything there is to know about it opens over the top.
       if (!(await page.ask<boolean>(`(() => { const gauge = document.querySelector('.gauge'); gauge?.click(); return gauge !== null; })()`))) continue;
       await sleep(30);
-      const spills = await page.ask<boolean | null>(`(() => { const card = document.querySelector(':popover-open .rules-card'); return card && card.scrollHeight > card.clientHeight + 1; })()`);
+      const spills = await page.ask<boolean | null>(`(() => { const card = document.querySelector(':popover-open .rules-card'); return card && (card.scrollHeight > card.clientHeight + 1 || card.offsetHeight + ${FIRST + 24} > innerHeight); })()`);
       if (spills === null) report('nothing opens from the gauge', where);
       else if (spills) report('has to scroll the card about the gauge', where);
     }
@@ -378,7 +414,7 @@ async function cards(page: Page): Promise<void> {
       const spills = await page.ask<string[]>(`[...document.querySelectorAll('.badge-trait')].flatMap((badge) => {
         badge.click();
         const card = document.querySelector(':popover-open .rules-card');
-        const wrong = !card ? 'nothing opens from it' : card.scrollHeight > card.clientHeight + 1 ? 'has to scroll its card' : card.scrollWidth > card.clientWidth + 1 ? 'wider than its card' : null;
+        const wrong = !card ? 'nothing opens from it' : card.scrollHeight > card.clientHeight + 1 || card.offsetHeight + ${FIRST + 24} > innerHeight ? 'has to scroll its card' : card.scrollWidth > card.clientWidth + 1 ? 'wider than its card' : null;
         card?.parentElement.hidePopover();
         return wrong ? [badge.closest('.row').querySelector('.row-name').textContent + ', ' + badge.textContent + ': ' + wrong] : [];
       })`);
@@ -423,20 +459,43 @@ async function cards(page: Page): Promise<void> {
   for (const [id, { meter }] of Object.entries(POWERS) as [DriverId, NonNullable<(typeof POWERS)[DriverId]>][]) {
     if (!meter) continue;
     const run = called(id);
-    await open(page, run, 1, { explained: TOLD.filter((each) => each !== meter.id) });
+    await open(page, run, 1, { explained: GAUGES.filter((each) => each !== meter.id) });
     await sleep(1000);
     if ((await page.ask<string | undefined>(`${CARD}?.id`)) !== 'about-gauge') {
       report('doesn’t explain itself the first time', id);
       continue;
     }
     if ((await page.ask<number>(`document.querySelectorAll(':popover-open').length`)) !== 1) report('more than one card at once', id);
-    const itself = await page.ask<string>(`${CARD}.textContent`);
+    const rules = `${CARD}.querySelector('.rules-card').textContent`;
+    const itself = await page.ask<string>(rules);
+    // What's stopped is in the corner, and the first time it says so.
+    const corner = `(() => { const card = ${CARD}.getBoundingClientRect(); const { right, top } = ${CARD}.querySelector('.stopped-clock').getBoundingClientRect(); return [card.right - right, top - card.top].map(Math.round).join(); })()`;
+    const [words, where] = [await page.ask<string>(`${CARD}.querySelector('.about-clock').textContent`), await page.ask<string>(corner)];
+    if (!words.includes('The clock’s stopped')) report('doesn’t say what the watch means the first time', id);
     await page.tap(...(await middle(page, ':popover-open footer .button')));
     await sleep(1200);
     if (await isOpen(page)) report('explains itself twice', id);
     await page.ask(`document.querySelector('.gauge').click()`);
-    if ((await page.ask<string>(`${CARD}.textContent`)) !== itself) report('says something else when it’s asked', id);
+    // It grows on its way in.
+    await sleep(300);
+    if ((await page.ask<string>(rules)) !== itself) report('says something else when it’s asked', id);
+    if ((await page.ask<string>(`${CARD}.querySelector('.about-clock').textContent`)).trim() !== '') report('says what the watch means twice', id);
+    if ((await page.ask<string>(corner)) !== where) report('the watch isn’t where it was', id);
   }
+
+  // In the middle of something, with whatever you can ask of them on the same card.
+  await page.size(375, 553);
+  for (const [id, { meter }] of Object.entries(POWERS) as [DriverId, (typeof POWERS)[DriverId] & {}][]) {
+    if (!meter) continue;
+    const run = riding(id);
+    run.money = 95;
+    if (run.ride && !meter.owed) run.ride.gauge = Math.min(3, meter.most);
+    meet(run, 'roadworks', []);
+    await open(page, run);
+    await page.ask(`document.querySelector('.gauge').click()`);
+    if (await page.ask<boolean>(`(() => { const card = ${CARD}.querySelector('.rules-card'); return card.scrollHeight > card.clientHeight + 1; })()`)) report('has to scroll its card in the middle of something', id);
+  }
+  await page.size(390, 844);
 
   // On its side, nothing opens until it's the right way up, and a card that was open still is.
   await open(page, called('grit'), 1, { explained: [] });
@@ -556,6 +615,27 @@ async function reports(page: Page): Promise<void> {
       return [...songs, [`${short}’s secret`, after(1, learned)], [`something about ${short}`, facts[0]], ...(slipIn(talent) ? [[`${short}’s talent`, talent]] : []), ...turned];
     }),
   ) as Record<string, Run>;
+  // Every way a roll can go and no roll at all, with the longest names there are, for one driver and for two.
+  const titles = ENCOUNTERS.map(({ title }) => title).sort((a, b) => b.length - a.length);
+  for (const drivers of [['kev'], ['kev', 'doris']] as DriverId[][]) {
+    for (const index of [0, 3, 4]) {
+      const run = riding('doris');
+      if (run.ride) run.ride.stops = [];
+      until(run, () => run.phase === 'results');
+      const highlights = ([...BANDS, null] as const).map((band, i): Highlight => ({
+        driver: drivers[i % drivers.length] ?? 'kev',
+        title: titles[i] ?? '',
+        text: '',
+        minutes: -12,
+        money: 125,
+        good: true,
+        encounter: { id: 'roadworks', band, because: null, conditions: [] },
+      }));
+      Object.assign(run.results[0] ?? {}, { highlights, drivers });
+      run.index = index;
+      states[`${drivers.length} drivers and every result, on journey ${index + 1}`] = run;
+    }
+  }
   for (const [width, height] of THREE) {
     await page.size(width, height);
     for (const [name, run] of Object.entries(states)) {
@@ -675,7 +755,7 @@ async function goingOn(page: Page): Promise<void> {
         line.click();
         const card = document.querySelector(':popover-open');
         const box = card?.getBoundingClientRect();
-        const wrong = !card ? 'nothing opens from it' : box.top < 0 || box.bottom > innerHeight || card.scrollHeight > card.clientHeight + 1 || card.scrollWidth > card.clientWidth + 1 ? 'doesn’t fit on its card' : null;
+        const wrong = !card ? 'nothing opens from it' : box.top < ${FIRST / 2} || box.bottom > innerHeight - ${FIRST / 2} || card.scrollHeight > card.clientHeight + 1 || card.scrollWidth > card.clientWidth + 1 ? 'doesn’t fit on its card' : null;
         card?.hidePopover();
         return wrong ? [line.textContent + ': ' + wrong] : [];
       })`);
@@ -726,7 +806,8 @@ async function choices(page: Page): Promise<void> {
           if (run.encounter) run.encounter.says = most(d);
           // Anything that can happen on an ordinary day could be the first ever, and that comes with a tip.
           run.seen = [id];
-          await open(page, run, needs || because ? 1 : 0);
+          // So could the first time the clock's ever stopped, and that comes with some words.
+          await open(page, run, needs || because ? 1 : 0, { explained: GAUGES });
           const where = `${width}×${height}, ${id} with ${d.id}${when ? ` in ${when}` : ''}`;
           await check(page, where);
           if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
@@ -1657,6 +1738,8 @@ try {
   await page.go(HOME);
   for (const [name, part] of Object.entries({ nerves, goingOn, places, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, tunes, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
+  // Whatever was checked last might have left half a day behind, and not one that anybody could finish.
+  if (wanted('play')) await page.ask(`localStorage.clear()`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
     await page.go(HOME);
