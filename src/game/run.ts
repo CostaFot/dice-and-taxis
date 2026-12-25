@@ -503,6 +503,13 @@ export function moveOn(run: Run): void {
   beginJourney(run, run.journey.to, last.place);
 }
 
+/** Which appointment that is, for whoever wants to say so first. None, if this was the last. */
+export function nextUp(run: Run): Run['journey']['appointment'] | null {
+  const next = structuredClone(run);
+  moveOn(next);
+  return next.ending ? null : next.journey.appointment;
+}
+
 /** Puts the player out on the pavement, partway there, with the same deadline. */
 export function strand(run: Run, at: NodeId): void {
   const { journey } = run;
