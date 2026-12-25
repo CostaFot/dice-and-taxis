@@ -23,6 +23,16 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.32.1',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The music’s louder, and it doesn’t get out of the way of encounters any more. Encounters have been informed.', ticket: 'COS-652', issue: 39 },
+      { says: 'Your driver’s tune carries on over the results, until you press “Next appointment”.', ticket: 'COS-652', issue: 39 },
+      { says: 'Gearshift’s tune starts with the good part. He’s checked it.', ticket: 'COS-542', issue: 39 },
+      { says: 'Viola still stops in the middle of her tune, but not for as long. She had more to say.', ticket: 'COS-542', issue: 39 },
+    ],
+  },
+  {
     version: '0.32.0',
     date: '2026-12-25',
     changes: [

@@ -1,5 +1,4 @@
 import type { CityId, DriverId, SongId } from '../game/types.ts';
-import { redFor } from '../ui/lights.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
 import { BOOT, opening } from './boot.ts';
 import { HORNS, hums, says } from './cast.ts';
@@ -24,9 +23,10 @@ import { LATE, LOUNGE, type Tune } from './tunes.ts';
 interface Desk {
   ctx: AudioContext;
   /** The last thing before the speaker. */
-  cap: AudioNode;
+  last: AudioNode;
   /** Everything goes through here, so muting is one knob. */
   master: GainNode;
+  /** Where all the noises are made. The music doesn't come through it. */
   room: Kit;
   /** Music makes way for whatever's being said over it. A driver's own doesn't go as far away as the radio does. */
   duck: GainNode;
@@ -83,6 +83,7 @@ interface Turn {
 /** Somebody singing. It has nothing to do with whoever's got the floor, so that the end of a ride doesn't cut it short. */
 interface Encore extends Turn {
   by: DriverId;
+  starts: number;
   /** What they're singing now, and then whatever's waiting for them to finish it. */
   songs: Singing[];
 }
@@ -134,31 +135,36 @@ const spinning = (): boolean => turntable !== null && turntable.shown.is !== 'mi
 /** Somebody who's asked for some music wants to hear it, whether or not they've got the sound on. */
 const wanted = (): boolean => now().sound.on === true || spinning();
 
+/** Catches anything that's over this many decibels. It turns itself back up afterwards, which nobody asked for, so `back` undoes that. */
+function limit(ctx: AudioContext, to: AudioNode, { over, knee, ratio, back }: { over: number; knee: number; ratio: number; back: number }): AudioNode {
+  const cap = ctx.createDynamicsCompressor();
+  cap.threshold.value = over;
+  cap.knee.value = knee;
+  cap.ratio.value = ratio;
+  cap.attack.value = 0.002;
+  cap.release.value = 0.14;
+  const out = ctx.createGain();
+  out.gain.value = back;
+  cap.connect(out);
+  out.connect(to);
+  return cap;
+}
+
 function open(): Desk {
   // Any quicker than this and a phone can't keep up, and there are gaps in it.
   const ctx = new AudioContext({ latencyHint: 'balanced' });
-  // The last thing before the speaker: catches anything that's too much, like two horns at once.
-  const cap = ctx.createDynamicsCompressor();
-  cap.threshold.value = -7;
-  cap.knee.value = 5;
-  cap.ratio.value = 14;
-  cap.attack.value = 0.002;
-  cap.release.value = 0.14;
-  // It turns itself back up afterwards, and nobody asked it to.
-  const back = ctx.createGain();
-  back.gain.value = 0.64;
-  cap.connect(back);
-  back.connect(ctx.destination);
+  const last = limit(ctx, ctx.destination, { over: -2, knee: 2, ratio: 20, back: 0.91 });
   const master = ctx.createGain();
   if (now().sound.on !== true) master.gain.value = 0;
-  master.connect(cap);
-  const room = place(ctx, master);
+  master.connect(last);
+  // Two horns at once are too much. This is only for them, because it used to turn the music down with them.
+  const room = place(ctx, limit(ctx, master, { over: -7, knee: 5, ratio: 14, back: 0.64 }));
   const duck = level(room, 1, master);
   const under = level(room, 1, master);
   ctx.addEventListener('statechange', () => {
     if (ctx.state === 'running') stuck = 0;
   });
-  return { ctx, cap, master, room, duck, under, opened: performance.now() };
+  return { ctx, last, master, room, duck, under, opened: performance.now() };
 }
 
 /**
@@ -207,17 +213,15 @@ const ofCue = (cue: Exclude<Cue, { buzz: unknown }>): { id: string; sound: Sound
   return { id: `voice/${cue.who}`, sound: (k, t) => says(k, t, cue.who, cue.says, now().sound.music) };
 };
 
-/** Turns the music down from one time until another. Not so far that it sounds like it's stopped, because there's a horn every time you look at somebody. */
-function makeWay({ duck, under }: Desk, from: number, until: number, [radio, theirs]: readonly [radio: number, theirs: number] = [0.42, 0.55]): void {
-  // Nobody's band plays over a song. It's got one of its own, and it's in another key.
-  if (encore && encore.ends > from) {
-    radio = theirs = 0;
-    until = Math.max(until, encore.ends);
+/** Turns the music down a little, from one time until another. There's a horn every time you look at somebody and an encounter every few seconds, so any more than this and nobody could follow the tune. */
+function makeWay({ duck, under }: Desk, from: number, until: number, [radio, theirs]: readonly [radio: number, theirs: number] = [0.7, 0.8]): void {
+  const song = encore && encore.ends > from ? encore : null;
+  for (const [{ gain }, to] of [[duck, radio], [under, theirs]] as const) {
+    gain.setTargetAtTime(to, from, 0.1);
+    // Nobody's band plays over a song. It's got one of its own, and it's in another key.
+    if (song) gain.setTargetAtTime(0, Math.max(from, song.starts), 0.1);
+    gain.setTargetAtTime(1, song ? Math.max(until, song.ends) : until, 0.2);
   }
-  duck.gain.setTargetAtTime(radio, from, 0.09);
-  duck.gain.setTargetAtTime(1, until, 0.45);
-  under.gain.setTargetAtTime(theirs, from, 0.12);
-  under.gain.setTargetAtTime(1, until, 0.6);
 }
 
 /** Takes the floor back, quickly but without a click. */
@@ -276,7 +280,7 @@ function strikeUp({ ctx }: Desk, by: DriverId, song: SongId, outs: GainNode[], t
   // When it's heard, and not when it's worked out. Some speakers are a long way behind.
   const ms = (at: number) => performance.now() + (at - ctx.currentTime + (ctx.outputLatency || 0)) * 1000;
   const mine: Singing = { song, starts: ms(t), ends: ms(ends) };
-  encore = { by, outs: [...(encore?.outs ?? []), ...outs], ends, songs: [...(encore?.songs ?? []), mine] };
+  encore = { by, starts: encore?.starts ?? t, outs: [...(encore?.outs ?? []), ...outs], ends, songs: [...(encore?.songs ?? []), mine] };
   // Nobody else comes on until it's over.
   clear = Math.max(clear, mine.ends);
   setTimeout(() => {
@@ -366,7 +370,10 @@ export function test(id: string, sound: Sound): void {
 /* Music */
 
 /** Turns a driver's own music down until it's about as loud as their radio was. How loud that is is in `scripts/sounds.ts`, so change both together. */
-const THEIRS = 0.8;
+const THEIRS = 1;
+
+/** The inspector's band and the drums for a red light, which go over the top of somebody else's. */
+const OVER = { his: 1.25, drums: 1.4 };
 
 const pit = () => import('./themes/pit.ts');
 
@@ -400,19 +407,17 @@ function strike(next?: Tune | Theirs, beat?: number): void {
 }
 
 /** Puts somebody on the stage, and says how to work them. */
-function start({ ctx, under, master }: Desk, what: Tune | Theirs, to: AudioNode, beat?: number): Pick<Band, 'tick' | 'bar' | 'leave' | 'rage'> {
+function start({ ctx, room, under, master }: Desk, what: Tune | Theirs, to: AudioNode, beat?: number): Pick<Band, 'tick' | 'bar' | 'leave' | 'rage'> {
   if ('play' in what) {
     // Once the door's shut.
     const playing = what.play(ctx, to, ctx.currentTime + 0.3);
     // It doesn't go through their knobs, because one of them's usually on its way up while the other's on its way down.
-    const own = ctx.createGain();
-    own.connect(under);
+    const own = level(room, OVER.his, under);
     const his: Shading | undefined = what.shade?.(ctx, own, playing);
     let drums: Drumming | undefined;
     return {
       tick({ theme }) {
-        // The road waits for a red light, and so does the end of the tune.
-        playing.tick(theme?.left === undefined ? undefined : theme.left + redFor());
+        playing.tick();
         drums?.tick();
         his?.tick(theme?.near);
       },
@@ -420,16 +425,16 @@ function start({ ctx, under, master }: Desk, what: Tune | Theirs, to: AudioNode,
       // They don't make way for him, because it's him that they're about.
       rage(on) {
         drums?.stop();
-        drums = on ? what.rage?.(ctx, master, playing, RED_LIGHT) : undefined;
+        drums = on ? what.rage?.(ctx, level(room, OVER.drums, master), playing, RED_LIGHT) : undefined;
       },
-      // The last note's allowed to ring. If they never got to it, they still don't stop dead.
-      leave() {
+      // They don't stop dead, unless there's a brass band coming in.
+      leave(next) {
         drums?.stop();
-        const [rings, fades] = playing.over() ? [0.8, 0.4] : [0, 0.3];
-        clear = Math.max(clear, performance.now() + (rings + fades) * 1000);
+        const fades = next && isMarch(next) ? 0.08 : 0.3;
+        clear = Math.max(clear, performance.now() + fades * 1000);
         own.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
         setTimeout(() => own.disconnect(), 2000);
-        return { rings, fades };
+        return { rings: 0, fades };
       },
     };
   }
@@ -558,7 +563,7 @@ export function request(who: DriverId, city: CityId): void {
   wake();
   if (!desk) return missing();
   passOn();
-  const { ctx, cap, under } = desk;
+  const { ctx, last, under } = desk;
   hush();
   bow();
   strike();
@@ -573,7 +578,7 @@ export function request(who: DriverId, city: CityId): void {
       if (!it || desk?.ctx !== ctx) return missing();
       const out = ctx.createGain();
       out.gain.value = it.loud * THEIRS;
-      out.connect(now().sound.on ? under : cap);
+      out.connect(now().sound.on ? under : last);
       const starts = soon(ctx) + 0.1;
       Object.assign(mine, { shown: { ...mine.shown, is: 'playing', how: it.how, long: it.long }, out, playing: it.play(ctx, out, starts), ends: starts + it.long });
       passOn();

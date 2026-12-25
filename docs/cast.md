@@ -1366,8 +1366,8 @@ ones and no end of the world, and nobody's ever been tricked into it. They've go
 - **Means it:** “I could have been a battleship. I chose the airport run.”
 - **People:** the ones he trained with, who all became weapons. Nigel can level a city.
 - **Secret:** who regulation twelve's for.
-- **Music:** separate parts that don't seem to go together. One after another they click into place, until
-  there's one upright, honest chord. Then he checks them all again.
+- **Music:** five parts that don't look as if they go together, all going at once, and an upright, honest tune on top
+  of them. Every so often he stops, checks each one from the bottom, and carries on.
 - **Not settled:** who built him, and what for.
 
 ### Lady Overdrive
@@ -1498,8 +1498,8 @@ in, and she's never met one that she didn't like.
 - **Means it:** “We'll tell everybody that I left you.”
 - **People:** her understudy, who's Viola in a hat. The critic, who's Viola with a pen.
 - **Secret:** what the tune that she practises is for. It's half told, and Lyra's got the other half.
-- **Music:** it struts, it stops dead, and it comes back somewhere else as if nothing had happened. It's never in the
-  same place twice, and it always lands on its feet.
+- **Music:** it struts, it stops dead, and before anybody can say anything it's back, somewhere else, as if nothing had
+  happened. It always lands on its feet.
 - **Not settled:** what she walked out of first.
 
 Lyra and Viola sing, and there are never any words. After two good stops on a ride, whichever of them's driving does
