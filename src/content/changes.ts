@@ -23,7 +23,7 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.29.0',
+    version: '0.31.0',
     date: '2026-12-25',
     changes: [
       { says: 'When you lose Inspector Yesterday, you can see him stop and get left behind. What he’s stopped for is up to him.', ticket: 'COS-637', issue: 40 },
@@ -31,6 +31,16 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'If you lose him, he’s in another city the next day. “Which city?” says which. You can go there, or he’ll give up.', ticket: 'COS-637', issue: 40 },
       { says: 'He only follows your third or fourth journey now. The second could be over before he’d found first gear.', ticket: 'COS-637', issue: 40 },
       { says: 'You’re only introduced under “Villains” once he’s caught you. Until then, it’s his shadow and “You got away”.', ticket: 'COS-637', issue: 40 },
+    ],
+  },
+  {
+    version: '0.29.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Dossiers show where somebody drives with the cities’ emblems. They used to say it in words, and only for eight of them.', ticket: 'COS-635', issue: 38 },
+      { says: 'Tap an emblem and it says which city it is. With a mouse, you only have to point.', ticket: 'COS-635', issue: 38 },
+      { says: 'Drivers who only work in one city have its emblem by their name, in colour. It used to be a very small stamp.', ticket: 'COS-635', issue: 38 },
+      { says: 'Open a driver’s dossier from the home screen, and arrows on both sides take you to the next one. You can swipe too.', ticket: 'COS-639', issue: 42 },
     ],
   },
   {

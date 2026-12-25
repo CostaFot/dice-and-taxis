@@ -56,6 +56,29 @@ export function useStatusBar(colour: string): void {
   }, [colour]);
 }
 
+/** How far a finger has to go sideways to turn a page, in pixels. */
+const FLICK = 45;
+
+/** Props for something with pages, turned by a finger going across it: 1 for the next of them and -1 for the one before. A mouse has buttons for that. */
+export function useFlick(onFlick?: (way: -1 | 1) => void) {
+  const from = useRef<{ x: number; y: number } | null>(null);
+  return {
+    onPointerDown: ({ pointerType, isPrimary, clientX: x, clientY: y }: PointerEvent) => {
+      from.current = pointerType === 'mouse' || !isPrimary ? null : { x, y };
+    },
+    onPointerUp: ({ clientX, clientY }: PointerEvent) => {
+      if (!from.current) return;
+      const [across, along] = [clientX - from.current.x, clientY - from.current.y];
+      from.current = null;
+      if (Math.abs(across) >= FLICK && Math.abs(across) > 1.5 * Math.abs(along)) onFlick?.(across < 0 ? 1 : -1);
+    },
+    // It's scrolling instead.
+    onPointerCancel: () => {
+      from.current = null;
+    },
+  };
+}
+
 /** Props for a button that repeats while it's held down. */
 export function useHold(action: () => void) {
   const latest = useRef(action);

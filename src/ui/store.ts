@@ -26,8 +26,8 @@ export interface State {
   screen: 'home' | 'where' | 'day' | 'over' | 'broken';
   /** The day that just ended, and what the player had before it was counted. */
   finished: { run: Run; before: Save } | null;
-  /** Whose dossier is open, if anybody's, and how much of it they'd read before now. It goes over any screen, and time stops for it. */
-  dossier: { id: DriverId; read: number } | null;
+  /** Whose dossier is open, if anybody's, how much of it they'd read before now, and who else's there is to turn to. It goes over any screen, and time stops for it. */
+  dossier: { id: DriverId; read: number; among?: readonly DriverId[] } | null;
   sound: SoundChoice;
 }
 
@@ -190,16 +190,17 @@ export const game = {
   pose(you: You): void {
     remember({ ...state.save, you });
   },
-  /** Opens somebody's dossier. Whatever's new in it is only new once. */
-  open(id: DriverId): void {
+  /** Opens somebody's dossier, by itself or as one of these. Whatever's new in it is only new once. */
+  open(id: DriverId, among?: readonly DriverId[]): void {
     const seen = state.save.read[id] ?? 0;
     const { all } = outAfter(id, tripsSoFar(state.save, state.run, id));
+    const dossier = { id, read: seen, ...(among && { among }) };
     if (all <= seen) {
-      set({ dossier: { id, read: seen } });
+      set({ dossier });
       return;
     }
     const save = { ...state.save, read: { ...state.save.read, [id]: all } };
-    set({ dossier: { id, read: seen } });
+    set({ dossier });
     remember(save);
   },
   shut: (): void => set({ dossier: null }),

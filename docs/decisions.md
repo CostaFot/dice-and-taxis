@@ -720,9 +720,20 @@ From the design notes on driver dossiers, December 2026.
 - **“New” is somebody you've never ridden with.** In the list of drivers it's where their folder would be, and it
   still opens their dossier. Costa's brother asked how you could tell (issue 19), and you couldn't. It isn't there
   on your first day, because everybody would have one.
-- **Somebody who only drives in one city has its mark by their name,** and their dossier says which. A cone's Normal
-  City, a chip's Future City, a castle's Fantasy City and an octopus is Eldritch City. Whoever drives everywhere
-  hasn't got one.
+- **There are arrows from one to the next** (MikeFot, issue 42), on both edges of the sheet. A finger going
+  sideways does the same, and so do the arrow keys. It goes through everybody you've met, in the order they're
+  in on Home, and round again. The arrows are next to the picture, because halfway down they'd be on top of what
+  you're reading, and every sheet's the same height so that they stay under your thumb.
+- **They're only there when it was opened from Home.** In the middle of a day you've asked about one driver, and
+  the clock's waiting.
+- **Every city has an emblem** (MikeFot, issue 38): a cone, a chip, a castle and an octopus. A dossier has one for each
+  city they drive in, on a tag in the corner of the picture, where some of them used to say “Only in Eldritch City”. On
+  the list of drivers it's only for somebody who's never anywhere else. The others would all have had the same four,
+  which is a lot to look at for something that says nothing.
+- **Tap an emblem and it says which city it is,** on a small label that's the same everywhere. Pointing at it
+  with a mouse does the same. The clock waits for a tap, like it does for a card, and a tap anywhere puts the
+  label away and does nothing else. It doesn't wait for a mouse, which might only be going past. “Which city?”
+  hasn't got the labels, because the names are there already.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **The list on the home screen shows how well you know everybody** (Costa's brother, 24 December). There are three
@@ -735,7 +746,7 @@ From the design notes on driver dossiers, December 2026.
 - **How many you've met and how many you know everything about are always there,** even when it's none, because he
   hadn't seen the second one and didn't know there was one to see.
 - **Tapping a question mark says where they could be,** which is one city or any of them, and it never says who. The
-  ones who only work in one city have got its mark in the corner.
+  ones who only work in one city have got its emblem in the corner.
 - **“You and Doris” only has things that happened:** the first journey and the latest, the last thing she
   said about you, and the biggest story you've been in together, in the paper's own words. Progress from
   before this starts at nothing, because nobody had been counting.

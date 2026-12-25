@@ -18,6 +18,8 @@ export interface Page {
   tap(x: number, y: number): Promise<void>;
   /** A finger, down at the first of these and up at the last. */
   swipe(...along: [x: number, y: number][]): Promise<void>;
+  /** A mouse, moved to here. */
+  point(x: number, y: number): Promise<void>;
   /** The key at the top left, which is as near as this gets to a phone's back button. */
   escape(): Promise<void>;
   shot(path: string): Promise<void>;
@@ -139,6 +141,9 @@ export async function browser(): Promise<Page> {
     async tap(x, y) {
       await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
       await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    },
+    async point(x, y) {
+      await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
     },
     async escape() {
       for (const type of ['rawKeyDown', 'keyUp']) await call('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
