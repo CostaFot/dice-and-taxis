@@ -235,7 +235,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     opening, asks for its own with `play` from `desk.ts`.
   - `themes/` is the drivers' own music. `drivers/` has a file for each of them, with one tune and a band
     for each city. `theme.ts` is how one goes: an opening with the tune in it, a middle that can go round,
-    and an ending whose last note lands as you get there. `orchestra.ts` is the instruments, `samples.ts`
+    and an ending. On a ride nobody gets to the ending, because the tune carries on over the results. `orchestra.ts` is the instruments, `samples.ts`
     works out what their notes sound like, and `write.ts` is shorthand for writing parts. `pit.ts` gets a
     band ready while you wait for the car, and `worker.ts` does the sums out of the way of the screen.
     None of it's fetched until somebody's on their way.
@@ -352,8 +352,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   same order with the same gaps, in whatever key suits the band. What the city does with it is written from
   scratch each time, and never the same parts with the instruments swapped. Normal City is a small band in a
   room, Future City is machines keeping a straight face, Fantasy City is a theatre pit that takes itself
-  seriously, and Eldritch City is a seaside hotel with the tide in, where nobody's stopped playing. Somebody who only works in one city only needs one. The tune has to be in the opening, because
-  you might not be in the car long. It says what they're like, and never where they're from or what they've
+  seriously, and Eldritch City is a seaside hotel with the tide in, where nobody's stopped playing. Somebody who only works in one city only needs one. The tune has to be in the opening, in
+  its first four seconds and with no long gaps, because that's when the first encounter comes. It says what they're like, and never where they're from or what they've
   just said. `npm run themes -- <id>` checks it, sets how loud it is, and says whose it's too much like.
   `how` is what the dossier says about each band, so it's written for players and it's three rows at most.
 - **Hair, clothes or anything else for the player:** its id in `types.ts`, an entry in `looks.ts` and

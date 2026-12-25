@@ -600,14 +600,14 @@ Harmony the size of a cathedral, played by something the size of a teapot. It’
 
 ## Gearshift
 
-Separate parts that don’t seem to go together. One after another they click into place, until there’s one upright, honest chord. Then he checks them all again.
+Five parts that don’t look as if they go together, all going at once, and an upright, honest tune standing on top of them. Every so often he stops, checks each one from the bottom, and carries on.
 
-`D3' A3' D4' F#4' A4' . D3+A3+D4+F#4+A4*6 . . . .`
+`F#4*6 A4*2 | A4*8 | B4*6 A4*2 | F#4*8`
 
 - **Normal City:** A bassoon, a marimba and an electric piano, on a workbench. Somebody taps each one with a spanner, and nods.
 - **Future City:** Something as tall as a building folds itself up for the airport. Every part locks, and says that it has.
 - **Fantasy City:** A suit of armour, getting dressed by itself. There’s a small bell on top, and it’s been asked about the bell.
-- **Eldritch City:** A pump house, starting up, one part at a time. There’s a drip as well. He hasn’t found the drip.
+- **Eldritch City:** A pump house, with every pump going. There’s a drip as well. He hasn’t found the drip.
 
 ## Lady Overdrive
 
@@ -666,11 +666,11 @@ High, clean and very even, like glasses being tapped by somebody who’s washed 
 
 ## Viola Tantrum
 
-It struts, it stops dead, and it comes back somewhere else as if nothing had happened. It’s never in the same place twice, and it always lands on its feet.
+It struts, it stops dead, and before anybody can say anything it’s back, somewhere else, as if nothing had happened. It always lands on its feet.
 
-`D5*3 C#5 D5' Bb4' G4' . | A4*3 G4 A4' F#4' D4' . | G4*2' . . . . . .`
+`D5*3 C#5 D5' Bb4' G4' . | A4*3 G4 A4' F#4' D4' . | G4*2' . . G4' A4' Bb4' C5'`
 
-- **Normal City:** A fiddle storms out, and the band waits. When it comes back, they’re all in the wrong key.
+- **Normal City:** A fiddle storms out, and the door slams. It’s back before the band can sit down, and now they’re all in the wrong key.
 - **Future City:** Every time she storms out, the whole building loses power. It comes back when she does, in a different key.
 - **Fantasy City:** A shawm, at a wedding that isn’t hers. She leaves by the front door, and comes back in through the chapel.
 - **Eldritch City:** A cello storms out along the pier. It’s a short pier, so it has to come back, and it’s got more to say.
