@@ -11,6 +11,7 @@ import { partedFrom } from '../game/powers.ts';
 import { cityOf } from '../game/progress.ts';
 import { REVIEW } from '../game/tuning.ts';
 import type { DriverId, FormId, JourneyResult, Run } from '../game/types.ts';
+import { CompanyLine } from './Companies.tsx';
 import { Opens } from './Dossier.tsx';
 import { signed } from './format.ts';
 import { Speech, Stars } from './parts.tsx';
@@ -97,6 +98,7 @@ export function DriverReport({ run, result, once }: { run: Run; result: JourneyR
         )}
         <Speech by={id} says={text} className="speech-plain" />
       </div>
+      <CompanyLine run={run} />
       {turned && (
         <div className="report-turned meter">
           <TurnLine form={turned} still={forms.includes(turned)} />

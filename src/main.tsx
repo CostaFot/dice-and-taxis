@@ -20,6 +20,7 @@ import './styles/fx.css';
 import './styles/paper.css';
 import './styles/dossier.css';
 import './styles/report.css';
+import './styles/companies.css';
 import './styles/sideways.css';
 import './styles/brief.css';
 import './styles/buttons.css';

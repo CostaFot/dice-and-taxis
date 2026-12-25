@@ -198,6 +198,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
+  `Companies.tsx` is the three taxi companies: their cards on the home screen, and the line about them in the driver
+  report. `WorksFor.tsx` is the one in a dossier. None of them shows before the fourth day.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
   `RedLight.tsx` is what the map does about it when it's Ruts. `RED_LIGHT` in `sound/cues.ts` has its times, and
   `lights.ts` stops the clock for as long as it's there.
@@ -210,7 +212,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
-  `report.css` the driver report, `brief.css` the five stamps, the next appointment and whatever's going on,
+  `report.css` the driver report, `companies.css` the taxi companies, `brief.css` the five stamps, the next appointment and whatever's going on,
   `buttons.css` the edge round anything you can press,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.

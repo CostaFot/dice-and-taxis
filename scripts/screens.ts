@@ -20,9 +20,10 @@ import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save 
 import { remarks } from '../src/game/remark.ts';
 import { startRun } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
-import { FAMILIAR } from '../src/game/tuning.ts';
 import { SOMEBODY } from '../src/game/you.ts';
 import { isDialogue } from '../src/ui/format.ts';
+import { COMPANIES, COMPANY_IDS, WORKS_FOR } from '../src/content/companies.ts';
+import { FAMILIAR, LOYALTY } from '../src/game/tuning.ts';
 import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
@@ -547,6 +548,21 @@ async function reports(page: Page): Promise<void> {
       await page.ask(`document.querySelector('.sheet .scroll').scrollTop = 9999`);
       await check(page, `${width}×${height}, the end of the report from ${name}`);
     }
+    // The most the companies ever have to say about it: one of them's started to like you, and its rival's stopped.
+    for (const id of COMPANY_IDS) {
+      const run = riding(DRIVERS.find((d) => WORKS_FOR[d.id] === id && !d.city)?.id ?? 'doris');
+      if (run.ride) run.ride.stops = [];
+      until(run, () => run.phase === 'results');
+      Object.assign(run.results[0]?.review ?? {}, { stars: 5 });
+      const loyalty = { ...newSave().loyalty, [id]: LOYALTY.step - 1, [COMPANIES[id].rival]: LOYALTY.step };
+      for (const days of [LOYALTY.quiet - 1, LOYALTY.quiet]) {
+        await open(page, run, days, { loyalty });
+        const where = `${width}×${height}, what ${id} makes of day ${days + 1}`;
+        const said = await page.ask<number>(`document.querySelectorAll('.report-companies :is(li, p)').length`);
+        if (said !== (days < LOYALTY.quiet ? 0 : 4)) report('the wrong number of things about the companies', where);
+        await check(page, where);
+      }
+    }
   }
 }
 
@@ -891,7 +907,8 @@ async function home(page: Page): Promise<void> {
   const saves: Record<string, Save> = {
     'home, the first day': newSave(),
     'home, after one': { ...newSave(), days: 1, met: everybody.slice(0, 5), you: SOMEBODY },
-    'home, after a lot of them': { ...newSave(), days: 99, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
+    'home, on the day the companies turn up': { ...newSave(), days: LOYALTY.quiet, met: everybody.slice(0, 12), you: SOMEBODY },
+    'home, after a lot of them': { ...newSave(), days: 99, loyalty: { crown: 100, velocity: 100, guild: 100 }, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
   };
   // Somebody earlier on might have left it on.
   await page.ask(`localStorage.removeItem('dice-and-taxis:sound')`);
@@ -907,6 +924,16 @@ async function home(page: Page): Promise<void> {
       await sleep(40);
       if (save.met.length < DRIVERS.length && save.days > 0 && (await page.ask<number>(`document.querySelectorAll('.people-grid .stranger').length`)) !== DRIVERS.length - save.met.length) report('not everybody you haven’t met is there', where);
       await check(page, `${where}, with everybody`);
+      if ((await page.ask<number>(`document.querySelectorAll('.company').length`)) !== (save.days < LOYALTY.quiet ? 0 : COMPANY_IDS.length)) report('the wrong number of companies', where);
+      for (const id of save.days < LOYALTY.quiet ? [] : COMPANY_IDS) {
+        await page.ask(`document.querySelector('[popovertarget="company-${id}"]').click()`);
+        await sleep(30);
+        const spills = await page.ask<boolean | null>(`(() => { const card = document.querySelector(':popover-open .company-card'); return card && (card.scrollHeight > card.clientHeight + 1 || card.scrollWidth > card.clientWidth + 1); })()`);
+        if (spills === null) report('nothing opens from the company', `${where}, ${id}`);
+        else if (spills) report('has to scroll the company’s card', `${where}, ${id}`);
+        await check(page, `${where}, ${id}’s card`);
+        await page.ask(`document.querySelector(':popover-open')?.hidePopover()`);
+      }
       await page.ask(`document.querySelector('.log-open').click()`);
       const card = await page.ask<[number, number, number] | null>(`(() => {
         const log = document.querySelector(':popover-open .log')?.getBoundingClientRect();

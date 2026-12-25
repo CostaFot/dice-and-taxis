@@ -38,9 +38,31 @@ export const loyaltyAfter = (before: Loyalty, results: readonly Pick<JourneyResu
 /** How far up `STANDINGS` this many points is. */
 export const standingAt = (points: number): number => Math.min(STANDINGS.length - 1, Math.floor(points / LOYALTY.step));
 
+/** Whether they've been told that there are any companies. Before that nothing on the screen lets on. */
+export const introduced = (days: number): boolean => days >= LOYALTY.quiet;
+
+/** One company after the latest journey: what it gave them or took back, and where they stand if that's changed. */
+export interface Moved {
+  company: CompanyId;
+  by: number;
+  standing: number | null;
+}
+
+/** What the latest of these journeys changed, starting from where they stood that morning. Nothing at all is an empty list. */
+export function movedBy(morning: Loyalty, results: readonly Pick<JourneyResult, 'review'>[]): Moved[] {
+  const before = loyaltyAfter(morning, results.slice(0, -1));
+  const after = loyaltyAfter(before, results.slice(-1));
+  return COMPANY_IDS.map((company) => {
+    const [was, is] = [before[company], after[company]];
+    return { company, by: is - was, standing: standingAt(is) === standingAt(was) ? null : standingAt(is) };
+  })
+    .filter(({ by }) => by !== 0)
+    .sort((a, b) => b.by - a.by);
+}
+
 /** Who does something for them on their next day, for the loadout. It's settled before the day starts, and stays that way until it's over. */
 export const knownBy = (loyalty: Loyalty, days: number): NonNullable<Loadout['companies']> =>
-  days < LOYALTY.quiet ? {} : Object.fromEntries(COMPANY_IDS.filter((id) => standingAt(loyalty[id]) > 0).map((id) => [id, 1]));
+  !introduced(days) ? {} : Object.fromEntries(COMPANY_IDS.filter((id) => standingAt(loyalty[id]) > 0).map((id) => [id, 1]));
 
 /** What this driver does for them because of who they drive for, under the company's name. Nobody else's company counts. */
 export function benefitsFrom({ companies = {} }: Loadout, id: DriverId): (Benefit & { name: string })[] {

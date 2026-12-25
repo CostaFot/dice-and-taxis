@@ -9,24 +9,26 @@ export const COMPANIES: Record<CompanyId, Company> = {
     id: 'crown',
     name: 'Crown & Co.',
     short: 'Crown & Co.',
+    motto: 'We have been getting people there since before you knew where there was.',
     rival: 'velocity',
-    does: [{ off: 5 }],
+    does: [{ off: 5, short: 'ƒ5 off a ride', says: 'their drivers charge you ƒ5 less' }],
   },
   velocity: {
     id: 'velocity',
     name: 'Velocity Unlimited',
     short: 'Velocity',
+    motto: 'If you’re not moving forward, you’re blocking someone.',
     rival: 'guild',
-    // About a minute, on most rides.
-    does: [{ drive: 0.95 }],
+    does: [{ drive: 0.95, short: 'A minute quicker', says: 'their drivers save you about a minute a ride' }],
   },
   guild: {
     id: 'guild',
     // There's more of it to come. MikeFot's choosing the rest (issue 3).
     name: 'The Guild',
     short: 'The Guild',
+    motto: 'The journey is important. The landing is negotiable.',
     rival: 'crown',
-    does: [{ when: { first: 1 } }],
+    does: [{ when: { first: 1 }, short: '+1 on a first roll', says: 'the first roll of a ride with their drivers gets 1 more' }],
   },
 };
 

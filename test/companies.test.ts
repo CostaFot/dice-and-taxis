@@ -3,7 +3,7 @@ import { COMPANIES, COMPANY_IDS, STANDINGS, WORKS_FOR } from '../src/content/com
 import { DRIVERS } from '../src/content/drivers.ts';
 import { rideMinutes } from '../src/game/booking.ts';
 import { losing } from '../src/game/chase.ts';
-import { benefitsFrom, knownBy, loyaltyAfter, NOBODY, standingAt, swingFrom } from '../src/game/companies.ts';
+import { benefitsFrom, introduced, knownBy, loyaltyAfter, movedBy, NOBODY, standingAt, swingFrom } from '../src/game/companies.ts';
 import { perform } from '../src/game/engine.ts';
 import { atWork } from '../src/game/powers.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
@@ -99,7 +99,55 @@ describe('loyalty', () => {
   });
 });
 
+describe('what the results say about it', () => {
+  const after = (morning: Loyalty, ...reviews: (Review | null)[]) => movedBy(morning, reviews.map((item) => ({ review: item })));
+
+  it('is what the last journey changed, with the one that’s pleased first', () => {
+    expect(after(points(50, 50, 50), review('gloria', 5), review('singh', 5))).toEqual([
+      { company: 'crown', by: 8, standing: null },
+      { company: 'velocity', by: -2, standing: null },
+    ]);
+    expect(after(points(50, 50, 50), review('singh', 5), null)).toEqual([]);
+    expect(after(points(50, 50, 50), review('singh', 3))).toEqual([]);
+    expect(after(NOBODY)).toEqual([]);
+  });
+
+  it('counts the ones before it, and says when it’s got them somewhere', () => {
+    expect(after(points(4, 20, 0), review('singh', 5), review('singh', 5))).toEqual([
+      { company: 'crown', by: 8, standing: 1 },
+      { company: 'velocity', by: -2, standing: null },
+    ]);
+    expect(after(points(0, 21, 0), review('singh', 5))).toEqual([
+      { company: 'crown', by: 8, standing: null },
+      { company: 'velocity', by: -2, standing: 0 },
+    ]);
+  });
+
+  it('comes to the same as what’s kept at the end of the day', () => {
+    const morning = points(15, 21, 98);
+    const reviews = [review('singh', 5), review('teddy', 5), null, review('gloria', 4), review('teddy', 2)];
+    const total = { ...morning };
+    for (const i of reviews.keys()) for (const { company, by } of after(morning, ...reviews.slice(0, i + 1))) total[company] += by;
+    expect(total).toEqual(loyaltyAfter(morning, reviews.map((item) => ({ review: item }))));
+  });
+
+  it('waits until they’ve been introduced', () => {
+    expect([0, 1, 2, 3, 4].map(introduced)).toEqual([false, false, false, true, true]);
+  });
+});
+
 describe('what a company does for somebody it knows', () => {
+  it('is what its card says it is', () => {
+    const [crown, velocity, guild] = COMPANY_IDS.map((id) => COMPANIES[id].does[0]);
+    expect(crown?.says).toContain(`ƒ${crown?.off} less`);
+    expect(crown?.short).toContain(`ƒ${crown?.off} off`);
+    expect(guild?.says).toContain(`${guild?.when?.first} more`);
+    expect(guild?.short).toContain(`+${guild?.when?.first} `);
+    // About a minute, on an ordinary ride.
+    const rides = Array.from({ length: 40 }, (_, seed) => rideMinutes(newRun({ seed }), 'gloria') * (1 - (velocity?.drive ?? 1)));
+    expect(rides.reduce((sum, saved) => sum + saved, 0) / rides.length).toBeCloseTo(1, 0);
+  });
+
   const day = (loyalty: Loyalty, days: number) => loadoutFor({ ...newSave(), loyalty, days }).companies;
 
   it('starts at the first standing, and not in the first three days', () => {

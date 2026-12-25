@@ -15,6 +15,7 @@ import type { Driver, DriverId } from '../game/types.ts';
 import { say } from '../sound/desk.ts';
 import { Speech, Stars, TraitLine } from './parts.tsx';
 import { game, useStore } from './store.ts';
+import { WorksFor } from './WorksFor.tsx';
 
 /**
  * Everything anybody knows about a driver, and a black line through the rest. It opens over
@@ -201,6 +202,7 @@ export function Dossier({ id, read }: { id: DriverId; read: number }) {
               <CityMark id={d.city} /> Only in {CITIES[d.city].name}
             </p>
           )}
+          <WorksFor id={id} />
           <p className="dossier-trips">
             <strong>{trips}</strong> {trips === 1 ? 'journey' : 'journeys'}
           </p>

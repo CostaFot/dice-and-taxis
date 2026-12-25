@@ -1168,6 +1168,10 @@ export type Loyalty = Record<CompanyId, number>;
 export interface Benefit extends Effects {
   /** Florins off what they'd have asked for. */
   off?: number;
+  /** What that comes to, in three or four words. */
+  short: string;
+  /** The same as the end of a sentence. */
+  says: string;
 }
 
 export interface Company {
@@ -1175,6 +1179,8 @@ export interface Company {
   name: string;
   /** For the dice, and wherever else there isn't much room. */
   short: string;
+  /** What it says about itself, on the side of everything it owns. */
+  motto: string;
   /** Who likes the player less whenever this one likes them more. */
   rival: CompanyId;
   /** What it does for them, by how far they've got with it. Each one takes the place of the last. */
