@@ -146,13 +146,20 @@ export class City {
   }
 
   districtAt(p: Point): DistrictId {
-    let found = this.plan.centres[0]?.id as DistrictId;
+    // This gets asked a hundred thousand times when a city's built, and `Math.hypot` takes its time. It's only needed for
+    // somewhere exactly halfway, which has always gone by its rounding.
+    const { centres } = this.plan;
+    let found = centres[0] as (typeof centres)[number];
     let closest = Infinity;
-    for (const centre of this.plan.centres) {
-      const away = Math.hypot(centre.x - p.x, centre.y - p.y);
-      if (away < closest) [closest, found] = [away, centre.id];
+    for (const centre of centres) {
+      const [dx, dy] = [centre.x - p.x, centre.y - p.y];
+      const away = dx * dx + dy * dy;
+      if (away < closest || (away === closest && Math.hypot(dx, dy) < Math.hypot(found.x - p.x, found.y - p.y))) {
+        closest = away;
+        found = centre;
+      }
     }
-    return found;
+    return found.id;
   }
 
   /** The outline of a district: the whole map, cut down by every neighbour in turn. */

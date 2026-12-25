@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { CONDITION_LIST } from '../src/content/conditions.ts';
+import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { spotOn } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { shareAt, timeAt } from '../src/game/pace.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { encounterWeight, oddsFor, told } from '../src/game/ride.ts';
-import type { Ride, Run } from '../src/game/types.ts';
+import { untilNext } from '../src/game/time.ts';
+import { reaches } from '../src/game/trouble.ts';
+import type { ActiveCondition, Ride, Run } from '../src/game/types.ts';
 import { meet, riding, until } from './helpers.ts';
 
 describe('encounters', () => {
@@ -138,6 +141,56 @@ describe('refunds', () => {
     expect(run.phase).toBe('booking');
     expect(run.journey.deadline).toBe(deadline);
     expect(run.journey.from).not.toBe(from);
+  });
+});
+
+describe('the car', () => {
+  /** Setting off through a parade, with nothing to stop for. */
+  const throughIt = () => {
+    const run = riding('gloria', { conditions: ['festival'] });
+    const ride = run.ride as Ride;
+    ride.stops = [];
+    delete ride.catches;
+    return { run, ride };
+  };
+
+  it('is slower where the road is, and gets there when it would have anyway', () => {
+    const { run, ride } = throughIt();
+    const [clock, minutes] = [run.clock, ride.left];
+    const speeds: Record<'through' | 'clear', number[]> = { through: [], clear: [] };
+    while (run.phase === 'ride' && ride.left > 0.5) {
+      const [before, where] = [ride.done, reaches(run.conditions[0] as ActiveCondition, spotOn(ride.route, ride.done)) ? 'through' : 'clear'] as const;
+      advance(run, 0.05);
+      speeds[where].push(ride.done - before);
+    }
+    const usual = (all: number[]) => all.sort((a, b) => a - b)[Math.floor(all.length / 2)] as number;
+    expect(speeds.through.length).toBeGreaterThan(5);
+    expect(speeds.clear.length).toBeGreaterThan(5);
+    expect(usual(speeds.clear) / usual(speeds.through)).toBeCloseTo(CONDITIONS.festival.traffic as number, 1);
+    until(run, () => run.phase !== 'ride');
+    expect(run.clock).toBeCloseTo(clock + minutes, 5);
+  });
+
+  it('gets to the next stop when it says it will', () => {
+    for (const stop of [0.2, 0.5, 0.8]) {
+      const { run, ride } = throughIt();
+      ride.stops = [stop];
+      const seconds = untilNext(run, ride);
+      advance(run, seconds - 0.1);
+      expect(run.phase).toBe('ride');
+      advance(run, 0.2);
+      expect(ride.stops).toHaveLength(0);
+    }
+  });
+
+  it('knows the time by the road, and the road by the time', () => {
+    const legs = [{ length: 100, minutes: 2 }, { length: 0, minutes: 0 }, { length: 50, minutes: 6 }, { length: 50, minutes: 2 }];
+    expect(timeAt(legs, 0.5)).toBeCloseTo(0.2);
+    expect(shareAt(legs, 0.5)).toBeCloseTo(0.625);
+    for (const share of [0, 0.1, 0.5, 0.7, 0.99, 1]) expect(shareAt(legs, timeAt(legs, share))).toBeCloseTo(share);
+    const even = legs.map(({ length }) => ({ length, minutes: length * 3 }));
+    for (const share of [0, 0.3, 1]) expect(timeAt(even, share)).toBeCloseTo(share);
+    expect(timeAt([], 0.4)).toBe(0.4);
   });
 });
 

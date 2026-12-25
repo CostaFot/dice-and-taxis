@@ -474,6 +474,9 @@ that one is further down. You pick one before the day starts.
   the screen has counted it. There's always another way, and it's never more than seven minutes.
 - **Slow is half as long again.** Any slower and going round is always quicker, so nobody would ever go
   through, and there'd be nothing to decide.
+- **You can see it being slow.** The taxi takes as long over each street as the clock says it does, on its way to you
+  as well, so it crawls through the roadworks and makes the time up afterwards. Things still happen in the streets they
+  would have. It's when you get to them that's different, by a second or so, and when you arrive isn't.
 - **It's usually in your way,** and best of all where there's a choice about it. The city's big, and news
   about a road you were never going down isn't news. So it gets three goes at finding a place, and the
   best one's kept. Over 400 days there was something in the road on 31% of journeys. It was in the way
@@ -567,6 +570,9 @@ that can be going on in the city is there to look at, and not only the weather.
   city's cut into squares, and each one's kept by itself: kept as one big piece, it was thrown away and drawn again on
   every frame as soon as it was too much bigger than the screen, which was usually just before the end of a ride. Fog is
   one bank of cloud drawn once, and then pictures of it.
+- **Cities get worked out on the home screen, before anybody asks for one.** Finding room for every house takes a phone
+  a third of a second for each city, and “Which city?” needs all of them. So it's done a few rows at a time while
+  nothing else is going on, and whatever's missing when somebody taps gets done then.
 
 ## How it sounds
 
