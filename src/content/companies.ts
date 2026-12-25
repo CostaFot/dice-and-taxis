@@ -12,7 +12,10 @@ export const COMPANIES: Record<CompanyId, Company> = {
     mascot: 'Reginald the Pigeon',
     motto: 'We have been getting people there since before you knew where there was.',
     rival: 'velocity',
-    does: [{ off: 5, short: 'ƒ5 off a ride', says: 'their drivers charge you ƒ5 less' }],
+    does: [
+      { off: 5, short: 'ƒ5 off a ride', says: 'their drivers charge you ƒ5 less' },
+      { off: 10, short: 'ƒ10 off a ride', says: 'their drivers charge you ƒ10 less' },
+    ],
   },
   velocity: {
     id: 'velocity',
@@ -21,7 +24,10 @@ export const COMPANIES: Record<CompanyId, Company> = {
     mascot: 'Brisk the Jackrabbit',
     motto: 'If you’re not moving forward, you’re blocking someone.',
     rival: 'guild',
-    does: [{ drive: 0.95, short: 'A minute quicker', says: 'their drivers save you about a minute a ride' }],
+    does: [
+      { drive: 0.95, short: 'A minute quicker', says: 'their drivers save you about a minute a ride' },
+      { drive: 0.9, short: 'Two min quicker', says: 'their drivers save you about two minutes a ride' },
+    ],
   },
   guild: {
     id: 'guild',
@@ -31,7 +37,10 @@ export const COMPANIES: Record<CompanyId, Company> = {
     mascot: 'Brindle the Pack Dragon',
     motto: 'The journey is important. The landing is negotiable.',
     rival: 'crown',
-    does: [{ when: { first: 1 }, short: '+1 on a first roll', says: 'the first roll of a ride with their drivers gets 1 more' }],
+    does: [
+      { when: { first: 1 }, short: '+1 on a first roll', says: 'the first roll of a ride with their drivers gets 1 more' },
+      { when: { first: 2 }, short: '+2 on a first roll', says: 'the first roll of a ride with their drivers gets 2 more' },
+    ],
   },
 };
 

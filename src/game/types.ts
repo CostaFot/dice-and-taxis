@@ -1201,8 +1201,8 @@ export interface Company {
   motto: string;
   /** Who likes the player less whenever this one likes them more. */
   rival: CompanyId;
-  /** What it does for them, by how far they've got with it. Each one takes the place of the last. */
-  does: readonly Benefit[];
+  /** What it does for anybody it knows, and then for its favourite, which takes the place of the first. */
+  does: readonly [Benefit, Benefit];
 }
 
 /** What the player walks into a run with. Built from permanent perks, and from who knows them. */
@@ -1222,7 +1222,7 @@ export interface Loadout {
   waits?: boolean;
   /** How far they've got with each perk, for the ones with titles. */
   perks?: Partial<Record<PerkId, number>>;
-  /** The same for each company that does something for them. A day that started before there were any hasn't got it. */
+  /** The same for each company that does something for them: 1, or 2 if they're its favourite. A day that started before there were any hasn't got it. */
   companies?: Partial<Record<CompanyId, number>>;
 }
 
@@ -1664,6 +1664,8 @@ export interface Run {
   unusual?: true;
   /** Only on the rare day that somebody's after them. */
   chase?: Chase;
+  /** What was always going to be on today. See `promisedIn`. */
+  promised?: ConditionId;
 }
 
 export type Action =

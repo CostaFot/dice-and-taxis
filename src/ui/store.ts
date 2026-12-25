@@ -5,8 +5,9 @@ import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
 import { bank, chaseFor, citiesFor, loadoutFor, markedIn, onBasics, perksOwed, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
+import { chooseCompany, promisedIn } from '../game/track.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
-import type { Action, CityId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
+import type { Action, CityId, CompanyId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
 import { unlockedBy } from '../game/unlocked.ts';
 import { reading, watchCards } from './cards.ts';
 import { sideways } from './hooks.ts';
@@ -154,6 +155,7 @@ export const game = {
       firstDay: save.days === 0,
       basics: onBasics(expecting(save)),
       ...chaseFor(expecting(save), city),
+      promised: promisedIn(save, city),
       city,
       ...asked(),
     });
@@ -180,6 +182,10 @@ export const game = {
     const { finished, save } = state;
     // At the end of a day that's all there was to it, unless something else is new.
     if (finished && perksOwed(save) === 0 && unlockedBy(finished.before, save).length === 0) game.home();
+  },
+  /** Whose favourite they'd like to be, when it's a tie. */
+  choose(id: CompanyId): void {
+    remember(chooseCompany(state.save, id));
   },
   sound(change: Partial<SoundChoice>): void {
     const sound = { ...state.sound, ...change };
