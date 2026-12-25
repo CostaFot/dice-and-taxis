@@ -28,6 +28,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     changes: [
       { says: 'Fog drifts smoothly in Firefox on a phone. It used to catch on things.', ticket: 'COS-631' },
       { says: 'The end of a ride doesn’t stutter in Firefox on a phone. It wasn’t the driver.', ticket: 'COS-632' },
+      { says: 'The cathedral’s gift shop has a shorter address. It still sinks.', ticket: 'COS-624', issue: 37 },
     ],
   },
   {
