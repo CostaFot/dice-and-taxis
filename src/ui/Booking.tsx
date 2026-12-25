@@ -23,6 +23,7 @@ import { Chance, Change, Conditions, Ring, Sheet, Speech, Tip, Toast, TopBar, Tr
 import { DebtBadges } from './Power.tsx';
 import { game } from './store.ts';
 import { Traits } from './Traits.tsx';
+import { WorksForMark } from './WorksFor.tsx';
 
 /** How many letters a city's emblem takes up, next to a name. */
 const MARK = 3;
@@ -50,6 +51,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
             <Icon name="check" size={15} />
           </span>
         )}
+        <WorksForMark id={d.id} loadout={run.loadout} />
       </Ring>
       <span className="row-who">
         <span className={d.name.length + (d.city ? MARK : 0) > 18 ? 'row-name row-name-long' : 'row-name'}>

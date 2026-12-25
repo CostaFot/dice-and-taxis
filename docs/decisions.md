@@ -982,9 +982,10 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
   wonder where half a point went. If there was only room for two points, it's nothing. The third company never minds.
 - **Points go from nothing to a hundred,** with a name for every twenty: Stranger, Recognised, Preferred, Trusted and
   Favoured. Only the first step changes what they do for you. After that it's what they call you.
-- **You see it in three places.** The results have a line under the driver's rating, with a sentence more when a company
+- **You see it in four places.** The results have a line under the driver's rating, with a sentence more when a company
   has you down as something new. The home screen has a small card for each, and tapping one says the rest. A dossier says
-  who they drive for. A ride that changed nothing gets no line, and once all three are at a hundred there isn't one again.
+  who they drive for, and so does a small emblem on their picture when you're booking. Tap that for the company's name, and
+  for what it's doing for you if it is. A ride that changed nothing gets no line, and once all three are at a hundred there isn't one again.
 - **The home screen counts today's points,** but what a company does for you is what it was this morning, so a card can say
   “From tomorrow”.
 - **It only works with that company's own drivers.** So there's never more than one of them on a ride, however many

@@ -204,7 +204,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   something to tap. Every picture of one gets it. Give it `among` and there are arrows from each of those to the next.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Companies.tsx` is the three taxi companies: their cards on the home screen, and the line about them in the driver
-  report. `WorksFor.tsx` is the one in a dossier. None of them shows before the fourth day.
+  report. `WorksFor.tsx` is the one in a dossier, and the emblem on a driver's picture when
+  you're booking. None of them shows before the fourth day.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
   `RedLight.tsx` is what the map does about it when it's Ruts. `RED_LIGHT` in `sound/cues.ts` has its times, and
   `lights.ts` stops the clock for as long as it's there.
@@ -212,7 +213,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   Whatever a driver says goes through `Words` or `Speech` (`parts.tsx`), which puts it in quote marks. `byHand` on a
   driver is for one who writes instead.
   `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
-  from the numbers, so it can't be wrong about them. `CityEmblem.tsx` is a city's emblem and the label with its name on.
+  from the numbers, so it can't be wrong about them. `Named.tsx` is an emblem and the label with its name on, and
+  `CityEmblem.tsx` is that for a city.
   `cards.ts` stops the clock for anything with `popover="auto"` on it
   and makes sure that a tap to close one doesn't press what's behind.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,

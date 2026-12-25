@@ -74,12 +74,12 @@ function look(): string[] {
     if (element.matches('.ability') && element.scrollWidth > element.clientWidth) say('cut short', element);
     if (element.matches('.row-line, .gauge, .move, .choice, .ability') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
     // A badge can't be any bigger without covering something else, and neither can an emblem.
-    const least = element.matches('.badge-trait') ? 26 : element.matches('.city-emblem') ? 24 : 43.5;
-    if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait, .city-emblem')) && box.height < least) say('too small to press', element);
+    const least = element.matches('.badge-trait') ? 26 : element.matches('.emblem') ? 24 : 43.5;
+    if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait, .emblem')) && box.height < least) say('too small to press', element);
   }
   // Whatever can be pressed has an edge, which could be on something inside it. Pictures and underlined words are neither here nor there.
   const shadow = (element: Element, part?: string) => getComputedStyle(element, part).boxShadow;
-  for (const button of document.querySelectorAll<HTMLElement>('.app button:not(.link, .opens, .me, .photo-top .me, .profile .photo, .stranger, .city-emblem, .villain > button, .dossier-face, .switch)')) {
+  for (const button of document.querySelectorAll<HTMLElement>('.app button:not(.link, .opens, .me, .photo-top .me, .profile .photo, .stranger, .emblem, .villain > button, .dossier-face, .switch)')) {
     if (button.getClientRects().length === 0) continue;
     if ([button, ...button.querySelectorAll('span')].every((part) => shadow(part) === 'none') && shadow(button, '::before') === 'none') say('doesn’t look like a button', button);
   }
@@ -863,25 +863,25 @@ const touching = (a: string, b: string) => `(() => {
  * anywhere puts it away and does nothing else.
  */
 async function emblems(page: Page): Promise<void> {
-  const NAME = '.city-name:popover-open';
+  const NAME = '.emblem-name:popover-open';
   const says = () => page.ask<string | null>(`document.querySelector('${NAME}')?.textContent ?? null`);
   /** Taps this one and sees what it's called, then taps something else, which shouldn't notice. */
-  const named = async (emblem: string, city: CityId, elsewhere: string, noticed: string, where: string) => {
+  const named = async (emblem: string, name: string, elsewhere: string, noticed: string, where: string) => {
     await page.tap(...(await middle(page, emblem)));
     await sleep(60);
     await settle(page);
-    if ((await says()) !== CITIES[city].name) return report(`it says ${await says()}`, `${where}, ${city}`);
+    if ((await says()) !== name) return report(`it says ${await says()}`, `${where}, ${name}`);
     const off = await page.ask<boolean>(`(() => {
       const [name, phone] = ['${NAME}', '.phone'].map((which) => document.querySelector(which).getBoundingClientRect());
       return name.left < phone.left || name.right > phone.right || name.top < phone.top || name.bottom > phone.bottom;
     })()`);
-    if (off) report('the name’s off the phone', `${where}, ${city}`);
-    if (await page.ask<boolean>(touching(NAME, `${emblem} svg`))) report('the name’s on top of its emblem', `${where}, ${city}`);
+    if (off) report('the name’s off the phone', `${where}, ${name}`);
+    if (await page.ask<boolean>(touching(NAME, `${emblem} svg`))) report('the name’s on top of its emblem', `${where}, ${name}`);
     const was = await page.ask<string>(noticed);
     await page.tap(...(await middle(page, elsewhere)));
     await sleep(60);
-    if ((await says()) !== null) report('the name won’t go away', `${where}, ${city}`);
-    if ((await page.ask<string>(noticed)) !== was) report('putting a name away presses what’s behind it', `${where}, ${city}`);
+    if ((await says()) !== null) report('the name won’t go away', `${where}, ${name}`);
+    if ((await page.ask<string>(noticed)) !== was) report('putting a name away presses what’s behind it', `${where}, ${name}`);
   };
 
   const met = DRIVERS.map((d) => d.id);
@@ -896,7 +896,7 @@ async function emblems(page: Page): Promise<void> {
       await settle(page);
       const where = `${phone}, ${id}’s dossier`;
       if ((await page.ask<number>(`document.querySelectorAll('.dossier-cities .city-emblem').length`)) !== cities.length) report('not the cities they drive in', where);
-      for (const [i, city] of cities.entries()) await named(`.dossier-cities .city-emblem:nth-of-type(${i + 1})`, city, '.dossier-face', `document.querySelector('.dossier .speech').textContent`, where);
+      for (const [i, city] of cities.entries()) await named(`.dossier-cities .city-emblem:nth-of-type(${i + 1})`, CITIES[city].name, '.dossier-face', `document.querySelector('.dossier .speech').textContent`, where);
       await page.ask(`document.querySelector('.dossier-shut').click()`);
       for (let waited = 0; waited < 50 && (await page.ask<boolean>(`document.querySelector('.dossier') !== null`)); waited++) await sleep(20);
     }
@@ -908,7 +908,28 @@ async function emblems(page: Page): Promise<void> {
       run.market.slots = run.market.slots.map((_, i) => (i === 1 ? { ...offer, key: 99, driver: id, left: 600, stay: 600 } : null));
       await open(page, run);
       await settle(page);
-      await named('.row .city-emblem', city, '.row-price', `String(document.querySelector('.row.picked') !== null)`, `${phone}, ${id}’s card`);
+      await named('.row .city-emblem', CITIES[city].name, '.row-price', `String(document.querySelector('.row.picked') !== null)`, `${phone}, ${id}’s card`);
+    }
+    // Everybody's company, in the corner of their picture, once they've been introduced. It says what they do for you if they do.
+    for (const company of COMPANY_IDS) {
+      const { name, does } = COMPANIES[company];
+      for (const points of [0, LOYALTY.step]) {
+        const save = { ...newSave(), days: LOYALTY.quiet, loyalty: { ...newSave().loyalty, [company]: points } };
+        const run = booking({ firstDay: false, loadout: loadoutFor(save) });
+        const [offer] = run.market.slots;
+        if (!offer) throw new Error('Nobody about');
+        run.market.wave = 99;
+        const theirs = DRIVERS.filter((d) => WORKS_FOR[d.id] === company && !d.city).slice(0, 2);
+        run.market.slots = run.market.slots.map((_, i) => (theirs[i] ? { ...offer, key: 99 + i, driver: theirs[i].id, left: 600, stay: 600 } : null));
+        const where = `${phone}, somebody from ${company} with ${points} points`;
+        await open(page, run, save.days - 1, { loyalty: save.loyalty });
+        if (await page.ask<boolean>(`document.querySelector('.company-mark') !== null`)) report('a company nobody’s introduced', where);
+        await open(page, run, save.days, { loyalty: save.loyalty });
+        await settle(page);
+        await check(page, where);
+        for (const what of ['.row-name', '.traits', '.opens-tab']) if (await page.ask<boolean>(touching('.row .company-mark svg', `.row ${what}`))) report(`the company’s on top of ${what}`, where);
+        await named('.row .company-mark', `${name}${points > 0 ? does[0]?.short : ''}`, '.row-price', `String(document.querySelector('.row.picked') !== null)`, where);
+      }
     }
     // Nobody's met any of them, so there are two for each city.
     await start(page, { ...newSave(), days: 9, allOpen: true });
@@ -916,7 +937,7 @@ async function emblems(page: Page): Promise<void> {
     for (const [i, { city }] of locals.entries()) {
       await page.ask(`document.querySelectorAll('.unmet:has(.city-emblem)')[${i}].id = 'this'; document.getElementById('this').scrollIntoView({ block: 'center' })`);
       await sleep(40);
-      await named('#this .city-emblem', city, '#this .stranger', `String(document.querySelector('.about:popover-open') !== null)`, `${phone}, home`);
+      await named('#this .city-emblem', CITIES[city].name, '#this .stranger', `String(document.querySelector('.about:popover-open') !== null)`, `${phone}, home`);
       await page.ask(`document.getElementById('this').removeAttribute('id')`);
     }
   }
