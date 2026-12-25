@@ -934,6 +934,7 @@ export const CHAT: readonly Chat[] = [
   ...by('lyra', [
     toYou('belt', 'Your seat belt clicked exactly on the beat. We’re going to get on.'),
     toYou('hum', 'You were humming, and then you stopped. I’ll wait.'),
+    toYou('next-bit', 'Could you sing the next bit? La la laaa… No? I’ll leave you a gap.'),
     toYou('again', 'It’s you! I’d know that way of shutting a door anywhere.', { when: ['again'] }),
     picked('early', 'You came in early, and you meant it. That’s called a style.', { chose: 'risked' }),
     picked('drums', 'Every song’s got a bit where the drums fall over. That was it.', { chose: 'risked', went: 'bad' }),
@@ -943,12 +944,14 @@ export const CHAT: readonly Chat[] = [
     onTheWay('late', 'We’re late. I’ll take the next bit a little faster. Breathe in.', { when: ['late'] }),
     onTheWay('night', 'I’m brighter at night. If you’d like to sleep, there’s a tea towel.', { when: ['night'] }),
     justThem('flicker', 'If I flicker, tap the glovebox. Gently, please. That’s my house.'),
+    justThem('company', 'I’ve had la la laaa in my head all day. It’s lovely having company.'),
   ]),
 
   // You're the audience, or the understudy, or the villain. She'll let you know, and then she'll change it.
   ...by('viola', [
     toYou('clap', 'Don’t clap yet. You’ll know when. I’ll look at you.'),
     toYou('critic', 'You’re very quiet. Are you a critic? Don’t tell me. Are you?'),
+    toYou('song', 'I wrote you a song. LAAA! I don’t know you very well, so it’s short.'),
     toYou('again', 'You came back for the second half! Nobody’s ever done that.', { when: ['again'] }),
     picked('unnecessary', 'That was completely unnecessary. I wish I’d thought of it.', { chose: 'risked' }),
     picked('slower', 'That went wrong beautifully. Could you do it again, but slower?', { chose: 'risked', went: 'bad' }),
@@ -958,6 +961,7 @@ export const CHAT: readonly Chat[] = [
     onTheWay('last', 'It’s the last ride of the day. I’ve been saving a cry for it.', { when: ['last'] }),
     onTheWay('late', 'We’re late. Good. Nobody’s ever wept because somebody was on time.', { when: ['late'] }),
     justThem('door', 'I’ve slammed every door in this car. I’m working up to the boot.'),
+    justThem('sad-part', 'This is the sad part. La, laaa… It’s about a door that wouldn’t slam.'),
   ]),
 
   // You're the passenger, and you've been announced. He's rather proud of how you're sitting.
