@@ -107,7 +107,7 @@ function update(change: (run: Run) => void): void {
   if (run.phase !== phase) keep();
 }
 
-/** `?stage=future` picks the city, `?city=aliens,rain` forces conditions, `?chase=1` sends the inspector after the first journey (`&again` if you've met), `?unusual` makes it a day he could come on, `?open` opens everything whatever level you're on and `?seed=7` repeats a day. For looking at rare things. */
+/** `?stage=future` picks the city, `?city=aliens,rain` forces conditions, `?chase=1` sends the inspector after the first journey (`&again` if you've met), `?unusual` makes it a day he could come on (`&again` if you lost him yesterday), `?open` opens everything whatever level you're on and `?seed=7` repeats a day. For looking at rare things. */
 function asked(): { seed?: number; city?: CityId; conditions?: ConditionId[]; chase?: { again: boolean; on: number } } {
   const query = new URLSearchParams(location.search);
   const seed = Number(query.get('seed'));
@@ -123,13 +123,15 @@ function expecting(save: Save): Save {
   return {
     ...save,
     ...(query.has('open') && { allOpen: true }),
-    ...(query.has('unusual') && { inspectorSince: save.days + 1 - CHASE.every[0], inspectorDue: save.days + 1 }),
+    ...(query.has('unusual') && { inspectorSince: save.days + 1 - CHASE.every[0], inspectorDue: save.days + 1, inspectorBack: query.has('again') }),
   };
 }
 
 /** The cities they can choose from, and the one that's marked today. */
 export const open = (): CityId[] => citiesFor(expecting(state.save));
 export const marked = (): CityId | null => markedIn(expecting(state.save));
+/** Whether that's because they lost him yesterday. */
+export const isBack = (): boolean => expecting(state.save).inspectorBack;
 
 export const game = {
   /** Another day. It has to be somewhere, so that's the first question, once there's more than one answer. */

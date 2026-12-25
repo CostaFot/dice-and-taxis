@@ -1,14 +1,14 @@
 import { type MouseEvent, type PointerEvent, type ReactNode, useRef, useState } from 'react';
 import { CarMarker, CityMap, lengthOf, type Place, RideLength, Route, type Spot, tagSize, type View, viewOf, YouMarker } from '../art/CityMap.tsx';
-import { FromAbove } from '../art/inspector.tsx';
+import { FromAbove, StoppedFor } from '../art/inspector.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { setOff, still } from '../fx/Burst.tsx';
 import type { BurstId } from '../fx/bursts.ts';
 import { answersAt } from '../fx/nearby.ts';
 import { routeToYou } from '../game/booking.ts';
-import { behindBy } from '../game/chase.ts';
-import { alongRoute, cityOf, nodeAt, type Point, routeLength } from '../game/city.ts';
+import { whereHeIs } from '../game/chase.ts';
+import { alongRoute, cityOf, nodeAt, type Point } from '../game/city.ts';
 import { troubleOf } from '../game/trouble.ts';
 import type { FormId, LandmarkId, Offer, Run, Way } from '../game/types.ts';
 import { play } from '../sound/desk.ts';
@@ -140,8 +140,8 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
   const route = ride?.route ?? (journey.ways[journey.way] ?? journey.ways[0])?.route ?? [];
   const riding = (phase === 'ride' || phase === 'encounter') && ride !== null;
   const car = riding ? alongRoute(ride.route, ride.done) : null;
-  const gap = riding ? behindBy(run, ride) : null;
-  const him = riding && gap !== null ? alongRoute(ride.route, ride.done - gap / routeLength(ride.route)) : null;
+  const behind = riding ? whereHeIs(run, ride) : null;
+  const him = riding && behind !== null ? alongRoute(ride.route, behind) : null;
 
   // In the middle of what the top bar leaves.
   const closeUp = ({ x, y }: { x: number; y: number }): View => ({ x, y: y - (CLOSE_UP / shape.width) * (inset.top / 2), width: CLOSE_UP });
@@ -320,8 +320,11 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
             })}
           {pickup && ride && <CarMarker city={city} {...pickup} k={k * 1.25} color={driver(ride.driver).car} hops={hops} />}
           {him && (
-            <g className="inspector-marker" style={{ transform: `translate(${him.x}px, ${him.y}px) rotate(${him.angle}deg) scale(${k * 1.5})` }}>
-              <FromAbove city={city} />
+            <g className="inspector-marker" style={{ transform: `translate(${him.x}px, ${him.y}px) scale(${k * 1.5})` }}>
+              <g style={{ transform: `rotate(${him.angle}deg)` }}>
+                <FromAbove city={city} />
+              </g>
+              {ride?.lost !== undefined && <StoppedFor city={city} angle={him.angle} />}
             </g>
           )}
           {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} hops={hops} />}

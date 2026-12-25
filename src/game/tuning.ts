@@ -174,8 +174,11 @@ export const CHASE = {
    * been. Somewhere's marked on all of them. Which one he's there from is picked each time, so nobody can set a watch by him.
    */
   every: [9, 11],
-  /** The first and last journeys he can turn up on, counting from 0. You get to start the day, and to finish it. */
-  journeys: [1, 3],
+  /**
+   * The first and last journeys he can turn up on, counting from 0. You get to start the day, and to finish it, and the
+   * second one can be so short that he's gone again in two seconds.
+   */
+  journeys: [2, 3],
   /**
    * The chance of losing him: in an ordinary taxi, how much of that a quicker one adds for the share of the time
    * it saves, and the least and most it can ever be. Taking a fifth off the drive makes it about even.

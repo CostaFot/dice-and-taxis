@@ -10,9 +10,9 @@ import { DRIVERS } from '../content/drivers.ts';
 import { OPENS_AT } from '../game/tuning.ts';
 import type { CityId } from '../game/types.ts';
 import { STRIP, useShape, useStatusBar } from './hooks.ts';
-import { UNUSUAL } from './Inspector.tsx';
+import { markFor } from './Inspector.tsx';
 import { Sheet } from './parts.tsx';
-import { game, marked, open } from './store.ts';
+import { game, isBack, marked, open } from './store.ts';
 
 /** Far enough out to see how the roads go, and for the map to leave its names off. */
 const SCALE = 0.34;
@@ -67,7 +67,7 @@ function City({ id, unusual }: { id: CityId; unusual: boolean }) {
       {unusual && (
         <span className="where-unusual">
           <Notice size={20} />
-          {UNUSUAL}
+          {markFor(isBack())}
         </span>
       )}
       <span className="where-says">

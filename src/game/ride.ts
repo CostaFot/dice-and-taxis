@@ -4,7 +4,7 @@ import { ENCOUNTERS, encounter as encounterById } from '../content/encounters.ts
 import { AGAIN, INSPECTOR } from '../content/inspector.ts';
 import { TRAITS } from '../content/traits.ts';
 import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
-import { inspectorIn, isChased, losing, whereHeCatches } from './chase.ts';
+import { inspectorIn, isChased, losing, whereHeCatches, whereHeIs } from './chase.ts';
 import { chat, chatAfter } from './chat.ts';
 import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { gossip } from './gossip.ts';
@@ -234,6 +234,7 @@ function startEncounter(run: Run, ride: Ride): void {
 
 /** He's as close as he's going to get. Either they lose him here, or he's got them. */
 function catchUp(run: Run, ride: Ride): void {
+  const stopped = whereHeIs(run, ride);
   delete ride.catches;
   if (!run.chase) return;
   if (!chance(run, losing(run, ride, true))) {
@@ -242,10 +243,10 @@ function catchUp(run: Run, ride: Ride): void {
     return;
   }
   run.chase.ended = 'away';
+  if (stopped !== null) ride.lost = stopped;
   const d = driver(ride.driver);
   const { away } = inspectorIn(run);
   const text = fill(away.text, d);
-  notify(run, text, 'good');
   run.highlights.push({
     driver: d.id,
     title: INSPECTOR.name,

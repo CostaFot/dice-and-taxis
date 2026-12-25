@@ -320,8 +320,8 @@ export interface StartOptions {
   basics?: boolean;
   /** The inspector could be here today. That's all they're told. */
   unusual?: true;
-  /** On a day the inspector's due. `again` is whether they've met, and `on` forces him onto a journey, counting from 0. */
-  chase?: { again: boolean; on?: number };
+  /** On a day the inspector's due. `on` forces him onto a journey, counting from 0. For the other two see `Chase`. */
+  chase?: { again: boolean; back?: true; on?: number };
   /** Forces conditions for the whole day, for testing. */
   conditions?: readonly ConditionId[];
 }
@@ -371,7 +371,7 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
   };
   if (basics) run.basics = true;
   if (unusual) run.unusual = true;
-  if (chase) run.chase = { on: chase.on ?? journeyFor(seed), again: chase.again };
+  if (chase) run.chase = { ...chase, on: chase.on ?? journeyFor(seed) };
   beginJourney(run, cityOf(city).near(...cityOf(city).plan.home), HOME, firstDay || conditions !== undefined);
   return run;
 }

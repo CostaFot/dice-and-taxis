@@ -998,8 +998,15 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
   or the three days are over, the count starts again.
 - **Whether you meet him is up to you.** Somebody who follows the marks meets him as often as everybody used to. Somebody
   who picks cities without looking meets him about half as often, and somebody who stays away from the marks never does.
-- **The mark never says it's him.** The same notice is on the day's map, with whatever else is going on, until he's after
-  you. Its card says it may be nothing, because it often is. There's no name on it and no chance.
+- **If you lose him, he's back the next day.** He's in the next city that's open, for certain, and he's there again the day
+  after that if you lose him again. Go anywhere else and he gives up, and the 9 to 11 days start from that day. Go where he
+  is and have the day end before he turns up, and he's still looking. With only one city open, he comes back to that one.
+  The bots have all four by the first time they meet him. From Costa's brother, in
+  [issue 40](https://github.com/CostaFot/dice-and-taxis/issues/40): waiting ten more days wasn't any fun.
+- **The mark doesn't say it's him, unless you lost him yesterday.** The same notice is on the day's map, with whatever else
+  is going on, until he's after you. Its card says it may be nothing, because it often is. There's no name on it and no
+  chance. On the day after you've lost him it says “The inspector's here” in both places, because you know who
+  it is.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
   to lose him. It's never certain and never hopeless, and losing him pays nothing.
 - **“Inspector activity detected” is about the journey.** It's a red warning between the map and the drivers, and it says
@@ -1011,15 +1018,20 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
   it's nearly all his, and faster, and once it's settled it fades and the driver's comes back up. Nothing in it jumps out
   at anybody. It's no louder than the driver's was, because there's a choice to read.
 - **He takes the place of an encounter you'd have had anyway,** so a day with him in it isn't a longer one. He's never on
-  the first journey or the last.
+  the first journey or the last. He isn't on the second either, because that one can be so short that he'd gone again in two
+  seconds. On the third and fourth he's behind you for about twelve.
 - **It costs about a quarter of an hour when it goes badly,** which is nearly a miss by itself. It never ends the day by
   itself. The issue had him ending it, and Costa's brother agreed to this instead.
 - **It pays ƒ50 or ƒ75 when it goes well.** That's about what the third and fourth appointments pay, for one
   encounter. It goes well about two times in three, with no perks at all.
 - **There's one perk for each of the first three cities, and each adds 1.** You're only offered it once you've met him
   there, because before that it'd be a perk against somebody you've never heard of. They all work in every city.
-- **Villains on the home screen has a place for each city and nothing to win.** Each one's filled in when he's caught you or
-  you've lost him in that city.
+- **Losing him is something you see.** He stops for something that's more important than you are, and he's left behind on the
+  map with it. The red strip turns green, says “You've lost him” and what he's stopped for, and stays until you get out.
+  He used to vanish, with a line on the map that was easy to miss ([issue 40](https://github.com/CostaFot/dice-and-taxis/issues/40)).
+- **Villains on the home screen has a place for each city and nothing to win.** Each one's filled in once he's caught you
+  there. If you've only ever lost him there, it's his shadow and “You got away”, and there's no card to open. Somebody who'd
+  played before that was kept has all of theirs if he's ever caught them, and shadows if he hasn't.
 - **The game's as hard as it was.** The bots finish as many days with him as without him.
 - **He isn't the start of a system.** There's one of him, and everything he says is in one file.
 

@@ -3,7 +3,7 @@ import { minutesBy } from './booking.ts';
 import { atWork, type Powered } from './powers.ts';
 import { type Rng, whole } from './rng.ts';
 import { cityFor, minutesFor, wayOf } from './run.ts';
-import { spotOn } from './city.ts';
+import { routeLength, spotOn } from './city.ts';
 import { reaches } from './trouble.ts';
 import { CHASE } from './tuning.ts';
 import type { ActiveCondition, Ride, Run } from './types.ts';
@@ -57,4 +57,11 @@ export function whereHeCatches(run: Run, stops: readonly number[], ahead: Active
 export function behindBy({ encounter }: Run, { catches, done }: Ride): number | null {
   if (encounter?.id === INSPECTOR.id) return CLOSE;
   return catches === undefined ? null : CLOSE + (FAR - CLOSE) * Math.max(0, 1 - done / catches);
+}
+
+/** How far along the road he is, from 0 to 1. Once they've lost him, that's as far as he gets. */
+export function whereHeIs(run: Run, ride: Ride): number | null {
+  if (ride.lost !== undefined) return ride.lost;
+  const gap = behindBy(run, ride);
+  return gap === null ? null : Math.max(0, ride.done - gap / routeLength(ride.route));
 }

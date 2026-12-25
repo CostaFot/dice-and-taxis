@@ -16,15 +16,15 @@ export interface Incarnation {
   scene: SceneId;
   /** The upgrade that's from this city. There are three of them, and Eldritch City hasn't got one. */
   perk?: PerkId;
-  /** For the home screen, once they've met. */
+  /** For the home screen, once he's caught them. */
   blurb: string;
   quote: string;
-  /** Fair warning, before the clock starts. `again` is for somebody he's met before, wherever that was. */
+  /** Fair warning, before the clock starts. `again` is for somebody he's caught before, wherever that was, or who lost him yesterday. */
   notice: { first: string; again: string };
   /** What's in the mirror as the car sets off. */
   behind: string;
-  /** How he loses them, when he does. */
-  away: { text: string; news: string };
+  /** How he loses them, when he does. `now` is what he's doing about it for as long as they're still in the car. */
+  away: { text: string; now: string; news: string };
 }
 
 export const INSPECTOR = {
@@ -43,7 +43,7 @@ export const INSPECTOR = {
         again: 'There’s another notice on your front door. It’s the same inspector and the same permit. He hopes that you’re well.',
       },
       behind: 'There’s a filing cabinet behind you. It’s indicating.',
-      away: { text: 'He’s stopped to give a skip a parking ticket. {driver} hasn’t. You’ve lost him.', news: 'Skip gets ticket, taxi gets away' },
+      away: { text: 'He’s stopped to give a skip a parking ticket. {driver} hasn’t. You’ve lost him.', now: 'He’s giving a skip a parking ticket', news: 'Skip gets ticket, taxi gets away' },
     },
     future: {
       vehicle: 'The Walk-In Office',
@@ -53,10 +53,10 @@ export const INSPECTOR = {
       quote: 'Kindly remain where you were.',
       notice: {
         first: 'There’s a notice on all of your screens. An inspector will be following you on this journey, on foot. They’re large feet.',
-        again: 'There’s a notice on all of your screens. It’s the inspector you’ve met. He’d like you to know that he’s kept your place.',
+        again: 'There’s a notice on all of your screens. It’s the same inspector. He’d like you to know that he’s kept your place.',
       },
       behind: 'There’s an office behind you. It’s walking.',
-      away: { text: 'He’s stopped to ask a vending machine for its papers. {driver} hasn’t. You’ve lost him.', news: 'Vending machine asked for its papers' },
+      away: { text: 'He’s stopped to ask a vending machine for its papers. {driver} hasn’t. You’ve lost him.', now: 'He’s inspecting a vending machine', news: 'Vending machine asked for its papers' },
     },
     fantasy: {
       vehicle: 'The Authorised Dragon',
@@ -66,10 +66,10 @@ export const INSPECTOR = {
       quote: 'It isn’t a hoard. It’s an archive.',
       notice: {
         first: 'A herald’s read you a notice. An inspector will be following you on this journey, by dragon. It’s about a permit.',
-        again: 'A herald’s read you a notice. It’s the inspector you’ve met. He’s asked for you by name, and then by hat size.',
+        again: 'A herald’s read you a notice. It’s the same inspector. He’s asked for you by name, and then by hat size.',
       },
       behind: 'There’s a dragon behind you. It’s wearing its number plates.',
-      away: { text: 'He’s landed to move some ducks along. {driver} hasn’t stopped. You’ve lost him.', news: 'Dragon moves ducks along' },
+      away: { text: 'He’s landed to move some ducks along. {driver} hasn’t stopped. You’ve lost him.', now: 'He’s moving some ducks along', news: 'Dragon moves ducks along' },
     },
     eldritch: {
       vehicle: 'The Compliance Bell',
@@ -78,10 +78,10 @@ export const INSPECTOR = {
       quote: 'I’ve been to the bottom of this. It’s damp.',
       notice: {
         first: 'There’s a notice in your bath. An inspector will be following you on this journey. It’s about a permit. The notice is waterproof.',
-        again: 'There’s another notice in your bath. It’s the inspector you’ve met. He’s made a note of how warm the water was.',
+        again: 'There’s another notice in your bath. It’s the same inspector. He’s made a note of how warm the water was.',
       },
       behind: 'There’s a diving bell behind you. It’s using its foghorn, but quietly.',
-      away: { text: 'The inspector’s stopped, to ask a puddle how deep it is. {driver} hasn’t stopped. You’ve lost him.', news: 'Puddle asked how deep it is' },
+      away: { text: 'The inspector’s stopped, to ask a puddle how deep it is. {driver} hasn’t stopped. You’ve lost him.', now: 'He’s asking a puddle how deep it is', news: 'Puddle asked how deep it is' },
     },
   } as Record<CityId, Incarnation>,
 } as const;

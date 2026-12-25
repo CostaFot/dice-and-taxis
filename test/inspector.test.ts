@@ -5,11 +5,11 @@ import { ENCOUNTERS, encounter as encounterById } from '../src/content/encounter
 import { AGAIN, INSPECTOR } from '../src/content/inspector.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
 import { PERK_LIST, PERKS } from '../src/content/perks.ts';
-import { behindBy, gapAfter, isChased, isUnusual, journeyFor, losing, whereHeCatches } from '../src/game/chase.ts';
+import { behindBy, gapAfter, isChased, isUnusual, journeyFor, losing, whereHeCatches, whereHeIs } from '../src/game/chase.ts';
 import { perform } from '../src/game/engine.ts';
 import { kindOf } from '../src/game/paper.ts';
 import { atFirst } from '../src/game/powers.ts';
-import { bank, chaseFor, loadoutFor, markedIn, newSave, perkChoices, type Save } from '../src/game/progress.ts';
+import { bank, caughtIn, chaseFor, citiesFor, loadoutFor, markedIn, newSave, perkChoices, type Save } from '../src/game/progress.ts';
 import { canChoose, oddsFor, refusalOf, tale } from '../src/game/ride.ts';
 import { cityFor, startRun } from '../src/game/run.ts';
 import { CHASE, JOURNEYS } from '../src/game/tuning.ts';
@@ -70,6 +70,7 @@ const anywhere: Save = { ...newSave(), allOpen: true };
 /** Plays this many days, in the marked city if there is one, or wherever they'd rather go. */
 const days = (save: Save, many: number, where: (marked: CityId | null, day: number) => CityId = (marked) => marked ?? 'normal', quickly = false) => {
   const seen: number[] = [];
+  let again = 0;
   const marks: [day: number, city: CityId][] = [];
   let now = save;
   for (let i = 0; i < many; i++) {
@@ -79,11 +80,13 @@ const days = (save: Save, many: number, where: (marked: CityId | null, day: numb
     const run = startRun({ seed: i * 7907 + 3, city, loadout: loadoutFor(now), firstDay: now.days === 0, ...chaseFor(now, city) });
     // He always gets there, if there's no need to see how.
     if (!quickly) play(run, human);
-    else if (run.chase) run.chase.ended = 'away';
+    else if (run.chase) run.chase.ended = 'caught';
+    // Not counting the days that only happened because of the one before.
+    if (run.chase?.ended && !run.chase.back) seen.push(now.days + 1);
+    if (run.chase?.ended === 'away') again++;
     now = bank(now, run);
-    if (run.chase?.ended) seen.push(now.days);
   }
-  return { seen, marks, save: now };
+  return { seen, marks, again, save: now };
 };
 
 describe('who he is', () => {
@@ -105,6 +108,9 @@ describe('who he is', () => {
   it('has something short enough for a phone to say everywhere', () => {
     for (const city of HERE) {
       const { notice, behind, away, blurb, quote } = INSPECTOR.cities[city];
+      // Next to “You’ve lost him” on the narrowest phone there is.
+      expect(away.now.length, away.now).toBeLessThanOrEqual(36);
+      expect(away.now, away.now).toMatch(/^He’s .*[a-z]$/);
       for (const text of [notice.first, notice.again, behind, blurb, quote, AGAIN[city]]) {
         expect(text.length, text).toBeLessThanOrEqual(150);
         expect(text, text).not.toContain('{');
@@ -124,14 +130,15 @@ describe('when he turns up', () => {
 
   it('is on a journey with one before it and one after it', () => {
     const on = new Set(Array.from({ length: 200 }, (_, seed) => journeyFor(seed * 7907)));
-    expect([...on].sort()).toEqual([1, 2, 3]);
-    expect(CHASE.journeys[0]).toBeGreaterThan(0);
+    // Not the second one, which can be over before he's got going.
+    expect([...on].sort()).toEqual([2, 3]);
     expect(CHASE.journeys[1]).toBeLessThan(JOURNEYS - 1);
   });
 
   it('is about one day in ten, never the first, and never soon after the last time', () => {
-    const { seen } = days(newSave(), 120);
-    expect(seen.length).toBeGreaterThanOrEqual(8);
+    const { seen, again } = days(newSave(), 120);
+    expect(again).toBeGreaterThan(0);
+    expect(seen.length).toBeGreaterThanOrEqual(7);
     expect(seen.length).toBeLessThanOrEqual(13);
     expect(seen[0]).toBeGreaterThanOrEqual(CHASE.every[0]);
     for (const [i, day] of seen.slice(1).entries()) expect(day - (seen[i] ?? 0)).toBeGreaterThanOrEqual(CHASE.every[0]);
@@ -292,6 +299,19 @@ describe('losing him', () => {
     expect(gaps.at(-1)).toBeGreaterThan(0);
     delete ride.catches;
     expect(behindBy(run, ride)).toBeNull();
+    expect(whereHeIs(run, ride)).toBeNull();
+  });
+
+  it.each(HERE)('leaves him where he stopped in %s, for as long as they’re in the car', (city) => {
+    const run = ending('away', city);
+    const { lost = -1, done = 0 } = run.ride ?? {};
+    expect(lost).toBeGreaterThanOrEqual(0);
+    expect(lost).toBeLessThan(done);
+    // The strip says so, and it doesn't have to be said twice.
+    expect(run.notice?.text ?? '').not.toContain('lost him');
+    until(run, () => run.phase !== 'ride');
+    if (run.ride) expect(whereHeIs(run, run.ride)).toBe(lost);
+    expect(riding(PLAIN).ride?.lost).toBeUndefined();
   });
 });
 
@@ -380,21 +400,106 @@ describe('his three perks', () => {
 });
 
 describe('what’s remembered about him', () => {
-  it('is where he’s been seen, whether or not he caught anybody', () => {
-    for (const how of ['away', 'caught'] as const) {
-      for (const city of HERE) {
-        const before: Save = { ...newSave(), days: 20, inspectorDue: 21, inspectorSince: 12, inspectorNext: city };
-        const run = ending(how, city);
-        const after = bank(before, { ...run, results: [], ending: 'broke' });
-        expect(after.inspector).toEqual({ [city]: 21 });
-        expect(after.inspectorSince).toBe(21);
-        expect(after.inspectorDue).toBeGreaterThanOrEqual(21 + CHASE.every[0]);
-        expect(after.inspectorDue).toBeLessThanOrEqual(21 + CHASE.every[1]);
-        for (const here of HERE) expect(chaseFor(after, here)).toEqual({});
-        const last = { ...after, days: 21 + CHASE.every[1] - 1 };
-        expect(chaseFor(last, after.inspectorNext)).toEqual({ unusual: true, chase: { again: true } });
-      }
+  /** The end of a day that he was there for, one way or another. */
+  const after = (how: 'away' | 'caught', city: CityId, save: Partial<Save> = {}): Save =>
+    bank({ ...anywhere, days: 20, inspectorDue: 21, inspectorSince: 12, inspectorNext: city, ...save }, { ...ending(how, city), results: [], ending: 'broke' });
+  /** Another one, wherever they like, that ends however this says. */
+  const another = (save: Save, city: CityId, ended?: 'away' | 'caught'): Save => {
+    const run = startRun({ seed: save.days, city, loadout: loadoutFor(save), ...chaseFor(save, city) });
+    if (run.chase && ended) run.chase.ended = ended;
+    return bank(save, run);
+  };
+
+  it('is where he caught them, and then he’s gone for nine days', () => {
+    for (const city of HERE) {
+      const save = after('caught', city);
+      expect(save.inspector).toEqual({ [city]: 21 });
+      expect(caughtIn(save)).toEqual([city]);
+      expect(save.inspectorSince).toBe(21);
+      expect(save.inspectorDue).toBeGreaterThanOrEqual(21 + CHASE.every[0]);
+      expect(save.inspectorDue).toBeLessThanOrEqual(21 + CHASE.every[1]);
+      for (const here of HERE) expect(chaseFor(save, here)).toEqual({});
+      const last = { ...save, days: 21 + CHASE.every[1] - 1 };
+      expect(chaseFor(last, save.inspectorNext)).toEqual({ unusual: true, chase: { again: true } });
     }
+  });
+
+  it('is that they got away, which isn’t the same as having met him', () => {
+    for (const city of HERE) {
+      const save = after('away', city);
+      expect(save.inspector).toEqual({ [city]: 21 });
+      expect(caughtIn(save)).toEqual([]);
+      expect(caughtIn(after('caught', city, { inspector: { normal: 1 }, inspectorCaught: [] }))).toEqual([city]);
+      // Losing him somewhere that he's caught them doesn't take it back.
+      expect(caughtIn(after('away', city, { inspector: { [city]: 9 }, inspectorCaught: [city] }))).toEqual([city]);
+    }
+  });
+
+  it('brings him back the next day, somewhere else, for certain', () => {
+    for (const city of HERE) {
+      const save = after('away', city);
+      const next = markedIn(save) as CityId;
+      expect(next).not.toBe(city);
+      expect(OPEN).toContain(next);
+      for (const here of HERE) expect(chaseFor(save, here)).toEqual(here === next ? { unusual: true, chase: { again: false, back: true } } : {});
+      const run = startRun({ seed: 3, city: next, loadout: loadoutFor(save), ...chaseFor(save, next) });
+      expect(run.chase).toMatchObject({ back: true, on: journeyFor(3) });
+      expect(isUnusual(run)).toBe(true);
+    }
+  });
+
+  it('keeps bringing him back until he’s caught them', () => {
+    let save = after('away', 'normal');
+    const been: (CityId | null)[] = [];
+    for (let i = 0; i < 7; i++) {
+      const next = markedIn(save);
+      been.push(next);
+      save = another(save, next ?? 'normal', 'away');
+    }
+    expect(been).toEqual(['future', 'fantasy', 'eldritch', 'normal', 'future', 'fantasy', 'eldritch']);
+    expect(save.inspectorBack).toBe(true);
+    save = another(save, markedIn(save) as CityId, 'caught');
+    expect(save.inspectorBack).toBe(false);
+    expect(markedIn(save)).toBeNull();
+    expect(save.inspectorSince).toBe(save.days);
+  });
+
+  it('has him give up if they go somewhere else, and start counting from there', () => {
+    let save = another(after('away', 'normal'), 'fantasy');
+    expect(save).toMatchObject({ days: 22, inspectorBack: false, inspectorSince: 22 });
+    for (let day = 23; day <= 30; day++) {
+      expect(markedIn(save)).toBeNull();
+      save = another(save, 'normal');
+    }
+    expect(save.days + 1).toBe(22 + CHASE.every[0]);
+    expect(markedIn(save)).not.toBeNull();
+  });
+
+  it('doesn’t have him give up because the day was over before he got there', () => {
+    const save = another(after('away', 'normal'), 'future');
+    expect(save).toMatchObject({ inspectorBack: true });
+    expect(markedIn(save)).toBe('fantasy');
+  });
+
+  it('has him come back to the same place if there’s nowhere else, and go to a new one as soon as there is', () => {
+    const only = { allOpen: false, points: 0 };
+    expect(markedIn(after('away', 'normal', only))).toBe('normal');
+    // Ten points short of level 5.
+    const nearly = after('away', 'normal', { allOpen: false, points: 1950 });
+    expect(citiesFor(nearly)).toEqual(['normal', 'future']);
+    expect(markedIn(nearly)).toBe('future');
+  });
+
+  it('only knows whether he’s ever caught them, for somebody from before that was kept', () => {
+    const old = (heard: string[]): Save => {
+      const { inspectorCaught: _, inspectorBack: __, ...rest } = { ...anywhere, days: 20, inspector: { normal: 9, fantasy: 19 }, heard };
+      return { ...newSave(), ...(JSON.parse(JSON.stringify(rest)) as Partial<Save>) };
+    };
+    expect(caughtIn(old(['geese']))).toEqual([]);
+    expect(caughtIn(old(['geese', him.id]))).toEqual(['normal', 'fantasy']);
+    expect(markedIn(old([him.id]))).toBeNull();
+    // From here on it's written down.
+    expect(another(old(['geese']), 'normal').inspectorCaught).toEqual([]);
   });
 
   it('isn’t anything, for somebody who was here before he was', () => {
