@@ -117,6 +117,15 @@ describe('what the two papers have written', () => {
     expect(all.filter((headline, i) => all.indexOf(headline) !== i)).toEqual([]);
   });
 
+  it('has headlines that say who they’re about, because they’re read first', () => {
+    for (const { where, paper, take: [headline] } of takes) {
+      const name = `${paper}, ${where}: ${headline}`;
+      expect(headline, name).not.toMatch(/^“?(he|she|him|her|his|hers|it (is|was)|it’s (a|the))\b/i);
+      // Null Signal has a “they”, and nobody knows who. Everybody else has to say.
+      if (paper !== 'nullSignal') expect(headline, name).not.toMatch(/^“?(they|them|their|theirs|these|those|this|that)\b/i);
+    }
+  });
+
   it('only leaves blanks that somebody can fill in', () => {
     const known: Partial<Record<Voice, string[]>> = {
       bad: ['news', 'place'],
