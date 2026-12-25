@@ -9,6 +9,9 @@ export const time = (minutes: number): string => {
 
 export const money = (amount: number): string => (amount < 0 ? `−ƒ${-amount}` : `ƒ${amount}`);
 
+/** The same, for what's come in or gone out. */
+export const signedMoney = (amount: number): string => (amount > 0 ? `+${money(amount)}` : money(amount));
+
 export const signed = (amount: number): string => (amount < 0 ? `−${-amount}` : `+${amount}`);
 
 /** Minutes, rounded against the player: nobody was ever early by rounding. */

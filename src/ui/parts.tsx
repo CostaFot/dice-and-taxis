@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef } from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, Picture, Star, StoppedClock } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
@@ -8,7 +8,7 @@ import { nearestTo } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { CHANCES, NO_ROLL, RESULTS } from '../content/words.ts';
-import { Burst } from '../fx/Burst.tsx';
+import { Burst, still } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
 import { isUnusual } from '../game/chase.ts';
 import { feelingOf } from '../game/feeling.ts';
@@ -19,6 +19,7 @@ import { told, troubleOf } from '../game/trouble.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, Band, CityId, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
+import { RATES } from '../sound/cues.ts';
 import { About } from './Card.tsx';
 import { isDialogue, margin, money, nested, time } from './format.ts';
 import { useRedLight } from './lights.ts';
@@ -35,12 +36,28 @@ interface StarsProps {
   land?: number;
   /** What to call it, so it only happens the first time. */
   once?: string;
+  /** Or else they're all empty to begin with, and this is how long until they fill up, one after another. Nothing at all is not yet. */
+  fill?: number | null;
 }
 
-export function Stars({ n, of = 3, size = 14, land, once }: StarsProps) {
+export function Stars({ n, of = 3, size = 14, land, once, fill }: StarsProps) {
   return (
     <span className="stars" role="img" aria-label={`${n} of ${of} stars`}>
       {Array.from({ length: of }, (_, i) => {
+        if (fill !== undefined && i < n) {
+          const wait = fill === null ? null : fill + i * RATES.gap;
+          return (
+            <span key={i} className="star-fills">
+              <Star on={false} size={size} />
+              {wait !== null && (
+                <span style={{ animationDelay: `${wait}s` }}>
+                  <Star size={size} />
+                </span>
+              )}
+              {wait !== null && <Burst of={i === 4 ? 'yes' : 'star'} wait={wait + 0.08} />}
+            </span>
+          );
+        }
         if (land === undefined || i >= n) return <Star key={i} on={i < n} size={size} />;
         const wait = land + i * 0.24;
         return (
@@ -290,20 +307,43 @@ function Me({ run }: { run: Run }) {
 /** What was in the purse the last time anybody looked. Money often changes hands between two screens. */
 let seen = { seed: 0, money: 0 };
 
+/** Everything that's been watched from the start. */
+const watched = new Set<string>();
+
+/**
+ * Whether they've only just got here, with everything still to happen. It isn't if they've been before, or if they've
+ * just opened the app and this is where they'd left it, or if they've asked their phone for things to keep still.
+ */
+export function useArrival(run: Run, once: string): boolean {
+  const [fresh] = useState(() => seen.seed === run.seed && !watched.has(once) && !still());
+  useEffect(() => {
+    watched.add(once);
+  }, [once]);
+  return fresh;
+}
+
 interface PurseProps {
   run: Run;
   className?: string;
   /** Seconds before anything happens. */
   wait?: number;
+  /** What to start from the first time, if it isn't what was in there a moment ago. */
+  from?: number;
 }
 
 /** Your money, which makes something of it when there's more or less than there was. */
-export const Purse = ({ run, ...props }: PurseProps) => {
-  const from = useMemo(() => (seen.seed === run.seed ? seen.money : run.money), [run.seed, run.money]);
+export const Purse = ({ run, from, wait, className }: PurseProps) => {
+  const looked = useRef(false);
+  const change = useMemo(() => {
+    const before = seen.seed === run.seed ? seen.money : run.money;
+    // Anything they pay for after that is there and then.
+    return looked.current ? { from: before } : { from: from ?? before, wait };
+  }, [run.seed, run.money]);
   useEffect(() => {
+    looked.current = true;
     seen = { seed: run.seed, money: run.money };
   }, [run.seed, run.money]);
-  return <Money key={run.money} from={from} to={run.money} {...props} />;
+  return <Money key={run.money} to={run.money} className={className} {...change} />;
 };
 
 function Money({ from, to, wait = 0, className = '' }: Omit<PurseProps, 'run'> & { from: number; to: number }) {

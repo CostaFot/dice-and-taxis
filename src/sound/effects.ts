@@ -419,6 +419,15 @@ const star: Sound = (k, t, n = 0) => {
   return 0.85;
 };
 
+/** One of the stars somebody's given you, and it's like being paid. `n` is which, from 0. Each is a rung up from the last, and five out of five has a bit extra. */
+const tink: Sound = (k, t, n = 0) => {
+  const hz = up(pitch('G6'), rung(Math.min(n, 4)));
+  ding(k, t, up(hz, -5), 0.07, 0.4);
+  struck(k, t + 0.045, hz, [[1, 0.7, 0.3], [2.32, 0.22, 0.12], [4.25, 0.1, 0.05]], 0.8);
+  if (n >= 4) for (const [i, note] of ['G7', 'C8', 'E8'].entries()) ding(k, t + 0.12 + i * 0.05, pitch(note), 0.45, 0.2);
+  return n >= 4 ? 0.6 : 0.35;
+};
+
 /** `n` is how full the bar is, 0 to 1. */
 const level_: Sound = (k, t, n = 0) => {
   tone(k, t, { wave: [1, 0.3, 0.15], hz: up(523, n * 24), vol: [[0.003, 0.32], [0.05, 0]] });
@@ -550,7 +559,7 @@ export const EFFECTS = {
   rattle, drumroll, clack, good, bad,
   airhorn, tada, heavens, rimshot, polite, deskBell, slide, boing, whoopee, trombone, pipe, boom, crash,
   poke, toot, bounce,
-  stamp, star, level: level_, levelUp, unlock, arrivals, power, fanfare, flatFanfare, funeral, crickets, cough, broken, pursued,
+  stamp, star, tink, level: level_, levelUp, unlock, arrivals, power, fanfare, flatFanfare, funeral, crickets, cough, broken, pursued,
 } satisfies Record<string, Sound>;
 
 export type EffectId = keyof typeof EFFECTS;

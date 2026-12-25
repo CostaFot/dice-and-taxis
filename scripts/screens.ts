@@ -37,7 +37,7 @@ import { at, booking, called, fork, meet, newRun, riding, until } from '../test/
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier, the emblems that say where they drive and everything they say about each other and to the player, the photo, who's travelling, everything a day can bring, a phone on its side, the front page with and without the city's two papers commenting on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, the results coming up a bit at a time, every choice, every driver, everything they can turn into, the cards that explain it, their dossier, the emblems that say where they drive and everything they say about each other and to the player, the photo, who's travelling, everything a day can bring, a phone on its side, the front page with and without the city's two papers commenting on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,comments,play for some of it.
@@ -655,6 +655,69 @@ async function reports(page: Page): Promise<void> {
         if (said !== (days < LOYALTY.quiet ? 0 : 4)) report('the wrong number of things about the companies', where);
         await check(page, where);
       }
+    }
+  }
+}
+
+/**
+ * The end of a ride the way it really comes up, a bit at a time: the money going into the purse or out of it, then the
+ * driver's report, which waits until somebody can see it. Nothing's allowed to move, and it all has to turn up.
+ */
+async function arrivals(page: Page): Promise<void> {
+  const now = `(() => {
+    const card = document.querySelector('.report');
+    const receipt = document.querySelector('.receipt');
+    const box = document.querySelector('.scroll');
+    return {
+      purse: document.querySelector('.purse').textContent,
+      made: document.querySelector('.made').textContent,
+      flying: document.querySelectorAll('.made-flies').length,
+      waits: card.classList.contains('report-waits'),
+      lands: card.classList.contains('report-lands'),
+      full: card.querySelectorAll('.star:not(.star-off)').length,
+      seen: card.getBoundingClientRect().top + 46 <= box.getBoundingClientRect().bottom,
+      receipt: Math.round(receipt.offsetTop),
+    };
+  })()`;
+  interface Now {
+    purse: string;
+    made: string;
+    flying: number;
+    waits: boolean;
+    lands: boolean;
+    full: number;
+    seen: boolean;
+    receipt: number;
+  }
+  for (const [width, height] of [PHONES[0], PHONES[1], PHONES[3]]) {
+    await page.size(width, height);
+    for (const [name, fare, spare] of [['up', 5, 9], ['down', 60, 9], ['missed', 30, -6]] as const) {
+      const run = riding('doris', { trips: { doris: 1 } });
+      Object.assign(run.ride ?? {}, { stops: [] });
+      run.clock = run.journey.deadline - (run.ride?.left ?? 0) - spare;
+      run.ledger = [{ kind: 'fare', label: 'Fare', amount: -fare }];
+      run.highlights = Array.from({ length: 4 }, (_, i): Highlight => ({ driver: 'doris', title: `That noise ${i}`, text: '', minutes: 1, money: 0, good: false, news: '' }));
+      const before = run.money + fare;
+      const where = `${width}×${height}, getting there and it’s gone ${name}`;
+      await open(page, run);
+      for (let i = 0; i < 600 && !(await page.ask<boolean>(`document.querySelector('.results-title') !== null`)); i++) await sleep(20);
+      const early = await page.ask<Now>(now);
+      if (early.purse !== `ƒ${before}`) report(`the purse starts at ${early.purse}, not ƒ${before}`, where);
+      if (!early.waits || early.full > 0) report('the report’s there before its time', where);
+      await sleep(4600);
+      let late = await page.ask<Now>(now);
+      const sum = Number(late.made.replace('−', '-').replace(/[^\d-]/g, ''));
+      if (late.purse !== `ƒ${before + sum}`) report(`the purse stops at ${late.purse}, not ƒ${before + sum}`, where);
+      if (late.seen === late.waits) report(late.seen ? 'the report never turned up' : 'the report didn’t wait to be looked at', where);
+      await check(page, where);
+      if (!late.seen) {
+        await page.ask(`document.querySelector('.report').scrollIntoView({ block: 'center' })`);
+        await sleep(1800);
+        late = await page.ask<Now>(now);
+      }
+      if (!late.lands || late.full === 0) report('no report, even for somebody looking at it', where);
+      if (late.receipt !== early.receipt) report(`everything moved by ${late.receipt - early.receipt}`, where);
+      await check(page, `${where}, and the report`);
     }
   }
 }
@@ -1776,7 +1839,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, places, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, tunes, papers, comments, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, places, inspector, sums, waiting, kerb, reports, arrivals, choices, swipes, cast, powers, cards, dossiers, turns, emblems, tunes, papers, comments, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   // Whatever was checked last might have left half a day behind, and not one that anybody could finish.
   if (wanted('play')) await page.ask(`localStorage.clear()`);

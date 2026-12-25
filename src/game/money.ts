@@ -1,3 +1,5 @@
+import type { JourneyResult } from './types.ts';
+
 /** The smallest coin there is. Everything costs so many of them. */
 export const COIN = 5;
 
@@ -8,6 +10,9 @@ export const COIN = 5;
  */
 export const toFive = (amount: number): number =>
   Math.sign(amount) * COIN * Math.floor(Math.abs(amount) / COIN + 0.5 + 1e-9) || 0;
+
+/** What an appointment came to: everything that changed hands on it, in or out. */
+export const madeOn = ({ ledger }: Pick<JourneyResult, 'ledger'>): number => ledger.reduce((sum, { amount }) => sum + amount, 0);
 
 /** What a share of the fare comes to when it's given back. Nobody gets back more than they paid. */
 export const refundOf = (ride: { fare: number; refunded: number }, share: number): number =>

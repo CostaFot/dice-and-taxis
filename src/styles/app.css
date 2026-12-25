@@ -2333,20 +2333,50 @@ q > .mention:first-child {
   padding-inline: 12px 4px;
 }
 
-/* What it all came to, next to what you've got. */
+/* What it all came to, on a dark panel like anything else that counts. It's the biggest number there is on the screen. */
 .made {
-  margin-left: auto;
-  color: var(--good);
-  font-weight: 700;
+  justify-self: start;
+  padding: 2px 12px 5px 8px;
+  border-radius: 8px;
+  font: italic 800 34px/1 var(--display);
   font-variant-numeric: tabular-nums;
 }
 
-.made-less {
-  color: var(--bad);
+.made .change {
+  gap: 5px;
 }
 
-.results-top :not(.made) + strong {
+/* The same number, on its way to the purse. It starts and finishes in the same place as the real ones. */
+.made-flies {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  color: #5fe07f;
+  font: italic 800 34px/1 var(--display);
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-text-stroke: 5px var(--outline);
+  paint-order: stroke fill;
+}
+
+.made-flies.made-less {
+  color: #ff7468;
+}
+
+.results-top strong {
   margin-left: auto;
+}
+
+.results-top .purse {
+  font-size: 30px;
+}
+
+.results-top .purse > span {
+  display: block;
+  border-radius: 6px;
+  transform-origin: 100% 50%;
 }
 
 .results-top strong {
@@ -2356,7 +2386,7 @@ q > .mention:first-child {
 
 /* How many you kept, next to all five of them. It's one line on every phone, or it lands on the checkers. */
 @container phone (max-width: 389px) {
-  .results-top .pips + strong {
+  .results-top .pips + strong:not(.purse) {
     font-size: 21px;
   }
 }

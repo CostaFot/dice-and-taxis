@@ -6,6 +6,7 @@ import { offerBy, priceOf } from '../game/booking.ts';
 import { FEEL } from '../feel.ts';
 import { behindBy, CLOSE, FAR, isChased } from '../game/chase.ts';
 import { slipIn } from '../game/familiar.ts';
+import { madeOn } from '../game/money.ts';
 import { formsOf, isTurn, stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { tale } from '../game/ride.ts';
@@ -54,7 +55,7 @@ export type Cue = {
 );
 
 /** Little things that are always on top of whatever else is going on. */
-const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo', 'poke', 'toot', 'bounce', 'unlock', 'arrivals', 'squeal']);
+const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo', 'poke', 'toot', 'bounce', 'unlock', 'arrivals', 'squeal', 'tink']);
 export const isSmall = (cue: Cue): boolean => 'buzz' in cue || cue.over === true || ('play' in cue && SMALL.has(cue.play));
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
@@ -270,14 +271,18 @@ const newsFor = (run: Run): Cue[] => [
   ...(isChased(run) ? [{ then: 0.1, play: 'pursued' } satisfies Cue] : []),
 ];
 
-/** What they say on the way out, for the ones who say anything. If it's a song, it's the whole song, and it waits for anything they've got to say first. */
-function partingCues(run: Run, music: boolean): Cue[] {
+/**
+ * What they say on the way out, for the ones who say anything. If it's a song, it's the whole song, and it waits for
+ * anything they've got to say first. It starts this many seconds in, or else as soon as whatever's before it is over.
+ */
+function partingCues(run: Run, music: boolean, at?: number): Cue[] {
+  const first = at === undefined ? { then: 0.2 } : { at };
   // Something they've never told you before, in their own words. Otherwise it's whatever they say at the kerb.
   const slip = slipIn(run);
   const parting = partingFrom(run);
-  const told: Cue[] = slip ? [{ then: 0.1, who: slip.id, says: slip.says }] : [];
-  if (parting?.sings && music) return [...told, { then: 0.2, by: parting.id, sings: parting.sings, whole: true }];
-  return slip || !parting ? told : [{ then: 0.2, who: parting.id, says: parting.says }];
+  const told: Cue[] = slip ? [{ ...first, who: slip.id, says: slip.says }] : [];
+  if (parting?.sings && music) return [...told, { ...(slip ? { then: 0.2 } : first), by: parting.id, sings: parting.sings, whole: true }];
+  return slip || !parting ? told : [{ ...first, who: parting.id, says: parting.says }];
 }
 
 function resultCues(was: Run, run: Run, music: boolean, finish = false): Cue[] {
@@ -287,28 +292,56 @@ function resultCues(was: Run, run: Run, music: boolean, finish = false): Cue[] {
     const { silence } = FEEL.finish;
     return [{ silence }, ...resultCues(was, run, music).map((cue) => (cue.at === undefined ? cue : { ...cue, at: cue.at + silence }))];
   }
-  const cues: Cue[] = [{ at: STAMP, play: 'stamp' }, { at: STAMP, buzz: 40 }];
-  for (let n = 0; n < result.stars; n++) cues.push({ at: STARS.first + STARS.gap * n, play: 'star', n });
-  cues.push(...moneyCues(was, run, PAID));
+  const { stamp, stars, made, lands, report } = SHOWS;
+  const cues: Cue[] = [{ at: stamp, play: 'stamp' }, { at: stamp, buzz: 40 }];
+  for (let n = 0; n < result.stars; n++) cues.push({ at: stars.first + stars.falls + stars.gap * n, play: 'star', n });
+  const sum = madeOn(result);
+  if (sum > 0) cues.push({ at: lands, play: 'kaching', n: sum });
+  else if (sum < 0) cues.push({ at: made, play: 'coin' });
+  // It's come to nothing, but there's still what they've just been paid.
+  else cues.push(...moneyCues(was, run, made));
   const slip = slipIn(run);
-  const said = partingCues(run, music);
+  // Whoever brought them has rated them by then. The stars make their own noise, once somebody can see them.
+  const rated = result.review ? report + ratedIn(result.review.stars) : undefined;
   if (result.onTime) {
-    if (slip) cues.push({ at: LEARNED, play: slip.talent ? 'heavens' : 'rip' });
+    if (slip) cues.push({ at: rated ?? report, play: slip.talent ? 'heavens' : 'rip' });
     // What they'd been hiding all day.
-    else if (result.learned) cues.push({ at: LEARNED, play: 'drama' });
-    return [...cues, ...said];
+    else if (result.learned) cues.push({ at: rated ?? report, play: 'drama' });
+    return [...cues, ...partingCues(run, music, slip || result.learned ? undefined : rated)];
   }
-  if (result.missed === 'late') cues.push({ then: 0.1, play: 'trombone' }, ...said);
+  if (result.missed === 'late') cues.push({ at: SHOWS.sorry, play: 'trombone' }, ...partingCues(run, music, rated));
   else if (result.missed === 'broke') cues.push({ then: 0.2, play: 'coin' }, { then: -0.4, play: 'violin' });
   else cues.push({ then: 0.25, play: 'crickets' }, { then: -0.9, play: 'cough' });
   return cues;
 }
 
-/** When everything on the results screen lands. `Results.tsx` has the same numbers, or near enough. */
-const STAMP = 0.1;
-const STARS = { first: 0.62, gap: 0.24 };
-const PAID = 1.2;
-const LEARNED = 1.6;
+/**
+ * When everything on the results happens, in seconds, and the screen goes by the same numbers. How you did comes first,
+ * then the money, then whoever brought you. That's three seconds, and the button works from the start.
+ */
+export const SHOWS = {
+  stamp: 0.1,
+  /** Being late gets a trombone, straight after the stamp. */
+  sorry: 0.5,
+  /** The three for how you did, one after another, and how long each of them takes to come down. */
+  stars: { first: 0.5, gap: 0.24, falls: 0.12 },
+  /** What you made comes up, sets off for the purse and gets there. If you've lost money it leaves the purse at the first of these, and gets to where it says so at the second. */
+  made: 1.15,
+  leaves: 1.5,
+  lands: 1.85,
+  /** The driver's report. On a small phone it's further down, and it waits until somebody's got that far. */
+  report: 2.1,
+} as const;
+
+/** The driver's own stars, in seconds from when their face turns up. */
+export const RATES = { first: 0.35, gap: 0.15 } as const;
+
+/** How long it takes them to give you this many, and for the last one to have finished ringing. */
+export const ratedIn = (stars: number): number => RATES.first + RATES.gap * stars + 0.2;
+
+/** Somebody's face turning up, and each of the stars they've given you. */
+export const FACE: Cue = { play: 'arrivals', n: 1 };
+export const tinkFor = (n: number): Cue => ({ play: 'tink', n });
 
 /** Seconds before the level bar starts filling, and how long it takes. */
 export const BAR = { waits: 0.6, fills: 1.6 };

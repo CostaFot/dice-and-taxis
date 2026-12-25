@@ -210,7 +210,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it. Give it `among` and there are arrows from each of those to the next.
   `SoundTest.tsx` is the part of it that plays their music. `request` and `send` in `desk.ts` start it and stop it.
-  `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
+  `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new. It's an
+  empty frame until somebody can see it. When everything on the results comes up is `SHOWS` and `RATES` in `cues.ts`.
   `Companies.tsx` is the three taxi companies: their cards on the home screen, and the line about them in the driver
   report. `WorksFor.tsx` is the one in a dossier, and the emblem on a driver's picture when
   you're booking. None of them shows before the fourth day.

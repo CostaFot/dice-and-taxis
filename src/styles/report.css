@@ -148,12 +148,57 @@
   line-height: 0.95;
 }
 
+/*
+ * It turns up a bit at a time. Until somebody's looking at it there's an empty frame, and no stars. Then their face comes
+ * up, and everything else after it. Anything new waits for the last star.
+ */
+
+.report-waits :is(.portrait svg, .opens, .report-why, .speech, .report-companies, .report-turned, .report-said, .report-news) {
+  opacity: 0;
+}
+
+.report-lands {
+  animation: report-lands 0.42s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+.report-lands > .portrait svg {
+  animation: report-face 0.42s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+}
+
+.report-lands :is(.opens, .report-why, .report-rating .speech, .report-companies, .report-turned, .report-said) {
+  animation: report-says 0.25s 0.3s ease-out backwards;
+}
+
+.report-lands .report-news {
+  animation: report-says 0.25s var(--wait) ease-out backwards;
+}
+
+.report-lands .report-lit h3 {
+  animation: report-lit 0.5s var(--wait) cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+
+@keyframes report-lands {
+  from {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes report-face {
+  from {
+    transform: translateY(60%) scale(0.4);
+  }
+}
+
+@keyframes report-says {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .report-lit::before {
     animation: spin 26s linear infinite;
-  }
-  .report-lit h3 {
-    animation: report-lit 0.5s var(--wait, 0s) cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
   }
 }
 

@@ -826,6 +826,28 @@ one page (issue 49): make the event clear, make the reporting funny, then stop w
   and neither is the long way round, because they were asked to.
 - **It's for laughs.** It isn't worth points and no rule looks at it.
 
+## The results come up one thing at a time
+
+Issue 53, 25 December 2026. Costa's brother showed the results to somebody who'd never played, and he asked which bit
+mattered most. It's the money, and that was the smallest thing on the screen.
+
+- **What you made is the biggest number there is,** on a dark panel under your stars. It was small, and up in the strip
+  next to your purse. It comes up after the stars, flies up to the purse, and the purse grows, counts up and settles. If
+  you've lost money it comes out of the purse, in red, and lands on the panel.
+- **The purse starts from what you had before the appointment,** so what flies in is what it goes up by. It used to
+  start from what was in it a moment ago. You'd paid the fare by then, so you could be ƒ15 down and watch it go up ƒ25.
+- **An appointment that comes to nothing has no panel,** like anything else that comes to nothing.
+- **The driver's report is an empty frame until somebody's looking at it.** Then their face pops up and the stars they've
+  given you fill in, one at a time, each with a “tink” that's higher than the last. Those are being paid, and the three
+  at the top are being marked, so they don't sound or move the same. On a small phone it's further down, and it waits for
+  you to scroll. The frame's there from the start so that nothing moves and you can see there's more.
+- **What they say, what they sing and anything new about them come after the last star.** Those don't wait for anybody
+  to scroll, or a song could go unheard.
+- **It's three and a half seconds, and “Next appointment” works from the start.** The times are `SHOWS` and `RATES` in
+  `cues.ts`, and the screen and the sounds both go by them. The silence before the last miss goes in front of all of it.
+- **It only happens once.** If you've been before, or you've just opened the app, or your phone asks for less movement,
+  everything's there already.
+
 ## Getting to know the drivers
 
 From the design notes on driver dossiers, December 2026.

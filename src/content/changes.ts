@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.45.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'After a ride, what you made is the biggest number on the screen. Then it flies into your purse. If you lost money, it flies out.', ticket: 'COS-668', issue: 53 },
+      { says: 'The driver’s report pops up after that, and your stars from them fill in one at a time. Each one goes “tink”.', ticket: 'COS-668', issue: 53 },
+    ],
+  },
+  {
     version: '0.44.1',
     date: '2026-12-25',
     changes: [{ says: 'When something happens on a ride, the driver’s face is next to what they say. It used to be a long white spike.', ticket: 'COS-667', issue: 52 }],

@@ -1,4 +1,4 @@
-import { type CSSProperties, Fragment, useEffect, useMemo } from 'react';
+import { type CSSProperties, Fragment, type RefObject, useEffect, useMemo, useRef } from 'react';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
@@ -7,15 +7,17 @@ import { PERKS } from '../content/perks.ts';
 import { canWait, couldWait } from '../game/booking.ts';
 import { FEEL } from '../feel.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
+import { madeOn } from '../game/money.ts';
 import { partedFrom } from '../game/powers.ts';
 import { endingOf, isLastMiss, nextUp } from '../game/run.ts';
 import { cityOf } from '../game/progress.ts';
 import { JOURNEYS, MARKET } from '../game/tuning.ts';
 import type { Ending, Highlight, JourneyResult, LedgerKind, Run } from '../game/types.ts';
+import { SHOWS } from '../sound/cues.ts';
 import { Opens } from './Dossier.tsx';
-import { count, money } from './format.ts';
+import { count, money, signedMoney } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Change, DaySoFar, Purse, Result, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
+import { Change, DaySoFar, Purse, Result, Sheet, SoundButton, Stars, useArrival, YourPhoto } from './parts.tsx';
 import { DriverReport, TurnLine } from './Report.tsx';
 import { sendFor } from './rivals.ts';
 import { game, useStore } from './store.ts';
@@ -42,9 +44,6 @@ const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay',
 /** Where it came from, for the lines you couldn't tell from their name. */
 const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'for being on time' };
 
-/** Everything that changed hands on this one, in or out. */
-const madeOn = ({ ledger }: JourneyResult): number => ledger.reduce((sum, { amount }) => sum + amount, 0);
-
 /** Why there isn't a next one. */
 const NO_MORE: Record<Ending, string> = {
   complete: 'That was all five',
@@ -67,7 +66,7 @@ function Receipt({ result }: { result: JourneyResult }) {
             <dt>
               {label} {why[kind] && <small>{why[kind]}</small>}
             </dt>
-            <dd className={amount > 0 ? 'in' : 'out'}>{amount > 0 ? `+${money(amount)}` : money(amount)}</dd>
+            <dd className={amount > 0 ? 'in' : 'out'}>{signedMoney(amount)}</dd>
           </div>
         ))}
         {made !== 0 && (
@@ -137,11 +136,44 @@ function Turned({ after, result }: { after: number; result: JourneyResult }) {
   );
 }
 
+/** An amount on its way from one place to another, over the top of everything. It's only there while it's moving. */
+function Flight({ amount, wait, from, to }: { amount: number; wait: number; from: RefObject<HTMLElement | null>; to: RefObject<HTMLElement | null> }) {
+  const here = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const phone = here.current?.offsetParent?.getBoundingClientRect();
+      if (!phone || !from.current || !to.current) return;
+      const at = (place: HTMLElement, size: number) => {
+        const { x, y, width, height } = place.getBoundingClientRect();
+        return `translate(${x + width / 2 - phone.x}px, ${y + height / 2 - phone.y}px) translate(-50%, -50%) scale(${size})`;
+      };
+      const [smaller, bigger] = [0.75, 1.15];
+      const [first, last] = amount > 0 ? [bigger, smaller] : [smaller, 1];
+      here.current?.animate([{ transform: at(from.current, first), opacity: 1 }, { transform: at(to.current, last), opacity: 1 }], {
+        duration: (SHOWS.lands - SHOWS.leaves) * 1000,
+        easing: 'cubic-bezier(0.55, 0, 0.75, 0.5)',
+      });
+    }, wait * 1000);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <span ref={here} className={amount > 0 ? 'made-flies' : 'made-flies made-less'} aria-hidden="true">
+      {signedMoney(amount)}
+    </span>
+  );
+}
+
 /** How it went, and what it cost. */
 export function Results({ run }: { run: Run }) {
   const result = run.results[run.results.length - 1];
   const over = endingOf(run);
   const { feel } = useStore();
+  const once = `${run.seed} ${run.index}`;
+  const fresh = useArrival(run, once);
+  // They could still pay somebody to wait, and that's on the receipt as well. What flies is what it was when they got here.
+  const flies = useRef(fresh && result ? madeOn(result) : 0).current;
+  const purse = useRef<HTMLElement>(null);
+  const sum = useRef<HTMLParagraphElement>(null);
   const next = useMemo(() => nextUp(run), [run]);
   const city = cityOf(run);
   // The papers are next, so they'd better be here. If they aren't, the end of the day asks again.
@@ -151,20 +183,20 @@ export function Results({ run }: { run: Run }) {
   if (!result) return null;
   const went = appointment(result.appointment);
   const strikes = run.loadout.lives - run.misses;
-  const once = `${run.seed} ${run.index}`;
   const made = madeOn(result);
   // The miss that ends the day gets a moment of nothing first, and then everything's that much later.
   const last = feel.finish === true && isLastMiss(run);
   const { silence, stamp, shake } = FEEL.finish;
   const wait = last ? silence : 0;
+  // What's come out of the purse leaves it first, and what's going in it has to be read first.
+  const [shown, moves] = flies > 0 ? [SHOWS.made, SHOWS.leaves] : [SHOWS.leaves, SHOWS.made];
   return (
     <>
       <MapStage run={run}>
         <header className="top results-top">
           <DaySoFar run={run} />
-          {made !== 0 && <span className={made > 0 ? 'made' : 'made made-less'}>{made > 0 ? `+${money(made)}` : money(made)}</span>}
-          <strong>
-            <Purse run={run} wait={wait + 1.2} />
+          <strong ref={purse} className="purse">
+            <Purse run={run} wait={wait + moves} from={flies !== 0 ? result.moneyAfter - flies : undefined} />
           </strong>
           <SoundButton />
         </header>
@@ -180,9 +212,14 @@ export function Results({ run }: { run: Run }) {
             </div>
             <h1>{went.title}</h1>
             <p className="results-stars">
-              <Stars n={result.stars} size={26} land={wait + 0.5} once={`${once} star`} />
+              <Stars n={result.stars} size={26} land={wait + SHOWS.stars.first} once={`${once} star`} />
               <span>{verdict(result)}</span>
             </p>
+            {made !== 0 && (
+              <p ref={sum} className={`made meter ${made > 0 ? '' : 'made-less'} ${flies !== 0 ? 'made-comes' : ''}`} style={{ '--wait': `${wait + shown}s` } as CSSProperties}>
+                <Change money={made} />
+              </p>
+            )}
           </div>
           <p className="lead">{result.onTime ? went.onTime : went.late}</p>
           {!result.onTime && !over && (
@@ -213,7 +250,7 @@ export function Results({ run }: { run: Run }) {
             </section>
           )}
 
-          <DriverReport run={run} result={result} once={once} />
+          <DriverReport run={run} result={result} once={once} wait={fresh ? wait + SHOWS.report : null} />
           <Waiting run={run} />
           <Receipt result={result} />
         </div>
@@ -224,6 +261,7 @@ export function Results({ run }: { run: Run }) {
           </button>
         </footer>
       </Sheet>
+      {flies !== 0 && <Flight amount={flies} wait={wait + moves} from={flies > 0 ? sum : purse} to={flies > 0 ? purse : sum} />}
     </>
   );
 }

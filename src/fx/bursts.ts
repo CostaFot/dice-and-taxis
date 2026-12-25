@@ -27,6 +27,11 @@ const bursts = {
   ],
   /** One star on the receipt. */
   star: [{ bit: 'spike', n: 7, colors: ['star', 'orange'], size: [12, 18], life: [0.24, 0.38], speed: [90, 190], drag: 4.5, aimed: true }],
+  /** Whoever brought you, turning up in their report. */
+  face: [
+    { bit: 'spike', n: 14, colors: ['car', 'cream'], size: [20, 36], life: [0.26, 0.44], speed: [180, 380], from: 'edge', arc: 30, drag: 4.8, aimed: true },
+    { bit: 'star', n: 5, colors: ['car', 'cream'], size: [14, 22], life: [0.5, 0.8], speed: [140, 300], from: 'edge', arc: 60, drag: 1.8, pull: 620, spin: 0.7 },
+  ],
   /** Off the back wheels of the taxi when it brakes. Up is behind it. */
   skid: [{ bit: 'puff', n: 6, colors: ['cream'], size: [11, 19], life: [0.35, 0.65], speed: [40, 110], arc: 80, over: 0.22, drag: 2.6, grow: 1.7, ends: 'faint' }],
   /** Off the end of the level bar while it's filling up. */

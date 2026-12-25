@@ -23,6 +23,73 @@
   }
 }
 
+/* The driver's own stars, which are all there from the start and only get filled in. */
+
+.star-fills {
+  display: inline-grid;
+}
+
+.star-fills > * {
+  grid-area: 1 / 1;
+}
+
+.star-fills > span {
+  display: grid;
+  animation: star-fills 0.36s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+
+@keyframes star-fills {
+  from {
+    transform: scale(0) rotate(-50deg);
+  }
+  45% {
+    transform: scale(1.7) rotate(8deg);
+  }
+}
+
+/* What you made, and what's in your purse. The numbers for when are in `SHOWS`, in `cues.ts`. */
+
+.made-comes {
+  animation: made-comes 0.34s var(--wait, 0s) cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+}
+
+@keyframes made-comes {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+.purse > .pill-up {
+  animation: purse-fills 1.25s;
+}
+
+/* It has to get there first. */
+@keyframes purse-fills {
+  0%,
+  26% {
+    transform: none;
+    color: inherit;
+  }
+  36%,
+  72% {
+    transform: scale(1.42);
+    color: var(--good);
+  }
+}
+
+.purse > .pill-down {
+  animation: purse-empties 0.8s;
+}
+
+@keyframes purse-empties {
+  12%,
+  60% {
+    transform: scale(0.78);
+    color: var(--bad);
+  }
+}
+
 /* The boot. Dark until it's opened. */
 
 .sheet.boot {
