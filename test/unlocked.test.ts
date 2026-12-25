@@ -3,6 +3,7 @@ import { DRIVERS } from '../src/content/drivers.ts';
 import { bank, loadoutFor, newSave, onBasics, OPENINGS, type Save, tripsIn } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import type { DriverId } from '../src/game/types.ts';
+import { chooseCompany } from '../src/game/track.ts';
 import { type Unlock, unlockedBy } from '../src/game/unlocked.ts';
 import { unlockCues } from '../src/sound/cues.ts';
 import { play, STYLES } from '../scripts/bot.ts';
@@ -45,26 +46,43 @@ describe('what a day’s brought', () => {
     expect(unlockedBy(before, after).map(kindOf)).toEqual(['met', 'companies', 'drivers', 'city']);
   });
 
+  it('has what the companies made of the fourth day, and it stops being a choice once they’ve chosen', () => {
+    const before: Save = { ...newSave(), days: 6 };
+    const after: Save = { ...before, days: 7 };
+    expect(unlockedBy(before, { ...after, favourite: 'velocity' })).toEqual([{ favourite: 'velocity' }]);
+    expect(unlockedBy(before, { ...after, welcome: true })).toEqual([{ welcome: 20 }]);
+    const tied: Save = { ...after, wanted: ['crown', 'guild'] };
+    expect(unlockedBy(before, tied)).toEqual([{ wanted: ['crown', 'guild'] }]);
+    expect(unlockedBy(before, chooseCompany(tied, 'guild'))).toEqual([{ favourite: 'guild' }]);
+    // The day after, it isn't news.
+    expect(unlockedBy(after, { ...after, days: 8, favourite: 'velocity' })).toEqual([]);
+  });
+
   it('is only people, for somebody who’s had everything open all along', () => {
     const before: Save = { ...newSave(), allOpen: true };
     expect(unlockedBy(before, { ...before, met: ['doris'], points: at(9).points })).toEqual([{ met: 'doris' }]);
   });
 
-  it('is everything there is, once each, and never the same thing twice', () => {
+  it('is everything there is, once each, and never the same thing twice, apart from who’s picked them this time', () => {
     for (const style of STYLES) {
       let save = newSave();
       const had: string[] = [];
       let most = 0;
+      let verdicts = 0;
       for (let day = 0; day < 60; day++) {
         const run = startRun({ seed: day * 31 + 7, loadout: loadoutFor(save), known: save.known, met: save.met, heard: save.heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 0, basics: onBasics(save) });
         play(run, style);
         const after = bank(save, run);
         const unlocks = unlockedBy(save, after);
         most = Math.max(most, unlocks.length);
-        had.push(...unlocks.map((unlock) => ('city' in unlock ? unlock.city : 'drivers' in unlock ? 'drivers' : JSON.stringify(unlock))));
+        const isVerdict = (unlock: Unlock) => ['favourite', 'wanted', 'welcome'].includes(kindOf(unlock));
+        verdicts += unlocks.filter(isVerdict).length;
+        had.push(...unlocks.filter((unlock) => !isVerdict(unlock)).map((unlock) => ('city' in unlock ? unlock.city : 'drivers' in unlock ? 'drivers' : JSON.stringify(unlock))));
         save = after;
       }
       expect(new Set(had).size).toBe(had.length);
+      // Every fourth day, from the seventh.
+      expect(verdicts).toBe(14);
       expect(had.filter((id) => id.includes('met'))).toHaveLength(save.met.length);
       expect(had.filter((id) => id.includes('companies'))).toHaveLength(1);
       expect(had).toEqual(expect.arrayContaining(OPENINGS.map((opening) => ('city' in opening ? opening.city : 'drivers'))));
@@ -82,7 +100,7 @@ describe('what it sounds like', () => {
   const pop = (unlock: Unlock, n: number) => unlockCues(unlock, n).find((cue) => 'play' in cue && cue.play === 'unlock');
 
   it('is a note higher every time, whatever turns over', () => {
-    const everything: Unlock[] = [{ met: 'doris' }, { known: 'kev' }, { companies: newSave().loyalty }, ...OPENINGS];
+    const everything: Unlock[] = [{ met: 'doris' }, { known: 'kev' }, { companies: newSave().loyalty }, { favourite: 'crown' }, { wanted: ['crown', 'guild'] }, { welcome: 20 }, ...OPENINGS];
     everything.forEach((unlock, n) => expect(pop(unlock, n)).toMatchObject({ n }));
   });
 

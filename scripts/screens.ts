@@ -23,12 +23,13 @@ import { remarks } from '../src/game/remark.ts';
 import { startRun } from '../src/game/run.ts';
 import { partingFrom } from '../src/game/singing.ts';
 import { timeLeft } from '../src/game/time.ts';
+import { bigIn } from '../src/game/track.ts';
 import { SOMEBODY } from '../src/game/you.ts';
 import type { Theme } from '../src/sound/themes/theme.ts';
 import { isDialogue } from '../src/ui/format.ts';
 import { COMPANIES, COMPANY_IDS, WORKS_FOR } from '../src/content/companies.ts';
 import { FAMILIAR, LOYALTY, OPENS_AT } from '../src/game/tuning.ts';
-import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
+import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Loyalty, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
 import { at, booking, called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
@@ -1228,6 +1229,9 @@ async function home(page: Page): Promise<void> {
     'home, the first day': newSave(),
     'home, after one': { ...newSave(), days: 1, met: everybody.slice(0, 5), you: SOMEBODY },
     'home, on the day the companies turn up': { ...newSave(), days: LOYALTY.quiet, met: everybody.slice(0, 12), you: SOMEBODY },
+    'home, with something big tomorrow': { ...newSave(), days: LOYALTY.quiet + 1, met: everybody.slice(0, 12), loyalty: { crown: 38, velocity: 72, guild: 14 }, you: SOMEBODY },
+    'home, with something big today': { ...at(OPENS_AT.powers), perks, days: LOYALTY.quiet + 2, met: everybody.slice(0, 12), favourite: 'guild', you: SOMEBODY },
+    'home, after a tie': { ...newSave(), days: LOYALTY.quiet + 4, met: everybody.slice(0, 12), wanted: [...COMPANY_IDS], you: SOMEBODY },
     'home, after a lot of them': { ...newSave(), days: 99, loyalty: { crown: 100, velocity: 100, guild: 100 }, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
   };
   // Somebody earlier on might have left it on.
@@ -1253,6 +1257,23 @@ async function home(page: Page): Promise<void> {
         else if (spills) report('has to scroll the company’s card', `${where}, ${id}`);
         await check(page, `${where}, ${id}’s card`);
         await page.ask(`document.querySelector(':popover-open')?.hidePopover()`);
+      }
+      if ((await page.ask<number>(`document.querySelectorAll('.track').length`)) !== (save.days < LOYALTY.quiet ? 0 : 1)) report('the four days should be there once the companies are', where);
+      if (save.days >= LOYALTY.quiet) {
+        await page.ask(`document.querySelector('.track').click()`);
+        await sleep(30);
+        if (await page.ask<boolean>(`(() => { const card = document.querySelector(':popover-open .track-card'); return !card || card.scrollHeight > card.clientHeight + 1; })()`)) report('has to scroll the card about the four days', where);
+        await check(page, `${where}, the four days’ card`);
+        await page.ask(`document.querySelector(':popover-open')?.hidePopover()`);
+      }
+      if (save.wanted.length > 0) {
+        await page.ask(`document.querySelector('.where-to').click()`);
+        await sleep(80);
+        if ((await page.ask<number>(`document.querySelectorAll('.sheet-choosing .suitor').length`)) !== save.wanted.length) report('not the companies that want them', where);
+        await check(page, `${where}, choosing one`);
+        await page.ask(`document.querySelector('.suitor').click()`);
+        await sleep(80);
+        if (await page.ask<boolean>(`document.querySelector('.log-open') === null`)) report('should be home again once they’ve chosen', where);
       }
       await page.ask(`document.querySelector('.log-open').click()`);
       const card = await page.ask<[number, number, number] | null>(`(() => {
@@ -1354,6 +1375,19 @@ async function where(page: Page): Promise<void> {
       if (!(await page.ask<boolean>(`document.querySelector('.where-closed') !== null`))) report('went to a city that isn’t open', where);
       await check(page, `${where}, asking for one that isn’t open`);
     }
+    // Every big event there is, in every city at once.
+    for (let round = 0; round < 6; round++) {
+      const where = `${width}×${height}, which city, with something big in all of them, ${round + 1}`;
+      // They've had all the others.
+      const promised = OPEN.flatMap((city) => bigIn(city).filter((_, i, all) => i !== round % all.length).map(({ id }) => id));
+      await start(page, { ...newSave(), days: LOYALTY.quiet + 2, allOpen: true, promised, you: SOMEBODY });
+      await page.ask(`document.querySelector('.where-to').click()`);
+      await sleep(200);
+      if ((await page.ask<number>(`document.querySelectorAll('.where-event').length`)) !== OPEN.length) report('should say what’s on in all of them', where);
+      const under = await page.ask<boolean>(`[...document.querySelectorAll('.where-city')].some((city) => { const range = document.createRange(); range.selectNodeContents(city.querySelector('.where-event')); return range.getBoundingClientRect().top < city.querySelector('.where-locals').getBoundingClientRect().bottom - 2 && range.getBoundingClientRect().right > city.querySelector('.where-locals').getBoundingClientRect().left; })`);
+      if (under) report('what’s on goes under the faces', where);
+      await check(page, where);
+    }
     // With something going on in one of them, which can't make any difference to the size of anything.
     const sizes = `JSON.stringify([...document.querySelectorAll('.where-city')].map((element) => { const { top, height } = element.getBoundingClientRect(); return [top, height].map(Math.round); }))`;
     const before = await page.ask<string>(sizes);
@@ -1383,11 +1417,13 @@ async function unlocks(page: Page): Promise<void> {
   const people = DRIVERS.filter(({ id, city }) => !city && !POWERS[id]).sort((a, b) => b.short.length - a.short.length).map(({ id }) => id);
   const { powers, cities } = OPENS_AT;
   /** From the last receipt to whatever's new, having got to this level from that one. With no levels, everything was open already. */
-  const show = async (met: number, from?: number, to?: number, hello = false) => {
+  const show = async (met: number, from?: number, to?: number, hello = false, verdict?: Loyalty) => {
     const points = from && to ? Math.max(at(from).points, at(to).points - scoreRun(day).total) : 0;
     // The companies say hello at the end of this one, or they did ages ago. One of them's got something for them already.
-    const save = { ...VETERAN, allOpen: !to, points, perks, companiesAfter: hello ? 4 : 3, loyalty: { crown: 38, velocity: 72, guild: 14 } };
-    await open(page, { ...day, met: people.slice(0, met), phase: 'results', ending: null }, 3, save);
+    // Or it's the last of the four days, and this is what they make of it.
+    const save = { ...VETERAN, allOpen: !to, points, perks, companiesAfter: hello ? 4 : verdict ? 0 : 3, loyalty: verdict ?? { crown: 38, velocity: 72, guild: 14 } };
+    const results = verdict ? day.results.map((result) => ({ ...result, review: null })) : day.results;
+    await open(page, { ...day, results, met: people.slice(0, met), phase: 'results', ending: null }, 3, save);
     await press(page, '.actions .button');
     if (!(await landed(page, '.paper'))) throw new Error('No paper before what’s new');
     await press(page, '.actions .button');
@@ -1407,11 +1443,17 @@ async function unlocks(page: Page): Promise<void> {
     ['the companies and the drivers', 2, powers - 1, powers, true],
     ['the companies and a city', 2, cities.eldritch - 1, cities.eldritch, true],
     ['the companies and both', 3, powers - 1, cities.future, true],
+    ['a favourite', 1, undefined, undefined, false, { crown: 40, velocity: 60, guild: 100 }],
+    ['a favourite and a city', 2, cities.eldritch - 1, cities.eldritch, false, { crown: 40, velocity: 60, guild: 100 }],
+    ['no favourite', 1, undefined, undefined, false, { crown: 0, velocity: 0, guild: 0 }],
+    ['two that want them', 1, undefined, undefined, false, { crown: 100, velocity: 60, guild: 100 }],
+    ['three that want them', 1, undefined, undefined, false, { crown: 100, velocity: 100, guild: 100 }],
+    ['three that want them and a city', 2, cities.eldritch - 1, cities.eldritch, false, { crown: 100, velocity: 100, guild: 100 }],
   ] as const;
-  for (const [name, extra, from, to, hello] of mixes) {
+  for (const [name, extra, from, to, hello, verdict] of mixes) {
     for (const met of [0, 1, 2, 3, 4, 5, 6, 7]) {
       if (met + extra === 0) continue;
-      await show(met, from, to, hello);
+      await show(met, from, to, hello, verdict);
       if ((await page.ask<string>(cards)) !== `${met + extra},0`) report('not the cards it should be', `what’s new, ${met} people and ${name}`);
       for (const [width, height] of PHONES) {
         await page.size(width, height);
@@ -1426,6 +1468,12 @@ async function unlocks(page: Page): Promise<void> {
       await page.size(360, 640);
     }
   }
+  await show(1, undefined, undefined, false, { crown: 100, velocity: 60, guild: 100 });
+  if (!(await page.ask<boolean>(`document.querySelector('.actions .button').disabled`))) report('goes on without a favourite', 'what’s new, two that want them');
+  await press(page, '.suitor');
+  await sleep(80);
+  await check(page, 'what’s new, once they’ve chosen');
+  if (await page.ask<boolean>(`document.querySelector('.actions .button').disabled || document.querySelector('.unlock-note') === null`)) report('doesn’t say who they chose', 'what’s new, two that want them');
   await page.calm(false);
   await show(6, powers - 1, cities.future);
   await check(page, 'what’s new, before any of it’s open');
@@ -1612,7 +1660,8 @@ async function play(page: Page, days: number): Promise<void> {
     else if (screen === 'photo') await press(page, Math.random() < 0.8 ? '.photo-tabs button, .photo-options button, .photo-top button:last-child' : '.actions .button');
     else if (screen === 'encounter-setup') await press(page, '.choice');
     else if (screen.startsWith('perks')) await press(page, '.perk');
-    else if (screen === 'unlocks') await press(page, Math.random() < 0.5 ? '.unlock-back' : '.actions .button');
+    else if (screen === 'choosing') await press(page, '.suitor');
+    else if (screen === 'unlocks') await press(page, Math.random() < 0.5 ? '.unlock-back, .unlock-open .suitor' : '.actions .button');
     // The middle of it is a light show, which a tap anywhere skips.
     else if (screen.startsWith('boot')) await press(page, '.boot-skip, .actions .button');
     else if (screen === 'brief') await press(page, '.actions .button, .choice');
