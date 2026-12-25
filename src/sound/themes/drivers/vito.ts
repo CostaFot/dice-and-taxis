@@ -17,18 +17,18 @@ export const theme: Theme = {
         bar: 8,
         beat: 2,
         open: [
-          { by: 'flugel', line: `${manners}`, loud: 1.05, pan: -0.1 },
+          { by: 'flugel', line: `${manners}`, loud: 1.18, pan: -0.1 },
           { by: 'archtop', line: `${comp('F6', "b . x' . f x' . x' |", { mid: 'A3', low: 'F2' })} . . . . ${comp('C7', "x' .", { mid: 'A3', low: 'F2' })} ${comp('F69', 'x*2', { mid: 'A3', low: 'F2' })}`, loud: 0.62, pan: 0.35 },
-          { by: 'upright', line: 'F2*3 C2 D2*3 A2 | Db2*3 . C2*2 F2*2', loud: 0.9 },
+          { by: 'upright', line: 'F2*3 C2 D2*3 A2 | Db2*3 . C2*2 F2*2', loud: 0.7 },
           { by: 'cello', line: `${rest(8)} | Db3+G3*3, .*5`, loud: 0.6, pan: 0.2 },
           { by: 'brush', line: `x . X' x x . X' x | . . . . x . X' .`, loud: 0.45, pan: 0.15 },
         ],
         body: [
           // Twice from him, twice from the piano, then a middle bit that's all charm until a whole bar of the other thing.
-          { by: 'flugel', line: `${manners} | Bb4 D5*2 C5 Bb4 G4*2 A4 | A4*3 G4 F4*2 . . | ${rest(8)} | C5*4, B4*4, | Bb4*4, D5*2, C5*2, | A4*5, . . . | D5*3 F5 D5*2 C5 Bb4 | B4*3 D5 F5*2 D5 B4 | C5*3 A4 F#4*2 A4 C5 | Bb4*3 A4 G4*3 . | Ab4*7, . | ${manners} | Bb4 D5*2 C5 Bb4 E4*2 G4 | F4*5 . . .`, loud: 0.85, pan: -0.1 },
+          { by: 'flugel', line: `${manners} | Bb4 D5*2 C5 Bb4 G4*2 A4 | A4*3 G4 F4*2 . . | ${rest(8)} | C5*4, B4*4, | Bb4*4, D5*2, C5*2, | A4*5, . . . | D5*3 F5 D5*2 C5 Bb4 | B4*3 D5 F5*2 D5 B4 | C5*3 A4 F#4*2 A4 C5 | Bb4*3 A4 G4*3 . | Ab4*7, . | ${manners} | Bb4 D5*2 C5 Bb4 E4*2 G4 | F4*5 . . .`, loud: 0.96, pan: -0.1 },
           { by: 'piano', line: `${rest(32)} | ${shift(manners, 12)} | Bb5 D6*2 C6 Bb5 G5*2 A5 | A5*3 G5 F5*2 . C5 | F5+D6*2, . . F5+C6*2, . . | F5+D6*2, . . Ab5+D6*2, . . | A5+C6*2, . . C5+F#5*2, . . | D5+G5*2, . . Bb4+E5*2, . . | ${rest(8)} | ${rest(16)} | . . D6 C6 Bb5 G5*2 E5 | A5 C6 F6*2, . . C5+E5+Bb5*2,`, loud: 0.62, pan: 0.3 },
           { by: 'archtop', line: `${comp('F6 Db7#11 Gm7 F6 F6 Db7#11 Gm7 F6', "b' x' . x' f' x' . x' |", { mid: 'A3', low: 'F2' })} ${comp('Bbmaj7:2 Bdim7:2 F/C D7b9 Gm7 C7', "b' x' . x'", { mid: 'A3', low: 'F2' })} | ${rest(8)} | ${comp('F6', "b' x' . x' f' x' . x' |", { mid: 'A3', low: 'F2' })} ${rest(4)} ${comp('C7 F6', "x' .", { mid: 'A3', low: 'F2' })} | ${comp('Gm7 C7', "b' x' . x'", { mid: 'A3', low: 'F2' })} | ${comp('F69', "x*3 . . . . .", { mid: 'A3' })}`, loud: 0.5, pan: 0.35 },
-          { by: 'upright', line: `F2*3 C2 D2*3 A2 | Db2*3 G2 C2*2 F2*2 | G2*3 D2 C2*3 E2 | F2*3 E2 D2*2 C2*2 | F2*3 C2 D2*3 A2 | Db2*3 G2 C2*2 F2*2 | G2*3 D2 C2*3 E2 | F2*2 A2*2 C3*2 A2*2 | Bb2*3 F2 Bb2*3 A2 | B2*3 F2 B2*3 D3 | C3*3 A2 D3*2 F#2*2 | G2*3 D2 C2*3 E2 | Db2*7 . | F2*3 C2 D2*3 A2 | Db2*3 . C2*2 F2*2 | G2*3 D2 C2*3 E2 | F2*2 C2*2 C2*2 E2*2`, loud: 0.85 },
+          { by: 'upright', line: `F2*3 C2 D2*3 A2 | Db2*3 G2 C2*2 F2*2 | G2*3 D2 C2*3 E2 | F2*3 E2 D2*2 C2*2 | F2*3 C2 D2*3 A2 | Db2*3 G2 C2*2 F2*2 | G2*3 D2 C2*3 E2 | F2*2 A2*2 C3*2 A2*2 | Bb2*3 F2 Bb2*3 A2 | B2*3 F2 B2*3 D3 | C3*3 A2 D3*2 F#2*2 | G2*3 D2 C2*3 E2 | Db2*7 . | F2*3 C2 D2*3 A2 | Db2*3 . C2*2 F2*2 | G2*3 D2 C2*3 E2 | F2*2 C2*2 C2*2 E2*2`, loud: 0.68 },
           { by: 'cello', line: `${rest(8)} | Db3+Ab3*3, .*5 | ${rest(16)} | ${rest(8)} | F3*4, E3*4, | D3*4, E3*4, | F3*8, | F3*8, | F3*8, | F3*4, F#3*4, | G3*4, E3*4, | Db3+G3*7 . | A3*4, D4*4, | Db4*3, . Bb3*2, A3*2, | G3*4, Bb3*4, | A3*6, . .`, loud: 0.62, pan: 0.2 },
           { by: 'brush', line: `x . X' x x . X' x | . . . x x . X' x | ${again("x . X' x x . X' x |", 3)} . . . x x . X' x | ${again("x . X' x x . X' x |", 6)} ${rest(8)} | x . X' x x . X' x | . . . . x . X' . | x . X' x x . X' x | x . X' . x . . x`, loud: 0.4, pan: 0.15 },
         ],

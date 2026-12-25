@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.33.5',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Ten more drivers’ tunes were being drowned out by their own bands. The bands have been asked to think about that.', ticket: 'COS-542', issue: 39 },
+      { says: 'You can hear Old Man Flashstep in Future City and Fantasy City now. He’d rather you couldn’t.', ticket: 'COS-542', issue: 39 },
+    ],
+  },
+  {
     version: '0.33.4',
     date: '2026-12-25',
     changes: [

@@ -108,6 +108,27 @@ export function relay(motif: string, music: Arrangement): Found[] {
   return found;
 }
 
+/** Which of the opening's parts have the tune. If nobody's got all of it, it's whoever hands it round, and anybody who's going along with them. */
+export function carriers(motif: string, music: Arrangement): number[] {
+  const { open } = music;
+  const { steps } = readSection(open);
+  const whole = open.flatMap((part, i) => (hunt(motif, { ...music, open: [part, { by: part.by, line: `.*${steps}`, loud: 0 }], body: [], close: [] }).length > 0 ? [i] : []));
+  if (whole.length > 0) return whole;
+  const found = relay(motif, { ...music, body: [], close: [] })[0];
+  if (!found) return [];
+  const want = tuneOf(readLine(motif).notes);
+  const due = want.map(({ at, note }) => ({ at: found.at + (at - (want[0] as Tone).at) * found.times, note: ((note % 12) + 12) % 12 }));
+  const [from, to] = [due[0] as Tone, due[due.length - 1] as Tone];
+  return open.flatMap(({ by, line }, i) => {
+    if (isDrum(by)) return [];
+    const its = tuneOf(readLine(line).notes).filter(({ at }) => at >= from.at && at <= to.at);
+    // It might be a fifth away from the tune all the time, and that's still the tune.
+    const apart = its.flatMap(({ at, note }) => due.filter((it) => Math.abs(it.at - at) < 0.01).map((it) => (((note - it.note) % 12) + 12) % 12));
+    const along = Math.max(0, ...apart.map((one) => apart.filter((other) => other === one).length));
+    return along >= 2 && along / its.length > 0.75 ? [i] : found.by.split(' to ').includes(by) ? [i] : [];
+  });
+}
+
 /** How many notes in a row two tunes have in common, wherever they start: up by this, down by that, and about as quickly. */
 export function alike(one: Theme, two: Theme): number {
   const read = ({ motif, cities }: Theme) => {

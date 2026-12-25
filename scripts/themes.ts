@@ -11,7 +11,7 @@ import { INSPECTOR_THEME, type Shade } from '../src/sound/themes/inspector.ts';
 import { grates, keyFor } from '../src/sound/themes/shade.ts';
 import { browser } from './browser.ts';
 import type { Heard } from './playback.ts';
-import { alike, clashes, hunt, picture, relay, slips } from './score.ts';
+import { alike, carriers, clashes, hunt, picture, relay, slips } from './score.ts';
 
 /**
  * Goes through the drivers' themes on paper, then plays each one into a file and measures it.
@@ -22,6 +22,7 @@ import { alike, clashes, hunt, picture, relay, slips } from './score.ts';
  * npm run themes -- --paper               doesn't play them
  * npm run themes -- --save=folder         keeps what it played, as WAVs, with a picture of each
  * npm run themes -- --seconds=90          a longer ride. It's 60 usually
+ * npm run themes -- --balance             only says whose band is louder than their tune
  * npm run themes -- --list                only writes `docs/themes.md`, which says what each one's about
  * npm run themes -- inspector             the inspector's, by itself and then under everybody else's
  *
@@ -36,6 +37,7 @@ const only = flag('city') as CityId | undefined;
 const wanted = flags.filter((it) => !it.startsWith('--'));
 const list = flags.includes('--list');
 const paper = list || flags.includes('--paper');
+const balance = flags.includes('--balance');
 
 const FOLDER = 'src/sound/themes/drivers';
 const all: Theme[] = [];
@@ -66,7 +68,7 @@ city does with it.
 Written by \`npm run themes -- --list\` from the files in \`src/sound/themes/drivers\`, so change those
 and not this. The notation is in \`src/sound/band.ts\`.`;
 
-if (list || wanted.length === 0) writeFileSync('docs/themes.md', written());
+if (list || (wanted.length === 0 && !balance)) writeFileSync('docs/themes.md', written());
 
 const server = paper ? null : await createServer({ server: { port: 0, hmr: false }, logLevel: 'warn' });
 await server?.listen();
@@ -78,7 +80,12 @@ const WANTED = -23;
 const PHONE = -26.5;
 const volumes: Record<string, number> = { ...VOLUMES };
 
+/** Nobody can follow a tune that's this far under everything else. A phone hasn't got the bass, so it's usually kinder. */
+const buried = ({ room, phone }: { room: number; phone: number }): boolean => room < -3 || phone < -1;
+
 let bad = 0;
+/** How much louder the tune is than the rest of the opening, for anybody: in the room, and out of a phone. */
+const over: { who: string; room: number; phone: number }[] = [];
 for (const theme of themes) {
   const close = all.filter(({ id }) => id !== theme.id).map((other) => [other.id, alike(theme, other)] as const).filter(([, notes]) => notes > 4);
   if (close.length > 0) console.log(`\n${theme.id} has ${close.map(([id, notes]) => `${notes} notes in a row that go the same way as ${id}`).join(', and ')}`);
@@ -97,6 +104,14 @@ for (const theme of themes) {
     if (treads.length) console.log(`  close together: ${treads.slice(0, 6).map(({ place, at, what }) => `${place} bar ${Math.floor(at / music.bar) + 1} ${what}`).join('; ')}${treads.length > 6 ? ` and ${treads.length - 6} more` : ''}`);
     if (folder) writeFileSync(join(folder, `${theme.id}_${city}.svg`), picture(theme, city, music));
     if (!page || slipped.length) continue;
+    const tune = carriers(theme.motif, music);
+    if (tune.length > 0 && tune.length < music.open.length) {
+      const heard = await page.ask<{ tune: [number, number]; band: [number, number] }>(`Promise.all([import('/scripts/playback.ts'), import('/${FOLDER}/${theme.id}.ts')]).then(([it, { theme }]) => it.against(theme.cities.${city}.band(), '${city}', ${JSON.stringify(tune)}))`);
+      const [room, phone] = heard.tune.map((loud, i) => loud - (heard.band[i] as number)) as [number, number];
+      over.push({ who: `${theme.id}/${city}`, room, phone });
+      console.log(`  against the band: ${room.toFixed(1)}, and ${phone.toFixed(1)} on a phone · ${tune.map((i) => music.open[i]?.by).join(', ')}${buried({ room, phone }) ? '   BURIED' : ''}`);
+    } else console.log(`  against the band: ${tune.length ? 'everybody has it' : 'nobody has it by themselves'}`);
+    if (balance) continue;
     const it = await page.ask<Heard>(`Promise.all([import('/scripts/playback.ts'), import('/${FOLDER}/${theme.id}.ts')]).then(([it, { theme }]) => it.ride(theme.cities.${city}.band(), '${city}', ${seconds}, ${Boolean(folder)}))`);
     if (folder && it.wav) writeFileSync(join(folder, `${theme.id}_${city}.wav`), Buffer.from(it.wav, 'base64'));
     console.log(`  whole ${it.whole.toFixed(1)}  loudest ${it.loudest.toFixed(1)}  phone ${it.phone.toFixed(1)}  peak ${it.peak.toFixed(2)}  ready ${it.ready.toFixed(0)}ms  busy ${(it.busy * 100).toFixed(1)}%`);
@@ -106,8 +121,10 @@ for (const theme of themes) {
   }
 }
 
+if (over.some(buried)) console.log(`\nburied under their own band: ${over.filter(buried).sort((a, b) => a.phone + a.room - b.phone - b.room).map(({ who, room, phone }) => `${who} ${room.toFixed(1)}/${phone.toFixed(1)}`).join(', ')}`);
+
 /* The inspector's isn't a theme, because it goes under theirs. By itself it only has to be as loud as one. */
-const chased = !list && (wanted.length === 0 || wanted.includes('inspector'));
+const chased = !list && !balance && (wanted.length === 0 || wanted.includes('inspector'));
 if (chased) {
   const grating: [string, number][] = [];
   for (const [city, { behind, closing, stopped }] of Object.entries(INSPECTOR_THEME.cities) as [CityId, Shade][]) {
@@ -131,7 +148,7 @@ if (chased) {
   grating.sort(([, a], [, b]) => b - a);
   console.log(`\n  worst fits: ${grating.slice(0, 12).map(([who, much]) => `${who} ${(much * 100).toFixed(0)}%`).join(', ')}`);
 }
-if (page) {
+if (page && !balance) {
   const lines = Object.entries(volumes).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, value]) => `  '${id}': ${value},`);
   writeFileSync('src/sound/themes/volumes.ts', `/** How far to turn each theme up or down, so that they're all as loud as each other. Written by \`npm run themes\`. */\nexport const VOLUMES: Readonly<Record<string, number>> = {\n${lines.join('\n')}\n};\n`);
 }

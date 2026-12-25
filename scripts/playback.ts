@@ -2,7 +2,7 @@ import { pitch } from '../src/sound/band.ts';
 import type { Kit } from '../src/sound/kit.ts';
 import { type InstrumentId, ORCHESTRA, prepare } from '../src/sound/themes/orchestra.ts';
 import { LOUD, shade, wantsFor } from '../src/sound/themes/shade.ts';
-import { type Arrangement, type CityId, perform, wants } from '../src/sound/themes/theme.ts';
+import { type Arrangement, type CityId, perform, readSection, wants } from '../src/sound/themes/theme.ts';
 import { filtered, gated, loudest, loudness, SPEAKER, toWav } from './render.ts';
 
 /** Runs in the page, for `npm run themes`: plays the drivers' themes into files, and measures them. */
@@ -93,6 +93,25 @@ export async function ride(music: Arrangement, city: CityId, seconds: number, sa
     busy,
     ...(save ? { wav: toWav(data) } : {}),
   };
+}
+
+/** The opening twice: once with only whoever's got the tune, and once with only everybody else. In LUFS, and then the same out of a phone. */
+export async function against(music: Arrangement, city: CityId, tune: readonly number[]): Promise<{ tune: [number, number]; band: [number, number] }> {
+  const { steps } = readSection(music.open);
+  const seconds = steps * music.step;
+  // Somebody has to count, so that it's as long as it was.
+  const counting = { by: 'clock', line: `.*${steps}`, loud: 0 } as const;
+  const hear = async (keep: boolean): Promise<[number, number]> => {
+    const only: Arrangement = { ...music, open: [...music.open.filter((_, i) => tune.includes(i) === keep), counting], body: [counting], close: [] };
+    wants(only).forEach(prepare);
+    const ctx = new OfflineAudioContext(2, Math.ceil(RATE * (seconds + 0.5)), RATE);
+    const playing = perform(ctx, ctx.destination, city, only, 0.05);
+    playing.tick();
+    for (let t = 0.1; t < seconds; t += 0.1) void ctx.suspend(t).then(() => (playing.tick(), void ctx.resume()));
+    const data = mono(await ctx.startRendering());
+    return [gated(data), gated(filtered(data, SPEAKER))];
+  };
+  return { tune: await hear(true), band: await hear(false) };
 }
 
 /** Nobody at all, at an ordinary speed. */

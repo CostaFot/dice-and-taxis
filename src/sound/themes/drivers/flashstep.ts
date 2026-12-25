@@ -67,15 +67,15 @@ export const theme: Theme = {
         bar: 8,
         beat: 4,
         open: [
-          { by: 'seq', line: quietly(FIRST), loud: 0.5, pan: 0.45 },
+          { by: 'seq', line: quietly(FIRST), loud: 0.78, pan: 0.45 },
           { by: 'glassy', line: tune(FIRST), loud: 0.72, pan: -0.1 },
-          { by: 'sub', line: shift(low(FIRST), -12).replace(/,/g, ''), loud: 0.6 },
+          { by: 'sub', line: shift(low(FIRST), -12).replace(/,/g, ''), loud: 0.46 },
         ],
         body: [
-          { by: 'seq', line: all(quietly), loud: 0.46, pan: 0.45 },
+          { by: 'seq', line: all(quietly), loud: 0.7, pan: 0.45 },
           { by: 'glassy', line: only([0, 2, 4], tune), loud: 0.56, pan: -0.1 },
           { by: 'oohs', line: only([1, 3], tune), loud: 0.56, pan: -0.2 },
-          { by: 'sub', line: shift(all(low), -12).replace(/,/g, ''), loud: 0.52 },
+          { by: 'sub', line: shift(all(low), -12).replace(/,/g, ''), loud: 0.42 },
           { by: 'haze', line: only([2], (scene) => `${scene.tune.split(' | ').map((_, i) => ['F4+A4', 'F4+Bb4', 'E4+G4', 'F4+A4', 'D4+G4', 'D4+Bb4', 'E4+G4', 'D4+A4'][i]).map((chord) => `${chord}*8`).join(' | ')} | ${after(scene)}`), loud: 0.27 },
         ],
         close: [
@@ -93,13 +93,13 @@ export const theme: Theme = {
           bar: 8,
           beat: 4,
           open: [
-            { by: 'lute', line: by(quietly(FIRST)), loud: 0.42, pan: 0.45 },
-            { by: 'viols', line: by(tune(FIRST)), loud: 0.95, pan: -0.1 },
+            { by: 'lute', line: by(quietly(FIRST)), loud: 0.76, pan: 0.45 },
+            { by: 'viols', line: by(tune(FIRST)), loud: 0.78, pan: -0.1 },
             { by: 'gamba', line: by(low(FIRST)), loud: 0.6, pan: -0.3 },
           ],
           body: [
-            { by: 'lute', line: by(all(quietly)), loud: 0.37, pan: 0.45 },
-            { by: 'viols', line: by(only([0, 3], tune)), loud: 0.72, pan: -0.1 },
+            { by: 'lute', line: by(all(quietly)), loud: 0.64, pan: 0.45 },
+            { by: 'viols', line: by(only([0, 3], tune)), loud: 0.62, pan: -0.1 },
             { by: 'tenor', line: by(only([1, 4], tune)), loud: 0.62, pan: -0.2 },
             { by: 'women', line: by(only([2], tune)), loud: 0.56 },
             { by: 'gamba', line: by(all(low)), loud: 0.5, pan: -0.3 },

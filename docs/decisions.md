@@ -649,6 +649,10 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   took too long to start, and he asked for them as well. Each has the whole tune in the first ten seconds now, and what
   makes it theirs goes on round it: everybody hurrying past Big Teddy, something small checking the floor behind Tiny,
   and the band finishing Alex's tune whenever Alex forgets to. Una Ware and Ruts are the quiet ones that are left.
+- **Nobody's tune is under their own band.** Gearshift's went live that way, and nothing in the checks said so, because
+  they only heard the whole thing at once. `npm run themes` plays each opening twice now, once with whoever has the tune
+  and once with everybody else, and says who's buried. Twelve were, or nearly, so their levels changed and their notes
+  didn't. Old Man Flashstep's is supposed to be behind something, so it's only level with it in Normal City.
 - **The themes are worked out on the phone too.** Each one's two or three kilobytes of notes, and the instruments are
   made while you wait for the car. If one isn't ready, or there's no signal, the radio carries on.
 - **You hear it when you see it.** The verdict on the dice is there as they land, not when the words
