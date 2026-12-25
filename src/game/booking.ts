@@ -5,6 +5,7 @@ import { POWERS } from '../content/powers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
 import { findRoute, junctionsWithin, nodeAt } from './city.ts';
+import { benefitsFrom } from './companies.ts';
 import { traitIdsOf } from './familiar.ts';
 import { COIN, toFive } from './money.ts';
 import type { Leg } from './pace.ts';
@@ -34,7 +35,8 @@ export function legsBy(run: Pick<Run, 'conditions'>, work: readonly Effects[], r
 export const legsNow = (run: Run, ride: Ride): Leg[] => legsBy(run, atWork(run, ride), ride.route);
 
 /** Minutes this driver takes over a route, if nothing happens on it. */
-const minutesWith = (run: Run, id: DriverId, route: readonly NodeId[]): number => minutesBy(run, [...traitsOf(driver(id)), ...formsAtFirst(run, id)], route);
+const minutesWith = (run: Run, id: DriverId, route: readonly NodeId[]): number =>
+  minutesBy(run, [...traitsOf(driver(id)), ...formsAtFirst(run, id), ...benefitsFrom(run.loadout, id)], route);
 
 const wanderOf = (id: DriverId): readonly [number, number] => traitsOf(driver(id)).find(({ wander }) => wander)?.wander ?? [1, 1];
 
@@ -102,7 +104,8 @@ function askingPrice(run: Run, d: Driver): number {
   const going = FARE.flat + FARE.perMinute * wayOf(run.journey).minutes;
   const nudge = between(run, 1 - FARE.spread, 1 + FARE.spread);
   const rate = traitsOf(d).reduce((all, { price = 1, nightPrice = 1 }) => all * price * (run.journey.night ? nightPrice : 1), d.price);
-  return Math.max(FARE.least, toFive(going * FARE.stars[d.stars] * rate * run.journey.surge * local * nudge));
+  const off = benefitsFrom(run.loadout, d.id).reduce((sum, benefit) => sum + (benefit.off ?? 0), 0);
+  return Math.max(FARE.least, toFive(going * FARE.stars[d.stars] * rate * run.journey.surge * local * nudge) - off);
 }
 
 /** Somebody who's been paid to be there stays as long as they ever would. Anybody else might not. */

@@ -23,13 +23,24 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.32.3',
+    version: '0.33.1',
     date: '2026-12-25',
     changes: [
       { says: 'The music’s louder, and it doesn’t get out of the way of encounters any more. Encounters have been informed.', ticket: 'COS-652', issue: 39 },
       { says: 'Your driver’s tune carries on over the results, until you press “Next appointment”.', ticket: 'COS-652', issue: 39 },
       { says: 'Gearshift’s tune starts with the good part. He’s checked it.', ticket: 'COS-542', issue: 39 },
       { says: 'Viola still stops in the middle of her tune, but not for as long. She had more to say.', ticket: 'COS-542', issue: 39 },
+    ],
+  },
+  {
+    version: '0.33.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Every driver works for a taxi company: Crown & Co., Velocity Unlimited or The Dragonback Guild.', ticket: 'COS-567', issue: 3 },
+      { says: 'When a driver gives you 4 or 5 stars, their company likes you more. Its rival likes you a little less.', ticket: 'COS-567', issue: 3 },
+      { says: 'Once a company likes you enough, its drivers cost ƒ5 less, get there quicker or give you 1 more on the first roll.', ticket: 'COS-567', issue: 3 },
+      { says: 'You meet all three after your third day, or after your next one if you’ve had more. Then they’re on the home screen.', ticket: 'COS-567', issue: 3 },
+      { says: 'When you’re booking, the emblem on a driver’s picture is their company’s. Tap it for the name.', ticket: 'COS-567', issue: 3 },
     ],
   },
   {

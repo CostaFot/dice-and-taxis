@@ -2,6 +2,7 @@ import { driver } from '../src/content/drivers.ts';
 import { encounter } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, couldWait, offerBy, priceOf, ready } from '../src/game/booking.ts';
+import { benefitsFrom } from '../src/game/companies.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { knownTraits } from '../src/game/familiar.ts';
 import { type Likely, likely } from '../src/game/likely.ts';
@@ -46,6 +47,8 @@ const looks = (chance: number): number => (chance >= 1 ? 1 : chance <= 0 ? 0 : M
 
 /** Roughly what a good result is worth over a bad one, and a minute, in florins. */
 const WORTH = { result: 36, minute: START_MONEY / 20 };
+/** What 1 on a roll does to the chance of it going well, around the middle. */
+const ONE_MORE = 0.14;
 /** What finding another car costs, in minutes. */
 const ON_FOOT = 10;
 
@@ -70,10 +73,12 @@ const TROUBLE: Record<Stars, number> = { 1: 3.4, 2: 2.4, 3: 0.9 };
 
 function worth(run: Run, offer: Offer): number {
   const d = driver(offer.driver);
-  const seen = knownTraits(run, d);
-  const drive = wayOf(run.journey).minutes * seen.reduce((all, id) => all * (TRAITS[id].drive ?? 1), 1);
+  // The price has whatever their company takes off it already, and so does how far away they are.
+  const benefits = benefitsFrom(run.loadout, d.id);
+  const drive = wayOf(run.journey).minutes * [...knownTraits(run, d).map((id) => TRAITS[id]), ...benefits].reduce((all, { drive = 1 }) => all * drive, 1);
+  const luck = benefits.reduce((sum, { when }) => sum + (when?.first ?? 0), 0) * ONE_MORE * (WORTH.result / WORTH.minute);
   const spare =
-    run.journey.deadline - run.clock - offer.away - drive - TROUBLE[d.stars] * run.journey.encounters;
+    run.journey.deadline - run.clock - offer.away - drive - TROUBLE[d.stars] * run.journey.encounters + luck;
   const onTime = 1 / (1 + Math.exp(-spare / 3.5));
   return onTime * (run.journey.pay + 140) - priceOf(offer);
 }

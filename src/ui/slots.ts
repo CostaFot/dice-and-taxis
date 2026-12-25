@@ -102,11 +102,13 @@ export const isGone = (slot: number): boolean => inside(slot)?.gone === true;
 
 /**
  * Who's in there, deleted or not. Anything added to a save since it was written starts out empty, and nothing that's
- * been closed to beginners since is closed to them.
+ * been closed to beginners since is closed to them. The taxi companies haven't met them, however long they've been
+ * playing, so that's at the end of their next day.
  */
 export function passengerIn(slot: number): Passenger {
   const { save: old, run = null } = inside(slot) ?? {};
-  const save: Save = old ? { ...newSave(), ...old, allOpen: old.allOpen ?? true } : newSave();
+  const { companiesAfter } = newSave();
+  const save: Save = old ? { ...newSave(), ...old, allOpen: old.allOpen ?? true, companiesAfter: old.companiesAfter ?? Math.max(companiesAfter, old.days + 1) } : newSave();
   return { save: { ...save, you: recognise(save.you) }, run: playable(run) ? run : null };
 }
 

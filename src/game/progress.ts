@@ -6,11 +6,12 @@ import { INSPECTOR } from '../content/inspector.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { POWERS } from '../content/powers.ts';
 import { gapAfter } from './chase.ts';
+import { knownBy, loyaltyAfter, NOBODY } from './companies.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import type { StartOptions } from './run.ts';
-import { CHASE, JOURNEYS, levelCost, LIVES, MARKET, OPENS_AT, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
-import type { AbilityId, CityId, DriverId, Highlight, Loadout, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
+import { CHASE, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
+import type { AbilityId, CityId, DriverId, Highlight, Loadout, Loyalty, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
   /** Which of the player's days it was, counting from 1. */
@@ -71,6 +72,10 @@ export interface Save {
   inspectorNext: CityId;
   /** The gauges they've read the card for. The rest open theirs by themselves. Missing from older saves, which haven't had any opened for them. */
   explained: MeterId[];
+  /** What each taxi company makes of them. Older saves haven't got it, and start from nothing. */
+  loyalty: Loyalty;
+  /** How many days they'll have had when the companies introduce themselves. */
+  companiesAfter: number;
   /** They were here before anything had to be opened, so it all is. Their saves don't mention it, which is how you can tell. */
   allOpen: boolean;
 }
@@ -95,6 +100,8 @@ export const newSave = (): Save => ({
   inspectorSince: null,
   inspectorNext: 'normal',
   explained: [],
+  loyalty: NOBODY,
+  companiesAfter: LOYALTY.quiet,
   allOpen: false,
 });
 
@@ -184,6 +191,7 @@ export function loadoutFor(save: Save): Loadout {
     lateRefund: 0.3 * rank(save, 'insurance'),
     waits: rank(save, 'meter') > 0,
     perks: Object.fromEntries(PERK_LIST.filter(({ id, titles }) => titles && rank(save, id) > 0).map(({ id }) => [id, rank(save, id)])),
+    companies: knownBy(save),
   };
 }
 
@@ -335,5 +343,6 @@ export function bank(save: Save, run: Run): Save {
     best: Math.max(save.best, total),
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
     shown: run.market.recent,
+    loyalty: loyaltyAfter(save.loyalty, run.results),
   };
 }

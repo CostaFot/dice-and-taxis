@@ -48,6 +48,8 @@ For looking at rare things while developing:
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
   when you press them. It isn't part of the build.
 - `/gallery.html?only=forms` is the drivers who change, in everything they change into.
+- `/gallery.html?only=companies` is each taxi company's emblem and mascot, at the sizes they're used. They're in
+  `src/art/companies.tsx`.
 - `/gallery.html?only=events` is the map with things going on in it. `&city=market,flood` picks which,
   `market@2` picks which of its places, and `&stage=normal` the city.
 - `/gallery.html?only=paper` is the front page after eight days that the bots played. `&seed=24,27`
@@ -121,6 +123,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     them, with what it costs.
   - `perks.ts` is the perks that are at work on a ride. They're in that list too, so a perk can do
     anything a trait can.
+  - `companies.ts` is what the three taxi companies make of the player, and what their drivers do about it. That's in
+    the list as well. The points are added up when the day's banked, from the stars on each result.
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
   - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
@@ -145,7 +149,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     moves any.
   - `tuning.ts` has every number that decides how hard it is.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
-  looks for the player. Data only. `changes.ts` is the change log, and the version. `powers.ts` is the drivers who change, make deals or need feeding,
+  looks for the player. Data only. `changes.ts` is the change log, and the version. `companies.ts` is the taxi companies and who drives for them. `powers.ts` is the drivers who change, make deals or need feeding,
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `papers/` has a file for each city, with everything its two papers have ever written, and
@@ -201,6 +205,9 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   something to tap. Every picture of one gets it. Give it `among` and there are arrows from each of those to the next.
   `SoundTest.tsx` is the part of it that plays their music. `request` and `send` in `desk.ts` start it and stop it.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
+  `Companies.tsx` is the three taxi companies: their cards on the home screen, and the line about them in the driver
+  report. `WorksFor.tsx` is the one in a dossier, and the emblem on a driver's picture when
+  you're booking. None of them shows before the fourth day.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
   `RedLight.tsx` is what the map does about it when it's Ruts. `RED_LIGHT` in `sound/cues.ts` has its times, and
   `lights.ts` stops the clock for as long as it's there.
@@ -208,15 +215,16 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   Whatever a driver says goes through `Words` or `Speech` (`parts.tsx`), which puts it in quote marks. `byHand` on a
   driver is for one who writes instead.
   `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
-  from the numbers, so it can't be wrong about them. `CityEmblem.tsx` is a city's emblem and the label with its name on.
+  from the numbers, so it can't be wrong about them. `Named.tsx` is an emblem and the label with its name on, and
+  `CityEmblem.tsx` is that for a city.
   `cards.ts` stops the clock for anything with `popover="auto"` on it
   and makes sure that a tap to close one doesn't press what's behind.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
-  `report.css` the driver report, `brief.css` the five stamps, the next appointment and whatever's going on,
-  `where.css` choosing a city, `unlocks.css` what's new, `emblems.css` the cities' emblems, `soundtest.css` the sound
-  test, `buttons.css` the edge round anything you can press,
+  `report.css` the driver report, `companies.css` the taxi companies, `brief.css` the five stamps, the next appointment
+  and whatever's going on, `where.css` choosing a city, `unlocks.css` what's new, `emblems.css` the cities' emblems,
+  `soundtest.css` the sound test, `buttons.css` the edge round anything you can press,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
@@ -251,6 +259,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   or more, because nobody says the same thing twice on a ride until they've run out. They also need a voice and
   a horn in `cast.ts`, a radio station in `tunes.ts` and a theme. They say their lines by themselves.
   (There are a lot of them, so each of those files gets most of its drivers from a `cast/` folder.)
+  They drive for one of the three companies, in `WORKS_FOR` (`companies.ts`). Pick the one that suits who they already
+  are, out of the ones with the fewest drivers with as many stars, because the tests keep those level.
   A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
   one for that encounter's id. Where hardly anybody's would, the encounter's `about` leaves the tag out.
   `cancelNews` is what the paper says when they don't turn up. `farewell` is for as you get out, and can't

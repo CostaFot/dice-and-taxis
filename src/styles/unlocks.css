@@ -17,6 +17,8 @@
 .unlocks {
   --person: 88px;
   --person-most: calc((100cqw - 2 * var(--edge) - 8px * (var(--people) - 1)) / var(--people) + 39px);
+  --trio: 140px;
+  --trio-most: 196px;
   --crowd: 144px;
   --crowd-most: 176px;
   --place: 112px;
@@ -160,6 +162,36 @@
   width: 100%;
   aspect-ratio: 1;
   border-radius: 7px;
+}
+
+/* The taxi companies. Their mascots take whatever the words don't. */
+.unlock-trio > .unlock-front {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: 7px 11px 6px;
+}
+
+.unlock-trio ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.unlock-trio li {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  font-size: 13.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.unlock-trio li svg {
+  width: min(100%, 100cqh - 92px);
+  aspect-ratio: 1;
+}
+
+.unlock-trio b {
+  font: italic 800 17px/1.1 var(--display);
 }
 
 /* A city, the way it looks on “Which city?”. */
