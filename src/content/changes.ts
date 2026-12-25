@@ -23,6 +23,28 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.26.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The day starts with a button that says “Start day 1”. It starts day 1.', ticket: 'COS-624', issue: 37 },
+      { says: 'Your five appointments are five stamps, and they’re the same five on every screen.', ticket: 'COS-624', issue: 37 },
+      { says: 'An appointment says when to be there and what it pays. Tap the time to see how long the rest takes.', ticket: 'COS-624', issue: 37 },
+      { says: 'Whatever’s going on in the city is one line, with a + or a −. Tap it for the whole story.', ticket: 'COS-624', issue: 37 },
+      { says: 'How long the ride takes is on the map, on the road it’s about.', ticket: 'COS-624', issue: 37 },
+      { says: 'In the car it says where you’re going, by when, and how early that’s going to be.', ticket: 'COS-624', issue: 37 },
+      { says: 'When something happens, how early or late you are hangs under the clock while you choose.', ticket: 'COS-624', issue: 43 },
+      { says: 'The end of a journey starts with what happened, in the order it happened.', ticket: 'COS-624', issue: 37 },
+      { says: 'Drivers you haven’t met wait behind a button on the home screen. They don’t mind.', ticket: 'COS-624', issue: 37 },
+    ],
+  },
+  {
+    version: '0.25.2',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The headlines in all eight papers say who did what. The stories are still underneath, for anybody who wants more.', ticket: 'COS-638', issue: 41 },
+    ],
+  },
+  {
     version: '0.25.1',
     date: '2026-12-25',
     changes: [
