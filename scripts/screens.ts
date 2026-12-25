@@ -9,6 +9,7 @@ import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
 import { SURGE_REASONS } from '../src/content/words.ts';
 import { FORMS, MOVES, POWERS } from '../src/content/powers.ts';
+import { SONGS } from '../src/content/songs.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
 import { edition } from '../src/game/edition.ts';
@@ -19,6 +20,7 @@ import { slipIn } from '../src/game/familiar.ts';
 import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
 import { remarks } from '../src/game/remark.ts';
 import { startRun } from '../src/game/run.ts';
+import { partingFrom } from '../src/game/singing.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
 import { SOMEBODY } from '../src/game/you.ts';
@@ -535,7 +537,14 @@ async function reports(page: Page): Promise<void> {
       // Whichever of their facts has the most to it, and then what they turn out to be good at, for the few who are.
       const facts = FAMILIAR.facts.map((trips) => after(trips)).sort((a, b) => words(b) - words(a));
       const talent = after(FAMILIAR.talent);
-      return [[`${short}’s secret`, after(1, learned)], [`something about ${short}`, facts[0]], ...(slipIn(talent) ? [[`${short}’s talent`, talent]] : []), ...turned];
+      // Everything a singer can say or sing at the kerb, on days when it comes up.
+      const { alone, duet, bye = '' } = SONGS[id] ?? {};
+      const songs = [...(alone && duet ? [alone.whole, duet.whole, bye] : [])].map((says) => {
+        const run = after(1, (it) => Object.assign(it.results[0]?.review ?? {}, { stars: says === bye ? 1 : 5 }));
+        while (partingFrom(run)?.says !== says) run.seed += 1;
+        return [`${short}, “${says}”`, run];
+      });
+      return [...songs, [`${short}’s secret`, after(1, learned)], [`something about ${short}`, facts[0]], ...(slipIn(talent) ? [[`${short}’s talent`, talent]] : []), ...turned];
     }),
   ) as Record<string, Run>;
   for (const [width, height] of THREE) {
