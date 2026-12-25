@@ -1,0 +1,199 @@
+/* The four days that go round. The strip over the companies on the home screen, the card behind it, and whoever's picked
+   a favourite at the end of the fourth. */
+
+.partners {
+  display: grid;
+  gap: 9px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 11px 7px 9px;
+  border-radius: var(--round);
+  background: var(--card);
+  font-size: 14.5px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.track strong {
+  display: block;
+  font: italic 800 18px/1.1 var(--display);
+}
+
+/* A road with four stops on it. */
+.track-days {
+  position: relative;
+  flex: none;
+  display: flex;
+  gap: 6px;
+}
+
+.track-days::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1.5px);
+  right: 8px;
+  left: 8px;
+  height: 3px;
+  background: var(--line);
+}
+
+.track-days > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink-2);
+  font: italic 800 16px/1 var(--display);
+}
+
+.track-days > .track-gone {
+  background: var(--line);
+}
+
+.track-days > .track-now {
+  border: 3px solid var(--ink);
+  color: var(--ink);
+}
+
+/* The card behind it */
+
+.track-card dl {
+  display: grid;
+  gap: 3px;
+}
+
+.track-card dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: italic 800 19px/1.1 var(--display);
+}
+
+.track-card dt > span {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.track-card dd {
+  margin: 0 0 5px;
+}
+
+.track-card > .button {
+  min-height: 44px;
+  font-size: 21px;
+}
+
+/* One line on “New today”: a picture, and what it's about. */
+.unlock-note > .unlock-front {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 7px 13px;
+}
+
+.unlock-note > .unlock-front > svg {
+  width: auto;
+  height: min(96px, 100cqh - 14px);
+  aspect-ratio: 1;
+}
+
+.unlock-note > .unlock-front > svg.picture {
+  height: min(60px, 100cqh - 26px);
+}
+
+.unlock-note strong {
+  display: block;
+}
+
+/* The ones to choose from. */
+.suitors {
+  display: flex;
+  gap: 8px;
+}
+
+.suitors li {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  min-width: 0;
+}
+
+.suitor {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 4px 4px 7px;
+  border-radius: var(--round);
+  background: var(--card);
+  font-size: 13.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.suitor b {
+  font: italic 800 17px/1.1 var(--display);
+}
+
+.unlock-trio .suitors {
+  display: flex;
+  margin-top: 5px;
+  /* Room for the bottom of the buttons. */
+  padding-bottom: 3px;
+}
+
+.unlock-trio .suitors li {
+  display: grid;
+  align-content: stretch;
+  justify-items: stretch;
+}
+
+.unlock-trio .suitor svg {
+  width: min(100%, 100cqh - 112px);
+  aspect-ratio: 1;
+}
+
+.sheet-choosing {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+
+.sheet-choosing .suitor {
+  padding: 10px 4px 13px;
+  font-size: 14.5px;
+}
+
+.sheet-choosing .suitor svg {
+  width: 100%;
+  height: auto;
+}
+
+.sheet-choosing .suitor b {
+  margin: 4px 0 2px;
+  font-size: 20px;
+}
+
+/* What's on there today, on “Which city?”. */
+.where-event {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  white-space: nowrap;
+}

@@ -21,6 +21,8 @@
 .be-there,
 .going-on,
 .company,
+.track,
+.suitor,
 .stepper button,
 .row-pick,
 .photo-tabs button,
@@ -60,7 +62,7 @@
 }
 
 /* Down. The face has a button of its own on top of the row, and has to go with it. */
-:is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company):active:not(:disabled, [aria-disabled='true']),
+:is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .track, .suitor):active:not(:disabled, [aria-disabled='true']),
 :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
 :is(.row-slot, .passenger):has(> .row-pick:active, > .row > .row-pick:active),
 :is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
@@ -70,7 +72,7 @@
   transform: translateY(var(--deep, 2px));
 }
 
-:is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .row-pick):active:not(:disabled, [aria-disabled='true']),
+:is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .track, .suitor, .row-pick):active:not(:disabled, [aria-disabled='true']),
 :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
 :is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
 .badge-trait:active .trait,

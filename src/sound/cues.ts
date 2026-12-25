@@ -324,6 +324,9 @@ export function unlockCues(unlock: Unlock, n: number): Cue[] {
   const pop: Cue = { play: 'unlock', n };
   if ('city' in unlock) return [pop, { at: 0, buzz: [30, 50, 90] }, { at: TURNS, play: 'tada' }];
   if ('companies' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: COMPANY_IDS.length }];
+  if ('favourite' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: 1 }];
+  if ('wanted' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: unlock.wanted.length }];
+  if ('welcome' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'coin' }];
   if ('drivers' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: unlock.drivers.length }];
   return [pop, { at: 0, buzz: 30 }];
 }

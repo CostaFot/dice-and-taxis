@@ -1,15 +1,18 @@
 import { type CSSProperties, useState } from 'react';
 import { CompanyMark, MascotOf } from '../art/companies.tsx';
+import { Icon } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { COMPANIES, COMPANY_IDS, STANDINGS, WORKS_FOR } from '../content/companies.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import { introduced, loyaltyAfter, movedBy, standingAt } from '../game/companies.ts';
 import { loadoutFor, type Save } from '../game/progress.ts';
+import { settledOn } from '../game/track.ts';
 import { LOYALTY } from '../game/tuning.ts';
 import type { CompanyId, DriverId, Run } from '../game/types.ts';
 import { Opens } from './Dossier.tsx';
 import { signed } from './format.ts';
 import { useStore } from './store.ts';
+import { Track } from './Track.tsx';
 
 /**
  * The three taxi companies, wherever they turn up: where you stand with each of them on the home screen, what the last
@@ -57,8 +60,8 @@ interface CompanyProps {
 /** Everything there is to know about one of them. */
 function About({ id, save, run, points }: CompanyProps) {
   const { name, mascot, motto, rival, does } = COMPANIES[id];
-  const [benefit] = does;
   const { companies = {} } = run?.loadout ?? loadoutFor(save);
+  const benefit = does[companies[id] === 2 ? 1 : 0];
   const { 5: five, 4: four } = LOYALTY.gives;
   const there = COMPANIES[rival].short;
   return (
@@ -77,11 +80,10 @@ function About({ id, save, run, points }: CompanyProps) {
         <strong>{STANDINGS[standingAt(points)]}.</strong> You’ve got {points} points out of {LOYALTY.most}.
         <Bar points={points} />
       </p>
-      {benefit && (
-        <p>
-          <strong>{companies[id] ? 'Now.' : standingAt(points) > 0 ? 'From tomorrow.' : `From ${LOYALTY.step} points.`}</strong> {sentence(benefit.says)}
-        </p>
-      )}
+      <p>
+        <strong>{companies[id] ? 'Now.' : standingAt(points) > 0 ? 'From tomorrow.' : `From ${LOYALTY.step} points.`}</strong> {sentence(benefit.says)}
+        {save.favourite === id && ` That’s twice as much, because you’re the favourite until the end of day ${settledOn(save)}.`}
+      </p>
       <p>
         <strong>Points.</strong> You get {five} when one of their drivers rates you 5 stars, and {four} when it’s 4 stars. Their rival is {there}, and you lose a quarter as many there.
       </p>
@@ -104,8 +106,16 @@ function Company({ id, save, run, points }: CompanyProps) {
       <button type="button" className="company" popoverTarget={`company-${id}`}>
         <CompanyMark id={id} size={34} />
         <strong>{short}</strong>
-        <span>{STANDINGS[standingAt(points)]}</span>
-        <small>{companies[id] ? does[companies[id] - 1]?.short : standingAt(points) > 0 ? 'From tomorrow' : 'Nothing yet'}</small>
+        <span>
+          {save.favourite === id ? (
+            <>
+              <Icon name="heart" size={13} /> Favourite
+            </>
+          ) : (
+            STANDINGS[standingAt(points)]
+          )}
+        </span>
+        <small>{companies[id] ? does[companies[id] === 2 ? 1 : 0].short : standingAt(points) > 0 ? 'From tomorrow' : 'Nothing yet'}</small>
         <Bar points={points} />
       </button>
       <div id={`company-${id}`} className="about" popover="auto" role="dialog" aria-label={name} tabIndex={-1} onBeforeToggle={(event) => setOpen(event.newState === 'open')}>
@@ -120,11 +130,14 @@ export function Companies({ save, run }: { save: Save; run: Run | null }) {
   if (!introduced(save)) return null;
   const loyalty = loyaltyAfter(save.loyalty, run?.results ?? []);
   return (
-    <ul className="companies" aria-label="Taxi companies">
-      {COMPANY_IDS.map((id) => (
-        <Company key={id} id={id} save={save} run={run} points={loyalty[id]} />
-      ))}
-    </ul>
+    <section className="partners">
+      <Track save={save} run={run} />
+      <ul className="companies" aria-label="Taxi companies">
+        {COMPANY_IDS.map((id) => (
+          <Company key={id} id={id} save={save} run={run} points={loyalty[id]} />
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -143,14 +156,16 @@ export function CompanyLine({ run }: { run: Run }) {
         ))}
       </ul>
       {moved.map(({ company, by, standing }) => {
+        // Nothing changes for a favourite until the four days are over.
+        const same = company === save.favourite;
         if (standing === null) return null;
         const { short, does } = COMPANIES[company];
         const [benefit] = does;
         return (
           <p key={company}>
             {short} now has you down as <strong>{STANDINGS[standing]}</strong>.
-            {by > 0 && standing === 1 && benefit && <> From tomorrow, {benefit.says}.</>}
-            {standing === 0 && <> From tomorrow, their drivers treat you like anybody else.</>}
+            {!same && by > 0 && standing === 1 && <> From tomorrow, {benefit.says}.</>}
+            {!same && standing === 0 && <> From tomorrow, their drivers treat you like anybody else.</>}
           </p>
         );
       })}

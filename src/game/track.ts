@@ -17,6 +17,9 @@ import type { CityId, CompanyId, Condition, ConditionId, Loyalty, Run } from './
 export const trackDay = (save: Pick<Save, 'days' | 'companiesAfter'>): number | null =>
   introduced(save) ? ((save.days - save.companiesAfter) % TRACK.days) + 1 : null;
 
+/** The day at the end of which it's all settled again. */
+export const settledOn = (save: Pick<Save, 'days' | 'companiesAfter'>): number => save.days + 1 + TRACK.days - (trackDay(save) ?? TRACK.days);
+
 /** What counts as something big. It's always somewhere, or strange. What hardly ever happens can't be promised, so it isn't one. */
 export const bigIn = (city: CityId): Condition[] =>
   CONDITION_LIST.filter((item) => item.city === city && (item.group === 'event' || item.group === 'strange') && item.rarity !== 'common' && item.rarity !== 'legendary');

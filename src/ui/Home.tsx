@@ -30,6 +30,7 @@ import { Passengers } from './Passengers.tsx';
 import { Photo } from './Photo.tsx';
 import { isTaken, SLOTS } from './slots.ts';
 import { game, useStore } from './store.ts';
+import { Choosing } from './Track.tsx';
 
 interface ProfileProps {
   save: Save;
@@ -251,12 +252,14 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
   useHeadStart();
   const owed = perksOwed(save);
   const [picking, setPicking] = useState(false);
+  const [choosing, setChoosing] = useState(false);
   const { on } = useStore().sound;
   /** Having their photo taken, and what they were on their way to do. */
   const [posing, setPosing] = useState<'start' | 'home' | null>(null);
   const [switching, setSwitching] = useState(false);
   if (switching) return <Passengers onBack={() => setSwitching(false)} />;
   if (picking && owed > 0) return <Boot save={save} who={save.met.at(-1)} />;
+  if (choosing && save.wanted.length > 0) return <Choosing wanted={save.wanted} />;
   if (posing) {
     return (
       <Photo
@@ -271,6 +274,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
     );
   }
   const today = save.days + 1;
+  const tied = save.wanted.length > 0;
   const start = save.you ? game.start : () => setPosing('start');
   // Somebody who's only just got here has nobody to switch to, and nothing to lose.
   const others = SLOTS.some(isTaken);
@@ -309,13 +313,13 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
               {on === null ? <Loud /> : <Icon name="next" size={24} />}
             </button>
           ) : (
-            <button type="button" className="where-to" onClick={owed > 0 ? () => setPicking(true) : go(start)}>
-              {owed > 0 && <Icon name="plus" size={24} />}
-              <strong>{owed > 0 ? 'Pick a perk' : `Start day ${today}`}</strong>
-              {on === null && owed === 0 && <Loud />}
+            <button type="button" className="where-to" onClick={owed > 0 ? () => setPicking(true) : tied ? () => setChoosing(true) : go(start)}>
+              {(owed > 0 || tied) && <Icon name="plus" size={24} />}
+              <strong>{owed > 0 ? 'Pick a perk' : tied ? 'Pick a company' : `Start day ${today}`}</strong>
+              {on === null && owed === 0 && !tied && <Loud />}
             </button>
           )}
-          {on === null && (run || owed === 0) && <Quietly says={run ? 'carry on' : `start day ${today}`} onClick={go(run ? game.resume : start, false)} />}
+          {on === null && (run || (owed === 0 && !tied)) && <Quietly says={run ? 'carry on' : `start day ${today}`} onClick={go(run ? game.resume : start, false)} />}
           {(save.you || save.days > 0 || others) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} onSwitch={others ? () => setSwitching(true) : undefined} />}
           <Companies save={save} run={run} />
           <People save={save} run={run} />

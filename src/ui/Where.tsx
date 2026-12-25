@@ -1,18 +1,20 @@
 import { type CSSProperties, useRef, useState } from 'react';
 import { CityMap } from '../art/CityMap.tsx';
-import { Emblem, Icon } from '../art/icons.tsx';
+import { Emblem, Icon, Picture } from '../art/icons.tsx';
 import { Notice } from '../art/inspector.tsx';
 import { INK } from '../art/kit.tsx';
 import { LANDMARKS } from '../art/landmarks.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { CITIES, OPEN } from '../content/cities.ts';
+import { CONDITIONS } from '../content/conditions.ts';
 import { DRIVERS } from '../content/drivers.ts';
+import { promisedIn } from '../game/track.ts';
 import { OPENS_AT } from '../game/tuning.ts';
-import type { CityId } from '../game/types.ts';
+import type { CityId, ConditionId } from '../game/types.ts';
 import { STRIP, useShape, useStatusBar } from './hooks.ts';
 import { markFor } from './Inspector.tsx';
 import { Sheet } from './parts.tsx';
-import { game, isBack, marked, open } from './store.ts';
+import { game, isBack, marked, open, useStore } from './store.ts';
 
 /** Far enough out to see how the roads go, and for the map to leave its names off. */
 const SCALE = 0.34;
@@ -58,7 +60,7 @@ export function FromAfar({ id }: { id: CityId }) {
 }
 
 /** The two on its card have no dossiers to open, because the whole card is one button. */
-function City({ id, unusual }: { id: CityId; unusual: boolean }) {
+function City({ id, unusual, event }: { id: CityId; unusual: boolean; event: ConditionId | null }) {
   const { name, line } = CITIES[id];
   const faces = facesOf(id);
   return (
@@ -75,7 +77,13 @@ function City({ id, unusual }: { id: CityId; unusual: boolean }) {
           <Emblem id={id} size={24} />
           {name}
         </strong>
-        <span>{line}</span>
+        {event ? (
+          <span className="where-event">
+            <Picture name={event} size={20} /> {CONDITIONS[event].name}
+          </span>
+        ) : (
+          <span>{line}</span>
+        )}
       </span>
       <span className="where-locals" role="img" aria-label={`${faces.map((d) => d.name).join(' and ')} only drive here`}>
         {faces.map((d) => (
@@ -108,6 +116,7 @@ export function Where() {
   useStatusBar(STRIP);
   const watched = marked();
   const ready = open();
+  const { save } = useStore();
   return (
     <>
       <header className="top photo-top">
@@ -118,7 +127,7 @@ export function Where() {
       </header>
       <Sheet name="where" className="sheet-page" style={{ '--open': ready.length } as CSSProperties}>
         {ready.map((id) => (
-          <City key={id} id={id} unusual={id === watched} />
+          <City key={id} id={id} unusual={id === watched} event={promisedIn(save, id)} />
         ))}
         {OPEN.filter((id) => !ready.includes(id)).map((id) => (
           <Closed key={id} id={id} />

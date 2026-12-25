@@ -31,6 +31,7 @@ const LINES = {
   folder: <path d="M3 18.5V6h6.5l2.2 2.8H21v9.7z" />,
   up: <path d="M12 20V5M5.5 11L12 4.5l6.5 6.5" strokeWidth={3.4} />,
   down: <path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5" strokeWidth={3.4} />,
+  heart: <path d="M12 20.5C5.5 15.8 3 12.4 3 8.9A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 9 2.1c0 3.5-2.5 6.9-9 11.6z" fill="currentColor" />,
   pencil: <path d="M4 20l1.2-4.6L16.4 4.2l3.4 3.4L8.6 18.8zM13.6 7l3.4 3.4" />,
 } satisfies Record<string, ReactNode>;
 
