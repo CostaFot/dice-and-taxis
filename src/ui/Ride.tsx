@@ -9,10 +9,11 @@ import { Burst } from '../fx/Burst.tsx';
 import { gossipBy, nameIn, plain } from '../game/gossip.ts';
 import { forBeingLeft } from '../game/perks.ts';
 import { formsOf } from '../game/powers.ts';
+import { timeLeft } from '../game/time.ts';
 import type { Ride as RideState, Run } from '../game/types.ts';
 import { Countdown } from './Countdown.tsx';
 import { Opens } from './Dossier.tsx';
-import { isDialogue, mins, money, nested } from './format.ts';
+import { arriving, isDialogue, mins, money, nested, time } from './format.ts';
 import { Pursuit, UnusualBadge } from './Inspector.tsx';
 import { MapStage } from './MapStage.tsx';
 import { Conditions, Sheet, Speech, Stars, Toast, TopBar } from './parts.tsx';
@@ -46,6 +47,9 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
   const d = driver(ride.driver);
   const waiting = run.phase === 'pickup';
   const turn = useTurn(run, ride);
+  const { deadline, appointment: id } = run.journey;
+  const { title, place } = appointment(id);
+  const there = `arriving ${arriving(deadline - timeLeft(run).spare)}`;
   return (
     <>
       <MapStage run={run} raging={turn && turn.wait > 0 && turn.into.redLight ? turn.into.id : null}>
@@ -55,7 +59,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
           <DebtBadges run={run} />
         </Conditions>
         <p className="going">
-          <Icon name="pin" size={15} /> {ride.asking ? 'Not on the way to you yet' : waiting ? 'On the way to you' : `On the way to ${appointment(run.journey.appointment).place}`}
+          <Icon name="pin" size={15} /> {ride.asking ? 'Not on the way to you yet' : waiting ? `With you in ${mins(ride.pickup.left)}` : `${mins(ride.left)} to ${place}`}
         </p>
         <Toast notice={run.notice} />
       </MapStage>
@@ -88,9 +92,9 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
         ) : (
           <>
             <MoveRow run={run} ride={ride} />
-            <Countdown run={run} spare="to spare" late="late">
-              <strong>{mins(waiting ? ride.pickup.left : ride.left)}</strong>
-              <p>{waiting ? 'until pickup' : 'of road left'}</p>
+            <Countdown run={run} spare={there} late={there} sure>
+              <strong>{title}</strong>
+              <p>by {time(deadline)}</p>
             </Countdown>
           </>
         )}

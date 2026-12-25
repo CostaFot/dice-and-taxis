@@ -7,6 +7,7 @@ import { driver, DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
+import { SURGE_REASONS } from '../src/content/words.ts';
 import { FORMS, MOVES, POWERS } from '../src/content/powers.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
@@ -81,6 +82,18 @@ function look(): string[] {
   for (const element of document.querySelectorAll<HTMLElement>('.app :not(svg *, button, button *)')) if (/inset/.test(shadow(element)) && /0px [23]px 0px 0px/.test(shadow(element))) say('looks like a button and isn’t one', element);
   // A browser lets people select what's in a dialog, whatever the app says about the rest.
   for (const box of document.querySelectorAll('dialog[open], [popover]')) if (![...box.querySelectorAll('*'), box].every((part) => getComputedStyle(part).userSelect === 'none')) say('can be selected', box);
+  // Two or three words each, side by side. Any more and it's a paragraph again.
+  for (const line of document.querySelectorAll('.going-on-does, .where, .so-far')) if (line.getBoundingClientRect().height > (line.querySelector('.going-on-why') ? 40 : 26)) say('takes more than a line', line);
+  // The minutes left are on the map, which isn't much of one on a short phone.
+  const [sign, face] = ['.going', '.me'].map((which) => document.querySelector(which)?.getBoundingClientRect());
+  if (sign && face && sign.top < face.bottom && sign.right > face.left) say('behind your face', document.querySelector('.going') as Element);
+  // So are the ones you've got while you're choosing, and those hang down over whatever's in the windscreen.
+  const note = document.querySelector('.clock-note');
+  const under = note?.getBoundingClientRect();
+  for (const other of note ? document.querySelectorAll('.me, .view .gauge, .view .opens') : []) {
+    const box = other.getBoundingClientRect();
+    if (under && under.right > box.left && under.left < box.right && under.bottom > box.top && under.top < box.bottom) say('runs into the minutes left', other);
+  }
   for (const panel of document.querySelectorAll('.facts, .stepper p')) if (panel.scrollWidth > panel.clientWidth + 1) say('wider than its panel', panel);
   // The paper hides whatever's off the bottom of it, and the photo gives way before that. It might still
   // be on its way in, so these go by the size it's going to be.
@@ -604,6 +617,16 @@ async function nerves(page: Page): Promise<void> {
         await check(page, `${width}×${height}, ${spare} minutes to spare`);
       }
     }
+    // And then in the car, on the way to wherever has the longest name.
+    for (const { id } of [day.journey.appointment, APPOINTMENTS.reduce((a, b) => (b.place.length > a.place.length ? b : a)).id].map((id) => ({ id }))) {
+      for (const spare of [14, 2, -28]) {
+        const run = riding('doris');
+        run.journey.appointment = id;
+        run.clock += timeLeft(run).spare - spare;
+        await open(page, run);
+        await check(page, `${width}×${height}, on the way to ${id} with ${spare} minutes to spare`);
+      }
+    }
   }
 }
 
@@ -614,8 +637,21 @@ async function goingOn(page: Page): Promise<void> {
     for (const { id, city, group } of CONDITION_LIST) {
       const weather = CONDITION_LIST.find((other) => other.city === city && other.group === 'weather' && group !== 'weather');
       const run = startRun({ seed: 1, city, loadout: loadoutFor(newSave()), conditions: [id, ...(weather && group !== 'strange' ? [weather.id] : [])] });
+      Object.assign(run.journey, { surge: 1.3, surgeReason: SURGE_REASONS.reduce((a, b) => (b.length > a.length ? b : a)) });
       await open(page, run);
-      await check(page, `${width}×${height}, ${id}`);
+      const where = `${width}×${height}, ${id}`;
+      await check(page, where);
+      if (await page.ask<boolean>(`(() => { const words = document.querySelector('.sheet .scroll'); return words.scrollHeight > words.clientHeight + 1; })()`)) report('an appointment that has to scroll', where);
+      if (await page.ask<boolean>(`!document.querySelector('.ride-length, .which-way') && document.querySelector('.stage').clientHeight >= 170`)) report('nothing on the map about how long it takes', where);
+      const wrong = await page.ask<string[]>(`[...document.querySelectorAll('.be-there, .going-on')].flatMap((line) => {
+        line.click();
+        const card = document.querySelector(':popover-open');
+        const box = card?.getBoundingClientRect();
+        const wrong = !card ? 'nothing opens from it' : box.top < 0 || box.bottom > innerHeight || card.scrollHeight > card.clientHeight + 1 || card.scrollWidth > card.clientWidth + 1 ? 'doesn’t fit on its card' : null;
+        card?.hidePopover();
+        return wrong ? [line.textContent + ': ' + wrong] : [];
+      })`);
+      for (const problem of wrong) report(problem, where);
       perform(run, { type: 'start' });
       await open(page, run);
       await check(page, `${width}×${height}, ${id}, booking`);
@@ -654,6 +690,7 @@ async function choices(page: Page): Promise<void> {
           const where = `${width}×${height}, ${id} with ${d.id}${when ? ` in ${when}` : ''}`;
           await check(page, where);
           if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
+          if (choices && !(await page.ask<boolean>(`document.querySelector('.clock-note strong') !== null`))) report('nothing about how long there is while you choose', where);
           if (when || d !== chatty || !choices?.some(({ cost }) => cost)) continue;
           // Not being able to afford one of them, and pressing it anyway.
           run.money = 0;
@@ -832,6 +869,7 @@ async function emblems(page: Page): Promise<void> {
     }
     // Nobody's met any of them, so there are two for each city.
     await start(page, { ...newSave(), days: 9, allOpen: true });
+    await page.ask(`document.querySelector('.strangers').click()`);
     for (const [i, { city }] of locals.entries()) {
       await page.ask(`document.querySelectorAll('.unmet:has(.city-emblem)')[${i}].id = 'this'; document.getElementById('this').scrollIntoView({ block: 'center' })`);
       await sleep(40);
@@ -1001,6 +1039,7 @@ async function home(page: Page): Promise<void> {
   const read = Object.fromEntries(everybody.map((id, i) => [id, i % 2 === 0 ? 9 : 0]));
   const saves: Record<string, Save> = {
     'home, the first day': newSave(),
+    'home, after one': { ...newSave(), days: 1, met: everybody.slice(0, 5), you: SOMEBODY },
     'home, after a lot of them': { ...newSave(), days: 99, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
   };
   // Somebody earlier on might have left it on.
@@ -1012,6 +1051,11 @@ async function home(page: Page): Promise<void> {
       await sleep(80);
       const where = `${width}×${height}, ${name}`;
       await check(page, where);
+      if (save.days === 0 && (await page.ask<number>(`document.querySelectorAll('.stranger, .villains').length`)) > (save.you ? 0 : 1)) report('a lot of question marks on the first day', where);
+      await page.ask(`document.querySelector('.strangers')?.click()`);
+      await sleep(40);
+      if (save.met.length < DRIVERS.length && save.days > 0 && (await page.ask<number>(`document.querySelectorAll('.people-grid .stranger').length`)) !== DRIVERS.length - save.met.length) report('not everybody you haven’t met is there', where);
+      await check(page, `${where}, with everybody`);
       await page.ask(`document.querySelector('.log-open').click()`);
       const card = await page.ask<[number, number, number] | null>(`(() => {
         const log = document.querySelector(':popover-open .log')?.getBoundingClientRect();

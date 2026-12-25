@@ -133,34 +133,29 @@
 
 .me .pips {
   gap: 2px;
-  margin-top: 4px;
-  padding: 0;
+  margin-top: 3px;
 }
 
 .me .pip {
   flex: 1;
   width: auto;
-  height: 5px;
-  border: 0;
-  border-radius: 1px;
-  background: var(--line);
+  height: 11px;
+  border-radius: 3px;
 }
 
-.me .pip svg {
+/* No room for dashes. */
+.me .pip-later {
+  border: 1.5px solid var(--ink-2);
+}
+
+/* Too small to read. Where they are says which they are. */
+.me .pip span {
   display: none;
 }
 
-.me .pip-now {
-  background: var(--ink);
-}
-
-.me .pip-kept {
-  background: var(--go);
-}
-
-/* Broken as well as red, for anyone who can't tell it from the green. */
-.me .pip-missed {
-  background: linear-gradient(115deg, var(--flame) 38%, #0000 0 62%, var(--flame) 0);
+.me .pip svg {
+  width: 9px;
+  height: 9px;
 }
 
 /* The more map there is, the more of it your face can have. With hardly any, it fits in the strip. */
@@ -181,7 +176,12 @@
     margin-top: 2px;
   }
   .stage:not(:has(+ .view)) .me .pip {
-    height: 4px;
+    height: 8px;
+    border-radius: 2px;
+  }
+  .stage:not(:has(+ .view)) .me .pip svg {
+    width: 7px;
+    height: 7px;
   }
 }
 

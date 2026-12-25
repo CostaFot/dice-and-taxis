@@ -1,5 +1,5 @@
 import { type MouseEvent, type PointerEvent, type ReactNode, useRef, useState } from 'react';
-import { CarMarker, CityMap, type Place, Route, type Spot, tagSize, type View, viewOf, YouMarker } from '../art/CityMap.tsx';
+import { CarMarker, CityMap, lengthOf, type Place, RideLength, Route, type Spot, tagSize, type View, viewOf, YouMarker } from '../art/CityMap.tsx';
 import { FromAbove } from '../art/inspector.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
@@ -10,7 +10,7 @@ import { routeToYou } from '../game/booking.ts';
 import { behindBy } from '../game/chase.ts';
 import { alongRoute, cityOf, nodeAt, type Point, routeLength } from '../game/city.ts';
 import { troubleOf } from '../game/trouble.ts';
-import type { FormId, LandmarkId, Offer, Run } from '../game/types.ts';
+import type { FormId, LandmarkId, Offer, Run, Way } from '../game/types.ts';
 import { play } from '../sound/desk.ts';
 import { lightFor } from './format.ts';
 import { UNMEASURED, useShape } from './hooks.ts';
@@ -20,11 +20,13 @@ import { Sight, useSight } from './Sights.tsx';
 /** What the top bar and the checker strip cover, plus a little air. */
 const INSET = { top: 52, bottom: 24, sides: 20 };
 /** The same with your face hanging off the top bar, which it does until you get there. */
-const FACED = { ...INSET, top: 90 };
+const FACED = { ...INSET, top: 96 };
 /** The same when there's hardly any map left, on a short phone or over a long receipt. */
 const TIGHT = { top: 47, bottom: 14, sides: 20 };
 /** How far your face reaches down from the top, and either side of the middle with room for a pin. */
-const BESIDE = { bottom: 80, half: 58 };
+const BESIDE = { bottom: 86, half: 58 };
+/** How much closer up it has to be over there to be worth moving for. */
+const CLOSER = 1.35;
 /** Map units across the screen while following a car. */
 const CLOSE_UP = 470;
 
@@ -39,6 +41,51 @@ const NOTICES = 700;
 const BOTHERS = 0.75;
 /** And between one toot and the next. */
 const TOOTS = 1200;
+
+/** How far along a road to try writing how long it is, the best places first. */
+const PLACES = [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7, 0.25, 0.75, 0.2, 0.8, 0.15, 0.85];
+
+/** Part of the map in CSS pixels, from its top left corner. */
+interface Patch {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+const apart = (a: Patch, b: Patch) => a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom;
+
+/**
+ * Where to write how long each way takes: on the road itself, and clear of everything that's `taken`. It keeps off what's
+ * `nice` to see as well, if there's anywhere left. When there isn't enough road, it goes next to it. If they don't all fit
+ * there either, there aren't any.
+ */
+function lengthsOn(ways: readonly Way[], taken: readonly Patch[], nice: readonly Patch[], shape: { width: number; height: number }, onScreen: (at: Point) => Point) {
+  const full = [...taken];
+  const roads = ways.map(({ route }) => Array.from({ length: 41 }, (_, i) => onScreen(alongRoute(route, i / 40))));
+  const lengths = ways.flatMap(({ route, minutes }, i) => {
+    const { half } = lengthOf(minutes);
+    const beside = [[0, half.y + 9], [half.x + 9, 0], [-half.x - 9, 0], [0, -half.y - 9]] as const;
+    const tries = [
+      ...[nice, []].flatMap((clear) => PLACES.map((share) => ({ share, clear, across: 0, down: 0 }))),
+      ...beside.flatMap(([across, down]) => PLACES.map((share) => ({ share, clear: [], across, down }))),
+      // Or next to the pin, where there's nearly always room.
+      ...([[half.x + 21, -20], [-half.x - 21, -20], [0, half.y + 9]] as const).map(([across, down]) => ({ share: 1, clear: [], across, down })),
+    ];
+    for (const { share, clear, across, down } of tries) {
+      const at = alongRoute(route, share);
+      const on = onScreen(at);
+      const [x, y] = [on.x + across, on.y + down];
+      const patch = { left: x - half.x - 3, right: x + half.x + 3, top: y - half.y - 3, bottom: y + half.y + 3 };
+      const inside = patch.left > 2 && patch.right < shape.width - 2 && patch.top > INSET.top - 4 && patch.bottom < shape.height - 12;
+      const crossed = roads.some((road, other) => other !== i && road.some((p) => !apart(patch, { left: p.x, right: p.x, top: p.y, bottom: p.y })));
+      if (!inside || crossed || [...full, ...clear].some((it) => !apart(patch, it))) continue;
+      full.push(patch);
+      return [{ x: at.x, y: at.y, across, down, minutes }];
+    }
+    return [];
+  });
+  return lengths.length === ways.length ? lengths : [];
+}
 
 /** The last place that was tapped, and what was there. */
 interface Tap {
@@ -124,17 +171,45 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
     };
     target = viewOf(spots(), shape, inset);
     const top = Math.min(...spots().map(({ y, above = 0 }) => shape.height / 2 + (y - target.y) * (shape.width / target.width) - above));
-    if (!tight && top < BESIDE.bottom) {
-      // A long way on a short map ends up under your face. Then it goes to one side of it, and the pin does without its name.
-      there.name = '';
-      target = viewOf(spots(), shape, TIGHT);
-      target.x = Math.max(...ways.map((spot) => spot.x)) + BESIDE.half * (target.width / shape.width);
-    }
+    // A long way on a short map ends up under your face, or so small that it could be anywhere. Then it all goes to one
+    // side of it, and the pin does without its name.
+    const room = shape.width / 2 - BESIDE.half + TIGHT.sides;
+    const { name } = there;
+    there.name = '';
+    const side = viewOf(spots(), { ...shape, width: room }, TIGHT);
+    const scale = room / side.width;
+    if (top < BESIDE.bottom || scale > CLOSER * (shape.width / target.width)) target = { x: side.x + (shape.width - room) / 2 / scale, y: side.y, width: shape.width / scale };
+    else there.name = name;
   }
   const measured = shape !== UNMEASURED;
   const view = useCamera(target, riding, measured);
   const k = view.width / shape.width;
   const pickup = phase === 'pickup' && ride ? alongRoute(ride.pickup.route, 1 - ride.pickup.left / ride.pickup.total) : null;
+
+  /** What's drawn over the road before you've set off, which is as good as it gets for reading how long it is. */
+  const lengths = () => {
+    const onScreen = ({ x, y }: Point): Point => ({ x: shape.width / 2 + (x - view.x) / k, y: shape.height / 2 + (y - view.y) / k });
+    const round = (at: Point, half: number, above: number, below: number): Patch => {
+      const { x, y } = onScreen(at);
+      return { left: x - half, right: x + half, top: y - above, bottom: y + below };
+    };
+    const tag = tagSize(there);
+    const signs = run.conditions.flatMap((item) => {
+      const site = troubleOf(item)?.site;
+      return site ? [site.at, ...(site.out ? [site.out] : [])] : [];
+    });
+    const taken = [
+      round(there, 16, 40, 4),
+      round(there, tag.half, tag.above, -40),
+      round(here, 14, 14, 14),
+      ...signs.map(([x, y]) => round({ x, y }, 17, 53, 3)),
+      { left: shape.width / 2 - 40, right: shape.width / 2 + 40, top: 0, bottom: BESIDE.bottom },
+    ];
+    const way = journey.ways[journey.way] ?? journey.ways[0];
+    // A landmark's drawn at the size of the map, and its name's under it and isn't.
+    const landmarks = cityOf(city).plan.landmarks.map(({ at: [x, y] }) => round({ x, y }, 30 / k, 70 / k, 24));
+    return lengthsOn(journey.event ? journey.ways : way ? [way] : [], taken, landmarks, shape, onScreen);
+  };
 
   const light = lightFor(run);
   const [sight, show] = useSight(city, phase === 'ride' ? car : null, run.notice);
@@ -219,6 +294,7 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
           shade={rages && <RedLight shape={shape} />}
           along={[...others, route, ...(theirs ? [theirs] : [])]}
           nudged={tap?.landmark && { id: tap.landmark, n: tap.n }}
+          above={phase === 'brief' && lengths().map((it, i) => <RideLength key={i} {...it} k={k} />)}
         >
           {!riding && !arrived && <YouMarker x={here.x} y={here.y} k={k} />}
           {phase === 'booking' &&

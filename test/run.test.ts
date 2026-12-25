@@ -3,7 +3,7 @@ import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { cityOf, findRoute, stretches } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, scoreRun, takePerk } from '../src/game/progress.ts';
-import { minutesFor, nextConditions, startRun, waysBetween } from '../src/game/run.ts';
+import { endingOf, minutesFor, nextConditions, nextUp, startRun, waysBetween } from '../src/game/run.ts';
 import { isIn } from '../src/game/trouble.ts';
 import { DETOUR, JOURNEYS, levelCost } from '../src/game/tuning.ts';
 import { play, STYLES, type Style } from '../scripts/bot.ts';
@@ -44,6 +44,21 @@ describe('a day', () => {
     perform(run, { type: 'skip' });
     perform(run, { type: 'continue' });
     expect(run).toMatchObject({ phase: 'over', ending: 'late' });
+  });
+
+  it('says which appointment is next without going to it', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const run = booking({ seed });
+      perform(run, { type: 'skip' });
+      const before = structuredClone(run);
+      const next = nextUp(run);
+      expect(run).toEqual(before);
+      perform(run, { type: 'continue' });
+      expect(run.journey.appointment).toBe(next);
+      perform(run, { type: 'start' });
+      perform(run, { type: 'skip' });
+      expect([nextUp(run), endingOf(run)]).toEqual([null, 'late']);
+    }
   });
 
   it('ends when there is no money for any ride', () => {

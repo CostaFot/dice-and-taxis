@@ -1,4 +1,4 @@
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useMemo } from 'react';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
@@ -7,13 +7,14 @@ import { PERKS } from '../content/perks.ts';
 import { canWait, couldWait } from '../game/booking.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { partedFrom } from '../game/powers.ts';
+import { endingOf, nextUp } from '../game/run.ts';
 import { cityOf } from '../game/progress.ts';
 import { JOURNEYS, MARKET } from '../game/tuning.ts';
-import type { Highlight, JourneyResult, LedgerKind, Run } from '../game/types.ts';
+import type { Ending, Highlight, JourneyResult, LedgerKind, Run } from '../game/types.ts';
 import { Opens } from './Dossier.tsx';
 import { count, money } from './format.ts';
 import { MapStage } from './MapStage.tsx';
-import { Change, Pips, Purse, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
+import { Change, DaySoFar, Purse, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
 import { DriverReport, TurnLine } from './Report.tsx';
 import { sendFor } from './rivals.ts';
 import { game } from './store.ts';
@@ -40,6 +41,16 @@ const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay',
 /** Where it came from, for the lines you couldn't tell from their name. */
 const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'for being on time' };
 
+/** Everything that changed hands on this one, in or out. */
+const madeOn = ({ ledger }: JourneyResult): number => ledger.reduce((sum, { amount }) => sum + amount, 0);
+
+/** Why there isn't a next one. */
+const NO_MORE: Record<Ending, string> = {
+  complete: 'That was all five',
+  late: 'You’ve missed too many',
+  broke: 'You can’t pay for another ride',
+};
+
 /** What you paid first and what you were paid last. Then what that comes to, and what's in your pocket, which isn't the same thing. */
 function Receipt({ result }: { result: JourneyResult }) {
   const lines = [...result.ledger].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
@@ -61,7 +72,7 @@ function Receipt({ result }: { result: JourneyResult }) {
           <div className="receipt-net">
             <dt>This appointment</dt>
             <dd>
-              <Change money={lines.reduce((sum, { amount }) => sum + amount, 0)} />
+              <Change money={madeOn(result)} />
             </dd>
           </div>
         )}
@@ -117,7 +128,7 @@ function Turned({ after, result }: { after: number; result: JourneyResult }) {
   const { turned } = partedFrom(result, item.driver) ?? {};
   if (!turned) return null;
   return (
-    <li className="highlight">
+    <li className="highlight highlight-turned">
       <Face of={item} result={result} />
       <TurnLine form={turned} />
     </li>
@@ -127,7 +138,8 @@ function Turned({ after, result }: { after: number; result: JourneyResult }) {
 /** How it went, and what it cost. */
 export function Results({ run }: { run: Run }) {
   const result = run.results[run.results.length - 1];
-  const over = run.misses >= run.loadout.lives || run.index >= JOURNEYS - 1;
+  const over = endingOf(run);
+  const next = useMemo(() => nextUp(run), [run]);
   const city = cityOf(run);
   // The papers are next, so they'd better be here. If they aren't, the end of the day asks again.
   useEffect(() => {
@@ -137,11 +149,13 @@ export function Results({ run }: { run: Run }) {
   const went = appointment(result.appointment);
   const strikes = run.loadout.lives - run.misses;
   const once = `${run.seed} ${run.index}`;
+  const made = madeOn(result);
   return (
     <>
       <MapStage run={run}>
         <header className="top results-top">
-          <Pips run={run} />
+          <DaySoFar run={run} />
+          {made !== 0 && <span className={made > 0 ? 'made' : 'made made-less'}>{made > 0 ? `+${money(made)}` : money(made)}</span>}
           <strong>
             <Purse run={run} wait={1.2} />
           </strong>
@@ -163,15 +177,17 @@ export function Results({ run }: { run: Run }) {
             </p>
           </div>
           <p className="lead">{result.onTime ? went.onTime : went.late}</p>
-          <DriverReport run={run} result={result} once={once} />
-          <Waiting run={run} />
-
-          <Receipt result={result} />
+          {!result.onTime && !over && (
+            <p className="warning">
+              <Icon name="clock" size={20} />
+              {strikes === 1 ? 'Miss one more and the day’s over.' : `You can miss ${strikes - 1} more.`}
+            </p>
+          )}
 
           {result.highlights.length > 0 && (
             <section>
-              <h2>On the way</h2>
-              <ul className="highlights">
+              <h2>What happened</h2>
+              <ol className="highlights">
                 {result.highlights.map((item, i) => (
                   <Fragment key={i}>
                     <li className={item.good ? 'highlight highlight-good' : 'highlight highlight-bad'}>
@@ -185,20 +201,18 @@ export function Results({ run }: { run: Run }) {
                     <Turned after={i} result={result} />
                   </Fragment>
                 ))}
-              </ul>
+              </ol>
             </section>
           )}
 
-          {!result.onTime && !over && (
-            <p className="warning">
-              <Icon name="clock" size={20} />
-              {strikes === 1 ? 'Miss one more and the day’s over.' : `You can miss ${strikes - 1} more.`}
-            </p>
-          )}
+          <DriverReport run={run} result={result} once={once} />
+          <Waiting run={run} />
+          <Receipt result={result} />
         </div>
         <footer className="actions">
           <button type="button" className="button" onClick={() => game.act({ type: 'continue' })}>
             {over ? 'Finish the day' : 'Next appointment'}
+            <small>{over ? NO_MORE[over] : next && `${run.index + 2} of ${JOURNEYS}: ${appointment(next).title}`}</small>
           </button>
         </footer>
       </Sheet>
