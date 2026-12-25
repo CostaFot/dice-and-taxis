@@ -93,6 +93,28 @@
   margin: 0 0 5px;
 }
 
+/* What each of them's given so far. */
+.four-won {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.four-won li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.four-won b {
+  display: block;
+  font: italic 800 20px/1 var(--display);
+}
+
 /* One line on “New today”: a picture, and what it's about. */
 .unlock-note > .unlock-front {
   display: grid;

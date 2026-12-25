@@ -1306,7 +1306,7 @@ async function home(page: Page): Promise<void> {
     'home, the first day': newSave(),
     'home, after one': { ...newSave(), days: 1, met: everybody.slice(0, 5), you: SOMEBODY },
     'home, on the day the companies turn up': { ...newSave(), days: LOYALTY.quiet, met: everybody.slice(0, 12), you: SOMEBODY },
-    'home, with something big tomorrow': { ...newSave(), days: LOYALTY.quiet + 1, met: everybody.slice(0, 12), loyalty: { crown: 38, velocity: 72, guild: 14 }, you: SOMEBODY },
+    'home, with something big tomorrow': { ...newSave(), days: LOYALTY.quiet + 1, met: everybody.slice(0, 12), loyalty: { crown: 38, velocity: 72, guild: 14 }, won: { crown: -12, velocity: 104, guild: -10 }, you: SOMEBODY },
     'home, with something big today': { ...at(OPENS_AT.powers), perks, days: LOYALTY.quiet + 2, met: everybody.slice(0, 12), favourite: 'guild', you: SOMEBODY },
     'home, after a tie': { ...newSave(), days: LOYALTY.quiet + 4, met: everybody.slice(0, 12), wanted: [...COMPANY_IDS], you: SOMEBODY },
     'home, after a lot of them': { ...newSave(), days: 99, loyalty: { crown: 100, velocity: 100, guild: 100 }, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
@@ -1518,7 +1518,7 @@ async function unlocks(page: Page): Promise<void> {
     const points = from && to ? Math.max(at(from).points, at(to).points - scoreRun(day).total) : 0;
     // The companies say hello at the end of this one, or they did ages ago. One of them's got something for them already.
     // Or it's the last of the four days, and this is what they make of it.
-    const save = { ...VETERAN, allOpen: !to, points, perks, companiesAfter: hello ? 4 : verdict ? 0 : 3, loyalty: verdict ?? { crown: 38, velocity: 72, guild: 14 } };
+    const save = { ...VETERAN, allOpen: !to, points, perks, companiesAfter: hello ? 4 : verdict ? 0 : 3, loyalty: verdict ?? { crown: 38, velocity: 72, guild: 14 }, won: verdict ?? newSave().won };
     const results = verdict ? day.results.map((result) => ({ ...result, review: null })) : day.results;
     await open(page, { ...day, results, met: people.slice(0, met), phase: 'results', ending: null }, 3, save);
     await press(page, '.actions .button');

@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { FEEL } from '../src/feel.ts';
 import { citiesFor, loadoutFor, newSave, type Save, scoreRun } from '../src/game/progress.ts';
-import { introduced } from '../src/game/companies.ts';
+import { introduced, NOBODY } from '../src/game/companies.ts';
 import { advance } from '../src/game/engine.ts';
 import { startRun } from '../src/game/run.ts';
+import { trackDay, wonAfter } from '../src/game/track.ts';
 import type { Ride, Run } from '../src/game/types.ts';
 import { anybody } from '../src/game/you.ts';
 import { riding, until } from './helpers.ts';
@@ -357,5 +358,26 @@ describe('somebody who was here before the taxi companies were', () => {
       put(0, { ...kept.save, days: days + 1 });
       expect((await visit()).now().save.companiesAfter, `${days}`).toBe(after);
     }
+  });
+});
+
+describe('somebody in the middle of the four days, from when nobody counted what each of them gave', () => {
+  it('gets it worked out from their rides, and keeps everything else', async () => {
+    const trip = (day: number) => ({ day, to: 'the dentist', spare: 3 });
+    const rode = (day: number, stars: number) => ({ trips: 2, first: trip(1), last: trip(day), review: { stars, text: '' }, news: null });
+    // Days 12 to 15 are the four, and they've had two of them.
+    const history = { teddy: rode(12, 5), singh: rode(13, 4), gloria: rode(11, 5) };
+    const { won: _, ...old } = { ...had(13), companiesAfter: 3, loyalty: { crown: 40, velocity: 90, guild: 60 }, favourite: 'velocity' as const, history };
+    put(0, old as unknown as Save);
+    const { save } = (await visit()).now();
+    expect(trackDay(save)).toBe(3);
+    expect(save).toEqual({ ...old, won: wonAfter(NOBODY, [{ review: { driver: 'teddy', stars: 5, text: '' } }, { review: { driver: 'singh', stars: 4, text: '' } }]) });
+    expect(save.won.guild).toBeGreaterThan(0);
+  });
+
+  it('isn’t worked out again once it’s been counted', async () => {
+    const won = { crown: 3, velocity: 0, guild: -2 };
+    put(0, { ...had(13), won });
+    expect((await visit()).now().save.won).toEqual(won);
   });
 });
