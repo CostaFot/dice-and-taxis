@@ -645,7 +645,10 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   a journey that nobody drove has the hold music all along.
 - **A theme gets to the point.** He found Gearshift's good part came too late to ever be heard, and Viola's too full of
   empty bars. So Gearshift starts with everything going and the tune on top, instead of being put together one part at a
-  time, and Viola still stops dead, but only for half a second.
+  time, and Viola still stops dead, but only for half a second. Big Teddy, Tiny Morwenna and Alex were three more that
+  took too long to start, and he asked for them as well. Each has the whole tune in the first ten seconds now, and what
+  makes it theirs goes on round it: everybody hurrying past Big Teddy, something small checking the floor behind Tiny,
+  and the band finishing Alex's tune whenever Alex forgets to. Una Ware and Ruts are the quiet ones that are left.
 - **The themes are worked out on the phone too.** Each one's two or three kilobytes of notes, and the instruments are
   made while you wait for the car. If one isn't ready, or there's no signal, the radio carries on.
 - **You hear it when you see it.** The verdict on the dice is there as they land, not when the words
