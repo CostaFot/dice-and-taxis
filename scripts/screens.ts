@@ -1738,6 +1738,8 @@ try {
   await page.go(HOME);
   for (const [name, part] of Object.entries({ nerves, goingOn, places, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, tunes, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
+  // Whatever was checked last might have left half a day behind, and not one that anybody could finish.
+  if (wanted('play')) await page.ask(`localStorage.clear()`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
     await page.go(HOME);
