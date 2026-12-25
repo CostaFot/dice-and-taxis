@@ -7,6 +7,7 @@ import { EFFECTS } from './effects.ts';
 import { snore } from './fantasy.ts';
 import { crunch, hiss, judder, type Kit, level, mouth, type Points, type Sound, struck, through, tone } from './kit.ts';
 import { bell, clang, crowd, ding, hoot, raspberry, shutter, slurp } from './props.ts';
+import { breaksIntoSong } from './singing.ts';
 import { speak, type Voice } from './speech.ts';
 
 /** What each driver sounds like: how they talk, and what they've got instead of a horn. */
@@ -117,8 +118,9 @@ export const VOICES: Record<Exclude<DriverId, 'driverGuy'>, Voice> = {
 };
 
 /** Reads out a line the way this driver would. Quotes take turns when there are two of them. */
-export function says(k: Kit, t: number, id: DriverId, line: string): number {
+export function says(k: Kit, t: number, id: DriverId, line: string, singing = true): number {
   if (id === 'driverGuy') return armour(k, t, line);
+  if (singing) return breaksIntoSong(k, t, id, line, (at, said) => says(k, at, id, said, false));
   const turns = id === 'dunmores' ? (line.match(/“[^”]*”/g) ?? [line]) : [line];
   let at = 0;
   turns.slice(0, 4).forEach((turn, i) => {

@@ -37,7 +37,6 @@ import type {
   CityId,
   ConditionId,
   DistrictId,
-  Driver,
   Ending,
   Highlight,
   Journey,
@@ -465,12 +464,6 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
   });
   run.encounter = null;
   run.phase = 'results';
-}
-
-/** Whoever got you there in the end, if anybody did. */
-export function droppedBy({ arrivedAt, drivers }: JourneyResult): Driver | null {
-  const last = drivers.at(-1);
-  return arrivedAt !== null && last ? driver(last) : null;
 }
 
 /** The end of the day. Whoever's owed gets what there is. */

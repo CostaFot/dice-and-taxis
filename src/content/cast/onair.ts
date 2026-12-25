@@ -242,7 +242,7 @@ export const ONAIR: readonly Driver[] = [
     car: '#303C71',
     dice: '#B7E532',
     quote: 'That horn’s a B flat. It could be a B, if somebody believed in it.',
-    accept: ['Yes! Come in on four. One, two, three…', 'Lovely. Could you shut the door again, please? It was a little bit flat.'],
+    accept: ['Yes! Come in on four. One, two, three…', 'Lovely. Could you shut the door again, please? It was a little bit flat.', 'Yes! Could you hold this note for me? La laaa. I’m coming to get it.'],
     reject: ['That’s nearly a price. It’s one note too low.', 'No, thank you! I said that very nicely. I might say it again.'],
     leave: 'Lyra has gone, exactly on the beat.',
     idle: [
@@ -250,6 +250,7 @@ export const ONAIR: readonly Driver[] = [
       'Please don’t open the glovebox. That’s where I’m coming from.',
       'You breathe in F. Most people are nowhere near a note.',
       'I’ve asked the indicator to slow down a bit. It was rushing.',
+      'There’s a doorbell near here that goes la laaa. I visit it on Sundays.',
     ],
     says: {
       default: [
@@ -295,7 +296,7 @@ export const ONAIR: readonly Driver[] = [
     car: '#FFCF5C',
     dice: '#9B63E6',
     quote: 'I’m never singing again. That was the old me. This is a new song.',
-    accept: ['Yes! No. Yes. Ignore the middle one. It was for effect.', 'Get in. You’re playing the duke. Nobody trusts the duke.'],
+    accept: ['Yes! No. Yes. Ignore the middle one. It was for effect.', 'Get in. You’re playing the duke. Nobody trusts the duke.', 'Yes! La la LAAA! No, that was too happy. I’ll say yes again, but sadly.'],
     reject: ['No! And there’s a second verse, and that’s no as well.', 'I’m insulted. It’s wonderful. I’ll use it in the second half.'],
     leave: 'Viola has walked out. She left the door open, so that people could watch.',
     idle: [
@@ -303,6 +304,7 @@ export const ONAIR: readonly Driver[] = [
       'You’re my sister in this bit. We haven’t spoken for years. Keep it up.',
       'I’ve changed my mind about the next left. I haven’t told the car.',
       'My hair’s a curtain. If it closes, that’s the end, and you can clap.',
+      'La la LAAA! That’s how it ends. I do the end first, in case I walk out.',
     ],
     says: {
       default: [

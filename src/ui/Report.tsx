@@ -9,6 +9,7 @@ import { Burst } from '../fx/Burst.tsx';
 import { slipIn } from '../game/familiar.ts';
 import { partedFrom } from '../game/powers.ts';
 import { cityOf } from '../game/progress.ts';
+import { partingFrom } from '../game/singing.ts';
 import { REVIEW } from '../game/tuning.ts';
 import type { DriverId, FormId, JourneyResult, Run } from '../game/types.ts';
 import { CompanyLine } from './Companies.tsx';
@@ -76,7 +77,8 @@ export function TurnLine({ form, still = false }: { form: FormId; still?: boolea
 export function DriverReport({ run, result, once }: { run: Run; result: JourneyResult; once: string }) {
   const { review } = result;
   if (!review) return null;
-  const { id, short, car, farewell } = driver(review.driver);
+  const { id, short, car } = driver(review.driver);
+  const parting = partingFrom(run);
   const { stars, text, why = [] } = review;
   const { forms = [], turned } = partedFrom(result, id) ?? {};
   return (
@@ -104,10 +106,10 @@ export function DriverReport({ run, result, once }: { run: Run; result: JourneyR
           <TurnLine form={turned} still={forms.includes(turned)} />
         </div>
       )}
-      {farewell && (
+      {parting && (
         <div className="report-said">
           <p className="over">{short}, as you got out</p>
-          <Speech by={id} says={farewell} className="speech-plain" />
+          <Speech by={id} says={parting.says} className="speech-plain" />
         </div>
       )}
       <Found run={run} result={result} once={once} />

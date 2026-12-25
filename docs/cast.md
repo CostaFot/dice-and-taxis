@@ -1389,9 +1389,10 @@ in, and she's never met one that she didn't like.
 - **Not settled:** what she walked out of first.
 
 Lyra and Viola sing, and there are never any words. After two good stops on a ride, whichever of them's driving does
-a few seconds of it, and now and then the other one joins in over the radio. It's only for fun, and it never changes
-anything. How it goes is in
-`src/sound/singing.ts`.
+a few seconds of it, and now and then the other one joins in over the radio. If she gives you 4 stars or more, you get
+the whole song as you get out. Each of them also has a few lines with a “la” in them, and that part's sung and not
+mumbled, so only write “la” for a singer, and three of them at most. It's only for fun, and it never changes anything.
+How it goes is in `src/sound/singing.ts`.
 
 ## From space, or somewhere like it
 
