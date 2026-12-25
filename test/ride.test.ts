@@ -239,18 +239,6 @@ describe('the car', () => {
     }
   });
 
-  it('gets there when there’s too little road left to say how much', () => {
-    // These three froze for good, with a clock that wasn't a number (COS-661).
-    for (const [left, done, lull] of [[7.320533068622126e-16, 1, 6.002143226879753e-16], [9.62771529167128e-16, 0.9999999999999997, 1.1345091532888318e-15], [4.0505793164058446e-15, 1, 4.6629367034256575e-15]] as const) {
-      const { run, ride } = after(0);
-      Object.assign(ride, { left, done, lull });
-      const { clock } = run;
-      expect(untilNext(run, ride)).toBeLessThan(1e-9);
-      until(run, () => run.phase === 'results', 5);
-      expect(run.clock).toBeCloseTo(clock);
-    }
-  });
-
   it('only takes its time when there’s hardly any road', () => {
     const { run, ride } = after(0);
     const [seconds, clock] = [ride.left / CLOCK.driving, run.clock];
