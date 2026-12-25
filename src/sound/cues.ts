@@ -3,12 +3,13 @@ import { driver } from '../content/drivers.ts';
 import { INSPECTOR } from '../content/inspector.ts';
 import { MOVES } from '../content/powers.ts';
 import { offerBy, priceOf } from '../game/booking.ts';
+import { FEEL } from '../feel.ts';
 import { behindBy, CLOSE, FAR, isChased } from '../game/chase.ts';
 import { slipIn } from '../game/familiar.ts';
 import { formsOf, isTurn, stateOf } from '../game/powers.ts';
 import { type Level, levelFor } from '../game/progress.ts';
 import { tale } from '../game/ride.ts';
-import { cityFor } from '../game/run.ts';
+import { cityFor, isLastMiss } from '../game/run.ts';
 import { partingFrom } from '../game/singing.ts';
 import { clockLeft, LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
@@ -48,6 +49,8 @@ export type Cue = {
   | { by: DriverId; sings: SongId; whole?: boolean }
   /** For phones that can. iPhones can't. */
   | { buzz: number | number[] }
+  /** Nothing at all for so many seconds, from now. Not even the music. Whatever else there is has to wait for it to finish by itself. */
+  | { silence: number }
 );
 
 /** Little things that are always on top of whatever else is going on. */
@@ -277,9 +280,13 @@ function partingCues(run: Run, music: boolean): Cue[] {
   return slip || !parting ? told : [{ then: 0.2, who: parting.id, says: parting.says }];
 }
 
-function resultCues(was: Run, run: Run, music: boolean): Cue[] {
+function resultCues(was: Run, run: Run, music: boolean, finish = false): Cue[] {
   const result = run.results.at(-1);
   if (!result) return [];
+  if (finish && isLastMiss(run)) {
+    const { silence } = FEEL.finish;
+    return [{ silence }, ...resultCues(was, run, music).map((cue) => (cue.at === undefined ? cue : { ...cue, at: cue.at + silence }))];
+  }
   const cues: Cue[] = [{ at: STAMP, play: 'stamp' }, { at: STAMP, buzz: 40 }];
   for (let n = 0; n < result.stars; n++) cues.push({ at: STARS.first + STARS.gap * n, play: 'star', n });
   cues.push(...moneyCues(was, run, PAID));
@@ -399,7 +406,7 @@ export function cuesFor(before: State, after: State): Cue[] {
     case 'encounter':
       return run.encounter ? encounterCues(was, run, run.encounter, after.feel.losses) : [];
     case 'results':
-      return resultCues(was, run, after.sound.music);
+      return resultCues(was, run, after.sound.music, after.feel.finish);
     default:
       return [];
   }

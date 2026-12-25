@@ -505,6 +505,12 @@ export function endingOf(run: Run): Ending | null {
   return run.money < CHEAPEST_RIDE ? 'broke' : null;
 }
 
+/** Whether it's a miss that finished the day off. The last appointment does that anyway. */
+export function isLastMiss(run: Run): boolean {
+  const ending = endingOf(run);
+  return run.results.at(-1)?.onTime === false && ending !== null && ending !== 'complete';
+}
+
 /** What comes after the results screen: the next appointment, or the end of the day. */
 export function moveOn(run: Run): void {
   const ending = endingOf(run);

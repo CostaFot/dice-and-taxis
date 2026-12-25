@@ -2388,12 +2388,12 @@ q > .mention:first-child {
   font-size: 24px;
   line-height: 1;
   transform: rotate(-4deg);
-  animation: stamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: stamp 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) var(--wait, 0s) backwards;
 }
 
 @keyframes stamp {
   from {
-    transform: rotate(8deg) scale(1.9);
+    transform: rotate(8deg) scale(calc(1.9 * var(--big, 1)));
     opacity: 0;
   }
 }

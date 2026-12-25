@@ -1,13 +1,14 @@
-import { Fragment, useEffect, useMemo } from 'react';
+import { type CSSProperties, Fragment, useEffect, useMemo } from 'react';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
 import { PERKS } from '../content/perks.ts';
 import { canWait, couldWait } from '../game/booking.ts';
-import { Burst } from '../fx/Burst.tsx';
+import { FEEL } from '../feel.ts';
+import { Burst, Jolt } from '../fx/Burst.tsx';
 import { partedFrom } from '../game/powers.ts';
-import { endingOf, nextUp } from '../game/run.ts';
+import { endingOf, isLastMiss, nextUp } from '../game/run.ts';
 import { cityOf } from '../game/progress.ts';
 import { JOURNEYS, MARKET } from '../game/tuning.ts';
 import type { Ending, Highlight, JourneyResult, LedgerKind, Run } from '../game/types.ts';
@@ -17,7 +18,7 @@ import { MapStage } from './MapStage.tsx';
 import { Change, DaySoFar, Purse, Result, Sheet, SoundButton, Stars, YourPhoto } from './parts.tsx';
 import { DriverReport, TurnLine } from './Report.tsx';
 import { sendFor } from './rivals.ts';
-import { game } from './store.ts';
+import { game, useStore } from './store.ts';
 
 function verdict(result: JourneyResult): string {
   if (result.onTime) {
@@ -140,6 +141,7 @@ function Turned({ after, result }: { after: number; result: JourneyResult }) {
 export function Results({ run }: { run: Run }) {
   const result = run.results[run.results.length - 1];
   const over = endingOf(run);
+  const { feel } = useStore();
   const next = useMemo(() => nextUp(run), [run]);
   const city = cityOf(run);
   // The papers are next, so they'd better be here. If they aren't, the end of the day asks again.
@@ -151,6 +153,10 @@ export function Results({ run }: { run: Run }) {
   const strikes = run.loadout.lives - run.misses;
   const once = `${run.seed} ${run.index}`;
   const made = madeOn(result);
+  // The miss that ends the day gets a moment of nothing first, and then everything's that much later.
+  const last = feel.finish === true && isLastMiss(run);
+  const { silence, stamp, shake } = FEEL.finish;
+  const wait = last ? silence : 0;
   return (
     <>
       <MapStage run={run}>
@@ -158,22 +164,23 @@ export function Results({ run }: { run: Run }) {
           <DaySoFar run={run} />
           {made !== 0 && <span className={made > 0 ? 'made' : 'made made-less'}>{made > 0 ? `+${money(made)}` : money(made)}</span>}
           <strong>
-            <Purse run={run} wait={1.2} />
+            <Purse run={run} wait={wait + 1.2} />
           </strong>
           <SoundButton />
         </header>
       </MapStage>
       <Sheet name="results" className="sheet-tall">
         <div className="scroll">
+          {last && <Jolt weight={shake} wait={wait + 0.1} once={`${once} last`} />}
           <div className="results-title">
             <YourPhoto run={run} />
-            <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'}>
+            <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'} style={last ? ({ '--wait': `${wait}s`, '--big': stamp } as CSSProperties) : undefined}>
               {result.onTime ? 'On time' : 'Missed it'}
-              <Burst of={result.onTime ? 'onTime' : 'missed'} wait={0.2} once={`${once} stamp`} />
+              <Burst of={result.onTime ? 'onTime' : 'missed'} wait={wait + 0.2} once={`${once} stamp`} />
             </div>
             <h1>{went.title}</h1>
             <p className="results-stars">
-              <Stars n={result.stars} size={26} land={0.5} once={`${once} star`} />
+              <Stars n={result.stars} size={26} land={wait + 0.5} once={`${once} star`} />
               <span>{verdict(result)}</span>
             </p>
           </div>

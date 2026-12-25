@@ -1,7 +1,7 @@
 /**
  * Every number that decides how the game feels. How hard it is stays in `game/tuning.ts`, and the rules don't know about
- * any of this, except that they get told how long somebody who's been picked will `stays` for. Seconds are real ones, unless it says they're seconds of road, which is how long that much of
- * it would take at full speed.
+ * any of this, except that they get told how long somebody who's been picked `stays` for. Seconds are real ones, unless it
+ * says they're seconds of road, which is how long that much of it would take at full speed.
  *
  * Each of these has a switch on the card at `/?feel`, and they're all off until somebody's turned them on there (COS-663).
  */
@@ -51,6 +51,19 @@ export const FEEL = {
     /** How long a button that can't be used shakes its head for. */
     shakes: 0.3,
   },
+  /** Slow motion when it's close, and a moment of nothing before the miss that ends the day. */
+  finish: {
+    /** It's close when you'll be there within this many minutes of when you should, early or late. */
+    close: 1.5,
+    /** How much road that's for, up to the door, and how fast it goes as a share of full speed. */
+    road: 0.8,
+    speed: 0.35,
+    /** How long nothing happens for, or makes a sound, before the stamp comes down on the last miss. */
+    silence: 0.35,
+    /** How much bigger that stamp starts, and how hard it shakes everything as a share of what a Disaster does. */
+    stamp: 1.6,
+    shake: 1.5,
+  },
 } as const;
 
 export type FeelId = keyof typeof FEEL;
@@ -79,5 +92,10 @@ export const SWITCHES: Record<FeelId, { name: string; says: string; look: string
     name: 'Every tap counts',
     says: 'Tap somebody else while a driver’s thinking, and they’re next if it’s a no. A driver you’ve picked stays a second longer. Buttons that can’t be used shake.',
     look: 'Make a low offer, then tap another driver straight away. Then pick somebody whose ring is nearly empty.',
+  },
+  finish: {
+    name: 'Close finishes',
+    says: 'The last bit of road goes in slow motion if you’ll only just make it, or only just won’t. The miss that ends your day gets a moment of silence first.',
+    look: 'Arrive with a minute to spare. Then miss everything on purpose. Is it exciting, or are you waiting for it to finish?',
   },
 };

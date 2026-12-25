@@ -483,6 +483,11 @@ December 2026).
   no difference to speak of: 41% of a new player's days finished and not 40%.
 - **Buttons that can't be used shake for 0.3 seconds.** The third of a second when a new screen ignores you is still
   there, but nothing sinks or clicks during it, so it doesn't look as if you'd pressed something.
+- **A close finish is in slow motion** (`finish`). If you'll be within a minute and a half of the time, early or late, and
+  there's nothing left to happen, the last 0.8 seconds of road go at 35% of the speed. It takes a second and a half
+  longer, and it's the same minute when you get there. It's about one ride in ten, or one every other day.
+- **The miss that ends the day** gets 0.35 seconds with no stamp, no music and no trombone. Then the stamp comes down from
+  1.6 times as big, and shakes the page 1.5 times as hard as a Disaster shakes the view. No other miss does.
 
 ## What opens, and when
 

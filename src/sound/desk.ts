@@ -198,7 +198,7 @@ const soon = ({ currentTime, baseLatency }: AudioContext): number => currentTime
 
 /* Effects */
 
-const ofCue = (cue: Exclude<Cue, { buzz: unknown }>): { id: string; sound: Sound } => {
+const ofCue = (cue: Exclude<Cue, { buzz: unknown } | { silence: unknown }>): { id: string; sound: Sound } => {
   if ('play' in cue) return { id: `app/${cue.play}`, sound: (k, t) => (EFFECTS[cue.play] as Sound)(k, t, cue.n) };
   if ('boot' in cue) return { id: `boot/${cue.boot}`, sound: (k, t) => (BOOT[cue.boot] as Sound)(k, t, cue.n) };
   if ('opens' in cue) return { id: 'boot/opening', sound: (k, t) => opening(k, t, cue.opens) };
@@ -301,8 +301,14 @@ function perform(on: Desk, cues: readonly Cue[]): void {
   const start = soon(ctx);
   let end = start;
   let last = start;
+  let speaks = start;
   for (const cue of cues) {
     if ('buzz' in cue) continue;
+    if ('silence' in cue) {
+      speaks = start + cue.silence;
+      for (const { gain } of [on.duck, on.under]) gain.setTargetAtTime(0, start, 0.02);
+      continue;
+    }
     let t = Math.max(start, cue.then === undefined ? start + (cue.at ?? 0) : end + cue.then);
     const { id, sound } = ofCue(cue);
     const loud = LEVELS[id] ?? 0.4;
@@ -322,7 +328,7 @@ function perform(on: Desk, cues: readonly Cue[]): void {
   }
   if (!floor) return;
   turn = { outs: [out, hall], ends: last };
-  makeWay(on, start, last);
+  makeWay(on, speaks, last);
 }
 
 /** Somebody who's asked for less going on. */
