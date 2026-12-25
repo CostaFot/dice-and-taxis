@@ -25,7 +25,7 @@ export const SCIFI_TRAITS: readonly Trait[] = [
     blurb: 'Three conversations in four never start.',
     avoids: { chance: 0.75, tags: ['conversation'], text: 'Somebody was about to start a conversation. {driver} looked at them.' },
   },
-  { id: 'hugeGloves', name: 'Huge gloves', blurb: 'Adds 4 to crime and 3 to traffic. Takes 3 off errands. He can’t pick anything up.', mods: { crime: 4, traffic: 3, errand: -3 } },
+  { id: 'hugeGloves', name: 'Huge gloves', short: 'Gloves', blurb: 'Adds 4 to crime and 3 to traffic. Takes 3 off errands. He can’t pick anything up.', mods: { crime: 4, traffic: 3, errand: -3 } },
   {
     id: 'theLook',
     name: 'The look',

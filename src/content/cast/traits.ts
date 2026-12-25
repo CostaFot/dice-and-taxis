@@ -252,6 +252,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'comboStreak',
     name: 'Combo streak',
+    short: 'Combo',
     blurb: 'Every good roll in a row adds more to the next one. A bad one ends it.',
   },
   { id: 'rageQuit', name: 'Rage quit', blurb: 'Takes 2 off the roll after a bad one.', when: { afterBad: -2 } },
@@ -322,7 +323,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     unbothered: true,
     mods: { medical: 3, crime: 2, conflict: 2 },
   },
-  { id: 'funeralDiscount', name: 'Funeral discount', blurb: 'A third off after dark. He says it’s quieter.', nightPrice: 0.67 },
+  { id: 'funeralDiscount', name: 'Funeral discount', short: 'Funerals', blurb: 'A third off after dark. He says it’s quieter.', nightPrice: 0.67 },
   {
     id: 'grimHumour',
     name: 'Grim humour',
@@ -374,6 +375,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'temporalShift',
     name: 'Temporal shift',
+    short: 'Temporal',
     blurb: 'Drives anything from 50% faster to 20% slower. You may have arrived already.',
     wander: [0.5, 1.2],
   },
@@ -525,7 +527,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   { id: 'overcharge', name: 'Overcharge', blurb: 'Extremely Vanilla at 9 Power, for ƒ20.' },
 
   /* Clementine */
-  { id: 'wishGranted', name: 'Wish granted', blurb: 'Once a ride, turns a bad result into the best.' },
+  { id: 'wishGranted', name: 'Wish granted', short: 'Wishes', blurb: 'Once a ride, turns a bad result into the best.' },
   {
     id: 'contractualObligation',
     name: 'Contractual obligation',
@@ -535,7 +537,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   { id: 'dreadAccumulation', name: 'Dread accumulation', blurb: 'The more you owe, the worse it gets.' },
 
   /* Hexa */
-  { id: 'temptingOffer', name: 'Tempting offer', blurb: 'Sells better dice, safer dice or another go.' },
+  { id: 'temptingOffer', name: 'Tempting offer', short: 'Offer', blurb: 'Sells better dice, safer dice or another go.' },
   { id: 'tinyPrint', name: 'Tiny print', blurb: 'It’s all in there. Some of it’s due on arrival.', rules: 'The button says how much before you press it.' },
   {
     id: 'cuteDistraction',
@@ -557,7 +559,7 @@ export const CAST_TRAITS: readonly Trait[] = [
 
   /* Lady Overdrive */
   { id: 'combatProtocols', name: 'Combat protocols', short: 'Protocols', blurb: 'Pick one before you set off: faster, safer, or knowing how the dice will land.' },
-  { id: 'powerBudget', name: 'Power budget', blurb: '3 Energy. The first takes 1, the others 2.' },
+  { id: 'powerBudget', name: 'Power budget', short: 'Budget', blurb: '3 Energy. The first takes 1, the others 2.' },
   {
     id: 'commandPresence',
     name: 'Command presence',

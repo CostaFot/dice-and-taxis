@@ -108,7 +108,8 @@ function look(): string[] {
     if (new Set([...list.querySelectorAll('.highlight > p')].map((words) => Math.round(words.getBoundingClientRect().left))).size > 1) say('titles that don’t line up', list);
     for (const label of labels) if (label.scrollWidth > label.clientWidth + 1) say('cut short', label);
   }
-  for (const change of document.querySelectorAll('.change')) if (/±|[+−]ƒ0(?!\d)/.test(change.textContent)) say('comes to nothing', change);
+  // What a ride would leave you with is the exception, because no better and no worse is an answer.
+  for (const change of document.querySelectorAll('.change:not(.wallet *)')) if (/±|[+−]ƒ0(?!\d)/.test(change.textContent)) say('comes to nothing', change);
   // The 8 belongs to the line, so nothing else is allowed near it.
   const goal = document.querySelector('.track-goal')?.getBoundingClientRect();
   for (const sum of goal ? document.querySelectorAll('.sums > li') : []) if (goal && sum.getBoundingClientRect().top < goal.bottom - 1) say('runs into the 8', sum);
@@ -246,9 +247,27 @@ async function cast(page: Page): Promise<void> {
       }
     }
   }
-  // Once you're in, their name's next to what they're charging, and at the end of a bad day that's three figures.
   const [narrowest] = PHONES;
   await page.size(...narrowest);
+  // Anything that's going on puts a number on somebody's badge, and most drivers can turn up in any city.
+  for (const { id, city, traitMods } of CONDITION_LIST) {
+    if (!traitMods) continue;
+    const run = startRun({ seed: 1, city, loadout: loadoutFor(newSave()), known: [] });
+    perform(run, { type: 'start' });
+    run.market.held = false;
+    for (let i = 0; i < 400 && !run.market.slots.some(Boolean); i++) advance(run, 0.1);
+    const offer = run.market.slots.find(Boolean);
+    if (!offer) throw new Error('Nobody about');
+    run.market.wave = 99;
+    for (const way of run.journey.ways) way.meets = [id];
+    const people = DRIVERS.filter((d) => (d.city ?? city) === city && [...d.traits, d.hidden].some((trait) => traitMods[trait]));
+    run.market.slots = people.map((d, i) => ({ ...offer, key: 1000 + i, driver: d.id, left: 600, stay: 600 }));
+    await open(page, run);
+    await sleep(400);
+    const short = await page.ask<string[]>(`[...document.querySelectorAll('.rows .trait')].filter((badge) => badge.getClientRects().length > 0 && badge.scrollWidth > badge.clientWidth + 1).map((badge) => badge.closest('.row').querySelector('.row-name').textContent + ', ' + badge.textContent)`);
+    for (const each of short) report(`cut short: ${each}`, id);
+  }
+  // Once you're in, their name's next to what they're charging, and at the end of a bad day that's three figures.
   for (const d of DRIVERS) {
     const run = riding(d.id, d.city ? { city: d.city } : {});
     (run.ride as Ride).fare = 125;
