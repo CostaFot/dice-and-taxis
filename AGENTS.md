@@ -30,8 +30,8 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and up to three minutes |
 | `npm run themes` | Reads every driver's theme and says what's wrong with it on paper. Then it plays them all, turns each one up or down until they're as loud as each other (`src/sound/themes/volumes.ts`), and writes [docs/themes.md](docs/themes.md). `npm run themes -- doris kev` does only those, `--paper` doesn't play anything, and `--save=folder` keeps the recordings with a picture of each. Run it after touching one. Needs Chromium and up to ten minutes |
 | `npm run instruments` | The same for what the themes are played on (`src/sound/themes/trims.ts`). Then run `npm run themes` |
-| `npm run listen` | Makes a page with every theme in every city, to listen to and mark. It's `/listen.html` while you're developing |
-| `npm run build` | Typecheck, then build to `dist/` |
+| `npm run listen` | Makes a page with every theme in every city, to listen to and mark. It's `/listen.html` while you're developing, and `/listen/` on the site |
+| `npm run build` | Typecheck, then build to `dist/`, with the listening page in `dist/listen/` |
 | `npm run ship` | Brings in main, builds, tests, tags the version and puts it live. See Shipping |
 
 For looking at rare things while developing:
@@ -72,6 +72,8 @@ pull request (Costa, 23 December 2026), and by `npm run ship` and never by `git 
   and a phone that asked for the code in the middle of a push would keep that page in place of it for a
   year. The script in `index.html` is for the few seconds when half of the site's new: it gets what's missing
   again and starts over, five times at most.
+- The listening page is at `/listen/`, so that Costa's brother can hear the drivers' music (issue 39). Nothing in the
+  game links to it, and it's built separately, so the game's own files don't change because of it.
 - Progress lives in the browser and belongs to the address, so a new address starts everybody from
   scratch. Costa wants people to be able to sign in one day and have it kept for them, so `slots.ts` is the
   only file that knows where it goes.

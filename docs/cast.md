@@ -1419,7 +1419,9 @@ as if somebody's going to carve it in stone.
 - **Secret:** he plays the guitar after work, very quietly.
 - **Music:** something enormous announces itself in brass, and a man with a twangy guitar answers as if he'd only asked
   the time. By the end they've joined up. There are deep voices behind it, with no words.
-- **Not settled:** which war it was, and who won.
+- **Not settled:** which war it was, and who won. And his face: the helmet's shut, and nobody's seen it.
+
+You can tell him from DriverGuy by the two red eyes and the organ pipes. DriverGuy's got one dark window and no eyes.
 
 It's the only voice in the game that's in capitals, and `shouts` is what puts other people's names in capitals when he
 says them. Nobody else gets it.
@@ -1480,13 +1482,14 @@ out. The joke's that she's excellent and there's one of you, and never that she 
 anybody expected.
 
 - **In the data:** `una` · Good listener · Scenic route · hiding The sunglasses.
-- **Sounds:** one plain thought at a time, with nothing shortened. She says “I do not”, and never “I don't”. It's
-  quiet, a bit sad and very dry, and she doesn't explain it.
+- **Sounds:** one plain thought, and then something small and exact that spoils it. She says both just as calmly.
+  Nothing's shortened, so it's “I do not”, and never “I don't”. It's quiet, a bit sad and very dry, and she doesn't
+  explain it.
 - **Notices:** people who are waiting.
 - **Gets wrong:** nothing, really. She's asking a better question than the one that you asked.
 - **Takes seriously:** listening, windows, and the last stop on a bus.
 - **Laughs at:** herself, so drily that you could miss it. Never at anybody who's lonely.
-- **Pleased:** “We made it. That is something.”
+- **Pleased:** “We made it. That is something. I am not sure what.”
 - **When it goes wrong:** “That was unnecessarily complicated.”
 - **Caught out:** “Somebody has noticed us. It is a strange feeling.”
 - **Means it:** “I hope someone is waiting for you.”
