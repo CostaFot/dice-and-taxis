@@ -1087,6 +1087,22 @@ The rules are `track.ts` and the numbers are `TRACK`.
 - **A favourite has a heart.** Stars are what drivers give you. “Favoured” is his name for the top step and it isn't the
   same thing, so the card says “Favourite” in its place, and the points stay where they were.
 
+How it came out, from 100 simulated players over 32 days each. They get days finished out of a hundred:
+
+| Days | 1–4 | 5–12 | 13–24 | 25–32 |
+| --- | --- | --- | --- | --- |
+| The companies, and no four days | 44 | 68 | 85 | 92 |
+| With the big event | 44 | 71 | 86 | 92 |
+| With the favourite | 44 | 71 | 88 | 93 |
+| With both | 44 | 72 | 87 | 93 |
+
+- **It's worth 2 to 4 finished days in a hundred,** until about day 24. A couple of days either way don't mean anything
+  with this many players.
+- **The day with the big event is no harder than the others.** They finish it as often, with about as much money.
+- **It's a tie about three times in five,** and nearly always between all three, because everybody likes you in the end.
+  So choosing is what usually happens, and not the exception.
+- **Nobody ever got the ƒ20.** By the seventh day somebody always knows you. It's there for a run of very bad days.
+
 ## The inspector
 
 From Costa's brother, 24 December 2026, in [issue 6](https://github.com/CostaFot/dice-and-taxis/issues/6). Inspector
