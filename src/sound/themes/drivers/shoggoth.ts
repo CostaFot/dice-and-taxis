@@ -22,7 +22,7 @@ export const theme: Theme = {
   idea: 'A big soft step, and another one, and then a squeeze. Then all of it again, because you smiled. It does anything that anybody else does, exactly, and it’s very proud of it.',
   cities: {
     eldritch: {
-      how: 'Two big soft steps and a squeeze, on the largest instruments there were. In the middle somebody’s whistling while they look for their keys. He does it all back for them, including dropping the keys.',
+      how: 'A tuba and a drum take two big, soft steps. Somebody drops their keys, and they copy that as well.',
       band: () => ({
         step: 0.27,
         bar: 8,

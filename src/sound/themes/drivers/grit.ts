@@ -24,7 +24,7 @@ export const theme: Theme = {
   idea: 'One low note that never lets go, whatever comes and goes on top of it. He was told to hold it.',
   cities: {
     normal: {
-      how: 'A cello and a bassoon on the same note, taking turns to breathe so that it never stops. A harmonica has a few words. Something small walks across the top, and everything’s very careful until it’s gone.',
+      how: 'A cello and a bassoon take turns to breathe, so that one low note never stops. A mouth organ has a few words.',
       band: () => {
         const tread = 'X . . x . .';
         return {
@@ -68,7 +68,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A generator that’s been on since before the lights were. Everything else in the city flickers. It’s load-bearing by now, and nobody’s allowed to ask how it is.',
+      how: 'A generator that was here before the lights were. Everything else flickers. It’s better not to ask it how it is.',
       band: () => {
         const tread = 'X . . . . x';
         return {
@@ -112,7 +112,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'The drone of a hurdy-gurdy and one very low monk, with the gate behind them. A crumhorn says what there is to say. A whistle turns out to be a wren.',
+      how: 'A hurdy-gurdy and one very low monk, holding a note. Everybody else goes quiet when a small bird lands on it.',
       band: () => {
         const tread = 'X . . x . .';
         return {
@@ -155,7 +155,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'He was told to hold the sea wall, so he’s holding it. The sea’s come round the other side to see if he’d like a hand.',
+      how: 'An organ’s holding back the sea, with one note. The sea’s come round the other side, to see if it’d like a hand.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         const tread = 'X . . x . .';

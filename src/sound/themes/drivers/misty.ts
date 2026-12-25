@@ -23,7 +23,7 @@ export const theme: Theme = {
   idea: 'It sinks a step at a time, over rain, and it’s very good at it. In the middle, for two bars, it forgets, and it’s rather pretty. Then it remembers.',
   cities: {
     normal: {
-      how: 'A bassoon having a bad day, and the rain’s all plucked strings. For two bars somebody opens the curtains and there’s a string section out there. The bassoon shuts them.',
+      how: 'A bassoon, having a bad day. The strings open the curtains for a moment, and the bassoon shuts them again.',
       band: () => ({
         step: 0.262,
         bar: 8,
@@ -50,7 +50,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'A weather service that’s been asked how it feels. It’s got a chart. Two bars of it are a mistake, and it’s sorry for any inconvenience.',
+      how: 'A weather forecast that’s been asked how it feels. There’s one nice bit, and it says sorry for that.',
       band: () => ({
         step: 0.262,
         bar: 8,
@@ -78,7 +78,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'A viol by a window, with the rain on a psaltery. A minstrel goes past underneath and he’s in love with somebody. She waits for him to turn the corner.',
+      how: 'A viol, sighing at a window in the rain. A cheerful lute goes past, and she waits for it to turn the corner.',
       band: () => ({
         step: 0.27,
         bar: 8,
@@ -105,7 +105,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'It’s raining on the sea, which she says is typical. A musical saw does the sighing. For two bars something under the water has a lovely time, and then it notices her.',
+      how: 'A musical saw does the sighing. It’s raining on the sea, and she says that’s typical.',
       band: () => ({
         step: 0.272,
         bar: 8,

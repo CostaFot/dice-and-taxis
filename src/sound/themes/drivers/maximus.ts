@@ -20,7 +20,7 @@ export const theme: Theme = {
   idea: 'Straight up, one step at a time, looking neither left nor right. At the top it turns round on the spot and comes back the way it went.',
   cities: {
     normal: {
-      how: 'Somebody’s scales, through a wall, with the metronome on. They’ve brought a snare drum and a tuba, and it’s no longer practice.',
+      how: 'Somebody next door is practising scales. Then a snare drum and a tuba turn up, and it isn’t practice any more.',
       band: () => {
         const left = 'X . x . X . x .';
         const roll = 'X . x x X . x .';
@@ -54,7 +54,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'An escalator with standards. Every step on it lights up in order, says its number, and lights up in order again on the way down.',
+      how: 'An escalator with standards. Every step says its number on the way up, and says it again on the way down.',
       band: () => {
         const by = (line: string) => shift(line, -1);
         const tramp = 'X . . x X . . .';
@@ -90,7 +90,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Forty men in sandals, humming a scale because nobody’s given them a tune. There’s a shawm at the front, and it isn’t open to suggestions.',
+      how: 'Forty men in sandals, humming a scale. A shawm’s in charge, and it isn’t taking suggestions.',
       band: () => {
         const by = (line: string) => shift(line, -4);
         const sandals = 'X . x . X . x .';
@@ -126,7 +126,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'It marched down the slipway and nobody said stop. The front half’s under water now, and it’s keeping perfect step.',
+      how: 'A trombone and a tuba marched into the sea, because they weren’t told to stop. They’re still in perfect time.',
       band: () => {
         const by = (line: string) => shift(line, -5);
         const boots = 'X . x . X . x .';

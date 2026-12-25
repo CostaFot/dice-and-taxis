@@ -24,7 +24,7 @@ export const theme: Theme = {
   idea: 'It sets off beautifully, and then it stops and holds on, until one small note has caught up with it. Then it goes on. It’ll wait as long as it has to, and it never goes without it.',
   cities: {
     normal: {
-      how: 'Four French horns, and a lot of strings with somewhere to be. The one that they’re all waiting for is a flute. It’s only small, and it’s carrying its own bag.',
+      how: 'Horns and strings, with somewhere to be. They won’t go without the flute, which is carrying its own bag.',
       band: () => ({
         step: 0.262,
         bar: 8,
@@ -57,7 +57,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'This is where she’s from, so everything works. It glides, and there’s a hum under it that you’d miss if it stopped. The one they’re waiting for’s a blip on a screen.',
+      how: 'It glides, and everything works. It still stops, and waits for one small blip to catch up.',
       band: () => ({
         step: 0.25,
         bar: 8,
@@ -90,7 +90,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'She’s got a fleet, and it’s eleven carts and a boat. A hunting horn goes in front, and it won’t go round the corner until there’s been a small recorder from the back.',
+      how: 'A hunting horn leads the way, and it won’t go round a corner until it’s heard a recorder from the back.',
       band: () => ({
         step: 0.268,
         bar: 8,
@@ -121,7 +121,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'It’s foggy, so she’s got the horn out. The whole fleet drops anchor, and nobody moves until there’s one small bell from somewhere behind. It’s always the right bell.',
+      how: 'It’s foggy, so she’s got the horn out. They all stay where they are until one small bell’s caught up.',
       band: () => ({
         step: 0.274,
         bar: 8,

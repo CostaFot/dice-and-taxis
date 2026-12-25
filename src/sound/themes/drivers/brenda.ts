@@ -23,7 +23,7 @@ export const theme: Theme = {
   idea: 'A tune running against a stopwatch. It drops behind, hurries, and lands on the last tick exactly, every time, a little out of breath.',
   cities: {
     normal: {
-      how: 'A clarinet, a stopwatch and a plucked bass. In the middle the watch stops, everybody’s early, and they have a lovely time.',
+      how: 'Clarinet, double bass and stopwatch. The tune’s always behind, and it always gets there on the very last tick.',
       band: () => {
         const C = ['C3', 'A2', 'F2', 'G2'] as const;
         const A = ['A2', 'D3', 'F2', 'G2'] as const;

@@ -29,7 +29,7 @@ export const theme: Theme = {
   idea: 'It struts, it stops dead, and it comes back somewhere else as if nothing had happened. It’s never in the same place twice, and it always lands on its feet.',
   cities: {
     normal: {
-      how: 'A small theatre with a big fiddle player. Every time she walks out the band stop where they are, and every time she’s back they’re in the wrong key.',
+      how: 'A fiddle storms out, and the band waits. When it comes back, they’re all in the wrong key.',
       band: () => ({
         step: 0.198,
         bar: 8,
@@ -57,7 +57,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'A very large show with the plugs coming out. Each time she storms off the whole building loses power, and it comes back on in another key.',
+      how: 'Every time she storms out, the whole building loses power. It comes back on when she does, somewhere else.',
       band: () => ({
         step: 0.1875,
         bar: 8,
@@ -87,7 +87,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'A shawm with a grievance, at a wedding that isn’t hers. She leaves by the main doors and comes back in through the chapel, two notes up and in a different hat.',
+      how: 'A shawm, at a wedding that isn’t hers. She leaves by the front door, and comes back in through the chapel.',
       band: () => ({
         step: 0.205,
         bar: 8,
@@ -114,7 +114,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'She storms out along the pier. It’s a short pier. Each time she stops there’s a wave, and she comes back from the other direction with a bit more to say.',
+      how: 'A cello storms out along the pier. It’s a short pier, so it has to come back, and it’s got more to say.',
       band: () => ({
         step: 0.21,
         bar: 8,

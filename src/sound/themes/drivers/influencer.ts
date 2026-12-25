@@ -25,7 +25,7 @@ export const theme: Theme = {
   idea: 'The first two seconds of something very catchy, and then the first two seconds of it again, a bit brighter. It never gets as far as the second line. When it stops it’s very quiet.',
   cities: {
     normal: {
-      how: 'Whistling, a nylon guitar and a lot of clapping, like an advert for a bank. Then the room afterwards, and one piano.',
+      how: 'Whistling and clapping, like an advert for a bank. When it stops there’s one piano, in a very quiet room.',
       band: () => {
         const strum = (up: number) => shift(comp(CHORDS, "x' . x x'", { mid: 'B3', size: 4 }), up);
         const bass = (up: number) => shift("E2' . . E2' D2*2' . D2' A2' . . A2' B2' . B2' B2'", up);
@@ -68,7 +68,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'Everything at once, and very pleased to be here, for exactly two seconds. The building goes back to humming one note, and it’s heard him before.',
+      how: 'Everything at once, for exactly two seconds. Then the building goes back to humming. It’s heard him before.',
       band: () => {
         const up5 = (line: string) => shift(line, 1);
         const hit = (up: number) => up5(shift(comp(CHORDS, "x'! . . x'", { mid: 'B3', size: 4 }), up));
@@ -113,7 +113,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A fiddle and a tambourine on the back of a cart, drawing a crowd for whatever’s behind the curtain. A lute sits behind it with nothing to show anybody.',
+      how: 'A fiddle and a tambourine get everybody to look at a curtain. Behind it there’s a lute, with nothing to show them.',
       band: () => {
         const by = (line: string) => shift(line, -4);
         const strum = (up: number) => by(shift(comp(CHORDS, "x' . x x'", { mid: 'B3', size: 3 }), up));
@@ -153,7 +153,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'He’s filming it on the beach. Every time he stops to check how it’s doing, something out past the buoys has a go at it, slowly and very well.',
+      how: 'A xylophone films itself on the beach. When it stops to check, something in the sea has a go, and it’s better.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         const strum = (up: number) => by(shift(comp(CHORDS, "x' . x x'", { mid: 'B3', size: 3 }), up));

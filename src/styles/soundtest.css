@@ -19,8 +19,8 @@
 }
 
 .tune.picked {
-  background: var(--press);
-  color: var(--on-press);
+  background: var(--field);
+  color: var(--ink);
 }
 
 .tune[aria-disabled='true'] {

@@ -10,7 +10,7 @@ export const theme: Theme = {
   idea: 'A handsome, old-fashioned tune with lovely manners. The harmony goes cold under one note of it, everybody else stops, and it’s charming again before you can say where.',
   cities: {
     normal: {
-      how: 'A supper club that never hurries: a flugelhorn, a guitar and brushes. On the cold note they all stop playing and look at the table.',
+      how: 'A supper club, with a flugelhorn. On one cold note they all stop playing, and look at the table.',
       band: () => ({
         step: 0.283,
         swing: 0.12,
@@ -41,7 +41,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'The same manners in the lobby of a very tall building, polished until there’s nothing to hold on to. On the cold note the polish goes, and it’s one voice in an empty room.',
+      how: 'Lovely manners, in the lobby of a very tall building. On one cold note everybody leaves, except for one voice.',
       band: () => {
         const calls = slow(manners, 2);
         return {
@@ -74,7 +74,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A consort of viols at a very polite court, in the time it takes to bow. The cold note’s a chord from somebody else’s kingdom, with one tap on a drum, and the lute covers for it.',
+      how: 'Viols, at a very polite court. There’s one cold note, with a tap on a drum, and then the lute changes the subject.',
       band: () => ({
         step: 0.31,
         bar: 8,
@@ -106,7 +106,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'A supper club below the waterline, with lovely manners. On the cold note they all look round at the porthole, and it’s already looked away.',
+      how: 'A supper club under the sea. On one cold note they all look at the window, and something’s only just looked away.',
       band: () => {
         const on = 'Bb4 D5*2 C5 Bb4 G4*2 A4 | A4*3 G4 F4*2 . .';
         const bridge = 'D5*3 F5 D5*2 C5 Bb4 | B4*3 D5 F5*2 D5 B4 | C5*3 A4 F#4*2 A4 C5 | Bb4*3 A4 G4*3 .';

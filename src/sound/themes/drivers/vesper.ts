@@ -12,7 +12,7 @@ export const theme: Theme = {
   idea: 'An old-fashioned, courteous phrase that takes the long way round between two notes that are right next to each other. He isn’t sinister, and nor is it.',
   cities: {
     normal: {
-      how: 'A palm court that closed in 1931: one violin, a piano and a cello, and a waltz that waits for you to go first.',
+      how: 'A violin, a piano and a cello, from a hotel that closed in 1931. The waltz waits for you to go first.',
       band: () => {
         const waltz = (chords: string) => comp(chords, "b*2, x*2,' x*2,' |", { mid: 'C4', low: 'E2' });
         const line = (from: string) => shift(from, 12);
@@ -41,7 +41,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A harpsichord in a ballroom on the ninetieth floor, with everything under it turned down very low. It holds the door for you, and it doesn’t appear on the camera.',
+      how: 'A harpsichord, in a ballroom on the ninetieth floor. It holds the door for you, and it’s drawn all the curtains.',
       band: () => {
         const sway = (chords: string) => comp(chords, 'x*4 x*2, |', { mid: 'B3', size: 4 });
         const low = (notes: string) => notes.split(' ').map((note) => `${note}*4 . .`).join(' | ');
@@ -74,7 +74,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A pavane for some very old friends, in a castle with one lamp lit. The harp shows everybody to the stairs.',
+      how: 'A harp and a little organ, playing for some very old friends. One lamp’s lit, and that’s plenty.',
       band: () => {
         const up = (line: string) => shift(line, 3);
         const bow = 'X . . . x . | x . . x . .';
@@ -104,7 +104,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A waltz in a hotel ballroom with the tide in, up to the ankle. Nobody’s stopped, and he’s turned up one trouser leg.',
+      how: 'A waltz in a hotel ballroom, with the sea up to everybody’s ankles. The clarinet’s rolled up its trousers.',
       band: () => {
         const waltz = (chords: string) => comp(chords, "b*2' x*2, x*2, |", { mid: 'B3', low: 'E2' });
         const GARDEN = 'A4*4 C5*2~ | G4*6~ | F4*4 A4*2~ | E4*6~ | D5*4~ C5*2 | B4*4 G#4*2~ | A4*6 | .*6';

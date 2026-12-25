@@ -23,7 +23,7 @@ export const theme: Theme = {
   idea: 'A riff like somebody slamming a door, and then a much smaller one with the same knock in it, like the same person opening it again to see if you’re all right.',
   cities: {
     normal: {
-      how: 'Three people and one amplifier in a room with egg boxes on the walls, and an organ that’s been in a flood. The second one’s a nylon guitar, and she’d rather you didn’t mention it.',
+      how: 'Three people and one amplifier, being very loud. Then a guitar checks, very quietly, that you’re all right.',
       band: () => {
         const low = (octave: number) => VERSE.map((note) => `${note}${note === 'Ab' || note === 'Bb' ? octave - 1 : octave}`);
         const shuffle = (note: string) => `${note}'! . ${note}' ${note}' . ${note}' ${note}'! . ${note}' ${note}' . ${note}'`;
@@ -68,7 +68,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'An alarm with an opinion. After every one there’s a soft little tone, from a much newer part of the building, wondering if that was a bit much.',
+      how: 'An alarm with a lot to say. Every time it goes off, a soft little note asks if that was a bit much.',
       band: () => {
         const knock = 'X . . X . X . . X X . .';
         const chug = (note: string) => `${note}' . ${note}' ${note}' . ${note}' ${note}' . ${note}' ${shift(note, 12)}' . ${note}'`;
@@ -108,7 +108,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Two crumhorns and a war drum kick the inn door off, and the jig inside doesn’t stop for it. A tin whistle puts it back on, and asks if anybody was behind it.',
+      how: 'Two crumhorns and a war drum kick the inn door off. A tin whistle puts it back, and asks if anybody was hurt.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         const knock = 'X . . X . X . . X X . .';
@@ -147,7 +147,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'She slams it, and it’s a door that wasn’t there this morning. The little knock afterwards comes from the other side.',
+      how: 'A cello slams a door that wasn’t there this morning. Afterwards, somebody knocks on it from the other side.',
       band: () => {
         const knock = 'X . . X . X . . X X . .';
         const small = 'x . . x . x . . x x . .';

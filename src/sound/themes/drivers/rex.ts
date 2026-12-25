@@ -21,7 +21,7 @@ export const theme: Theme = {
   idea: 'It’s all finale: the last four bars of something triumphant, and then the last four bars of it again. Nobody’s told it that it’s over, and something small and ordinary always gets the last word.',
   cities: {
     normal: {
-      how: 'A stadium band on its ninth lap of honour. It gets further away each time, and then there’s a second-hand bell, and it’s back.',
+      how: 'A stadium band, on a lap of honour. It goes off into the distance, a little bell rings, and it comes back.',
       band: () => {
         /** The big one, whatever key the crowd's in by now. */
         const lap = (line: string, up = 0) => shift(line, up);
@@ -69,7 +69,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A victory animation that’s got stuck. It’s had to be escorted off the big screen, and it’s come back up on the lifts.',
+      how: 'The music for winning, and it’s got stuck. It’s been taken off the big screen, so it’s come up in the lifts.',
       band: () => {
         const lap = (line: string, up = 0) => shift(line, up);
         const small = "C6' . . . . . . .";
@@ -114,7 +114,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'The end of a coronation: choir, organ and every bell in the building. It finishes, and a sheep outside the window has something to add. It’s played on a crumhorn.',
+      how: 'The end of a coronation, with a choir and an organ. When it’s over, a sheep outside has something to add.',
       band: () => {
         const by = (line: string, up = 0) => shift(line, up - 3);
         const small = "Bb3*2, . . . . .";
@@ -157,7 +157,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A brass band on a pontoon that’s come undone. They finish, and they finish again, a bit further out. When it’s over there’s one small plop.',
+      how: 'A brass band, on a raft that’s come loose. They finish, and then they finish again, a bit further out.',
       band: () => {
         const by = (line: string, up = 0) => shift(line, up - 5);
         const long = (end: Ending) => chords(end).replace(/\*2' \. \./g, '*4');

@@ -22,7 +22,7 @@ export const theme: Theme = {
   idea: 'A big, open phrase that keeps stopping to say hello. Each time, whoever he’s said it to falls in with him, and by the end it’s a street.',
   cities: {
     normal: {
-      how: 'One trombone with the window down. An accordion says hello back, then a fiddle, then a banjo, and by the corner somebody’s brought a tuba.',
+      how: 'A trombone says hello to an accordion, a fiddle and a banjo. By the corner they’ve all come too, with a tuba.',
       band: () => {
         const strum = comp('D D G G D D A A', "b' x' . x' f' x' . x' |", { mid: 'F#4', low: 'D2' });
         return {
@@ -61,7 +61,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'He waves at a lamp post and the lamp post waves back. Doors, bins, crossings: by the end of the road everything that’s got a speaker knows his name.',
+      how: 'Stavros waves at a lamp post, and it waves back. By the end of the road the doors and the bins are playing too.',
       band: () => {
         const two = (line: string) => line.replace(/([A-G][#b]?\d)(')?(\*(\d+))?/g, (_, note, short, __, long) => (short ? `${note}' .` : `${note}*${Number(long ?? 1) * 2}`)).replace(/(^|\s)\.(?=\s|$)(?!\*)/g, '$1.');
         const him = STRIDES.map((stride, i) => {
@@ -106,7 +106,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'He sings it from the front of the cart. A recorder answers from a window, a bagpipe from a roof, and by the bridge there’s a choir and nobody arranged it.',
+      how: 'Somebody sings from a cart, and a recorder answers from a window. By the bridge there’s a choir. It wasn’t planned.',
       band: () => {
         const down = (line: string) => shift(line, -2);
         const strum = down(comp('D D G G D D A A', 'b . x x f . x x |', { mid: 'E4', low: 'D3' }));
@@ -143,7 +143,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'He says hello to the harbour wall, a bollard and somebody’s boat, and they all say it back. By the second time round, one of them’s saying it first.',
+      how: 'A horn says hello to the harbour wall, and the wall says it back. The second time, the wall says it first.',
       band: () => {
         const early = (which: readonly number[], by = 0) => HELLOS.map((hello, i) => `${rest(8)} | ${which.includes(i) ? `${shift(hello, by)} . . . . . .` : rest(8)}`).join(' | ');
         const strum = (chords: string) => comp(chords, 'b . x x f . x x |', { mid: 'E4', low: 'D3' }).replace(/ \|$/, '');

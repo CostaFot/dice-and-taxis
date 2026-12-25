@@ -29,7 +29,7 @@ export const theme: Theme = {
   idea: 'A tin box with a spring in it, and three little notes that go up whenever somebody’s been kind. They always have been. In the middle she goes round everybody by name.',
   cities: {
     normal: {
-      how: 'A toy piano, a ukulele and a very small tuba, in a biscuit tin. The thank-yous are on a glockenspiel, and she’s never missed one.',
+      how: 'A toy piano, a ukulele and a very small tuba. The thank-yous are on a glockenspiel, and she never misses one.',
       band: () => ({
         step: 0.186,
         swing: 0.16,
@@ -59,7 +59,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'It’s live, so there’s a noise for everything. Each thank-you’s got a coin in it, and she reads all of them out.',
+      how: 'There’s a noise for everything. Every thank-you’s got a coin in it, and she reads all of them out.',
       band: () => {
         const bounce = again("C3' . C3' C4' . C3' G2' .", 1);
         const under = ALL.split(' ').map((chord) => ({ C: 0, F: 5, G7: 7, Dm: 2, Dm7: 2, Em7: 4 })[chord] ?? 0).map((up) => shift(bounce, up > 6 ? up - 12 : up)).join(' | ');
@@ -95,7 +95,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Harvest supper. An ocarina’s been round the tables twice, to say thank you for the soup, and then the bowl, and then the spoon.',
+      how: 'An ocarina goes round the tables, saying thank you for the soup. Then it goes round again, for the spoons.',
       band: () => ({
         step: 0.196,
         swing: 0.1,
@@ -125,7 +125,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'A musical box on the harbour wall. She says thank you to the sea, and after a bit there’s a bell, a long way out, and it’s saying it back.',
+      how: 'A musical box, on the harbour wall. She says thank you to the sea, and a bell a long way out says it back.',
       band: () => {
         const back = "C4 E4 G4*2";
         return {

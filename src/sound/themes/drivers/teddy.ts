@@ -13,7 +13,7 @@ export const theme: Theme = {
   idea: 'Two warm chords, rocking, slower than everything round them. Nothing can make them hurry. The rest of the band arrives in a state, and after a while it slows down to match.',
   cities: {
     normal: {
-      how: 'An accordion breathing in and out. A piano comes in late with its coat on, and by the end of the road it’s sitting down.',
+      how: 'An accordion, breathing in and out. A piano arrives late, with its coat on, and by the end it’s sitting down.',
       band: () => {
         const hurry = "A4' C5' E5' C5' A4' C5' G5' E5' C5' E5' A5' G5' E5' C5' A4' C5' | Bb4' D5' F5' D5' Bb4' D5' A5' F5' D5' F5' Bb5' A5' F5' D5' Bb4' D5'";
         return {
@@ -47,7 +47,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The kind of heating that asks how you slept. Everything else on the dashboard’s blinking, and it goes round them one at a time and tucks them in.',
+      how: 'The sort of heating that asks how you slept. The dashboard’s in a panic, so it tucks it in, one light at a time.',
       band: () => {
         const arp = (chord: string, rhythm: string) => comp(chord, `${rhythm} |`, { mid: 'C5', size: 4 });
         const quick = "1' 2' 3' 4' 2' 3' 4' 1' 3' 4' 1' 2' 4' 3' 2' 1'";
@@ -80,7 +80,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Four very large men humming on a mountain. A recorder runs up in a panic about something, tells them, and by the time it’s finished it can’t remember.',
+      how: 'Four very large men, humming on a mountain. A recorder runs up in a panic, and can’t remember what it was about.',
       band: () => {
         const by = (line: string) => shift(line, 2);
         return {
@@ -114,7 +114,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'Two chords and the tide, in and out. Something arrives in a great hurry about a lamp, and after a minute it’s breathing with them. So’s something past the end of the pier.',
+      how: 'A harmonium breathes in and out with the tide. Something a long way down has joined in, and it sounds rested.',
       band: () => ({
         step: 0.168,
         bar: 16,

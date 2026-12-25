@@ -25,7 +25,7 @@ export const theme: Theme = {
   idea: 'A great deal of noise, all at once, and then nothing at all. In the gap you can hear his helmet turn round. It does that every time, and he’s never once filled it in.',
   cities: {
     normal: {
-      how: 'Four people in a garage with the door shut. The guitars are too big for it, and so’s he. The other noise is him turning to look at you.',
+      how: 'Some very large guitars, in a very small garage. When they stop, you can hear his helmet turn round.',
       band: () => ({
         step: 0.111,
         bar: 16,
@@ -60,7 +60,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'A factory that’s got a taxi rank in it. Everything’s being stamped out by a press, on the beat, and then the press stops, and it looks at you as well.',
+      how: 'A factory, stamping things out on the beat. Then the whole factory stops, and looks at you.',
       band: () => ({
         step: 0.107,
         bar: 16,
@@ -92,7 +92,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'A hurdy-gurdy that’s been told it’s a guitar. There’s a real one hidden behind the hay, two shawms, and a blacksmith who thinks it’s about him.',
+      how: 'A hurdy-gurdy that thinks it’s an electric guitar. There’s a real one behind the hay, and it’s being tactful.',
       band: () => ({
         step: 0.115,
         bar: 16,
@@ -124,7 +124,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'He’s plugged the guitars into the harbour. When it all stops there’s a bell, a long way out, and then he looks at that instead.',
+      how: 'He’s plugged the guitars into the harbour. When they stop there’s a bell a long way out, and he looks at that.',
       band: () => ({
         step: 0.12,
         bar: 16,

@@ -20,7 +20,7 @@ export const theme: Theme = {
   idea: 'Loud, cocky and all over the place, until everybody stops dead and there are two small polite notes, as if somebody’s walked in. They’re the first two notes of Doris’s.',
   cities: {
     normal: {
-      how: 'A pub band with the amplifiers turned round to face the door. The polite bit’s a clarinet, because hers is.',
+      how: 'Guitar, sax and trombone, as loud as they go. Then two very polite notes, as if somebody’s nan has walked in.',
       band: () => {
         const two = (loud: string, hush: string, times = 1) => again(`${loud} | ${hush} |`, times);
         return {
@@ -72,7 +72,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The biggest speakers anybody’s ever put in a small car. When she turns up it cuts to the car’s own voice, humming, with everything else on mute.',
+      how: 'The biggest speakers that fit in a small car. For two notes they all go quiet, and the car hums politely.',
       band: () => {
         const big = slow("E3'! E3' G3 . B3'! E4'! D4 B3' | Bb3'! E3'! . . . . . .", 2);
         const small = `${rest(16)} | ${rest(10)} A4*4, C5*2,`;
@@ -125,7 +125,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'He’s hired his own fanfare: two shawms and a war drum, for a cart. The polite notes are somebody humming in a kitchen doorway.',
+      how: 'A fanfare and a war drum, for one small cart. They stop for two notes that somebody’s humming in a doorway.',
       band: () => {
         const drums = (last = 'X X . . . . . .') => `X . x x X . x x | ${last}`;
         return {
@@ -170,7 +170,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'He’s found a foghorn and he’s leaning on it. The polite notes are a bell, a long way out, and everything on the water goes quiet to let it past.',
+      how: 'Kev’s found a foghorn, and he’s leaning on it. He only lets go when a small bell would like to get past.',
       band: () => {
         const deep = (line: string) => shift(line, -24);
         const swell = 'X . . x X . . . | X X . . . . . .';

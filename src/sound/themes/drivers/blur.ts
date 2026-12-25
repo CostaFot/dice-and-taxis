@@ -45,7 +45,7 @@ export const theme: Theme = {
   idea: 'You only ever hear the end of it. The echo’s there and the tune’s already gone, and you work out what it was from what it left behind.',
   cities: {
     normal: {
-      how: 'An electric guitar that’s left the room, and its amplifier, which hasn’t. A cello’s still on yesterday. Once, it’s slow enough to hear the whole tune, and it’s lonely.',
+      how: 'An electric guitar that’s already left. You can hear where it was, and a cello that’s still on yesterday.',
       band: () => {
         const still = (chords: string) => comp(chords, 'x*40, |', { mid: 'A3', size: 3 });
         return {
@@ -72,7 +72,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A message from somebody who’s already arrived. The network plays it back in the wrong order, and each copy has a little more of it and a little less signal.',
+      how: 'A message from somebody who’s already arrived. The echoes turn up in the wrong order, and most of them are late.',
       band: () => {
         const cloud = (chords: string) => comp(chords, 'x*40 |', { mid: 'A3', size: 4 });
         const pulse = "x . . . . . x . | . . . . x . . . | . . x . . . . . | x . . . . . x . | . . . . . . . .";
@@ -105,7 +105,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A psaltery in a cloister, and nobody at the psaltery. The walls pass it round. A viol remembers it properly, later on, when there’s nobody to correct it.',
+      how: 'A psaltery, in an empty courtyard. It’s stopped, and the walls are still telling each other what it played.',
       band: () => {
         const still = (chords: string) => shift(comp(chords, 'x*40, |', { mid: 'A3', size: 2 }), 2);
         const up = (list: readonly (number | null)[]) => list.map((by) => (by === null ? null : by + 2));
@@ -134,7 +134,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'You hear it go round the corner, and then go round the corner, and then go round the corner. It only went once. The street’s been folded.',
+      how: 'You hear it go round the corner three times. It only went once. Somebody’s folded the street.',
       band: () => {
         const by = (line: string) => shift(line, -3);
         const up = (list: readonly (number | null)[]) => list.map((it) => (it === null ? null : it - 3));
