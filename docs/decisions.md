@@ -709,8 +709,10 @@ one page (issue 49): make the event clear, make the reporting funny, then stop w
 - **They only comment on something written for exactly that ending.** There are no lines that would do for anything,
   and none that two endings share. That's why they were never clear. So on those days the Detour leads with the biggest
   thing that both of them have got something to say about. If there isn't one, it's an ordinary Detour.
-- **One more headline at the bottom,** and nothing under it. It's something else that really happened, from another
-  journey if there was one. The rest of the news and the advert make way.
+- **Nothing else is on the page.** The rest of the news and the advert make way. For a day there was one more headline at
+  the bottom, and Costa's brother found it odd, and not funny.
+- **No comment's longer than 73 letters,** which is two lines on a phone. He said yes to the page on 25 December, and that
+  Penelope went on too long.
 - **The page is the game's and the names are theirs.** The reading's all in the game's own type. Each paper gets a strip
   of its own colour, its name in its own typeface, and its journalist, and the two of them face each other.
 - **On a short phone what's under the headline comes first.** The date goes, then the photo gets shorter, and on the

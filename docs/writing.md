@@ -123,8 +123,11 @@ the event clear, make the reporting funny, then stop writing.
   order, and by the end of the second everybody knows what went on.
 - **What happened is one plain sentence** that says who did what, for somebody who wasn't there. No joke, no opinion,
   and nothing that the encounter didn't say. 115 letters at most.
-- **A comment's one or two short sentences,** 90 letters at most. It's about that event, and it makes sense without
-  guessing what the journalist means. If it would do for another event as well, it isn't finished.
+- **A comment's one or two short sentences,** 73 letters at most, which is as long as Rex's below. It's about that event,
+  and it makes sense without guessing what the journalist means. If it would do for another event as well, it isn't
+  finished.
+- **Ask who every “it”, “they”, “ours” and “one” is.** Cover up everything except the comment and the sentence above it. If
+  there's more than one answer, say the name. If the headline has a word like “averted” in it, the sentence says how.
 - **Two different ways of being wrong.** If both of them are being sarcastic, one of them's out of character. The joke
   comes from who's talking and what they always think, and not from an odd detail that's been added.
 - **If there's only one good comment in it, leave it out.** Something else will lead that day. Nothing has to be covered.
@@ -142,7 +145,7 @@ One of each, the way it's printed:
 | The headline | Engine noise was a duck |
 | What happened | The noise in a taxi’s engine turned out to be a duck, and the taxi went much faster without it. |
 | Rex Ruckus | “How many more taxis are hiding ducks? We demand a search of every engine!” |
-| Penelope Worthington | “One knows the feeling. Every dinner party goes faster once a certain guest has left.” |
+| Penelope Worthington | “Dinner parties also improve once a certain guest has left.” |
 
 ## Drivers on each other
 
