@@ -1,0 +1,95 @@
+/* The perks on the home screen: a picture each, in rows as wide as the drivers', and the card that says what one does. */
+
+.owned {
+  margin-top: 7px;
+}
+
+.owned + .owned {
+  margin-top: 11px;
+}
+
+.owned > h3 {
+  font: 700 15px/1.2 var(--text);
+  color: var(--ink-2);
+}
+
+.owned > ul {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px 5px;
+  margin-top: 5px;
+  /* Room for the bottom of the buttons. */
+  margin-bottom: 3px;
+}
+
+.owned-perk {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 7px 5px;
+  border-radius: var(--round);
+  background: var(--card);
+}
+
+.owned-perk .picture {
+  width: 68%;
+  height: auto;
+}
+
+/* How many times they've picked it, out of how many they can. */
+.owned-ranks {
+  display: flex;
+  justify-content: center;
+  gap: 1.5px;
+  width: 100%;
+}
+
+.owned-ranks i {
+  flex: 0 1 6px;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.owned-ranks .rank-got {
+  background: var(--ink);
+}
+
+/* The card behind it */
+
+.perk-card header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+}
+
+/* The pictures are all sorts of shapes, and a square behind them makes them one size. */
+.perk-card .picture {
+  box-sizing: content-box;
+  padding: 5px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--field) 30%, var(--card));
+}
+
+/* What it makes you. */
+.perk-card em {
+  display: block;
+  margin-top: 2px;
+  font: italic 700 18px/1.15 var(--display);
+}
+
+.perk-card p {
+  font-size: 17px;
+  text-wrap: pretty;
+}
+
+.perk-card footer small {
+  font-size: 15px;
+}
+
+/* The drawings have dark lines round them, and at night so's the card. */
+.app-night :is(.owned-perk, .perk-card .picture) {
+  background: color-mix(in srgb, var(--ink) 30%, var(--card));
+}

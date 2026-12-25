@@ -1089,10 +1089,16 @@ way. Four more do.
   letter hardly helps with finishing. You just lose with more money.
 
 **On the home screen they're in three groups:** permanent bonuses, abilities and special perks. MikeFot asked for
-that, and for it to stay one list with nothing to open and rows no taller than they were. Special perks are the
-ones with names for their ranks and whatever beats the inspector. No shame sits with the abilities, because it's
-no use without one, and hasn't got the label that says there's a button for it. The groups are only for looking
-at: picking a perk and what it does are the same as before.
+that. Special perks are the ones with names for their ranks and whatever beats the inspector. No shame sits with the
+abilities, because it's no use without one. The groups are only for looking at: picking a perk and what it does are the
+same as before.
+
+**They're pictures, and tapping one says the rest.** It was a list with nothing to open, but with every perk that was
+more than half of the home screen. MikeFot said yes to folding it on 25 December 2026
+([issue 3](https://github.com/CostaFot/dice-and-taxis/issues/3)). They're in rows of seven, like the drivers. The dots
+under a picture are how many times you can pick it, and the filled ones are how many times you have. What it's called,
+what it does and whether there's a button for it are on the card. The drawings have dark lines, so at night what's behind
+them is lighter than a card usually is. How it looks is Claude's.
 
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
