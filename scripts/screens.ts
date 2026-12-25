@@ -211,7 +211,7 @@ async function cast(page: Page): Promise<void> {
           await check(page, `${where}${known ? ', known' : refusal === null ? '' : ', saying no'}`);
           const count = (what: string) => page.ask<number>(`document.querySelectorAll('.rows ${what}').length`);
           if ((await count('.opens-stranger')) !== (known ? 0 : people.length)) report('the wrong people are new', where);
-          if ((await count('.row-only')) !== people.filter((d) => d.city).length) report('the wrong people only work here', where);
+          if ((await count('.city-emblem')) !== people.filter((d) => d.city).length) report('the wrong people only work here', where);
         };
         for (let i = 0; i < refusals; i++) await crowd(false, i);
         for (const known of [false, true]) {
