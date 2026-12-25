@@ -45,6 +45,8 @@ For looking at rare things while developing:
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off
   when you press them. It isn't part of the build.
 - `/gallery.html?only=forms` is the drivers who change, in everything they change into.
+- `/gallery.html?only=companies` is each taxi company's emblem and mascot, at the sizes they're used. They're in
+  `src/art/companies.tsx`, and one that hasn't been drawn is empty.
 - `/gallery.html?only=events` is the map with things going on in it. `&city=market,flood` picks which,
   `market@2` picks which of its places, and `&stage=normal` the city.
 - `/gallery.html?only=paper` is the front page after eight days that the bots played. `&seed=24,27`

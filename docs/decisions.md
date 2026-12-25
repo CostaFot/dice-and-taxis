@@ -884,6 +884,9 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
   one star, two and three as the others, or one fewer. The reasons for all 64 are
   [on the issue](https://github.com/CostaFot/dice-and-taxis/issues/3#issuecomment-8050079080).
 - **Somebody who was already playing starts from nothing,** because nobody had been counting.
+- **Crown & Co. has a brass plaque and a pigeon.** Reginald's from the brief, and so are the colours. The emblem isn't a
+  crown on a shield, because that could be anybody's: it's a plaque, and the crown's a cab,
+  with checkers round the bottom and a light on top. Mascots don't drive.
 - **The Guild's got the rest of its name to come.** The one in the brief belongs to two other games, and he's choosing.
 
 How it came out, from 40 simulated players over 40 days each. They get days finished out of a hundred:

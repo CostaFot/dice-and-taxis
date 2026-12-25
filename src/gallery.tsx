@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { type BitId, BITS, draw, STAMP_ROOM } from './art/bits.ts';
 import { Face, Portrait } from './art/portraits.tsx';
+import { Emblem, MascotOf } from './art/companies.tsx';
 import { Journalist } from './art/journalists.tsx';
 import { Missed, PRESS } from './art/press.tsx';
 import { SCENES } from './art/scenes.tsx';
@@ -14,6 +15,7 @@ import { cityOf, findRoute, nodeAt } from './game/city.ts';
 import { appointment } from './content/appointments.ts';
 import { ABILITIES } from './content/abilities.ts';
 import { CITIES } from './content/cities.ts';
+import { COMPANY_IDS, COMPANIES } from './content/companies.ts';
 import { CONDITION_LIST, CONDITIONS } from './content/conditions.ts';
 import type { Press, TitleId } from './game/edition.ts';
 import { PERKS } from './content/perks.ts';
@@ -195,6 +197,38 @@ function Icons() {
       </div>
     </>
   );
+}
+
+/** What's on the doors of each company, and whoever's the face of it, at every size and on every background. `?only=companies`. */
+function Companies() {
+  return COMPANY_IDS.map((id) => (
+    <div key={id}>
+      <h2>{COMPANIES[id].name}</h2>
+      <div className="row" style={{ alignItems: 'center' }}>
+        {[160, 40, 28, 19, 14].map((size) => (
+          <Emblem key={size} id={id} size={size} />
+        ))}
+        {(['day', 'dusk', 'night'] as const).map((time) => (
+          <div key={time} className={`app-${time} row`} style={{ padding: 12, background: 'var(--field)' }}>
+            <div className="row" style={{ padding: 10, background: 'var(--card)', alignItems: 'center' }}>
+              {[40, 28, 19].map((size) => (
+                <Emblem key={size} id={id} size={size} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="row" style={{ alignItems: 'end' }}>
+        {[260, 132, 64, 44].flatMap((size) =>
+          (['calm', 'good', 'bad'] as const).map((mood) => (
+            <div key={`${size} ${mood}`} style={{ width: size }}>
+              <MascotOf id={id} mood={mood} />
+            </div>
+          )),
+        )}
+      </div>
+    </div>
+  ));
 }
 
 /** A button for everything the game can play. `?only=sounds`. */
@@ -479,6 +513,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
       {(!only || only === 'sounds') && <Soundboard />}
       {(!only || only === 'you') && <Player />}
       {(!only || only === 'icons') && <Icons />}
+      {(!only || only === 'companies') && <Companies />}
       {(!only || only === 'journalists') && (
         <div className="row">
           {TITLES.map((id) => (
