@@ -14,7 +14,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'surpriseDetours',
     name: 'Surprise detours',
     short: 'Detours',
-    blurb: 'Rides take anything from a quarter less to a third more. He’s as surprised as you are.',
+    blurb: 'Drives anything from 25% faster to 35% slower. He’s as surprised as you are.',
     wander: [0.75, 1.35],
   },
   {
@@ -44,7 +44,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     blurb: 'Adds 3 to strokes of luck, errands and the police. He was at their wedding.',
     mods: { opportunity: 3, errand: 3, police: 3 },
   },
-  { id: 'greekTime', name: 'Greek time', blurb: 'A tenth longer, for saying hello.', drive: 1.1 },
+  { id: 'greekTime', name: 'Greek time', blurb: 'Drives 10% slower, for saying hello.', drive: 1.1 },
   {
     id: 'unofficialShortcut',
     name: 'Unofficial shortcut',
@@ -53,7 +53,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   },
 
   /* Zip */
-  { id: 'ridiculouslyFast', name: 'Ridiculously fast', short: 'Ridiculous', blurb: 'Rides take two fifths less time.', drive: 0.6 },
+  { id: 'ridiculouslyFast', name: 'Ridiculously fast', short: 'Ridiculous', blurb: 'Drives 40% faster.', drive: 0.6 },
   {
     id: 'impatient',
     name: 'Impatient',
@@ -76,7 +76,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     weights: { conflict: 2.5 },
     mods: { conflict: 4 },
   },
-  { id: 'noGps', name: 'No GPS', blurb: 'Picks her own way. Rides take up to a fifth less, or a fifth more.', wander: [0.8, 1.2] },
+  { id: 'noGps', name: 'No GPS', blurb: 'Picks her own way. Anything from 20% faster to 20% slower.', wander: [0.8, 1.2] },
   {
     id: 'fearless',
     name: 'Fearless',
@@ -127,7 +127,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'unpredictable',
     name: 'Unpredictable',
-    blurb: 'Rides take up to a fifth less, or a quarter more. It depends on the beat.',
+    blurb: 'Drives anything from 20% faster to 25% slower. It depends on the beat.',
     wander: [0.8, 1.25],
   },
   {
@@ -178,7 +178,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'efficiency',
     name: 'Efficiency',
-    blurb: 'A tenth faster, whatever the city’s doing.',
+    blurb: 'Drives 10% faster, whatever the city’s doing.',
     drive: 0.9,
     unbothered: true,
   },
@@ -213,7 +213,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'precisionDriving',
     name: 'Precision driving',
-    blurb: 'A seventh faster, and adds 2 to traffic.',
+    blurb: 'Drives 15% faster, and adds 2 to traffic.',
     drive: 0.85,
     mods: { traffic: 2 },
   },
@@ -273,7 +273,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'attentionSeeker',
     name: 'Attention seeker',
     short: 'Attention',
-    blurb: 'Rides take a tenth longer. Crowds turn up twice as often, and add 3.',
+    blurb: 'Drives 10% slower. Crowds turn up twice as often, and add 3.',
     drive: 1.1,
     weights: { crowd: 2 },
     mods: { crowd: 3 },
@@ -335,7 +335,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'runwayMentality',
     name: 'Runway mentality',
     short: 'Runway',
-    blurb: 'A third faster in Upper Idling, Hard Shoulder and Layby-on-Sea, where it’s flat.',
+    blurb: 'Drives 33% faster in Upper Idling, Hard Shoulder and Layby-on-Sea, where it’s flat.',
     pace: { upperIdling: 0.67, hardShoulder: 0.67, laybyOnSea: 0.67 },
   },
   {
@@ -374,7 +374,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'temporalShift',
     name: 'Temporal shift',
-    blurb: 'Rides take anything from half as long to a fifth more. You may have arrived already.',
+    blurb: 'Drives anything from 50% faster to 20% slower. You may have arrived already.',
     wander: [0.5, 1.2],
   },
   { id: 'futureKnowledge', name: 'Future knowledge', short: 'Foresight', blurb: 'Tells you how the dice will land.', foresight: true },
@@ -418,7 +418,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     blurb: 'Adds 3 to conversations, crowds and luck.',
     mods: { conversation: 3, crowd: 3, opportunity: 3 },
   },
-  { id: 'distraction', name: 'Distraction', blurb: 'Rides are a tenth longer. He saw a puddle.', drive: 1.1 },
+  { id: 'distraction', name: 'Distraction', blurb: 'Drives 10% slower. He saw a puddle.', drive: 1.1 },
   {
     id: 'poetry',
     name: 'Poetry',
@@ -430,7 +430,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'precisionRacing',
     name: 'Precision racing',
-    blurb: 'A quarter faster on open roads, and a fifth slower in Old Toll and Much Honking.',
+    blurb: 'Drives 25% faster on open roads, and 20% slower in Old Toll and Much Honking.',
     pace: { contraflow: 0.75, extraTime: 0.75, laybyOnSea: 0.75, upperIdling: 0.75, hardShoulder: 0.75, culDeSac: 0.75, oldToll: 1.2, muchHonking: 1.2 },
   },
   { id: 'turboBoost', name: 'Turbo boost', short: 'Turbo', blurb: 'A good roll saves 3 minutes. There’s a button.', minutes: { good: -3 } },
@@ -447,7 +447,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'lightningReflexes',
     name: 'Lightning reflexes',
     short: 'Lightning',
-    blurb: 'Rides take a quarter less time. Adds 3 to traffic and animals.',
+    blurb: 'Drives 25% faster. Adds 3 to traffic and animals.',
     drive: 0.75,
     mods: { traffic: 3, animal: 3 },
   },
@@ -469,7 +469,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'noBrakes',
     name: 'No brakes',
-    blurb: 'A quarter faster. You only get one option.',
+    blurb: 'Drives 25% faster. You only get one option.',
     drive: 0.75,
     refuses: true,
   },
@@ -495,7 +495,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'silentArrival',
     name: 'Silent arrival',
-    blurb: 'A tenth faster. Half of the police, crowds and conversations never notice you.',
+    blurb: 'Drives 10% faster. Half of the police, crowds and conversations never notice you.',
     drive: 0.9,
     avoids: { chance: 0.5, tags: ['police', 'crowd', 'conversation'], text: 'Nobody saw you go by. {driver} was behind them.' },
   },

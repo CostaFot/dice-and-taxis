@@ -208,7 +208,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   Whatever a driver says goes through `Words` or `Speech` (`parts.tsx`), which puts it in quote marks. `byHand` on a
   driver is for one who writes instead.
   `Traits.tsx` is the badges, and `Card.tsx` what one of those or a gauge opens. `explain.ts` writes what's on it
-  from the numbers, so it can't be wrong about them. `CityEmblem.tsx` is a city's emblem and the label with its name on.
+  from the numbers, so it can't be wrong about them. `About` (`Card.tsx`) is what anything that opens during the day
+  goes in, because it has the stopped clock in its corner. `CityEmblem.tsx` is a city's emblem and the label with its name on.
   `cards.ts` stops the clock for anything with `popover="auto"` on it
   and makes sure that a tap to close one doesn't press what's behind.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
@@ -393,6 +394,12 @@ them from scratch (24 December 2026). Tell them before it goes live.
 - **`<Change money={…} />` or `<Change minutes={…} />` says what something does to you,** wherever it
   turns up. Give it two numbers when it could be anything between them. Minutes are counted the way the
   rules count them, so above zero is time lost.
+- **`<Result of={band} />` says how a roll went,** wherever that turns up, and `null` is “No roll”. The words are
+  `RESULTS` in `words.ts` and the colours are in `palette.css`, and there aren't any others. Give it the band that was
+  kept, and never one worked out from what something cost.
+- **`<StoppedClock />` is the clock not going.** The words next to it are only for somebody who hasn't been told:
+  `useToldOfClock` knows, and `game.explain('clock')` says that they have.
+- **Speed is a percentage** in a trait or a form: “Drives 15% faster” for `drive: 0.85`. A test holds it to the number.
 - **A button that can't be used says why.** Make it `aria-disabled` and not `disabled`, so it can still
   be pressed, and have the rules `notify`.
 
@@ -414,7 +421,7 @@ depends on what the game is called.
   have to stay hex, because the dice work out their own pips from them.
 - **`--press` is the one thing to press** on a screen. Nothing else that looks like a button gets it.
 - **Everything you can press has an edge,** thicker along the bottom, and goes down when it's pressed. Nothing else gets
-  one. It's all in `buttons.css`: put anything new in the list at the top, and leave the edge out of its own styles.
+  one, and the line round a `Result` is only a darker one of its own colour. It's all in `buttons.css`: put anything new in the list at the top, and leave the edge out of its own styles.
   It's drawn outside the button, so leave 3px under it. Pictures and underlined words are the exceptions.
 
 ## Writing

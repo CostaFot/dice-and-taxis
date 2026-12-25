@@ -84,7 +84,7 @@ export const ELDRITCH_TRAITS: readonly Trait[] = [
   {
     id: 'manyHands',
     name: 'Many hands',
-    blurb: 'Twice the crowds. Adds 4 to them, and 2 to errands. A tenth longer, for the leaflets.',
+    blurb: 'Twice the crowds. Adds 4 to them, and 2 to errands. Drives 10% slower, for the leaflets.',
     weights: { crowd: 2 },
     mods: { crowd: 4, errand: 2 },
     drive: 1.1,

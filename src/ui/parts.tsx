@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef } from 'react';
-import { Icon, Picture, Star } from '../art/icons.tsx';
+import { Icon, Picture, Star, StoppedClock } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
 import type { Mood } from '../art/kit.tsx';
@@ -7,7 +7,7 @@ import { CONDITIONS } from '../content/conditions.ts';
 import { nearestTo } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
 import { TRAITS } from '../content/traits.ts';
-import { CHANCES } from '../content/words.ts';
+import { CHANCES, NO_ROLL, RESULTS } from '../content/words.ts';
 import { Burst } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
 import { isUnusual } from '../game/chase.ts';
@@ -17,9 +17,11 @@ import { movesNow } from '../game/powers.ts';
 import { hurryFor, timeLeft } from '../game/time.ts';
 import { told, troubleOf } from '../game/trouble.ts';
 import { JOURNEYS } from '../game/tuning.ts';
-import type { ActiveCondition, CityId, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
+import type { ActiveCondition, Band, CityId, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
+import { About } from './Card.tsx';
 import { isDialogue, margin, money, nested, time } from './format.ts';
+import { useRedLight } from './lights.ts';
 import { type Poked, usePoke } from './poke.ts';
 import { game, useStore } from './store.ts';
 
@@ -75,6 +77,13 @@ export function Chance({ of }: { of: number }) {
   const how = likely(of);
   return <span className={`chance chance-${how}`}>{CHANCES[how]}</span>;
 }
+
+/**
+ * How a roll went, or that there wasn't one. All five are the same size wherever they are, so that a list of them is a
+ * straight line of names, and the bar on the dice is the same four colours. It only ever says what it's told: nothing works
+ * out a result from what it cost.
+ */
+export const Result = ({ of }: { of: Band | null }) => <span className={`result result-${of ?? 'none'}`}>{of ? RESULTS[of] : NO_ROLL}</span>;
 
 /** One amount, or the least and the most it could be. */
 type Amount = number | readonly [number, number];
@@ -292,7 +301,8 @@ function Money({ from, to, wait = 0, className = '' }: Omit<PurseProps, 'run'> &
 }
 
 export function TopBar({ run, note, onHome }: { run: Run; /** Something about the clock, under the clock. */ note?: string; onHome: () => void }) {
-  const stopped = run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled' || run.ride?.asking === true;
+  const red = useRedLight();
+  const stopped = red || run.phase === 'brief' || run.phase === 'encounter' || run.phase === 'cancelled' || run.ride?.asking === true;
   const paused = run.paused > 0;
   const { spare, hurry } = timeLeft(run);
   const { stage, outcome } = (run.phase === 'encounter' && run.encounter) || {};
@@ -307,7 +317,7 @@ export function TopBar({ run, note, onHome }: { run: Run; /** Something about th
       </button>
       <span className={`pill pill-clock pill-${paused ? 'paused' : stopped ? 'stopped' : hurry}`}>
         {paused && <Picture name="airplane" size={18} />}
-        {stopped && <Icon name="pause" size={13} />}
+        {stopped && <StoppedClock size={20} />}
         <span>
           <small>now</small>
           {time(run.clock)}
@@ -456,7 +466,7 @@ function AboutCondition({ item, here, avoided }: ConditionProps) {
   const condition = CONDITIONS[id];
   const place = troubleOf(item)?.site.place;
   return (
-    <div id={`about-${id}`} className="about" popover="auto">
+    <About id={`about-${id}`}>
       <article className={`condition condition-${condition.rarity}`}>
         <Picture name={id} size={40} />
         <div>
@@ -481,6 +491,6 @@ function AboutCondition({ item, here, avoided }: ConditionProps) {
           </ul>
         </div>
       </article>
-    </div>
+    </About>
   );
 }

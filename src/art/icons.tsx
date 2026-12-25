@@ -10,7 +10,6 @@ const LINES = {
   refresh: <path d="M20 11a8 8 0 0 0-14.5-4L3 9.5M3 4.5v5h5M4 13a8 8 0 0 0 14.5 4L21 14.5M21 19.5v-5h-5" />,
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
-  pause: <path d="M8.5 5v14M15.5 5v14" strokeWidth={4.5} />,
   play: <path d="M8 5.5v13L18.5 12z" fill="currentColor" />,
   stop: <path d="M7 7h10v10H7z" fill="currentColor" />,
   check: <path d="M4.5 12.5l5 5 10-11" />,
@@ -54,6 +53,18 @@ export function Icon({ name, size = 20, className }: { name: LineIcon; size?: nu
     </svg>
   );
 }
+
+/**
+ * A stopwatch with a red line through it: the clock's stopped. It's the same one everywhere, and on a card it's always in
+ * the same corner. The line has some of whatever's behind it down both sides, or it's lost against the watch.
+ */
+export const StoppedClock = ({ size = 22 }: { size?: number }) => (
+  <svg className="stopped-clock" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" role="img" aria-label="The clock’s stopped">
+    <path d="M9.8 2h4.4M12 2v3.4M18.4 6.6l1.3-1.3M12 13.6V9.4M20 13.6a8 8 0 1 1-16 0 8 8 0 0 1 16 0z" />
+    <path className="stopped-gap" d="M3.4 22.2L20.6 5" strokeWidth={6} strokeLinecap="butt" />
+    <path className="stopped-line" d="M3 22.6L21 4.6" strokeWidth={2.8} />
+  </svg>
+);
 
 /**
  * What a city goes by when there's no room for its name (issue 38): a traffic cone, a chip, a castle and an octopus. Each

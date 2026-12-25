@@ -45,7 +45,7 @@ export const SCIFI_TRAITS: readonly Trait[] = [
 
   /* Una Ware */
   { id: 'goodListener', name: 'Good listener', blurb: 'Twice the conversations. Adds 4 to them.', weights: { conversation: 2 }, mods: { conversation: 4 } },
-  { id: 'scenicRoute', name: 'Scenic route', blurb: 'A tenth longer. Adds 2 to finding the way.', drive: 1.1, mods: { route: 2 } },
+  { id: 'scenicRoute', name: 'Scenic route', blurb: 'Drives 10% slower. Adds 2 to finding the way.', drive: 1.1, mods: { route: 2 } },
   { id: 'sunglasses', name: 'The sunglasses', blurb: 'Adds 2 to police, crime and crowds. She would rather not discuss it.', mods: { police: 2, crime: 2, crowd: 2 } },
 ];
 

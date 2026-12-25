@@ -250,8 +250,15 @@ than it's tall. Once the game's on somebody's home screen it stays upright by it
 during the day: a badge, a gauge, a debt, the inspector and whatever's going on in the city. A tap outside one
 closes it and does nothing else. It used to press whatever was behind it too, which could be “Offer”.
 
+**A stopwatch with a red line through it is the clock not going** (issue 45). It's in the top right corner of every card
+there is during the day, by the time whenever that isn't moving, at a red light as well, and next to “Which way?”. The
+same sentence used to be at the bottom of every card. The words are next to it until somebody's closed a card, made
+their first choice or picked a way, and then they're gone for good.
+
 **A badge says exactly what it does.** The blurb comes first and it's still the joke. Under it is whatever the
-blurb was too short to say, worked out from the numbers the rules use: how much, how often and about what. When
+blurb was too short to say, worked out from the numbers the rules use: how much, how often and about what. How fast
+somebody drives is a percentage, “Drives 15% faster”, because “a seventh faster” had to be read twice (issue 45). It's
+the time that it goes by, so 25% faster is a 20 minute ride in 15. Only chances never get a number. When
 the blurb's said it all, there's nothing under it. In the list of drivers a tap on a badge opens its card and
 anywhere else picks the driver. “Hidden” has a card as well, and all it says is how to find out.
 
@@ -316,12 +323,35 @@ them was you.
   the only thing on the screen that isn't us or you.
 - **The choices are yours,** so your face is next to “What do you do?” right above them. They stay one above the other:
   side by side, the second one ran off a phone unless both said a lot less.
-- **8 is a place on the dice track,** with a line and the number, every time. Only the first encounter anybody gets
-  says it in words, while the dice are in the air.
-- **The clock's stopped, and that's said under the clock,** also only the first time. The two bars in front of the time
-  say it after that.
+- **8 is a place on the dice track,** with a line and “8+” on the end of it, every time. The number was in the bar, next
+  to “Fine”, and it looked like part of the word (issue 44). It's what the line's called, so it's under the line. Only
+  the first encounter anybody gets says it in words, while the dice are in the air.
+- **Under that is the sum:** “Rolled 5”, what's been added and taken off, and what it comes to. It was “9 dice”, and
+  there were only ever two.
+- **The clock's stopped, and that's said under the clock,** also only the first time. The watch in front of the time
+  says it after that.
+- **Something that comes to nothing isn't mentioned.** You can't lose ƒ10 when you've got ƒ0, so nobody's told “±ƒ0 A
+  street light”. The receipt only says what an appointment came to if it came to something.
 - **A swipe makes the dice swing,** both of them, the way the finger went. It's for show, like a tap, and neither does
   anything while they're rolling.
+
+## Disaster, Rough, Fine, Brilliant
+
+Issues 44, 45 and 46. Somebody who played it asked what “Rough” meant. It was orange on the dice, red in the heading
+right underneath, a sentence in the results and “a roll that goes badly” on a card.
+
+- **There are four names, in four colours, and they're the same everywhere:** on the dice, in the heading, in “What
+  happened” and on the cards that say what moves a gauge. They don't change with the time of day, because by then
+  somebody's learned them. There are no pictures to go with them, which would have been four more things to learn.
+- **A label says what the dice came to and nothing else.** It's kept with everything that happens, so nobody works it
+  out from what it cost. About three in a hundred look odd because of that: Kev's nan can turn a disaster into
+  something good, and it still says Disaster, because that's what was rolled. On the encounter itself the heading's the
+  name of whatever stepped in.
+- **“No roll” is grey,** and it's about one in four: something certain, somebody cancelling, or a bonus at the end.
+- **They're all as wide as “Brilliant”,** so the names after them start in the same place, whoever's face is there.
+
+If people still ask what “Rough” is, plainer names are the next thing to try: Disaster, Bad, Good and Brilliant.
+Claude picked “No roll”, “8+” and what the watch looks like.
 
 ## Choosing a driver, with the clock running
 
@@ -358,7 +388,9 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
 - **While you're choosing, how early or late you'd be hangs under the clock** (issue 43). The countdown isn't on that
   screen, and “6–9 min lost” means nothing without it. Same words and colours as the countdown, and it's there again if
   somebody offers to put right what's just gone wrong.
-- **The end of a journey starts with what happened,** in the order it did, with numbers. What you made or lost on it is
+- **The end of a journey starts with what happened,** in the order it did: how it went, what it was, and the time and
+  money (issue 46). What was said about it was on the screen when it happened, so it isn't there again. The faces are
+  only there when more than one driver took you. What you made or lost on it is
   next to your money, so that the receipt's only there for anybody who wants to check. The button says what's next, or
   why nothing is.
 - **None of this changes the day.** The money, the dice, the times and what can happen are the same.
@@ -804,6 +836,10 @@ thirteen who were there first. Booking, the road and the money work the way they
   gauge, now and later. One you can't use says why. If all it does is move the gauge, and the gauge can't go any
   further, you can't use it, so nobody pays for a sandwich that does nothing. A bun does more than that, so Dollop
   can always have one.
+- **A gauge's card is always in the same order** (issue 45): where it is now, what each step does, and what moves it, with
+  a line for each. What moves it is the four results and a number, from the best to the worst, and next to those whatever
+  you can ask for. Each number is everything that happens at a stop like that. Ruts gets angrier at every stop and more
+  so at a bad one, and it says “Rough +2” and not “+1, and 1 more”.
 - **Some gauges are how you left them** when you get in again later the same day. Barry Burst stays fed,
   Gearshift stays worn out, Dollop stays hungry and Jiyoon keeps her streak. The next day it's forgotten.
 - **What you owe follows you.** A wish from Clementine takes 1 off every roll, whoever's driving, until it's

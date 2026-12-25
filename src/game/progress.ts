@@ -69,8 +69,8 @@ export interface Save {
   inspectorSince: number | null;
   /** The city that gets marked next. */
   inspectorNext: CityId;
-  /** The gauges they've read the card for. The rest open theirs by themselves. Missing from older saves, which haven't had any opened for them. */
-  explained: MeterId[];
+  /** The gauges they've read the card for, and `clock` once they've read what a stopped one looks like. The rest open theirs by themselves. Missing from older saves, which haven't had any opened for them. */
+  explained: (MeterId | 'clock')[];
   /** They were here before anything had to be opened, so it all is. Their saves don't mention it, which is how you can tell. */
   allOpen: boolean;
 }
