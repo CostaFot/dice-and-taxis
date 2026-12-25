@@ -594,8 +594,9 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   rhythm, or a gap in the right place, and it's the same in every city. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
 - **The radio's on until you're in the car, and then it's the theme.** Costa left that choice to Claude, 24
-  December 2026. It's only ever heard on a journey: nothing in the marketplace, the menus or the paper. It
-  opens with the tune, stays out of the way, and its last note lands as you arrive, however long that takes.
+  December 2026. It's only ever heard on a journey, or when somebody asks for it in a dossier: nothing in the
+  marketplace, the menus or the paper. It opens with the tune, stays out of the way, and its last note lands as
+  you arrive, however long that takes.
 - **The theme doesn't stop for encounters,** which the radio did. It carries on quietly, as if through a door,
   and doesn't care what happened. Stopping and starting for every one would have been a reaction, and the
   brief didn't want any.
