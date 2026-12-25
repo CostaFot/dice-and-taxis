@@ -1,11 +1,13 @@
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { OPEN } from '../content/cities.ts';
+import { driver, DRIVERS } from '../content/drivers.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
+import { POWERS } from '../content/powers.ts';
 import { gapAfter } from './chase.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
-import { CHASE, JOURNEYS, levelCost, LIVES, MARKET, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
+import { CHASE, JOURNEYS, levelCost, LIVES, MARKET, OPENS_AT, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
 import type { AbilityId, CityId, DriverId, Highlight, Loadout, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
@@ -21,6 +23,8 @@ export interface Trip {
 export interface History {
   /** Journeys finished together. */
   trips: number;
+  /** The cities those were in. Missing from before anybody kept track, so ask `citiesWith`. */
+  cities?: CityId[];
   first: Trip | null;
   last: Trip | null;
   /** What they said the last time. */
@@ -61,6 +65,8 @@ export interface Save {
   inspectorNext: CityId;
   /** The gauges they've read the card for. The rest open theirs by themselves. Missing from older saves, which haven't had any opened for them. */
   explained: MeterId[];
+  /** They were here before anything had to be opened, so it all is. Their saves don't mention it, which is how you can tell. */
+  allOpen: boolean;
 }
 
 export const newSave = (): Save => ({
@@ -82,6 +88,7 @@ export const newSave = (): Save => ({
   inspectorSince: null,
   inspectorNext: 'normal',
   explained: [],
+  allOpen: false,
 });
 
 export interface Level {
@@ -102,6 +109,31 @@ export function levelFor(points: number): Level {
   const name = LEVEL_NAMES[Math.min(number, LEVEL_NAMES.length) - 1] ?? 'Feared';
   return { number, name, into, cost: levelCost(number) };
 }
+
+/** Something that isn't there on the first day: a city, or the drivers there's more to. */
+export type Opening = { level: number } & ({ city: CityId } | { drivers: readonly DriverId[] });
+
+/** All of it, in the order it comes. */
+export const OPENINGS: readonly Opening[] = [
+  { level: OPENS_AT.powers, drivers: DRIVERS.filter(({ id, city }) => POWERS[id] && !city).map(({ id }) => id) },
+  ...OPEN.map((city) => ({ level: OPENS_AT.cities[city], city })),
+]
+  .filter(({ level }) => level > 1)
+  .sort((a, b) => a.level - b.level);
+
+const isOpen = ({ allOpen, points }: Save, level: number): boolean => allOpen || levelFor(points).number >= level;
+
+/** The cities they can have a day in. */
+export const citiesFor = (save: Save): CityId[] => OPEN.filter((id) => isOpen(save, OPENS_AT.cities[id]));
+
+/** Whether it's too soon for anybody with a gauge, favours or debts. */
+export const onBasics = (save: Save): boolean => !isOpen(save, OPENS_AT.powers);
+
+/** What's opened between one day and the next. */
+export const openedSince = (before: Save, after: Save): Opening[] => OPENINGS.filter(({ level }) => !isOpen(before, level) && isOpen(after, level));
+
+/** What there is to look forward to, if there's anything left. */
+export const opensNext = (save: Save): Opening | undefined => OPENINGS.find(({ level }) => !isOpen(save, level));
 
 const rank = (save: Save, id: PerkId): number => save.perks[id] ?? 0;
 
@@ -192,6 +224,9 @@ export function milestoneOf(run: Run, before: Save): Milestone | null {
 
 const NOTHING_YET: History = { trips: 0, first: null, last: null, review: null, news: null };
 
+/** Where they've driven you. Any journeys from before anybody kept track count as Normal City, or the only city they've ever been in. */
+export const citiesWith = (id: DriverId, { trips, cities }: History): CityId[] => cities ?? (trips > 0 ? [driver(id).city ?? 'normal'] : []);
+
 /** The bigger story, or the newer one if there's nothing in it. */
 function clipped(kept: History['news'], item: Highlight, day: number): History['news'] {
   if (!item.news) return kept;
@@ -211,7 +246,8 @@ export function historyWith({ history, days }: Save, run: Run | null): Save['his
     if (!review || arrivedAt === null) continue;
     const had = all[review.driver] ?? NOTHING_YET;
     const trip = { day, to: appointment(id).title, spare: Math.floor(deadline - arrivedAt) };
-    all[review.driver] = { ...had, trips: had.trips + 1, first: had.first ?? trip, last: trip, review: { stars: review.stars, text: review.text } };
+    const cities = [...new Set([...citiesWith(review.driver, had), cityOf(run as Run)])];
+    all[review.driver] = { ...had, trips: had.trips + 1, cities, first: had.first ?? trip, last: trip, review: { stars: review.stars, text: review.text } };
   }
   return all;
 }
@@ -232,7 +268,8 @@ export function markedIn(save: Save): CityId | null {
   const since = countedFrom(save);
   const gap = since === null ? 0 : save.days + 1 - since;
   if (gap < CHASE.every[0] || gap > CHASE.every[1]) return null;
-  return OPEN.includes(save.inspectorNext) ? save.inspectorNext : (OPEN[0] ?? null);
+  const open = citiesFor(save);
+  return open.includes(save.inspectorNext) ? save.inspectorNext : (open[0] ?? null);
 }
 
 /** What their next day's got to do with the inspector, if they spend it here. He's there from the day he's due until he's been seen or the marks are over. */
@@ -248,6 +285,7 @@ function inspectorAfter(save: Save, run: Run): Pick<Save, 'inspector' | 'inspect
   // Getting away from him counts. You've got to have seen him to do it.
   const seen = run.chase?.ended !== undefined;
   const marked = markedIn(save);
+  const open = citiesFor(save);
   // Somebody who's just started has been counting since before their first day, so it's the same days for everybody.
   const since = countedFrom(save) ?? (save.days === 0 ? 0 : day);
   const again = seen || day >= since + CHASE.every[1];
@@ -256,7 +294,7 @@ function inspectorAfter(save: Save, run: Run): Pick<Save, 'inspector' | 'inspect
     inspector: seen ? { ...save.inspector, [cityOf(run)]: day } : save.inspector,
     inspectorDue: again || save.inspectorDue === null ? from + gapAfter(run.seed) : save.inspectorDue,
     inspectorSince: from,
-    inspectorNext: marked ? (OPEN[(OPEN.indexOf(marked) + 1) % OPEN.length] ?? marked) : save.inspectorNext,
+    inspectorNext: marked ? (open[(open.indexOf(marked) + 1) % open.length] ?? marked) : save.inspectorNext,
   };
 }
 

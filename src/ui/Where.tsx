@@ -1,54 +1,78 @@
-import { useRef } from 'react';
+import { type CSSProperties, useRef, useState } from 'react';
 import { CityMap } from '../art/CityMap.tsx';
-import { Icon } from '../art/icons.tsx';
+import { Emblem, Icon } from '../art/icons.tsx';
 import { Notice } from '../art/inspector.tsx';
 import { INK } from '../art/kit.tsx';
 import { LANDMARKS } from '../art/landmarks.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { CITIES, OPEN } from '../content/cities.ts';
 import { DRIVERS } from '../content/drivers.ts';
+import { OPENS_AT } from '../game/tuning.ts';
 import type { CityId } from '../game/types.ts';
 import { STRIP, useShape, useStatusBar } from './hooks.ts';
 import { UNUSUAL } from './Inspector.tsx';
 import { Sheet } from './parts.tsx';
-import { game, marked } from './store.ts';
+import { game, marked, open } from './store.ts';
 
 /** Far enough out to see how the roads go, and for the map to leave its names off. */
 const SCALE = 0.34;
-/** The skyline's own size. The card shows as much of it as there's room for. */
+/** The skyline's own size. Whatever it's on shows as much of it as there's room for. */
 const SKYLINE = { width: 300, height: 92 };
+
+/** The two who only drive here. */
+export const localsOf = (id: CityId) => DRIVERS.filter(({ city }) => city === id);
+
+/** What stands along the front of a city, all in one colour. */
+const Skyline = ({ id }: { id: CityId }) => (
+  <svg className={`where-skyline map-${id} map-day`} viewBox={`0 0 ${SKYLINE.width} ${SKYLINE.height}`} aria-hidden="true">
+    <filter id={`shade-${id}`}>
+      <feFlood floodColor={INK} />
+      <feComposite in2="SourceAlpha" operator="in" />
+    </filter>
+    <g filter={`url(#shade-${id})`}>
+      {CITIES[id].skyline.map(([landmark, at, size = 1]) => {
+        const Drawing = LANDMARKS[landmark];
+        return (
+          <g key={landmark} transform={`translate(${at} ${SKYLINE.height}) scale(${size})`}>
+            <Drawing />
+          </g>
+        );
+      })}
+    </g>
+  </svg>
+);
+
+/** What you'd see of a city from a long way up, which is how it looks on anything that's about the whole of it. */
+export function FromAfar({ id }: { id: CityId }) {
+  const frame = useRef<HTMLSpanElement>(null);
+  const shape = useShape(frame);
+  const { middle: [x, y] } = CITIES[id];
+  return (
+    <span className="where-map" ref={frame}>
+      <CityMap city={id} view={{ x, y, width: shape.width / SCALE }} shape={shape} light="day" conditions={[]} smooth={false} />
+      <Skyline id={id} />
+    </span>
+  );
+}
 
 /** The two who only drive here have no dossiers to open, because the whole card is one button. */
 function City({ id, unusual }: { id: CityId; unusual: boolean }) {
-  const frame = useRef<HTMLSpanElement>(null);
-  const shape = useShape(frame);
-  const { name, line, middle: [x, y], skyline } = CITIES[id];
-  const locals = DRIVERS.filter(({ city }) => city === id);
+  const { name, line } = CITIES[id];
+  const locals = localsOf(id);
   return (
     <button type="button" className="where-city" onClick={() => game.go(id)}>
-      <span className="where-map" ref={frame}>
-        <CityMap city={id} view={{ x, y, width: shape.width / SCALE }} shape={shape} light="day" conditions={[]} smooth={false} />
-        <svg className={`where-skyline map-${id} map-day`} viewBox={`0 0 ${SKYLINE.width} ${SKYLINE.height}`} aria-hidden="true">
-          <g filter="url(#shade)">
-            {skyline.map(([landmark, at, size = 1]) => {
-              const Drawing = LANDMARKS[landmark];
-              return (
-                <g key={landmark} transform={`translate(${at} ${SKYLINE.height}) scale(${size})`}>
-                  <Drawing />
-                </g>
-              );
-            })}
-          </g>
-        </svg>
-        {unusual && (
-          <span className="where-unusual">
-            <Notice size={20} />
-            {UNUSUAL}
-          </span>
-        )}
-      </span>
+      <FromAfar id={id} />
+      {unusual && (
+        <span className="where-unusual">
+          <Notice size={20} />
+          {UNUSUAL}
+        </span>
+      )}
       <span className="where-says">
-        <strong>{name}</strong>
+        <strong>
+          <Emblem id={id} size={24} />
+          {name}
+        </strong>
         <span>{line}</span>
       </span>
       <span className="where-locals" role="img" aria-label={`${locals.map((d) => d.name).join(' and ')} only drive here`}>
@@ -60,10 +84,28 @@ function City({ id, unusual }: { id: CityId; unusual: boolean }) {
   );
 }
 
+/** One that isn't open yet. It can still be pressed, by anybody who hasn't seen why not, and then it points at the reason. */
+function Closed({ id }: { id: CityId }) {
+  const [asked, setAsked] = useState(0);
+  return (
+    <button type="button" className="where-closed" aria-disabled="true" onClick={() => setAsked(asked + 1)}>
+      <strong>
+        <Emblem id={id} size={24} />
+        {CITIES[id].name}
+      </strong>
+      <span key={asked} className={asked > 0 ? 'where-until where-until-asked' : 'where-until'}>
+        <Icon name="lock" size={17} />
+        Opens at level {OPENS_AT.cities[id]}
+      </span>
+    </button>
+  );
+}
+
 /** Which city the day's in. One press and you're there. */
 export function Where() {
   useStatusBar(STRIP);
   const watched = marked();
+  const ready = open();
   return (
     <>
       <header className="top photo-top">
@@ -72,15 +114,12 @@ export function Where() {
         </button>
         <strong>Which city?</strong>
       </header>
-      <svg width={0} height={0} aria-hidden="true" className="where-shade">
-        <filter id="shade">
-          <feFlood floodColor={INK} />
-          <feComposite in2="SourceAlpha" operator="in" />
-        </filter>
-      </svg>
-      <Sheet name="where" className="sheet-page">
-        {OPEN.map((id) => (
+      <Sheet name="where" className="sheet-page" style={{ '--open': ready.length } as CSSProperties}>
+        {ready.map((id) => (
           <City key={id} id={id} unusual={id === watched} />
+        ))}
+        {OPEN.filter((id) => !ready.includes(id)).map((id) => (
+          <Closed key={id} id={id} />
         ))}
       </Sheet>
     </>

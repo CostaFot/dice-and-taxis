@@ -2,7 +2,7 @@ import { OPEN } from '../src/content/cities.ts';
 import { CONDITIONS } from '../src/content/conditions.ts';
 import { INSPECTOR } from '../src/content/inspector.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
-import { bank, chaseFor, levelFor, loadoutFor, markedIn, newSave, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
+import { bank, chaseFor, levelFor, loadoutFor, markedIn, newSave, onBasics, OPENINGS, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import { CHASE, JOURNEYS } from '../src/game/tuning.ts';
 import type { Run } from '../src/game/types.ts';
@@ -17,7 +17,10 @@ const DAYS = Number(process.argv[2] ?? 2000);
 const CITY = OPEN.find((id) => id === (process.argv[3] ?? 'normal'));
 if (!CITY) throw new Error(`There’s ${OPEN.join(', ')}`);
 
-const maxed: Save = { ...newSave(), perks: Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks])) };
+const maxed: Save = { ...newSave(), allOpen: true, perks: Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks])) };
+
+/** Who turns up for them. Nobody's a beginner in a city that wasn't open to one. */
+const basics = (save: Save): boolean => CITY === 'normal' && onBasics(save);
 
 const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / Math.max(1, values.length);
 const percent = (value: number) => `${(value * 100).toFixed(0)}%`.padStart(4);
@@ -28,7 +31,7 @@ function report(label: string, save: Save, style: Style) {
   for (let seed = 1; seed <= DAYS; seed++) {
     // The inspector's about as often as he would be for one person playing every day.
     const chase = seed % CHASE.every[0] === 0 ? { chase: { again: seed % 2 === 0 } } : {};
-    const run = startRun({ seed: seed * 7907, city: CITY, loadout: loadoutFor(save), known: save.known, ...chase });
+    const run = startRun({ seed: seed * 7907, city: CITY, loadout: loadoutFor(save), known: save.known, basics: basics(save), ...chase });
     traces.push(play(run, style));
     runs.push(run);
   }
@@ -92,7 +95,7 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   for (let day = 1; day <= 20; day++) {
     const { known, met, heard } = save;
     // They only ever go to the one city, so he always comes to that.
-    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1, ...chaseFor(save, markedIn(save) ?? CITY) });
+    const run = startRun({ seed: career * 1000 + day, city: CITY, loadout: loadoutFor(save), known, met, heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 1, basics: basics(save), ...chaseFor(save, markedIn(save) ?? CITY) });
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
     save = bank(save, run);
@@ -105,4 +108,8 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
 const wins = careers.map((career) => career.firstWin).filter((day) => day > 0).sort((a, b) => a - b);
 console.log(`\ncareers: first finished day is day ${wins[Math.floor(wins.length / 2)]} (median), ${percent(wins.length / careers.length)} manage it within 20`);
 console.log('level after day 1, 3, 5, 10, 20:', [0, 2, 4, 9, 19].map((i) => mean(careers.map((c) => c.levels[i] ?? 0)).toFixed(1)).join(', '));
+console.log('open after this many days, for half of them and for nine in ten:', OPENINGS.map((opening) => {
+  const after = careers.map(({ levels }) => (levels.findIndex((level) => level >= opening.level) + 1 || Infinity)).sort((a, b) => a - b);
+  return `${'city' in opening ? opening.city : `the other ${opening.drivers.length} drivers`} ${after[Math.floor(after.length / 2)]} and ${after[Math.floor(after.length * 0.9)]}`;
+}).join(', '));
 console.log('encounters they’ve had before, on day 2, 3, 4, 5, 10:', [1, 2, 3, 4, 9].map((i) => percent(mean(careers.map((c) => c.repeats[i] ?? 0))).trim()).join(', '));

@@ -183,6 +183,13 @@ export function play(run: Run, style: Style, watch?: (run: Run) => void): Trace 
         }
         if (run.market.bid || think > 0) break;
         think = style.reaction * 0.5;
+        // Nobody else is coming until they've tapped somebody, so there's nothing to hold out for yet.
+        if (run.market.held) {
+          const first = run.market.slots.find((offer) => offer !== null);
+          if (first) perform(run, { type: 'select', key: first.key });
+          waited = 0;
+          break;
+        }
         const offer = chooseOffer(run, style, waited);
         if (!offer) break;
         perform(run, { type: 'select', key: offer.key });

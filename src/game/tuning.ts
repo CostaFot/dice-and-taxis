@@ -1,4 +1,4 @@
-import type { Rarity, Stars } from './types.ts';
+import type { CityId, Rarity, Stars } from './types.ts';
 
 /**
  * Every number that decides how hard the game is. Change them here, then run
@@ -215,6 +215,16 @@ export const SCORE = {
 
 /** Score needed to go from one loyalty level to the next. */
 export const levelCost = (level: number): number => 250 + 160 * (level - 1);
+
+/**
+ * The level each part of the game opens at. Most people have had two days by level 4, and then it's about one more each,
+ * so they know their way round before there's any more of it.
+ */
+export const OPENS_AT = {
+  cities: { normal: 1, future: 5, fantasy: 6, eldritch: 7 } satisfies Record<CityId, number>,
+  /** The drivers with a gauge, favours or debts. */
+  powers: 4,
+};
 
 /**
  * How many journeys a driver has to finish with you before each thing about them comes out, and

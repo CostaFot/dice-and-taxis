@@ -17,23 +17,23 @@ import { nameIn, plain } from '../src/game/gossip.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { isTurn, movesNow, owe } from '../src/game/powers.ts';
 import { slipIn } from '../src/game/familiar.ts';
-import { type History, historyWith, loadoutFor, milestoneOf, newSave, type Save } from '../src/game/progress.ts';
+import { citiesFor, type History, historyWith, loadoutFor, milestoneOf, newSave, type Save, scoreRun } from '../src/game/progress.ts';
 import { remarks } from '../src/game/remark.ts';
 import { startRun } from '../src/game/run.ts';
 import { partingFrom } from '../src/game/singing.ts';
 import { timeLeft } from '../src/game/time.ts';
-import { FAMILIAR } from '../src/game/tuning.ts';
+import { FAMILIAR, OPENS_AT } from '../src/game/tuning.ts';
 import { SOMEBODY } from '../src/game/you.ts';
 import { isDialogue } from '../src/ui/format.ts';
 import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
-import { called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
+import { at, booking, called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
  *
- * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier and everything they say about each other and to the player, the photo, who's travelling, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
+ * npm run screens          the city to choose, the countdown, everything that can be going on, the inspector, the biggest sums, every driver's report, every choice, every driver, everything they can turn into, the cards that explain it, their dossier and everything they say about each other and to the player, the photo, who's travelling, everything a day can bring, a phone on its side, the front page and both papers in every city on every size of phone, then a few days played through the real buttons
  * npm run screens -- 10    ten days instead
  *
  * Set PORT if something else is using 5199, and ONLY=papers,editions,play for some of it.
@@ -67,7 +67,7 @@ function look(): string[] {
     const scrolls = element.closest('.scroll, .rows') !== null;
     // Drivers slide in from the side, so they're allowed to be off it.
     if (!element.closest('.row') && (box.right > phone.right + 1 || box.left < phone.left - 1)) say('off the side', element);
-    if (!scrolls && box.bottom > phone.bottom + 1) say('off the bottom', element);
+    if (!scrolls && !element.closest('.unlocks') && box.bottom > phone.bottom + 1) say('off the bottom', element);
     if (element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0 && getComputedStyle(element).overflowX === 'hidden') say('cut short', element);
     if (element.matches('.ability') && element.scrollWidth > element.clientWidth) say('cut short', element);
     if (element.matches('.row-line, .gauge, .move, .choice, .ability') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
@@ -160,6 +160,9 @@ async function open(page: Page, run: Run, days = 1, rest: Partial<Save> = {}): P
   await sleep(80);
 }
 
+/** Every perk there is, for somebody who's never asked to pick one. */
+const perks = Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks]));
+
 /** Something that helps or hurts this driver, for the little number after their trait. */
 const affects = ({ traits, hidden, city = 'normal' }: Driver): ConditionId[] =>
   CONDITION_LIST.filter((item) => item.city === city && [...traits, hidden].some((id) => item.traitMods?.[id])).map(({ id }) => id).slice(0, 1);
@@ -179,6 +182,7 @@ async function cast(page: Page): Promise<void> {
       const people = [...locals, ...DRIVERS.filter((d) => !locals.includes(d)).slice(0, Math.max(0, slots - locals.length))];
       const day = startRun({ seed: 1, city, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
       perform(day, { type: 'start' });
+      day.market.held = false;
       for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
       day.market.wave = 99;
       // Something for everybody who likes something, because there's a number for that.
@@ -317,8 +321,8 @@ async function powers(page: Page): Promise<void> {
     run.money = money;
     return run;
   };
-  const booking = owing(1, 995);
-  perform(booking, { type: 'start' });
+  const market = owing(1, 995);
+  perform(market, { type: 'start' });
 
   const scrolls = `(() => { const words = document.querySelector('.sheet .scroll'); return words !== null && words.scrollHeight > words.clientHeight + 1; })()`;
   for (const [width, height] of PHONES) {
@@ -335,7 +339,7 @@ async function powers(page: Page): Promise<void> {
       if (spills === null) report('nothing opens from the gauge', where);
       else if (spills) report('has to scroll the card about the gauge', where);
     }
-    for (const [name, run] of Object.entries({ 'owing two people': owing(1, 995), 'owing two people and broke': owing(1, 5), 'owing two people, booking': booking })) {
+    for (const [name, run] of Object.entries({ 'owing two people': owing(1, 995), 'owing two people and broke': owing(1, 5), 'owing two people, booking': market })) {
       await open(page, run);
       await check(page, `${width}×${height}, ${name}`);
     }
@@ -353,8 +357,7 @@ const middle = (page: Page, selector: string) =>
  * stop for a card however it's opened and start again however it's closed, and a gauge, which opens its own once.
  */
 async function cards(page: Page): Promise<void> {
-  const day = newRun();
-  perform(day, { type: 'start' });
+  const day = booking();
   until(day, () => day.market.slots.every(Boolean));
   const [offer] = day.market.slots;
   if (!offer) throw new Error('Nobody about');
@@ -561,7 +564,6 @@ async function reports(page: Page): Promise<void> {
 
 /** More money than anybody's going to have, with every button there is: on offer, haggled over, being thought about, and with nobody chosen. */
 async function sums(page: Page): Promise<void> {
-  const perks = Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks]));
   const day = startRun({ seed: 1, loadout: loadoutFor({ ...newSave(), perks }) });
   perform(day, { type: 'start' });
   Object.assign(day, { money: 995 });
@@ -892,7 +894,6 @@ async function glowSwitch(page: Page, where: string): Promise<void> {
 
 /** The home screen, for somebody new and for somebody who's been at it a while, and then the change log. */
 async function home(page: Page): Promise<void> {
-  const perks = Object.fromEntries(PERK_LIST.map((perk) => [perk.id, perk.ranks]));
   const everybody = DRIVERS.map(({ id }) => id);
   // They've read all of it for every other one.
   const history = Object.fromEntries(everybody.map((id) => [id, { trips: FAMILIAR.talent, first: null, last: null, review: null, news: null }]));
@@ -967,8 +968,7 @@ async function passengers(page: Page): Promise<void> {
 
 /** On its side, a phone gets asked to turn round, and the clock waits. Half a phone's screen is only a small one. */
 async function sideways(page: Page): Promise<void> {
-  const run = newRun();
-  perform(run, { type: 'start' });
+  const run = booking();
   const clock = `document.querySelector('.meter')?.textContent`;
   for (const [width, height] of [[568, 320], [800, 300], [844, 390], [932, 430]] as const) {
     await page.size(390, 844);
@@ -993,21 +993,36 @@ async function sideways(page: Page): Promise<void> {
   if (await page.ask<boolean>(`document.querySelector('.sideways') !== null`)) report('asked to turn a phone that’s the right way up', '412×400');
 }
 
-/** Every city there is to go to, all on the one screen. */
+/** Every city there is to go to, all on the one screen, with the ones that aren't open yet. */
 async function where(page: Page): Promise<void> {
+  await start(page, { ...at(OPENS_AT.cities.future - 1), perks, days: 1, you: SOMEBODY });
+  await page.ask(`document.querySelector('.where-to').click()`);
+  await sleep(200);
+  if (!(await page.ask<boolean>(`document.querySelector('.sheet-brief') !== null`))) report('asked which city when there’s only one', 'which city');
   for (const [width, height] of PHONES) {
     await page.size(width, height);
-    await start(page, { ...newSave(), days: 1, you: SOMEBODY });
-    await page.ask(`document.querySelector('.where-to').click()`);
-    await sleep(200);
-    if ((await page.ask<number>(`document.querySelectorAll('.where-city').length`)) !== OPEN.length) throw new Error('No cities');
-    await check(page, `${width}×${height}, which city`);
+    // From the first level with anything to choose, until there's nothing left that isn't open.
+    for (let level = OPENS_AT.cities.future; level <= OPENS_AT.cities.eldritch; level++) {
+      const where = `${width}×${height}, which city at level ${level}`;
+      const save = { ...at(level), perks, days: 1, you: SOMEBODY };
+      const open = citiesFor(save).length;
+      await start(page, save);
+      await page.ask(`document.querySelector('.where-to').click()`);
+      await sleep(200);
+      if ((await page.ask<string>(`['.where-city', '.where-closed'].map((which) => document.querySelectorAll(which).length).join()`)) !== `${open},${OPEN.length - open}`) report('not the cities it should be', where);
+      await check(page, where);
+      if (open === OPEN.length) continue;
+      await page.ask(`document.querySelector('.where-closed').click()`);
+      await sleep(80);
+      if (!(await page.ask<boolean>(`document.querySelector('.where-closed') !== null`))) report('went to a city that isn’t open', where);
+      await check(page, `${where}, asking for one that isn’t open`);
+    }
     // With something going on in one of them, which can't make any difference to the size of anything.
     const sizes = `JSON.stringify([...document.querySelectorAll('.where-city')].map((element) => { const { top, height } = element.getBoundingClientRect(); return [top, height].map(Math.round); }))`;
     const before = await page.ask<string>(sizes);
     for (const city of OPEN) {
       const where = `${width}×${height}, something going on in ${city}`;
-      await start(page, { ...newSave(), days: 8, inspectorSince: 0, inspectorDue: 9, inspectorNext: city, you: SOMEBODY });
+      await start(page, { ...newSave(), days: 8, allOpen: true, inspectorSince: 0, inspectorDue: 9, inspectorNext: city, you: SOMEBODY });
       await page.ask(`document.querySelector('.where-to').click()`);
       await sleep(200);
       await check(page, where);
@@ -1019,8 +1034,80 @@ async function where(page: Page): Promise<void> {
   }
 }
 
+/**
+ * What's new at the end of a day, for every number of people and every opening there could be with them, open from the
+ * start. Then the busiest of them for somebody who'd rather press things.
+ */
+async function unlocks(page: Page): Promise<void> {
+  const day = played.find((run) => run.city === 'normal' && run.ending === 'complete') as Run;
+  // Whoever takes up the most room first.
+  const people = DRIVERS.filter(({ id, city }) => !city && !POWERS[id]).sort((a, b) => b.short.length - a.short.length).map(({ id }) => id);
+  const { powers, cities } = OPENS_AT;
+  /** From the last receipt to whatever's new, having got to this level from that one. With no levels, everything was open already. */
+  const show = async (met: number, from?: number, to?: number) => {
+    const points = from && to ? Math.max(at(from).points, at(to).points - scoreRun(day).total) : 0;
+    const save = { ...VETERAN, allOpen: !to, points, perks };
+    await open(page, { ...day, met: people.slice(0, met), phase: 'results', ending: null }, 3, save);
+    await press(page, '.actions .button');
+    if (!(await landed(page, '.paper'))) throw new Error('No paper before what’s new');
+    await press(page, '.actions .button');
+    await sleep(80);
+    await press(page, '.actions .button');
+    await sleep(80);
+  };
+  const cards = `document.querySelectorAll('.unlock').length + ',' + document.querySelectorAll('.unlock-back').length`;
+  await page.size(360, 640);
+  await page.calm(true);
+  const mixes = [['nothing else', 0], ['the drivers', 1, powers - 1, powers], ['a city', 1, cities.eldritch - 1, cities.eldritch], ['both', 2, powers - 1, cities.future]] as const;
+  for (const [name, extra, from, to] of mixes) {
+    for (const met of [0, 1, 2, 3, 4, 5, 6, 7]) {
+      if (met + extra === 0) continue;
+      await show(met, from, to);
+      if ((await page.ask<string>(cards)) !== `${met + extra},0`) report('not the cards it should be', `what’s new, ${met} people and ${name}`);
+      for (const [width, height] of PHONES) {
+        await page.size(width, height);
+        await sleep(80);
+        const where = `${width}×${height}, what’s new, ${met} people and ${name}`;
+        await check(page, where);
+        // The least there's room for on the smallest phone with both of them is six, so it only has to fit when it can.
+        const over = await page.ask<number>(`document.querySelector('.unlocks').scrollHeight - document.querySelector('.unlocks').clientHeight`);
+        if (over > 0 && (height >= 640 && met <= 6)) report(`${over}px too tall`, where);
+      }
+      await page.size(360, 640);
+    }
+  }
+  await page.calm(false);
+  await show(6, powers - 1, cities.future);
+  await check(page, 'what’s new, before any of it’s open');
+  await press(page, '.unlock-back');
+  await sleep(80);
+  await press(page, '.actions .button');
+  await sleep(3500);
+  if ((await page.ask<string>(cards)) !== '8,0') report('one press doesn’t open all of it', 'what’s new');
+  await check(page, 'what’s new, with everything open');
+  await press(page, '.actions .button');
+  await sleep(200);
+  if (await page.ask<boolean>(`document.querySelector('.unlocks') !== null`)) report('there’s no way out of it', 'what’s new');
+
+  // A city and all those faces together would be too much flashing, so the second one that's tapped waits for the first,
+  // whatever else gets tapped in the meantime. They'd go by themselves in the end, but not this soon.
+  for (const [first, second] of [['place', 'crowd'], ['crowd', 'place']]) {
+    await show(1, powers - 1, cities.future);
+    const tapped = await page.ask<string>(`(async () => {
+      for (const which of ['${first}', '${second}', 'person']) {
+        document.querySelector('.unlock-' + which + ' .unlock-back').click();
+        await new Promise((done) => setTimeout(done, 40));
+      }
+      return ${cards};
+    })()`);
+    if (tapped !== '3,1') report('they both go off together', `what’s new, ${first} and then ${second}`);
+    await sleep(1500);
+    if ((await page.ask<string>(cards)) !== '3,0') report('it’s forgotten that somebody tapped it', `what’s new, ${first} and then ${second}`);
+  }
+}
+
 /** Somebody who's seen it all, so that most days are ordinary. */
-const VETERAN: Partial<Save> = { best: 1e9, editions: Object.fromEntries(OPEN.map((city) => [city, 1])) };
+const VETERAN: Partial<Save> = { allOpen: true, best: 1e9, editions: Object.fromEntries(OPEN.map((city) => [city, 1])) };
 
 /** From the last receipt to whatever's printed about the day, which has to be this. */
 async function printed(page: Page, run: Run, save: Partial<Save>, paper: string): Promise<void> {
@@ -1158,7 +1245,7 @@ async function play(page: Page, days: number): Promise<void> {
       // A disaster shakes the car, and whatever's at the edge of it goes over. On a slow machine it's still rolling then.
       if (screen === 'encounter-result' || screen === 'encounter-rolling') await settle(page);
       await check(page, screen);
-      if (screen === 'over' && !last.startsWith('perks')) over += 1;
+      if (screen === 'over') over += 1;
       last = screen;
       since = Date.now();
     } else if (Date.now() - since > 20000) {
@@ -1175,6 +1262,7 @@ async function play(page: Page, days: number): Promise<void> {
     else if (screen === 'photo') await press(page, Math.random() < 0.8 ? '.photo-tabs button, .photo-options button, .photo-top button:last-child' : '.actions .button');
     else if (screen === 'encounter-setup') await press(page, '.choice');
     else if (screen.startsWith('perks')) await press(page, '.perk');
+    else if (screen === 'unlocks') await press(page, Math.random() < 0.5 ? '.unlock-back' : '.actions .button');
     // The middle of it is a light show, which a tap anywhere skips.
     else if (screen.startsWith('boot')) await press(page, '.boot-skip, .actions .button');
     else if (screen === 'brief') await press(page, '.actions .button, .choice');
@@ -1196,7 +1284,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
