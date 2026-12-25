@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.31.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Dossiers have a sound test. It plays a driver’s music from the first note to the last, and says who’s in the band.', ticket: 'COS-642', issue: 39 },
+      { says: 'There’s a different band for every city. You get each one by being driven there, and the rest say what’s missing.', ticket: 'COS-642', issue: 39 },
+      { says: 'It plays with the sound off too, because you pressed play.', ticket: 'COS-642', issue: 39 },
+    ],
+  },
+  {
     version: '0.30.0',
     date: '2026-12-25',
     changes: [

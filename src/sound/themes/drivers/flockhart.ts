@@ -57,7 +57,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'It glides, and everything works. It still stops, and waits for one small blip to catch up.',
+      how: 'Everything works, and everything glides. Then it all stops, and waits for one small blip to catch up.',
       band: () => ({
         step: 0.25,
         bar: 8,

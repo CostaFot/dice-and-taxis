@@ -127,7 +127,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A cello goes up the river on a barge, very slowly. A clarinet follows on the bank, and skips when it’s not looking.',
+      how: 'A cello goes up the river on a barge, very slowly. A clarinet follows on the bank, and skips when nobody’s looking.',
       band: () => {
         const by = (line: string) => shift(line, -3);
         const still = (chords: string) => by(comp(chords, 'x*7, . |', { mid: 'B3', size: 3 }));

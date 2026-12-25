@@ -48,7 +48,7 @@ export interface Theme {
   motif: string;
   /** What it says about them, for whoever changes it next. */
   idea: string;
-  /** `rage` is for anybody who turns the lights red. */
+  /** `how` is who's in the band, for anybody who plays it in a dossier. `rage` is for anybody who turns the lights red. */
   cities: Partial<Record<CityId, { how: string; band: () => Arrangement; rage?: Rage }>>;
 }
 

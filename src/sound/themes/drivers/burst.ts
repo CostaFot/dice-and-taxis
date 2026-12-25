@@ -102,7 +102,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'It goes up a level every time, until there aren’t any more levels. Then the fridge plays it, very quietly.',
+      how: 'The tune goes up a level every time, until there aren’t any more levels. Then the fridge plays it, very quietly.',
       band: () => {
         const seats: Seat[] = [
           { by: 'fmBass', on: 0, up: -12, loud: 0.85, pan: 0 },
@@ -184,7 +184,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'It gets bigger until the whole harbour’s standing up, and so is the water. Then it’s dinner time.',
+      how: 'The tune gets bigger until the whole harbour’s standing up, and so is the water. Then it’s dinner time.',
       band: () => {
         const by = -4;
         const seats: Seat[] = [

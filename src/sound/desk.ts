@@ -128,8 +128,10 @@ const places = new Map<Tune, number>();
 let stuck = 0;
 let buzzes: ReturnType<typeof setTimeout>[] = [];
 
+/** Whether there's something on the turntable, or about to be. */
+const spinning = (): boolean => turntable !== null && turntable.shown.is !== 'missing';
 /** Somebody who's asked for some music wants to hear it, whether or not they've got the sound on. */
-const wanted = (): boolean => now().sound.on === true || turntable !== null;
+const wanted = (): boolean => now().sound.on === true || spinning();
 
 function open(): Desk {
   // Any quicker than this and a phone can't keep up, and there are gaps in it.
@@ -451,7 +453,7 @@ const PATIENCE = 2;
 
 /** One band at a time. */
 function conduct(score: Score | null): void {
-  if (turntable) return;
+  if (spinning()) return;
   waiting = false;
   const on = awake();
   const ask = now().sound.music ? score : null;
@@ -522,17 +524,35 @@ export function whenRequested(tell: () => void): () => void {
   return () => requesters.delete(tell);
 }
 
+/** Takes off whatever's on there. */
+function lift(): void {
+  if (turntable?.out && desk) silence([turntable.out], desk.ctx.currentTime, 0.2);
+  turntable = null;
+}
+
+/** Everything else can go on again. */
+function backToNormal(): void {
+  passOn();
+  if (!desk) return;
+  if (wanted()) conduct(scoreFor(now()));
+  else sleep(desk);
+}
+
 /**
  * Plays somebody's music once, from the first note to the last, and nothing else until it's over. It's heard with the
  * sound off as well, because they've pressed play. Everything else goes through a knob that's turned down.
  */
 export function request(who: DriverId, city: CityId): void {
-  send();
+  lift();
   const mine: Turntable = { shown: { who, city, is: 'tuning' }, ends: Infinity };
   turntable = mine;
-  passOn();
+  const missing = () => {
+    mine.shown = { ...mine.shown, is: 'missing' };
+    backToNormal();
+  };
   wake();
-  if (!desk) return;
+  if (!desk) return missing();
+  passOn();
   const { ctx, cap, under } = desk;
   hush();
   bow();
@@ -544,14 +564,13 @@ export function request(who: DriverId, city: CityId): void {
     .catch(() => null)
     .then((it) => {
       if (turntable !== mine) return;
-      if (!it) mine.shown = { ...mine.shown, is: 'missing' };
-      else {
-        const out = ctx.createGain();
-        out.gain.value = it.loud * THEIRS;
-        out.connect(now().sound.on ? under : cap);
-        const starts = soon(ctx) + 0.1;
-        Object.assign(mine, { shown: { ...mine.shown, is: 'playing', how: it.how, long: it.long }, out, playing: it.play(ctx, out, starts), ends: starts + it.long });
-      }
+      // There's a new desk if the phone's been difficult, and this one belongs to the old one.
+      if (!it || desk?.ctx !== ctx) return missing();
+      const out = ctx.createGain();
+      out.gain.value = it.loud * THEIRS;
+      out.connect(now().sound.on ? under : cap);
+      const starts = soon(ctx) + 0.1;
+      Object.assign(mine, { shown: { ...mine.shown, is: 'playing', how: it.how, long: it.long }, out, playing: it.play(ctx, out, starts), ends: starts + it.long });
       passOn();
     });
 }
@@ -559,13 +578,8 @@ export function request(who: DriverId, city: CityId): void {
 /** Sends them home, and whatever was on before comes back. */
 export function send(): void {
   if (!turntable) return;
-  const { out } = turntable;
-  turntable = null;
-  passOn();
-  if (!desk) return;
-  if (out) silence([out], desk.ctx.currentTime, 0.2);
-  if (wanted()) conduct(scoreFor(now()));
-  else sleep(desk);
+  lift();
+  backToNormal();
 }
 
 /** The next bit of it. The last note's allowed to ring. */
@@ -650,7 +664,7 @@ export function listen(): void {
   setInterval(() => {
     const on = awake();
     if (!on) return;
-    if (turntable) return spin(on, turntable);
+    if (turntable && spinning()) return spin(on, turntable);
     band?.tick(band.score);
     if (!band || waiting) conduct(scoreFor(now()));
   }, 60);

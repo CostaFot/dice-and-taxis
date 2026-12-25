@@ -57,7 +57,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'Every time she storms out, the whole building loses power. It comes back on when she does, somewhere else.',
+      how: 'Every time she storms out, the whole building loses power. It comes back when she does, in a different key.',
       band: () => ({
         step: 0.1875,
         bar: 8,

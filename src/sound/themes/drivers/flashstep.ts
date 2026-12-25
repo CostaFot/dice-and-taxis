@@ -61,7 +61,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'A clean, empty lobby. Something’s been running underneath the whole time, and they can’t find the switch.',
+      how: 'A clean, empty lobby. Something’s been running underneath it since before it was built.',
       band: () => ({
         step: 0.119,
         bar: 8,

@@ -134,7 +134,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'You hear it go round the corner three times. It only went once. Somebody’s folded the street.',
+      how: 'You hear the tune go round the corner three times. It only went once. Somebody’s folded the street.',
       band: () => {
         const by = (line: string) => shift(line, -3);
         const up = (list: readonly (number | null)[]) => list.map((it) => (it === null ? null : it - 3));

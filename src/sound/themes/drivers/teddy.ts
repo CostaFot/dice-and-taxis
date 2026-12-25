@@ -47,7 +47,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The sort of heating that asks how you slept. The dashboard’s in a panic, so it tucks it in, one light at a time.',
+      how: 'The sort of heating that asks how you slept. The dashboard’s in a panic, and it gets tucked in, one light at a time.',
       band: () => {
         const arp = (chord: string, rhythm: string) => comp(chord, `${rhythm} |`, { mid: 'C5', size: 4 });
         const quick = "1' 2' 3' 4' 2' 3' 4' 1' 3' 4' 1' 2' 4' 3' 2' 1'";

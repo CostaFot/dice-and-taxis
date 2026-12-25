@@ -63,7 +63,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'It’s the size of a planet, and it’s in the bus lane. The drums are three streets wide. A parking sensor joins in.',
+      how: 'Something the size of a planet is in the bus lane. The drums are three streets wide, and a parking sensor joins in.',
       band: () => {
         const wall = (chords: string) => comp(chords, 'x! . . x*3 |', { mid: 'D4', size: 3 });
         const sky = (chords: string) => comp(chords, 'x*6 |', { mid: 'A3', size: 4 });
