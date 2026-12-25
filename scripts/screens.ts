@@ -462,6 +462,20 @@ async function cards(page: Page): Promise<void> {
     if ((await page.ask<string>(corner)) !== where) report('the watch isn’t where it was', id);
   }
 
+  // In the middle of something, with whatever you can ask of them on the same card.
+  await page.size(375, 553);
+  for (const [id, { meter }] of Object.entries(POWERS) as [DriverId, (typeof POWERS)[DriverId] & {}][]) {
+    if (!meter) continue;
+    const run = riding(id);
+    run.money = 95;
+    if (run.ride && !meter.owed) run.ride.gauge = Math.min(3, meter.most);
+    meet(run, 'roadworks', []);
+    await open(page, run);
+    await page.ask(`document.querySelector('.gauge').click()`);
+    if (await page.ask<boolean>(`(() => { const card = ${CARD}.querySelector('.rules-card'); return card.scrollHeight > card.clientHeight + 1; })()`)) report('has to scroll its card in the middle of something', id);
+  }
+  await page.size(390, 844);
+
   // On its side, nothing opens until it's the right way up, and a card that was open still is.
   await open(page, called('grit'), 1, { explained: [] });
   await page.size(844, 390);

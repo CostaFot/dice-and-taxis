@@ -267,6 +267,15 @@
   list-style: none;
 }
 
+/* With nothing next to them there's room for two and two, on a phone that's short of lines. */
+@media (max-height: 600px) {
+  .moves-it ul:only-child {
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    column-gap: 18px;
+  }
+}
+
 .moves-it li {
   display: flex;
   align-items: center;
