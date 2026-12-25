@@ -159,7 +159,7 @@ const Gillworthy: Drawing = ({ mood }) => {
       <path d="M52 94l3 6M68 94l-3 6" stroke="#A9C2B4" strokeWidth={2.4} />
       <Cheeks y={72} gap={18} color="#FF9DA0" />
       {mood === 'good' ? <Eyes mood="good" y={57} gap={12} /> : <Gaze y={57} gap={12} r={6.6} pupil={3} look={mood === 'bad' ? [0, -1] : [0, 2]} lid={mood === 'bad' ? 0 : 0.42} skin={SEA} />}
-      <path d={mood === 'bad' ? 'M39 49l14 4M81 49l-14 4' : 'M39 47q7-4 14 0M66 43q8-6 15 1'} strokeWidth={3.4} />
+      <path d={mood === 'bad' ? 'M39 51l14-6M81 51l-14-6' : 'M39 47q7-4 14 0M66 43q8-6 15 1'} strokeWidth={3.4} />
       <g transform={`translate(0 ${slip}) rotate(${mood === 'bad' ? 6 : 0} 60 70)`} strokeWidth={2.8}>
         <path d="M38 67h18q0 10-9 10t-9-10zM64 67h18q0 10-9 10t-9-10z" fill="#FFF" fillOpacity={0.7} />
         <path d="M56 68q4-3 8 0" />
