@@ -78,14 +78,14 @@ export const theme: Theme = {
           bar: 8,
           beat: 2,
           open: [
-            ...works(bays, 0.92, OPEN),
+            ...works(bays, 0.78, OPEN),
             // The outside of him. It's very well finished.
-            { by: 'horn', line: TUNE, loud: 0.85, pan: -0.05 },
+            { by: 'horn', line: TUNE, loud: 1.35, pan: -0.05 },
             { by: 'brush', line: brush, loud: 0.42, pan: 0.1 },
           ],
           body: [
-            ...works(bays, 0.85, BODY),
-            { by: 'horn', line: SINGS, loud: 0.66, pan: -0.05 },
+            ...works(bays, 0.72, BODY),
+            { by: 'horn', line: SINGS, loud: 1.05, pan: -0.05 },
             { by: 'brush', line: keeps(brush), loud: 0.34, pan: 0.1 },
             { by: 'wood', line: keeps(rest(8), `x x x x x . X ${rest(9)}`, CLICKS), loud: 0.3, pan: 0.3 },
           ],
@@ -113,14 +113,14 @@ export const theme: Theme = {
           bar: 8,
           beat: 2,
           open: [
-            ...works(bays, 0.92, OPEN),
-            { by: 'robots', line: TUNE, loud: 0.95, pan: -0.05 },
+            ...works(bays, 0.82, OPEN),
+            { by: 'robots', line: TUNE, loud: 1.2, pan: -0.05 },
             { by: 'punch', line: punch, loud: 0.55 },
             { by: 'hush', line: hush, loud: 0.42, pan: 0.3 },
           ],
           body: [
-            ...works(bays, 0.82, BODY),
-            { by: 'robots', line: SINGS, loud: 0.76, pan: -0.05 },
+            ...works(bays, 0.74, BODY),
+            { by: 'robots', line: SINGS, loud: 0.98, pan: -0.05 },
             { by: 'punch', line: keeps(punch), loud: 0.46 },
             { by: 'hush', line: keeps(hush), loud: 0.38, pan: 0.3 },
             { by: 'servo', line: keeps(rest(8), `x . x . x . X ${rest(9)}`, CLICKS), loud: 0.38, pan: 0.35 },
