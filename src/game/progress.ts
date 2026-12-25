@@ -11,7 +11,7 @@ import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import type { StartOptions } from './run.ts';
 import { trackAfter } from './track.ts';
-import { CHASE, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, SHORT, START_MONEY, TRACK } from './tuning.ts';
+import { CHASE, COMEBACK, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, SHORT, START_MONEY, TRACK } from './tuning.ts';
 import type { AbilityId, CityId, CompanyId, ConditionId, DriverId, Highlight, Loadout, Loyalty, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
@@ -211,6 +211,7 @@ export function loadoutFor(save: Save): Loadout {
     waits: rank(save, 'meter') > 0,
     perks: Object.fromEntries(PERK_LIST.filter(({ id, titles }) => titles && rank(save, id) > 0).map(({ id }) => [id, rank(save, id)])),
     companies: knownBy(save),
+    ...(levelFor(save.points).number >= OPENS_AT.comebacks && { comebacks: COMEBACK.chance }),
   };
 }
 

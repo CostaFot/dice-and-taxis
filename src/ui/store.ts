@@ -1,13 +1,14 @@
 import { useSyncExternalStore } from 'react';
 import { OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
+import { ENCOUNTERS } from '../content/encounters.ts';
 import { ALL_ON, FEEL, type FeelId, type Feels } from '../feel.ts';
 import { still } from '../fx/Burst.tsx';
 import { isHeld } from '../fx/hold.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
 import { bank, chaseFor, citiesFor, journeysOn, loadoutFor, markedIn, onBasics, perksOwed, type Save, takePerk, tripsIn } from '../game/progress.ts';
-import { startRun } from '../game/run.ts';
+import { type StartOptions, startRun } from '../game/run.ts';
 import { chooseCompany, promisedIn } from '../game/track.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
 import type { Action, CityId, CompanyId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
@@ -143,7 +144,14 @@ function update(change: (run: Run) => void): void {
   if (run.phase !== phase) keep();
 }
 
-/** `?stage=future` picks the city, `?city=aliens,rain` forces conditions, `?chase=1` sends the inspector after the first journey (`&again` if you've met), `?unusual` makes it a day he could come on (`&again` if you lost him yesterday), `?open` opens everything whatever level you're on and `?seed=7` repeats a day. For looking at rare things. */
+/** `?stage=future` picks the city, `?city=aliens,rain` forces conditions, `?chase=1` sends the inspector after the first journey (`&again` if you've met), `?unusual` makes it a day he could come on (`&again` if you lost him yesterday), `?open` opens everything whatever level you're on, `?comeback` brings old encounters back on every journey and `?seed=7` repeats a day. For looking at rare things. */
+/** Every journey has an old encounter come back, as if they'd had them all before. */
+function returning(save: Save): Pick<StartOptions, 'loadout' | 'heard'> {
+  const loadout = loadoutFor(save);
+  if (!new URLSearchParams(location.search).has('comeback')) return { loadout, heard: save.heard };
+  return { loadout: { ...loadout, comebacks: 1 }, heard: [...save.heard, ...ENCOUNTERS.flatMap(({ recalls }) => recalls ?? [])] };
+}
+
 function asked(): { seed?: number; city?: CityId; conditions?: ConditionId[]; chase?: { again: boolean; on: number } } {
   const query = new URLSearchParams(location.search);
   const seed = Number(query.get('seed'));
@@ -181,10 +189,9 @@ export const game = {
     const { save } = state;
     const run = startRun({
       seed: Math.floor(Math.random() * 2 ** 31),
-      loadout: loadoutFor(save),
       known: save.known,
       met: save.met,
-      heard: save.heard,
+      ...returning(save),
       trips: tripsIn(save),
       shown: save.shown,
       journeys: journeysOn(save),

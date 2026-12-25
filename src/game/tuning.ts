@@ -266,7 +266,15 @@ export const OPENS_AT = {
   cities: { normal: 1, future: 5, fantasy: 6, eldritch: 7 } satisfies Record<CityId, number>,
   /** The drivers with a gauge, favours or debts. */
   powers: 4,
+  /** Old encounters start coming back, harder. It's where the last level name starts. */
+  comebacks: 12,
 };
+
+/**
+ * The harder returns. `chance` is at each stop, and there's never more than one a journey. `dice` is what's
+ * added to the roll.
+ */
+export const COMEBACK = { chance: 0.35, dice: -1 };
 
 /**
  * How many journeys a driver has to finish with you before each thing about them comes out, and

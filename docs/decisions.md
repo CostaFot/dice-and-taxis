@@ -1352,3 +1352,9 @@ That's from 300 days of each on 25 December 2026.
 - **In the prototype:** heavy rain, dense fog, the Festival of Lids (the parade), football
   derby, transport strike, zombie outbreak, alien invasion and the Deep One. The rest of
   the brief's shortlist is on the board. (See "Four cities" for what's been added since.)
+
+## Old encounters coming back
+
+From MikeFot, 26 December 2026: a high-level passenger wins too much. From level 12, six common encounters can come back
+harder, once you have had the first one: -1 on the dice, costlier when they go wrong, better paid when they go right,
+and none of the trait specials. At most one a journey. `returns.ts` has them and `COMEBACK` in `tuning.ts` how often.

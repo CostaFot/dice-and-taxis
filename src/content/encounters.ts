@@ -7,6 +7,7 @@ import { FANTASY_ENCOUNTERS } from './fantasy/encounters.ts';
 import { FUTURE_ENCOUNTERS } from './future/encounters.ts';
 import { INSPECTIONS } from './inspector.ts';
 import { NORMAL_ENCOUNTERS } from './normal/encounters.ts';
+import { RETURN_ENCOUNTERS } from './returns.ts';
 
 /**
  * What can happen on a ride. {driver}, {they}, {them} and {their} are filled in for whoever
@@ -1657,7 +1658,7 @@ const list: readonly Encounter[] = [
   ...SCIFI_SIGNATURES,
 ];
 
-export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS, ...FANTASY_ENCOUNTERS, ...ELDRITCH_ENCOUNTERS, ...INSPECTIONS];
+export const ENCOUNTERS: readonly Encounter[] = [...list, ...NORMAL_ENCOUNTERS, ...FUTURE_ENCOUNTERS, ...FANTASY_ENCOUNTERS, ...ELDRITCH_ENCOUNTERS, ...INSPECTIONS, ...RETURN_ENCOUNTERS];
 
 const byId = new Map(ENCOUNTERS.map((encounter) => [encounter.id, encounter]));
 
