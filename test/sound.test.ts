@@ -312,11 +312,10 @@ describe('music', () => {
     for (const { parts } of [WON, GOT_THERE]) expect(tune(parts[0]?.line ?? '')).toEqual(tune(LOUNGE.parts[0]?.line ?? ''));
   });
 
-  it('has a radio in every car, and nobody’s is on for an encounter', () => {
+  it('has a radio in every car, and it stays on for an encounter', () => {
     for (const { id } of DRIVERS) expect(RADIO[id]).toBeDefined();
     const run = riding('doris');
-    expect(scoreFor({ ...home, screen: 'day', run })).toMatchObject({ tune: RADIO.doris, loud: 1 });
-    expect(scoreFor({ ...home, screen: 'day', run: { ...run, phase: 'encounter' } })).toMatchObject({ loud: 0 });
+    for (const phase of ['ride', 'encounter'] as const) expect(scoreFor({ ...home, screen: 'day', run: { ...run, phase } })).toMatchObject({ tune: RADIO.doris, loud: 1 });
     expect(scoreFor(home)?.tune).toBe(LOUNGE);
   });
 });
