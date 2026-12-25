@@ -17,7 +17,7 @@ export const theme: Theme = {
   idea: 'He plays a phrase and leaves a gap for the crowd. Nobody answers, so after a moment he does it himself, a bit quieter. He’s having a lovely time.',
   cities: {
     normal: {
-      how: 'The best wedding of 1983: trumpets, an organ, a tambourine and a very happy bass. The answer’s just him, off the microphone.',
+      how: 'The best wedding band of 1983. They leave a gap for the crowd to shout, and after a moment he does it himself.',
       band: () => {
         const floor = 'x . . . x . . . x . . . x . . .';
         const groove = "C2' . C2' . . C3' . C2' Bb1' . Bb1' . . . G1' .";
@@ -62,7 +62,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'Forty thousand watts, pointed at an empty motorway. When nobody shouts back he does it on the little speaker in the door.',
+      how: 'Forty thousand watts, on an empty motorway. The crowd’s part comes out of the little speaker in the door.',
       band: () => {
         const four = 'X . . . X . . . X . . . X . . .';
         const pump = (chord: string) => `. . ${chord}*2' . . ${chord}*2' . . ${chord}*2' . . ${chord}*2'`;
@@ -103,7 +103,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Bagpipes, a tabor and one man with finger cymbals, on a stage made of two barrels. Bagpipes haven’t got a quiet, so the answer’s on a tin whistle.',
+      how: 'Bagpipes, on a stage made of two barrels. They can’t do quiet, so the crowd’s part is played on a tin whistle.',
       band: () => {
         const beat = 'X . x x x . X . x . x x X . x .';
         const drone = 'C3+G3*15 .';
@@ -136,7 +136,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'He leaves the gap, in front of an empty bay, and for the first time in his life something answers. It’s low, it’s a bit late, and he’s never been so happy.',
+      how: 'He leaves a gap for the crowd, in front of an empty bay. Something answers. He’s never been so happy.',
       band: () => {
         const low = (line: string) => shift(line, -12);
         const DANCE = "C4' . A3' C4' . D4' C4' . A3*2' . G3' A3*2' . . | C4' . A3' C4' . D4' E4' . D4*3' . G3*2' . . | E4' . D4' C4' . A3' C4' . D4*2' . C4' A3*2' . . | G3' . A3' C4' . A3' D4*2' C4*3' . . . . .";

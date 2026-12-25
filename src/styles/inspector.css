@@ -26,6 +26,17 @@
     var(--flame-deep);
 }
 
+/* They've lost him. It stays where it was, so nothing moves, and it's good news now. */
+.pursuit-lost > span {
+  background-color: var(--go-deep);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pursuit > span {
+    transition: background-color 0.35s;
+  }
+}
+
 .pursuit svg {
   grid-area: notice;
 }
@@ -88,6 +99,22 @@
   pointer-events: none;
 }
 
+/* Whatever he's just noticed. */
+@media (prefers-reduced-motion: no-preference) {
+  .stopped-for {
+    animation: stopped-for 0.45s;
+  }
+}
+
+@keyframes stopped-for {
+  from {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+}
+
 .villains {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -120,7 +147,20 @@
   padding-top: 2px;
   color: var(--ink-2);
   font-size: 14px;
+  line-height: 1.2;
   text-align: center;
+}
+
+.villain-where strong {
+  display: block;
+  color: var(--ink);
+}
+
+.villain > .villain-shadow {
+  aspect-ratio: 206 / 178;
+  height: auto;
+  border-radius: var(--round);
+  background: var(--shade);
 }
 
 .wanted {

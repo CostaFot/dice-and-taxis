@@ -20,7 +20,7 @@ export const theme: Theme = {
   idea: 'A bright phrase that a child could sing, and its shadow: the same phrase, very quiet, a moment behind and not quite in tune with it. When she stops, the shadow’s got a little left to go.',
   cities: {
     normal: {
-      how: 'A celesta and a guitar being as nice as they can. There’s a cello on the landing, doing what she does, a moment after she’s done it.',
+      how: 'A celesta and a guitar, being as nice as they can. A cello does what they do, a moment later, on the stairs.',
       band: () => {
         const pick = (chords: string) => comp(chords, "b' 1 2 3 4 3 2 1 |", { mid: 'E4', low: 'C3', size: 4 });
         const slow = (notes: string) => notes.split(' ').map((note) => `${note}*7, .`).join(' | ');
@@ -51,7 +51,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A greeting, in every language, from something with a very nice voice. If you stand near the wall you can hear the recording it was made from, and it’s running slow.',
+      how: 'A greeting, from something with a lovely voice. If you stand near the wall you can hear another one, running slow.',
       band: () => {
         const lights = (chords: string) => comp(chords, "1' . 3' 2' 4' . 3' 2' |", { mid: 'G4', size: 4 });
         const air = (chords: string) => comp(chords, 'x*8 |', { mid: 'E4', size: 3 });
@@ -85,7 +85,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A recorder and a harp, at the bright end of a corridor. At the other end there’s somebody humming the same tune, and nobody’s ever met them.',
+      how: 'A recorder and a harp play at one end of a corridor. Somebody hums along at the other end, where it’s dark.',
       band: () => {
         const by = (line: string) => shift(line, 2);
         const harp = (chords: string) => by(comp(chords, "b 1 2 3 4 3 2 1 |", { mid: 'E4', low: 'C2', size: 4 }));
@@ -116,7 +116,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'She sings it on the bandstand. Her shadow’s under the bandstand, with a musical saw, and it’s the first time it’s ever had the better room.',
+      how: 'A flute’s on the bandstand. Its shadow’s underneath, with a musical saw, and it’s got the better room.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         const rolled = (chords: string) => by(comp(chords, 'b 1 2 3 4 3 2 1 |', { mid: 'E4', low: 'C2', size: 4 }));

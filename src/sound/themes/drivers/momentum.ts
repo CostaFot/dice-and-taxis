@@ -37,7 +37,7 @@ export const theme: Theme = {
   idea: 'One level line that doesn’t stop for breath. Bar lines and other people’s tunes go past it. It never gets louder or quicker, because it isn’t angry and it isn’t racing. It just isn’t stopping.',
   cities: {
     normal: {
-      how: 'One guitar, one bass and a drummer who’s been told there’s only one thing to do. Doris’s tune goes by the window, and Mr Normal’s, and Barry’s.',
+      how: 'A guitar, a bass and a drum that never stop. You can hear Doris’s tune go past the window, and then Barry’s.',
       band: () => {
         const road = (chords: string) => comp(chords, "b' . b' . b' . b' . |", { low: 'E2' }).replace(/ \|$/, '');
         const chords = 'Am Am F F C C G G Dm Dm Am Am F F G G Am Am C C F F Dm Dm Em Em Am Am F F C C G G Am';
@@ -77,7 +77,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A line on a monitor that ought to have gone up or down by now. It’s been checked. The city slides by behind it in both directions.',
+      how: 'One line on a screen. It should have gone up or down by now, and somebody’s been sent to check.',
       band: () => {
         const hum = (chords: string) => comp(chords, 'x*16 |', { mid: 'A3', size: 4 });
         const chords = 'Am9 Fmaj9 Cmaj9 G6 Dm9 Am9 Fmaj9 G6 Am9 Cmaj9 Fmaj9 Dm9 Em7 Am9 Fmaj9 Cmaj9 G6';
@@ -120,7 +120,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A hurdy-gurdy, which has a wheel, so it never needed to breathe. Village after village goes past with its own band out, and it doesn’t learn any of the names.',
+      how: 'A hurdy-gurdy’s got a wheel, so it never has to breathe. One village after another goes by, with its band out.',
       band: () => {
         const by = -2;
         const walk = (chords: string) => shift(comp(chords, "b*2' . f' b*2' . f' |", { low: 'E2' }), by).replace(/ \|$/, '');
@@ -154,7 +154,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'It’s going straight across the harbour, along the bottom. Other people’s tunes go over the top of it, and one of them looks down.',
+      how: 'A cello goes straight across the harbour, along the bottom. Other people’s tunes pass over it, and one waves.',
       band: () => {
         const by = -4;
         const walk = (chords: string) => shift(comp(chords, "b*2' . f' b*2' . f' |", { low: 'E2' }), by).replace(/ \|$/, '');

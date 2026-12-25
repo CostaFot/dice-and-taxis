@@ -10,7 +10,7 @@ export const theme: Theme = {
   idea: 'A comfortable tune that’s always walking down to the obvious last note. She leaves by a different one every time, as though that’s where she’d been going.',
   cities: {
     normal: {
-      how: 'A front-room band: clarinet, upright piano, double bass, and an accordion for the middle. Nobody’s in a hurry and everybody knows it.',
+      how: 'Clarinet, piano, double bass and accordion. They’re in no hurry, and they’ve all played it before.',
       band: () => ({
         step: 0.236,
         swing: 0.18,
@@ -39,7 +39,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'She hums it and everything in the car that’s got a speaker hums along, half a step behind and very pleased to be asked.',
+      how: 'Doris hums it. Everything in the car with a speaker hums along, a moment behind, and it’s pleased to be asked.',
       band: () => {
         const twice = (exit: string) => `A4*4 C5*2 D5*2 C5*4 . . A4*2 | C5*2 Bb4*2 A4*2 G4*2 ${exit}*6 . .`;
         const echo = (exit: string) => `${rest(10)} C6' . . . A5' . | . . . . . . . . . . ${exit}' . ${exit}' . . .`;
@@ -75,7 +75,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Somebody humming over a lute with the shopping on their lap. A recorder picks it up from the next cart along.',
+      how: 'Somebody’s humming over a lute, with the shopping on their lap. A recorder joins in from the next cart.',
       band: () => ({
         step: 0.262,
         bar: 8,
@@ -103,7 +103,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'A seaside hotel out of season, with some of the sea in it. The piano’s been under twice and she’s dusted it both times. A musical saw joins in from the landing, and she lets it.',
+      how: 'The piano’s been in the sea twice, and Doris has dusted it both times. A musical saw joins in from the stairs.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         const tray = (chords: string) => by(comp(chords, "x*3, .", { mid: 'A3', size: 3 }));

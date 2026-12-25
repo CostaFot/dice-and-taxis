@@ -2,12 +2,14 @@ import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { OPEN } from '../content/cities.ts';
 import { driver, DRIVERS } from '../content/drivers.ts';
+import { INSPECTOR } from '../content/inspector.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { POWERS } from '../content/powers.ts';
 import { gapAfter } from './chase.ts';
 import { knownBy, loyaltyAfter, NOBODY } from './companies.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
+import type { StartOptions } from './run.ts';
 import { CHASE, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, START_MONEY } from './tuning.ts';
 import type { AbilityId, CityId, DriverId, Highlight, Loadout, Loyalty, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
@@ -58,6 +60,10 @@ export interface Save {
   shown: DriverId[];
   /** Which of the player's days they last saw the inspector on, in each city they've seen him in. */
   inspector: Partial<Record<CityId, number>>;
+  /** The cities he's caught them in. Missing from before losing him was any different, so ask `caughtIn`. */
+  inspectorCaught?: CityId[];
+  /** They lost him on their last day, so he's in the marked city on the next one, and they're told that it's him. */
+  inspectorBack: boolean;
   /** The day he's there from, if it's the right city. Nobody knows until they've had a day. */
   inspectorDue: number | null;
   /** The day that's counted from: the last one they saw him on, or the last one they could have. Missing from saves older than the marks. */
@@ -89,6 +95,7 @@ export const newSave = (): Save => ({
   editions: {},
   shown: [],
   inspector: {},
+  inspectorBack: false,
   inspectorDue: null,
   inspectorSince: null,
   inspectorNext: 'normal',
@@ -271,35 +278,47 @@ export const tripsIn = (save: Save): NonNullable<Run['trips']> =>
 const countedFrom = ({ inspectorDue, inspectorSince, days }: Save): number | null =>
   inspectorSince ?? (inspectorDue === null ? null : Math.max(inspectorDue, days + 1) - CHASE.every[0]);
 
+/** The cities he's caught them in. Older saves only know whether he ever has, so that's everywhere they've seen him. */
+export const caughtIn = ({ inspector, inspectorCaught, heard }: Save): CityId[] =>
+  inspectorCaught ?? (heard.includes(INSPECTOR.id) ? (Object.keys(inspector) as CityId[]) : []);
+
 /** The city that's marked on their next day, if one is. A different one each day, and he can't be in any of the others. */
 export function markedIn(save: Save): CityId | null {
   const since = countedFrom(save);
   const gap = since === null ? 0 : save.days + 1 - since;
-  if (gap < CHASE.every[0] || gap > CHASE.every[1]) return null;
+  if (!save.inspectorBack && (gap < CHASE.every[0] || gap > CHASE.every[1])) return null;
   const open = citiesFor(save);
   return open.includes(save.inspectorNext) ? save.inspectorNext : (open[0] ?? null);
 }
 
 /** What their next day's got to do with the inspector, if they spend it here. He's there from the day he's due until he's been seen or the marks are over. */
-export function chaseFor(save: Save, city: CityId): { unusual?: true; chase?: { again: boolean } } {
+export function chaseFor(save: Save, city: CityId): Pick<StartOptions, 'unusual' | 'chase'> {
   if (markedIn(save) !== city) return {};
-  const { inspector, inspectorDue, days } = save;
-  return { unusual: true, ...(inspectorDue !== null && days + 1 >= inspectorDue && { chase: { again: Object.keys(inspector).length > 0 } }) };
+  const { inspectorBack, inspectorDue, days } = save;
+  const there = inspectorBack || (inspectorDue !== null && days + 1 >= inspectorDue);
+  return { unusual: true, ...(there && { chase: { again: caughtIn(save).length > 0, ...(inspectorBack && { back: true }) } }) };
 }
 
-/** The same once a day's over. Seeing him starts the count again, and so does the last of the three days. */
-function inspectorAfter(save: Save, run: Run): Pick<Save, 'inspector' | 'inspectorDue' | 'inspectorSince' | 'inspectorNext'> {
+/**
+ * The same once a day's over. Seeing him starts the count again, and so does the last of the three days. Losing him
+ * doesn't get rid of him: he's in the next city the day after, until he's caught them or they've gone somewhere else.
+ */
+function inspectorAfter(save: Save, run: Run): Pick<Save, 'inspector' | 'inspectorCaught' | 'inspectorBack' | 'inspectorDue' | 'inspectorSince' | 'inspectorNext'> {
   const day = save.days + 1;
-  // Getting away from him counts. You've got to have seen him to do it.
-  const seen = run.chase?.ended !== undefined;
-  const marked = markedIn(save);
-  const open = citiesFor(save);
+  const city = cityOf(run);
+  const ended = run.chase?.ended;
+  const marked = ended ? city : markedIn(save);
+  // Somewhere might have opened at the end of the day, and he's heard.
+  const open = citiesFor({ ...save, points: save.points + scoreRun(run).total });
   // Somebody who's just started has been counting since before their first day, so it's the same days for everybody.
   const since = countedFrom(save) ?? (save.days === 0 ? 0 : day);
-  const again = seen || day >= since + CHASE.every[1];
+  const again = ended !== undefined || save.inspectorBack || day >= since + CHASE.every[1];
   const from = again ? day : since;
   return {
-    inspector: seen ? { ...save.inspector, [cityOf(run)]: day } : save.inspector,
+    inspector: ended ? { ...save.inspector, [city]: day } : save.inspector,
+    inspectorCaught: ended === 'caught' ? [...new Set([...caughtIn(save), city])] : caughtIn(save),
+    // Going where he was and being sent home before he turned up isn't getting away from him.
+    inspectorBack: ended === 'away' || (run.chase?.back === true && !ended),
     inspectorDue: again || save.inspectorDue === null ? from + gapAfter(run.seed) : save.inspectorDue,
     inspectorSince: from,
     inspectorNext: marked ? (open[(open.indexOf(marked) + 1) % open.length] ?? marked) : save.inspectorNext,

@@ -11,7 +11,7 @@ export const theme: Theme = {
   idea: 'An easy, friendly tune that stops halfway for as long as it likes, then finishes as if it hadn’t. The last chord costs a great deal more than the rest of it.',
   cities: {
     normal: {
-      how: 'A steel guitar and a mouth organ on a bench. For the last chord there’s suddenly a string section and a harp, and nobody mentions it.',
+      how: 'A guitar and a mouth organ, on a bench. A whole string section arrives for the last chord, and then it’s just lunch.',
       band: () => {
         const pick = (chords: string) => comp(chords, 'b 2 3 2 f 2 3 2 |', { mid: 'D4', low: 'E2' });
         const posh = 'G2+D3+B3+D4+A4+C#5+F#5*8,';
@@ -47,7 +47,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A cheap little keyboard with its own rhythm section. The last chord’s been outsourced to a much better machine.',
+      how: 'A cheap little keyboard. It can’t afford the last chord, so that comes from a much better machine.',
       band: () => {
         const oom = (chords: string) => comp(chords, "b' . x' . f' . x' . |", { mid: 'B3', low: 'G2' });
         const grand = (steps: number) => `B3+D4+A4+C#5+F#5*${steps}`;
@@ -83,7 +83,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A flute by a hedge with some lunch. The last chord’s a cathedral: choir, organ, the lot, and then back to the hedge.',
+      how: 'A recorder and a lute, by a hedge, with some lunch. The last chord’s a cathedral, and then it’s back to the hedge.',
       band: () => {
         const strum = (chords: string) => comp(chords, 'b . 3 2 1 . 3 2 |', { mid: 'D4', low: 'G2' });
         const amen = 'G3+B3+D4+A4+F#5';
@@ -117,7 +117,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'He’s having his lunch on the sea wall. For the last chord the sea stands up. Then it sits down again, and he’s on the crusts.',
+      how: 'An oboe and a guitar, having lunch on the sea wall. For the last chord the sea stands up. Then it sits down again.',
       band: () => {
         const strum = (chords: string) => comp(chords, 'b . 2 3 1 . 2 . |', { mid: 'B3', low: 'G2' });
         // It's got his note on top. The rest of it's from further out.

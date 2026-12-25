@@ -21,6 +21,7 @@ import './styles/emblems.css';
 import './styles/fx.css';
 import './styles/paper.css';
 import './styles/dossier.css';
+import './styles/soundtest.css';
 import './styles/report.css';
 import './styles/companies.css';
 import './styles/sideways.css';

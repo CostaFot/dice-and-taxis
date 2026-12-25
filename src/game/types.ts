@@ -1485,6 +1485,8 @@ export interface Ride {
   been?: FormId[];
   /** Which of the stops is where the inspector gets to them, while he's behind this car. */
   catches?: number;
+  /** Where on this road he was when they lost him, from 0 to 1. He's still there. */
+  lost?: number;
   /** Only for drivers who sing. Stops that have gone well since the last time, and what they're singing now. */
   cheers?: number;
   sings?: SongId;
@@ -1581,8 +1583,10 @@ export type Phase =
 export interface Chase {
   /** The journey he turns up on. */
   on: number;
-  /** Whether he's met the player before today, wherever it was. */
+  /** Whether he's caught the player before today, wherever it was. */
   again: boolean;
+  /** They lost him yesterday, so they've been told that he's coming. */
+  back?: true;
   /** How it ended, once it has. If the journey's over first, he never caught sight of them. */
   ended?: 'away' | 'caught';
 }

@@ -11,6 +11,8 @@ const LINES = {
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
   pause: <path d="M8.5 5v14M15.5 5v14" strokeWidth={4.5} />,
+  play: <path d="M8 5.5v13L18.5 12z" fill="currentColor" />,
+  stop: <path d="M7 7h10v10H7z" fill="currentColor" />,
   check: <path d="M4.5 12.5l5 5 10-11" />,
   cross: <path d="M6 6l12 12M18 6L6 18" />,
   back: <path d="M15 5l-7 7 7 7" />,

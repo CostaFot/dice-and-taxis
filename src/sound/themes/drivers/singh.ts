@@ -18,7 +18,7 @@ export const theme: Theme = {
   idea: 'A walking tune with a ballroom step under it, slow, slow, quick quick, and the bass leads. It gets to the end, thinks, and adds one more note, which is the one you remember.',
   cities: {
     normal: {
-      how: 'A double bass out in front and everybody else a step behind with their hand on its shoulder. A flugelhorn has the last word, and it’s only the one.',
+      how: 'A double bass leads everybody across a ballroom. A flugelhorn has the last word, and it’s only one word.',
       band: () => {
         // Slow, slow, quick quick: six beats across bars of four, so it's never standing where you left it.
         const fox = (chords: string) => comp(chords, "x*3' . x*3' . x' . x' .", { mid: 'D4', size: 3 });
@@ -54,7 +54,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A bass that’s been polishing its shoes since the lights went green. The city dances six against its four, and then waits, because it knows there’s one more.',
+      how: 'A bass with very clean shoes. It gets to the end, has a think, and adds one more note, which is the best one.',
       band: () => {
         const up = (line: string) => shift(line, -12);
         const only = (which: string) => `${rest(16)} | ${which}`;
@@ -93,7 +93,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A viol da gamba, walking a lute home across a palace garden. One bell, on a very small tower, has had the same idea every evening for years.',
+      how: 'A viol walks a lute home across a palace garden. When they’ve said goodnight, one small bell says it as well.',
       band: () => {
         const by = (line: string) => shift(line, -3);
         const only = (which: string) => `${rest(16)} | ${which}`;
@@ -125,7 +125,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A bassoon and an old piano, walking the length of the pier. The last note’s always one step further along than the pier is.',
+      how: 'A bassoon and a wet piano walk along the pier. The last note’s always one step further than the pier is.',
       band: () => {
         const steps = (chords: string) => comp(chords, "x*3' . x*3' . x' . x' .", { mid: 'D4', size: 3 });
         const only = (which: string) => `${rest(16)} | ${shift(which, 12)}`;

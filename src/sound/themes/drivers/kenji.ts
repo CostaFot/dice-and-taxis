@@ -11,7 +11,7 @@ export const theme: Theme = {
   idea: 'A slow, calm line over something very quick. It swings out wide of the note it wants, and comes into it from the side, exactly on time.',
   cities: {
     normal: {
-      how: 'A slide guitar in no hurry at all, on top of a guitar, a bass and a pair of brushes going like a train.',
+      how: 'A slide guitar in no hurry at all. Underneath it, a bass and some brushes are going like a train.',
       band: () => {
         const run = (chords: string) => comp(chords, "1' 2' 3' 2' 1' 3' 2' 3' 1' 2' 3' 2' 1' 3' 2' 3' |", { mid: 'B3' });
         const bass = (notes: string) => notes.split(' ').map((note) => `${note}*2' . ${note}' . . ${shift(note, 7)}' . ${note}*2' . . ${shift(note, 12)}' . ${shift(note, 7)}' .`).join(' | ');
@@ -44,7 +44,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'Drums at a hundred and seventy, a long way below. Above them there’s one line of light going sideways round a corner.',
+      how: 'Very fast drums, a long way down. Above them there’s one calm note, going round a corner sideways.',
       band: () => {
         const break1 = 'X . . . . . . . . . X . . . . .';
         const snare = '. . . . X . . x . x . . X . . x';
@@ -83,7 +83,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A fiddle leaning back on a cart that’s going downhill sideways. The cittern and the drums can see the edge, and the fiddle’s looking at the view.',
+      how: 'A fiddle, on a cart that’s going downhill sideways. The drums can see the edge, and the fiddle’s enjoying the view.',
       band: () => {
         const by = (line: string) => shift(line, 5);
         const bend = (from: string, wide: string, near: string, to: string) => `${from}*12 | ${wide}*8~ ${near}*4~ | ${to}*12`;
@@ -117,7 +117,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'The road folds over in the middle, and he goes round the fold sideways with one hand. The water underneath’s in a terrible hurry about it.',
+      how: 'The road folds over in the middle, and a musical saw goes round the fold with one hand on the wheel.',
       band: () => {
         const bend = (from: string, wide: string, near: string, to: string) => `${from}*12 | ${wide}*8~ ${near}*4~ | ${to}*12 | ${to}*9 . . .`;
         const LEFT = bend('A4', 'E5', 'D5', 'C5');

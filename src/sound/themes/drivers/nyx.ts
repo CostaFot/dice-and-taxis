@@ -18,7 +18,7 @@ export const theme: Theme = {
   idea: 'A cool line that stays underneath, where nobody’s looking, and gets there before the tune does. It creeps a little higher each time round, until it stops dead and starts again where it should have been.',
   cities: {
     future: {
-      how: 'Service tunnels: a bass with the lights off, a dry little drum, and glass a long way overhead that hasn’t noticed her. That noise was the knee.',
+      how: 'A bass, down in the service tunnels with the lights off. The people upstairs haven’t noticed, and they won’t.',
       band: () => {
         const drum = 'X . . . . . x . | . . X . . x . .';
         const dry = '. . x . x . . x | . x . . x . x .';

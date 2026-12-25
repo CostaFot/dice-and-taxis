@@ -38,8 +38,9 @@ For looking at rare things while developing:
 
 - `/?stage=future` starts days in that city without asking, `/?city=aliens,rain` with those conditions,
   and `/?seed=7` repeats a day. `/?chase=1` has the inspector on the first journey, and `&again` is for
-  somebody he's met. `/?unusual` marks a city and puts him in it, as on the days he could come. They apply
-  when a day starts, so finish the current one first, or switch to an empty passenger.
+  somebody he's met. `/?unusual` marks a city and puts him in it, as on the days he could come, and `&again` is
+  for the day after somebody's lost him. They apply when a day starts, so finish the current one first, or switch to
+  an empty passenger.
 - `/?open` has every city and driver open, whatever level you're on. A passenger from before 25 December 2026 has that
   anyway, so to see how it starts for somebody new, use an empty one.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
@@ -202,6 +203,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
   something to tap. Every picture of one gets it. Give it `among` and there are arrows from each of those to the next.
+  `SoundTest.tsx` is the part of it that plays their music. `request` and `send` in `desk.ts` start it and stop it.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Companies.tsx` is the three taxi companies: their cards on the home screen, and the line about them in the driver
   report. `WorksFor.tsx` is the one in a dossier, and the emblem on a driver's picture when
@@ -222,7 +224,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
   `report.css` the driver report, `companies.css` the taxi companies, `brief.css` the five stamps, the next appointment
   and whatever's going on, `where.css` choosing a city, `unlocks.css` what's new, `emblems.css` the cities' emblems,
-  `buttons.css` the edge round anything you can press,
+  `soundtest.css` the sound test, `buttons.css` the edge round anything you can press,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
@@ -356,6 +358,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   seriously, and Eldritch City is a seaside hotel with the tide in, where nobody's stopped playing. Somebody who only works in one city only needs one. The tune has to be in the opening, because
   you might not be in the car long. It says what they're like, and never where they're from or what they've
   just said. `npm run themes -- <id>` checks it, sets how loud it is, and says whose it's too much like.
+  `how` is what the dossier says about each band, so it's written for players and it's three rows at most.
 - **Hair, clothes or anything else for the player:** its id in `types.ts`, an entry in `looks.ts` and
   a drawing in `You.tsx`. It has to work at 36px, and with every beard.
 - **A look on the player's face:** its name in `Expression`, a pose in `You.tsx`, and when to pull it

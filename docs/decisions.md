@@ -596,8 +596,9 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   rhythm, or a gap in the right place, and it's the same in every city. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
 - **The radio's on until you're in the car, and then it's the theme.** Costa left that choice to Claude, 24
-  December 2026. It's only ever heard on a journey: nothing in the marketplace, the menus or the paper. It
-  opens with the tune, stays out of the way, and its last note lands as you arrive, however long that takes.
+  December 2026. It's only ever heard on a journey, or when somebody asks for it in a dossier: nothing in the
+  marketplace, the menus or the paper. It opens with the tune, stays out of the way, and its last note lands as
+  you arrive, however long that takes.
 - **The theme doesn't stop for encounters,** which the radio did. It carries on quietly, as if through a door,
   and doesn't care what happened. Stopping and starting for every one would have been a reaction, and the
   brief didn't want any.
@@ -736,6 +737,15 @@ From the design notes on driver dossiers, December 2026.
   with a mouse does the same. The clock waits for a tap, like it does for a card, and a tap anywhere puts the
   label away and does nothing else. It doesn't wait for a mouse, which might only be going past. “Which city?”
   hasn't got the labels, because the names are there already.
+- **There's a sound test** (MikeFot, issue 39), with a button for each city they drive in. It plays their music from the
+  first note to the last, 40 to 75 seconds of it. In the car it's cut to fit the ride and it's mostly under something
+  else, so this is the only place to hear all of it.
+- **You get a city's version by being driven there.** The others are grey, and pressing one says how to get it. Until
+  they've finished a journey with you there's no sound test in their dossier. Journeys from before anybody kept track
+  of the city count as Normal City.
+- **It plays with the sound off as well,** because somebody's pressed play. Nothing else is heard that way. Whatever was
+  on stops for it, and comes back when it's over, when you press it again or when you leave that dossier.
+- **A line says who's in the band** while it plays, and the panel's as tall as the longest of them, so nothing moves.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **The list on the home screen shows how well you know everybody** (Costa's brother, 24 December). There are three
@@ -1040,8 +1050,15 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
   or the three days are over, the count starts again.
 - **Whether you meet him is up to you.** Somebody who follows the marks meets him as often as everybody used to. Somebody
   who picks cities without looking meets him about half as often, and somebody who stays away from the marks never does.
-- **The mark never says it's him.** The same notice is on the day's map, with whatever else is going on, until he's after
-  you. Its card says it may be nothing, because it often is. There's no name on it and no chance.
+- **If you lose him, he's back the next day.** He's in the next city that's open, for certain, and he's there again the day
+  after that if you lose him again. Go anywhere else and he gives up, and the 9 to 11 days start from that day. Go where he
+  is and have the day end before he turns up, and he's still looking. With only one city open, he comes back to that one.
+  The bots have all four by the first time they meet him. From Costa's brother, in
+  [issue 40](https://github.com/CostaFot/dice-and-taxis/issues/40): waiting ten more days wasn't any fun.
+- **The mark doesn't say it's him, unless you lost him yesterday.** The same notice is on the day's map, with whatever else
+  is going on, until he's after you. Its card says it may be nothing, because it often is. There's no name on it and no
+  chance. On the day after you've lost him it says “The inspector's here” in both places, because you know who
+  it is.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
   to lose him. It's never certain and never hopeless, and losing him pays nothing.
 - **“Inspector activity detected” is about the journey.** It's a red warning between the map and the drivers, and it says
@@ -1053,15 +1070,20 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
   it's nearly all his, and faster, and once it's settled it fades and the driver's comes back up. Nothing in it jumps out
   at anybody. It's no louder than the driver's was, because there's a choice to read.
 - **He takes the place of an encounter you'd have had anyway,** so a day with him in it isn't a longer one. He's never on
-  the first journey or the last.
+  the first journey or the last. He isn't on the second either, because that one can be so short that he'd gone again in two
+  seconds. On the third and fourth he's behind you for about twelve.
 - **It costs about a quarter of an hour when it goes badly,** which is nearly a miss by itself. It never ends the day by
   itself. The issue had him ending it, and Costa's brother agreed to this instead.
 - **It pays ƒ50 or ƒ75 when it goes well.** That's about what the third and fourth appointments pay, for one
   encounter. It goes well about two times in three, with no perks at all.
 - **There's one perk for each of the first three cities, and each adds 1.** You're only offered it once you've met him
   there, because before that it'd be a perk against somebody you've never heard of. They all work in every city.
-- **Villains on the home screen has a place for each city and nothing to win.** Each one's filled in when he's caught you or
-  you've lost him in that city.
+- **Losing him is something you see.** He stops for something that's more important than you are, and he's left behind on the
+  map with it. The red strip turns green, says “You've lost him” and what he's stopped for, and stays until you get out.
+  He used to vanish, with a line on the map that was easy to miss ([issue 40](https://github.com/CostaFot/dice-and-taxis/issues/40)).
+- **Villains on the home screen has a place for each city and nothing to win.** Each one's filled in once he's caught you
+  there. If you've only ever lost him there, it's his shadow and “You got away”, and there's no card to open. Somebody who'd
+  played before that was kept has all of theirs if he's ever caught them, and shadows if he hasn't.
 - **The game's as hard as it was.** The bots finish as many days with him as without him.
 - **He isn't the start of a system.** There's one of him, and everything he says is in one file.
 

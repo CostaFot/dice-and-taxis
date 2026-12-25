@@ -24,6 +24,7 @@ import { startRun } from '../src/game/run.ts';
 import { partingFrom } from '../src/game/singing.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { SOMEBODY } from '../src/game/you.ts';
+import type { Theme } from '../src/sound/themes/theme.ts';
 import { isDialogue } from '../src/ui/format.ts';
 import { COMPANIES, COMPANY_IDS, WORKS_FOR } from '../src/content/companies.ts';
 import { FAMILIAR, LOYALTY, OPENS_AT } from '../src/game/tuning.ts';
@@ -974,6 +975,107 @@ async function emblems(page: Page): Promise<void> {
   if ((await says()) !== null) report('the name stays after the mouse has gone', 'emblems');
 }
 
+/**
+ * The sound test: which cities it has and what the closed ones say, whether every band's line fits without anything
+ * moving, and whether it stops when it should. Nobody's listening, so it goes by what the buttons say.
+ */
+async function tunes(page: Page): Promise<void> {
+  const trip = { day: 1, to: 'A tax return', spare: 3 };
+  const been = { trips: 2, first: trip, last: trip, review: null, news: null };
+  const met: DriverId[] = ['doris', 'kev', 'brenda'];
+  // Brenda's from before anybody wrote down where, and Kev's never got you there.
+  const save: Save = { ...newSave(), days: 9, met, allOpen: true, history: { doris: { ...been, cities: ['normal', 'future'] }, brenda: been } };
+  const says = () => page.ask<string>(`document.querySelector('.tune-says').textContent`);
+  const on = () => page.ask<string>(`[...document.querySelectorAll('.tune.picked')].map((button) => button.ariaLabel).join()`);
+  const nth = (city: CityId) => `.tune:nth-of-type(${OPEN.indexOf(city) + 1})`;
+  const enter = async (id: DriverId) => {
+    await page.ask(`document.querySelectorAll('.met .opens')[${DRIVERS.filter((d) => met.includes(d.id)).findIndex((d) => d.id === id)}].click()`);
+    await settle(page);
+    await page.ask(`document.querySelector('.tunes')?.scrollIntoView({ block: 'center', behavior: 'instant' })`);
+    await sleep(60);
+  };
+  const leave = async () => {
+    await page.ask(`document.querySelector('.dossier-shut').click()`);
+    for (let waited = 0; waited < 50 && (await page.ask<boolean>(`document.querySelector('.dossier') !== null`)); waited++) await sleep(20);
+  };
+  const lines = await Promise.all(
+    DRIVERS.map(async ({ id }) => {
+      const { theme } = (await import(`../src/sound/themes/drivers/${id}.ts`)) as { theme: Theme };
+      return (Object.entries(theme.cities) as [CityId, { how: string }][]).map(([city, { how }]) => ({ what: `${id} in ${city}`, html: `<strong>${CITIES[city].name}.</strong> ${how}` }));
+    }),
+  );
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    const where = `${width}×${height}, the sound test`;
+    await start(page, save);
+    await enter('kev');
+    if (await page.ask<boolean>(`document.querySelector('.tunes') !== null`)) report('there’s music from somebody who’s never got you there', where);
+    await leave();
+    await enter('brenda');
+    if ((await page.ask<string>(`[...document.querySelectorAll('.tune')].map((button) => button.ariaDisabled).join()`)) !== 'false') report('not the one city she drives in', where);
+    await leave();
+    await enter('doris');
+    if ((await page.ask<string>(`[...document.querySelectorAll('.tune')].map((button) => button.ariaDisabled).join()`)) !== 'false,false,true,true') report('not the cities she’s driven you in', where);
+    await check(page, where);
+    const tall = `document.querySelector('.tune-says').getBoundingClientRect().height`;
+    const was = await page.ask<number>(tall);
+    await page.tap(...(await middle(page, nth('fantasy'))));
+    await sleep(60);
+    if (!(await says()).includes(CITIES.fantasy.name)) report(`a closed one says “${await says()}”`, where);
+    await check(page, `${where}, a closed one`);
+    const grown = await page.ask<string[]>(`(() => {
+      const panel = document.querySelector('.tune-says').cloneNode();
+      document.querySelector('.tune-says').after(panel);
+      const grown = ${JSON.stringify(lines.flat())}.filter(({ html }) => { panel.innerHTML = html; return panel.getBoundingClientRect().height > ${was} + 0.5; });
+      panel.remove();
+      return grown.map(({ what }) => what);
+    })()`);
+    for (const what of grown) report(`more than three rows about the band: ${what}`, where);
+  }
+
+  await page.size(390, 844);
+  await start(page, save);
+  await enter('doris');
+  /** Presses one, and waits for them to finish tuning up. */
+  const press = async (city: CityId) => {
+    await page.tap(...(await middle(page, nth(city))));
+    for (let waited = 0; waited < 400 && /tuning/.test(await says()); waited++) await sleep(50);
+  };
+  const quiet = async (after: string) => {
+    await sleep(60);
+    if ((await on()) !== '') report(`it’s still playing after ${after}`, 'the sound test');
+  };
+  await press('normal');
+  if (!(await says()).startsWith(CITIES.normal.name)) report(`nothing plays, and it says “${await says()}”`, 'the sound test');
+  await check(page, 'the sound test, playing');
+  // Less movement doesn't mean that it's finished.
+  for (const calm of [false, true]) {
+    await page.calm(calm);
+    await sleep(100);
+    const far = await page.ask<number>(`new DOMMatrix(getComputedStyle(document.querySelector('.tune-left')).transform).a`);
+    if (far <= 0 || far > 0.5) report(`the line says it’s ${Math.round(far * 100)}% through${calm ? ', with less movement' : ''}`, 'the sound test');
+  }
+  await page.calm(false);
+  await press('future');
+  if ((await on()) !== `Stop the one from ${CITIES.future.name}`) report(`two bands, or the wrong one: ${await on()}`, 'the sound test');
+  await press('future');
+  await quiet('a second press');
+  await press('normal');
+  await page.tap(...(await middle(page, nth('eldritch'))));
+  await quiet('pressing one that’s closed');
+  await press('normal');
+  await page.tap(...(await middle(page, '.dossier-next')));
+  await sleep(300);
+  await page.tap(...(await middle(page, '.dossier-back')));
+  await sleep(300);
+  await quiet('going to somebody else and back');
+  await page.ask(`document.querySelector('.tunes').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  await press('normal');
+  await leave();
+  await enter('doris');
+  await quiet('closing the dossier');
+}
+
 /** The inspector, everywhere he is that isn't his encounter, and that as well for somebody he's met. */
 async function inspector(page: Page): Promise<void> {
   const known = Object.fromEntries(OPEN.map((city) => [city, 1]));
@@ -983,16 +1085,20 @@ async function inspector(page: Page): Promise<void> {
       const day = { city, firstDay: false, conditions: CONDITION_LIST.filter((item) => item.city === city && item.rarity === 'common').slice(0, 2).map(({ id }) => id) };
       const where = `${width}×${height}, the inspector in ${city}`;
       // Somewhere he could be, and nobody's after you yet.
-      const quiet = newRun({ ...day, unusual: true });
-      perform(quiet, { type: 'start' });
-      for (const [run, screen] of [[quiet, 'booking'], [riding('norman', { ...day, unusual: true }), 'ride']] as const) {
-        await open(page, run);
-        await check(page, `${where}, maybe, ${screen}`);
-        if (height > 600 && !(await page.ask<boolean>(`document.querySelector('.badge-unusual') !== null`))) report('nothing on the map about it', `${where}, ${screen}`);
+      for (const back of [false, true]) {
+        const maybe = { ...day, unusual: true, ...(back && { chase: { on: 2, again: false, back } }) } as const;
+        const how = `${where}, ${back ? 'back later' : 'maybe'}`;
+        const quiet = newRun(maybe);
+        perform(quiet, { type: 'start' });
+        for (const [run, screen] of [[quiet, 'booking'], [riding('norman', maybe), 'ride']] as const) {
+          await open(page, run);
+          await check(page, `${how}, ${screen}`);
+          if (height > 600 && !(await page.ask<boolean>(`document.querySelector('.badge-unusual') !== null`))) report('nothing on the map about it', `${how}, ${screen}`);
+        }
+        await page.ask(`document.getElementById('about-unusual')?.showPopover()`);
+        await sleep(250);
+        await check(page, `${how}, the card`);
       }
-      await page.ask(`document.getElementById('about-unusual')?.showPopover()`);
-      await sleep(250);
-      await check(page, `${where}, maybe, the card`);
       for (const again of [false, true]) {
         const chase = { on: 0, again };
         await open(page, newRun({ ...day, chase }));
@@ -1008,12 +1114,28 @@ async function inspector(page: Page): Promise<void> {
         if ((await page.ask<string>(places)) !== before) report('moves when a driver’s tapped, with the inspector about', where);
         perform(market, { type: 'select', key: market.market.slots.find((offer) => offer)?.key ?? 0 });
         const driving = riding('norman', { ...day, chase });
+        const strip = `JSON.stringify(['.pursuit', '.sheet'].map((which) => { const { top, height } = document.querySelector(which)?.getBoundingClientRect() ?? {}; return [top, height].map(Math.round); }))`;
+        let followed = '';
         for (const [run, screen] of [[market, 'booking'], [driving, 'ride']] as const) {
           await open(page, run);
+          // It's really driving, so this can't wait until everything else has been looked at.
+          followed = await page.ask<string>(strip);
           await check(page, `${where}, ${screen}`);
           // On the shortest one there's no map for the first two to be on, so the strip cuts them off.
           for (const other of [...(height > 600 ? ['.badges', '.me'] : []), '.toast', '.going', '.trip']) if (await page.ask<boolean>(touching('.pursuit > span', other))) report(`${other} is on top of the inspector`, `${where}, ${screen}`);
         }
+        // They've lost him, and it can't take up any more room than having him there did.
+        const lost = structuredClone(driving);
+        const { catches: _, ...rest } = lost.ride as Ride;
+        lost.chase = { ...chase, ended: 'away' };
+        lost.ride = { ...rest, stops: [], done: 0.4, lost: 0.3 };
+        await open(page, lost);
+        if ((await page.ask<string>(strip)) !== followed) report('moves when he’s lost', where);
+        await check(page, `${where}, lost`);
+        if (!(await page.ask<boolean>(`document.querySelector('.pursuit-lost') !== null`))) report('nothing says he’s been lost', where);
+        await page.ask(`document.getElementById('about-inspector').showPopover()`);
+        await sleep(250);
+        await check(page, `${where}, lost, the card`);
         driving.chase = { ...chase, ended: 'caught' };
         meet(driving, 'inspector');
         driving.seen = ['inspector'];
@@ -1023,10 +1145,11 @@ async function inspector(page: Page): Promise<void> {
         if (await page.ask<boolean>(`(() => { const words = document.querySelector('.sheet .scroll'); return words.scrollHeight > words.clientHeight + 1; })()`)) report('has to scroll: inspector', where);
       }
     }
-    for (const seen of [{}, known]) {
-      await start(page, { ...newSave(), days: 12, inspector: seen });
-      await check(page, `${width}×${height}, villains`);
-      for (const city of Object.keys(seen)) {
+    for (const [seen, caught] of [[{}, []], [known, []], [known, OPEN]] as const) {
+      await start(page, { ...newSave(), days: 12, inspector: seen, inspectorCaught: [...caught] });
+      await check(page, `${width}×${height}, villains, ${caught.length} of them`);
+      if ((await page.ask<number>(`document.querySelectorAll('.villain-shadow').length`)) !== Object.keys(seen).length - caught.length) report('the wrong number of shadows', `${width}×${height}`);
+      for (const city of caught) {
         await page.ask(`document.getElementById('villain-${city}').showPopover()`);
         await sleep(250);
         const fits = await page.ask<boolean>(`(() => { const card = document.getElementById('villain-${city}'); const box = card.getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight && card.scrollHeight <= card.clientHeight + 1 && card.scrollWidth <= card.clientWidth + 1; })()`);
@@ -1234,9 +1357,9 @@ async function where(page: Page): Promise<void> {
     // With something going on in one of them, which can't make any difference to the size of anything.
     const sizes = `JSON.stringify([...document.querySelectorAll('.where-city')].map((element) => { const { top, height } = element.getBoundingClientRect(); return [top, height].map(Math.round); }))`;
     const before = await page.ask<string>(sizes);
-    for (const city of OPEN) {
-      const where = `${width}×${height}, something going on in ${city}`;
-      await start(page, { ...newSave(), days: 8, allOpen: true, inspectorSince: 0, inspectorDue: 9, inspectorNext: city, you: SOMEBODY });
+    for (const [city, back] of OPEN.flatMap((city) => [[city, false], [city, true]] as const)) {
+      const where = `${width}×${height}, ${back ? 'the inspector' : 'something going on'} in ${city}`;
+      await start(page, { ...newSave(), days: 8, allOpen: true, inspectorSince: 0, inspectorDue: 9, inspectorNext: city, inspectorBack: back, you: SOMEBODY });
       await page.ask(`document.querySelector('.where-to').click()`);
       await sleep(200);
       await check(page, where);
@@ -1244,6 +1367,8 @@ async function where(page: Page): Promise<void> {
       if ((await page.ask<string>(sizes)) !== before) report('moves when there’s something going on', where);
       const inside = `(() => { const [label, map] = ['.where-unusual', '.where-city:has(.where-unusual) > span'].map((which) => document.querySelector(which).getBoundingClientRect()); return label.top >= map.top && label.bottom <= map.bottom && label.left >= map.left && label.right <= map.right; })()`;
       if (!(await page.ask<boolean>(inside))) report('the label doesn’t fit on the map', where);
+      const faces = `(() => { const [label, faces] = ['.where-unusual', '.where-city:has(.where-unusual) .where-locals'].map((which) => document.querySelector(which).getBoundingClientRect()); return label.right > faces.left && label.bottom > faces.top; })()`;
+      if (await page.ask<boolean>(faces)) report('the label’s on somebody’s face', where);
     }
   }
 }
@@ -1509,7 +1634,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, places, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, places, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, tunes, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

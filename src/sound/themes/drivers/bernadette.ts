@@ -13,7 +13,7 @@ export const theme: Theme = {
   idea: 'A calm, even phrase that’s ten beats long, because she’s counting. Something’s coming up from underneath while she does it. Mostly she gets to ten. Once she gets to seven.',
   cities: {
     normal: {
-      how: 'A felt piano and a cello being very sensible. A bassoon and a drum are the other thing.',
+      how: 'A soft piano and a cello are counting to ten. A bassoon and a drum would like them to stop at seven.',
       band: () => {
         return {
           step: 0.238,
@@ -49,7 +49,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A breathing exercise from an app, with a very soft voice. The bass under it’s from something else entirely, and it’s getting closer.',
+      how: 'A breathing exercise, from an app with a soft voice. The bass under it isn’t from the app, and it’s getting closer.',
       band: () => ({
         step: 0.238,
         bar: 20,
@@ -85,7 +85,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'Nuns at the back, breathing in the right places. Whatever’s in the crypt has got a shawm.',
+      how: 'A choir of nuns, and a harp. There’s something in the crypt as well, and it’s brought a very loud oboe.',
       band: () => ({
         step: 0.25,
         bar: 20,
@@ -116,7 +116,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'She’s counting fathoms, and there’s a bell on the rope. Something comes up it, has a look round, and goes back down.',
+      how: 'A harmonium counts to ten, and a bell counts with it. Something comes up to look, and goes back down.',
       band: () => {
         const under = 'D3+F#3+A3*8, D3+G3+B3*8, D3+F#3+A3*4,';
         const nearlyUnder = 'D3+F#3+A3*8, D3+G3+B3*4, C#3+E3+A3*8,';
