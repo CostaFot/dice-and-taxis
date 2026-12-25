@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { DRIVERS } from '../src/content/drivers.ts';
+import { OPEN } from '../src/content/cities.ts';
+import { driver } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, offerBy, rideMinutes } from '../src/game/booking.ts';
@@ -9,9 +10,9 @@ import { toFive } from '../src/game/money.ts';
 import { costOf, oddsFor, refusalOf, sureOf } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
-import { MARKET } from '../src/game/tuning.ts';
-import type { ActiveEncounter, ConditionId, DistrictId, Ride, Run, Trait } from '../src/game/types.ts';
-import { booking, meet, riding, until } from './helpers.ts';
+import { JOURNEYS, MARKET } from '../src/game/tuning.ts';
+import type { ActiveEncounter, ConditionId, DistrictId, Ride, Run, Stars, Trait } from '../src/game/types.ts';
+import { booking, meet, newRun, riding, until } from './helpers.ts';
 
 /**
  * What each of the things a trait can do does, one at a time. Steve lends us his: he's completely
@@ -354,18 +355,29 @@ describe('the road', () => {
 });
 
 describe('the marketplace', () => {
-  it('has the same mix of ratings however many drivers there are', () => {
-    const counts: Record<number, number> = { 1: 0, 2: 0, 3: 0 };
-    for (let seed = 1; seed < 700; seed++) {
-      for (const offer of booking({ seed }).market.slots) {
-        const d = DRIVERS.find(({ id }) => id === offer?.driver);
-        // The two who only work here come on top.
-        if (d && !d.city) counts[d.stars]! += 1;
+  it('has the same mix of ratings in every city, however many drivers there are, and more of the best ones late in the day', () => {
+    for (const city of OPEN) {
+      for (const [index, when] of [[0, 0], [JOURNEYS - 1, 1]] as const) {
+        const counts: Record<Stars, number> = { 1: 0, 2: 0, 3: 0 };
+        for (let seed = 1; seed < 700; seed++) {
+          const run = newRun({ city, seed });
+          run.index = index;
+          run.journey.night = index > 0;
+          perform(run, { type: 'start' });
+          for (const offer of run.market.slots) if (offer) counts[driver(offer.driver).stars] += 1;
+        }
+        const total = counts[1] + counts[2] + counts[3];
+        for (const stars of [1, 2, 3] as const) expect(counts[stars] / total, `${stars} stars in ${city}, journey ${index + 1}`).toBeCloseTo(MARKET.mix[stars][when] / 100, 1);
       }
     }
-    const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
-    const all = Object.values(MARKET.mix).reduce((sum, n) => sum + n, 0);
-    for (const stars of [1, 2, 3] as const) expect((counts[stars] ?? 0) / total, `${stars} stars`).toBeCloseTo(MARKET.mix[stars] / all, 1);
+  });
+
+  it('has fewer three-star drivers than any other kind, all day', () => {
+    for (const when of [0, 1] as const) {
+      const [one, two, three] = [MARKET.mix[1][when], MARKET.mix[2][when], MARKET.mix[3][when]];
+      expect(one + two + three).toBe(100);
+      expect(three).toBeLessThan(Math.min(one, two));
+    }
   });
 
   it('still takes an offer from anybody', () => {
