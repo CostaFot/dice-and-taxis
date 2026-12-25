@@ -50,6 +50,21 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.25.2',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The headlines in all eight papers say who did what. The stories are still underneath, for anybody who wants more.', ticket: 'COS-638', issue: 41 },
+    ],
+  },
+  {
+    version: '0.25.1',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Una Ware has thought about it some more. Most of what she says is new, or has got a second half.', ticket: 'COS-629', issue: 34 },
+      { says: 'Sergeant Mariner has shut his helmet. It’s got red eyes now, and he announces things through the pipes.', ticket: 'COS-633', issue: 34 },
+    ],
+  },
+  {
     version: '0.25.0',
     date: '2026-12-25',
     changes: [

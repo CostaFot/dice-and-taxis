@@ -76,7 +76,8 @@
   font: italic 800 min(72px, 56cqh)/1 var(--display);
 }
 
-.unlock-back:active {
+.unlock-back:active,
+.unlock-asked > .unlock-back {
   background: var(--shade);
 }
 
@@ -189,6 +190,11 @@
   .unlock-next:not(.unlock-person) > .unlock-back {
     --turn: 0.8deg;
   }
+
+  /* It's been tapped, and it's going as soon as it can. */
+  .unlock-asked > .unlock-back {
+    animation: unlock-shakes 0.14s infinite alternate linear;
+  }
 }
 
 @keyframes unlock-turn {
@@ -200,6 +206,15 @@
 @keyframes unlock-arrive {
   from {
     transform: scale(0);
+  }
+}
+
+@keyframes unlock-shakes {
+  from {
+    transform: rotate(-0.7deg) scale(1.01);
+  }
+  to {
+    transform: rotate(0.7deg) scale(1.01);
   }
 }
 
