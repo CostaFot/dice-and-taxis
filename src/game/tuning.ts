@@ -49,7 +49,8 @@ export const TIERS: readonly [Tier, Tier, Tier, Tier, Tier] = [
 export const FARE = {
   flat: 10,
   perMinute: 1.7,
-  stars: { 1: 0.75, 2: 1, 3: 1.4 } satisfies Record<Stars, number>,
+  /** Three stars used to be 1.4. They're rarer than they were, so they ask for less when they do turn up, and the day's as hard as it was. */
+  stars: { 1: 0.75, 2: 1, 3: 1.25 } satisfies Record<Stars, number>,
   /** Each asking price is nudged by up to this much either way. */
   spread: 0.12,
   /** Nobody asks for less than this, whatever they're driving. */
@@ -64,12 +65,16 @@ export const MARKET = {
   gap: [2.5, 7],
   /** Seconds a driver waits around. Better ones don't. */
   stay: { 1: [17, 28], 2: [14, 24], 3: [10, 18] } satisfies Record<Stars, readonly [number, number]>,
-  /** How common each rating is, however many drivers there are to share it. */
-  mix: { 1: 4, 2: 4, 3: 3.5 } satisfies Record<Stars, number>,
+  /** How many in a hundred have each rating, on the day's first journey and on its last. It goes evenly from one to the other, and it's the same whoever's about to share it. */
+  mix: { 1: [36, 34], 2: [44, 36], 3: [20, 30] } satisfies Record<Stars, readonly [number, number]>,
+  /** What everybody who works anywhere has of their rating between them, next to the two below. */
+  usual: 4,
   /** The same for anybody who only comes out at night, each. */
   nights: 2,
   /** What the ones who only work in the city you're in have between them. It's 1.5 each for two, and 1 each for six. */
   locals: (many: number): number => 1.5 + 0.75 * many,
+  /** How much likelier somebody is to turn up until you've been in their car. */
+  stranger: 2,
   /** Seconds between shift changes. */
   wave: [30, 42],
   /** Map distance a driver starts from you. */

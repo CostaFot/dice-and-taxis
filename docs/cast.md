@@ -381,8 +381,8 @@ than starting a new one.
 - **People:** anybody who's ever been kind to her, and she's kept count. A small dog, who she needed a minute
   over.
 - **Secret:** how she lost her last fight.
-- **Music:** very low and very soft: something big, being careful. A few notes a long way apart, and each
-  one's put down as if it might break.
+- **Music:** something enormous, doing ballet on tiptoe, and putting each foot down as if the floor might mind.
+  Something small goes round after it, checking. Once, she knocks something over, and it's fine.
 
 ### Dr Lena Voss
 
@@ -560,8 +560,8 @@ without it. Costa's brother likes them best, and asked for more of them.
 - **Means it:** “Yeah, that happens. Around me, mostly.”
 - **People:** a band. “We were all in a band.” Whoever the playlist was for.
 - **Secret:** who else goes up to the car park that they sit in. It's half told.
-- **Music:** a few notes that wander off before the end, as if they'd lost interest. Once in a while it does
-  finish, and it's lovely, and nothing's said about it.
+- **Music:** a lovely tune, all of it, straight away, before they've had time to be embarrassed. After that they
+  keep wandering off in the middle, and the band finishes it for them. Nothing's said about it.
 - **Not settled:** who the playlist was for, and what happened to the band.
 
 ### Big Teddy
@@ -579,8 +579,8 @@ without it. Costa's brother likes them best, and asked for more of them.
 - **Means it:** every word. “I've got you.”
 - **People:** his husband, who does the sandwiches. Some hedgehogs, who are shy. A duck, who's fine now.
 - **Secret:** the one time he shouted.
-- **Music:** two warm chords, rocking, slower than everything round them. Nothing can make them hurry, and
-  after a while the rest slows down to match.
+- **Music:** a tune to rock somebody to sleep to, on two warm chords, with everybody round it in a hurry. Nothing
+  can make it go any faster, and after a while the rest slows down to match, and joins in.
 - **Not settled:** his husband's name.
 
 ### Roxie
@@ -1621,8 +1621,8 @@ They're meant to be as different as the drivers are, and not all of them are tun
 
 | | |
 | --- | --- |
-| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh, Commander Flockhart, Madame Vellum |
-| Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep, Una Ware |
+| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh, Commander Flockhart, Madame Vellum, Tiny |
+| Hardly anything | Mr Snooze, The Examiner, Old Man Flashstep, Una Ware |
 | One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick, Mr Gloopkins, Reverend Tuesday |
 | Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Ruts, Misty |

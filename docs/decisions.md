@@ -192,6 +192,15 @@ From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the
   anybody can come back, and forty before they're as likely as they were. Nobody's ever kept away. Only which
   drivers changes and not how good they are, so the game's as hard as it was. There are eight with one star and
   they're the commonest, so they'll always be the faces you know best.
+- **Somebody you've never ridden with is twice as likely to turn up,** until you do (issue 48, 25 December 2026). It goes by
+  the same list as the “New” tag. It's twice next to others with the same stars, so it never changes how good they are.
+  A beginner's never met anybody, so nothing's different on day 1. When you know everybody and go to a new city, about as
+  many of its own drivers turn up on the first day as before.
+- **Three stars are the rarest,** and come out later in the day: about 1 in 5 of the drivers on offer on the first
+  journey, going up to about 1 in 3 on the last. It was 1 in 3 all day. The rating's picked first and then who, so it's
+  the same in every city. That alone made the game harder, so they ask for about a tenth less than they did.
+  You see them less often and you're more likely to have the money. There isn't always one on the list, because then they
+  wouldn't be rare.
 - **A button you can't use says why when you press it.** What each one does is on it for good, in three words.
 - **Anything that changes your money or your time looks the same everywhere:** a coin or a clock, an
   arrow, how much, and a word. Up is always good for you, so losing three minutes points down.
@@ -496,7 +505,7 @@ that one is further down. You pick one before the day starts.
   their trait while it counts. Nobody should have to guess who it means.
 - **The locals turn up more than their share.** You'd have to be lucky to see them otherwise. Where there are two of
   them it's about twice their share. Eldritch City has six, and they get a bit less each (`MARKET.locals`), or nearly
-  half of who's on offer there would be one of them. It's a third.
+  half of who's on offer there would be one of them. It's about one in six, once the ones you've just seen are resting.
 - **The app points landmarks out as you pass them,** once each. Tap one to hear it again. It's a line of small
   type with no picture, because the landmark's right there, and it keeps quiet while there's news on the map.
 - **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and
@@ -637,7 +646,10 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   a journey that nobody drove has the hold music all along.
 - **A theme gets to the point.** He found Gearshift's good part came too late to ever be heard, and Viola's too full of
   empty bars. So Gearshift starts with everything going and the tune on top, instead of being put together one part at a
-  time, and Viola still stops dead, but only for half a second.
+  time, and Viola still stops dead, but only for half a second. Big Teddy, Tiny Morwenna and Alex were three more that
+  took too long to start, and he asked for them as well. Each has the whole tune in the first ten seconds now, and what
+  makes it theirs goes on round it: everybody hurrying past Big Teddy, something small checking the floor behind Tiny,
+  and the band finishing Alex's tune whenever Alex forgets to. Una Ware and Ruts are the quiet ones that are left.
 - **The themes are worked out on the phone too.** Each one's two or three kilobytes of notes, and the instruments are
   made while you wait for the car. If one isn't ready, or there's no signal, the radio carries on.
 - **You hear it when you see it.** The verdict on the dice is there as they land, not when the words
@@ -1105,7 +1117,7 @@ The rules are `track.ts` and the numbers are `TRACK`.
 - **A favourite has a heart.** Stars are what drivers give you. “Favoured” is his name for the top step and it isn't the
   same thing, so the card says “Favourite” in its place, and the points stay where they were.
 
-How it came out, from 100 simulated players over 32 days each. They get days finished out of a hundred:
+How it came out, from 100 simulated players over 32 days each, on version 0.33.0. They get days finished out of a hundred:
 
 | Days | 1–4 | 5–12 | 13–24 | 25–32 |
 | --- | --- | --- | --- | --- |

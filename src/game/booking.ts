@@ -13,8 +13,8 @@ import { atFirst, atWork, formsAtFirst } from './powers.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
 import { cityFor, endingOf, finishJourney, legsOf, notify, passMinutes, pay, wayOf } from './run.ts';
 import { conditionsAt, streetsNow } from './trouble.ts';
-import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
-import type { AbilityId, DistrictId, Driver, DriverId, Effects, NodeId, Offer, Ride, Run, Trait } from './types.ts';
+import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, JOURNEYS, MARKET } from './tuning.ts';
+import type { AbilityId, DistrictId, Driver, DriverId, Effects, NodeId, Offer, Ride, Run, Stars, Trait } from './types.ts';
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
@@ -81,22 +81,33 @@ function rested({ market }: Run, id: DriverId): number {
   return Math.max(MARKET.again, Math.min(1, (since - MARKET.memory) / (MARKET.forgotten - MARKET.memory)));
 }
 
+/** How many in a hundred have this many stars on this journey. The best ones come out later. */
+function shareOf(run: Run, stars: Stars): number {
+  const [first, last] = MARKET.mix[stars];
+  return first + ((last - first) * run.index) / (JOURNEYS - 1);
+}
+
+/**
+ * The rating comes first, and then who. So taking somebody on doesn't make their rating any commoner, and neither does
+ * having met everybody else with it, or having just seen them: it changes which of them it is, and not how good they are.
+ */
 function chooseDriver(run: Run): DriverId | null {
   const about = DRIVERS.filter((d) => working(run, d));
   const visible = run.market.slots.flatMap((offer) => (offer ? [offer.driver] : []));
   const ready = new Map(about.map((d) => [d.id, visible.includes(d.id) ? 0 : rested(run, d.id)]));
-  const sharing = new Map<Driver['stars'], number>();
-  for (const d of about) if (!d.city && !nightsOnly(d)) sharing.set(d.stars, (sharing.get(d.stars) ?? 0) + (ready.get(d.id) ?? 0));
+  const readiness = (d: Driver) => ready.get(d.id) ?? 0;
   const locals = about.filter(({ city }) => city).length;
-  const found = pickWeighted(run, about, (d) => {
-    const rest = ready.get(d.id) ?? 0;
-    if (nightsOnly(d)) return MARKET.nights * rest;
-    if (d.city) return (MARKET.locals(locals) / locals) * rest;
-    // Everybody with the same rating shares it, so taking somebody on doesn't make it any commoner. Neither does
-    // having seen most of them lately: it's which of them that changes, and not how good they are.
-    return rest && (MARKET.mix[d.stars] * rest) / (sharing.get(d.stars) ?? 1);
-  });
-  return found?.id ?? null;
+  const total = (some: readonly Driver[], of: (d: Driver) => number) => some.reduce((sum, d) => sum + of(d), 0);
+  const likelihood = new Map<DriverId, number>();
+  for (const stars of [1, 2, 3] as const) {
+    const rated = about.filter((d) => d.stars === stars);
+    const sharing = total(rated.filter((d) => !d.city && !nightsOnly(d)), readiness) || 1;
+    const pull = (d: Driver) =>
+      (nightsOnly(d) ? MARKET.nights : d.city ? MARKET.locals(locals) / locals : MARKET.usual / sharing) * readiness(d) * (run.met.includes(d.id) ? 1 : MARKET.stranger);
+    const all = total(rated, pull) || 1;
+    for (const d of rated) likelihood.set(d.id, (shareOf(run, stars) * pull(d)) / all);
+  }
+  return pickWeighted(run, about, (d) => likelihood.get(d.id) ?? 0)?.id ?? null;
 }
 
 function askingPrice(run: Run, d: Driver): number {
