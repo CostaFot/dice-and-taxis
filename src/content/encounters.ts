@@ -1259,7 +1259,7 @@ const list: readonly Encounter[] = [
     press: { section: 'Relationships', shows: 'The caravan' },
     onlyTrait: 'bickering',
     weight: 3,
-    setup: 'Keith and Marge want you to settle something. It’s about a caravan. It isn’t really about a caravan.',
+    setup: 'Keith and Marge want you to settle something about a caravan. It isn’t about a caravan.',
     choices: [
       { label: 'Side with Marge' },
       {

@@ -23,9 +23,17 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.42.1',
+    version: '0.43.1',
     date: '2026-12-25',
     changes: [{ says: 'When something happens on a ride, the driver’s face is next to what they say. It used to be a long white spike.', ticket: 'COS-667', issue: 52 }],
+  },
+  {
+    version: '0.43.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Your perks on the home screen are small pictures now. Tap one and it says what it does.', ticket: 'COS-658', issue: 3 },
+      { says: 'The dots are how many times you can pick it. The filled ones are how many times you have.', ticket: 'COS-658', issue: 3 },
+    ],
   },
   {
     version: '0.42.0',

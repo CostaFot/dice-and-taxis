@@ -22,6 +22,7 @@
 .going-on,
 .company,
 .four-days,
+.owned-perk,
 .suitor,
 .stepper button,
 .row-pick,
@@ -63,7 +64,7 @@
 
 /* Down. The face has a button of its own on top of the row, and has to go with it.
    Nothing does while a new screen's still ignoring everybody (`settle` in store.ts). */
-:root:not([data-settling]) :is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .suitor):active:not(:disabled, [aria-disabled='true']),
+:root:not([data-settling]) :is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .owned-perk, .suitor):active:not(:disabled, [aria-disabled='true']),
 :root:not([data-settling]) :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
 :root:not([data-settling]) :is(.row-slot, .passenger):has(> .row-pick:active, > .row > .row-pick:active),
 :root:not([data-settling]) :is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
@@ -73,7 +74,7 @@
   transform: translateY(var(--deep, 2px));
 }
 
-:root:not([data-settling]) :is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .suitor, .row-pick):active:not(:disabled, [aria-disabled='true']),
+:root:not([data-settling]) :is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .owned-perk, .suitor, .row-pick):active:not(:disabled, [aria-disabled='true']),
 :root:not([data-settling]) :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
 :root:not([data-settling]) :is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
 :root:not([data-settling]) .badge-trait:active .trait,

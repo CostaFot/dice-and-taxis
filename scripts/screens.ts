@@ -1343,6 +1343,17 @@ async function home(page: Page): Promise<void> {
         await check(page, `${where}, the four days’ card`);
         await page.ask(`document.querySelector(':popover-open')?.hidePopover()`);
       }
+      const got = PERK_LIST.filter(({ id }) => save.perks[id]);
+      if ((await page.ask<number>(`document.querySelectorAll('.owned-perk').length`)) !== got.length) report('not the perks they’ve got', where);
+      for (const { id, name: perk } of got) {
+        await page.ask(`document.querySelector('[popovertarget="perk-${id}"]').click()`);
+        const said = await page.ask<string | null>(`(() => { const card = document.querySelector(':popover-open .perk-card'); return card && (card.scrollHeight > card.clientHeight + 1 || card.scrollWidth > card.clientWidth + 1 ? '' : card.querySelector('h3').textContent); })()`);
+        if (said === null) report('nothing opens from the perk', `${where}, ${perk}`);
+        else if (said === '') report('has to scroll the perk’s card', `${where}, ${perk}`);
+        else if (said !== perk) report('somebody else’s card', `${where}, ${perk}`);
+        await check(page, `${where}, ${perk}’s card`);
+        await page.ask(`document.querySelector(':popover-open')?.hidePopover()`);
+      }
       if (save.wanted.length > 0) {
         await page.ask(`document.querySelector('.where-to').click()`);
         await sleep(80);
