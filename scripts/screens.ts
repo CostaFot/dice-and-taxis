@@ -25,7 +25,7 @@ import { isDialogue } from '../src/ui/format.ts';
 import type { CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
-import { at, called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
+import { at, booking, called, fork, meet, newRun, riding, until } from '../test/helpers.ts';
 
 /**
  * Looks for anything that spills, overlaps, gets cut short or is too small to press.
@@ -167,6 +167,7 @@ async function cast(page: Page): Promise<void> {
       const people = [...locals, ...DRIVERS.filter((d) => !locals.includes(d)).slice(0, Math.max(0, slots - locals.length))];
       const day = startRun({ seed: 1, city, loadout: { ...loadoutFor(newSave()), slots }, known: [] });
       perform(day, { type: 'start' });
+      day.market.held = false;
       for (let i = 0; i < 400 && !day.market.slots.every(Boolean); i++) advance(day, 0.1);
       day.market.wave = 99;
       // Something for everybody who likes something, because there's a number for that.
@@ -305,8 +306,8 @@ async function powers(page: Page): Promise<void> {
     run.money = money;
     return run;
   };
-  const booking = owing(1, 995);
-  perform(booking, { type: 'start' });
+  const market = owing(1, 995);
+  perform(market, { type: 'start' });
 
   const scrolls = `(() => { const words = document.querySelector('.sheet .scroll'); return words !== null && words.scrollHeight > words.clientHeight + 1; })()`;
   for (const [width, height] of PHONES) {
@@ -323,7 +324,7 @@ async function powers(page: Page): Promise<void> {
       if (spills === null) report('nothing opens from the gauge', where);
       else if (spills) report('has to scroll the card about the gauge', where);
     }
-    for (const [name, run] of Object.entries({ 'owing two people': owing(1, 995), 'owing two people and broke': owing(1, 5), 'owing two people, booking': booking })) {
+    for (const [name, run] of Object.entries({ 'owing two people': owing(1, 995), 'owing two people and broke': owing(1, 5), 'owing two people, booking': market })) {
       await open(page, run);
       await check(page, `${width}×${height}, ${name}`);
     }
@@ -341,8 +342,7 @@ const middle = (page: Page, selector: string) =>
  * stop for a card however it's opened and start again however it's closed, and a gauge, which opens its own once.
  */
 async function cards(page: Page): Promise<void> {
-  const day = newRun();
-  perform(day, { type: 'start' });
+  const day = booking();
   until(day, () => day.market.slots.every(Boolean));
   const [offer] = day.market.slots;
   if (!offer) throw new Error('Nobody about');
@@ -916,8 +916,7 @@ async function passengers(page: Page): Promise<void> {
 
 /** On its side, a phone gets asked to turn round, and the clock waits. Half a phone's screen is only a small one. */
 async function sideways(page: Page): Promise<void> {
-  const run = newRun();
-  perform(run, { type: 'start' });
+  const run = booking();
   const clock = `document.querySelector('.meter')?.textContent`;
   for (const [width, height] of [[568, 320], [800, 300], [844, 390], [932, 430]] as const) {
     await page.size(390, 844);
