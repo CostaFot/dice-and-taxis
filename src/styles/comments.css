@@ -71,7 +71,7 @@
 
 .rival-name svg {
   flex: none;
-  height: 19px;
+  height: 17px;
 }
 
 .rival-by {
@@ -168,7 +168,7 @@
 
 /* It's been printed three times. */
 .rival-nullSignal .rival-name {
-  font: 400 24px/1 VT323, monospace;
+  font: 400 24px/0.75 VT323, monospace;
   letter-spacing: -0.02em;
   text-shadow:
     -1.5px 0 var(--spot),
@@ -210,7 +210,7 @@
 }
 
 .rival-royalChronicle .rival-name {
-  font: 700 min(4.4cqw, 18px) / 1 UnifrakturCook, Georgia, serif;
+  font: 700 min(4.4cqw, 18px) / 0.9 UnifrakturCook, Georgia, serif;
 }
 
 /* The Drowned Herald: it was down there for a while, and it's dried out nicely. */

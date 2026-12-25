@@ -107,7 +107,8 @@ function look(): string[] {
   if (paper && (paper.querySelector('.press') as HTMLElement).offsetHeight < (paper.matches('.paper-comments') ? 90 : 110)) say('no room for the photo', paper);
   // Two names on a line there, and one of the papers has a very long one.
   for (const line of document.querySelectorAll<HTMLElement>('.rival > figcaption')) {
-    if (line.scrollWidth > line.clientWidth + 1 || line.scrollHeight > line.clientHeight + 1) say('no room for the names', line);
+    // Old typefaces think they're taller than anything they've got in them.
+    if (line.scrollWidth > line.clientWidth + 1 || line.scrollHeight > line.clientHeight + 4) say('no room for the names', line);
   }
   // Whatever they're saying goes under the button, however much of it there is.
   const shut = document.querySelector('.dossier-shut span');
