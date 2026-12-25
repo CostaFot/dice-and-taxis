@@ -1,7 +1,7 @@
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { OPEN } from '../content/cities.ts';
-import { DRIVERS } from '../content/drivers.ts';
+import { driver, DRIVERS } from '../content/drivers.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { POWERS } from '../content/powers.ts';
 import { gapAfter } from './chase.ts';
@@ -23,7 +23,7 @@ export interface Trip {
 export interface History {
   /** Journeys finished together. */
   trips: number;
-  /** The cities those were in. Missing from before anybody kept track. */
+  /** The cities those were in. Missing from before anybody kept track, so ask `citiesWith`. */
   cities?: CityId[];
   first: Trip | null;
   last: Trip | null;
@@ -224,6 +224,9 @@ export function milestoneOf(run: Run, before: Save): Milestone | null {
 
 const NOTHING_YET: History = { trips: 0, first: null, last: null, review: null, news: null };
 
+/** Where they've driven you. Any journeys from before anybody kept track count as Normal City, or the only city they've ever been in. */
+export const citiesWith = (id: DriverId, { trips, cities }: History): CityId[] => cities ?? (trips > 0 ? [driver(id).city ?? 'normal'] : []);
+
 /** The bigger story, or the newer one if there's nothing in it. */
 function clipped(kept: History['news'], item: Highlight, day: number): History['news'] {
   if (!item.news) return kept;
@@ -243,7 +246,7 @@ export function historyWith({ history, days }: Save, run: Run | null): Save['his
     if (!review || arrivedAt === null) continue;
     const had = all[review.driver] ?? NOTHING_YET;
     const trip = { day, to: appointment(id).title, spare: Math.floor(deadline - arrivedAt) };
-    const cities = [...new Set([...(had.cities ?? []), cityOf(run as Run)])];
+    const cities = [...new Set([...citiesWith(review.driver, had), cityOf(run as Run)])];
     all[review.driver] = { ...had, trips: had.trips + 1, cities, first: had.first ?? trip, last: trip, review: { stars: review.stars, text: review.text } };
   }
   return all;
