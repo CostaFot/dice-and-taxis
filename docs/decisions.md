@@ -506,6 +506,10 @@ that can be going on in the city is there to look at, and not only the weather.
   ground. Ships are above them, so they keep off the pin and get out of the way of your taxi. The route goes
   under the names of places, because a landmark's name is right where the road is.
 - **Whoever's asked for less movement** gets the same picture, standing still.
+- **Nothing on the map is drawn twice if it can be drawn once and moved.** Firefox on a phone is what decides that. The
+  city's cut into squares, and each one's kept by itself: kept as one big piece, it was thrown away and drawn again on
+  every frame as soon as it was too much bigger than the screen, which was usually just before the end of a ride. Fog is
+  one bank of cloud drawn once, and then pictures of it.
 
 ## How it sounds
 

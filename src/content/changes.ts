@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.26.1',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Fog drifts smoothly in Firefox on a phone. It used to catch on things.', ticket: 'COS-631' },
+      { says: 'The end of a ride doesn’t stutter in Firefox on a phone. It wasn’t the driver.', ticket: 'COS-632' },
+    ],
+  },
+  {
     version: '0.26.0',
     date: '2026-12-25',
     changes: [
