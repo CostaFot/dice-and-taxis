@@ -149,11 +149,72 @@
 }
 
 /*
- * It turns up a bit at a time. Until somebody's looking at it there's an empty frame, and no stars. Then their face comes
- * up, and everything else after it. Anything new waits for the last star.
+ * It turns up a bit at a time. Until somebody's looking at it there's the driver's shadow, no stars, and a grey bar for
+ * every line that's coming, with a light going over all of it. Then their face comes up, and everything else after it.
+ * Anything new waits for the last star. Each bar stays until its own words are there, so there's never a hole.
  */
 
-.report-waits :is(.portrait svg, .opens, .report-why, .speech, .report-companies, .report-turned, .report-said, .report-news) {
+.report:is(.report-waits, .report-lands) {
+  position: relative;
+}
+
+.report-waits > .portrait svg {
+  filter: brightness(0);
+  opacity: 0.6;
+}
+
+.report-waits > .opens {
+  opacity: 0;
+}
+
+/* What's there already can be read all through it. */
+.report-waits .report-rating > :is(.over, h2, .stars) {
+  position: relative;
+  z-index: 1;
+}
+
+.report-waits::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #0000 35%, color-mix(in srgb, var(--card) 65%, #0000) 50%, #0000 65%);
+  transform: translateX(-100%);
+  animation: report-shimmer 1.5s linear infinite;
+  pointer-events: none;
+}
+
+:is(.report-waits, .report-lands) :is(.report-why, .report-words, .report-companies, .report-turned, .report-said, .report-news) {
+  --after: 0.3s;
+  position: relative;
+}
+
+:is(.report-waits, .report-lands) .report-news {
+  --after: var(--wait);
+}
+
+/* The bars, one to a line. They're all the same, so they don't give away what's coming. */
+:is(.report-waits, .report-lands) :is(.report-why, .report-words, .report-companies, .report-turned, .report-said, .report-news)::after {
+  content: '';
+  position: absolute;
+  inset: 8px 12px;
+  background: linear-gradient(color-mix(in srgb, var(--ink) 14%, var(--card)) 60%, #0000 0) 0 0 / 100% 20px round;
+  pointer-events: none;
+}
+
+:is(.report-waits, .report-lands) :is(.report-why, .report-words)::after {
+  inset: 3px 0 0;
+}
+
+:is(.report-waits, .report-lands) .report-why::after {
+  right: 35%;
+}
+
+.report-waits :is(.report-why, .report-words, .report-companies, .report-turned, .report-said, .report-news) {
+  background: none;
+}
+
+.report-waits :is(.report-why, .report-words, .report-companies, .report-turned, .report-said, .report-news) > *,
+.report-waits .report-lit::before {
   opacity: 0;
 }
 
@@ -165,16 +226,39 @@
   animation: report-face 0.42s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
 }
 
-.report-lands :is(.opens, .report-why, .report-rating .speech, .report-companies, .report-turned, .report-said) {
-  animation: report-says 0.25s 0.3s ease-out backwards;
+.report-lands > .opens,
+.report-lands :is(.report-why, .report-words, .report-companies, .report-turned, .report-said, .report-news) > * {
+  animation: report-says 0.25s var(--after, 0.3s) ease-out backwards;
 }
 
-.report-lands .report-news {
-  animation: report-says 0.25s var(--wait) ease-out backwards;
+.report-lands :is(.report-turned, .report-news) {
+  animation: report-paper 0.15s var(--after) ease-out backwards;
 }
 
-.report-lands .report-lit h3 {
+.report-lands :is(.report-why, .report-words, .report-companies, .report-turned, .report-said, .report-news)::after {
+  animation: report-bars 0.15s var(--after) ease-out forwards;
+}
+
+.report-lands .report-lit > h3 {
   animation: report-lit 0.5s var(--wait) cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+
+@keyframes report-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes report-paper {
+  from {
+    background-color: #0000;
+  }
+}
+
+@keyframes report-bars {
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes report-lands {
@@ -199,6 +283,18 @@
 @media (prefers-reduced-motion: no-preference) {
   .report-lit::before {
     animation: spin 26s linear infinite;
+  }
+
+  .report-lands .report-lit::before {
+    animation:
+      report-rays 0.25s var(--wait) ease-out backwards,
+      spin 26s linear infinite;
+  }
+}
+
+@keyframes report-rays {
+  from {
+    opacity: 0;
   }
 }
 

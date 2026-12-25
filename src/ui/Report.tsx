@@ -24,8 +24,8 @@ import { Speech, Stars } from './parts.tsx';
  * Whoever got you there, once: what they made of you and why, what they said, and whatever's new about them. There's
  * one picture of them on the screen, and it's this one.
  *
- * It's empty until somebody's looking at it. Then their face pops up, their stars fill in one at a time, and after that
- * comes anything new.
+ * Until somebody's looking at it there's only their shadow, and a grey bar for every line that's coming. Then their face
+ * pops up, their stars fill in one at a time, and after that comes anything new.
  */
 
 /** Seconds to leave it, for somebody who's scrolled down to it later on. */
@@ -151,7 +151,9 @@ export function DriverReport({ run, result, once, wait }: ReportProps) {
             ))}
           </ul>
         )}
-        <Speech by={id} says={text} className="speech-plain" />
+        <div className="report-words">
+          <Speech by={id} says={text} className="speech-plain" />
+        </div>
       </div>
       <CompanyLine run={run} />
       {turned && (

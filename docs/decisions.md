@@ -842,10 +842,13 @@ mattered most. It's the money, and that was the smallest thing on the screen.
 - **The purse starts from what you had before the appointment,** so what flies in is what it goes up by. It used to
   start from what was in it a moment ago. You'd paid the fare by then, so you could be ƒ15 down and watch it go up ƒ25.
 - **An appointment that comes to nothing has no panel,** like anything else that comes to nothing.
-- **The driver's report is an empty frame until somebody's looking at it.** Then their face pops up and the stars they've
+- **The driver's report is their shadow and some grey bars until somebody's looking at it.** Then their face pops up and the stars they've
   given you fill in, one at a time, each with a “tink” that's higher than the last. Those are being paid, and the three
   at the top are being marked, so they don't sound or move the same. On a small phone it's further down, and it waits for
-  you to scroll. The frame's there from the start so that nothing moves and you can see there's more.
+  you to scroll. The frame's there from the start so that nothing moves and you can see there's more. It was
+  empty at first, a flat box and a white card, and looked broken (issue 54). There's a bar for every line that's coming,
+  with a light going over them. They're all the same, so you can't tell what's new, and each one stays until its words
+  are there.
 - **What they say, what they sing and anything new about them come after the last star.** Those don't wait for anybody
   to scroll, or a song could go unheard.
 - **It's three and a half seconds, and “Next appointment” works from the start.** The times are `SHOWS` and `RATES` in
