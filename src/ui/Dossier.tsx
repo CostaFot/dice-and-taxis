@@ -171,7 +171,9 @@ function File({ id, read, way, shut }: { id: DriverId; read: number; way: number
   };
   const page = useRef<HTMLDivElement>(null);
   // Whatever's new might be further down.
-  useEffect(() => page.current?.querySelector('.uncovered')?.closest('li, section')?.scrollIntoView({ block: 'nearest' }), []);
+  useEffect(() => {
+    page.current?.querySelector('.uncovered')?.closest('li, section')?.scrollIntoView({ block: 'nearest' });
+  }, []);
 
   return (
     <div ref={page} className={way === 0 ? 'dossier-page' : 'dossier-page dossier-turned'} style={{ '--way': way } as CSSProperties}>
