@@ -60,3 +60,10 @@
     transform: scaleX(0);
   }
 }
+
+/* It hardly moves, and at any other speed it'd be wrong. */
+@media (prefers-reduced-motion: reduce) {
+  .tune-left {
+    animation-duration: var(--long) !important;
+  }
+}

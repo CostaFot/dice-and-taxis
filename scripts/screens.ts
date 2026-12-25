@@ -998,6 +998,14 @@ async function tunes(page: Page): Promise<void> {
   await press('normal');
   if (!(await says()).startsWith(CITIES.normal.name)) report(`nothing plays, and it says “${await says()}”`, 'the sound test');
   await check(page, 'the sound test, playing');
+  // Less movement doesn't mean that it's finished.
+  for (const calm of [false, true]) {
+    await page.calm(calm);
+    await sleep(100);
+    const far = await page.ask<number>(`new DOMMatrix(getComputedStyle(document.querySelector('.tune-left')).transform).a`);
+    if (far <= 0 || far > 0.5) report(`the line says it’s ${Math.round(far * 100)}% through${calm ? ', with less movement' : ''}`, 'the sound test');
+  }
+  await page.calm(false);
   await press('future');
   if ((await on()) !== `Stop the one from ${CITIES.future.name}`) report(`two bands, or the wrong one: ${await on()}`, 'the sound test');
   await press('future');
