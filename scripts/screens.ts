@@ -809,8 +809,12 @@ async function inspector(page: Page): Promise<void> {
         if ((await page.ask<string>(places)) !== before) report('moves when a driver’s tapped, with the inspector about', where);
         perform(market, { type: 'select', key: market.market.slots.find((offer) => offer)?.key ?? 0 });
         const driving = riding('norman', { ...day, chase });
+        const strip = `JSON.stringify(['.pursuit', '.sheet'].map((which) => { const { top, height } = document.querySelector(which)?.getBoundingClientRect() ?? {}; return [top, height].map(Math.round); }))`;
+        let followed = '';
         for (const [run, screen] of [[market, 'booking'], [driving, 'ride']] as const) {
           await open(page, run);
+          // It's really driving, so this can't wait until everything else has been looked at.
+          followed = await page.ask<string>(strip);
           await check(page, `${where}, ${screen}`);
           // On the shortest one there's no map for the first two to be on, so the strip cuts them off.
           for (const other of [...(height > 600 ? ['.badges', '.me'] : []), '.toast', '.going', '.trip']) if (await page.ask<boolean>(touching('.pursuit > span', other))) report(`${other} is on top of the inspector`, `${where}, ${screen}`);
@@ -819,12 +823,10 @@ async function inspector(page: Page): Promise<void> {
         const lost = structuredClone(driving);
         const { catches: _, ...rest } = lost.ride as Ride;
         lost.chase = { ...chase, ended: 'away' };
-        lost.ride = { ...rest, done: 0.4, lost: 0.3 };
-        const strip = `JSON.stringify(['.pursuit', '.sheet'].map((which) => { const { top, height } = document.querySelector(which).getBoundingClientRect(); return [top, height].map(Math.round); }))`;
-        const chased = await page.ask<string>(strip);
+        lost.ride = { ...rest, stops: [], done: 0.4, lost: 0.3 };
         await open(page, lost);
+        if ((await page.ask<string>(strip)) !== followed) report('moves when he’s lost', where);
         await check(page, `${where}, lost`);
-        if ((await page.ask<string>(strip)) !== chased) report('moves when he’s lost', where);
         if (!(await page.ask<boolean>(`document.querySelector('.pursuit-lost') !== null`))) report('nothing says he’s been lost', where);
         await page.ask(`document.getElementById('about-inspector').showPopover()`);
         await sleep(250);
