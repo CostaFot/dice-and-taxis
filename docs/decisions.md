@@ -1033,17 +1033,23 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
 - **The Guild's name and Brisk's are Claude's for now.** Costa's brother has been asked, and he hasn't answered yet.
   They're only written down in `companies.ts`.
 
-How it came out, from 40 simulated players over 40 days each. They get days finished out of a hundred:
+How it came out, from simulated players over 40 days each. They get days finished out of a hundred:
 
 | Days | 1–4 | 5–12 | 13–24 | 25–40 |
 | --- | --- | --- | --- | --- |
-| No companies | 50 | 66 | 79 | 93 |
-| With them | 51 | 75 | 85 | 93 |
-| Always the same company, whichever it is | 31–35 | 59–66 | 74–75 | 88–90 |
+| No companies | 43 | 63 | 82 | 92 |
+| With them | 43 | 70 | 85 | 95 |
+| Always the same company, whichever it is | 38–46 | 58–67 | 73–81 | 88–90 |
 
-- **One company's worth 3 to 6 more finished days in a hundred to somebody new,** and all three 8. That's about a perk.
-- **Picking the right driver beats sticking to one company,** by 17 days in a hundred at the start and 4 by the end.
-- **All three like you in the end.** After 12 days you've got about 80 points with each, and after 20 it's a hundred. A
+The first two rows are 160 players each, on version 0.31.0. The last is 40 for each company, on 0.29.0, so it's rougher: a
+few days either way don't mean anything.
+
+- **They help most in the second week,** by about 7 finished days in a hundred. After that it's about 3. There's nothing
+  in the first days, because that's when nobody's introduced.
+- **All three together are worth about 8 finished days in a hundred to somebody new,** over 400 days. One by itself is
+  too small to measure that way.
+- **Picking the right driver beats sticking to one company** once they've all been introduced, by 3 to 12 days in a hundred.
+- **All three like you in the end.** After 12 days you've got 70 to 90 points with each, and after 20 it's a hundred. A
   company thinks less of you about once in 20 days. Costa's brother has been told, and asked if he minds.
 
 ## The inspector
