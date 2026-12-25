@@ -7,16 +7,18 @@ import { setOff, still } from '../fx/Burst.tsx';
 import type { BurstId } from '../fx/bursts.ts';
 import { answersAt } from '../fx/nearby.ts';
 import { legsBy, routeToYou } from '../game/booking.ts';
-import { whereHeIs } from '../game/chase.ts';
+import { isChased, whereHeIs } from '../game/chase.ts';
 import { alongRoute, cityOf, nodeAt, type Point } from '../game/city.ts';
 import { shareAt } from '../game/pace.ts';
 import { atWork } from '../game/powers.ts';
 import { troubleOf } from '../game/trouble.ts';
 import type { FormId, LandmarkId, Offer, Run, Way } from '../game/types.ts';
 import { play } from '../sound/desk.ts';
+import { CLOSE_UP, lookAhead, nearly, useCamera } from './camera.ts';
 import { isWarned } from './driving.ts';
 import { lightFor } from './format.ts';
 import { UNMEASURED, useShape } from './hooks.ts';
+import { atRedLight } from './lights.ts';
 import { CutIn, RedLight } from './RedLight.tsx';
 import { Sight, useSight } from './Sights.tsx';
 import { useStore } from './store.ts';
@@ -31,15 +33,9 @@ const TIGHT = { top: 47, bottom: 14, sides: 20 };
 const BESIDE = { bottom: 86, half: 58 };
 /** How much closer up it has to be over there to be worth moving for. */
 const CLOSER = 1.35;
-/** Map units across the screen while following a car. */
-const CLOSE_UP = 470;
 
 /** How far it is from the middle of the car you're in to the back of it, in CSS pixels. */
 const BUMPER = 25;
-
-/** Near enough to the right zoom that nobody would see the rest, which would otherwise take it another ten seconds. */
-const THERE = 0.005;
-const nearly = (view: View, width: number) => Math.abs(width - view.width) < width * THERE;
 
 /** Further than this between down and up, in CSS pixels, and it was a drag. */
 const DRAGGED = 10;
@@ -102,27 +98,6 @@ interface Tap {
   /** The taxi, if it was one: whose, by its key, or the one you're in. */
   taxi?: number | 'yours';
   landmark?: LandmarkId;
-}
-
-/** Follows a moving target smoothly, from wherever it is once the map's been `measured`. Still views are left to CSS. */
-function useCamera(target: View, following: boolean, measured: boolean): View {
-  const camera = useRef<View>(null);
-  const then = useRef(0);
-  const now = performance.now();
-  if (!measured) return target;
-  if (!following || !camera.current) {
-    camera.current = target;
-  } else {
-    const ease = 1 - Math.exp((-Math.min(100, now - then.current) / 1000) * 3.2);
-    const from = camera.current;
-    camera.current = {
-      x: from.x + (target.x - from.x) * ease,
-      y: from.y + (target.y - from.y) * ease,
-      width: nearly(from, target.width) ? target.width : from.width + (target.width - from.width) * ease,
-    };
-  }
-  then.current = now;
-  return camera.current;
 }
 
 interface MapStageProps {
@@ -189,7 +164,10 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
     else there.name = name;
   }
   const measured = shape !== UNMEASURED;
-  const view = useCamera(target, riding, measured);
+  const { feel } = useStore();
+  // There's a light over the car when it's red, so it has to be in the middle for that.
+  const looks = feel.ahead === true && phase === 'ride' && ride !== null && !atRedLight() && !still();
+  const view = useCamera(target, riding, measured, looks ? lookAhead(ride.route, ride.done, shape, isChased(run)) : undefined);
   const k = view.width / shape.width;
   const pickup = phase === 'pickup' && ride ? alongRoute(ride.pickup.route, shareAt(legsBy(run, atWork(run, ride), ride.pickup.route), 1 - ride.pickup.left / ride.pickup.total)) : null;
 
@@ -284,7 +262,6 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
 
   const rages = raging && measured && !tight && !still();
 
-  const { feel } = useStore();
   const warned = feel.brakes === true && measured && isWarned(run);
   useEffect(() => {
     const box = frame.current?.getBoundingClientRect();

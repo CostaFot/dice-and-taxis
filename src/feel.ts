@@ -28,6 +28,20 @@ export const FEEL = {
     buzz: [90, 60, 160],
     short: 0.6,
   },
+  /** The map looks where the taxi's going, and not at the taxi. */
+  ahead: {
+    /** How far, as a share of the map on the screen: across, and up or down, where there's less of it. */
+    across: 0.12,
+    along: 0.08,
+    /** How much of that when somebody's chasing them, because he's behind. */
+    chased: 0.5,
+    /** Which way that is goes by where the road's got to, this far in front. It's in map units, and a taxi does about 43 a second. */
+    road: 90,
+    /** Seconds to swing round once that's changed. */
+    swing: 0.7,
+    /** How closely the map follows. Without this it's `FOLLOWS` in `camera.ts`, and further behind. */
+    follows: 5,
+  },
 } as const;
 
 export type FeelId = keyof typeof FEEL;
@@ -46,5 +60,10 @@ export const SWITCHES: Record<FeelId, { name: string; says: string; look: string
     name: 'Losses hit harder',
     says: 'The more a bad result costs you, the more it shakes and buzzes.',
     look: 'Look away from the numbers when the dice land. Can you tell a bad one from a terrible one?',
+  },
+  ahead: {
+    name: 'The map looks ahead',
+    says: 'You see more of the road in front of the taxi than of the road behind it.',
+    look: 'Take a long ride with a lot of corners. Can you see them coming? Does it ever make you feel seasick?',
   },
 };

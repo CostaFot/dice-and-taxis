@@ -473,6 +473,9 @@ December 2026).
   the same way. Everything in the view stops for 0.05 to 0.25 seconds first, and so does the clock on the dice.
 - **It lands with the dice,** not when the words come up. The result's been decided by then, so `losses.ts` sends a copy of
   the day on ahead to ask. If a trait's about to put it right, nothing's been lost, so nothing shakes.
+- **The map looks ahead** (`ahead`), by 12% of its width or 8% of its height. It goes by where the road will have got to in
+  about two seconds, so it's already swinging round when the taxi gets to a corner, and the taxi's back in the middle as it
+  arrives. It's half as far with the inspector behind you, and not at all at a red light, which hangs over the taxi.
 
 ## What opens, and when
 
