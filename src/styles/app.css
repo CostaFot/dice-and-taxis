@@ -2928,6 +2928,13 @@ q > .mention:first-child {
     --least: 123px;
     --top: 13px;
   }
+  .track {
+    gap: 5px;
+    padding-block: 34px 7px;
+  }
+  .track-zones {
+    margin-bottom: 15px;
+  }
   .speech-up {
     margin-bottom: 5px;
     padding-block: 5px 6px;
