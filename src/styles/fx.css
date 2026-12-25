@@ -506,3 +506,11 @@
     opacity: 0.85;
   }
 }
+
+/* Something's just landed on it, hard (hold.ts). It's for a quarter of a second at the most. */
+[data-held],
+[data-held] *,
+[data-held] *::before,
+[data-held] *::after {
+  animation-play-state: paused !important;
+}

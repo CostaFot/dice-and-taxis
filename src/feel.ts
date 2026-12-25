@@ -15,6 +15,19 @@ export const FEEL = {
     /** The same for setting off. */
     starting: { road: 0.5, takes: 0.8 },
   },
+  /** A bad result shakes, buzzes and stops everything for a moment, by how much it took off you. */
+  losses: {
+    /** How much gets the shake that every Disaster used to get. Half of each is as bad as all of one. */
+    usual: { minutes: 5, money: 20 },
+    /** The lightest and the heaviest there is, as a share of that one. Being left on foot is always the heaviest. */
+    least: 0.25,
+    most: 1.7,
+    /** How long everything stops for, for the lightest and the heaviest. */
+    freeze: [0.05, 0.25],
+    /** The usual one on a phone that can, in milliseconds: on, off and on again. Anything lighter than `short` is only the last of them. */
+    buzz: [90, 60, 160],
+    short: 0.6,
+  },
 } as const;
 
 export type FeelId = keyof typeof FEEL;
@@ -28,5 +41,10 @@ export const SWITCHES: Record<FeelId, { name: string; says: string; look: string
     name: 'The taxi brakes',
     says: 'It slows down when something’s about to happen, with a “!” and a squeal.',
     look: 'Do you look at the map before the screen changes? Is the squeal still funny on the third ride?',
+  },
+  losses: {
+    name: 'Losses hit harder',
+    says: 'The more a bad result costs you, the more it shakes and buzzes.',
+    look: 'Look away from the numbers when the dice land. Can you tell a bad one from a terrible one?',
   },
 };

@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import type { FeelId, Feels } from '../feel.ts';
+import { isHeld } from '../fx/hold.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
 import { bank, chaseFor, citiesFor, loadoutFor, markedIn, onBasics, perksOwed, type Save, takePerk, tripsIn } from '../game/progress.ts';
@@ -261,6 +262,7 @@ const live = ({ screen, run, dossier }: State): boolean =>
   !sideways() &&
   !reading() &&
   !atRedLight() &&
+  !isHeld() &&
   run !== null &&
   !run.ride?.asking &&
   (run.phase === 'booking' || run.phase === 'pickup' || run.phase === 'ride' || (run.phase === 'encounter' && (run.encounter?.timer ?? 0) > 0));

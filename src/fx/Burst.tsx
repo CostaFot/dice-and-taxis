@@ -3,6 +3,7 @@ import { stamp } from '../art/bits.ts';
 import { type Bit, type Box, drift, toss } from './air.ts';
 import { type BurstId, BURSTS } from './bursts.ts';
 import { fit, paintAir, sharpness } from './canvas.ts';
+import { hold } from './hold.ts';
 import { type Paint, paints } from './paint.ts';
 
 /** Anyone who's asked their phone for less movement gets none of this. */
@@ -140,12 +141,15 @@ const SHAKE = [
   [4, 3, 0.4],
   [-2, 1, -0.2],
   [0, 0, 0],
-].map(([x, y, turn]) => ({ transform: `translate(${x}px, ${y}px) rotate(${turn}deg) scale(1.03)` }));
+] as const;
 
-/** Shakes whatever it's put in. */
-export const Jolt = (moment: Moment) => {
+/** Shakes whatever it's put in, this many times as hard, once it's been stopped dead for so many seconds. */
+export const Jolt = ({ weight = 1, after = 0, ...moment }: Moment & { weight?: number; after?: number }) => {
   const here = useMoment(moment, (around) => {
-    if (!still()) around.animate(SHAKE, 420);
+    if (still()) return;
+    if (after > 0 && around instanceof HTMLElement) hold(around, after);
+    const shake = SHAKE.map(([x, y, turn]) => ({ transform: `translate(${x * weight}px, ${y * weight}px) rotate(${turn * weight}deg) scale(${1 + 0.03 * weight})` }));
+    around.animate(shake, { duration: 420, delay: after * 1000 });
   });
   return <span ref={here} hidden />;
 };

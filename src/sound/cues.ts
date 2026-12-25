@@ -15,6 +15,7 @@ import { CLOCK, DICE } from '../game/tuning.ts';
 import type { Unlock } from '../game/unlocked.ts';
 import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, Form, FormId, MoveId, Ride, Run, SceneId, SongId } from '../game/types.ts';
 import { isWarned } from '../ui/driving.ts';
+import { buzzFor, lossIn, weightOf } from '../ui/losses.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
@@ -105,14 +106,21 @@ function sting(run: Run, active: ActiveEncounter, band: Band): Cue {
   return { play: jokes[(run.seen.length + run.index + (active.rerolled ? 1 : 0)) % jokes.length] as EffectId };
 }
 
+/** What a phone does about something going wrong. It's always the same, unless it goes by what that cost, and then nothing's lost if a trait's about to put it right. */
+function thud(run: Run, at: number, usual: number | number[], losses?: boolean): Cue[] {
+  if (!losses) return [{ at, buzz: usual }];
+  const loss = lossIn(run);
+  return loss ? [{ at, buzz: buzzFor(weightOf(loss)) }] : [];
+}
+
 /** Whatever the dice haven't said already. */
-function outcomeCues(run: Run, active: ActiveEncounter): Cue[] {
+function outcomeCues(run: Run, active: ActiveEncounter, losses?: boolean): Cue[] {
   const { outcome, roll, good, revealed } = active;
   if (!outcome) return [];
-  if (outcome.stranded) return [{ play: 'crash' }, { at: 0, buzz: [90, 60, 160] }];
+  if (outcome.stranded) return [{ play: 'crash' }, ...thud(run, 0, [90, 60, 160], losses)];
   // The dice had it wrong, because of something about the driver.
   const turned = roll !== null && wentWell(roll.band) !== good;
-  const cues: Cue[] = good || (roll && !turned) ? [] : [{ at: 0, buzz: 70 }];
+  const cues: Cue[] = good || (roll && !turned) ? [] : thud(run, 0, 70, losses);
   if (revealed) return [{ play: 'drama' }, ...cues];
   // No dice, no drama.
   if (!roll) return [{ play: good ? 'deskBell' : 'gulp' }, ...cues];
@@ -120,7 +128,7 @@ function outcomeCues(run: Run, active: ActiveEncounter): Cue[] {
 }
 
 /** The dice land, then everything that's added to them lands, one rung at a time, and then you know. */
-function rollCues(run: Run, active: ActiveEncounter): Cue[] {
+function rollCues(run: Run, active: ActiveEncounter, losses?: boolean): Cue[] {
   if (!active.roll) return [];
   const { steps, band } = active.roll;
   const known = DICE.tumbling + DICE.step * steps.length;
@@ -133,11 +141,11 @@ function rollCues(run: Run, active: ActiveEncounter): Cue[] {
     { at: DICE.tumbling, buzz: 25 },
     ...steps.map(({ value }, i): Cue => ({ at: DICE.tumbling + DICE.step * (i + 1), ...(value > 0 ? { play: 'good', n: ups++ } : { play: 'bad', n: downs++ }) })),
     { ...sting(run, active, band), at: known + 0.05 },
-    ...(wentWell(band) ? [] : [{ at: known, buzz: band === 'disaster' ? [90, 60, 160] : 70 }]),
+    ...(wentWell(band) ? [] : thud(run, known, band === 'disaster' ? [90, 60, 160] : 70, losses)),
   ];
 }
 
-function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
+function encounterCues(was: Run, run: Run, active: ActiveEncounter, losses?: boolean): Cue[] {
   const before = was.encounter;
   const who = run.ride?.driver;
   if (!before && who) return [{ play: 'scratch' }, { then: -0.1, scene: tale(run, active).scene }, { then: -0.25, who, says: active.says }];
@@ -145,12 +153,12 @@ function encounterCues(was: Run, run: Run, active: ActiveEncounter): Cue[] {
   if (before.stage === active.stage) return askedCues(was, run);
   // Some of the choices cost money.
   const paid = moneyCues(was, run);
-  if (active.stage === 'result') return [...paid, ...outcomeCues(run, active)];
+  if (active.stage === 'result') return [...paid, ...outcomeCues(run, active, losses)];
   if (active.stage === 'rolling') {
-    if (before.stage !== 'result') return [...paid, ...rollCues(run, active)];
+    if (before.stage !== 'result') return [...paid, ...rollCues(run, active, losses)];
     // It's either a deal or a lot of shouting. The dice drown out whatever's said about it.
     const moved = movedCues(was, run);
-    return [...(moved.length > 0 ? moved : [{ play: 'shout' } satisfies Cue]), ...rollCues(run, active)];
+    return [...(moved.length > 0 ? moved : [{ play: 'shout' } satisfies Cue]), ...rollCues(run, active, losses)];
   }
   return [];
 }
@@ -370,7 +378,7 @@ export function cuesFor(before: State, after: State): Cue[] {
 
   if (run.phase === was.phase) {
     if (run.phase === 'booking') return bookingCues(was, run, after.sound.music);
-    if (run.phase === 'encounter' && run.encounter) return encounterCues(was, run, run.encounter);
+    if (run.phase === 'encounter' && run.encounter) return encounterCues(was, run, run.encounter, after.feel.losses);
     if (run.phase === 'results') return moneyCues(was, run);
     return drivingCues(was, run, after.feel.brakes);
   }
@@ -389,7 +397,7 @@ export function cuesFor(before: State, after: State): Cue[] {
       if (was.phase === 'encounter') return [...moneyCues(was, run), ...minuteCues(was, run), ...turnCues(was, run), { then: -0.2, ...spoken(run.ride, after.sound.music) }];
       return [{ play: 'cardoor' }, { at: 0, buzz: 40 }, { then: 0.05, play: 'engineStart' }, ...(isChased(run) ? [{ then: -0.3, play: 'pursued' } satisfies Cue] : []), { then: -0.4, who: run.ride.driver, says: run.ride.says }];
     case 'encounter':
-      return run.encounter ? encounterCues(was, run, run.encounter) : [];
+      return run.encounter ? encounterCues(was, run, run.encounter, after.feel.losses) : [];
     case 'results':
       return resultCues(was, run, after.sound.music);
     default:

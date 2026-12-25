@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useRef } from 'react';
+import { type CSSProperties, type ReactNode, useRef, useState } from 'react';
 import type { Mood } from '../art/kit.tsx';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Windscreen } from '../art/Windscreen.tsx';
@@ -20,6 +20,7 @@ import { SOMEBODY } from '../game/you.ts';
 import { bounce } from '../sound/desk.ts';
 import { Opens } from './Dossier.tsx';
 import { lightFor, mins, money, signed } from './format.ts';
+import { freezeFor, lossIn, weightOf } from './losses.ts';
 import { MapStage } from './MapStage.tsx';
 import { Gauge, MoveChoices, Moves } from './Power.tsx';
 import { useToldOfClock } from './Card.tsx';
@@ -248,8 +249,17 @@ function Effects({ run, ride, active, outcome }: { run: Run; ride: Ride; active:
   );
 }
 
+/** Shakes the view by how much the dice have just cost them. If that's nothing, nothing moves. */
+function Thump({ run }: { run: Run }) {
+  const [loss] = useState(() => lossIn(run));
+  if (!loss) return null;
+  const weight = weightOf(loss);
+  return <Jolt weight={weight} after={freezeFor(weight)} />;
+}
+
 export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; active: ActiveEncounter; first: boolean }) {
-  const { you } = useStore().save;
+  const { save, feel } = useStore();
+  const { you } = save;
   const told = useToldOfClock();
   const d = driver(ride.driver);
   const item = tale(run, active);
@@ -266,6 +276,9 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   const forms = formsOf(run, ride);
   const bursting = forms.some(({ shakes }) => shakes);
   const turn = useTurn(run, ride);
+  // Bad dice have done it as soon as they've landed. Anything else hasn't until it says so.
+  const badDice = active.roll?.band === 'disaster' || active.roll?.band === 'rough';
+  const over = badDice ? shown === active.roll?.steps.length : result && !active.good;
 
   return (
     <>
@@ -288,7 +301,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           you={you ?? SOMEBODY}
           onKnock={active.stage === 'rolling' ? undefined : bounce}
         />
-        {live.current && active.roll?.band === 'disaster' && shown === active.roll.steps.length && <Jolt />}
+        {live.current && over && (feel.losses ? <Thump run={run} /> : active.roll?.band === 'disaster' && <Jolt />)}
         {bursting && <Jolt />}
         {turn && <TurnName turn={turn} />}
         <Gauge run={run} ride={ride} small />

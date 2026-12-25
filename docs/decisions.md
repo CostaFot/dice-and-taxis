@@ -468,6 +468,11 @@ December 2026).
   the day's clock slows down with the taxi and you arrive on the same minute. It's about ten seconds more in a day.
 - **There's a “!” and a squeal** 0.45 seconds before it stops for something. It never says what, and there isn't one for
   getting there, because that isn't trouble.
+- **A loss lands as hard as it cost** (`losses`). Every Disaster used to get the same shake and a Rough never got one. Now
+  five minutes or ƒ20 gets that shake, one minute gets a quarter of it and nothing gets more than 1.7 of it. The buzz goes
+  the same way. Everything in the view stops for 0.05 to 0.25 seconds first, and so does the clock on the dice.
+- **It lands with the dice,** not when the words come up. The result's been decided by then, so `losses.ts` sends a copy of
+  the day on ahead to ask. If a trait's about to put it right, nothing's been lost, so nothing shakes.
 
 ## What opens, and when
 
