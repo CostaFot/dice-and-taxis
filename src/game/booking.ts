@@ -8,12 +8,13 @@ import { findRoute, junctionsWithin, nodeAt } from './city.ts';
 import { benefitsFrom } from './companies.ts';
 import { traitIdsOf } from './familiar.ts';
 import { COIN, toFive } from './money.ts';
-import { atFirst, formsAtFirst } from './powers.ts';
+import type { Leg } from './pace.ts';
+import { atFirst, atWork, formsAtFirst } from './powers.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
-import { cityFor, endingOf, finishJourney, minutesFor, notify, passMinutes, pay, wayOf } from './run.ts';
+import { cityFor, endingOf, finishJourney, legsOf, notify, passMinutes, pay, wayOf } from './run.ts';
 import { conditionsAt, streetsNow } from './trouble.ts';
 import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, MARKET } from './tuning.ts';
-import type { AbilityId, DistrictId, Driver, DriverId, Effects, NodeId, Offer, Run, Trait } from './types.ts';
+import type { AbilityId, DistrictId, Driver, DriverId, Effects, NodeId, Offer, Ride, Run, Trait } from './types.ts';
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
@@ -21,11 +22,17 @@ const clamp = (value: number, low: number, high: number) => Math.max(low, Math.m
 export const traitsOf = (d: Driver): Trait[] => traitIdsOf(d).map((id) => TRAITS[id]);
 
 /** Minutes a route takes with all of this at work, if nothing happens on it. */
-export function minutesBy(run: Run, work: readonly Effects[], route: readonly NodeId[]): number {
+export const minutesBy = (run: Run, work: readonly Effects[], route: readonly NodeId[]): number =>
+  legsBy(run, work, route).reduce((sum, { minutes }) => sum + minutes, 0) * work.reduce((all, { drive }) => all * (drive ?? 1), 1);
+
+/** Which parts of a route hold them up, and by how much. */
+export function legsBy(run: Pick<Run, 'conditions'>, work: readonly Effects[], route: readonly NodeId[]): Leg[] {
   const pace = (district: DistrictId) => work.reduce((all, source) => all * (forDistrict(source.pace, district) ?? 1), 1);
-  const most = work.some(({ unbothered }) => unbothered) ? 1 : Infinity;
-  return minutesFor(route, run.conditions, pace, most) * work.reduce((all, { drive }) => all * (drive ?? 1), 1);
+  return legsOf(route, run.conditions, pace, work.some(({ unbothered }) => unbothered) ? 1 : Infinity);
 }
+
+/** The road they're on, for the driver they're with. */
+export const legsNow = (run: Run, ride: Ride): Leg[] => legsBy(run, atWork(run, ride), ride.route);
 
 /** Minutes this driver takes over a route, if nothing happens on it. */
 const minutesWith = (run: Run, id: DriverId, route: readonly NodeId[]): number =>

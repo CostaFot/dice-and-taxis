@@ -76,7 +76,7 @@ const weightOf = (line: Chat): number => (isTimely(line) ? WEIGHT.timely : line.
 
 /** Everything they could say, as long as there's time to read it. It's only what hasn't been said before, until there isn't any. */
 function linesFor(run: Run, ride: Ride, fits: (line: Chat) => boolean): Chat[] {
-  const seconds = untilNext(ride);
+  const seconds = untilNext(run, ride);
   const told = (run.overheard ?? []).filter((id) => byId.has(id));
   const lately = told.slice(-REST);
   const could = CHAT.filter((line) => line.speaker === ride.driver && fits(line) && toRead(line.says) <= seconds && !lately.includes(line.id));
