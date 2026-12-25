@@ -192,6 +192,15 @@ From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the
   anybody can come back, and forty before they're as likely as they were. Nobody's ever kept away. Only which
   drivers changes and not how good they are, so the game's as hard as it was. There are eight with one star and
   they're the commonest, so they'll always be the faces you know best.
+- **Somebody you've never ridden with is twice as likely to turn up,** until you do (issue 48, 25 December 2026). It goes by
+  the same list as the “New” tag. It's twice next to others with the same stars, so it never changes how good they are.
+  A beginner's never met anybody, so nothing's different on day 1. When you know everybody and go to a new city, about as
+  many of its own drivers turn up on the first day as before.
+- **Three stars are the rarest,** and come out later in the day: about 1 in 5 of the drivers on offer on the first
+  journey, going up to about 1 in 3 on the last. It was 1 in 3 all day. The rating's picked first and then who, so it's
+  the same in every city. That alone made the game harder, so they ask for about a tenth less than they did.
+  You see them less often and you're more likely to have the money. There isn't always one on the list, because then they
+  wouldn't be rare.
 - **A button you can't use says why when you press it.** What each one does is on it for good, in three words.
 - **Anything that changes your money or your time looks the same everywhere:** a coin or a clock, an
   arrow, how much, and a word. Up is always good for you, so losing three minutes points down.
@@ -348,6 +357,10 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
 - **Day 1's home screen says what to do and starts it.** The button's “Start day 1” and not “Where to?”, which was a
   good line and told nobody that there was a day. The drivers are one line, and the villains aren't there, until the
   first day's over. After that you see who you've met, and the others are behind a button that says how many there are.
+- **The home screen has a line for today, and a different one tomorrow** (issue 47). There are 13 after the first day's, and
+  they go round. Which one it is only depends on the day, so it's the same however often you come back. Once something's
+  happened it's “2 down, 3 to go. Good luck.” A missed one isn't “down”: it's “1 made, 1 missed, 3 to go.” “Five to get
+  to” went, and so did “2 of 5” on that screen. The five stamps say it already.
 - **An appointment has two numbers:** when to be there and what it pays. Tapping the time says how long the taxi and the
   ride are going to be and what that leaves. The length of the ride is on the map, on the road it's about. When there
   are two ways to go, each of them has its own there and on its button.
@@ -491,7 +504,7 @@ that one is further down. You pick one before the day starts.
   their trait while it counts. Nobody should have to guess who it means.
 - **The locals turn up more than their share.** You'd have to be lucky to see them otherwise. Where there are two of
   them it's about twice their share. Eldritch City has six, and they get a bit less each (`MARKET.locals`), or nearly
-  half of who's on offer there would be one of them. It's a third.
+  half of who's on offer there would be one of them. It's about one in six, once the ones you've just seen are resting.
 - **The app points landmarks out as you pass them,** once each. Tap one to hear it again. It's a line of small
   type with no picture, because the landmark's right there, and it keeps quiet while there's news on the map.
 - **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and

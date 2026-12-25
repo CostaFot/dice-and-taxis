@@ -85,8 +85,20 @@ gets cut short on somebody's phone.
 
 - **Say what happened, and stop.** The odd part goes last, and nothing comes after it to explain.
 - **It's as calm about a tentacle as it is about a toll.** No exclamation marks, and nothing's “crazy”.
-- **It's never unkind to the player.** It can report that it went badly. It can't have an opinion about it.
+- **It's never unkind to the player.** It can report that it went badly. It can't have an opinion about it. The home
+  screen is the one exception, below.
 - **An encounter's text is 150 letters at most,** and a headline's 38. `npm test` counts.
+
+### What it says about today
+
+The line on the home screen, one for each day (`EVERY_DAY` in `words.ts`). Costa's brother wrote the first few himself
+(issue 47), so this is the one place where the app blames the player, loses its nerve and talks about being read.
+“5 appointments today. You did this to yourself.” is his favourite, and it's the one to measure against.
+
+- **It has the number of appointments in it,** and nobody could think there was anything else to do today.
+- **They go from dry to panicking,** in the order they're in. A new one goes where it fits and not on the end.
+- **It blames them for the diary and for nothing else.** Not for how they play, or for how yesterday went.
+- **The first day's isn't a joke.** It's the first thing anybody reads, and it's there to get them into a taxi.
 
 ## Writing the two papers
 

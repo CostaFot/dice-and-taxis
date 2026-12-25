@@ -25,11 +25,12 @@ import { GlowButton, GlowCard } from './Encore.tsx';
 import { day, money, time } from './format.ts';
 import { useHeadStart } from './headstart.ts';
 import { Villains } from './Inspector.tsx';
-import { Corner, DaySoFar, Sheet } from './parts.tsx';
+import { Corner, Pips, Sheet } from './parts.tsx';
 import { Passengers } from './Passengers.tsx';
 import { Photo } from './Photo.tsx';
 import { isTaken, SLOTS } from './slots.ts';
 import { game, useStore } from './store.ts';
+import { sayToday } from './today.ts';
 
 interface ProfileProps {
   save: Save;
@@ -293,12 +294,8 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
         <div className="scroll">
           <div className="today">
             <h1>Day {today}</h1>
-            <DaySoFar run={run} />
-            {!run && (
-              <p className="lead">
-                {today === 1 ? 'You said yes to five things today, all over the city, and you don’t drive. Get a taxi to each one, on time.' : 'You’ve said yes to five more things.'}
-              </p>
-            )}
+            <Pips run={run} />
+            <p className="lead">{sayToday(today, run)}</p>
           </div>
           {run ? (
             <button type="button" className="where-to where-to-resume" onClick={go(game.resume)}>
