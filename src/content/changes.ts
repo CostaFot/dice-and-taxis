@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.42.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Everything that was switched off is on. The taxis brake, and there’s a “!” just before something happens.', ticket: 'COS-663' },
+      { says: 'The more a bad result costs you, the more it shakes. The map looks where you’re going.', ticket: 'COS-663' },
+      { says: 'Tap another driver while the first one’s thinking, and they’re next if it’s a no. If you only just make it, it’s in slow motion.', ticket: 'COS-663' },
+    ],
+  },
+  {
     version: '0.41.0',
     date: '2026-12-25',
     changes: [

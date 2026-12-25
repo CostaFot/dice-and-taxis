@@ -35,7 +35,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
   const price = priceOf(offer);
   const { arrival, spare, roughly } = outlookFor(run, offer, price);
   const { feel, next: after } = useStore();
-  // Somebody else is thinking about it. They can be next, if that's being tried out.
+  // Somebody else is thinking about it. They can be next.
   const waits = run.market.bid !== null && !pending;
   const next = waits && after?.key === offer.key;
   return (

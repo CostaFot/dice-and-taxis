@@ -77,7 +77,7 @@ describe('a tap on somebody else while a driver’s thinking', () => {
     perform(run, { type: 'offer' });
     Object.assign(run.market.bid ?? {}, { chance: 0, left: BID.answer[1] });
     phone.set('dice-and-taxis:passenger-1', JSON.stringify({ save: { ...newSave(), days: 3 }, run, at: 1 }));
-    phone.set('dice-and-taxis:feel', JSON.stringify({ taps }));
+    phone.set('dice-and-taxis:felt', JSON.stringify({ taps }));
     vi.resetModules();
     const store = await import('../src/ui/store.ts');
     store.game.resume();

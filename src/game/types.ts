@@ -1634,7 +1634,7 @@ export interface Run {
   sobStory: boolean;
   /** Seconds the clock stays stopped. */
   paused: number;
-  /** Seconds that somebody who's been picked stays after their time's up. Nobody does unless it's being tried out (`feel.ts`). */
+  /** Seconds that somebody who's been picked stays after their time's up. The app says how long (`feel.ts`), and nobody does without it. */
   grace?: number;
   known: DriverId[];
   met: DriverId[];

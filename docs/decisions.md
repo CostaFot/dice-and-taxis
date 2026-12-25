@@ -459,8 +459,9 @@ on slightly too long, and the last thing to stop is the one you're watching.
 Costa asked for a review of how the game feels (COS-634), and then for the five changes it came up with (COS-663, 25
 December 2026).
 
-- **They're all off until Costa's chosen.** Each has a switch on the card at `/?feel`, so you can play the same day with it
-  and without. The phone remembers them. Whichever ones stay will be on for everybody, and lose their switch.
+- **They're all on for everybody** since v0.42.0. They went out one at a time, switched off, and then Costa said to publish
+  them. Each still has a switch on the card at `/?feel`, so you can play the same day without it, and the phone remembers
+  that. If one has to go, make it false in `ALL_ON`, and it's off for everybody who hasn't touched its switch.
 - **Every number's in `src/feel.ts`.** How hard it is stays in `tuning.ts`.
 - **Anybody whose phone asks for less movement** gets none of the shaking, the slow motion or the dust.
 - **The taxi brakes** (`brakes`). It used to go at full speed until the frame where the screen changed. The last 0.6 seconds

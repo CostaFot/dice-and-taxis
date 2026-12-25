@@ -713,7 +713,7 @@
   }
 }
 
-/* What's being tried out (Feel.tsx). The tab's on the edge of every screen, but only for whoever's asked for it. */
+/* Switches for how the game feels (Feel.tsx). The tab's on the edge of every screen, but only for whoever's asked for it. */
 .feel-tab {
   position: absolute;
   z-index: 4;

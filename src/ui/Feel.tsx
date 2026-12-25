@@ -8,7 +8,7 @@ const ABOUT = 'about-feel';
 const asked = new URLSearchParams(location.search).has('feel');
 
 /**
- * What's being tried out, with a switch for each. It's for whoever's deciding whether to keep them, so it's only there
+ * The changes to how the game feels, with a switch for each. It's for whoever wants to play without one, so it's only there
  * at `/?feel`. It opens by itself to start with, and after that there's a tab on the edge of the screen.
  */
 export function FeelCard() {
@@ -26,7 +26,7 @@ export function FeelCard() {
       <div id={ABOUT} className="about" popover="auto" role="dialog" aria-label="Trying things out">
         <article className="rules-card feel-card">
           <h3>Trying things out</h3>
-          <p>These are only on for this phone, and it remembers them.</p>
+          <p>They’re all on, unless you turn them off here. That’s only for this phone, and it remembers.</p>
           {still() && <p>Your phone’s asking for less movement, so you won’t see all of it.</p>}
           {(Object.keys(SWITCHES) as FeelId[]).map((id) => {
             const { name, says, look } = SWITCHES[id];

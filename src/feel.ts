@@ -3,7 +3,7 @@
  * any of this, except that they get told how long somebody who's been picked `stays` for. Seconds are real ones, unless it
  * says they're seconds of road, which is how long that much of it would take at full speed.
  *
- * Each of these has a switch on the card at `/?feel`, and they're all off until somebody's turned them on there (COS-663).
+ * They're all on (COS-663). Each has a switch on the card at `/?feel`, for playing without it on one phone.
  */
 export const FEEL = {
   /** The taxi slows down when something's about to happen, with a warning, and takes a moment to get going again. */
@@ -70,6 +70,9 @@ export type FeelId = keyof typeof FEEL;
 
 /** What's switched on, on this phone. */
 export type Feels = Partial<Record<FeelId, boolean>>;
+
+/** The way everybody gets it. */
+export const ALL_ON: Record<FeelId, boolean> = { brakes: true, losses: true, ahead: true, taps: true, finish: true };
 
 /** What the card says about each of them, and what to look out for. */
 export const SWITCHES: Record<FeelId, { name: string; says: string; look: string }> = {

@@ -62,7 +62,7 @@
 }
 
 /* Down. The face has a button of its own on top of the row, and has to go with it.
-   Nothing does while a new screen's still ignoring everybody (`settle` in store.ts), if that's being tried out. */
+   Nothing does while a new screen's still ignoring everybody (`settle` in store.ts). */
 :root:not([data-settling]) :is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .suitor):active:not(:disabled, [aria-disabled='true']),
 :root:not([data-settling]) :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
 :root:not([data-settling]) :is(.row-slot, .passenger):has(> .row-pick:active, > .row > .row-pick:active),

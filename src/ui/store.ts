@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
-import { FEEL, type FeelId, type Feels } from '../feel.ts';
+import { ALL_ON, FEEL, type FeelId, type Feels } from '../feel.ts';
 import { still } from '../fx/Burst.tsx';
 import { isHeld } from '../fx/hold.ts';
 import { advance, perform } from '../game/engine.ts';
@@ -34,7 +34,7 @@ export interface State {
   /** Whose dossier is open, if anybody's, how much of it they'd read before now, and who else's there is to turn to. It goes over any screen, and time stops for it. */
   dossier: { id: DriverId; read: number; among?: readonly DriverId[] } | null;
   sound: SoundChoice;
-  /** What's being tried out on this phone (`feel.ts`). */
+  /** Which of the ways it feels are on, on this phone (`feel.ts`). It's all of them, unless somebody's turned one off. */
   feel: Feels;
   /** Who they've tapped while somebody else is making their mind up, and until when that counts. They're next if it's a no. */
   next: { key: number; until: number } | null;
@@ -50,7 +50,8 @@ export interface SoundChoice {
 }
 
 const SOUND_KEY = 'dice-and-taxis:sound';
-const FEEL_KEY = 'dice-and-taxis:feel';
+/** It isn't `feel`, because that's from when they were all off to start with, and it'd keep them off for whoever had tried them. */
+const FEEL_KEY = 'dice-and-taxis:felt';
 
 const first = slots.lastSeen();
 
@@ -61,7 +62,7 @@ let state: State = {
   finished: null,
   dossier: null,
   sound: slots.read<SoundChoice>(SOUND_KEY, (value) => typeof value.on === 'boolean') ?? { on: null, music: true },
-  feel: slots.read<Feels>(FEEL_KEY, (value) => typeof value === 'object') ?? {},
+  feel: { ...ALL_ON, ...slots.read<Feels>(FEEL_KEY, (value) => typeof value === 'object') },
   next: null,
 };
 

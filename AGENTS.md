@@ -43,9 +43,9 @@ For looking at rare things while developing:
   an empty passenger.
 - `/?open` has every city and driver open, whatever level you're on. A passenger from before 25 December 2026 has that
   anyway, so to see how it starts for somebody new, use an empty one.
-- `/?feel` has a card with a switch for each change to how the game feels that's being tried out. They work straight
-  away, and the phone remembers them, so it's the same with or without `?feel` after that. `/?feel&seed=7` is for
-  playing a day once with something and once without.
+- `/?feel` has a card with a switch for each change to how the game feels. They're all on until you turn
+  one off. They work straight away, and the phone remembers them, so it's the same with or without `?feel` after that.
+  `/?feel&seed=7` is for playing a day once with something and once without.
 - `/gallery.html` has every drawing and a button for every sound on one page. `?only=portraits`,
   `you`, `scenes`, `press`, `icons`, `map`, `bursts` or `sounds` narrows it, `&scene=police,van` picks
   scenes, `&light=dusk` or `night` changes the time and `&city=rain` the weather. The bursts go off

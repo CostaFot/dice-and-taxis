@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { FEEL } from '../src/feel.ts';
 import { citiesFor, loadoutFor, newSave, type Save, scoreRun } from '../src/game/progress.ts';
 import { introduced } from '../src/game/companies.ts';
 import { advance } from '../src/game/engine.ts';
@@ -250,6 +251,16 @@ describe('three passengers', () => {
     put(0, had(9));
     old.game.home();
     expect((await visit()).now().save).toEqual(had(9));
+  });
+
+  it('has everything about how it feels switched on, until somebody turns one off', async () => {
+    // From when they were off to start with, and somebody had tried one.
+    phone.set('dice-and-taxis:feel', JSON.stringify({ brakes: false }));
+    const { game, now } = await visit();
+    expect(now().feel).toEqual(Object.fromEntries(Object.keys(FEEL).map((id) => [id, true])));
+    game.feel('ahead', false);
+    expect((await visit()).now().feel).toEqual({ ...now().feel, ahead: false });
+    expect(now().feel.brakes).toBe(true);
   });
 
   it('shares the sound', async () => {
