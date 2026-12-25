@@ -502,7 +502,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       disaster: { text: 'He shows you what’s under the paint. Now you’ve got to sign something, and so has everybody in the street. They’ve only got one pen.', news: 'Whole street signs something', minutes: 10 },
       rough: { text: 'He’s painting over a door. He’s done it every morning for thirty years. The door asks if you’re coming in.', news: 'Door asks if passenger’s coming in', minutes: 7 },
       fine: { text: 'He’s painting over a window, with a picture of a nicer window. The one underneath waves at you.', news: 'Man paints nicer window', minutes: 1 },
-      brilliant: { text: 'He’s painting over a short cut. The whole street’s embarrassed about it. You can use it, if you promise not to tell number 14.', news: 'Street embarrassed about short cut', minutes: -5 },
+      brilliant: { text: 'He’s painting over a shortcut. The whole street’s embarrassed about it. You can use it, if you promise not to tell number 14.', news: 'Street embarrassed about shortcut', minutes: -5 },
     },
     specials: [
       {

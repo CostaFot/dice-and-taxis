@@ -268,3 +268,16 @@
     font-size: 14.5px;
   }
 }
+
+/* The two longest names, on the narrowest phone. */
+@container phone (max-width: 374px) {
+  .rival > figcaption {
+    gap: 6px;
+  }
+  .rival-drownedHerald .rival-name {
+    font-size: 16px;
+  }
+  .rival-rationalObserver .rival-name {
+    font-size: 15.5px;
+  }
+}

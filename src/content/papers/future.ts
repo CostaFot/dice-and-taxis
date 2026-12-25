@@ -23,12 +23,12 @@ export const FUTURE: Press = {
       'Nobody gives back a mint. Check it for a microphone.',
     ],
     'Passenger starts crime early': [
-      'A passenger was stopped for next week’s crime, wasting police time, and had already started.',
+      'A passenger was stopped for wasting police time next week, and had already started.',
       'The crime was finished a week early. This is what efficiency looks like.',
       'Next week they’ll arrest you for reading this. Read faster.',
     ],
     'Taxi leaves scene of future crime': [
-      'Police stopped a taxi for next week’s crime, speeding away from the police, and then told it to get going.',
+      'Police stopped a taxi for speeding away from them next week, and then told it to get going.',
       'Police and public are now working together to keep our crimes on time.',
       'Their computer said it would happen. They’d hate it to be wrong.',
     ],
@@ -38,12 +38,12 @@ export const FUTURE: Press = {
       'That was a confession. There was no crime until then.',
     ],
     'Officer awaits own assault': [
-      'A passenger was stopped for hitting an officer next week, so she and the passenger have to wait and see.',
+      'An officer stopped a passenger for hitting her next week, so they both have to wait and see.',
       'The case has already been solved. All that is missing is the crime.',
       'It only happens because she mentioned it. Nobody mention anything.',
     ],
     'Sign worried about passenger': [
-      'Anybody who blinks at the fast lane’s sign has joined, and it got worried about a passenger’s watering eyes.',
+      'People join the fast lane by blinking at its sign, which got worried when a passenger’s eyes watered.',
       'Our signs will notice if you are crying, and offer you a faster lane.',
       'The sign isn’t worried. It’s learning what makes people cry.',
     ],
@@ -60,7 +60,7 @@ export const FUTURE: Press = {
     'Slow lane passes fast lane': [
       'Everybody joined the fast lane, and then sat in it and watched the slow lane go past.',
       'The fast lane is so popular that people are staying in it for hours.',
-      'They built the slow lane first. Ask who’s in it.',
+      'Nobody ever advertises the slow lane. Now you know why.',
     ],
     'Passenger gives advice on feet': [
       'A passenger’s face is on a giant advert for foot cream, and people keep asking them about their feet.',
@@ -124,7 +124,7 @@ export const FUTURE: Press = {
     ],
     '“Oh, go on,” says somebody high up': [
       'A man in a booth asked the booth above his about a permit, and so on, until somebody at the top said yes.',
-      'Decisions now take only as long as there are floors.',
+      'Every decision is now made at the top, as soon as the top can be found.',
       'We went up to see who’s at the top. There’s always one more booth.',
     ],
     'Form received for form': [
@@ -153,7 +153,7 @@ export const FUTURE: Press = {
       'The first one’s free. At midnight you’ll be late, and you’ll want more.',
     ],
     'Old personality kept in bag': [
-      'A taxi driver had been given a new personality, and got the old one back, which was in a bag.',
+      'A taxi driver tried a new personality, and then got the old one back, out of a bag.',
       'Old personalities are kept safe, and the bag can be used again.',
       'Somebody’s been in that bag. Check that it’s all there.',
     ],
@@ -303,7 +303,7 @@ export const FUTURE: Press = {
       'The cone was looking back. There’s a little light on it.',
     ],
     'Taxi uses carpet shop as road': [
-      'A taxi took a short cut through a carpet shop, and came out just round the corner from where it was going.',
+      'A taxi took a shortcut through a carpet shop, and came out just round the corner from where it was going.',
       'This is the softest road in our city, and you can buy it by the metre.',
       'Nobody asks what the carpets are covering.',
     ],
@@ -349,7 +349,7 @@ export const FUTURE: Press = {
     ],
     'Film star did not cry': [
       'A film star paid for everybody in a taxi, and asked them not to say that he had cried.',
-      'The film star did not cry, and he did not cry very well.',
+      'The film star did not cry. He did not cry for eleven minutes.',
       'He paid for one taxi, and everybody’s stopped asking why he was crying.',
     ],
     'Film star sad, very good at it': [
@@ -385,7 +385,7 @@ export const FUTURE: Press = {
     'Someone is sorry about boat': [
       'A briefcase left in a taxi was full of money, with a card that said sorry about the boat.',
       'Being sorry is now worth more than most boats.',
-      'There’s no record of any boat. There’s a very neat gap.',
+      'There’s no record of any boat. There’s a gap the size of a boat.',
     ],
     'Passenger warned about geese': [
       'Police stopped a taxi, and let it go with a warning, which was about geese.',
@@ -418,7 +418,7 @@ export const FUTURE: Press = {
       'She’s got better equipment than they have. Find out who trained her.',
     ],
     'Left knee still loading': [
-      'A taxi driver had to restart, and her left knee is still loading, and it’s the one that she brakes with.',
+      'A taxi driver had to be restarted, and the knee that she brakes with is still loading.',
       'Most of our drivers now arrive complete.',
       'The knee was last. Ask what they loaded first.',
     ],
@@ -438,7 +438,7 @@ export const FUTURE: Press = {
       'He only checked because sometimes they do match.',
     ],
     'Offence put off until next year': [
-      'An inspector had a permit from next year, so he can’t fine the passenger until then, and paid them to wait.',
+      'A passenger’s permit was from next year, so an inspector can’t fine them until then, and paid them to wait.',
       'You can now be paid for the crimes that you have not got round to.',
       'They’ve paid for next year. So they know there’s going to be one.',
     ],

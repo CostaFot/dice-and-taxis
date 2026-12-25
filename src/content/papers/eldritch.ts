@@ -45,15 +45,15 @@ export const ELDRITCH: Press = {
       'We’ve asked him to paint us a bigger door. We’re expecting tall people.',
       'Old windows often wave. It’s the putty.',
     ],
-    'Street embarrassed about short cut': [
-      'A man was painting over a short cut, because the street’s embarrassed about it, and he let a taxi use it.',
+    'Street embarrassed about shortcut': [
+      'A man was painting over a shortcut, because the street’s embarrassed about it, and he let a taxi use it.',
       'It saves an hour, and whatever lives in it is very friendly.',
-      'There’s no short cut. The road got damp, and it shrank.',
+      'There’s no shortcut. The road got damp, and it shrank.',
     ],
     'Passenger agrees nothing’s happening': [
       'A man painting over a street said that there was nothing to see, and a passenger agreed with him for four minutes.',
       'There’ll be nothing to see on Thursday as well. We’ve made sandwiches.',
-      'At last, an honest man. We’d like him to do our hall.',
+      'An honest man. We’d like him to do our hall.',
     ],
     'Door asks if passenger’s coming in': [
       'A man was painting over a door, as he does every morning, and the door asked a passenger to come in.',
@@ -107,16 +107,16 @@ export const ELDRITCH: Press = {
     ],
     'Quiet Sunday let out of jar': [
       'A passenger opened a jar with somebody’s quiet Sunday in it, and there was nobody on the road.',
-      'That was ours. We were keeping it for the day after the party.',
+      'That was ours. We were keeping it for the day after our party.',
       'Sundays keep for years in a cool cupboard. It’s the lids that go.',
     ],
     'Passenger given sigh, for nothing': [
-      'A passenger told a woman with a tray that they would miss everything they had, and she gave them a sigh.',
+      'A woman sells things for whatever people won’t miss, but a passenger would miss it all, so she gave them a sigh.',
       'We’ve got a sigh from under the harbour. It moves the curtains.',
       'It’s only air. You get it out of a radiator with a little key.',
     ],
     'Passenger swaps “left” by mistake': [
-      'A passenger gave a woman the word left, by mistake, and now the taxi can only turn right.',
+      'A passenger swapped the word “left” by mistake, for something on a tray, and now the taxi only turns right.',
       'We’ve never needed left. Everything that we’re waiting for is down.',
       'Left always wears out first. It’s all the roundabouts.',
     ],
@@ -131,7 +131,7 @@ export const ELDRITCH: Press = {
       'It’s how the post gets here. We don’t know why anybody’s surprised.',
     ],
     'Thread leads back to same arm': [
-      'A passenger followed a loose thread from somebody’s arm, right round the city and back to the same arm.',
+      'Somebody made of curtains had a loose thread, and it went right round the city and back to the same arm.',
       'Something under the harbour has been wondering where its sleeve went.',
       'The city shrinks in the wash. It used to take a day to go round.',
     ],
@@ -167,7 +167,7 @@ export const ELDRITCH: Press = {
     ],
     'Fog leaves through window, politely': [
       'Some fog got into a taxi, and then left through the window, so politely that it took four minutes.',
-      'It’s only come early to help with the chairs.',
+      'The fog was too early for our party. It’ll come back when it’s dark.',
       'It wasn’t fog. It was steam, from a very considerate kettle.',
     ],
     'Fog gets out at bank': [
@@ -177,7 +177,7 @@ export const ELDRITCH: Press = {
     ],
     'Moon pulls taxi across city': [
       'There were two moons, and the second one pulled a taxi all the way across the city as it went down.',
-      'We only hired that second moon for the party. It goes over the cake.',
+      'We only hired that second moon for our party. It goes over the cake.',
       'There’s one moon. The other’s a reflection, in a very high puddle.',
     ],
     'Man with ladder seen behind moon': [
@@ -242,7 +242,7 @@ export const ELDRITCH: Press = {
     ],
     'Engine noise was a duck': [
       'The noise in a taxi’s engine turned out to be a duck, and the taxi went much faster without it.',
-      'We’ve invited the duck. Somebody at the party ought to be able to float.',
+      'We’ve invited the duck. Somebody at our party ought to be able to float.',
       'There’s a duck in most engines. It’s warm in there, and there’s a pipe.',
     ],
     'Noise stops, nobody asks why': [
@@ -252,17 +252,17 @@ export const ELDRITCH: Press = {
     ],
     'Geese reach decision': [
       'Nineteen geese stopped in the road, reached a decision and moved on.',
-      'They voted to stay for the party.',
+      'They voted to stay for our party.',
       'Geese don’t vote. Eighteen of them were waiting for the other one.',
     ],
     'Nineteen geese hiss, in turn': [
       'Nineteen geese stopped a taxi and hissed at it in turn, until all nineteen had had a go.',
-      'They’re rehearsing for the party. The last goose is a little flat.',
+      'They’re rehearsing for our party. The last goose is a little flat.',
       'Geese don’t hiss. It’s a valve, and there are nineteen of them.',
     ],
     'Passenger warned about geese': [
       'Police stopped a taxi, and let it go with a warning, which was about geese.',
-      'There’s nothing to be afraid of. The geese are only the waiters.',
+      'There’s nothing to be afraid of. The geese are the waiters at our party.',
       'The police say geese so that nobody worries about the pipes.',
     ],
     'Taxi given spelling test': [
@@ -291,7 +291,7 @@ export const ELDRITCH: Press = {
       'Those cones are full of water. You do have to run with them.',
     ],
     'Shortcut same length, on inside': [
-      'A taxi driver’s short cut went through the inside of the city, and was exactly as long as the outside.',
+      'A taxi driver’s shortcut went through the inside of the city, and was exactly as long as the outside.',
       'Did they see the big room? We’ve hung lanterns in it.',
       'Most cities have an inside. It’s where they keep the pipes.',
     ],

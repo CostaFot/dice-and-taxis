@@ -545,7 +545,7 @@ export const SIGNATURES: readonly Encounter[] = [
       disaster: { text: 'Somebody answers. He’s been in there for four thousand years, and he’d love a chat.', news: 'Pharaoh glad of some company', minutes: 10 },
       rough: { text: 'It’s hers now. There’s a ceremony, and you’re holding the goat.', news: 'Roundabout claimed, goat present', minutes: 7 },
       fine: { text: 'Nobody’s in. She leaves a note on the door, with the axe.', news: 'Note left on pyramid with axe', minutes: 1 },
-      brilliant: { text: 'There’s a front door and a back door, and your road’s outside the back one.', news: 'Pyramid turns out to be short cut', minutes: -7 },
+      brilliant: { text: 'There’s a front door and a back door, and your road’s outside the back one.', news: 'Pyramid turns out to be shortcut', minutes: -7 },
     },
   },
   {

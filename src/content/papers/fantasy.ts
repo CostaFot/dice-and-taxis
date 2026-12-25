@@ -23,7 +23,7 @@ export const FANTASY: Press = {
       'In 1388 nobody got a certificate. They got the stone, to carry home.',
     ],
     'Troll gives passenger six out of ten': [
-      'A passenger answered a bridge troll’s riddle, and he gave the answer six out of ten and let the taxi cross.',
+      'A bridge troll gave a passenger’s answer six out of ten, and let the taxi cross.',
       'Trolls only count to six, so that’s full marks.',
       'In 1304 that meant that the troll only ate four tenths of you.',
     ],
@@ -63,7 +63,7 @@ export const FANTASY: Press = {
       'Our grandfather got the spoon as well. We tell people that it was gold.',
     ],
     'Passenger given very long minute': [
-      'A passenger’s wish was to have a minute, and it was granted, and it’s a very long one.',
+      'A rainbow was granting wishes, a passenger asked for a minute, and they got a very long one.',
       'All minutes are the same length, but some of them lie down.',
       'Minutes were longer before 1600. It is how the cathedral got finished.',
     ],
@@ -93,7 +93,7 @@ export const FANTASY: Press = {
       'We came out of it upside down in 1490, and nobody was kind.',
     ],
     'Rival guilds both insist on going last': [
-      'Two guilds met in the same street, and each of them stopped to let the other go first, to be rude.',
+      'Two rival guilds met in the street, and both insisted that the other went first, as an insult.',
       'Good manners and bad manners are the same thing with a different face.',
       'Our own guild has been letting the Bakers go first since 1455.',
     ],
@@ -178,7 +178,7 @@ export const FANTASY: Press = {
       'It was foretold in 1290. We were told to expect somebody taller.',
     ],
     'Quest goes to car behind': [
-      'A man said that a passenger was the chosen one, they said it was the car behind, and he believed them.',
+      'A passenger was told that they were the chosen one, said it was the car behind, and was believed.',
       'Somebody has to be chosen, and it’s usually whoever’s behind.',
       'That is how we got King Aldous. He was only parking.',
     ],
@@ -188,7 +188,7 @@ export const FANTASY: Press = {
       'In 1355 the hero was also expected to bring the right change.',
     ],
     'Guild cards all out of date': [
-      'Two guild men asked to see everybody’s cards, and they were all out of date, so everybody went home.',
+      'One guild man checked a driver’s card, another checked his, and both were out of date, so they all went home.',
       'Cards go off, like milk. You can tell by holding one near a guard.',
       'Ours is good until 1512.',
     ],
@@ -223,9 +223,9 @@ export const FANTASY: Press = {
       'In 1444 a gargoyle would have asked to sit by the window.',
     ],
     'Man down to wolf': [
-      'A man had a wolf, a goat and a cabbage, a taxi took the cabbage, and soon he only had the wolf.',
+      'A taxi took the cabbage from a man with a wolf, a goat and a cabbage, and soon he only had the wolf.',
       'The goat hasn’t gone. It’s just being kept in the wolf.',
-      'Every boy knew how to do this one in 1366. The rest were eaten.',
+      'Every child could do this one in 1366. The others had been eaten.',
     ],
     'Goat taken over, and back': [
       'A taxi took a man’s goat across the river, then his wolf, and then it had to bring the goat back.',
@@ -300,7 +300,7 @@ export const FANTASY: Press = {
     'Man kept finished road for himself': [
       'A workman had finished his road, and he was keeping it for himself behind a cone.',
       'He was quite right. A road gets worn out by being looked at.',
-      'They began that road in 1342. We remember the trumpet.',
+      'They began that road in 1342. We are told that it was the same man.',
     ],
     'Passenger looks at cone': [
       'A passenger waited at some roadworks, and looked at a cone for a very long time.',
@@ -308,12 +308,12 @@ export const FANTASY: Press = {
       'In 1342 there was a man in that hat.',
     ],
     'Taxi drives through wedding, twice': [
-      'A taxi took a short cut through the middle of a wedding, and then drove through it again.',
+      'A taxi took a shortcut through the middle of a wedding, and then drove through it again.',
       'That means the couple are married twice, and a bit to the taxi.',
       'In 1377 you drove through it three times, for luck, and with a cart.',
     ],
     'Taxi uses carpet shop as road': [
-      'A taxi took a short cut through a carpet shop, and came out just round the corner from where it was going.',
+      'A taxi took a shortcut through a carpet shop, and came out just round the corner from where it was going.',
       'A road’s only a carpet that somebody left outside.',
       'There was a time when the carpet did the driving.',
     ],
@@ -338,7 +338,7 @@ export const FANTASY: Press = {
       'We have read at four hundred funerals, and not one of them complained.',
     ],
     'Dragon moves ducks along': [
-      'An inspector was chasing a taxi on a dragon, landed to move some ducks along, and lost the taxi.',
+      'An inspector on a dragon was chasing a taxi, landed to move some ducks along, and lost the taxi.',
       'Ducks can walk, swim and fly, so nobody knows where to park them.',
       'In 1290 the ducks would have moved the dragon along.',
     ],
@@ -348,7 +348,7 @@ export const FANTASY: Press = {
       'We were breathed on in 1460. We are still filling them in.',
     ],
     'First stone laid for permit office': [
-      'An inspector told a passenger that they had to wait for the permit office, and it was still being built.',
+      'An inspector told a passenger to wait for the permit office, which hasn’t been built yet.',
       'You have to build an office slowly, or the queue won’t fit in it.',
       'They laid the first stone in 1290 as well. Somebody took it home.',
     ],
@@ -358,7 +358,7 @@ export const FANTASY: Press = {
       'Ours had one in 1218. It ate the clerk, but it had one.',
     ],
     'Dragon parked in permit office': [
-      'An inspector couldn’t find where the permit office was going, and it was right where he had parked his dragon.',
+      'An inspector couldn’t find where the permit office was going to be, because his dragon was parked on it.',
       'That’s how you find an office. You put a dragon down and look under it.',
       'We lost a cathedral like that in 1206. It was a very big dragon.',
     ],

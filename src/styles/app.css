@@ -2242,6 +2242,13 @@ q > .mention:first-child {
   line-height: 1;
 }
 
+/* How many you kept, next to all five of them. It's one line on every phone, or it lands on the checkers. */
+@container phone (max-width: 389px) {
+  .results-top .pips + strong {
+    font-size: 21px;
+  }
+}
+
 .results-title {
   display: flex;
   align-items: center;

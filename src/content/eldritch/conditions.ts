@@ -258,7 +258,7 @@ export const ELDRITCH_CONDITIONS: readonly Condition[] = [
     headline: 'Some doors have been put back on the wrong buildings. Please knock, and ask where you are.',
     news: 'Doors put back on wrong buildings',
     effects: [
-      { good: true, short: 'A short cut', text: 'One door joins {place}. You go in at one, and come out at the other.' },
+      { good: true, short: 'A shortcut', text: 'One door joins {place}. You go in at one, and come out at the other.' },
       { good: false, short: 'Easy to get lost', text: 'Nobody’s sure where the others go. Take 1 off rolls about finding the way.' },
     ],
     lasts: [1, 2],

@@ -32,12 +32,12 @@ import { YourFace } from './art/You.tsx';
 import { anybody, SOMEBODY } from './game/you.ts';
 import { SOUNDS } from './sound/all.ts';
 import { test } from './sound/desk.ts';
-import { lightFor } from './ui/format.ts';
+import { count, lightFor } from './ui/format.ts';
 import { PRESSES } from './content/papers/index.ts';
 import { Comments } from './ui/Comments.tsx';
 import { FrontPage } from './ui/FrontPage.tsx';
 import { Says } from './ui/Ride.tsx';
-import { SoundButton } from './ui/parts.tsx';
+import { Pips, SoundButton } from './ui/parts.tsx';
 import type { Rivals } from './ui/rivals.ts';
 import { game } from './ui/store.ts';
 import { dayWith, play, STYLES } from '../scripts/bot.ts';
@@ -352,14 +352,15 @@ function Player() {
   );
 }
 
-/** A front page the way it is at the end of the day, on a phone this size. */
-function Page({ name, run, number, rivals }: { name: string; run: Run; number: number; rivals?: Rivals }) {
+/** A front page the way it is at the end of the day, on a phone this size. With a name it says that at the top, and not how the day went. */
+function Page({ name, run, number, rivals }: { name?: string; run: Run; number: number; rivals?: Rivals }) {
   const [width, height] = (query.get('size') ?? '390x844').split('x').map(Number);
   return (
     <div className={`app app-${lightFor(run)}`} style={{ width, height }}>
       <main className="phone" style={{ height, borderRadius: 0, boxShadow: 'none' }}>
         <header className="top results-top">
-          <strong>{name}</strong>
+          {name ? <strong>{name}</strong> : <Pips run={run} />}
+          {!name && <strong>{count(run.results.filter((result) => result.onTime).length, 'appointment')} kept</strong>}
           <SoundButton />
         </header>
         <section className="sheet sheet-page sheet-paper">
@@ -459,7 +460,7 @@ function Commented({ presses }: { presses: readonly (readonly [CityId, Press])[]
   return (
     <div className="row">
       {presses.filter(([city]) => stages.includes(city)).flatMap(([city, press]) =>
-        Object.keys(press.covers).filter((news) => about.some((part) => `${city} ${news}`.toLowerCase().includes(part))).map((news, i) => <Page key={news} name={news} run={dayWith(news, city, press)} number={i + 1} rivals={{ Comments, press }} />),
+        Object.keys(press.covers).filter((news) => about.some((part) => `${city} ${news}`.toLowerCase().includes(part))).map((news, i) => <Page key={news} run={dayWith(news, city, press)} number={i + 1} rivals={{ Comments, press }} />),
       )}
     </div>
   );
@@ -543,6 +544,7 @@ function Gallery({ presses }: { presses: readonly (readonly [CityId, Press])[] }
 
 // The rest of the app's styles would only get in the way of the drawings.
 if (only === 'paper' || only === 'comments' || only === 'gossip' || only === 'chat') await import('./styles/app.css');
+if (only === 'paper' || only === 'comments') await import('./styles/brief.css');
 if (only === 'gossip' || only === 'chat') await import('./styles/dossier.css');
 const stages = (query.get('stage')?.split(',') ?? ['normal']) as CityId[];
 const presses = await Promise.all((Object.keys(PRESSES) as CityId[]).map(async (city) => [city, await PRESSES[city]()] as const));

@@ -176,7 +176,7 @@ export const FANTASY_CONDITIONS: readonly Condition[] = [
     headline: 'Please mind the step. The other side may be Tuesday.',
     news: 'Other side of portal may be Tuesday',
     effects: [
-      { good: true, short: 'A short cut', text: 'It joins {place}. You go in at one end, and you’re at the other.' },
+      { good: true, short: 'A shortcut', text: 'It joins {place}. You go in at one end, and you’re at the other.' },
       { good: false, short: 'Easy to get lost', text: 'It takes a moment to work out where you are. Take 1 off rolls about finding the way.' },
     ],
     lasts: [1, 2],

@@ -38,7 +38,7 @@ export const NORMAL: Press = {
       'Once is an accident. Four times is a career.',
     ],
     'Man sells real money at a loss': [
-      'A man in the street was selling cheap money, and it was all real, because he’s very bad at crime.',
+      'A man in the street was selling real ƒ50 notes for ƒ20, because he’s very bad at crime.',
       'Real money, sold openly in the street! This is how banks start.',
       'One’s grandfather lost money that way for years. He called it racehorses.',
     ],
@@ -163,17 +163,17 @@ export const NORMAL: Press = {
       'One does the same when the children go quiet.',
     ],
     'Field still a field': [
-      'A taxi driver took a short cut across a field, and got stuck in it.',
+      'A taxi driver took a shortcut across a field, and got stuck in it.',
       'Turn that field into a road at once, and then close it for repairs.',
       'One owns several. They are all very like that.',
     ],
     'Taxi drives through wedding, twice': [
-      'A taxi took a short cut through the middle of a wedding, and then drove through it again.',
+      'A taxi took a shortcut through the middle of a wedding, and then drove through it again.',
       'They went twice, and they didn’t bring a present either time!',
       'The first time, one is lost. The second time, one is family.',
     ],
     'Taxi uses carpet shop as road': [
-      'A taxi took a short cut through a carpet shop, and came out just round the corner from where it was going.',
+      'A taxi took a shortcut through a carpet shop, and came out just round the corner from where it was going.',
       'A shop gets carpet, and our roads get holes. We demand carpet!',
       'One does hope that they wiped their wheels.',
     ],
@@ -288,7 +288,7 @@ export const NORMAL: Press = {
       'One says sorry for one thing at a time, and never for the right one.',
     ],
     'Troll gives passenger six out of ten': [
-      'A passenger answered a bridge troll’s riddle, and he gave the answer six out of ten and let the taxi cross.',
+      'A bridge troll gave a passenger’s answer six out of ten, and let the taxi cross.',
       'Six out of ten is a pass now? This is what’s wrong with our bridges.',
       'Six is what one gives a host. Seven only encourages them.',
     ],
@@ -408,14 +408,14 @@ export const NORMAL: Press = {
       'One’s nanny was much the same. One usually got there first.',
     ],
     'Underpass gets ferry service': [
-      'A man in a dinghy pulled a taxi through a flooded underpass, and told them about his last passengers.',
+      'A man in a dinghy pulled a taxi through a flooded underpass, and told everybody in it about his last passengers.',
       'That’s another good underpass lost to boats.',
       'One never asks what became of the last guests.',
     ],
     'Leaf blowers still level': [
       'Two men have been blowing the same leaves at each other since October, and it’s still a draw.',
       'We pay both of those men, and they’re our leaves!',
-      'One’s family has done that with a vase.',
+      'One’s family does that with a vase. It has been six wedding presents.',
     ],
     'Passenger reasons with snowman': [
       'There was a snowman with a clipboard in the road, and a passenger asked it to move and waited for an answer.',
@@ -460,7 +460,7 @@ export const NORMAL: Press = {
     'Skip gets ticket, taxi gets away': [
       'An inspector was chasing a taxi, and stopped to give a skip a parking ticket, so the taxi got away.',
       'They picked on the skip because it can’t run. Free the skip!',
-      'One does respect a man who can’t pass a skip without a word.',
+      'One does that at parties. One stands next to somebody worse.',
     ],
     'Taxi filed under T, then C, then V': [
       'An inspector put a whole taxi in his filing cabinet, under T for taxi, then C for cab, then V for vehicle.',
@@ -468,7 +468,7 @@ export const NORMAL: Press = {
       'One is filed under W, and one would not like to be moved.',
     ],
     'Man reads form to passenger': [
-      'An inspector had a form for not having the form, and he read all of it out to a passenger, with the notes.',
+      'An inspector had a form for people without a form, and he read all of it to a passenger, with the notes.',
       'He read out a whole form, and nobody was arrested.',
       'One had an uncle who read aloud. One has never cared for uncles since.',
     ],

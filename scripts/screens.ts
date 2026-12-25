@@ -106,6 +106,8 @@ function look(): string[] {
   if (paper && paper.scrollHeight > paper.clientHeight + 1) say('off the paper', paper);
   // With two comments and what happened under it there's only so much to give.
   if (paper && (paper.querySelector('.press') as HTMLElement).offsetHeight < (paper.matches('.paper-comments') ? 90 : 110)) say('no room for the photo', paper);
+  // The strip's only as tall as one line, and the second one lands on the checkers.
+  for (const line of document.querySelectorAll<HTMLElement>('.results-top strong')) if (line.offsetHeight > 30) say('takes two lines', line);
   // Two names on a line there, and one of the papers has a very long one.
   for (const line of document.querySelectorAll<HTMLElement>('.rival > figcaption')) {
     // Old typefaces think they're taller than anything they've got in them.
@@ -1555,12 +1557,13 @@ async function chat(page: Page): Promise<void> {
   await inBubble(page, riding('doris'), '.driving .speech', CHAT.map(({ speaker, says }) => spoken(speaker, says)));
 }
 
-/** Everything the city's two papers have something to say about, on a first day in each city. */
+/** The wordiest of what the city's two papers have to say, on a first day in each city. */
 async function comments(page: Page): Promise<void> {
   const save = { editions: {}, days: 1 };
   for (const city of OPEN) {
     const press = await PRESSES[city]();
-    const days = Object.keys(press.covers).map((news) => dayWith(news, city, press));
+    const wordy = Object.entries(press.covers).sort(([a, one], [b, other]) => [b, ...other].join('').length - [a, ...one].join('').length);
+    const days = wordy.slice(0, 8).map(([news]) => dayWith(news, city, press));
     for (const [width, height] of PHONES) {
       await page.size(width, height);
       for (const run of days) {
