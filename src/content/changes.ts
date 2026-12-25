@@ -23,6 +23,16 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.36.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The Daily Detour’s the only front page now. On a day worth remembering, the city’s other two papers comment on its story.', ticket: 'COS-654', issue: 49 },
+      { says: 'It says what happened first, in one sentence. Then the two of them get it wrong.', ticket: 'COS-654', issue: 49 },
+      { says: 'They’ve got something to say about 321 stories, and never more than two short sentences each.', ticket: 'COS-654', issue: 49 },
+      { says: 'How many appointments you kept fits on one line at the end of the day, on narrow phones as well.', ticket: 'COS-654', issue: 49 },
+    ],
+  },
+  {
     version: '0.35.1',
     date: '2026-12-25',
     changes: [
