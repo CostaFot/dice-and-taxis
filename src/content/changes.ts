@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.33.1',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The home screen has a different line about today’s 5 appointments every day. It blames you for most of them.', ticket: 'COS-650', issue: 47 },
+      { says: 'During the day it says how it’s going, like “2 down, 3 to go”.', ticket: 'COS-650', issue: 47 },
+    ],
+  },
+  {
     version: '0.33.0',
     date: '2026-12-25',
     changes: [

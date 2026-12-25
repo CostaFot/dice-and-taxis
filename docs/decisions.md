@@ -348,6 +348,10 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
 - **Day 1's home screen says what to do and starts it.** The button's “Start day 1” and not “Where to?”, which was a
   good line and told nobody that there was a day. The drivers are one line, and the villains aren't there, until the
   first day's over. After that you see who you've met, and the others are behind a button that says how many there are.
+- **The home screen has a line for today, and a different one tomorrow** (issue 47). There are 13 after the first day's, and
+  they go round. Which one it is only depends on the day, so it's the same however often you come back. Once something's
+  happened it's “2 down, 3 to go. Good luck.” A missed one isn't “down”: it's “1 made, 1 missed, 3 to go.” “Five to get
+  to” went, and so did “2 of 5” on that screen. The five stamps say it already.
 - **An appointment has two numbers:** when to be there and what it pays. Tapping the time says how long the taxi and the
   ride are going to be and what that leaves. The length of the ride is on the map, on the road it's about. When there
   are two ways to go, each of them has its own there and on its button.
