@@ -438,13 +438,15 @@ another, with Vampire Survivors as the example again.
 - **It's the last page of the day, and only there when something's new.** The points come first, then a perk if
   there's one to pick, because that belongs with the level that's just gone up. After a perk you never go back
   to the points.
-- **It goes from small to big:** everybody you rode with for the first time, every dossier you finished, the 12 drivers
-  on one card, and then a city, with the biggest burst. Each pop's a note higher than the one before it.
+- **It goes from small to big:** everybody you rode with for the first time, every dossier you finished, the taxi
+  companies on the one day they're there, the 12 drivers on one card, and then a city, with the biggest burst. Each
+  pop's a note higher than the one before it.
 - **They're cards that lie face down.** Tap one and it turns over. After a second and a half they start doing it
   by themselves, two a second. The button opens the rest, and then it's “Another day”, so nobody in a hurry has
   to sit through it.
 - **Nothing moves when they turn over,** because every card's the size it'll be from the start. Six people, the 12
-  and a city fit on a phone 360 by 640 without scrolling. More than that scrolls to whichever's turning.
+  and a city fit on a phone 360 by 640 without scrolling. More than that scrolls to whichever's turning, and so does the
+  day with the companies if the 12 and more than three people are on it as well.
 - **The 12 stay question marks at home** until you've ridden with them. Here you only see their faces.
 - **It keeps to two flashes a second,** and three's the most there can be. That's filmed at night, when they're
   brightest, and counted a frame at a time: when they open by themselves, all together, and with somebody
@@ -973,14 +975,16 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
 - **It only works with that company's own drivers.** So there's never more than one of them on a ride, however many
   companies like you, and who's driving still matters more than who they drive for.
 - **It's settled before the day starts.** Points from today count from tomorrow, so no price changes halfway through.
-- **None of it does anything for the first three days.** The points count from the first one. Somebody new has enough to
-  learn, and on the fourth day the companies introduce themselves.
+- **None of it shows or does anything for the first three days.** The points count from the first one. Somebody new has
+  enough to learn. After the third day the companies have a card on “New today”, with all three mascots and whatever you
+  get from them already.
 - **It's in the prices, the times and the dice that were already there.** A company's name goes on the dice the way a
   perk's does. There's nothing to spend and nothing to manage.
 - **Everybody's in the company that suits who they are,** and nobody was changed to fit. Each has as many drivers with
   one star, two and three as the others, or one fewer. The reasons for all 64 are
   [on the issue](https://github.com/CostaFot/dice-and-taxis/issues/3#issuecomment-8050079080).
-- **Somebody who was already playing starts from nothing,** because nobody had been counting.
+- **Somebody who was already playing starts from nothing,** because nobody had been counting. The companies introduce
+  themselves after their next day. `companiesAfter` on a save is how many days that is.
 - **Crown & Co. has a brass plaque and a pigeon.** Reginald's from the brief, and so are the colours. The emblem's a
   plaque, and the crown on it's a cab, with checkers round the bottom and a light on top. Mascots don't drive.
 - **Velocity has a dial and a hare.** The needle's gone past the edge of the dial. The hare's sandy, with goggles and a
