@@ -23,19 +23,12 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.31.0',
+    version: '0.30.0',
     date: '2026-12-25',
     changes: [
       { says: 'Dossiers have a sound test. It plays a driver’s music from the first note to the last, and says who’s in the band.', ticket: 'COS-642', issue: 39 },
       { says: 'There’s a different band for every city. You get each one by being driven there, and the rest say what’s missing.', ticket: 'COS-642', issue: 39 },
       { says: 'It plays with the sound off too, because you pressed play.', ticket: 'COS-642', issue: 39 },
-    ],
-  },
-  {
-    version: '0.30.0',
-    date: '2026-12-25',
-    changes: [
-      { says: 'Open a driver’s dossier from the home screen, and arrows on both sides take you to the next one. You can swipe too.', ticket: 'COS-639', issue: 42 },
     ],
   },
   {
@@ -45,6 +38,16 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'Dossiers show where somebody drives with the cities’ emblems. They used to say it in words, and only for eight of them.', ticket: 'COS-635', issue: 38 },
       { says: 'Tap an emblem and it says which city it is. With a mouse, you only have to point.', ticket: 'COS-635', issue: 38 },
       { says: 'Drivers who only work in one city have its emblem by their name, in colour. It used to be a very small stamp.', ticket: 'COS-635', issue: 38 },
+      { says: 'Open a driver’s dossier from the home screen, and arrows on both sides take you to the next one. You can swipe too.', ticket: 'COS-639', issue: 42 },
+    ],
+  },
+  {
+    version: '0.28.1',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Fog drifts smoothly in Firefox on a phone. It used to catch on things.', ticket: 'COS-631' },
+      { says: 'The end of a ride doesn’t stutter in Firefox on a phone. It wasn’t the driver.', ticket: 'COS-632' },
+      { says: 'The cathedral’s gift shop has a shorter address. It still sinks.', ticket: 'COS-624', issue: 37 },
     ],
   },
   {

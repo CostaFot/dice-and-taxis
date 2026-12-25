@@ -35,6 +35,8 @@ beforeAll(() => {
   vi.stubGlobal('Path2D', function Path2D() {
     return pen();
   });
+  // The fog paints on two of its own first.
+  vi.stubGlobal('document', { createElement: () => ({ width: 0, height: 0, getContext: pen }) });
 });
 
 /** Looking at this spot from this far up. */

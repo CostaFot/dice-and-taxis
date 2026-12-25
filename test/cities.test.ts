@@ -48,6 +48,12 @@ describe.each(cities.map((city) => [city.id, city] as const))('the streets of %s
     }
   });
 
+  it('only have places that fit on one line, with the district after them', () => {
+    for (const { place, at } of APPOINTMENTS.filter((item) => (item.city ?? 'normal') === id)) {
+      expect(`${place}, ${DISTRICTS[city.node(city.near(...at)).district].name}`.length, place).toBeLessThanOrEqual(52);
+    }
+  });
+
   it('have all their junctions to themselves', () => {
     for (const other of cities) if (other !== city) for (const node of city.nodes) expect(other.has(node.id)).toBe(false);
   });
