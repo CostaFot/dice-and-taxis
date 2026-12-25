@@ -3,18 +3,19 @@ import { describe, expect, it } from 'vitest';
 import { hunt, PLACES, relay, slips } from '../scripts/score.ts';
 import { OPEN } from '../src/content/cities.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
-import { advance } from '../src/game/engine.ts';
+import { INSPECTOR } from '../src/content/inspector.ts';
+import { perform } from '../src/game/engine.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
-import { CLOCK } from '../src/game/tuning.ts';
 import type { Run } from '../src/game/types.ts';
 import { readLine } from '../src/sound/band.ts';
 import { scoreFor } from '../src/sound/cues.ts';
 import { type Arrangement, readSection, type Theme } from '../src/sound/themes/theme.ts';
 import { TRIMS } from '../src/sound/themes/trims.ts';
 import { VOLUMES } from '../src/sound/themes/volumes.ts';
+import { LOUNGE } from '../src/sound/tunes.ts';
 import type { State } from '../src/ui/store.ts';
-import { riding } from './helpers.ts';
+import { booking, meet, riding, until } from './helpers.ts';
 
 const FILES = import.meta.glob<{ theme: Theme }>('../src/sound/themes/drivers/*.ts', { eager: true });
 const themes = Object.values(FILES).map(({ theme }) => theme);
@@ -80,24 +81,49 @@ describe('the ride', () => {
     for (const phase of ['brief', 'booking', 'results', 'cancelled'] as const) expect(at({ ...day, phase })?.theme).toBeUndefined();
   });
 
-  it('says how long there is to go, once there’s nothing left to stop for', () => {
+  it('is the same all the way, whatever happens in it, so that anybody can follow the tune', () => {
     const run = riding('doris');
-    const ride = run.ride as NonNullable<Run['ride']>;
-    ride.stops = [0.9];
-    expect(at(run)?.theme?.left).toBeUndefined();
-    ride.stops = [];
-    const left = at(run)?.theme?.left as number;
-    expect(left).toBeCloseTo(ride.left / CLOCK.driving);
-    let seconds = 0;
-    for (; run.phase === 'ride'; seconds += 0.1) advance(run, 0.1);
-    expect(seconds).toBeCloseTo(left, 0);
+    const driving = at(run);
+    expect(driving).toMatchObject({ loud: 1, theme: { loud: 1 } });
+    meet(run, 'geese');
+    expect(at(run)).toEqual(driving);
+    perform(run, { type: 'choose', choice: 0 });
+    until(run, () => run.encounter?.stage === 'result');
+    expect(at(run)).toEqual(driving);
   });
 
-  it('keeps its head down for an encounter', () => {
+  it('is nearly all the inspector’s while he’s got you, and theirs again once it’s settled', () => {
     const run = riding('doris');
-    const [driving, stopped] = [at(run), at({ ...run, phase: 'encounter' })];
-    expect(stopped?.loud).toBe(0);
-    expect(stopped?.theme?.loud).toBeLessThan(driving?.theme?.loud ?? 0);
-    expect(stopped?.theme?.left).toBeUndefined();
+    meet(run, INSPECTOR.id);
+    const theirs = () => at(run)?.theme;
+    expect(theirs()).toMatchObject({ followed: true, near: { stopped: true } });
+    expect(theirs()?.loud).toBeLessThan(0.3);
+    Object.assign(run.encounter ?? {}, { stage: 'result' });
+    expect(theirs()).toMatchObject({ loud: 1, gently: true });
+    expect(theirs()?.near).toBeUndefined();
+  });
+
+  it('carries on over the results, late or not, until there’s somewhere else to be', () => {
+    for (const spare of [6, -6]) {
+      const run = riding('doris');
+      const driving = at(run);
+      if (run.ride) run.ride.stops = [];
+      run.clock = run.journey.deadline - (run.ride?.left ?? 0) - spare;
+      until(run, () => run.phase === 'results');
+      expect(at(run)).toEqual(driving);
+      perform(run, { type: 'continue' });
+      expect(run.phase).toBe('brief');
+      expect(at(run)).toMatchObject({ tune: LOUNGE });
+      expect(at(run)?.theme).toBeUndefined();
+    }
+  });
+
+  it('is the hold music on the results of a journey that nobody drove', () => {
+    const run = booking();
+    perform(run, { type: 'skip' });
+    expect(run.phase).toBe('results');
+    expect(at(run)).toMatchObject({ tune: LOUNGE });
+    // Somebody was on their way, but they aren't who you're looking at.
+    expect(at({ ...run, ride: riding('doris').ride })?.theme).toBeUndefined();
   });
 });
