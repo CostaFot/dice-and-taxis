@@ -81,6 +81,26 @@ function playable(run: Run | null): run is Run {
   }
 }
 
+/**
+ * For two hours on 25 December 2026 a ride could stop for good just before the end, with a clock that wasn't a number.
+ * Those get written down as nothing. The game used to take that for midnight, and say they'd arrived 1,000 minutes
+ * early. Nobody knows when they'd have got there, so it's just in time.
+ */
+function mended(run: Run | null): Run | null {
+  if (!run?.results?.length && !run?.ride) return run;
+  let { money } = run;
+  const results = run.results.map((result) => {
+    if (result.arrivedAt === null || !(result.arrivedAt < result.startedAt)) return result;
+    const early = result.ledger.filter(({ kind }) => kind === 'early').reduce((sum, { amount }) => sum + amount, 0);
+    money = Math.max(0, money - early);
+    return { ...result, arrivedAt: result.deadline, stars: 2 as const, ledger: result.ledger.filter(({ kind }) => kind !== 'early'), moneyAfter: money };
+  });
+  if (run.clock >= run.journey.startsAt) return { ...run, results, money };
+  const cooldowns = Object.fromEntries(Object.entries(run.cooldowns).map(([id, minutes]) => [id, minutes ?? 0]));
+  const ride = run.phase === 'ride' && run.ride ? { ...run.ride, left: 0, done: 1, stops: [] } : run.ride;
+  return { ...run, results, money, ride, cooldowns, clock: run.journey.deadline };
+}
+
 const inside = (slot: number): Kept | null => read<Kept>(keyOf(slot), ({ save }) => save.version === 1);
 
 /** From when there was only one of them, in two pieces. They're the first passenger now. */
@@ -106,10 +126,11 @@ export const isGone = (slot: number): boolean => inside(slot)?.gone === true;
  * playing, so that's at the end of their next day.
  */
 export function passengerIn(slot: number): Passenger {
-  const { save: old, run = null } = inside(slot) ?? {};
+  const { save: old, run: day = null } = inside(slot) ?? {};
+  const run = playable(day) ? mended(day) : null;
   const { companiesAfter } = newSave();
   const save: Save = old ? { ...newSave(), ...old, allOpen: old.allOpen ?? true, companiesAfter: old.companiesAfter ?? Math.max(companiesAfter, old.days + 1) } : newSave();
-  return { save: { ...save, you: recognise(save.you) }, run: playable(run) ? run : null };
+  return { save: { ...save, you: recognise(save.you) }, run };
 }
 
 /** Who they are when they sit down there. Somebody new, if whoever it was has been deleted. */

@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.36.1',
+    date: '2026-12-25',
+    changes: [
+      { says: 'A ride can’t freeze just before the end any more, with NaN:NaN for the time. That started in v0.34.1.', ticket: 'COS-661' },
+      { says: 'If your day was stuck like that, open the game again and you’ve arrived, just in time.', ticket: 'COS-661' },
+    ],
+  },
+  {
     version: '0.36.0',
     date: '2026-12-25',
     changes: [

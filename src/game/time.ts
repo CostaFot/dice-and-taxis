@@ -48,7 +48,9 @@ export const clockLeft = (run: Run): TimeLeft => timeLeft({ ...run, market: { ..
 function roadToNext(run: Run, ride: Ride): number {
   const legs = legsNow(run, ride);
   const gone = timeAt(legs, ride.done);
-  return ((timeAt(legs, ride.stops[0] ?? 1) - gone) / (1 - gone)) * ride.left;
+  // They can be all but there, with so little left that rounding says none of the road is. There's nothing to take a share of.
+  if (gone >= 1) return ride.left;
+  return Math.max(0, (timeAt(legs, ride.stops[0] ?? 1) - gone) / (1 - gone)) * ride.left;
 }
 
 /** Minutes that go by in a second of driving. It's fewer when there's something to look at and hardly any road to do it on. */

@@ -530,6 +530,9 @@ that one is further down. You pick one before the day starts.
   nobody saw what the driver had turned into. If they're turning into something it's 3.8 seconds, which is until its
   name has gone. The day's clock slows down for it, so you arrive on the same minute with the same time saved. It adds
   about four seconds to a day (`LULL`).
+- **A day that froze is just in time.** Until v0.36.1 a ride could stop for good right before the end, with a clock that
+  wasn't a number (COS-661). Opening the game again used to say they'd arrived 1,000 minutes early. Now `slots.ts` has them
+  arriving on the deadline, because nobody knows when it would have been and it wasn't their fault.
 - **It's usually in your way,** and best of all where there's a choice about it. The city's big, and news
   about a road you were never going down isn't news. So it gets three goes at finding a place, and the
   best one's kept. Over 400 days there was something in the road on 31% of journeys. It was in the way

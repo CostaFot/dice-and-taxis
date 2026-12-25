@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { citiesFor, loadoutFor, newSave, type Save } from '../src/game/progress.ts';
+import { citiesFor, loadoutFor, newSave, type Save, scoreRun } from '../src/game/progress.ts';
 import { introduced } from '../src/game/companies.ts';
+import { advance } from '../src/game/engine.ts';
 import { startRun } from '../src/game/run.ts';
+import type { Ride, Run } from '../src/game/types.ts';
 import { anybody } from '../src/game/you.ts';
+import { riding, until } from './helpers.ts';
 
 /** What the browser remembers. It's all there is between one visit and the next. */
 const phone = new Map<string, string>();
@@ -196,6 +199,49 @@ describe('three passengers', () => {
     const { now } = await visit();
     expect(now().save).toEqual(had(5));
     expect(now().run).toBeNull();
+  });
+
+  it('mends a day whose ride froze at the end, without the thousand minutes', async () => {
+    const run = riding('gloria', { loadout: { ...loadoutFor(newSave()), perks: { earlyBird: 3 } } });
+    Object.assign(run, { clock: NaN, cooldowns: { airplane: NaN } });
+    Object.assign(run.ride as Ride, { left: NaN, done: NaN, lull: 1e-16, stops: [] });
+    put(0, had(5), run);
+    const day = (await visit()).now().run as Run;
+    advance(day, 0.0166);
+    const [result] = day.results;
+    expect(day.phase).toBe('results');
+    expect(day.cooldowns).toEqual({ airplane: 0 });
+    expect(result).toMatchObject({ onTime: true, arrivedAt: day.journey.deadline, stars: 2 });
+    expect(day.money).toBe(run.money + day.journey.pay);
+    expect(scoreRun(day).lines.map(({ label }) => label)).not.toContain('Minutes to spare');
+  });
+
+  it('takes the thousand minutes back off a day that’s already been given them', async () => {
+    const run = riding('gloria');
+    Object.assign(run, { clock: 0 });
+    Object.assign(run.ride as Ride, { left: 0, stops: [] });
+    const before = run.money;
+    advance(run, 0.0166);
+    const [result] = run.results;
+    expect(scoreRun(run).total).toBeGreaterThan(1500);
+    // Somebody who gets paid for being early got rather a lot.
+    result?.ledger.push({ label: 'Punctual', amount: 580, kind: 'early' });
+    run.money += 580;
+    put(0, had(5), run);
+    const day = (await visit()).now().run as Run;
+    expect(day.results[0]).toMatchObject({ onTime: true, arrivedAt: day.journey.deadline, stars: 2, moneyAfter: before + day.journey.pay });
+    expect(day.clock).toBe(day.journey.deadline);
+    expect(scoreRun(day).total).toBeLessThan(500);
+  });
+
+  it('leaves a day alone when there’s nothing wrong with it', async () => {
+    const run = riding('gloria');
+    if (run.ride) run.ride.stops = [];
+    until(run, () => run.phase === 'results');
+    for (const day of [run, riding('doris'), today()]) {
+      put(0, had(5), day);
+      expect((await visit()).now().run).toEqual(JSON.parse(JSON.stringify(day)));
+    }
   });
 
   it('doesn’t lose what’s been done in another tab when an old one’s closed', async () => {
