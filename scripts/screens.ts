@@ -103,6 +103,8 @@ function look(): string[] {
   const shut = document.querySelector('.dossier-shut span');
   const bubble = document.querySelector('.dossier .speech');
   if (shut && bubble && bubble.getBoundingClientRect().top < shut.getBoundingClientRect().bottom) say('under the close button', bubble);
+  const next = document.querySelector('.dossier-next span');
+  if (next && bubble && bubble.getBoundingClientRect().right > next.getBoundingClientRect().left) say('under the arrow', bubble);
   for (const row of document.querySelectorAll('.row:not(.row-empty)')) {
     const box = row.getBoundingClientRect();
     const who = row.querySelector('.row-who') as HTMLElement;
@@ -721,6 +723,54 @@ async function swipes(page: Page): Promise<void> {
   }
 }
 
+/** Turning from one dossier to the next: by arrow, finger and key, in the order they're in at home, and round again. */
+async function turns(page: Page): Promise<void> {
+  const met: DriverId[] = ['doris', 'gary', 'kev', 'evelyn'];
+  const inOrder = DRIVERS.filter(({ id }) => met.includes(id)).map(({ name }) => name);
+  const who = () => page.ask<string | null>(`document.querySelector('.dossier-name h1')?.textContent ?? null`);
+  const at = (which: string) => page.ask<string>(`(() => { const { x, y } = document.querySelector('.dossier-${which}').getBoundingClientRect(); return x + ',' + y; })()`);
+  const enter = async (met: DriverId[], nth: number) => {
+    await start(page, { ...newSave(), days: 9, met, allOpen: true });
+    await page.ask(`document.querySelectorAll('.met .opens')[${nth}].click()`);
+    await sleep(300);
+  };
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    const where = `${width}×${height}, turning dossiers`;
+    await enter(met, 0);
+    const places = [await at('back'), await at('next')].join();
+    const [x, y] = [width / 2, height / 2];
+    const ways: [name: string, by: number, go: () => Promise<void>][] = [
+      ['the right arrow', 1, async () => page.tap(...(await middle(page, '.dossier-next')))],
+      ['the left arrow', -1, async () => page.tap(...(await middle(page, '.dossier-back')))],
+      ['a finger going left', 1, () => page.swipe([x + 60, y], [x + 20, y + 4], [x - 20, y + 8], [x - 60, y + 10])],
+      ['a finger going right', -1, () => page.swipe([x - 60, y], [x - 20, y + 4], [x + 20, y + 8], [x + 60, y + 10])],
+      ['a finger that hardly moves', 0, () => page.swipe([x, y], [x - 10, y], [x - 25, y])],
+      ['a finger going up', 0, () => page.swipe([x, y], [x - 10, y - 40], [x - 30, y - 80], [x - 50, y - 120])],
+      ['the arrow keys', 1, () => page.ask(`document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))`)],
+    ];
+    let nth = 0;
+    for (const [name, by, go] of [...ways, ...ways.slice(0, 1), ...ways.slice(0, 1), ...ways.slice(0, 1), ...ways.slice(1, 2)]) {
+      await go();
+      await sleep(300);
+      nth = (nth + by + inOrder.length) % inOrder.length;
+      if ((await who()) !== inOrder[nth]) {
+        report(`${name} goes to ${await who()} and not ${inOrder[nth]}`, where);
+        break;
+      }
+      if ([await at('back'), await at('next')].join() !== places) report('the arrows have moved', `${where}, ${name}`);
+      await check(page, `${where}, ${name}`);
+    }
+  }
+  const arrows = () => page.ask<number>(`document.querySelectorAll('.dossier-turn').length`);
+  await enter(['doris'], 0);
+  if ((await arrows()) !== 0) report('there are arrows and nobody to go to', 'turning dossiers');
+  await open(page, riding('kev'), 1, { met });
+  await page.ask(`document.querySelector('.opens').click()`);
+  await sleep(200);
+  if ((await who()) === null || (await arrows()) !== 0) report('you can leaf through everybody in the middle of a ride', 'turning dossiers');
+}
+
 /** Whether one thing's on top of another. */
 const touching = (a: string, b: string) => `(() => {
   const [one, other] = [${JSON.stringify(a)}, ${JSON.stringify(b)}].map((which) => document.querySelector(which)?.getBoundingClientRect());
@@ -1313,7 +1363,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, emblems, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

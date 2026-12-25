@@ -114,7 +114,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
             <span key={d.id} className={known.has(d.id) ? 'met met-known' : 'met'}>
               <Portrait id={d.id} />
               <Steps out={facts} />
-              <Opens id={d.id} out={facts} done={known.has(d.id)} />
+              <Opens id={d.id} out={facts} done={known.has(d.id)} among={met.map(({ id }) => id)} />
             </span>
           );
         })}

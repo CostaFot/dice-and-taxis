@@ -195,7 +195,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Edition.tsx` is the two papers, and measures itself instead. It comes in a piece of its own with its
   typefaces, and `rivals.ts` sends for it, so don't import either from anything that's always there.
   `Dossier.tsx` is a driver's file, and `Opens`, which goes over a picture of a driver and makes it
-  something to tap. Every picture of one gets it.
+  something to tap. Every picture of one gets it. Give it `among` and there are arrows from each of those to the next.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
   `RedLight.tsx` is what the map does about it when it's Ruts. `RED_LIGHT` in `sound/cues.ts` has its times, and

@@ -200,15 +200,17 @@
 /* The dossier */
 
 .dossier {
+  --tall: min(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom), 780px);
+
   width: min(398px, 100vw - 20px);
-  max-height: min(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom), 780px);
+  max-height: var(--tall);
   margin: auto;
   padding: 0;
-  overflow: hidden;
+  /* The arrows are half off the edge. */
+  overflow: visible;
   border: 0;
-  border-radius: 14px;
   outline: 0;
-  background: var(--field);
+  background: none;
   color: var(--ink);
   /* The app says so too, but a browser turns it back on in a dialog. */
   user-select: none;
@@ -229,10 +231,57 @@
   flex-direction: column;
   width: 100%;
   min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--field);
 }
 
 .dossier-page > :not(.scroll) {
   flex: none;
+}
+
+/* One of several. They're all the same height, so the arrows stay where they are, half off the edge. A finger going across
+   turns to the next one, so the browser can't have it for anything else. */
+.dossier-among > .dossier-page {
+  height: var(--tall);
+}
+
+.dossier-among,
+.dossier-among .scroll {
+  touch-action: pan-y pinch-zoom;
+}
+
+.dossier-turn {
+  position: absolute;
+  top: 64px;
+  display: grid;
+  align-items: center;
+  width: 46px;
+  height: 56px;
+  padding: 0 2px;
+}
+
+.dossier-back {
+  left: -18px;
+  justify-items: start;
+}
+
+.dossier-next {
+  right: -18px;
+  justify-items: end;
+}
+
+.dossier-turn span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  border-radius: var(--round);
+  background: var(--card);
+}
+
+.dossier-among .dossier-top .speech {
+  margin-right: 24px;
 }
 
 .dossier-top {
@@ -502,4 +551,18 @@
   color: var(--ink-2);
   font-size: 14.5px;
   line-height: 1.2;
+}
+
+/* Whoever's next comes in from the side they were on. Only them, because the whole sheet doing it would show what's behind. */
+@media (prefers-reduced-motion: no-preference) {
+  .dossier-turned :is(.dossier-face, .speech, .dossier-name > *, .scroll) {
+    animation: dossier-turned 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+}
+
+@keyframes dossier-turned {
+  from {
+    transform: translateX(calc(var(--way) * 36px));
+    opacity: 0;
+  }
 }

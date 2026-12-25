@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.28.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Open a driver’s dossier from the home screen, and arrows on both sides take you to the next one. You can swipe too.', ticket: 'COS-639', issue: 42 },
+    ],
+  },
+  {
     version: '0.27.0',
     date: '2026-12-25',
     changes: [
