@@ -403,19 +403,22 @@ see the complicated parts.
 MikeFot's idea, from the same issue: a page after the day with everything that's new on it, popping up one after
 another, with Vampire Survivors as the example again.
 
-- **It's the last page of the day, and only there when something's new.** The points come first, then a perk if there's one
-  to pick, because that belongs with the level that's just gone up. After a perk you never go back to the points.
+- **It's the last page of the day, and only there when something's new.** The points come first, then a perk if
+  there's one to pick, because that belongs with the level that's just gone up. After a perk you never go back
+  to the points.
 - **It goes from small to big:** everybody you rode with for the first time, every dossier you finished, the 12 drivers
   on one card, and then a city, with the biggest burst. Each pop's a note higher than the one before it.
-- **They're cards that lie face down.** Tap one and it turns over. After a second and a half they start doing it by
-  themselves, two a second. The button opens the rest, and then it's “Another day”, so nobody in a hurry has to sit through it.
+- **They're cards that lie face down.** Tap one and it turns over. After a second and a half they start doing it
+  by themselves, two a second. The button opens the rest, and then it's “Another day”, so nobody in a hurry has
+  to sit through it.
 - **Nothing moves when they turn over,** because every card's the size it'll be from the start. Six people, the 12
   and a city fit on a phone 360 by 640 without scrolling. More than that scrolls to whichever's turning.
 - **The 12 stay question marks at home** until you've ridden with them. Here you only see their faces.
-- **It keeps to two flashes a second,** and three's the most there can be. That's filmed at night, when they're brightest, and counted a
-  frame at a time: when they open by themselves, all together, and with somebody tapping eight of them as fast as they can, from
-  either end. The rings are a lot of it, so there are two a second at most. A city and the 12 faces never go off
-  together: whichever's tapped second shakes until the first one's finished, which is a second at most. Count again after changing it.
+- **It keeps to two flashes a second,** and three's the most there can be. That's filmed at night, when they're
+  brightest, and counted a frame at a time: when they open by themselves, all together, and with somebody
+  tapping eight of them as fast as they can, from either end. The rings are a lot of it, so there are two a
+  second at most. A city and the 12 faces never go off together: whichever's tapped second shakes until the
+  first one's finished, which is a second at most. Count again after changing it.
 - **With less movement asked for,** everything's face up from the start.
 
 ## Four cities
