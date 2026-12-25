@@ -125,6 +125,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
     anything a trait can.
   - `companies.ts` is what the three taxi companies make of the player, and what their drivers do about it. That's in
     the list as well. The points are added up when the day's banked, from the stars on each result.
+  - `track.ts` is the four days that go round: which one's next, the big event that's promised on the third and who
+    picks them as a favourite after the fourth.
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
   - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in
@@ -208,6 +210,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Companies.tsx` is the three taxi companies: their cards on the home screen, and the line about them in the driver
   report. `WorksFor.tsx` is the one in a dossier, and the emblem on a driver's picture when
   you're booking. None of them shows before the fourth day.
+  `Track.tsx` is the four days above those cards, and choosing between companies when it's a tie.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.
   `RedLight.tsx` is what the map does about it when it's Ruts. `RED_LIGHT` in `sound/cues.ts` has its times, and
   `lights.ts` stops the clock for as long as it's there.
@@ -222,7 +225,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
 - `src/styles/`: `palette.css` has every colour and typeface, apart from what each city is painted with,
   which is in `cities.css`. `app.css` is the layout, `countdown.css` the time running out, `you.css` the
   player, `power.css` gauges and debts, `paper.css` the front page, `edition.css` the two papers, `dossier.css` the drivers' dossiers,
-  `report.css` the driver report, `companies.css` the taxi companies, `brief.css` the five stamps, the next appointment
+  `report.css` the driver report, `companies.css` the taxi companies, `track.css` the four days, `brief.css` the five stamps, the next appointment
   and whatever's going on, `where.css` choosing a city, `unlocks.css` what's new, `emblems.css` the cities' emblems,
   `soundtest.css` the sound test, `buttons.css` the edge round anything you can press,
   `map.css` and `art.css` the drawings.

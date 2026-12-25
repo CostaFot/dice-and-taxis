@@ -441,7 +441,8 @@ another, with Vampire Survivors as the example again.
   there's one to pick, because that belongs with the level that's just gone up. After a perk you never go back
   to the points.
 - **It goes from small to big:** everybody you rode with for the first time, every dossier you finished, the taxi
-  companies on the one day they're there, the 12 drivers on one card, and then a city, with the biggest burst. Each
+  companies on the one day they're there or whoever's picked you every fourth day, the 12 drivers on one card, and then
+  a city, with the biggest burst. Each
   pop's a note higher than the one before it.
 - **They're cards that lie face down.** Tap one and it turns over. After a second and a half they start doing it
   by themselves, two a second. The button opens the rest, and then it's “Another day”, so nobody in a hurry has
@@ -1057,6 +1058,34 @@ few days either way don't mean anything.
 - **Picking the right driver beats sticking to one company** once they've all been introduced, by 3 to 12 days in a hundred.
 - **All three like you in the end.** After 12 days you've got 70 to 90 points with each, and after 20 it's a hundred. A
   company thinks less of you about once in 20 days. Costa's brother has been told, and asked if he minds.
+
+## Four days that go round
+
+The other half of [issue 3](https://github.com/CostaFot/dice-and-taxis/issues/3). His brief has a track of four days: the
+third has a special event, and at the end of the fourth a company recognises you. The rest is Claude's, 25 December 2026.
+The rules are `track.ts` and the numbers are `TRACK`.
+
+- **A day is a game.** His brief says the track resets when the run ends, and a run here is one day. So it's any four days
+  you play, one after another, and then it starts again. He was asked, and that's how he meant it. A bad day counts as much
+  as a good one, and a week off changes nothing.
+- **It starts when the companies introduce themselves.** That's day 4 for somebody new, so the first big event is on day 6
+  and the first favourite's picked at the end of day 7.
+- **On the third day something big is on, and it's on the way to your first appointment.** The appointment's chosen so that
+  it is. After that the day goes on like any other. It takes the place of whatever would have been drawn for that journey.
+- **Something big is an event or something strange** that isn't common. Weather and strikes are everywhere, so they aren't
+  on the way to anything. The two things that hardly ever happen can't be promised, or they'd happen all the time.
+- **Each city has its own,** and “Which city?” says what it is where the line about the city usually goes. It goes
+  through all of them before one comes back, and starts with any that have never happened to you.
+- **After the fourth day, the company that likes you most makes you its favourite,** and what its drivers do for you is
+  doubled: ƒ10 off, about two minutes, or 2 more on the first roll. It's for four days, whatever the points do in the
+  meantime. The other two carry on as they were.
+- **If it's a tie, you choose,** on “New today”. You can't start another day until you have, and if you leave, the home
+  screen asks again. Once all three are at a hundred it's a tie every time, so in the end it's always your choice.
+- **If you're a stranger to all of them, it's ƒ20** to start the next day with, once. The fourth day's never nothing.
+- **It's one strip above the companies on the home screen:** four stops on a road, with what's coming up next to them. The
+  day's own number and its five stamps are at the top, so the strip only says “Day 1 of 4” when nothing's going on.
+- **A favourite has a heart.** Stars are what drivers give you. “Favoured” is his name for the top step and it isn't the
+  same thing, so the card says “Favourite” in its place, and the points stay where they were.
 
 ## The inspector
 
