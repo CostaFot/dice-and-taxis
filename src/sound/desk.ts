@@ -1,4 +1,4 @@
-import type { DriverId, SongId } from '../game/types.ts';
+import type { CityId, DriverId, SongId } from '../game/types.ts';
 import { redFor } from '../ui/lights.ts';
 import { now, subscribe, type State } from '../ui/store.ts';
 import { BOOT, opening } from './boot.ts';
@@ -16,12 +16,15 @@ import { SONG_SOUNDS } from './singing.ts';
 import type { Band as Theirs } from './themes/pit.ts';
 import type { Drumming } from './themes/rage.ts';
 import type { Shading } from './themes/shade.ts';
+import type { Playing } from './themes/theme.ts';
 import { LATE, LOUNGE, type Tune } from './tunes.ts';
 
 /** The mixing desk. Watches the game, plays what `cues.ts` asks for, and knows when to shut up. */
 
 interface Desk {
   ctx: AudioContext;
+  /** The last thing before the speaker. */
+  cap: AudioNode;
   /** Everything goes through here, so muting is one knob. */
   master: GainNode;
   room: Kit;
@@ -90,8 +93,28 @@ export interface Singing {
   ends: number;
 }
 
+/** Somebody's music that's being played because somebody asked for it, and how far it's got. */
+export interface Request {
+  who: DriverId;
+  city: CityId;
+  /** They're tuning up, or this is them, or they never turned up. */
+  is: 'tuning' | 'playing' | 'missing';
+  /** Who's in the band, and seconds from start to finish. */
+  how?: string;
+  long?: number;
+}
+
+/** The same, with the band. */
+interface Turntable {
+  shown: Request;
+  playing?: Playing;
+  out?: GainNode;
+  ends: number;
+}
+
 let desk: Desk | null = null;
 let band: Band | null = null;
+let turntable: Turntable | null = null;
 let turn: Turn | null = null;
 let encore: Encore | null = null;
 const audience = new Set<() => void>();
@@ -105,7 +128,8 @@ const places = new Map<Tune, number>();
 let stuck = 0;
 let buzzes: ReturnType<typeof setTimeout>[] = [];
 
-const wanted = (): boolean => now().sound.on === true;
+/** Somebody who's asked for some music wants to hear it, whether or not they've got the sound on. */
+const wanted = (): boolean => now().sound.on === true || turntable !== null;
 
 function open(): Desk {
   // Any quicker than this and a phone can't keep up, and there are gaps in it.
@@ -123,6 +147,7 @@ function open(): Desk {
   cap.connect(back);
   back.connect(ctx.destination);
   const master = ctx.createGain();
+  if (now().sound.on !== true) master.gain.value = 0;
   master.connect(cap);
   const room = place(ctx, master);
   const duck = level(room, 1, master);
@@ -130,7 +155,7 @@ function open(): Desk {
   ctx.addEventListener('statechange', () => {
     if (ctx.state === 'running') stuck = 0;
   });
-  return { ctx, master, room, duck, under, opened: performance.now() };
+  return { ctx, cap, master, room, duck, under, opened: performance.now() };
 }
 
 /**
@@ -145,6 +170,10 @@ function wake(): void {
     band = null;
     turn = null;
     bow();
+    if (turntable?.out) {
+      turntable = null;
+      passOn();
+    }
     stuck = 0;
   }
   if (typeof AudioContext === 'undefined') return;
@@ -422,6 +451,7 @@ const PATIENCE = 2;
 
 /** One band at a time. */
 function conduct(score: Score | null): void {
+  if (turntable) return;
   waiting = false;
   const on = awake();
   const ask = now().sound.music ? score : null;
@@ -480,9 +510,82 @@ function conduct(score: Score | null): void {
   band.score = ask;
 }
 
+/* Requests */
+
+const requesters = new Set<() => void>();
+const passOn = (): void => requesters.forEach((tell) => tell());
+
+/** Whose music somebody's asked for, for whatever has the button. */
+export const requested = (): Request | null => turntable?.shown ?? null;
+export function whenRequested(tell: () => void): () => void {
+  requesters.add(tell);
+  return () => requesters.delete(tell);
+}
+
+/**
+ * Plays somebody's music once, from the first note to the last, and nothing else until it's over. It's heard with the
+ * sound off as well, because they've pressed play. Everything else goes through a knob that's turned down.
+ */
+export function request(who: DriverId, city: CityId): void {
+  send();
+  const mine: Turntable = { shown: { who, city, is: 'tuning' }, ends: Infinity };
+  turntable = mine;
+  passOn();
+  wake();
+  if (!desk) return;
+  const { ctx, cap, under } = desk;
+  hush();
+  bow();
+  strike();
+  // Nobody has room for two bands' notes, so whoever's driving starts again afterwards.
+  seat = null;
+  void pit()
+    .then((it) => it.seat(who, city, ctx.sampleRate))
+    .catch(() => null)
+    .then((it) => {
+      if (turntable !== mine) return;
+      if (!it) mine.shown = { ...mine.shown, is: 'missing' };
+      else {
+        const out = ctx.createGain();
+        out.gain.value = it.loud * THEIRS;
+        out.connect(now().sound.on ? under : cap);
+        const starts = soon(ctx) + 0.1;
+        Object.assign(mine, { shown: { ...mine.shown, is: 'playing', how: it.how, long: it.long }, out, playing: it.play(ctx, out, starts), ends: starts + it.long });
+      }
+      passOn();
+    });
+}
+
+/** Sends them home, and whatever was on before comes back. */
+export function send(): void {
+  if (!turntable) return;
+  const { out } = turntable;
+  turntable = null;
+  passOn();
+  if (!desk) return;
+  if (out) silence([out], desk.ctx.currentTime, 0.2);
+  if (wanted()) conduct(scoreFor(now()));
+  else sleep(desk);
+}
+
+/** The next bit of it. The last note's allowed to ring. */
+function spin({ ctx }: Desk, { playing, ends }: Turntable): void {
+  playing?.tick(Math.max(0, ends - ctx.currentTime));
+  if (ctx.currentTime > ends + 2) send();
+}
+
+/** Nobody's listening, so nothing needs working out. */
+function sleep({ ctx }: Desk): void {
+  setTimeout(() => {
+    if (!wanted()) void ctx.suspend().catch(() => {});
+  }, 250);
+}
+
 /* Watching */
 
 function changed(before: State, after: State): void {
+  // Whoever it was about, they've shut it or gone on to somebody else.
+  if (turntable && after.dossier?.id !== turntable.shown.who) send();
   if (after.sound.on !== before.sound.on) {
     if (after.sound.on) {
       wake();
@@ -493,11 +596,8 @@ function changed(before: State, after: State): void {
       hush();
       bow();
       strike();
-      const { ctx, master } = desk;
-      master.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
-      setTimeout(() => {
-        if (!wanted()) void ctx.suspend().catch(() => {});
-      }, 250);
+      desk.master.gain.setTargetAtTime(0, desk.ctx.currentTime, 0.015);
+      sleep(desk);
     }
   }
   // So that the bands are here by the time anybody books a car.
@@ -543,11 +643,14 @@ export function listen(): void {
     if (document.hidden) {
       // It'd be out of time with itself by the time they came back.
       bow();
+      send();
       void desk.ctx.suspend().catch(() => {});
     } else if (wanted()) void desk.ctx.resume().catch(() => {});
   });
   setInterval(() => {
-    if (!awake()) return;
+    const on = awake();
+    if (!on) return;
+    if (turntable) return spin(on, turntable);
     band?.tick(band.score);
     if (!band || waiting) conduct(scoreFor(now()));
   }, 60);

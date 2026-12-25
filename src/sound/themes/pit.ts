@@ -3,7 +3,7 @@ import type { Sample } from './samples.ts';
 import { forget, has, keep, prepare } from './orchestra.ts';
 import { drum, type Drumming } from './rage.ts';
 import { shade, type Shading, wantsFor } from './shade.ts';
-import { build, type CityId, perform, type Playing, type Theme, wants } from './theme.ts';
+import { build, type CityId, onceThrough, perform, type Playing, type Theme, wants } from './theme.ts';
 import { VOLUMES } from './volumes.ts';
 
 /**
@@ -15,6 +15,10 @@ const FILES = import.meta.glob<{ theme: Theme }>('./drivers/*.ts');
 export interface Band {
   /** How far to turn it up, so that they're all as loud as each other. */
   loud: number;
+  /** Who's in it, for anybody who's listening to it on purpose. */
+  how: string;
+  /** Seconds for all of it, once. */
+  long: number;
   /** From the beginning, which is the bit with the tune in it. */
   play(ctx: BaseAudioContext, to: AudioNode, start?: number): Playing;
   /** Whoever's behind them, playing along with what they're playing. Only if somebody's meant to be. */
@@ -93,6 +97,8 @@ export async function seat(who: string, city: CityId, rate: number, followed = f
   const loud = VOLUMES[`${who}/${city}`] ?? 1;
   return {
     loud,
+    how: here.how,
+    long: onceThrough(music),
     play: (ctx, to, start) => perform(ctx, to, city, music, start),
     ...(followed && { shade: (ctx: BaseAudioContext, to: AudioNode, theirs: Playing) => shade(ctx, to, city, music, theirs) }),
     ...(rage && { rage: (ctx: BaseAudioContext, to: AudioNode, theirs: Playing, light: typeof RED_LIGHT) => drum(ctx, to, rage, music, theirs, light, loud) }),

@@ -319,6 +319,12 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
   };
 }
 
+/** Seconds from the first note to the last one that anybody starts, for the beginning, once round the middle, and the end. */
+export function onceThrough({ step, open, body, close }: Arrangement): number {
+  const lands = Math.max(0, ...readSection(close).events.map(({ at }) => at));
+  return step * ((open.length > 0 ? readSection(open).steps : 0) + readSection(body).steps + lands);
+}
+
 /** The name of everything a band's going to want worked out, in the order it'll want it. */
 export function wants(music: Pick<Arrangement, Place>): string[] {
   const names = new Set<string>();
