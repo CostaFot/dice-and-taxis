@@ -12,7 +12,7 @@ import { GOT_THERE, WON } from './march.ts';
 import { play as startTune } from './music.ts';
 import { NEWS_SOUNDS } from './news.ts';
 import { SCENE_SOUNDS, surprise } from './scenes.ts';
-import { SONG_SOUNDS } from './singing.ts';
+import { SONG_SOUNDS, WHOLE_SONGS } from './singing.ts';
 import type { Band as Theirs } from './themes/pit.ts';
 import type { Drumming } from './themes/rage.ts';
 import type { Shading } from './themes/shade.ts';
@@ -83,7 +83,8 @@ interface Turn {
 /** Somebody singing. It has nothing to do with whoever's got the floor, so that the end of a ride doesn't cut it short. */
 interface Encore extends Turn {
   by: DriverId;
-  shown: Singing;
+  /** What they're singing now, and then whatever's waiting for them to finish it. */
+  songs: Singing[];
 }
 
 /** For anything that keeps time with it: which one it is, and when it starts and ends, going by `performance.now()`. */
@@ -200,9 +201,10 @@ const ofCue = (cue: Exclude<Cue, { buzz: unknown }>): { id: string; sound: Sound
   if ('horn' in cue) return { id: `horn/${cue.horn}`, sound: HORNS[cue.horn] };
   if ('form' in cue) return { id: `form/${cue.form}`, sound: FORM_SOUNDS[cue.form] };
   if ('move' in cue) return { id: `move/${cue.move}`, sound: MOVE_SOUNDS[cue.move] as Sound };
-  if ('sings' in cue) return { id: `song/${cue.sings}`, sound: SONG_SOUNDS[cue.sings] };
+  if ('sings' in cue) return cue.whole ? { id: `whole/${cue.sings}`, sound: WHOLE_SONGS[cue.sings] } : { id: `song/${cue.sings}`, sound: SONG_SOUNDS[cue.sings] };
   if ('hums' in cue) return { id: `voice/${cue.who}`, sound: (k, t) => hums(k, t, cue.who, cue.hums) };
-  return { id: `voice/${cue.who}`, sound: (k, t) => says(k, t, cue.who, cue.says) };
+  // The singers break into it now and then. With the music off, nobody does.
+  return { id: `voice/${cue.who}`, sound: (k, t) => says(k, t, cue.who, cue.says, now().sound.music) };
 };
 
 /** Turns the music down from one time until another. Not so far that it sounds like it's stopped, because there's a horn every time you look at somebody. */
@@ -251,7 +253,7 @@ function comeBack(on: Desk): void {
 const tellEverybody = (): void => audience.forEach((tell) => tell());
 
 /** Whether somebody's singing, for whatever wants to join in without making a noise. */
-export const singing = (): Singing | null => encore?.shown ?? null;
+export const singing = (): Singing | null => encore?.songs[0] ?? null;
 export function whenSinging(tell: () => void): () => void {
   audience.add(tell);
   return () => audience.delete(tell);
@@ -273,15 +275,16 @@ function bow(seconds = 0.12): void {
 function strikeUp({ ctx }: Desk, by: DriverId, song: SongId, outs: GainNode[], t: number, ends: number): void {
   // When it's heard, and not when it's worked out. Some speakers are a long way behind.
   const ms = (at: number) => performance.now() + (at - ctx.currentTime + (ctx.outputLatency || 0)) * 1000;
-  const mine: Encore = { by, outs, ends, shown: { song, starts: ms(t), ends: ms(ends) } };
-  encore = mine;
+  const mine: Singing = { song, starts: ms(t), ends: ms(ends) };
+  encore = { by, outs: [...(encore?.outs ?? []), ...outs], ends, songs: [...(encore?.songs ?? []), mine] };
   // Nobody else comes on until it's over.
-  clear = Math.max(clear, mine.shown.ends);
+  clear = Math.max(clear, mine.ends);
   setTimeout(() => {
-    if (encore !== mine) return;
-    encore = null;
+    if (!encore?.songs.includes(mine)) return;
+    const songs = encore.songs.filter((each) => each !== mine);
+    encore = songs.length > 0 ? { ...encore, songs } : null;
     tellEverybody();
-  }, mine.shown.ends - performance.now());
+  }, mine.ends - performance.now());
   tellEverybody();
 }
 
@@ -300,6 +303,8 @@ function perform(on: Desk, cues: readonly Cue[]): void {
     const { id, sound } = ofCue(cue);
     const loud = LEVELS[id] ?? 0.4;
     if ('sings' in cue) {
+      // If they're still at it from the road, they finish that first.
+      if (encore) t = Math.max(t, encore.ends);
       const outs = [level(room, loud, room.out), level(room, loud, room.hall)] as const;
       const [to, walls] = outs;
       end = t + sound({ ctx, out: to, hall: walls }, t);

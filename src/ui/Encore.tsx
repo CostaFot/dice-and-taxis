@@ -22,7 +22,8 @@ const glows = (choice: boolean | undefined): boolean => choice !== false && !sti
 /**
  * A thin glow round the edge of the screen while somebody's singing. It takes its time from the music, one slow pulse
  * to a bar, so without the music there isn't one. Nothing flashes: it's narrow, it never goes out in between, and it's
- * about one every two seconds, where the guidance on flashing starts at three a second.
+ * about one every two seconds, where the guidance on flashing starts at three a second. The whole song's the same, for
+ * longer, and the button for the sound is on that screen and stops it.
  */
 export function Encore() {
   const { glow } = useStore().sound;
@@ -32,7 +33,7 @@ export function Encore() {
   const on = last.current;
   if (!on || !glows(glow)) return null;
   const [left, right] = COLOURS[on.song];
-  const style = { '--left': left, '--right': right, '--bar': `${BAR}s`, '--late': `${Math.round(on.starts - performance.now())}ms` } as CSSProperties;
+  const style = { '--left': left, '--right': right, '--bar': `${BAR}s`, '--bars': Math.ceil((on.ends - on.starts) / 1000 / BAR), '--late': `${Math.round(on.starts - performance.now())}ms` } as CSSProperties;
   return <Edge key={on.starts} on={now !== null} style={style} />;
 }
 

@@ -59,6 +59,15 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.27.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Lyra and Viola sing you the whole song when a ride’s gone well. It’s twelve seconds long, and it has an ending.', ticket: 'COS-641', issue: 39 },
+      { says: 'Both of them now sing in the middle of sentences. They’ve been asked if they could finish the sentence first.', ticket: 'COS-641', issue: 39 },
+      { says: 'Both of them have a second way of saying goodbye.', ticket: 'COS-641', issue: 39 },
+    ],
+  },
+  {
     version: '0.26.0',
     date: '2026-12-25',
     changes: [
