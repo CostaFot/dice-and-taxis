@@ -1,15 +1,20 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { FORMS } from '../src/content/powers.ts';
 import { spotOn } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { shareAt, timeAt } from '../src/game/pace.ts';
+import { isTurn, movesNow, type Offered } from '../src/game/powers.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { encounterWeight, oddsFor, told } from '../src/game/ride.ts';
 import { untilNext } from '../src/game/time.ts';
 import { reaches } from '../src/game/trouble.ts';
-import type { ActiveCondition, Ride, Run } from '../src/game/types.ts';
+import { CLOCK, LULL } from '../src/game/tuning.ts';
+import type { ActiveCondition, ActiveEncounter, Ride, Run } from '../src/game/types.ts';
+import { turnsAfter } from '../src/sound/cues.ts';
 import { meet, riding, until } from './helpers.ts';
 
 describe('encounters', () => {
@@ -181,6 +186,59 @@ describe('the car', () => {
       advance(run, 0.2);
       expect(ride.stops).toHaveLength(0);
     }
+  });
+
+  /** Something's just been dealt with, and it saved this many minutes. */
+  const after = (saved: number, stops: number[] = []) => {
+    const { run, ride } = throughIt();
+    meet(run, 'geese');
+    ride.stops = stops;
+    const active = run.encounter as ActiveEncounter;
+    Object.assign(active, { stage: 'result', outcome: { text: '', minutes: -saved } });
+    perform(run, { type: 'continue' });
+    return { run, ride };
+  };
+  /** Seconds until something else happens. */
+  const wait = (run: Run): number => {
+    let seconds = 0;
+    for (; run.phase === 'ride'; seconds += 0.1) advance(run, 0.1);
+    return seconds;
+  };
+
+  it('gives you time to see what came of something, and still gets there on the same minute', () => {
+    for (const [saved, stops] of [[99, []], [99, [0.5]], [0, [0.13]]] as const) {
+      const { run, ride } = after(saved, [...stops]);
+      const [clock, minutes] = [run.clock, ride.left];
+      expect(untilNext(run, ride)).toBeCloseTo(LULL.least);
+      expect(wait(run)).toBeCloseTo(LULL.least, 0);
+      if (stops.length === 0) expect(run.clock).toBeCloseTo(clock + minutes, 5);
+      else expect(run.clock).toBeLessThan(clock + minutes);
+    }
+  });
+
+  it('only takes its time when there’s hardly any road', () => {
+    const { run, ride } = after(0);
+    const [seconds, clock] = [ride.left / CLOCK.driving, run.clock];
+    expect(seconds).toBeGreaterThan(LULL.turning);
+    expect(untilNext(run, ride)).toBeCloseTo(seconds);
+    advance(run, 1);
+    expect(run.clock).toBeCloseTo(clock + CLOCK.driving);
+  });
+
+  it('waits for somebody who’s turning into something, until its name’s been and gone', () => {
+    const run = riding('gearshift');
+    const ride = run.ride as Ride;
+    ride.stops = [];
+    ride.left = 0.4;
+    const turns = movesNow(run).find(({ move, why }) => !why && move.form && isTurn(FORMS[move.form]));
+    expect(turns).toBeTruthy();
+    perform(run, { type: 'move', move: (turns as Offered).move.id });
+    expect(ride.lull).toBe(LULL.turning);
+    expect(wait(run)).toBeCloseTo(LULL.turning, 0);
+    // What the styles have it on the screen for, after the wait there is before it.
+    const styles = readFileSync(new URL('../src/styles/power.css', import.meta.url), 'utf8');
+    const shows = Number(/turn-gone 0\.01s calc\(var\(--turn\) \+ ([\d.]+)s\)/.exec(styles)?.[1]);
+    for (const form of Object.values(FORMS)) if (isTurn(form)) expect(turnsAfter(form) + shows).toBeLessThanOrEqual(LULL.turning + 1e-9);
   });
 
   it('knows the time by the road, and the road by the time', () => {

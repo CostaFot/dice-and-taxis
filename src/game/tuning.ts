@@ -10,6 +10,13 @@ import type { CityId, Rarity, Stars } from './types.ts';
 /** Game minutes per real second. */
 export const CLOCK = { booking: 0.2, driving: 1.25 };
 
+/**
+ * Seconds before the next thing can happen once something's over, so that there's time to see what came of it. If
+ * there isn't the road for them the day's clock slows down, so they get there no later than they would have. When the
+ * driver's `turning` into something, it's until the name of it has gone again.
+ */
+export const LULL = { least: 2.5, turning: 3.8 };
+
 /** Seconds per step of the game loop. */
 export const STEP = 0.1;
 

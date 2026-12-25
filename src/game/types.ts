@@ -1475,6 +1475,8 @@ export interface Ride {
   done: number;
   /** Where along the route things happen. */
   stops: number[];
+  /** Seconds before anything else can happen, the end included. See `LULL`. */
+  lull?: number;
   pickup: { route: NodeId[]; total: number; left: number; cancelAt: number | null };
   rolls: number;
   disasters: number;

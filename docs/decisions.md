@@ -525,6 +525,11 @@ that one is further down. You pick one before the day starts.
 - **You can see it being slow.** The taxi takes as long over each street as the clock says it does, on its way to you
   as well, so it crawls through the roadworks and makes the time up afterwards. Things still happen in the streets they
   would have. It's when you get to them that's different, by a second or so, and when you arrive isn't.
+- **There are always 2.5 seconds after something's over** before the next thing, or before you're there (issue 50, 25 December
+  2026). One ride in six used to end in under half a second, because saved minutes come off the road that's left, and
+  nobody saw what the driver had turned into. If they're turning into something it's 3.8 seconds, which is until its
+  name has gone. The day's clock slows down for it, so you arrive on the same minute with the same time saved. It adds
+  about four seconds to a day (`LULL`).
 - **It's usually in your way,** and best of all where there's a choice about it. The city's big, and news
   about a road you were never going down isn't news. So it gets three goes at finding a place, and the
   best one's kept. Over 400 days there was something in the road on 31% of journeys. It was in the way
