@@ -23,6 +23,17 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.33.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Every driver works for a taxi company: Crown & Co., Velocity Unlimited or The Dragonback Guild.', ticket: 'COS-567', issue: 3 },
+      { says: 'When a driver gives you 4 or 5 stars, their company likes you more. Its rival likes you a little less.', ticket: 'COS-567', issue: 3 },
+      { says: 'Once a company likes you enough, its drivers cost ƒ5 less, get there quicker or give you 1 more on the first roll.', ticket: 'COS-567', issue: 3 },
+      { says: 'You meet all three after your third day, or after your next one if you’ve had more. Then they’re on the home screen.', ticket: 'COS-567', issue: 3 },
+      { says: 'When you’re booking, the emblem on a driver’s picture is their company’s. Tap it for the name.', ticket: 'COS-567', issue: 3 },
+    ],
+  },
+  {
     version: '0.31.0',
     date: '2026-12-25',
     changes: [

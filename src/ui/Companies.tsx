@@ -56,7 +56,7 @@ interface CompanyProps {
 
 /** Everything there is to know about one of them. */
 function About({ id, save, run, points }: CompanyProps) {
-  const { name, motto, rival, does } = COMPANIES[id];
+  const { name, mascot, motto, rival, does } = COMPANIES[id];
   const [benefit] = does;
   const { companies = {} } = run?.loadout ?? loadoutFor(save);
   const { 5: five, 4: four } = LOYALTY.gives;
@@ -70,6 +70,7 @@ function About({ id, save, run, points }: CompanyProps) {
           <p>
             <q>{motto}</q>
           </p>
+          <small>{mascot}</small>
         </div>
       </header>
       <p>

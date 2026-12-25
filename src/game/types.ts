@@ -1179,6 +1179,8 @@ export interface Company {
   name: string;
   /** For the dice, and wherever else there isn't much room. */
   short: string;
+  /** Whoever's the face of it. */
+  mascot: string;
   /** What it says about itself, on the side of everything it owns. */
   motto: string;
   /** Who likes the player less whenever this one likes them more. */

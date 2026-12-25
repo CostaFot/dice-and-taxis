@@ -56,7 +56,12 @@
   text-wrap: pretty;
 }
 
-.company-card h4 small {
+.company-card header small {
+  display: block;
+  margin-top: 3px;
+}
+
+.company-card :is(h4, header) small {
   font: 500 14px var(--text);
   color: var(--ink-2);
 }

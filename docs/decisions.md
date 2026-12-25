@@ -983,8 +983,8 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
 | | Rival | What its drivers do for you |
 | --- | --- | --- |
 | Crown & Co. | Velocity | ƒ5 off what they ask for, and never less than ƒ10 |
-| Velocity Unlimited | The Guild | Everything takes a twentieth less time, which is about a minute |
-| The Guild | Crown & Co. | 1 more on the first roll of a ride |
+| Velocity Unlimited | The Dragonback Guild | Everything takes a twentieth less time, which is about a minute |
+| The Dragonback Guild | Crown & Co. | 1 more on the first roll of a ride |
 
 - **It's the stars you got from the driver that count,** and not the ones the driver's got. Five is 8 points, four is 4
   and anything less is nothing. It's once for each journey you finish, late or not, and nothing for one you didn't.
@@ -1013,13 +1013,14 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
   themselves after their next day. `companiesAfter` on a save is how many days that is.
 - **Crown & Co. has a brass plaque and a pigeon.** Reginald's from the brief, and so are the colours. The emblem's a
   plaque, and the crown on it's a cab, with checkers round the bottom and a light on top. Mascots don't drive.
-- **Velocity has a dial and a hare.** The needle's gone past the edge of the dial. The hare's sandy, with goggles and a
-  stopwatch, because it takes delays personally. Its name's still to come.
-- **The Guild has a cartwheel and a dragon.** The wheel's got horns and a tail. The dragon's a pack animal, so it's on all
-  fours, with a saddle and a checked blanket.
+- **Velocity has a dial and a hare, Brisk.** The needle's gone past the edge of the dial. Brisk is sandy, with goggles and a
+  stopwatch, because delays are personal.
+- **The Dragonback Guild has a cartwheel and a dragon, Brindle.** The wheel's got horns and a tail. Brindle's a pack animal,
+  so it's on all fours, with a saddle and a checked blanket.
 - **Their emblems are three different shapes,** a plaque, a slant and a wheel, because on the booking screen there's only
   room for a small one.
-- **The Guild's got the rest of its name to come.** The one in the brief belongs to two other games, and he's choosing.
+- **The Guild's name and Brisk's are Claude's for now.** Costa's brother has been asked, and he hasn't answered yet.
+  They're only written down in `companies.ts`.
 
 How it came out, from 40 simulated players over 40 days each. They get days finished out of a hundred:
 
