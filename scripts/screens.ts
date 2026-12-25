@@ -1124,15 +1124,31 @@ async function unlocks(page: Page): Promise<void> {
   await page.calm(false);
   await show(6, powers - 1, cities.future);
   await check(page, 'what’s new, before any of it’s open');
-  await press(page, '.unlock-city .unlock-back, .unlock-back');
+  await press(page, '.unlock-back');
   await sleep(80);
   await press(page, '.actions .button');
-  await sleep(2500);
+  await sleep(3500);
   if ((await page.ask<string>(cards)) !== '8,0') report('one press doesn’t open all of it', 'what’s new');
   await check(page, 'what’s new, with everything open');
   await press(page, '.actions .button');
   await sleep(200);
   if (await page.ask<boolean>(`document.querySelector('.unlocks') !== null`)) report('there’s no way out of it', 'what’s new');
+
+  // A city and all those faces together would be too much flashing, so the second one that's tapped waits for the first,
+  // whatever else gets tapped in the meantime. They'd go by themselves in the end, but not this soon.
+  for (const [first, second] of [['place', 'crowd'], ['crowd', 'place']]) {
+    await show(1, powers - 1, cities.future);
+    const tapped = await page.ask<string>(`(async () => {
+      for (const which of ['${first}', '${second}', 'person']) {
+        document.querySelector('.unlock-' + which + ' .unlock-back').click();
+        await new Promise((done) => setTimeout(done, 40));
+      }
+      return ${cards};
+    })()`);
+    if (tapped !== '3,1') report('they both go off together', `what’s new, ${first} and then ${second}`);
+    await sleep(1500);
+    if ((await page.ask<string>(cards)) !== '3,0') report('it’s forgotten that somebody tapped it', `what’s new, ${first} and then ${second}`);
+  }
 }
 
 /** Somebody who's seen it all, so that most days are ordinary. */

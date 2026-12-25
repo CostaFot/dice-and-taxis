@@ -9,49 +9,54 @@ const BRASS = '#B18A50';
 const GUN = '#383B40';
 const PARCHMENT = '#D0C6A9';
 
-/** Half of him's shoulder. The other half's the other shoulder. */
+/** What's behind the glass. It's a lamp, and it's red because that's the bulb that was left. */
+const GLASS = '#D9271F';
+const LIT = '#FF7A5C';
+
+/** One of his windows, as wide as `open` says. The point's on the outside and up, so he looks at everything as if it's about to be written down. */
+const Pane = ({ mood }: Pick<Parameters<Drawing>[0], 'mood'>) => {
+  const shape = mood === 'good'
+    ? 'M57.500 69.500Q50 58.500 37 58.500q1.500 7 5 9.500 6-4.500 15.500 1.500z'
+    : mood === 'bad'
+      ? 'M57.500 70.500Q50 60 36.500 55.500 38 66 47 70.500q5 2 10.500 0z'
+      : 'M57.500 70Q50 60.500 37.500 57.500 38.500 67 46.500 71q5.500 2 11-1z';
+  return (
+    <>
+      <path d={shape} fill={GLASS} stroke={INK} strokeWidth={3} />
+      <path d={shape} fill="none" stroke={LIT} strokeWidth={1.2} transform="translate(48 65) scale(.72) translate(-48 -65)" />
+    </>
+  );
+};
+
+/** Half of him's shoulder. The other half's the other shoulder. Nobody's seen what's in between, and it's too late to ask. */
 const Mariner: Drawing = ({ mood }) => (
   <Ink>
     <path d="M30 124V92h60v32z" fill={OLIVE} />
-    <g>
-      <path d="M-2 126c-3-34 6-56 26-58 16 0 22 14 20 58zM122 126c3-34-6-56-26-58-16 0-22 14-20 58z" fill={BRASS} />
-      <path d="M3 126c-2-30 6-49 21-50 12 0 17 13 15 50zM117 126c2-30-6-49-21-50-12 0-17 13-15 50z" fill={OLIVE} strokeWidth={2.6} />
-      <path d="M13 122v-20q6-13 12 0v20M107 122v-20q-6-13-12 0v20" fill={GUN} strokeWidth={2.6} />
+    <g transform={mood === 'bad' ? 'translate(0 -6)' : mood === 'good' ? 'translate(0 2)' : undefined}>
+      <path d="M-2 132c-3-40 6-62 26-64 16 0 22 14 20 64zM122 132c3-40-6-62-26-64-16 0-22 14-20 64z" fill={BRASS} />
+      <path d="M3 132c-2-36 6-55 21-56 12 0 17 13 15 56zM117 132c2-36-6-55-21-56-12 0-17 13-15 56z" fill={OLIVE} strokeWidth={2.6} />
+      <path d="M13 128v-26q6-13 12 0v26M107 128v-26q-6-13-12 0v26" fill={GUN} strokeWidth={2.6} />
     </g>
     {/* A practical collar. It's been in the wars, and it's got the paperwork. */}
     <path d="M36 92q24 12 48 0l4 16q-28 13-56 0z" fill={GUN} />
     <path d="M52 108h26l-2 16H54z" fill={PARCHMENT} strokeWidth={2.6} />
     <path d="M57 114h16M58 119h11" stroke={INK} strokeWidth={2} />
     <circle cx={65} cy={108} r={2.6} fill={BRASS} strokeWidth={1.8} />
-    <path d="M37 50h46v26c0 14-9 23-23 23s-23-9-23-23z" fill="#D7A27E" />
-    <Cheeks y={74} gap={15} color="#C9614A" />
-    {/* His chin got its own medal. */}
-    <path d="M57 93q3-3 6 0" strokeWidth={2.6} />
-    <path d="M42 87l4 3M78 87l-4 3" stroke="#9A6A4E" strokeWidth={2.4} />
-    {mood === 'good' ? (
-      <path d="M45 65q5-6 10 0M65 65q5-6 10 0" strokeWidth={3.6} />
-    ) : (
-      <g className="blink" fill={INK} stroke="none">
-        <circle cx={50} cy={64} r={3.2} />
-        <circle cx={70} cy={64} r={3.2} />
-      </g>
-    )}
-    <path d={mood === 'bad' ? 'M43 55l13 5M77 55l-13 5' : 'M43 58l13 1M77 58l-13 1'} strokeWidth={4.4} />
-    <path d="M60 64l-3 9h6" strokeWidth={2.8} />
-    {/* He isn't shouting. That's how far his mouth opens. */}
-    {mood === 'bad' ? (
-      <Mouth mood="bad" y={82} w={17} />
-    ) : (
-      <>
-        <path d={mood === 'good' ? 'M47 78h26q0 13-13 13T47 78z' : 'M49 79h22v8q-11 4-22 0z'} fill="var(--maroon)" strokeWidth={3} />
-        <path d="M51 79h18v3H51z" fill="#FFF" stroke="none" />
-      </>
-    )}
+    {/* The front's a pair of church doors. They're shut. */}
+    <path d="M35 48h50v30l-6 14-19 9-19-9-6-14z" fill={GUN} />
+    <path d="M60 50v24" strokeWidth={2.6} />
+    <path d="M38 76l4.500 13M82 76l-4.500 13" stroke="#5B6068" strokeWidth={2.6} />
+    <Pane mood={mood} />
+    <g transform="translate(120 0) scale(-1 1)"><Pane mood={mood} /></g>
+    {mood === 'good' && <path d="M43 72.500q5-2.500 9.500 0M77 72.500q-5-2.500-9.500 0" stroke={LIT} strokeWidth={1.6} />}
+    {/* His voice comes out of an organ. That's why it's all in capitals. */}
+    <path d="M44.500 77v9l4 3v-12zM50 76v14.500l4.200 2V76zM55.800 75v18.200l4.200 2 4.200-2V75zM65.800 76v16.500l4.200-2V76zM71.500 77v12l4-3v-9z" fill={BRASS} strokeWidth={2} />
+    <path d="M46.500 81v2.500M52.100 81v3M60 80.500v4M67.900 81v3M73.500 81v2.500" strokeWidth={1.8} />
     {/* The helmet's half church and half bucket. */}
     <path d="M32 54C30 30 42 18 60 12c18 6 30 18 28 42l-6 4c-2-10-10-13-22-13s-20 3-22 13z" fill={OLIVE} />
-    <path d="M33 52l-1 26 7 9 5-6-4-22zM87 52l1 26-7 9-5-6 4-22z" fill={OLIVE} />
+    <path d="M33 52l-1 28 7 10 5-7-4-24zM87 52l1 28-7 10-5-7 4-24z" fill={OLIVE} />
     <path d="M46 21q-5 11-4 26M74 21q5 11 4 26" stroke={GUN} strokeWidth={2.6} />
-    <path d="M28 55q6-13 32-13t32 13l-5 5q-6-9-27-9t-27 9z" fill={BRASS} />
+    <path d={mood === 'bad' ? 'M28 55q6-13 32-10 26-3 32 10l-5 5q-6-7-27-2-21-5-27 2z' : 'M28 55q6-13 32-13t32 13l-5 5q-6-9-27-9t-27 9z'} fill={BRASS} />
     {/* It's a window. There's a lamp behind it, for looking under the car. */}
     <path d="M50 44V31Q52 21 60 17q8 4 10 14v13q-10-2-20 0z" fill={BRASS} strokeWidth={2.8} />
     <path d="M54.500 40v-8q1.500-7 5.500-10 4 3 5.500 10v8q-5.500-1-11 0z" fill="#FFE59A" strokeWidth={2.2} />

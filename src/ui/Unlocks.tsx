@@ -32,6 +32,8 @@ const HURRY = 0.13;
 const STEADY = 0.45;
 /** Seconds before there's another ring. Each of them's a flash, and more than three of those in a second can start a seizure. */
 const RINGS = 0.5;
+/** Seconds that a city has to itself before anything else as big can go off, for the same reason. */
+const SPLASH = 0.8;
 
 const carOf = (id: DriverId): Car => driver(id).car as Car;
 /** What it goes off in. Anything that isn't about one driver is the yellow of a cab. */
@@ -89,6 +91,7 @@ const Place = ({ id }: { id: CityId }) => (
 
 type Size = 'person' | 'crowd' | 'place';
 const sizeOf = (unlock: Unlock): Size => ('city' in unlock ? 'place' : 'drivers' in unlock ? 'crowd' : 'person');
+const isBig = (unlock: Unlock): boolean => sizeOf(unlock) !== 'person';
 const keyOf = (unlock: Unlock): string => ('city' in unlock ? unlock.city : 'drivers' in unlock ? 'crowd' : 'met' in unlock ? `met-${unlock.met}` : `known-${unlock.known}`);
 
 function Front({ unlock, open }: { unlock: Unlock; open: boolean }) {
@@ -106,20 +109,25 @@ export function Unlocks({ unlocks, light }: { unlocks: readonly Unlock[]; light:
   const [opened, setOpened] = useState<readonly number[]>(() => (still() ? unlocks.map((_, i) => i) : []));
   const reading = useStore().dossier !== null;
   const cards = useRef<(HTMLLIElement | null)[]>([]);
-  /** How long the next one waits before it goes by itself, and how long there are still faces turning up on the last one. */
+  /** How long the next one waits before it goes by itself, and when the last big one's finished. */
   const patience = useRef(PATIENCE);
-  const arriving = useRef(0);
+  const finished = useRef(0);
   /** When the button counts again, and when there can be another ring. */
   const steady = useRef(0);
   const ring = useRef(0);
   const [hurrying, setHurrying] = useState(false);
+  /** A big one that's been tapped before another one was finished. It goes as soon as that has. */
+  const [asked, setAsked] = useState<number | null>(null);
   const next = unlocks.findIndex((_, i) => !opened.includes(i));
+  const left = () => Math.max(0, finished.current - performance.now());
 
   const turn = (i: number, patient: number) => {
     const [unlock, card] = [unlocks[i], cards.current[i]];
     if (!unlock || opened.includes(i)) return;
+    if (isBig(unlock)) finished.current = performance.now() + ('drivers' in unlock ? TURNS + unlock.drivers.length * ARRIVE : SPLASH) * 1000;
+    // Somebody can still turn over a small one while they're waiting for it.
+    setAsked((waiting) => (waiting === i ? null : waiting));
     patience.current = patient;
-    arriving.current = 'drivers' in unlock ? unlock.drivers.length * ARRIVE : 0;
     // The button's about to do something else, and there might be a finger on its way to it.
     if (opened.length + 1 === unlocks.length) steady.current = performance.now() + STEADY * 1000;
     setOpened([...opened, i]);
@@ -127,9 +135,12 @@ export function Unlocks({ unlocks, light }: { unlocks: readonly Unlock[]; light:
     if (!card) return;
     // Only when there are more of them than anybody's phone has room for.
     card.scrollIntoView({ block: 'nearest' });
-    const quiet = performance.now() < ring.current;
-    if (!quiet) ring.current = performance.now() + RINGS * 1000;
-    setOff('city' in unlock ? 'city' : quiet ? 'another' : 'unlock', card, 0, colourOf(unlock));
+    const kind = 'city' in unlock ? 'city' : 'unlock';
+    if (performance.now() >= ring.current) {
+      ring.current = performance.now() + RINGS * 1000;
+      setOff(`${kind}Ring`, card, 0, colourOf(unlock));
+    }
+    setOff(kind, card, 0, colourOf(unlock));
   };
 
   useEffect(() => {
@@ -140,9 +151,10 @@ export function Unlocks({ unlocks, light }: { unlocks: readonly Unlock[]; light:
   // They wait for anybody who's reading about one of them.
   useEffect(() => {
     if (next < 0 || reading) return;
-    const timer = setTimeout(() => turn(next, NEXT), ((hurrying ? HURRY : patience.current) + arriving.current) * 1000);
+    const patient = (hurrying ? HURRY : patience.current) * 1000;
+    const timer = asked === null ? setTimeout(() => turn(next, NEXT), left() + patient) : setTimeout(() => turn(asked, PATIENCE), left());
     return () => clearTimeout(timer);
-  }, [opened, reading, hurrying]);
+  }, [opened, reading, hurrying, asked]);
 
   const onwards = () => {
     if (performance.now() < steady.current) return;
@@ -172,7 +184,7 @@ export function Unlocks({ unlocks, light }: { unlocks: readonly Unlock[]; light:
           return (
             <li
               key={keyOf(unlock)}
-              className={`unlock unlock-${size} ${open ? 'unlock-open' : i === next ? 'unlock-next' : ''}`}
+              className={`unlock unlock-${size} ${open ? 'unlock-open' : i === asked ? 'unlock-asked' : i === next ? 'unlock-next' : ''}`}
               style={first}
               ref={(node) => {
                 cards.current[i] = node;
@@ -182,7 +194,7 @@ export function Unlocks({ unlocks, light }: { unlocks: readonly Unlock[]; light:
                 <Front unlock={unlock} open={open} />
               </div>
               {!open && (
-                <button type="button" className="unlock-back" aria-label="Something new. Turn it over." onClick={() => turn(i, PATIENCE)}>
+                <button type="button" className="unlock-back" aria-label="Something new. Turn it over." onClick={() => (isBig(unlock) && left() > 0 ? setAsked(i) : turn(i, PATIENCE))}>
                   ?
                 </button>
               )}

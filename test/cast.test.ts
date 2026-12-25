@@ -215,7 +215,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'A little turbulence. Nothing to concern the flock.',
     'A good commander never loses her flock. Mind the step.',
   ],
-  una: ['I wonder how many journeys begin with someone waiting.', 'We made it. That is something.', 'I hope someone is waiting for you.'],
+  una: ['I wonder how many journeys begin with someone waiting. So far, all of them.', 'We made it. That is something. I am not sure what.', 'I hope someone is waiting for you.'],
 };
 
 /** The same for the ones who only work in one city, from his note about those. These can turn up anywhere. */
