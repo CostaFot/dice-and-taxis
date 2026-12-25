@@ -351,7 +351,7 @@ right underneath, a sentence in the results and “a roll that goes badly” on 
 - **They're all as wide as “Brilliant”,** so the names after them start in the same place, whoever's face is there.
 
 If people still ask what “Rough” is, plainer names are the next thing to try: Disaster, Bad, Good and Brilliant.
-Claude picked “No roll”, “8+” and what the watch looks like.
+Costa's brother said yes to “No roll” and to keeping the faces. Claude picked “8+” and what the watch looks like.
 
 ## Choosing a driver, with the clock running
 
@@ -472,13 +472,15 @@ another, with Vampire Survivors as the example again.
 - **It's the last page of the day, and only there when something's new.** The points come first, then a perk if
   there's one to pick, because that belongs with the level that's just gone up. After a perk you never go back
   to the points.
-- **It goes from small to big:** everybody you rode with for the first time, every dossier you finished, the 12 drivers
-  on one card, and then a city, with the biggest burst. Each pop's a note higher than the one before it.
+- **It goes from small to big:** everybody you rode with for the first time, every dossier you finished, the taxi
+  companies on the one day they're there, the 12 drivers on one card, and then a city, with the biggest burst. Each
+  pop's a note higher than the one before it.
 - **They're cards that lie face down.** Tap one and it turns over. After a second and a half they start doing it
   by themselves, two a second. The button opens the rest, and then it's “Another day”, so nobody in a hurry has
   to sit through it.
 - **Nothing moves when they turn over,** because every card's the size it'll be from the start. Six people, the 12
-  and a city fit on a phone 360 by 640 without scrolling. More than that scrolls to whichever's turning.
+  and a city fit on a phone 360 by 640 without scrolling. More than that scrolls to whichever's turning, and so does the
+  day with the companies if the 12 and more than three people are on it as well.
 - **The 12 stay question marks at home** until you've ridden with them. Here you only see their faces.
 - **It keeps to two flashes a second,** and three's the most there can be. That's filmed at night, when they're
   brightest, and counted a frame at a time: when they open by themselves, all together, and with somebody
@@ -506,6 +508,9 @@ that one is further down. You pick one before the day starts.
   the screen has counted it. There's always another way, and it's never more than seven minutes.
 - **Slow is half as long again.** Any slower and going round is always quicker, so nobody would ever go
   through, and there'd be nothing to decide.
+- **You can see it being slow.** The taxi takes as long over each street as the clock says it does, on its way to you
+  as well, so it crawls through the roadworks and makes the time up afterwards. Things still happen in the streets they
+  would have. It's when you get to them that's different, by a second or so, and when you arrive isn't.
 - **It's usually in your way,** and best of all where there's a choice about it. The city's big, and news
   about a road you were never going down isn't news. So it gets three goes at finding a place, and the
   best one's kept. Over 400 days there was something in the road on 31% of journeys. It was in the way
@@ -599,6 +604,9 @@ that can be going on in the city is there to look at, and not only the weather.
   city's cut into squares, and each one's kept by itself: kept as one big piece, it was thrown away and drawn again on
   every frame as soon as it was too much bigger than the screen, which was usually just before the end of a ride. Fog is
   one bank of cloud drawn once, and then pictures of it.
+- **Cities get worked out on the home screen, before anybody asks for one.** Finding room for every house takes a phone
+  a third of a second for each city, and “Which city?” needs all of them. So it's done a few rows at a time while
+  nothing else is going on, and whatever's missing when somebody taps gets done then.
 
 ## How it sounds
 
@@ -995,7 +1003,8 @@ way. Four more do.
   worth it as well, if you've got the time.
 - **Each rank has a name, and takes the place of the last.** The name is what goes on the dice, so you
   can see when it was you and not the driver.
-- **Nothing pays you for sticking with the same drivers.** Nobody should lose out by trying somebody new.
+- **Nothing pays you for sticking with the same driver.** Nobody should lose out by trying somebody new. The taxi
+  companies come closest, and each of those is a third of the drivers there are (see below).
   **Keep the meter running** lets you, and charges for it: ƒ10 when a ride's over, and whoever brought you
   is on the next list. The fare's still extra. It was Mike's idea.
   - They take one of the usual places, stay as long as they ever would, and come back even if they
@@ -1017,6 +1026,73 @@ at: picking a perk and what it does are the same as before.
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
 Anybody who'd have a word to say to them has one. Don Meteretti's got one in all five, because he knows them.
+
+## Three taxi companies
+
+From Costa's brother, in [issue 3](https://github.com/CostaFot/dice-and-taxis/issues/3). Every driver works for one of
+three companies, and they're the same three in every city. What they're like, who's whose rival and the quarter are his.
+The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`.
+
+| | Rival | What its drivers do for you |
+| --- | --- | --- |
+| Crown & Co. | Velocity | ƒ5 off what they ask for, and never less than ƒ10 |
+| Velocity Unlimited | The Dragonback Guild | Everything takes a twentieth less time, which is about a minute |
+| The Dragonback Guild | Crown & Co. | 1 more on the first roll of a ride |
+
+- **It's the stars you got from the driver that count,** and not the ones the driver's got. Five is 8 points, four is 4
+  and anything less is nothing. It's once for each journey you finish, late or not, and nothing for one you didn't.
+- **The rival takes back a quarter of what was really given,** rounded down. So it's 2 or 1, and nobody ever has to
+  wonder where half a point went. If there was only room for two points, it's nothing. The third company never minds.
+- **Points go from nothing to a hundred,** with a name for every twenty: Stranger, Recognised, Preferred, Trusted and
+  Favoured. Only the first step changes what they do for you. After that it's what they call you.
+- **You see it in four places.** The results have a line under the driver's rating, with a sentence more when a company
+  has you down as something new. The home screen has a small card for each, and tapping one says the rest. A dossier says
+  who they drive for, and so does a small emblem on their picture when you're booking. Tap that for the company's name, and
+  for what it's doing for you if it is. A ride that changed nothing gets no line, and once all three are at a hundred there isn't one again.
+- **The home screen counts today's points,** but what a company does for you is what it was this morning, so a card can say
+  “From tomorrow”.
+- **It only works with that company's own drivers.** So there's never more than one of them on a ride, however many
+  companies like you, and who's driving still matters more than who they drive for.
+- **It's settled before the day starts.** Points from today count from tomorrow, so no price changes halfway through.
+- **None of it shows or does anything for the first three days.** The points count from the first one. Somebody new has
+  enough to learn. After the third day the companies have a card on “New today”, with all three mascots and whatever you
+  get from them already.
+- **It's in the prices, the times and the dice that were already there.** A company's name goes on the dice the way a
+  perk's does. There's nothing to spend and nothing to manage.
+- **Everybody's in the company that suits who they are,** and nobody was changed to fit. Each has as many drivers with
+  one star, two and three as the others, or one fewer. The reasons for the first 64 are
+  [on the issue](https://github.com/CostaFot/dice-and-taxis/issues/3#issuecomment-8050079080).
+- **Somebody who was already playing starts from nothing,** because nobody had been counting. The companies introduce
+  themselves after their next day. `companiesAfter` on a save is how many days that is.
+- **Crown & Co. has a brass plaque and a pigeon.** Reginald's from the brief, and so are the colours. The emblem's a
+  plaque, and the crown on it's a cab, with checkers round the bottom and a light on top. Mascots don't drive.
+- **Velocity has a dial and a hare, Brisk.** The needle's gone past the edge of the dial. Brisk is sandy, with goggles and a
+  stopwatch, because delays are personal.
+- **The Dragonback Guild has a cartwheel and a dragon, Brindle.** The wheel's got horns and a tail. Brindle's a pack animal,
+  so it's on all fours, with a saddle and a checked blanket.
+- **Their emblems are three different shapes,** a plaque, a slant and a wheel, because on the booking screen there's only
+  room for a small one.
+- **The Guild's name and Brisk's are Claude's,** because the ones in the brief belong to other games. Costa's brother
+  said yes to both. They're only written down in `companies.ts`.
+
+How it came out, from simulated players over 40 days each. They get days finished out of a hundred:
+
+| Days | 1–4 | 5–12 | 13–24 | 25–40 |
+| --- | --- | --- | --- | --- |
+| No companies | 43 | 63 | 82 | 92 |
+| With them | 43 | 70 | 85 | 95 |
+| Always the same company, whichever it is | 38–46 | 58–67 | 73–81 | 88–90 |
+
+The first two rows are 160 players each, on version 0.31.0. The last is 40 for each company, on 0.29.0, so it's rougher: a
+few days either way don't mean anything.
+
+- **They help most on days 5 to 12,** by about 7 finished days in a hundred. After that it's about 3. There's nothing
+  in the first days, because that's when nobody's introduced.
+- **All three together are worth about 8 finished days in a hundred to somebody new,** over 400 days. One by itself is
+  too small to measure that way.
+- **Picking the right driver beats sticking to one company** once they've all been introduced, by 3 to 12 days in a hundred.
+- **All three like you in the end.** After 12 days you've got 70 to 90 points with each, and after 20 it's a hundred. A
+  company thinks less of you about once in 20 days. Costa's brother has been told, and asked if he minds.
 
 ## The inspector
 

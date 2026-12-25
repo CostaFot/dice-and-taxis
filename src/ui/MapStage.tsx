@@ -6,9 +6,11 @@ import { driver } from '../content/drivers.ts';
 import { setOff, still } from '../fx/Burst.tsx';
 import type { BurstId } from '../fx/bursts.ts';
 import { answersAt } from '../fx/nearby.ts';
-import { routeToYou } from '../game/booking.ts';
+import { legsBy, routeToYou } from '../game/booking.ts';
 import { whereHeIs } from '../game/chase.ts';
 import { alongRoute, cityOf, nodeAt, type Point } from '../game/city.ts';
+import { shareAt } from '../game/pace.ts';
+import { atWork } from '../game/powers.ts';
 import { troubleOf } from '../game/trouble.ts';
 import type { FormId, LandmarkId, Offer, Run, Way } from '../game/types.ts';
 import { play } from '../sound/desk.ts';
@@ -184,7 +186,7 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
   const measured = shape !== UNMEASURED;
   const view = useCamera(target, riding, measured);
   const k = view.width / shape.width;
-  const pickup = phase === 'pickup' && ride ? alongRoute(ride.pickup.route, 1 - ride.pickup.left / ride.pickup.total) : null;
+  const pickup = phase === 'pickup' && ride ? alongRoute(ride.pickup.route, shareAt(legsBy(run, atWork(run, ride), ride.pickup.route), 1 - ride.pickup.left / ride.pickup.total)) : null;
 
   /** What's drawn over the road before you've set off, which is as good as it gets for reading how long it is. */
   const lengths = () => {

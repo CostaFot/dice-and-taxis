@@ -32,6 +32,19 @@ describe('what a day’s brought', () => {
     expect(unlocks.at(-1)).toMatchObject({ city: 'future' });
   });
 
+  it('has the taxi companies on it once, at the end of the third day, with where they stand by then', () => {
+    let save: Save = { ...newSave(), loyalty: { crown: 30, velocity: 0, guild: 0 } };
+    const days = [1, 2, 3, 4, 5].map((day) => {
+      const before = save;
+      save = { ...save, days: day, loyalty: { ...save.loyalty, crown: 30 + day } };
+      return unlockedBy(before, save);
+    });
+    expect(days).toEqual([[], [], [{ companies: { crown: 33, velocity: 0, guild: 0 } }], [], []]);
+    // After anybody new, and before anything that opens.
+    const [before, after] = [{ ...at(3), days: 2 }, { ...at(5), days: 3, met: ['doris'] as DriverId[] }];
+    expect(unlockedBy(before, after).map(kindOf)).toEqual(['met', 'companies', 'drivers', 'city']);
+  });
+
   it('is only people, for somebody who’s had everything open all along', () => {
     const before: Save = { ...newSave(), allOpen: true };
     expect(unlockedBy(before, { ...before, met: ['doris'], points: at(9).points })).toEqual([{ met: 'doris' }]);
@@ -53,6 +66,7 @@ describe('what a day’s brought', () => {
       }
       expect(new Set(had).size).toBe(had.length);
       expect(had.filter((id) => id.includes('met'))).toHaveLength(save.met.length);
+      expect(had.filter((id) => id.includes('companies'))).toHaveLength(1);
       expect(had).toEqual(expect.arrayContaining(OPENINGS.map((opening) => ('city' in opening ? opening.city : 'drivers'))));
       // Any more than this and there's nowhere to put them.
       expect(most).toBeLessThanOrEqual(12);
@@ -68,7 +82,7 @@ describe('what it sounds like', () => {
   const pop = (unlock: Unlock, n: number) => unlockCues(unlock, n).find((cue) => 'play' in cue && cue.play === 'unlock');
 
   it('is a note higher every time, whatever turns over', () => {
-    const everything: Unlock[] = [{ met: 'doris' }, { known: 'kev' }, ...OPENINGS];
+    const everything: Unlock[] = [{ met: 'doris' }, { known: 'kev' }, { companies: newSave().loyalty }, ...OPENINGS];
     everything.forEach((unlock, n) => expect(pop(unlock, n)).toMatchObject({ n }));
   });
 

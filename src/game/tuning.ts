@@ -206,6 +206,21 @@ export const REVIEW = {
   happy: 4,
 };
 
+/**
+ * What the taxi companies make of a passenger, going by the stars their drivers give. See `companies.ts`.
+ */
+export const LOYALTY = {
+  /** For one journey that got finished. Fewer stars than these get nothing. */
+  gives: { 5: 8, 4: 4 } as Partial<Record<number, number>>,
+  /** How much of what one of them really gave its rival takes away, rounded down. */
+  rival: 0.25,
+  most: 100,
+  /** Points from one standing to the next. From the first one up, a company's drivers do something for you. */
+  step: 20,
+  /** Days before any of it does anything. The points count from the first one. */
+  quiet: 3,
+} as const;
+
 export const SCORE = {
   onTime: 100,
   star: 25,

@@ -11,6 +11,7 @@ import { chatBy } from './chat.ts';
 import { type City, cityOf, cityWith, findRoute, nodeAt, routeLength, spotOn, stretches } from './city.ts';
 import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
+import type { Leg } from './pace.ts';
 import { forBeingEarly } from './perks.ts';
 import { isRemark } from './remark.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
@@ -158,8 +159,14 @@ export const minutesFor = (
   active: readonly ActiveCondition[],
   pace: (district: DistrictId) => number = () => 1,
   most = Infinity,
-): number =>
-  stretches(route).reduce((sum, stretch) => sum + (stretch.road.length / 100) * PACE * Math.min(most, delayOn(active, stretch)) * pace(stretch.district), 0);
+): number => legsOf(route, active, pace, most).reduce((sum, { minutes }) => sum + minutes, 0);
+
+/** The same, a stretch at a time. */
+export const legsOf = (route: readonly NodeId[], active: readonly ActiveCondition[], pace: (district: DistrictId) => number, most: number): Leg[] =>
+  stretches(route).map((stretch) => {
+    const { length } = stretch.road;
+    return { length, minutes: (length / 100) * PACE * Math.min(most, delayOn(active, stretch)) * pace(stretch.district) };
+  });
 
 function wayAlong(route: NodeId[], active: readonly ActiveCondition[]): Way {
   const meets = new Set<ConditionId>();

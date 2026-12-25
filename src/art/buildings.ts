@@ -536,14 +536,17 @@ const WILD: Record<CityId, Build> = { normal: tree, future: pod, fantasy: tree, 
 /** Rooms for the landmarks, as a share of the size they're drawn at. */
 export const LANDMARK_ROOM = { half: 46, above: 82, below: 9 };
 
-export const inside = (p: Point, shape: readonly Point[]): boolean => {
-  let within = false;
+/** Where a line straight across at this height goes in and out of a shape, from left to right. */
+function shoresAt(y: number, shape: readonly Point[]): number[] {
+  const at: number[] = [];
   shape.forEach((a, i) => {
     const b = shape[(i + 1) % shape.length] as Point;
-    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) within = !within;
+    if (a.y > y !== b.y > y) at.push(((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x);
   });
-  return within;
-};
+  return at.sort((one, other) => one - other);
+}
+
+export const inside = ({ x, y }: Point, shape: readonly Point[]): boolean => shoresAt(y, shape).filter((shore) => x < shore).length % 2 === 1;
 
 /** Which squares of the map have something in them already. */
 function taken(city: City): Uint8Array {
@@ -576,18 +579,32 @@ function taken(city: City): Uint8Array {
       for (let col = Math.floor((x - half - FROM) / CELL); col <= (x + half - FROM) / CELL; col++) grid[row * ACROSS + col] = 1;
     }
   }
+  const cell = (at: number) => Math.max(0, Math.min(ACROSS, Math.floor((at - FROM) / CELL)));
+  for (const { x, y, rx, ry } of city.plan.parks) {
+    for (let row = cell(y - ry - 6); row < cell(y + ry + 6 + CELL); row++) {
+      const down = ((FROM + (row + 0.5) * CELL - y) / (ry + 6)) ** 2;
+      for (let col = cell(x - rx - 6); col < cell(x + rx + 6 + CELL); col++) if (((FROM + (col + 0.5) * CELL - x) / (rx + 6)) ** 2 + down < 1) grid[row * ACROSS + col] = 1;
+    }
+  }
+  // The sea's done a row at a time: it starts at one shore and stops at the next.
   for (let row = 0; row < ACROSS; row++) {
-    for (let col = 0; col < ACROSS; col++) {
-      if (grid[row * ACROSS + col]) continue;
-      const p = { x: FROM + (col + 0.5) * CELL, y: FROM + (row + 0.5) * CELL };
-      const wet = city.sea.length > 0 && inside(p, city.sea);
-      if (wet || city.plan.parks.some((park) => ((p.x - park.x) / (park.rx + 6)) ** 2 + ((p.y - park.y) / (park.ry + 6)) ** 2 < 1)) grid[row * ACROSS + col] = 1;
+    const shores = shoresAt(FROM + (row + 0.5) * CELL, city.sea);
+    for (let i = 0; i < shores.length; i += 2) {
+      for (let col = cell((shores[i] as number) - CELL); col < ACROSS; col++) {
+        const x = FROM + (col + 0.5) * CELL;
+        if (x >= (shores[i + 1] as number)) break;
+        if (x >= (shores[i] as number)) grid[row * ACROSS + col] = 1;
+      }
     }
   }
   return grid;
 }
 
-function build(city: City): Tile[] {
+/** How many rows of the city get done at a time. */
+const ROWS = 16;
+
+/** It takes a while, so it stops for breath every few rows, in case there's something else to do. */
+function* build(city: City): Generator<void, Tile[]> {
   const grid = taken(city);
   const rng: Rng = { rng: 41 };
   const r = () => random(rng);
@@ -618,33 +635,41 @@ function build(city: City): Tile[] {
     how({ x, y, w, h, r, one, put: (pot, d) => tile.set(pot, (tile.get(pot) ?? '') + d) });
   };
 
+  /** What's built here. The first half asks for the same places as the second. */
+  const styles: Style[] = [];
+  const styleAt = (col: number, row: number): Style => (styles[row * ACROSS + col] ??= STYLES[city.districtAt({ x: FROM + col * CELL, y: FROM + row * CELL })] ?? TOWN);
+
+  yield;
   // The biggest things first, wherever there's room for one, or they'd never get in.
   for (let row = 0; row < ACROSS; row++) {
+    if (row % ROWS === 0) yield;
     for (let col = 0; col < ACROSS; col++) {
       if (grid[row * ACROSS + col]) continue;
-      const [x, y] = [FROM + col * CELL, FROM + row * CELL];
-      const { sizes, gap, big = 0 } = STYLES[city.districtAt({ x, y })] ?? TOWN;
-      const [size] = sizes;
+      const { sizes, gap, big = 0 } = styleAt(col, row);
+      const size = sizes[0];
       if (big === 0 || !size) continue;
-      const [w, h] = [between(size[0]), between(size[1])];
-      const [wide, tall] = [Math.ceil((w + gap) / CELL), Math.ceil((h + gap) / CELL)];
+      const w = between(size[0]);
+      const h = between(size[1]);
+      const wide = Math.ceil((w + gap) / CELL);
+      const tall = Math.ceil((h + gap) / CELL);
       if (!free(col, row, wide, tall)) continue;
       if (r() > big) {
         // Leave this bit for something smaller.
         col += Math.floor(wide / 2);
         continue;
       }
-      raise(x + gap / 2, y + gap / 2, w, h, size[2]);
+      raise(FROM + col * CELL + gap / 2, FROM + row * CELL + gap / 2, w, h, size[2]);
       fill(col, row, wide, tall);
     }
   }
   for (let row = 0; row < ACROSS; row++) {
+    if (row % ROWS === 0) yield;
     for (let col = 0; col < ACROSS; col++) {
       if (grid[row * ACROSS + col]) continue;
-      const [x, y] = [FROM + col * CELL, FROM + row * CELL];
-      const { sizes, gap, empty, trees } = STYLES[city.districtAt({ x, y })] ?? TOWN;
-      const skip = r() < empty;
-      if (skip) {
+      const x = FROM + col * CELL;
+      const y = FROM + row * CELL;
+      const { sizes, gap, empty, trees } = styleAt(col, row);
+      if (r() < empty) {
         const size = 9 + r() * 8;
         const cells = Math.ceil((size + 3) / CELL);
         if (r() < trees && free(col, row, cells, cells)) raise(x, y, size, size, WILD[city.id]);
@@ -652,15 +677,14 @@ function build(city: City): Tile[] {
         continue;
       }
       // A favourite first, then whatever will go in.
-      const total = sizes.reduce((sum, [, , , often]) => sum + often, 0);
-      let pick = r() * total;
-      const first = sizes.findIndex(([, , , often]) => (pick -= often) < 0);
-      const order = [sizes[first] ?? sizes[0], ...sizes] as Style['sizes'][number][];
-      for (const [i, [across, down, how]] of order.entries()) {
-        const small = i > 0;
-        const w = small ? across[0] : between(across);
-        const h = small ? down[0] : between(down);
-        const [wide, tall] = [Math.ceil((w + gap) / CELL), Math.ceil((h + gap) / CELL)];
+      let pick = r() * sizes.reduce((sum, [, , , often]) => sum + often, 0);
+      const first = Math.max(0, sizes.findIndex(([, , , often]) => (pick -= often) < 0));
+      for (let i = -1; i < sizes.length; i++) {
+        const [across, down, how] = sizes[i < 0 ? first : i] as Style['sizes'][number];
+        const w = i < 0 ? between(across) : across[0];
+        const h = i < 0 ? between(down) : down[0];
+        const wide = Math.ceil((w + gap) / CELL);
+        const tall = Math.ceil((h + gap) / CELL);
         if (!free(col, row, wide, tall)) continue;
         raise(x + gap / 2, y + gap / 2, w, h, how);
         fill(col, row, wide, tall);
@@ -668,6 +692,7 @@ function build(city: City): Tile[] {
       }
     }
   }
+  yield;
   plant(city, raise, r);
 
   return [...tiles].map(([key, pots]) => ({
@@ -680,8 +705,9 @@ function build(city: City): Tile[] {
 /** Trees for the parks, and rather more of them for the forest. */
 function plant(city: City, raise: (x: number, y: number, w: number, h: number, how: Build) => void, r: () => number): void {
   const widths = WIDTHS[city.id];
+  const streets = [...city.roads.map(({ a, b, kind }) => ({ from: city.node(a) as Point, to: city.node(b) as Point, kind })), ...city.stubs];
   const clear = ({ x, y }: Point, room: number) =>
-    [...city.roads.map(({ a, b, kind }) => ({ from: city.node(a) as Point, to: city.node(b) as Point, kind })), ...city.stubs].every(({ from, to, kind }) => {
+    streets.every(({ from, to, kind }) => {
       const [dx, dy] = [to.x - from.x, to.y - from.y];
       const t = Math.max(0, Math.min(1, ((x - from.x) * dx + (y - from.y) * dy) / (dx * dx + dy * dy || 1)));
       return Math.hypot(x - from.x - dx * t, y - from.y - dy * t) > widths[kind] / 2 + room;
@@ -704,9 +730,22 @@ function plant(city: City, raise: (x: number, y: number, w: number, h: number, h
 }
 
 const built = new Map<CityId, Tile[]>();
+const sites = new Map<CityId, ReturnType<typeof build>>();
 
+/** Puts up a few more of a city's buildings, and says whether that's all of them. */
+export function buildSome(city: City): boolean {
+  if (built.has(city.id)) return true;
+  const site = sites.get(city.id) ?? build(city);
+  sites.set(city.id, site);
+  const { done, value } = site.next();
+  if (!done) return false;
+  built.set(city.id, value);
+  sites.delete(city.id);
+  return true;
+}
+
+/** All of them, and whatever isn't there yet goes up now. */
 export function buildingsOf(city: City): readonly Tile[] {
-  const tiles = built.get(city.id) ?? build(city);
-  built.set(city.id, tiles);
-  return tiles;
+  while (!buildSome(city));
+  return built.get(city.id) as Tile[];
 }

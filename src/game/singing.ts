@@ -33,7 +33,7 @@ export function sing(run: Run, ride: Ride, good: boolean): boolean {
   if (good) ride.cheers = (ride.cheers ?? 0) + 1;
   if (!good || (ride.cheers ?? 0) < SINGING.stops) return false;
   // It keeps until the next one. Nobody sings with the inspector behind them either.
-  if (isChased(run) || (ride.stops.length > 0 && untilNext(ride) < SINGING.road)) return false;
+  if (isChased(run) || (ride.stops.length > 0 && untilNext(run, ride) < SINGING.road)) return false;
   ride.cheers = 0;
   const song = chance(diceFor(run), SINGING.duet) ? songs.duet : songs.alone;
   ride.sings = song.id;

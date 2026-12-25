@@ -3,12 +3,13 @@ import { driver } from '../content/drivers.ts';
 import { ENCOUNTERS, encounter as encounterById } from '../content/encounters.ts';
 import { AGAIN, INSPECTOR } from '../content/inspector.ts';
 import { TRAITS } from '../content/traits.ts';
-import { openMarket, ready, startCooldown, traitsOf } from './booking.ts';
+import { legsNow, openMarket, ready, startCooldown, traitsOf } from './booking.ts';
 import { inspectorIn, isChased, losing, whereHeCatches, whereHeIs } from './chase.ts';
 import { chat, chatAfter } from './chat.ts';
 import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { gossip } from './gossip.ts';
 import { refundOf, toFive } from './money.ts';
+import { shareAt, timeAt } from './pace.ts';
 import { atWork, changing, covers, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
@@ -108,12 +109,19 @@ export function advancePickup(run: Run, seconds: number): void {
 
 /* The ride */
 
+/** How far along they are after this much of the time that's left. They're slower where the road is. */
+function further(run: Run, ride: Ride, part: number): number {
+  const legs = legsNow(run, ride);
+  const gone = timeAt(legs, ride.done);
+  return Math.max(ride.done, shareAt(legs, gone + (1 - gone) * part));
+}
+
 export function advanceRide(run: Run, seconds: number): void {
   const { ride } = run;
   if (!ride) return;
   const minutes = Math.min(ride.left, seconds * CLOCK.driving);
   passMinutes(run, minutes);
-  ride.done = ride.left > 0 ? Math.min(1, ride.done + (1 - ride.done) * (minutes / ride.left)) : 1;
+  ride.done = ride.left > 0 ? further(run, ride, minutes / ride.left) : 1;
   ride.left -= minutes;
 
   if (ride.left <= 0) {

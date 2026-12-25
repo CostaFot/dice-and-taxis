@@ -1,3 +1,4 @@
+import { COMPANY_IDS } from '../content/companies.ts';
 import { driver } from '../content/drivers.ts';
 import { INSPECTOR } from '../content/inspector.ts';
 import { MOVES } from '../content/powers.ts';
@@ -322,6 +323,7 @@ export const TURNS = 0.15;
 export function unlockCues(unlock: Unlock, n: number): Cue[] {
   const pop: Cue = { play: 'unlock', n };
   if ('city' in unlock) return [pop, { at: 0, buzz: [30, 50, 90] }, { at: TURNS, play: 'tada' }];
+  if ('companies' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: COMPANY_IDS.length }];
   if ('drivers' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: unlock.drivers.length }];
   return [pop, { at: 0, buzz: 30 }];
 }

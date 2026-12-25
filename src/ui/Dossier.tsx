@@ -18,6 +18,7 @@ import { useFlick } from './hooks.ts';
 import { Speech, Stars, TraitLine } from './parts.tsx';
 import { SoundTest } from './SoundTest.tsx';
 import { game, useStore } from './store.ts';
+import { WorksFor } from './WorksFor.tsx';
 
 /**
  * Everything anybody knows about a driver, and a black line through the rest. It opens over
@@ -200,6 +201,7 @@ function File({ id, read, way, shut }: { id: DriverId; read: number; way: number
         <p>
           <Stars n={d.stars} size={15} /> {file?.role}
         </p>
+        <WorksFor id={id} />
         <p className="dossier-trips">
           <strong>{trips}</strong> {trips === 1 ? 'journey' : 'journeys'}
         </p>

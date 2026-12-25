@@ -23,6 +23,7 @@ import './styles/paper.css';
 import './styles/dossier.css';
 import './styles/soundtest.css';
 import './styles/report.css';
+import './styles/companies.css';
 import './styles/sideways.css';
 import './styles/brief.css';
 import './styles/buttons.css';

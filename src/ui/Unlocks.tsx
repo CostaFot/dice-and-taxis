@@ -1,12 +1,15 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import type { Light } from '../art/backdrops.tsx';
+import { MascotOf } from '../art/companies.tsx';
 import { Emblem } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { CITIES } from '../content/cities.ts';
+import { COMPANIES, COMPANY_IDS } from '../content/companies.ts';
 import { driver } from '../content/drivers.ts';
 import { Burst, getReady, setOff, still } from '../fx/Burst.tsx';
 import type { Car, Paint } from '../fx/paint.ts';
-import type { CityId, DriverId } from '../game/types.ts';
+import { standingAt } from '../game/companies.ts';
+import type { CityId, DriverId, Loyalty } from '../game/types.ts';
 import type { Unlock } from '../game/unlocked.ts';
 import { TURNS, unlockCues } from '../sound/cues.ts';
 import { play } from '../sound/desk.ts';
@@ -71,6 +74,27 @@ const Crowd = ({ drivers, open }: { drivers: readonly DriverId[]; open: boolean 
   </>
 );
 
+/** The three taxi companies, on the day they say hello. They've been counting since the first one, so somebody might get something already. */
+const Trio = ({ loyalty, open }: { loyalty: Loyalty; open: boolean }) => (
+  <>
+    <strong>Meet the taxi companies</strong>
+    <span>Every driver works for one. It hears how they rate you.</span>
+    <ul>
+      {COMPANY_IDS.map((id, i) => {
+        const { short, does } = COMPANIES[id];
+        return (
+          <li key={id} style={{ animationDelay: `${TURNS + i * ARRIVE}s` }}>
+            <MascotOf id={id} mood="good" />
+            <b>{short}</b>
+            <span>{standingAt(loyalty[id]) > 0 ? does[0]?.short : 'Nothing yet'}</span>
+            {open && <Burst of="arrives" wait={TURNS + i * ARRIVE} />}
+          </li>
+        );
+      })}
+    </ul>
+  </>
+);
+
 const Place = ({ id }: { id: CityId }) => (
   <>
     <FromAfar id={id} />
@@ -89,14 +113,15 @@ const Place = ({ id }: { id: CityId }) => (
   </>
 );
 
-type Size = 'person' | 'crowd' | 'place';
-const sizeOf = (unlock: Unlock): Size => ('city' in unlock ? 'place' : 'drivers' in unlock ? 'crowd' : 'person');
+type Size = 'person' | 'trio' | 'crowd' | 'place';
+const sizeOf = (unlock: Unlock): Size => ('city' in unlock ? 'place' : 'companies' in unlock ? 'trio' : 'drivers' in unlock ? 'crowd' : 'person');
 const isBig = (unlock: Unlock): boolean => sizeOf(unlock) !== 'person';
-const keyOf = (unlock: Unlock): string => ('city' in unlock ? unlock.city : 'drivers' in unlock ? 'crowd' : 'met' in unlock ? `met-${unlock.met}` : `known-${unlock.known}`);
+const keyOf = (unlock: Unlock): string => ('city' in unlock ? unlock.city : 'drivers' in unlock ? 'crowd' : 'companies' in unlock ? 'trio' : 'met' in unlock ? `met-${unlock.met}` : `known-${unlock.known}`);
 
 function Front({ unlock, open }: { unlock: Unlock; open: boolean }) {
   if ('city' in unlock) return <Place id={unlock.city} />;
   if ('drivers' in unlock) return <Crowd drivers={unlock.drivers} open={open} />;
+  if ('companies' in unlock) return <Trio loyalty={unlock.companies} open={open} />;
   return 'met' in unlock ? <Person id={unlock.met} /> : <Person id={unlock.known} done />;
 }
 

@@ -255,7 +255,9 @@ export function survey(streets: readonly Street[], islands: readonly Island[], f
     let found: Junction | undefined;
     let nearest = SAME;
     for (const node of nodes) {
-      const away = node.level === level ? gap(node, p) : Infinity;
+      // Nearly all of them are nowhere near, and that's quicker to see than how far off they are.
+      if (node.level !== level || Math.abs(node.x - p.x) >= SAME || Math.abs(node.y - p.y) >= SAME) continue;
+      const away = gap(node, p);
       if (away < nearest) [nearest, found] = [away, node];
     }
     if (found) return found;

@@ -23,7 +23,7 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.33.0',
+    version: '0.34.0',
     date: '2026-12-25',
     changes: [
       { says: 'Disaster, Rough, Fine and Brilliant have a colour each. It’s the same one on the dice, in “What happened” and on the cards.', ticket: 'COS-649', issue: 46 },
@@ -33,6 +33,31 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'The cards about gauges have a line for each thing: where it is, what it does, and what moves it.', ticket: 'COS-648', issue: 45 },
       { says: 'Fast drivers say how fast. “A seventh faster” is “Drives 15% faster”.', ticket: 'COS-648', issue: 45 },
       { says: 'A stopwatch with a red line through it means that the clock’s stopped. It’s always in the same corner.', ticket: 'COS-648', issue: 45 },
+    ],
+  },
+  {
+    version: '0.33.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Every driver works for a taxi company: Crown & Co., Velocity Unlimited or The Dragonback Guild.', ticket: 'COS-567', issue: 3 },
+      { says: 'When a driver gives you 4 or 5 stars, their company likes you more. Its rival likes you a little less.', ticket: 'COS-567', issue: 3 },
+      { says: 'Once a company likes you enough, its drivers cost ƒ5 less, get there quicker or give you 1 more on the first roll.', ticket: 'COS-567', issue: 3 },
+      { says: 'You meet all three after your third day, or after your next one if you’ve had more. Then they’re on the home screen.', ticket: 'COS-567', issue: 3 },
+      { says: 'When you’re booking, the emblem on a driver’s picture is their company’s. Tap it for the name.', ticket: 'COS-567', issue: 3 },
+    ],
+  },
+  {
+    version: '0.32.2',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The taxi slows down on the map where the road’s slow, and makes it up where it isn’t. You arrive when you always did.', ticket: 'COS-548' },
+    ],
+  },
+  {
+    version: '0.32.1',
+    date: '2026-12-25',
+    changes: [
+      { says: '“Which city?” opens as soon as you tap. The houses used to be built while you waited. Now they’re built before you ask.', ticket: 'COS-623' },
     ],
   },
   {

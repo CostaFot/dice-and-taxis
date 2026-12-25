@@ -1175,7 +1175,37 @@ export interface Title extends Effects {
   early?: { every: number; pays: number };
 }
 
-/** What the player walks into a run with. Built from permanent perks. */
+export type CompanyId = 'crown' | 'velocity' | 'guild';
+
+/** Points with each company, from nothing to `LOYALTY.most`. */
+export type Loyalty = Record<CompanyId, number>;
+
+/** What a company's own drivers do for somebody it knows. It's made of the same things as a trait. */
+export interface Benefit extends Effects {
+  /** Florins off what they'd have asked for. */
+  off?: number;
+  /** What that comes to, in three or four words. */
+  short: string;
+  /** The same as the end of a sentence. */
+  says: string;
+}
+
+export interface Company {
+  id: CompanyId;
+  name: string;
+  /** For the dice, and wherever else there isn't much room. */
+  short: string;
+  /** Whoever's the face of it. */
+  mascot: string;
+  /** What it says about itself, on the side of everything it owns. */
+  motto: string;
+  /** Who likes the player less whenever this one likes them more. */
+  rival: CompanyId;
+  /** What it does for them, by how far they've got with it. Each one takes the place of the last. */
+  does: readonly Benefit[];
+}
+
+/** What the player walks into a run with. Built from permanent perks, and from who knows them. */
 export interface Loadout {
   money: number;
   slots: number;
@@ -1192,6 +1222,8 @@ export interface Loadout {
   waits?: boolean;
   /** How far they've got with each perk, for the ones with titles. */
   perks?: Partial<Record<PerkId, number>>;
+  /** The same for each company that does something for them. A day that started before there were any hasn't got it. */
+  companies?: Partial<Record<CompanyId, number>>;
 }
 
 export type SkinId = 'one' | 'two' | 'three' | 'four' | 'five' | 'six';

@@ -23,10 +23,11 @@ import { remarks } from '../src/game/remark.ts';
 import { startRun } from '../src/game/run.ts';
 import { partingFrom } from '../src/game/singing.ts';
 import { timeLeft } from '../src/game/time.ts';
-import { FAMILIAR, OPENS_AT } from '../src/game/tuning.ts';
 import { SOMEBODY } from '../src/game/you.ts';
 import type { Theme } from '../src/sound/themes/theme.ts';
 import { isDialogue } from '../src/ui/format.ts';
+import { COMPANIES, COMPANY_IDS, WORKS_FOR } from '../src/content/companies.ts';
+import { FAMILIAR, LOYALTY, OPENS_AT } from '../src/game/tuning.ts';
 import type { Band, CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Ride, Run } from '../src/game/types.ts';
 import { play as playedBy, type Style, STYLES } from './bot.ts';
 import { browser, type Page, sleep } from './browser.ts';
@@ -76,12 +77,12 @@ function look(): string[] {
     if (element.matches('.ability') && element.scrollWidth > element.clientWidth) say('cut short', element);
     if (element.matches('.row-line, .gauge, .move, .choice, .ability') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
     // A badge can't be any bigger without covering something else, and neither can an emblem.
-    const least = element.matches('.badge-trait') ? 26 : element.matches('.city-emblem') ? 24 : 43.5;
-    if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait, .city-emblem')) && box.height < least) say('too small to press', element);
+    const least = element.matches('.badge-trait') ? 26 : element.matches('.emblem') ? 24 : 43.5;
+    if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait, .emblem')) && box.height < least) say('too small to press', element);
   }
   // Whatever can be pressed has an edge, which could be on something inside it. Pictures and underlined words are neither here nor there.
   const shadow = (element: Element, part?: string) => getComputedStyle(element, part).boxShadow;
-  for (const button of document.querySelectorAll<HTMLElement>('.app button:not(.link, .opens, .me, .photo-top .me, .profile .photo, .stranger, .city-emblem, .villain > button, .dossier-face, .switch)')) {
+  for (const button of document.querySelectorAll<HTMLElement>('.app button:not(.link, .opens, .me, .photo-top .me, .profile .photo, .stranger, .emblem, .villain > button, .dossier-face, .switch)')) {
     if (button.getClientRects().length === 0) continue;
     if ([button, ...button.querySelectorAll('span')].every((part) => shadow(part) === 'none') && shadow(button, '::before') === 'none') say('doesn’t look like a button', button);
   }
@@ -624,6 +625,21 @@ async function reports(page: Page): Promise<void> {
       await page.ask(`document.querySelector('.sheet .scroll').scrollTop = 9999`);
       await check(page, `${width}×${height}, the end of the report from ${name}`);
     }
+    // The most the companies ever have to say about it: one of them's started to like you, and its rival's stopped.
+    for (const id of COMPANY_IDS) {
+      const run = riding(DRIVERS.find((d) => WORKS_FOR[d.id] === id && !d.city)?.id ?? 'doris');
+      if (run.ride) run.ride.stops = [];
+      until(run, () => run.phase === 'results');
+      Object.assign(run.results[0]?.review ?? {}, { stars: 5 });
+      const loyalty = { ...newSave().loyalty, [id]: LOYALTY.step - 1, [COMPANIES[id].rival]: LOYALTY.step };
+      for (const days of [LOYALTY.quiet - 1, LOYALTY.quiet]) {
+        await open(page, run, days, { loyalty });
+        const where = `${width}×${height}, what ${id} makes of day ${days + 1}`;
+        const said = await page.ask<number>(`document.querySelectorAll('.report-companies :is(li, p)').length`);
+        if (said !== (days < LOYALTY.quiet ? 0 : 4)) report('the wrong number of things about the companies', where);
+        await check(page, where);
+      }
+    }
   }
 }
 
@@ -910,25 +926,25 @@ const touching = (a: string, b: string) => `(() => {
  * anywhere puts it away and does nothing else.
  */
 async function emblems(page: Page): Promise<void> {
-  const NAME = '.city-name:popover-open';
+  const NAME = '.emblem-name:popover-open';
   const says = () => page.ask<string | null>(`document.querySelector('${NAME}')?.textContent ?? null`);
   /** Taps this one and sees what it's called, then taps something else, which shouldn't notice. */
-  const named = async (emblem: string, city: CityId, elsewhere: string, noticed: string, where: string) => {
+  const named = async (emblem: string, name: string, elsewhere: string, noticed: string, where: string) => {
     await page.tap(...(await middle(page, emblem)));
     await sleep(60);
     await settle(page);
-    if ((await says()) !== CITIES[city].name) return report(`it says ${await says()}`, `${where}, ${city}`);
+    if ((await says()) !== name) return report(`it says ${await says()}`, `${where}, ${name}`);
     const off = await page.ask<boolean>(`(() => {
       const [name, phone] = ['${NAME}', '.phone'].map((which) => document.querySelector(which).getBoundingClientRect());
       return name.left < phone.left || name.right > phone.right || name.top < phone.top || name.bottom > phone.bottom;
     })()`);
-    if (off) report('the name’s off the phone', `${where}, ${city}`);
-    if (await page.ask<boolean>(touching(NAME, `${emblem} svg`))) report('the name’s on top of its emblem', `${where}, ${city}`);
+    if (off) report('the name’s off the phone', `${where}, ${name}`);
+    if (await page.ask<boolean>(touching(NAME, `${emblem} svg`))) report('the name’s on top of its emblem', `${where}, ${name}`);
     const was = await page.ask<string>(noticed);
     await page.tap(...(await middle(page, elsewhere)));
     await sleep(60);
-    if ((await says()) !== null) report('the name won’t go away', `${where}, ${city}`);
-    if ((await page.ask<string>(noticed)) !== was) report('putting a name away presses what’s behind it', `${where}, ${city}`);
+    if ((await says()) !== null) report('the name won’t go away', `${where}, ${name}`);
+    if ((await page.ask<string>(noticed)) !== was) report('putting a name away presses what’s behind it', `${where}, ${name}`);
   };
 
   const met = DRIVERS.map((d) => d.id);
@@ -943,7 +959,7 @@ async function emblems(page: Page): Promise<void> {
       await settle(page);
       const where = `${phone}, ${id}’s dossier`;
       if ((await page.ask<number>(`document.querySelectorAll('.dossier-cities .city-emblem').length`)) !== cities.length) report('not the cities they drive in', where);
-      for (const [i, city] of cities.entries()) await named(`.dossier-cities .city-emblem:nth-of-type(${i + 1})`, city, '.dossier-face', `document.querySelector('.dossier .speech').textContent`, where);
+      for (const [i, city] of cities.entries()) await named(`.dossier-cities .city-emblem:nth-of-type(${i + 1})`, CITIES[city].name, '.dossier-face', `document.querySelector('.dossier .speech').textContent`, where);
       await page.ask(`document.querySelector('.dossier-shut').click()`);
       for (let waited = 0; waited < 50 && (await page.ask<boolean>(`document.querySelector('.dossier') !== null`)); waited++) await sleep(20);
     }
@@ -955,7 +971,28 @@ async function emblems(page: Page): Promise<void> {
       run.market.slots = run.market.slots.map((_, i) => (i === 1 ? { ...offer, key: 99, driver: id, left: 600, stay: 600 } : null));
       await open(page, run);
       await settle(page);
-      await named('.row .city-emblem', city, '.row-price', `String(document.querySelector('.row.picked') !== null)`, `${phone}, ${id}’s card`);
+      await named('.row .city-emblem', CITIES[city].name, '.row-price', `String(document.querySelector('.row.picked') !== null)`, `${phone}, ${id}’s card`);
+    }
+    // Everybody's company, in the corner of their picture, once they've been introduced. It says what they do for you if they do.
+    for (const company of COMPANY_IDS) {
+      const { name, does } = COMPANIES[company];
+      for (const points of [0, LOYALTY.step]) {
+        const save = { ...newSave(), days: LOYALTY.quiet, loyalty: { ...newSave().loyalty, [company]: points } };
+        const run = booking({ firstDay: false, loadout: loadoutFor(save) });
+        const [offer] = run.market.slots;
+        if (!offer) throw new Error('Nobody about');
+        run.market.wave = 99;
+        const theirs = DRIVERS.filter((d) => WORKS_FOR[d.id] === company && !d.city).slice(0, 2);
+        run.market.slots = run.market.slots.map((_, i) => (theirs[i] ? { ...offer, key: 99 + i, driver: theirs[i].id, left: 600, stay: 600 } : null));
+        const where = `${phone}, somebody from ${company} with ${points} points`;
+        await open(page, run, save.days - 1, { loyalty: save.loyalty });
+        if (await page.ask<boolean>(`document.querySelector('.company-mark') !== null`)) report('a company nobody’s introduced', where);
+        await open(page, run, save.days, { loyalty: save.loyalty });
+        await settle(page);
+        await check(page, where);
+        for (const what of ['.row-name', '.traits', '.opens-tab']) if (await page.ask<boolean>(touching('.row .company-mark svg', `.row ${what}`))) report(`the company’s on top of ${what}`, where);
+        await named('.row .company-mark', `${name}${points > 0 ? does[0]?.short : ''}`, '.row-price', `String(document.querySelector('.row.picked') !== null)`, where);
+      }
     }
     // Nobody's met any of them, so there are two for each city.
     await start(page, { ...newSave(), days: 9, allOpen: true });
@@ -963,7 +1000,7 @@ async function emblems(page: Page): Promise<void> {
     for (const [i, { city }] of locals.entries()) {
       await page.ask(`document.querySelectorAll('.unmet:has(.city-emblem)')[${i}].id = 'this'; document.getElementById('this').scrollIntoView({ block: 'center' })`);
       await sleep(40);
-      await named('#this .city-emblem', city, '#this .stranger', `String(document.querySelector('.about:popover-open') !== null)`, `${phone}, home`);
+      await named('#this .city-emblem', CITIES[city].name, '#this .stranger', `String(document.querySelector('.about:popover-open') !== null)`, `${phone}, home`);
       await page.ask(`document.getElementById('this').removeAttribute('id')`);
     }
   }
@@ -1252,7 +1289,8 @@ async function home(page: Page): Promise<void> {
   const saves: Record<string, Save> = {
     'home, the first day': newSave(),
     'home, after one': { ...newSave(), days: 1, met: everybody.slice(0, 5), you: SOMEBODY },
-    'home, after a lot of them': { ...newSave(), days: 99, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
+    'home, on the day the companies turn up': { ...newSave(), days: LOYALTY.quiet, met: everybody.slice(0, 12), you: SOMEBODY },
+    'home, after a lot of them': { ...newSave(), days: 99, loyalty: { crown: 100, velocity: 100, guild: 100 }, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
   };
   // Somebody earlier on might have left it on.
   await page.ask(`localStorage.removeItem('dice-and-taxis:sound')`);
@@ -1268,6 +1306,16 @@ async function home(page: Page): Promise<void> {
       await sleep(40);
       if (save.met.length < DRIVERS.length && save.days > 0 && (await page.ask<number>(`document.querySelectorAll('.people-grid .stranger').length`)) !== DRIVERS.length - save.met.length) report('not everybody you haven’t met is there', where);
       await check(page, `${where}, with everybody`);
+      if ((await page.ask<number>(`document.querySelectorAll('.company').length`)) !== (save.days < LOYALTY.quiet ? 0 : COMPANY_IDS.length)) report('the wrong number of companies', where);
+      for (const id of save.days < LOYALTY.quiet ? [] : COMPANY_IDS) {
+        await page.ask(`document.querySelector('[popovertarget="company-${id}"]').click()`);
+        await sleep(30);
+        const spills = await page.ask<boolean | null>(`(() => { const card = document.querySelector(':popover-open .company-card'); return card && (card.scrollHeight > card.clientHeight + 1 || card.scrollWidth > card.clientWidth + 1); })()`);
+        if (spills === null) report('nothing opens from the company', `${where}, ${id}`);
+        else if (spills) report('has to scroll the company’s card', `${where}, ${id}`);
+        await check(page, `${where}, ${id}’s card`);
+        await page.ask(`document.querySelector(':popover-open')?.hidePopover()`);
+      }
       await page.ask(`document.querySelector('.log-open').click()`);
       const card = await page.ask<[number, number, number] | null>(`(() => {
         const log = document.querySelector(':popover-open .log')?.getBoundingClientRect();
@@ -1397,9 +1445,10 @@ async function unlocks(page: Page): Promise<void> {
   const people = DRIVERS.filter(({ id, city }) => !city && !POWERS[id]).sort((a, b) => b.short.length - a.short.length).map(({ id }) => id);
   const { powers, cities } = OPENS_AT;
   /** From the last receipt to whatever's new, having got to this level from that one. With no levels, everything was open already. */
-  const show = async (met: number, from?: number, to?: number) => {
+  const show = async (met: number, from?: number, to?: number, hello = false) => {
     const points = from && to ? Math.max(at(from).points, at(to).points - scoreRun(day).total) : 0;
-    const save = { ...VETERAN, allOpen: !to, points, perks };
+    // The companies say hello at the end of this one, or they did ages ago. One of them's got something for them already.
+    const save = { ...VETERAN, allOpen: !to, points, perks, companiesAfter: hello ? 4 : 3, loyalty: { crown: 38, velocity: 72, guild: 14 } };
     await open(page, { ...day, met: people.slice(0, met), phase: 'results', ending: null }, 3, save);
     await press(page, '.actions .button');
     if (!(await landed(page, '.paper'))) throw new Error('No paper before what’s new');
@@ -1411,20 +1460,30 @@ async function unlocks(page: Page): Promise<void> {
   const cards = `document.querySelectorAll('.unlock').length + ',' + document.querySelectorAll('.unlock-back').length`;
   await page.size(360, 640);
   await page.calm(true);
-  const mixes = [['nothing else', 0], ['the drivers', 1, powers - 1, powers], ['a city', 1, cities.eldritch - 1, cities.eldritch], ['both', 2, powers - 1, cities.future]] as const;
-  for (const [name, extra, from, to] of mixes) {
+  const mixes = [
+    ['nothing else', 0],
+    ['the drivers', 1, powers - 1, powers],
+    ['a city', 1, cities.eldritch - 1, cities.eldritch],
+    ['both', 2, powers - 1, cities.future],
+    ['the companies', 1, undefined, undefined, true],
+    ['the companies and the drivers', 2, powers - 1, powers, true],
+    ['the companies and a city', 2, cities.eldritch - 1, cities.eldritch, true],
+    ['the companies and both', 3, powers - 1, cities.future, true],
+  ] as const;
+  for (const [name, extra, from, to, hello] of mixes) {
     for (const met of [0, 1, 2, 3, 4, 5, 6, 7]) {
       if (met + extra === 0) continue;
-      await show(met, from, to);
+      await show(met, from, to, hello);
       if ((await page.ask<string>(cards)) !== `${met + extra},0`) report('not the cards it should be', `what’s new, ${met} people and ${name}`);
       for (const [width, height] of PHONES) {
         await page.size(width, height);
         await sleep(80);
         const where = `${width}×${height}, what’s new, ${met} people and ${name}`;
         await check(page, where);
-        // The least there's room for on the smallest phone with both of them is six, so it only has to fit when it can.
+        // The least there's room for on the smallest phone with both of them is six, so it only has to fit when it can. The
+        // companies only turn up once, so with the drivers or everything they get to scroll sooner.
         const over = await page.ask<number>(`document.querySelector('.unlocks').scrollHeight - document.querySelector('.unlocks').clientHeight`);
-        if (over > 0 && (height >= 640 && met <= 6)) report(`${over}px too tall`, where);
+        if (over > 0 && (height >= 640 && met <= (hello && to === powers ? 3 : extra === 3 ? 0 : 6))) report(`${over}px too tall`, where);
       }
       await page.size(360, 640);
     }

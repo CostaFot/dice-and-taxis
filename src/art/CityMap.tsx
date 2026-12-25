@@ -103,7 +103,7 @@ function draw(city: CityPlan) {
 
 const drawings = new Map<CityId, ReturnType<typeof draw>>();
 
-function drawn(id: CityId) {
+export function drawn(id: CityId) {
   const drawing = drawings.get(id) ?? draw(cityOf(id));
   drawings.set(id, drawing);
   return drawing;

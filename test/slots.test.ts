@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { citiesFor, loadoutFor, newSave, type Save } from '../src/game/progress.ts';
+import { introduced } from '../src/game/companies.ts';
 import { startRun } from '../src/game/run.ts';
 import { anybody } from '../src/game/you.ts';
 
@@ -278,5 +279,26 @@ describe('deleting one', () => {
     other.game.home();
     game.bringBack(0);
     expect(now().save).toEqual(had(5));
+  });
+});
+
+describe('somebody who was here before the taxi companies were', () => {
+  const from = (days: number) => {
+    const { loyalty: _, companiesAfter: __, ...old } = had(days);
+    return old as Save;
+  };
+
+  it('starts from nothing, and meets them after one more day, or after three if they’ve hardly started', async () => {
+    for (const [days, after] of [[0, 3], [1, 3], [2, 3], [3, 4], [40, 41]] as const) {
+      put(0, from(days));
+      const { game, now } = await visit();
+      expect(now().save, `${days}`).toMatchObject({ loyalty: { crown: 0, velocity: 0, guild: 0 }, companiesAfter: after });
+      expect(introduced(now().save), `${days}`).toBe(false);
+      // Once it's been written down it stays put.
+      game.pose(somebody(3));
+      const kept = JSON.parse(phone.get('dice-and-taxis:passenger-1') as string) as { save: Save };
+      put(0, { ...kept.save, days: days + 1 });
+      expect((await visit()).now().save.companiesAfter, `${days}`).toBe(after);
+    }
   });
 });
