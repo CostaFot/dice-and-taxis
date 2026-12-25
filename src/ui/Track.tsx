@@ -5,7 +5,7 @@ import { COMPANIES } from '../content/companies.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import type { Save } from '../game/progress.ts';
 import { promisedIn, trackDay } from '../game/track.ts';
-import { LOYALTY, TRACK } from '../game/tuning.ts';
+import { TRACK } from '../game/tuning.ts';
 import type { CompanyId, Run } from '../game/types.ts';
 import { unlockCues } from '../sound/cues.ts';
 import { play } from '../sound/desk.ts';
@@ -67,7 +67,7 @@ export function Track({ save, run }: { save: Save; run: Run | null }) {
             <dt>
               <span>!</span> The third day
             </dt>
-            <dd>Something big is on, and it’s on the way to your first appointment. It’s different in each city, and “Which city?” says what it is.</dd>
+            <dd>Something big is happening, right on the way to your first appointment. “Which city?” says what it is.</dd>
             <dt>
               <span>
                 <Icon name="heart" size={16} />
@@ -75,14 +75,15 @@ export function Track({ save, run }: { save: Save; run: Run | null }) {
               The fourth day
             </dt>
             <dd>
-              At the end of the day, the taxi company that likes you most makes you its favourite. For the next four days, its drivers do twice as much for you. If it’s a tie, you choose.
+              The company that likes you most makes you its favourite. Its drivers do twice as much for you until the next time. If it’s a tie, you choose.
             </dd>
           </dl>
-          <p>If you haven’t got {LOYALTY.step} points with any of them yet, you get ƒ{TRACK.welcome} to start the next day with.</p>
-          <p>Then the four days start again. Only days you play count, so there’s no hurry.</p>
-          <button type="button" className="button button-quiet" popoverTarget={TRACK_CARD} popoverTargetAction="hide">
-            Close
-          </button>
+          <footer>
+            <small>Only days you play count.</small>
+            <button type="button" className="button button-quiet" popoverTarget={TRACK_CARD} popoverTargetAction="hide">
+              Close
+            </button>
+          </footer>
         </article>
       </div>
     </>

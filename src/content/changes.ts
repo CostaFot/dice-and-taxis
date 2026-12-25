@@ -30,6 +30,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'It’s the company that likes you most. If it’s a tie, you choose.', ticket: 'COS-570', issue: 3 },
       { says: 'On the third day something big is on, and it’s on the way to your first appointment. “Which city?” says what it is.', ticket: 'COS-570', issue: 3 },
       { says: 'The home screen shows which of the four days it is, above the companies. Only days you play count.', ticket: 'COS-570', issue: 3 },
+      { says: 'A company’s card is shorter. It has a line for whose ratings move your points, and how far.', ticket: 'COS-570', issue: 3 },
     ],
   },
   {

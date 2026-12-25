@@ -57,13 +57,44 @@ interface CompanyProps {
   points: number;
 }
 
+/** What a good rating is worth here: from their own drivers, and from the ones whose company has them down as its rival. */
+function Moves({ id }: { id: CompanyId }) {
+  const from = COMPANY_IDS.filter((other) => other === id || COMPANIES[other].rival === id).sort((a) => (a === id ? -1 : 1));
+  const ratings = Object.keys(LOYALTY.gives).map(Number).sort((a, b) => b - a);
+  return (
+    <table className="owed company-moves">
+      <thead>
+        <tr>
+          <th scope="col">A rating from</th>
+          {ratings.map((stars) => (
+            <th key={stars} scope="col">
+              {stars} stars
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {from.map((other) => (
+          <tr key={other}>
+            <th scope="row">
+              <CompanyMark id={other} size={22} /> {COMPANIES[other].short}
+            </th>
+            {ratings.map((stars) => {
+              const gives = LOYALTY.gives[stars] ?? 0;
+              return <td key={stars}>{signed(other === id ? gives : -Math.floor(gives * LOYALTY.rival))}</td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 /** Everything there is to know about one of them. */
 function About({ id, save, run, points }: CompanyProps) {
-  const { name, mascot, motto, rival, does } = COMPANIES[id];
+  const { name, mascot, motto, does } = COMPANIES[id];
   const { companies = {} } = run?.loadout ?? loadoutFor(save);
   const benefit = does[companies[id] === 2 ? 1 : 0];
-  const { 5: five, 4: four } = LOYALTY.gives;
-  const there = COMPANIES[rival].short;
   return (
     <article className="rules-card company-card">
       <header>
@@ -77,20 +108,20 @@ function About({ id, save, run, points }: CompanyProps) {
         </div>
       </header>
       <p>
-        <strong>{STANDINGS[standingAt(points)]}.</strong> You’ve got {points} points out of {LOYALTY.most}.
+        <strong>{STANDINGS[standingAt(points)]}.</strong> {points} of {LOYALTY.most} points.
         <Bar points={points} />
       </p>
       <p>
         <strong>{companies[id] ? 'Now.' : standingAt(points) > 0 ? 'From tomorrow.' : `From ${LOYALTY.step} points.`}</strong> {sentence(benefit.says)}
-        {save.favourite === id && ` That’s twice as much, because you’re the favourite until the end of day ${settledOn(save)}.`}
+        {save.favourite === id && ` You’re the favourite until the end of day ${settledOn(save)}.`}
       </p>
-      <p>
-        <strong>Points.</strong> You get {five} when one of their drivers rates you 5 stars, and {four} when it’s 4 stars. Their rival is {there}, and you lose a quarter as many there.
-      </p>
+      <Moves id={id} />
       <Fleet id={id} met={run?.met ?? save.met} />
-      <button type="button" className="button button-quiet" popoverTarget={`company-${id}`} popoverTargetAction="hide">
-        Close
-      </button>
+      <footer>
+        <button type="button" className="button button-quiet" popoverTarget={`company-${id}`} popoverTargetAction="hide">
+          Close
+        </button>
+      </footer>
     </article>
   );
 }

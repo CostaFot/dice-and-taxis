@@ -1147,7 +1147,8 @@ The rules are `track.ts` and the numbers are `TRACK`.
   meantime. The other two carry on as they were.
 - **If it's a tie, you choose,** on “New today”. You can't start another day until you have, and if you leave, the home
   screen asks again. Once all three are at a hundred it's a tie every time, so in the end it's always your choice.
-- **If you're a stranger to all of them, it's ƒ20** to start the next day with, once. The fourth day's never nothing.
+- **If you're a stranger to all of them, it's ƒ20** to start the next day with, once. The fourth day's never nothing. The
+  card doesn't mention it, because hardly anybody will ever see it, and “New today” says what it's for when they do.
 - **It's one strip above the companies on the home screen:** four stops on a road, with what's coming up next to them. The
   day's own number and its five stamps are at the top, so the strip only says “Day 1 of 4” when nothing's going on.
 - **A favourite has a heart.** Stars are what drivers give you. “Favoured” is his name for the top step and it isn't the
