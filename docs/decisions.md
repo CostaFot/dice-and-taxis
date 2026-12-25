@@ -941,14 +941,14 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
 Measured with `npm run simulate`, which plays thousands of days with bots that only see what
 a player sees. The "human" one is the one to balance for.
 
-- A new player gets to the end of about one day in three, and keeps all five appointments on
-  about one in nine. Losing is the normal result, and still earns points.
+- A new player gets to the end of about two days in five, and keeps all five appointments on
+  about one in six. Losing is the normal result, and still earns points.
 - The first two appointments are gentle, and the last one is the hardest. The usual first
   finished day is the second.
-- With every perk, nearly every day is finished and more than half are perfect. Perks make the
+- With every perk, nearly every day is finished and about seven in ten are perfect. Perks make the
   end reachable. They don't make it automatic.
 
-Nobody has played it for real yet, so expect these to move.
+That's from 300 days of each on 25 December 2026.
 
 ## How the open questions in the city brief were answered
 
