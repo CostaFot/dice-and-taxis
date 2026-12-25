@@ -453,7 +453,7 @@ Straight up, one step at a time, looking neither left nor right. At the top it t
 
 - **Normal City:** Somebody next door is practising scales. Then a snare drum and a tuba turn up, and it isn’t practice any more.
 - **Future City:** An escalator with standards. Every step says its number on the way up, and says it again on the way down.
-- **Fantasy City:** Forty men in sandals, humming a scale. A shawm’s in charge, and it isn’t taking suggestions.
+- **Fantasy City:** Forty men in sandals, singing a scale. A shawm’s in charge, and it isn’t taking suggestions.
 - **Eldritch City:** A trombone and a tuba marched into the sea, because they weren’t told to stop. They’re still in perfect time.
 
 ## Professor Chronos

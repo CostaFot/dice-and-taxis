@@ -90,7 +90,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Forty men in sandals, humming a scale. A shawm’s in charge, and it isn’t taking suggestions.',
+      how: 'Forty men in sandals, singing a scale. A shawm’s in charge, and it isn’t taking suggestions.',
       band: () => {
         const by = (line: string) => shift(line, -4);
         const sandals = 'X . x . X . x .';
