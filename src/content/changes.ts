@@ -23,6 +23,11 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.47.0',
+    date: '2026-12-26',
+    changes: [{ says: 'You can now ask Clementine for a wish when a roll has only gone Fine. It becomes Brilliant, and you owe her the same as ever.' }],
+  },
+  {
     version: '0.46.1',
     date: '2026-12-26',
     changes: [{ says: 'With Clementine, the dashboard now says that her wish is waiting for a roll to go badly.' }],

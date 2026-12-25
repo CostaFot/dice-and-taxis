@@ -238,7 +238,9 @@ function timeFor(run: Run): MoveTime | null {
   if (run.phase === 'ride') return 'road';
   if (run.phase !== 'encounter' || !encounter) return null;
   if (encounter.stage === 'setup') return 'setup';
-  return encounter.stage === 'result' && !encounter.good ? 'bad' : null;
+  if (encounter.stage !== 'result') return null;
+  if (!encounter.good) return 'bad';
+  return encounter.roll && encounter.went === 'fine' ? 'fine' : null;
 }
 
 /** What owing somebody this many times over costs: all of it to settle, and off every roll in their cab and in anybody else's. */

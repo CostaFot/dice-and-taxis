@@ -241,7 +241,7 @@ export function moveSays(move: Move, d: Driver): string {
     meter && (late ? `${signed(meter)} ${name} before you set off, ${signed(late.meter)} after` : `${signed(meter)} ${name}`),
   ].filter(Boolean);
   const when = [
-    at.includes('bad') && `after a bad roll${rescues?.tags ? ` about ${list(rescues.tags.map((tag) => SUBJECTS[tag].about), 'or')}` : ''}`,
+    at.includes('bad') && `after ${at.includes('fine') ? 'any roll short of Brilliant' : 'a bad roll'}${rescues?.tags ? ` about ${list(rescues.tags.map((tag) => SUBJECTS[tag].about), 'or')}` : ''}`,
     limit === 1 && 'once a ride',
     from && !late && `needs ${from} ${name}`,
   ].filter(Boolean);

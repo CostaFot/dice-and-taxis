@@ -527,7 +527,7 @@ export const CAST_TRAITS: readonly Trait[] = [
   { id: 'overcharge', name: 'Overcharge', blurb: 'Extremely Vanilla at 9 Power, for ƒ20.' },
 
   /* Clementine */
-  { id: 'wishGranted', name: 'Wish granted', short: 'Wishes', blurb: 'Once a ride, turns a bad result into the best.' },
+  { id: 'wishGranted', name: 'Wish granted', short: 'Wishes', blurb: 'Once a ride, turns any other result into Brilliant.' },
   {
     id: 'contractualObligation',
     name: 'Contractual obligation',

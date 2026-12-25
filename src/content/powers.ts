@@ -201,7 +201,7 @@ const moves: Move[] = [
     label: 'Make a wish',
     does: 'It goes perfectly instead',
     says: 'The wish was granted. I never promised it would be kind.',
-    at: ['bad'],
+    at: ['bad', 'fine'],
     limit: 1,
     rescues: {},
     owes: true,
@@ -432,12 +432,12 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
     meter: {
       id: 'wishes',
       name: 'Wishes owed',
-      about: 'Once a ride, she can make a bad roll go perfectly.',
+      about: 'Once a ride, she can make a roll that wasn’t Brilliant go perfectly.',
       most: 3,
       start: 0,
       better: 'down',
       owed: true,
-      offer: { waiting: 'Her wish is ready if a roll goes badly.', made: 'That’s her wish for this ride.' },
+      offer: { waiting: 'Her wish is ready for any roll short of Brilliant.', made: 'That’s her wish for this ride.' },
       forms: [
         { from: 0, form: 'smiling' },
         { from: 1, form: 'strained' },

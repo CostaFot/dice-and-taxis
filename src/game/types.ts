@@ -731,8 +731,8 @@ export type MoveId =
   | 'towel'
   | 'jugOfWater';
 
-/** Before setting off, on the road, before the dice, or once they've gone badly. */
-export type MoveTime = 'start' | 'road' | 'setup' | 'bad';
+/** Before setting off, on the road, before the dice, once they've gone badly, or once they've gone only fine. */
+export type MoveTime = 'start' | 'road' | 'setup' | 'bad' | 'fine';
 
 /** Something the player can ask of a driver like that. Everything it costs is on the button: see `movesNow`. */
 export interface Move {
