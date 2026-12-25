@@ -330,10 +330,11 @@ them was you.
 
 - **What the driver says is next to their face,** in a bubble that points at it. The bubble came out of the mirror to
   start with, with a tail that went all the way up there, and on a tall phone that was a white spike over the dice and
-  the dashboard (issue 52). They're still in the mirror as well. It's the same bubble and the same tail wherever
-  somebody's talking next to their own picture: here, on the road and while you're booking.
-- **The choices are yours,** so your face is next to “What do you do?” right above them, the same size as theirs. They stay one above the other:
-  side by side, the second one ran off a phone unless both said a lot less.
+  the dashboard (issue 52). They're still in the mirror as well, and that's the one that opens their dossier. It's the
+  same bubble and the same tail wherever somebody's talking next to their own picture: here, on the road and while
+  you're booking.
+- **The choices are yours,** so your face is next to “What do you do?” right above them, the same size as theirs. They
+  stay one above the other: side by side, the second one ran off a phone unless both said a lot less.
 - **8 is a place on the dice track,** with a line and “8+” on the end of it, every time. The number was in the bar, next
   to “Fine”, and it looked like part of the word (issue 44). It's what the line's called, so it's under the line. Only
   the first encounter anybody gets says it in words, while the dice are in the air.
