@@ -585,7 +585,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Speed camera brought back, with road': [
     ['Cabbie steals speed camera, pole and some road!', 'The Smudge had only gone back for the photo. We have often asked where potholes come from, and now we know.'],
-    ['The Smudge brings back a speed camera', 'It came with its pole, and some of the road. One has never learned to travel with hand luggage either.'],
+    ['The Smudge brings back a speed camera', 'The camera came with its pole, and some of the road. One has never learned to travel with hand luggage either.'],
   ],
   'Moustache found on speeding photo': [
     ['Police hunt speeding passenger with a moustache!', 'The police have a photo, but The Smudge got to it before the flash had finished. She had even brought her own pen.'],
@@ -819,7 +819,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Family matter resolved': [
     ['Don cancels taxi, and nobody asks him why!', 'Don Meteretti said that it was a family matter, and that it has been resolved. We rang to ask, and then we thought better of it.'],
-    ['Don Meteretti is detained by a family matter', 'The matter has been resolved, and his passenger was not collected. One takes that to mean a luncheon.'],
+    ['Don Meteretti is detained by a family matter', 'The Don’s matter has been resolved, and his passenger was not collected. One takes that to mean a luncheon.'],
   ],
   'Man still saying goodbye': [
     ['Cabbie too busy saying goodbye to say hello!', 'Stavros ran into a friend, and then another one, and his passenger is still at the kerb. They should have been friends first.'],
@@ -871,7 +871,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Hearse passed by bus': [
     ['Cabbie cancels in shock after bus drives past!', 'Mr Mortimer called it “a sudden passing”. A bus has never been sudden in this city before, so we do understand.'],
-    ['Mr Mortimer reports a sudden passing, by bus', 'The bus had passed him, and he did not feel able to come. One has worn grey all day.'],
+    ['Mr Mortimer reports a sudden passing, by bus', 'Mr Mortimer’s car was passed by a bus, and he did not feel able to come. One has worn grey all day.'],
   ],
   'Taxi waits for permission to land': [
     ['Taxi circles city, asking for leave to land!', 'Captain Altitude has a passenger at the kerb, and a car with wheels on it. This newspaper gives him permission.'],
@@ -939,7 +939,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Ancient entity naps in sunbeam': [
     ['Ancient being beaten by a patch of sun!', 'Hexa is older than the stars. It saw a warm bit on the floor, and that was the end of the passenger’s taxi.'],
-    ['Hexa lies down for a moment', 'There was a sunbeam, and its passenger was not collected. One has drawn the blinds at home, in case it is catching.'],
+    ['Hexa lies down for a moment', 'Hexa had found a sunbeam, and its passenger was not collected. One has drawn the blinds at home, in case it is catching.'],
   ],
   'Taxi finds one bolt too many': [
     ['Robot finds bolt on floor, and asks whose it is!', 'Gearshift cancelled on his passenger to go round everybody. He is a robot. We think that somebody should tell him, gently.'],
@@ -947,7 +947,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Commander called to budget meeting': [
     ['Cabbie commander stopped by a budget meeting!', 'Lady Overdrive has two headsets and a red button, and somebody wants to see her receipts. We say press the button.'],
-    ['Lady Overdrive is wanted by accounts', 'There was a budget meeting, and she went. One has seen people come back from those. They speak only in percentages.'],
+    ['Lady Overdrive is wanted by accounts', 'Lady Overdrive was called to a budget meeting, and went. One has seen people come back from those. They speak only in percentages.'],
   ],
   'Taxi smells bakery, is gone': [
     ['Cabbie smells bakery, and is never seen again!', 'Dollop was on its way to a passenger, and then there were buns. We followed the crumbs, and there were no crumbs.'],
@@ -969,7 +969,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Woman had folder ready': [
     ['Cabbie had a folder for this very disaster!', 'Auntie Cassandra opened a folder, and there was a diagram and a spare. We asked what was on the next page, and she closed it.'],
-    ['Auntie Cassandra had the disaster on file', 'There was a diagram, and a spare, and it was all over in a minute. One would so like to know what she has under W.'],
+    ['Auntie Cassandra had the disaster on file', 'Auntie Cassandra’s folder had a diagram, and a spare, and it was over in a minute. One would so like to know what she has under W.'],
   ],
   'It was all a dream': [
     ['Taxi disaster turns out to be a dream!', 'Mr Snooze turned over in bed, and none of it had happened. We had already done the front page, and it had flames on it.'],
@@ -983,6 +983,6 @@ export const NORMAL_CAST: Covers = {
   /* DriverGuy, who’d never tell them why */
   'Driver points at sky, leaves': [
     ['Cabbie points at sky, and drives off!', 'DriverGuy had a passenger to collect. We have been looking up for three hours, and all that we have got is a stiff neck.'],
-    ['DriverGuy points at the sky, and leaves', 'He was on his way to a passenger at the time. One looked up, naturally. One is still not sure what one was meant to see.'],
+    ['DriverGuy points at the sky, and leaves', 'DriverGuy was on his way to a passenger. One looked up, naturally. One is still not sure what one was meant to see.'],
   ],
 };

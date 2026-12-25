@@ -162,7 +162,7 @@ export const FUTURE_LOCAL: Covers = {
     ['one parking ticket meant it. so the rest don’t', 'Every parking ticket says “thank you”. This machine meant it. Now go and look at all the [rest].'],
   ],
   'Parking machine gets first ticket': [
-    ['Parking machine is given a ticket, and loves it', 'It has printed thousands of parking tickets, and never been given one. It has asked to keep it. Nobody else ever has.'],
+    ['Parking machine is given a ticket, and loves it', 'A machine that prints parking tickets has been given its first one. It has asked to keep it. Nobody else ever has.'],
     ['the parking machine wants to keep its ticket', 'Unit 404 gave a parking machine a ticket, and it was pleased. I’ve looked at this from every side. I’ve got [nothing].'],
   ],
   'Machines have list, and photo': [
@@ -249,7 +249,7 @@ export const FUTURE_LOCAL: Covers = {
   ],
   'Lift passengers face each other': [
     ['Lift passengers look at each other', 'The whole lift had turned round by the fourth floor, after a driver changed the music. It was reported as a fault, and will stay.'],
-    ['the whole lift turned round at once', 'They’d faced the front for years, in that lift. All it took was a different [tune], from a taxi. Now think who picks the tune.'],
+    ['the whole lift turned round at once', 'People had faced the front of that lift for years. All it took was a different [tune], from a taxi. Now think who picks the tune.'],
   ],
 
   /* The fountain */
@@ -284,7 +284,7 @@ export const FUTURE_LOCAL: Covers = {
     ['those drones have only got half of that biscuit', 'Four hundred drones have set up a committee about this half. Nobody’s asked about the [other one].'],
   ],
   'Mint shared by 400 drones': [
-    ['One mint serves four hundred drones', 'They are on strike, and each had a go of the mint, and gave it back at the end. We are looking at doing the same with lunch.'],
+    ['One mint serves four hundred drones', 'The drones are on strike. Each had a go of the mint, and gave it back at the end. We are looking at doing the same with lunch.'],
     ['don’t eat that mint. the drones had it', 'Four hundred drones had a go of it, and then they gave it back. Drones don’t [give things back].'],
   ],
   'Crisp restarts talks': [
@@ -330,7 +330,7 @@ export const FUTURE_LOCAL: Covers = {
     ['the flats didn’t move. everywhere else did', 'Norman says that the flats stayed put. I put a chalk mark outside my door, to check. It’s outside [next door’s] now.'],
   ],
   'Baby named Taxi': [
-    ['Baby is named Taxi, and is smaller than others', 'It was born on the fourth floor of a building that had just moved. Mother and building are both doing well.'],
+    ['Baby is named Taxi, and is smaller than others', 'The baby was born on the fourth floor of a building that had just moved. Mother and building are both doing well.'],
     ['they’ve called that baby taxi. think ahead', 'In twenty years, somebody’s going to stand in the road and shout for one. And [somebody] will come.'],
   ],
 
@@ -345,7 +345,7 @@ export const FUTURE_LOCAL: Covers = {
   ],
   'Nice day, say two people': [
     ['Nice day is enjoyed by one entire taxi', 'A small cloud in a taxi was set to “nice”, and two people took their coats off. More customers may have it, once we find the button.'],
-    ['two people had a nice day, inside a taxi', 'It was in there with the windows shut. The rest of us were out here, in [this].'],
+    ['two people had a nice day, inside a taxi', 'That taxi had its own nice day, with the windows shut. The rest of us were out here, in [this].'],
   ],
   'Remote does traffic lights': [
     ['Passenger is given control of traffic lights', 'The passenger had a remote for one small cloud, and it did the lights as well. We have had no complaints about it from them.'],
@@ -366,7 +366,7 @@ export const FUTURE_LOCAL: Covers = {
 
   /* The bollard */
   'Bollard gets twenty years': [
-    ['Bollard secures twenty-year position', 'It was sentenced to stay exactly where it is. Very few of our people can say the same.'],
+    ['Bollard secures twenty-year position', 'A bollard was sentenced to stay exactly where it is. Very few of our people can say the same.'],
     ['bollard gets twenty years, for standing there', 'That bollard never did anything but stand, and it got twenty years. We’re all just [standing there].'],
   ],
   'Passenger denies knowing bollard': [
@@ -411,23 +411,23 @@ export const FUTURE_LOCAL: Covers = {
   /* Next week */
   'Officer awaits own assault': [
     ['Officer and passenger plan crime for next week', 'The officer’s screen says that the passenger will assault her. Neither can see why, as they are getting on so well.'],
-    ['police say passenger will hit an officer. wait', 'It’s down for next week, on the police screen. Neither of them wants to. They’re both sitting there, [waiting].'],
+    ['police say passenger will hit an officer. wait', 'The crime’s down for next week, on the police screen. Neither of them wants it. They’re both sitting there, [waiting].'],
   ],
   'Passenger starts crime early': [
-    ['Passenger starts next week’s crime early', 'It was wasting police time. By asking about it, they have begun today, and saved everybody a journey.'],
+    ['Passenger starts next week’s crime early', 'The crime was wasting police time. By asking about it, the passenger has begun today, and saved everybody a journey.'],
     ['asking why the police stopped them is a crime', 'The crime’s “wasting police time”. They only did it because they got [stopped]. Read that again.'],
   ],
   'Library book crime averted': [
     ['Crime falls by one library book, in advance', 'A passenger was going to return a book late next week, and now will not. We are counting it as two.'],
-    ['police came about a library book. which one?', 'They sent an officer out for it, a week early, and nobody’s asked the title. What’s [in] that book?'],
+    ['police came about a library book. which one?', 'An officer went out over a library book, a week early, and nobody’s asked the title. What’s [in] that book?'],
   ],
   'Taxi leaves scene of future crime': [
     ['Police let taxi go, so it can flee next week', 'The passenger is down to leave the scene at high speed. The officer did not like to hold them up.'],
     ['police said that taxi would speed off. so it did', 'The screen said that a taxi was going to drive off fast. So it drove off [fast]. Which came first?'],
   ],
   'Passenger sorry about next week': [
-    ['Passenger’s apology arrives a week early', 'They said sorry for something they will do next week, and the officer was touched. We now take apologies a year ahead.'],
-    ['passenger’s said sorry for next week, in writing', 'They haven’t done anything yet. Now somebody’s got it signed. Next week, somebody only has to [do it].'],
+    ['Passenger’s apology arrives a week early', 'A passenger said sorry for something they will do next week, and the officer was touched. We now take apologies a year ahead.'],
+    ['passenger’s said sorry for next week, in writing', 'The passenger hasn’t done anything yet. Now somebody’s got it signed. Next week, somebody only has to [do it].'],
   ],
   'Next week’s crime goes to someone else': [
     ['Next week’s crime is given to somebody else', 'A passenger was down for a crime next week. A taxi driver had a look, and it has gone to somebody with more room for it.'],
@@ -444,8 +444,8 @@ export const FUTURE_LOCAL: Covers = {
     ['a sneeze counts as a signature now', 'A passenger shut their eyes for half a second, and they’d bought the fast lane, for a [family]. Who put pepper in the vents?'],
   ],
   'Sign worried about passenger': [
-    ['Fast lane sign is worried about passenger', 'It saw their eyes watering, and is finding them somebody to talk to. They had only been trying not to blink.'],
-    ['a road sign asked if somebody was all right', 'That sign’s been staring at them for a mile. Now it wants to [talk]. It waits till they’re tired.'],
+    ['Fast lane sign is worried about passenger', 'The sign saw a passenger’s eyes watering, and is finding somebody for them to talk to. They had only been trying not to blink.'],
+    ['a road sign asked if somebody was all right', 'A sign stared at a passenger for a mile. Now it wants to [talk]. It waits till they’re tired.'],
   ],
   'Passenger doesn’t blink': [
     ['Passenger sees whole city, by not blinking', 'Anybody who blinks at the fast lane has joined it. One passenger never blinked, and saw all of it. We are sorry about the middle.'],
@@ -492,12 +492,12 @@ export const FUTURE_LOCAL: Covers = {
 
   /* The seaside */
   'Washing machine goes into spin': [
-    ['Washing machine gives taxi a full spin', 'It had asked a taxi for a lift to the seaside, and began its long programme. There is now no cleaner car on the road.'],
+    ['Washing machine gives taxi a full spin', 'A washing machine got a lift to the seaside, and began its long programme. There is now no cleaner car on the road.'],
     ['a washing machine started by itself. in a taxi', 'The passenger gave a washing machine a lift, and it’s on the long programme. There’s something [going round] in it.'],
   ],
   'Tumble dryer gets carsick': [
     ['Washing machine and dryer enjoy trip to sea', 'A taxi gave a washing machine a lift, and it had brought a friend. The tumble dryer was unwell, in a warm and fluffy way.'],
-    ['washing machine gets a lift. so does its friend', 'It held up a sign, and a tumble dryer was waiting round the [corner]. Oldest trick on the road.'],
+    ['washing machine gets a lift. so does its friend', 'A washing machine held up a sign, and a tumble dryer was waiting round the [corner]. Oldest trick on the road.'],
   ],
   'Washing machine sees sea': [
     ['Washing machine is taken to see more water', 'After a long career indoors, a washing machine was taken to see the sea. It paid in change that it had found in pockets.'],
@@ -535,7 +535,7 @@ export const FUTURE_LOCAL: Covers = {
   ],
   'Something goes past': [
     ['Unseen train runs very smoothly', 'Something went past for four minutes, and moved a passenger’s hair. We do not know what it was, and it was very well run.'],
-    ['something invisible went by. it’s two miles long', 'It took four minutes at the level crossing, and it moved a passenger’s hair. I’ve worked it out. I’d like to be [wrong].'],
+    ['something invisible went by. it’s two miles long', 'Something took four minutes at the level crossing, and it moved a passenger’s hair. I’ve worked it out. I’d like to be [wrong].'],
   ],
   'Taxi beats train, says driver': [
     ['Driver’s win over train cannot be ruled out', 'There are no tracks, and there was no train. Kev Pickett says that he beat it, and no other result has come in.'],
@@ -644,7 +644,7 @@ export const FUTURE_LOCAL: Covers = {
     ['no lift goes to the tax office. on purpose', 'A passenger shouted up at the tax office, and money came down. Nobody’s ever seen who’s [up there]. Only the money.'],
   ],
   'Name closed by tax office': [
-    ['Tax office releases passenger from own name', 'They missed their appointment, and their file has been closed, with the name in it. There are others, and some are hardly used.'],
+    ['Tax office releases passenger from own name', 'The passenger missed an appointment, so their file is closed, with the name in it. There are others, and some are hardly used.'],
     ['the tax office closed somebody’s name', 'The tax office shut a file, and now nobody’s called that. They’ll get no tax, no letters and no post at all. I’m [jealous].'],
   ],
   'Car passes test by missing passenger': [
@@ -732,7 +732,7 @@ export const FUTURE_LOCAL: Covers = {
     ['a building cried at its wedding. one side only', 'They read the planning permission out at the wedding, and the building wept. So what’s in the [planning permission]?'],
   ],
   'Man moves in with new wife': [
-    ['Man marries block of flats, and ends his search', 'He has moved in with her. Several hundred people live there already, and he is fine with it.'],
+    ['Man marries block of flats, and ends his search', 'The man has moved in with his wife. Several hundred people live in her already, and he is fine with it.'],
     ['a man married a building. who had it checked?', 'There was no reading at the wedding, so they had a structural one. Somebody wanted the walls looked at. Ask which [wall].'],
   ],
   'Whole building comes out for choir': [
@@ -778,7 +778,7 @@ export const FUTURE_LOCAL: Covers = {
 
   /* What’s going on */
   'Sky isn’t advert, says advertiser': [
-    ['Advert in the sky is not an advert', 'It is a very large picture of something that happens to be for sale. Residents may enjoy it from any angle.'],
+    ['Advert in the sky is not an advert', 'The picture in the sky is very large, and what is in it happens to be for sale. Residents may enjoy it from any angle.'],
     ['who’s renting the sky?', 'They say that the thing in the sky isn’t an advert. I’ve never seen a sunset with a [phone number] on it.'],
   ],
   'Rain is safe, says what’s left of sign': [

@@ -1369,7 +1369,7 @@ const COVERS: Covers = {
   ],
   'Driver following somebody, socially': [
     ['Steve Normal follows somebody “socially”!', 'Steve left a passenger at the kerb and went after a man. Nobody has ever been followed socially, and we follow people for a living.'],
-    ['Mr Normal is following somebody, socially', 'He said so to his passenger, who was left at the kerb. One has been followed that way for years. It is exhausting.'],
+    ['Mr Normal is following somebody, socially', 'Mr Normal said so to his passenger, who was left at the kerb. One has been followed that way for years. It is exhausting.'],
   ],
   'Small dog stops taxi': [
     ['Small dog brings taxi to a standstill!', 'Tiny Morwenna saw a small dog, and needed a minute, and her passenger got nothing. If anybody has a picture of the dog, we will pay.'],
@@ -1851,7 +1851,7 @@ const COVERS: Covers = {
   /* Brenda's eleven seconds */
   'Passenger says “only” about seconds': [
     ['Passenger says “only eleven seconds” to Brenda!', 'Brenda Stopwatch has been explaining what is wrong with “only” ever since. Has anybody taken them any water?'],
-    ['Passenger says “only” to Brenda Stopwatch', 'The word was about eleven seconds, and she took it up. One knew a man who said it of a duchess.'],
+    ['Passenger says “only” to Brenda Stopwatch', 'The passenger said it of eleven seconds, and Brenda took it up. One knew a man who said it of a duchess.'],
   ],
   'Taxi waits until it isn’t early': [
     ['Taxi made to wait outside for being early!', 'Brenda Stopwatch sat her passenger at the kerb until they were on time. We have waited thirty years for a cab that was even late.'],
@@ -1923,7 +1923,7 @@ const COVERS: Covers = {
   ],
   'Aliens double-parked': [
     ['Aliens cross galaxy, and then double-park!', 'The aliens came all that way, and left it next to somebody’s hatchback. We say no welcome until they have been given a ticket.'],
-    ['Visitors from another world double-park', 'They have come a very long way to do it. One makes allowances, the first time.'],
+    ['Visitors from another world double-park', 'The aliens have come a very long way to do it. One makes allowances, the first time.'],
   ],
   'Swimming not advised': [
     ['Huge old thing wakes up in harbour!', 'The official advice is not to go swimming. We would like to thank the official, and ask what he does the rest of the year.'],

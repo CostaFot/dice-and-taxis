@@ -10,7 +10,7 @@ export const NORMAL_INSPECTIONS: Covers = {
   ],
   'Taxi filed under T, then C, then V': [
     ['Inspector loses entire taxi in filing cabinet!', 'The taxi is under T, or it is under C, or it is under V. We would like to know how big this cabinet is, and who else is in there.'],
-    ['Inspector files a taxi, three times', 'It went under T, then C, then V. One has not seen anything so well looked after since the good silver.'],
+    ['Inspector files a taxi, three times', 'The taxi went under T, then C, then V. One has not seen anything so well looked after since the good silver.'],
   ],
   'Man reads form to passenger': [
     ['Passenger forced to listen to an entire form!', 'The form is for not having the form. The inspector read all of it, and then he did the notes, and nobody was arrested.'],
@@ -29,7 +29,7 @@ export const NORMAL_INSPECTIONS: Covers = {
 /** Vera first, then Patch. */
 export const FUTURE_INSPECTIONS: Covers = {
   'Vending machine asked for its papers': [
-    ['Vending machine is asked for its papers', 'It had been serving without any. A taxi that was also stopped has chosen to be inspected another time.'],
+    ['Vending machine is asked for its papers', 'The machine had been serving without them. A taxi that was also stopped has chosen to be inspected another time.'],
     ['the inspector let that taxi go. why?', 'The inspector stopped to question a vending machine, and a taxi got away. Ask what the machine [saw]. It only sees hands.'],
   ],
   'Passenger given very long number': [
@@ -42,7 +42,7 @@ export const FUTURE_INSPECTIONS: Covers = {
   ],
   'Offence put off until next year': [
     ['Next year’s offences are available to reserve', 'One passenger is already booked in for theirs. They were paid for the wait, and say that they cannot remember doing it yet.'],
-    ['passenger’s crime isn’t till next year', 'They know what the passenger’s going to do, and they’ve paid them to wait for it. The date’s on the form, under the [coffee].'],
+    ['passenger’s crime isn’t till next year', 'The police know what a passenger’s going to do, and paid them to wait for it. The date’s on the form, under the [coffee].'],
   ],
   'Office gives passenger time back': [
     ['Passenger receives refund, in minutes', 'The time was returned in good condition, and traffic was held while it was put back. It is not usually returnable.'],
