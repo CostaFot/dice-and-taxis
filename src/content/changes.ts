@@ -23,7 +23,7 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.26.0',
+    version: '0.28.0',
     date: '2026-12-25',
     changes: [
       { says: 'You start in Normal City with 46 drivers. 12 more can turn up from level 4, and the other cities open at 5, 6 and 7.', ticket: 'COS-628', issue: 37 },
@@ -31,6 +31,21 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'A day with anything new in it ends with a page of cards. Tap one to turn it over. If you don’t, they turn over by themselves.', ticket: 'COS-628', issue: 37 },
       { says: 'The clock waits for you on the first booking of the day, until you tap a driver. The rest of the day doesn’t.', ticket: 'COS-628', issue: 37 },
       { says: 'Every city has an emblem: a cone, a chip, a castle or an octopus. They’re next to the names when you pick one.', ticket: 'COS-628', issue: 38 },
+    ],
+  },
+  {
+    version: '0.26.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The day starts with a button that says “Start day 1”. It starts day 1.', ticket: 'COS-624', issue: 37 },
+      { says: 'Your five appointments are five stamps, and they’re the same five on every screen.', ticket: 'COS-624', issue: 37 },
+      { says: 'An appointment says when to be there and what it pays. Tap the time to see how long the rest takes.', ticket: 'COS-624', issue: 37 },
+      { says: 'Whatever’s going on in the city is one line, with a + or a −. Tap it for the whole story.', ticket: 'COS-624', issue: 37 },
+      { says: 'How long the ride takes is on the map, on the road it’s about.', ticket: 'COS-624', issue: 37 },
+      { says: 'In the car it says where you’re going, by when, and how early that’s going to be.', ticket: 'COS-624', issue: 37 },
+      { says: 'When something happens, how early or late you are hangs under the clock while you choose.', ticket: 'COS-624', issue: 43 },
+      { says: 'The end of a journey starts with what happened, in the order it happened.', ticket: 'COS-624', issue: 37 },
+      { says: 'Drivers you haven’t met wait behind a button on the home screen. They don’t mind.', ticket: 'COS-624', issue: 37 },
     ],
   },
   {

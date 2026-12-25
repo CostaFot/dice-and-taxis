@@ -127,8 +127,9 @@ function marked(city: CityPlan, { shut, slow }: Trouble) {
 }
 
 const Marks = ({ marks, widths }: { marks: ReturnType<typeof marked>; widths: Record<RoadKind, number> }) =>
-  marks.map(({ how, kind, d }) => (
-    <g key={`${how}-${kind}`} className={`map-${how}`} fill="none">
+  marks.map(({ how, kind, d }, i) => (
+    // Two things at once can both slow down the same kind of road.
+    <g key={`${how}-${kind}-${i}`} className={`map-${how}`} fill="none">
       <path d={d} strokeWidth={widths[kind] + 1} />
       <path d={d} strokeWidth={widths[kind] - 4} />
       <path d={d} strokeWidth={widths[kind] - 4} />
@@ -436,6 +437,7 @@ export function CityMap({
   routes,
   along = [],
   nudged,
+  above,
   children,
 }: {
   city: CityId;
@@ -460,6 +462,8 @@ export function CityMap({
   along?: readonly (readonly NodeId[])[];
   /** A landmark that somebody's just tapped. `n` is different each time. */
   nudged?: { id: LandmarkId; n: number };
+  /** What's got to be read whatever the weather. */
+  above?: ReactNode;
   children?: ReactNode;
 }) {
   const key = conditions.map(keyOf).join();
@@ -506,6 +510,11 @@ export function CityMap({
         </g>
       </svg>
       <Layer ref={over} hidden />
+      {above && (
+        <svg {...paper}>
+          <g {...moves}>{above}</g>
+        </svg>
+      )}
     </div>
   );
 }
@@ -583,6 +592,23 @@ export function YouMarker({ x, y, k }: Point & { k: number }) {
     <g style={{ transform: `translate(${x}px, ${y}px) scale(${k})` }}>
       <circle className="you-pulse" r={18} fill="var(--blue)" />
       <circle r={8} fill="var(--blue)" stroke="#fff" strokeWidth={3.2} />
+    </g>
+  );
+}
+
+/** How long a way there takes, and half the room it needs on screen. */
+export const lengthOf = (minutes: number) => {
+  const says = `${Math.round(minutes)} min`;
+  return { says, half: { x: says.length * 3.7 + 8, y: 12 } };
+};
+
+/** That, on the road it's about, or this many CSS pixels away from it. */
+export function RideLength({ x, y, across, down, k, minutes }: Point & { across: number; down: number; k: number; minutes: number }) {
+  const { says, half } = lengthOf(minutes);
+  return (
+    <g style={{ transform: `translate(${x}px, ${y}px) scale(${k}) translate(${across}px, ${down}px)` }} className="ride-length">
+      <rect x={-half.x} y={-half.y} width={half.x * 2} height={half.y * 2} rx={6} strokeWidth={2} />
+      <text y={5.4}>{says}</text>
     </g>
   );
 }

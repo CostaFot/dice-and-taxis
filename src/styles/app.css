@@ -386,6 +386,23 @@ q > .mention:first-child {
   flex: none;
 }
 
+/* What the number is, over it. There are other times on the screen, and this is the only one that moves. */
+.pill-clock > span {
+  display: grid;
+  justify-items: start;
+  font-size: 23px;
+  line-height: 0.92;
+}
+
+.pill-clock small {
+  font: 600 12px/0.9 var(--text);
+  color: var(--ink-2);
+}
+
+.pill:is(.pill-last, .pill-late, .pill-paused) small {
+  color: inherit;
+}
+
 /* Hangs down from the clock, on whatever's under the strip. */
 .clock-note {
   position: absolute;
@@ -398,6 +415,28 @@ q > .mention:first-child {
   font-size: 15px;
   font-weight: 600;
   line-height: 1.2;
+}
+
+/* The same colours as the countdown, which isn't there while you're choosing. */
+.clock-note strong {
+  display: block;
+  font-size: 17px;
+  color: var(--good);
+}
+
+.clock-note .spare-soon {
+  color: var(--warn);
+}
+
+.clock-note :is(.spare-last, .spare-late) {
+  color: var(--bad);
+}
+
+/* No room for both above whatever the driver's got a gauge for. The two bars by the time say that it's stopped. */
+@container phone (max-height: 600px) {
+  .clock-note strong + span {
+    display: none;
+  }
 }
 
 .pill-last,
@@ -472,37 +511,6 @@ q > .mention:first-child {
     background: var(--flame);
     transform: scale(0.92);
   }
-}
-
-.pips {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 8px;
-}
-
-.pip {
-  display: grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2.5px solid var(--line);
-  color: #fff;
-}
-
-.pip-now {
-  border-color: var(--cab);
-}
-
-.pip-kept {
-  border-color: var(--go);
-  background: var(--go);
-}
-
-.pip-missed {
-  border-color: var(--flame);
-  background: var(--flame);
 }
 
 .badges {
@@ -760,21 +768,17 @@ q > .mention:first-child {
 
 /* The next appointment */
 
+/* Nobody should have to scroll to find out what they're letting themselves in for. On the shortest phones that can take
+   all the room there is, and then the map goes. */
 .sheet-brief {
-  max-height: calc(100% - clamp(140px, 24cqh, 210px));
-}
-
-/* Two ways take up more room than one button, and nobody should have to scroll to find out what they're choosing.
-   On the shortest phones that's all the room there is, so the map goes. */
-.sheet-brief:has(.which-way) {
-  max-height: calc(100% - 44px - clamp(0px, 200cqh - 1110px, clamp(56px, 9.5cqh, 130px)));
+  max-height: calc(100% - var(--strip));
 }
 
 .where {
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-bottom: -4px;
+  margin-top: -4px;
   font-size: 15px;
   font-weight: 700;
   color: var(--ink-2);
@@ -782,10 +786,6 @@ q > .mention:first-child {
 
 .where svg {
   flex: none;
-}
-
-.where span:last-child {
-  margin-left: auto;
 }
 
 .facts {
@@ -873,11 +873,6 @@ q > .mention:first-child {
 .condition h3 {
   margin-bottom: 1px;
   font-size: 21px;
-}
-
-.condition h3 small {
-  margin-left: 6px;
-  font: 500 14px var(--text);
 }
 
 .which-way {
@@ -2236,12 +2231,27 @@ q > .mention:first-child {
 /* The receipt, and the end of the day */
 
 .results-top {
-  justify-content: space-between;
-  padding-inline: 6px 4px;
+  gap: 8px;
+  padding-inline: 12px 4px;
+}
+
+/* What it all came to, next to what you've got. */
+.made {
+  margin-left: auto;
+  color: var(--good);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.made-less {
+  color: var(--bad);
+}
+
+.results-top :not(.made) + strong {
+  margin-left: auto;
 }
 
 .results-top strong {
-  margin-left: auto;
   font-size: 25px;
   line-height: 1;
 }
@@ -2359,6 +2369,27 @@ q > .mention:first-child {
   background: var(--card);
   font-size: 15px;
   line-height: 1.22;
+}
+
+/* They happened in this order. Whatever somebody turned into is part of the one before it. */
+.highlights {
+  counter-reset: happened;
+}
+
+.highlight:not(.highlight-turned) {
+  counter-increment: happened;
+}
+
+.highlight::before {
+  content: counter(happened);
+  flex: none;
+  width: 14px;
+  font: italic 800 20px/0.95 var(--display);
+  text-align: center;
+}
+
+.highlight-turned::before {
+  content: '';
 }
 
 .highlight .portrait {
@@ -2573,7 +2604,11 @@ q > .mention:first-child {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 12px;
+  gap: 7px 14px;
+}
+
+.today .lead {
+  grid-column: 1 / -1;
 }
 
 .today h1 {
@@ -2694,6 +2729,14 @@ q > .mention:first-child {
   color: var(--ink-2);
   font-size: 26px;
   position: relative;
+}
+
+/* All the rest of them, for whoever wants to know. */
+.strangers {
+  margin-top: 8px;
+  margin-bottom: 3px;
+  min-height: 46px;
+  font-size: 21px;
 }
 
 /* Which city, for the ones who only work in one. */
