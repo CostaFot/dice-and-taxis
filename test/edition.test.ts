@@ -117,9 +117,9 @@ describe('what the two papers have to say', () => {
   it('can all be printed, under its own headline', () => {
     for (const { city, press, news, cover } of covers) {
       const { lead, comments } = frontPage(dayWith(news, city, press), press);
-      expect(lead.news).toBe(news);
+      if (!news.includes('{')) expect(lead.news).toBe(news);
       if (!cover.join().includes('{')) expect(comments).toMatchObject({ happened: cover[0], says: cover.slice(1) });
-      expect(JSON.stringify(comments), news).not.toMatch(/[{]\w+[}]/);
+      expect(JSON.stringify([lead.news, comments]), news).not.toMatch(/[{]\w+[}]/);
     }
   });
 });

@@ -3,6 +3,7 @@ import { play, STYLES, type Style } from '../scripts/bot.ts';
 import { CITIES, OPEN } from '../src/content/cities.ts';
 import { ENCOUNTERS, encounter as encounterById } from '../src/content/encounters.ts';
 import { AGAIN, INSPECTOR } from '../src/content/inspector.ts';
+import { PRESSES } from '../src/content/papers/index.ts';
 import { PERK_LIST, PERKS } from '../src/content/perks.ts';
 import { behindBy, gapAfter, isChased, isUnusual, journeyFor, losing, whereHeCatches, whereHeIs } from '../src/game/chase.ts';
 import { perform } from '../src/game/engine.ts';
@@ -349,9 +350,14 @@ describe('being caught', () => {
     expect(paid).toBeGreaterThan(free + 0.2);
   });
 
-  it('is somebody’s fault on the front page', () => {
+  it('is somebody’s fault on the front page, and both of the other papers have something to say', async () => {
     const highlight = { encounter: { id: him.id, band: null, because: null, conditions: [] } } as unknown as Highlight;
     expect(kindOf(highlight)).toBe('strange');
+    for (const city of HERE) {
+      const { covers } = await PRESSES[city]();
+      const { outcomes } = tale({ city }, { id: him.id, conditions: [] });
+      for (const news of [...Object.values(outcomes).map((outcome) => outcome.news), INSPECTOR.cities[city].away.news]) expect(covers[news], news).toHaveLength(3);
+    }
     expect(outcomesOf(him)).toHaveLength(HERE.length * 4);
   });
 });

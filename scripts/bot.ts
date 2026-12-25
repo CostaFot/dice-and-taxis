@@ -1,5 +1,6 @@
 import { driver } from '../src/content/drivers.ts';
 import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
+import { INSPECTOR } from '../src/content/inspector.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { acceptChance, couldWait, offerBy, priceOf, ready } from '../src/game/booking.ts';
 import { benefitsFrom } from '../src/game/companies.ts';
@@ -10,7 +11,7 @@ import { type Likely, likely } from '../src/game/likely.ts';
 import { frontPage } from '../src/game/paper.ts';
 import { movesNow, type Offered } from '../src/game/powers.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
-import { canChoose, oddsFor, refusalOf } from '../src/game/ride.ts';
+import { canChoose, fill, oddsFor, refusalOf } from '../src/game/ride.ts';
 import { startRun, wayOf } from '../src/game/run.ts';
 import { type Range, type Stake, stakesFor } from '../src/game/stakes.ts';
 import { timeLeft } from '../src/game/time.ts';
@@ -295,19 +296,35 @@ function endingOf(news: string): Highlight['encounter'] & { good: boolean } {
       if (band) return { id, band, because: null, conditions, good: band === 'fine' || band === 'brilliant' };
     }
   }
+  // Losing the inspector isn't one of the ways that meeting him can go.
+  if (Object.values(INSPECTOR.cities).some(({ away }) => away.news === news)) return { id: INSPECTOR.id, band: null, because: null, conditions: [], good: true };
   throw new Error(`No encounter ends with “${news}”`);
+}
+
+/** Days that have been played, for whoever wants to change something in one. */
+const PLAYED = new Map<string, Run>();
+
+function playedDay(seed: number, city: CityId): Run {
+  const name = `${city} ${seed}`;
+  let run = PLAYED.get(name);
+  if (!run) {
+    run = startRun({ seed, city, loadout: loadoutFor(newSave()) });
+    play(run, STYLES[seed % STYLES.length] as Style);
+    PLAYED.set(name, run);
+  }
+  return structuredClone(run);
 }
 
 /** A day in this city that leads with exactly this, by its headline. It's one that somebody played, with one thing in it swapped. */
 export function dayWith(news: string, city: CityId, press: Press): Run {
   const { good, ...encounter } = endingOf(news);
   for (let seed = 1; seed < 100; seed++) {
-    const run = startRun({ seed, city, loadout: loadoutFor(newSave()) });
-    play(run, STYLES[seed % STYLES.length] as Style);
+    const run = playedDay(seed, city);
     const highlight = run.results.flatMap(({ highlights }) => highlights).find((each) => each.encounter);
     if (!highlight) continue;
-    Object.assign(highlight, { news, encounter, good });
-    if (frontPage(run, press).lead.news === news) return run;
+    const told = fill(news, driver(highlight.driver));
+    Object.assign(highlight, { news: told, encounter, good });
+    if (frontPage(run, press).lead.news === told) return run;
   }
   throw new Error(`Nothing leads with “${news}”`);
 }
