@@ -14,7 +14,7 @@ export const theme: Theme = {
   idea: 'A jolly tune for a lot of people on one rope. It goes up a step each time they pull, and something very big and very low comes down a step to meet it. They let go, and everybody claps, and there’s tea.',
   cities: {
     eldritch: {
-      how: 'An accordion, a fiddle, and as many hands as there are. Whatever’s on the other end is a horn and a lot of humming. While they’re having their tea, it tries the tune by itself, slowly, and gets it right.',
+      how: 'An accordion goes up a step with every pull. A horn comes down a step to meet it, and it doesn’t sound worried.',
       band: () => {
         const heave = (by: number) => shift(comp('G D7', "b' x' f' x' b' x' x' ."), by).replace(/^((?:\S+ ){7}\S+) /, '$1 | ');
         const all = (line: (by: number, low: string) => string, last = 4): string => PULLS.slice(0, last).map(([by, low]) => line(by, low)).join(' | ');

@@ -27,7 +27,7 @@ export const theme: Theme = {
   idea: 'Three happy notes that don’t belong to the key that everything else is in. They’re always exactly the same three, and nothing ever explains them.',
   cities: {
     normal: {
-      how: 'A bandstand, on a Sunday, playing something nobody could mind. And a whistle, from inside the picnic.',
+      how: 'A bandstand, on a sunny Sunday. There’s a whistle as well, and it’s coming from inside the picnic.',
       band: () => {
         const park = (chords: string) => comp(chords, "b*2' x*2' f*2' x*2' |", { mid: 'G3', low: 'G2', size: 2 });
         return {
@@ -58,7 +58,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The calm music from a very calm lift. It’s been serviced. The three notes aren’t on the diagram, and they aren’t on the invoice.',
+      how: 'The calm music from a very calm lift. Three of the notes aren’t in the manual, and they sound very happy.',
       band: () => {
         const lift = (chords: string) => comp(chords, "x*3' . . x*2' . |", { mid: 'E4', size: 4 });
         const low = (notes: string) => notes.split(' ').map((note) => `${note}*3' . ${note}' . . .`).join(' | ');
@@ -92,7 +92,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Three good musicians and a pleasant tune in a rose garden. There’s something in the roses with a tin whistle, and it’s having the best day of its life.',
+      how: 'Three musicians, in a rose garden. There’s something in the roses with a tin whistle, having a lovely time.',
       band: () => {
         const garden = (chords: string) => comp(chords, "b*2 2 3 f*2 3 2 |", { mid: 'E4', low: 'G2', size: 3 });
         return {
@@ -123,7 +123,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A perfectly good quartet on the esplanade, in C. There’s something in the water that isn’t, and every so often it comes up to say so.',
+      how: 'A clarinet and a cello, both in the right key. Something in the water isn’t, and it keeps coming up to say so.',
       band: () => {
         const front = (chords: string) => comp(chords, 'b*2 2 3 f*2 3 2 |', { mid: 'E4', low: 'G2', size: 3 }).replace(/ \|$/, '');
         const held = (notes: string) => notes.split(' ').map((note) => `${note}*7, .`).join(' | ');

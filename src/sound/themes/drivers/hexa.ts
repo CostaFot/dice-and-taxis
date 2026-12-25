@@ -43,7 +43,7 @@ export const theme: Theme = {
   idea: 'Harmony the size of a cathedral, played by something the size of a teapot. It’s always both at once, so it’s never only grand and never only sweet.',
   cities: {
     normal: {
-      how: 'A toy piano with one leg missing, playing something that predates the sun. Behind it, exactly as serious, there’s the organ it thinks it is.',
+      how: 'A toy piano with one leg missing plays something older than the sun. The organ behind it is just as serious.',
       band: () => ({
         step: 0.19,
         bar: 8,
@@ -71,7 +71,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'A musical birthday card with the whole of space in it. The battery’s nearly flat, and it’s talking about eternity.',
+      how: 'A musical birthday card, with all of space in it. The battery’s nearly flat, and it’s talking about eternity.',
       band: () => ({
         step: 0.18,
         bar: 8,
@@ -100,7 +100,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'A choir that only sings at the end of the world, and a musical box that’s got the same part. They’ve agreed to share it. The box is louder.',
+      how: 'A choir that only sings at the end of the world, and a musical box with the same part. The box is louder.',
       band: () => {
         const by = -3;
         return {
@@ -129,7 +129,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'The organ in the chapel at low water, and something tiny sitting on the top key. Then the tide comes in and the organ has to stop, and you find out which of them was playing it.',
+      how: 'An organ, in a chapel by the sea. Something tiny’s sitting on the top key, and it thinks that it’s the organist.',
       band: () => {
         const by = -1;
         const feet = (line: string) => long2(line).replace('C2+C3', 'C3');

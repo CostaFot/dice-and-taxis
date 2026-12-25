@@ -48,7 +48,7 @@ export interface Theme {
   motif: string;
   /** What it says about them, for whoever changes it next. */
   idea: string;
-  /** `rage` is for anybody who turns the lights red. */
+  /** `how` is who's in the band, for anybody who plays it in a dossier. `rage` is for anybody who turns the lights red. */
   cities: Partial<Record<CityId, { how: string; band: () => Arrangement; rage?: Rage }>>;
 }
 
@@ -317,6 +317,12 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
     clock: () => ({ began, step }),
     walls,
   };
+}
+
+/** Seconds from the first note to the last one that anybody starts, for the beginning, once round the middle, and the end. */
+export function onceThrough({ step, open, body, close }: Arrangement): number {
+  const lands = Math.max(0, ...readSection(close).events.map(({ at }) => at));
+  return step * ((open.length > 0 ? readSection(open).steps : 0) + readSection(body).steps + lands);
 }
 
 /** The name of everything a band's going to want worked out, in the order it'll want it. */

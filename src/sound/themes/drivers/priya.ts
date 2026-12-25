@@ -42,7 +42,7 @@ export const theme: Theme = {
   idea: 'One short tune passed from hand to hand. Nobody gets to play more than three notes of it, and somebody else always catches it just in time.',
   cities: {
     normal: {
-      how: 'Six people backstage in socks. It goes clarinet, marimba, trumpet, bassoon, celesta, trombone, and nobody’s ever where you left them.',
+      how: 'Six people pass one tune round, backstage, in their socks. They get three notes each, and it never touches the floor.',
       band: () => {
         const hands: Hand[] = [
           { by: 'clarinet', up: 0, loud: 1, pan: -0.5 },
@@ -85,7 +85,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'One tune and six speakers, and only one of them’s working at any moment. She’s holding the fuse box open with her knee.',
+      how: 'One tune, and six speakers that take turns to work. Priya’s holding the fuse box shut with her knee.',
       band: () => {
         const hands: Hand[] = [
           { by: 'tines', up: 0, loud: 0.95, pan: -0.7 },
@@ -133,7 +133,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A bucket chain, in the castle kitchen, and it’s going rather well. A lute, a recorder, some bells, a bassoon, a psaltery and whoever’s nearest.',
+      how: 'Everybody in the castle kitchen passes the tune along, like a hot dish. The bassoon’s the one without a cloth.',
       band: () => {
         const by = -2;
         const hands: Hand[] = [
@@ -174,7 +174,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A tune being handed up out of a flooded cellar, and it hasn’t got wet yet. There are six of them on the steps. Somebody’s counted, and there are seven.',
+      how: 'Six people are handing a tune up out of a flooded cellar, and it’s still dry. Somebody’s counted seven.',
       band: () => {
         const hands: Hand[] = [
           { by: 'oboe', up: 0, loud: 0.95, pan: -0.45 },

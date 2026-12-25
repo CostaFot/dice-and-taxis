@@ -42,7 +42,7 @@ export const theme: Theme = {
   idea: 'Two cheerful tunes, one in each hand. Neither of them gets to the end, because the other one rings.',
   cities: {
     normal: {
-      how: 'A marimba in one ear and a xylophone in the other, in different keys. The bass and drums go along with whoever spoke last. Once, he puts one down, and it’s for his mum.',
+      how: 'A marimba in one ear and a xylophone in the other. Neither of them gets to finish, because the other one rings.',
       band: () => {
         const bassE = "Eb3' . . Bb2' C3' . . Bb2'";
         const low = (calls: readonly Call[]) => go(calls, "C3' . . G2' A2' . . G2'", bassE);

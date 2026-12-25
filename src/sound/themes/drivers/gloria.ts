@@ -18,7 +18,7 @@ export const theme: Theme = {
   idea: 'One bright chord that stops everything dead, like a flash. Then a scramble over the bins to get the next one from a better angle, and a better angle’s always a third further up.',
   cities: {
     normal: {
-      how: 'A small brass section jumps out from behind a hedge. In between it’s all plucked strings on tiptoe, and a muted trumpet that’s only asking.',
+      how: 'A trumpet and a sax jump out from behind a hedge. Then everybody tiptoes off to find a better hedge.',
       band: () => {
         const pop = (line: (from: number) => string) => FROM.map((from) => `${line(from)} ${rest(48)}`).join(' | ');
         const run = FROM.map((from) => `${rest(56)} ${scramble(from)}`).join(' | ');
@@ -58,7 +58,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'It goes off in bursts of three now. In between there’s a small machine feeling its way along a wall, and it’s got your best side already.',
+      how: 'It goes off in bursts of three, like a camera. In between, a small machine works out which is your best side.',
       band: () => {
         const burst = (from: number, gone: number) => `${flash(from)}' . {0.62} ${flash(from)}' . {0.36} ${flash(from)}' . {1} ${rest(gone)}`;
         const feel = (line: string) => `${rest(16)} | ${line}`;
@@ -95,7 +95,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'She’s got a man with a harp and two with bells, and they all have to be carried over the hedge as well. A bassoon keeps lookout.',
+      how: 'Every flash is a harp, some bells and a choir. They all have to get over the hedge while a bassoon keeps lookout.',
       band: () => {
         const spot = (line: string, down = -2) => shift(line, down);
         const all = (from: number) => spot(flash(from));
@@ -134,7 +134,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'It goes off underwater, so it’s slow and green and everything holds still for it. In between she’s wading after it with her shoes in her hand.',
+      how: 'Her flash goes off underwater, very slowly. A bass clarinet wades after it, with its shoes in its hand.',
       band: () => {
         const glow = (from: number) => flash(from);
         const wade = `${rest(8)} E3*2, . . G#3*2, . . | B3*2, . . A3*2, . . G#3*2, . . E3*2, . . | C#3*2, . . E3*2, . . A3*2, . . F#3*2, . . | E3*4, ${rest(12)}`;

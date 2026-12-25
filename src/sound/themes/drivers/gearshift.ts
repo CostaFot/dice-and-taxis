@@ -57,7 +57,7 @@ export const theme: Theme = {
   idea: 'Separate parts that don’t seem to go together. One after another they click into place, until there’s one upright, honest chord. Then he checks them all again.',
   cities: {
     normal: {
-      how: 'Five things off a workbench: a bassoon, a plucked cello, a marimba, an electric piano and a vibraphone. Somebody’s tapping each one with a spanner and nodding.',
+      how: 'A bassoon, a marimba and an electric piano, on a workbench. Somebody taps each one with a spanner, and nods.',
       band: () => {
         const bays: Bay[] = [
           { by: 'bassoon', up: 0, loud: 1.05, pan: -0.2 },
@@ -89,7 +89,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A thing the height of a building, folding itself up small enough for the airport. Everything on it locks, and says so. It’s very proud of the seat belts.',
+      how: 'Something as tall as a building folds itself up for the airport. Every part locks, and says that it has.',
       band: () => {
         const bays: Bay[] = [
           { by: 'fmBass', up: -12, loud: 1.05, pan: 0 },
@@ -121,7 +121,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A suit of armour getting dressed by itself. Greaves, breastplate, gauntlets, visor, and a small bell on top that it’s been asked about.',
+      how: 'A suit of armour, getting dressed by itself. There’s a small bell on top, and it’s been asked about the bell.',
       band: () => {
         const bays: Bay[] = [
           { by: 'gamba', up: -2, loud: 1, pan: -0.2 },
@@ -152,7 +152,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A pump house, starting up. Pedal, bellows, valve, wheel and a whistle, and one at a time they fall in. There’s a drip as well. He hasn’t found the drip.',
+      how: 'A pump house, starting up, one part at a time. There’s a drip as well. He hasn’t found the drip.',
       band: () => {
         const by = -4;
         const bays: Bay[] = [

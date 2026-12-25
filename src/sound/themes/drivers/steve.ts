@@ -18,7 +18,7 @@ export const theme: Theme = {
   idea: 'The most ordinary tune that anybody could write, square and tidy, and he leans on the second beat of every bar the whole way through. Nothing else about it’s wrong.',
   cities: {
     normal: {
-      how: 'A school hall: piano, one oboe, and somebody on the cymbal who’s been told that it goes on two.',
+      how: 'A school band, with a piano and an oboe. The cymbal’s always on the wrong beat, and they’ve all agreed not to look.',
       band: () => {
         const left = (chords: string) => comp(chords, "b*2, xf*2! b*2, x*2, |", { mid: 'G3', low: 'G2' });
         const A = 'C G7 C G7';
@@ -59,7 +59,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'What plays while you’re on hold to a very reliable company. The machine that makes it was given one number wrong, on the first day.',
+      how: 'The music you get while you’re on hold. The machine that makes it was given one wrong number, on its first day.',
       band: () => {
         const pad = (chords: string) => comp(chords, 'x*8 |', { mid: 'B3', size: 4 });
         const pluck = (chords: string) => comp(chords, '1 3 4 3 2 3 4 3 |', { mid: 'C5', size: 4 });
@@ -103,7 +103,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'The village band, who’ve rehearsed. Everybody’s danced to it for four hundred years, and everybody comes down on the wrong foot.',
+      how: 'The village band. Everybody’s danced to this for four hundred years, and everybody comes down on the wrong foot.',
       band: () => {
         const strum = (chords: string) => comp(chords, "b' . x! . f' . x' . |", { mid: 'E4', low: 'C3' });
         const A = 'C G C G';
@@ -146,7 +146,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A bandstand orchestra that leans on the third beat, then the first, then one that isn’t there. His is the only part you could set a watch by, and by the end they have.',
+      how: 'A wet piano and a tuba can’t agree where the beat is. They’ve started setting their watches by Steve.',
       band: () => {
         // Everybody's got their own idea of where it goes, and it's a new one every bar.
         const LEANS = ["b, . x, . X . x, .", "X . b, . x, . x, .", "b, . x, . x, X . x,", "b, . x, . x, . X ."];

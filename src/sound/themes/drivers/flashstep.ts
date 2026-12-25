@@ -36,7 +36,7 @@ export const theme: Theme = {
   idea: 'It’s been playing for a while before you notice, quietly, behind something else. You only find out that it was there when it stops.',
   cities: {
     normal: {
-      how: 'A piano being thoughtful over a cello, with nothing at all the matter. There’s a nylon guitar behind the curtain. There was.',
+      how: 'A piano and a cello. There’s a guitar behind the curtain, and you’ll notice it when it stops.',
       band: () => ({
         step: 0.127,
         bar: 8,
@@ -61,7 +61,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'A long, clean tone, like a lobby. The building’s had something running underneath since before it was built, and nobody’s found the off switch, because it’s got one.',
+      how: 'A clean, empty lobby. Something’s been running underneath it since before it was built.',
       band: () => ({
         step: 0.119,
         bar: 8,
@@ -85,7 +85,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'Viols, at a banquet, playing something about a swan. The lute isn’t on the list of musicians. It isn’t on any list.',
+      how: 'Viols, playing at a banquet. There’s a lute as well, and it isn’t on the list of musicians.',
       band: () => {
         const by = (line: string) => shift(line, 2);
         return {
@@ -112,7 +112,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'There’s a band on the pier, playing something slow about the sea. There’s somebody under the boards, keeping up with it. The band think that’s the sea.',
+      how: 'A band plays something slow on the pier. Somebody’s joined in from underneath, and the band thinks it’s the sea.',
       band: () => {
         const by = (line: string) => shift(line, -1);
         return {

@@ -14,7 +14,7 @@ export const theme: Theme = {
   idea: 'Something creeps up the stairs, one step at a time, and stops outside the door. Then there’s a sigh and a rubber stamp. It’s never what you were afraid of, and it’s always another form.',
   cities: {
     eldritch: {
-      how: 'Plucked strings on the stairs, and a clarinet that’s had a long day. The third thing goes up twice as many stairs, and it’s a cat. Then she gets four bars of an evening off, and four more, and there’s somebody on the stairs.',
+      how: 'Plucked strings creep up the stairs and stop at the door. A clarinet sighs, and somebody stamps the form.',
       band: () => {
         const stairs = 'x . x . x . x . | x . x . X . . .';
         const knock = '. . . . . . . . | . . . . . . x X';

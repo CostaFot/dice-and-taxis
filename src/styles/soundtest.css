@@ -1,0 +1,69 @@
+/* Somebody's music in their dossier: a button for each city, like the ones on a car radio, and a panel that says who's playing. */
+
+.tunes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.tune {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 48px;
+  border-radius: var(--round);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.tune.picked {
+  background: var(--field);
+  color: var(--ink);
+}
+
+.tune[aria-disabled='true'] {
+  background: var(--shade);
+  color: var(--ink-2);
+}
+
+.tune[aria-disabled='true'] .emblem {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* As tall as the most there ever is to say, so that it's the same height whoever's playing. */
+.tune-says {
+  position: relative;
+  display: flow-root;
+  min-height: 78px;
+  overflow: hidden;
+  padding: 8px 12px 11px;
+  font-size: 15px;
+  line-height: 1.26;
+  text-wrap: pretty;
+}
+
+/* How much of it there's been. */
+.tune-left {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--press);
+  transform-origin: left;
+  animation: tune-left var(--long) linear both;
+}
+
+@keyframes tune-left {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* It hardly moves, and at any other speed it'd be wrong. */
+@media (prefers-reduced-motion: reduce) {
+  .tune-left {
+    animation-duration: var(--long) !important;
+  }
+}

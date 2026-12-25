@@ -24,7 +24,7 @@ export const theme: Theme = {
   idea: 'A short, cool, exact line. Each time it comes round there’s another beat missing, and the join’s perfect. She hasn’t noticed.',
   cities: {
     normal: {
-      how: 'A marimba and a bass clarinet in very clean shoes. A clarinet holds one long note over the top, and somebody’s counting on a wood block.',
+      how: 'A marimba and a bass clarinet. Every time round there’s one beat missing, and the join’s perfect.',
       band: () => ({
         step: 0.196,
         bar: 30,
@@ -53,7 +53,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'A very expensive scanner, going down the list. It’s quicker each time, and it’s marked every one of them as done.',
+      how: 'A very expensive scanner, going down its list. It’s quicker every time, and it’s marked all of them as done.',
       band: () => {
         const double = (by: number) => shift(LINES.map((notes) => notes.map((note, i) => (i % 2 ? `${note}' .` : `${note}' ${shift(note, 12)}'`)).join(' ')).join(' '), by);
         const wide = (what: string) => LINES.map((notes) => `${what}*3' ${rest(notes.length * 2 - 3)}`).join(' ');
@@ -87,7 +87,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'An apothecary’s spinet, with a recorder reading out the label. The cure’s been getting shorter for years and nobody’s come back to say.',
+      how: 'A spinet makes up the medicine, and a recorder reads out the label. There’s a bit less in the bottle every time.',
       band: () => ({
         step: 0.21,
         bar: 30,
@@ -114,7 +114,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'An examination by lamplight. There’s one thing fewer on the list each time the lamp comes round, and she’s very pleased with how quick it’s getting.',
+      how: 'A piano and a cello examine somebody by lamplight. Each time, there’s one thing fewer to check.',
       band: () => ({
         step: 0.226,
         bar: 30,

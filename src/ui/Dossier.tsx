@@ -9,13 +9,14 @@ import { PAPER } from '../content/paper.ts';
 import { TRAITS } from '../content/traits.ts';
 import { hasNews, isOpenBook, outAfter } from '../game/familiar.ts';
 import { formsOf } from '../game/powers.ts';
-import { type History, historyWith, type Trip } from '../game/progress.ts';
+import { citiesWith, type History, historyWith, type Trip } from '../game/progress.ts';
 import { FAMILIAR, REVIEW } from '../game/tuning.ts';
 import type { Driver, DriverId } from '../game/types.ts';
 import { say } from '../sound/desk.ts';
 import { CityEmblem } from './CityEmblem.tsx';
 import { useFlick } from './hooks.ts';
 import { Speech, Stars, TraitLine } from './parts.tsx';
+import { SoundTest } from './SoundTest.tsx';
 import { game, useStore } from './store.ts';
 
 /**
@@ -157,6 +158,7 @@ function File({ id, read, way, shut }: { id: DriverId; read: number; way: number
   const file = DOSSIERS[id];
   const history = useMemo(() => historyWith(save, run)[id], [save, run, id]);
   const trips = history?.trips ?? 0;
+  const heard = history ? citiesWith(id, history) : [];
   const out = outAfter(id, trips);
   const known = (run ?? save).known.includes(id);
   const city = run?.city ?? 'normal';
@@ -227,6 +229,7 @@ function File({ id, read, way, shut }: { id: DriverId; read: number; way: number
             </ul>
           </section>
         )}
+        {heard.length > 0 && <SoundTest d={d} heard={heard} />}
         {history && <Past d={d} history={history} />}
         <p className="small center">
           {isOpenBook(id, trips) ? `That’s everything anybody knows about ${d.short}.` : trips === 0 ? 'The rest only comes out in the car.' : `There’s more to ${d.short} than this.`}

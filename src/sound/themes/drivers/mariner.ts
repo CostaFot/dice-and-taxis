@@ -27,7 +27,7 @@ export const theme: Theme = {
   idea: 'Something enormous announces itself, and a man with a guitar answers as if he’d only asked the time. By the end they’ve joined up, and you can’t say which of them’s in charge.',
   cities: {
     normal: {
-      how: 'An army band that’s been put up over a saloon. The horns do the announcing and the guitar does the talking, and there’s a horse in the drums the whole way.',
+      how: 'An army band announces itself. A guitar says hello back, and there’s a horse in the drums the whole way.',
       band: () => ({
         step: 0.148,
         bar: 16,
@@ -63,7 +63,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'The announcement’s coming out of the sides of the buildings. The guitar isn’t. It’s in the car with you, and it’s the only thing for miles that’s made of wood.',
+      how: 'The announcement comes out of the sides of the buildings. The guitar’s in the car, with its feet up.',
       band: () => ({
         step: 0.143,
         bar: 16,
@@ -96,7 +96,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'He’s been given a cathedral to be announced in. The guitar’s a cittern, and it’s sitting on the steps outside with its hat over its eyes.',
+      how: 'An organ announces something very important. There’s a cittern outside on the steps, with its hat over its eyes.',
       band: () => ({
         step: 0.15,
         bar: 16,
@@ -130,7 +130,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'He’s announced himself to the sea, and there’s been an answer from a long way down. The guitar’s on the sea wall. It’s heard worse, and it slides about a bit.',
+      how: 'A tuba announces itself to the sea, and something answers. The guitar on the wall has heard worse.',
       band: () => ({
         step: 0.154,
         bar: 16,

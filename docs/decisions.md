@@ -605,8 +605,9 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   rhythm, or a gap in the right place, and it's the same in every city. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
 - **The radio's on until you're in the car, and then it's the theme.** Costa left that choice to Claude, 24
-  December 2026. It's only ever heard on a journey: nothing in the marketplace, the menus or the paper. It
-  opens with the tune, stays out of the way, and its last note lands as you arrive, however long that takes.
+  December 2026. It's only ever heard on a journey, or when somebody asks for it in a dossier: nothing in the
+  marketplace, the menus or the paper. It opens with the tune, stays out of the way, and its last note lands as
+  you arrive, however long that takes.
 - **The theme doesn't stop for encounters,** which the radio did. It carries on quietly, as if through a door,
   and doesn't care what happened. Stopping and starting for every one would have been a reaction, and the
   brief didn't want any.
@@ -745,6 +746,15 @@ From the design notes on driver dossiers, December 2026.
   with a mouse does the same. The clock waits for a tap, like it does for a card, and a tap anywhere puts the
   label away and does nothing else. It doesn't wait for a mouse, which might only be going past. “Which city?”
   hasn't got the labels, because the names are there already.
+- **There's a sound test** (MikeFot, issue 39), with a button for each city they drive in. It plays their music from the
+  first note to the last, 40 to 75 seconds of it. In the car it's cut to fit the ride and it's mostly under something
+  else, so this is the only place to hear all of it.
+- **You get a city's version by being driven there.** The others are grey, and pressing one says how to get it. Until
+  they've finished a journey with you there's no sound test in their dossier. Journeys from before anybody kept track
+  of the city count as Normal City.
+- **It plays with the sound off as well,** because somebody's pressed play. Nothing else is heard that way. Whatever was
+  on stops for it, and comes back when it's over, when you press it again or when you leave that dossier.
+- **A line says who's in the band** while it plays, and the panel's as tall as the longest of them, so nothing moves.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **The list on the home screen shows how well you know everybody** (Costa's brother, 24 December). There are three

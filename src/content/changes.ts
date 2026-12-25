@@ -23,7 +23,7 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.30.0',
+    version: '0.32.0',
     date: '2026-12-25',
     changes: [
       { says: 'Eldritch City has four more drivers, which makes six. They’ve all been told about the tide.', ticket: 'COS-621', issue: 11 },
@@ -32,6 +32,15 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'Madame Vellum’s magic always works. There’s always one condition, and it’s in the terms.', ticket: 'COS-621', issue: 11 },
       { says: 'Reverend Tuesday’s bringing the moon down for an afternoon. There’s a raffle.', ticket: 'COS-621', issue: 11 },
       { says: 'In Eldritch City, you look behind you now and again. It’s nothing.', ticket: 'COS-621', issue: 11 },
+    ],
+  },
+  {
+    version: '0.30.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Dossiers have a sound test. It plays a driver’s music from the first note to the last, and says who’s in the band.', ticket: 'COS-642', issue: 39 },
+      { says: 'There’s a different band for every city. You get each one by being driven there, and the rest say what’s missing.', ticket: 'COS-642', issue: 39 },
+      { says: 'It plays with the sound off too, because you pressed play.', ticket: 'COS-642', issue: 39 },
     ],
   },
   {

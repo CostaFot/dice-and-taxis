@@ -19,7 +19,7 @@ export const theme: Theme = {
   idea: 'Wide, open and enormous, all leaps and drums, and completely sincere. It’s far too big for the road and it never lets on that it’s noticed.',
   cities: {
     normal: {
-      how: 'The entire brass section of a Tuesday evening band class, and one set of kettledrums. They’re playing to a mini-roundabout and they mean every bar.',
+      how: 'Horns, trombones and kettledrums. They’re playing to a very small roundabout, and they mean every note of it.',
       band: () => {
         const wall = (chords: string) => comp(chords, "x! . x' x' . x' |", { mid: 'A3', size: 3 });
         const sky = (chords: string) => comp(chords, 'x*6 |', { mid: 'D4', size: 3 });
@@ -63,7 +63,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The size of a planet, in a lane for buses. The drums are three streets wide, and somewhere a parking sensor’s trying to join in.',
+      how: 'Something the size of a planet is in the bus lane. The drums are three streets wide, and a parking sensor joins in.',
       band: () => {
         const wall = (chords: string) => comp(chords, 'x! . . x*3 |', { mid: 'D4', size: 3 });
         const sky = (chords: string) => comp(chords, 'x*6 |', { mid: 'A3', size: 4 });
@@ -102,7 +102,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Everybody the theatre’s got: a choir, two shawms, a hurdy-gurdy and a drum that needed its own cart. It was booked for a siege, and it’s been brought to a bend.',
+      how: 'A choir, two shawms and a drum that came on its own cart. They were booked for a siege, and this is a bend.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         const wall = (chords: string) => by(comp(chords, 'x*5! . |', { mid: 'A3', size: 3 }));
@@ -142,7 +142,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'It was booked for a sea battle, and somebody read the tide table upside down. So it’s her, an organ, two drums and a mile of mud. She calls across it, and it’s very sorry.',
+      how: 'A horn and an organ came for a sea battle. Somebody got the tide wrong, so they’re playing to a mile of mud.',
       band: () => {
         const by = (line: string) => shift(line, -5);
         const wall = (chords: string) => by(comp(chords, 'x*5! . |', { mid: 'A3', size: 3 })).replace(/ \|$/, '');

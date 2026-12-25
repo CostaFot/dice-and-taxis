@@ -18,7 +18,7 @@ export const theme: Theme = {
   idea: 'A few notes that wander off before the end, as if they’d lost interest. Once in a while it does finish, and it’s lovely, and nothing’s said about it.',
   cities: {
     normal: {
-      how: 'An electric guitar in a bedroom with the door shut. The bass carries on for a bit in case there’s more. When there is, a cello’s been in there the whole time.',
+      how: 'An electric guitar, in a bedroom with the door shut. It hardly ever finishes. The bass waits, in case there’s more.',
       band: () => {
         const under = (chords: string) => comp(chords, 'b3*3, 2, 1*2, 2*2, |', { mid: 'C4', low: 'F2' });
         return {
@@ -54,7 +54,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'An old electric piano with half a battery left. The end of every phrase gets sucked backwards into the wall, and then once it’s let out again.',
+      how: 'An electric piano with half a battery left. The end of every phrase goes backwards, as if it’s changed its mind.',
       band: () => {
         const wash = (chords: string) => comp(chords, 'x*8 |', { mid: 'C4', size: 4 });
         return {
@@ -87,7 +87,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A lute, on a wall, by somebody who’s meant to be guarding it. When the tune gets to the end there are three viols and a harp, and then he looks at his boots.',
+      how: 'A lute, played by somebody who’s meant to be guarding a wall. Once, it’s really good, and they look at their boots.',
       band: () => {
         const roll = (chords: string) => comp(chords, 'b 1 2 3 2 3 1 2 |', { mid: 'A4', low: 'F2' });
         return {
@@ -121,7 +121,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'When it wanders off, something under the floorboards has a go at the end. It’s not bad. Nobody’s going to say so.',
+      how: 'A guitar wanders off before the end. Something under the floorboards has a go at finishing it, and it’s not bad.',
       band: () => {
         const under = 'E3*2 D3*2 C3*4';
         return {

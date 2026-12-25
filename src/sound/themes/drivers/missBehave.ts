@@ -20,7 +20,7 @@ export const theme: Theme = {
   idea: 'It’s all in the wait before the last note. The wait’s longer than anybody else would dare, it’s never the same twice, and the note’s worth it.',
   cities: {
     normal: {
-      how: 'The band at a club with one spotlight. A trumpet goes up on its toes, everybody holds their breath, and then the whole lot of them come down the stairs at once.',
+      how: 'A club band, with a trumpet up on its toes. Everybody holds their breath, and then they all come down the stairs.',
       band: () => {
         const strut = "C2*2' . Eb2 G2*2' . F#2 | F2*2' . Ab2 G2*2' . B1 | C2*2' . Eb2 G2*2' . F#2 | F2*2' . F#2 G2*2' G1*2'";
         const last = strut.replace(/F2\*2' \. F#2 G2\*2' G1\*2'$/, "G2' . . . . . . .");
@@ -62,7 +62,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The whole building holds its breath, and it’s got a very large ventilation system. When the note comes, so do the lights.',
+      how: 'The whole building holds its breath before the last note. It’s got a very large ventilation system.',
       band: () => {
         const grind = (note: string) => `${note}*3' . . ${note}' . ${shift(note, 12)}' | ${note}' . ${shift(note, 3)}*2' . ${note}' ${shift(note, 7)}' .`;
         const lights = 'C5 E5 G5 A5 D6 E6 G6 A6';
@@ -101,7 +101,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A royal command performance. She stops just before the end and looks at the king. He’s been leaning forward for a while now.',
+      how: 'A choir and a harp, for the king. They stop just before the end, and he’s been leaning forward for some time.',
       band: () => {
         const down = (line: string) => shift(line, -2);
         const step = "C2+C3*2 . . G2 . G2 . | F2*2 . . G2 . B2 .";
@@ -137,7 +137,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'She waits so long that the sea goes out to see what’s happening. Then there’s the note, and it all comes back in.',
+      how: 'A trumpet waits so long before the last note that the tide goes out to look. Then everything comes back at once.',
       band: () => {
         const strut = (rhythm = "b' . x' . f' . x' .") => `${comp('Cm', rhythm, { mid: 'E4', low: 'C3' })} | ${comp('Fm G7', "b' . x' .", { mid: 'E4', low: 'C3' })} | ${comp('Cm', "b' . x' . b' . . .", { mid: 'E4', low: 'C3' })}`;
         const SAID = [

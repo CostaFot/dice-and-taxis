@@ -34,7 +34,7 @@ export const theme: Theme = {
   idea: 'Every note’s exactly as long and as loud as the last, except for one that comes out warm. Next time round it’s been corrected, and it’s happened to a different one.',
   cities: {
     normal: {
-      how: 'Plucked strings doing as they’re told, and a clock. The one that goes wrong is a cello, and some other strings lean in to look.',
+      how: 'Plucked strings and a clock, doing exactly as they’re told. One note has feelings, and it gets corrected.',
       band: () => {
         const opening = lines([[5, 0, 'F3+C4+E4'], [2, 0, 'B3+F4+G4']]);
         const rounds: Round[] = [
@@ -76,7 +76,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A diagnostic, running. Everything’s nominal, everything’s nominal, somebody’s singing, everything’s nominal.',
+      how: 'A machine, checking itself. Everything’s normal, everything’s normal, somebody’s singing, everything’s normal.',
       band: () => {
         const twice = (line: string) => line.split(' ').map((note) => (note === '|' ? note : `${note} .`)).join(' ');
         const slowly = (line: string) => line.replace(/\*(\d+)/g, (_, n) => `*${Number(n) * 2}`);
@@ -119,7 +119,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A clockwork coachman. Somebody wound him up, and somebody else, a long time ago, left something else in there.',
+      how: 'A musical box that keeps perfect time. Somebody left a fiddle in there, and now and then it gets a note out.',
       band: () => {
         const opening = lines([[2, 2, 'F#3+A3+E4'], [5, 2, 'G3+B3+F#4']]);
         const rounds: Round[] = [
@@ -160,7 +160,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'It’s been told to take no notice of the water. Everything’s nominal, everything’s nominal, one of the notes is wet, everything’s nominal.',
+      how: 'It’s been told to ignore the water. Everything’s normal, one of the notes is wet, everything’s normal.',
       band: () => {
         const opening = lines([[2, 0, 'G3+B3+F4'], [5, 0, 'F3+C4+E4']]);
         const rounds: Round[] = [

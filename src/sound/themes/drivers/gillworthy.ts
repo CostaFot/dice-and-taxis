@@ -15,7 +15,7 @@ export const theme: Theme = {
   idea: 'He plays you something, and then he plays it again, correctly. Anybody who joins in gets put right as well. By the end he’s nearly enjoying himself, and he’d like that left out of the notes.',
   cities: {
     eldritch: {
-      how: 'A bassoon gives the lecture and a harpsichord turns the pages. A saw at the back only wants to whistle it. It gets corrected twice, and then the bassoon gives up and goes along with it.',
+      how: 'A bassoon plays the tune, and then it plays it again, correctly. A saw at the back whistles it, and gets put right.',
       band: () => {
         const desk = (chords: string) => comp(chords, "b' . x' .", { mid: 'A3', low: 'D2', size: 3 });
         const stroll = (chords: string) => comp(chords, "b' x, f' x,", { mid: 'A3', low: 'D2', size: 3 });

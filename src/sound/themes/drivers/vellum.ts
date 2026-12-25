@@ -14,7 +14,7 @@ export const theme: Theme = {
   idea: 'An elegant dance with a clause in it. Whenever she gets to the top note, the whole room has to stop. She lets them wait, she signs something, and then they may carry on.',
   cities: {
     eldritch: {
-      how: 'A hotel ballroom, and an oboe that’s charging by the hour. The band stops dead on the top note, every time. Near the end they try it without her, and they stop there all by themselves, to be on the safe side.',
+      how: 'An oboe leads a very good waltz. On its top note the whole band has to stop, until something’s been signed.',
       band: () => {
         const waltz = (chords: string) => comp(chords, "b*2' x*2' x*2' |", { mid: 'C4', low: 'E2', size: 3 }).replace(/ \|$/, '');
         const hold = (chords: string) => comp(chords, 'x*6, |', { mid: 'B3', size: 3 }).replace(/ \|$/, '');

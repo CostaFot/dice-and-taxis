@@ -27,7 +27,7 @@ export const theme: Theme = {
   idea: 'A march for one, very smart and exactly in time. Halfway through it stops to let something past, and then it goes back to the beginning, because those are the rules.',
   cities: {
     future: {
-      how: 'One small, polished square wave with a snare drum the size of a coin. When it stops, you can hear how big the road is.',
+      how: 'A march, for one small machine and one small drum. It stops for traffic, and then it has to start from the top.',
       band: () => {
         const drum = 'X . x x X . x .';
         return {

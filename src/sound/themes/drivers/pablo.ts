@@ -24,7 +24,7 @@ export const theme: Theme = {
   idea: 'A great swoop, as if it’s about to change your life, that comes down on the plainest note there is. It doesn’t see anything odd in that.',
   cities: {
     normal: {
-      how: 'A string section and a harp giving it everything, and then one finger on a piano. The piano’s got the good part.',
+      how: 'Strings, a harp and kettledrums all build up to one finger on a piano. The piano’s got the good part.',
       band: () => {
         const skies: Sky[] = ['Ab', 'F', 'Am'];
         const under: Record<Sky, string> = { C: 'G2+F3*8, | G2+F3+B3*8,', Ab: 'Ab2+Eb3*8, | Ab2+Eb3+C4*8,', F: 'F2+C3*8, | F2+C3+A3*8,', D: 'D3+A3*8, | D3+A3+F#4*8,', Am: 'A2+E3*8, | A2+E3+C4*8,' };
@@ -61,7 +61,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The whole skyline lights up from the bottom, floor by floor, to announce something. It’s a beep.',
+      how: 'The whole skyline lights up, floor by floor, to announce something. What it announces is a beep.',
       band: () => {
         const skies: Sky[] = ['F', 'Ab', 'D', 'Am'];
         const roots: Record<Sky, string> = { C: 'G1', Ab: 'Ab1', F: 'F1', D: 'D2', Am: 'A1' };
@@ -102,7 +102,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A recorder leaps off a balcony with a choir behind it. A bassoon’s waiting at the bottom, and says what it always says.',
+      how: 'A recorder swings down from a balcony, and a choir gasps. A bassoon’s waiting at the bottom. It’s seen this before.',
       band: () => {
         const skies: Sky[] = ['F', 'Am', 'D'];
         const airs: Record<Sky, string> = { C: 'F4+B4*8,', Ab: 'Eb4+C5*8,', F: 'F4+C5*8,', D: 'F#4+C5*8,', Am: 'E4+C5*8,' };
@@ -139,7 +139,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'It goes off the end of the pier with its arms out. The sea’s a foot deep there, and it’s a tuba.',
+      how: 'A clarinet dives off the end of the pier, with its arms out. The water’s a foot deep there, and it’s a tuba.',
       band: () => {
         const skies: Sky[] = ['F', 'Am', 'D'];
         const airs: Record<Sky, string> = { C: 'G3+D4+F4*8,', Ab: 'G3+C4+Eb4*8,', F: 'A3+C4+E4*8,', D: 'A3+C4+F#4*8,', Am: 'G3+C4+E4*8,' };
