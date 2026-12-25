@@ -23,6 +23,13 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.32.1',
+    date: '2026-12-25',
+    changes: [
+      { says: '“Which city?” opens as soon as you tap. The houses used to be built while you waited. Now they’re built before you ask.', ticket: 'COS-623' },
+    ],
+  },
+  {
     version: '0.32.0',
     date: '2026-12-25',
     changes: [

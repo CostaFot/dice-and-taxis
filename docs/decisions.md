@@ -567,6 +567,9 @@ that can be going on in the city is there to look at, and not only the weather.
   city's cut into squares, and each one's kept by itself: kept as one big piece, it was thrown away and drawn again on
   every frame as soon as it was too much bigger than the screen, which was usually just before the end of a ride. Fog is
   one bank of cloud drawn once, and then pictures of it.
+- **Cities get worked out on the home screen, before anybody asks for one.** Finding room for every house takes a phone
+  a third of a second for each city, and “Which city?” needs all of them. So it's done a few rows at a time while
+  nothing else is going on, and whatever's missing when somebody taps gets done then.
 
 ## How it sounds
 

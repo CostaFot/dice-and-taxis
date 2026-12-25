@@ -22,6 +22,7 @@ import { LevelCard } from './DayOver.tsx';
 import { Opens } from './Dossier.tsx';
 import { GlowButton, GlowCard } from './Encore.tsx';
 import { day, money, time } from './format.ts';
+import { useHeadStart } from './headstart.ts';
 import { Villains } from './Inspector.tsx';
 import { Corner, DaySoFar, Sheet } from './parts.tsx';
 import { Passengers } from './Passengers.tsx';
@@ -246,6 +247,7 @@ const Quietly = ({ says, onClick }: { says: string; onClick: () => void }) => (
 );
 
 export function Home({ save, run }: { save: Save; run: Run | null }) {
+  useHeadStart();
   const owed = perksOwed(save);
   const [picking, setPicking] = useState(false);
   const { on } = useStore().sound;

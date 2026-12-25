@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { buildingsOf, crosses } from '../src/art/buildings.ts';
+import { describe, expect, it, vi } from 'vitest';
+import { buildingsOf, buildSome, crosses } from '../src/art/buildings.ts';
 import { OPEN } from '../src/content/cities.ts';
 import { cityOf } from '../src/game/city.ts';
 
@@ -34,6 +34,20 @@ describe('the map', () => {
         expect(real.bottom).toBeLessThanOrEqual(box.bottom);
       }
     }
+  });
+
+  // Home does it a few rows at a time while nobody's waiting, and it might not get to the end before somebody is.
+  it.each(OPEN)('comes out the same in %s, however much of it was built early', async (id) => {
+    const all = JSON.stringify(buildingsOf(cityOf(id)));
+    for (const early of [1, 9, 40, Infinity]) {
+      vi.resetModules();
+      const fresh = await import('../src/art/buildings.ts');
+      let goes = 0;
+      while (goes < early && !fresh.buildSome(cityOf(id))) goes++;
+      expect(goes).toBeGreaterThan(0);
+      expect(JSON.stringify(fresh.buildingsOf(cityOf(id))) === all, `${early} goes first`).toBe(true);
+    }
+    expect(buildSome(cityOf(id))).toBe(true);
   });
 
   it('knows which names a route goes through', () => {
