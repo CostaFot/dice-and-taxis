@@ -22,7 +22,7 @@ export const theme: Theme = {
   idea: 'It starts where something nine storeys tall would start, so low that a taxi can only hint at it. Something small has to finish it, a long way up, and does it with great dignity.',
   cities: {
     normal: {
-      how: 'Two tubas, a trombone and a kettledrum, squeezed into the back. The triumphant bit’s been given to one flute, and it’s standing up straight.',
+      how: 'A tuba, a trombone and a kettledrum, squeezed into the back. A flute does the big finish, standing up straight.',
       band: () => {
         const tread = 'X . . . X . . . | X . x . X . x .';
         const up = (line: string) => shift(line, 12);
@@ -64,7 +64,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The lights dim for the main engine. There isn’t one, so the dashboard does the rest of it, in one small, correct tone.',
+      how: 'The lights dim for the main engine. There isn’t one, so the dashboard finishes the tune with one small beep.',
       band: () => {
         const tread = 'X . . . . . . . | X . . . X . . .';
         const up = (line: string) => shift(line, 12);
@@ -107,7 +107,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Something enormous turns over under the hill: bass voices, a bassoon and the big drum. A recorder on the battlements takes it from there, and salutes.',
+      how: 'Something enormous turns over under the hill. A recorder on the castle wall takes it from there, and salutes.',
       band: () => {
         const by = (line: string) => shift(line, 2);
         const up = (line: string) => shift(line, 14);
@@ -151,7 +151,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'Something nine storeys tall is wading across the bay, being careful of the boats. There’s somebody on top in a very small hat, and they salute the lighthouse.',
+      how: 'A tuba wades across the bay, careful of the boats. There’s a clarinet on top, saluting the lighthouse.',
       band: () => {
         const by = (line: string) => shift(line, -1);
         const up = (line: string) => by(shift(line, 12));

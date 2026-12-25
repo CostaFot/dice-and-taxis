@@ -20,7 +20,7 @@ export const theme: Theme = {
   idea: 'A pattern she’s learning. Each time round it gets one note further. One slip, and it’s back to the first note with no warning, and she’s already started again.',
   cities: {
     normal: {
-      how: 'Vibraphone, after hours, over a guitar, a bass and brushes who’ve seen this before. When she slips they all leave a hole, politely, and she’s straight back in.',
+      how: 'A vibraphone gets one note further each time. When it slips, the band waits, and it starts again from the beginning.',
       band: () => {
         const hole = rest(8);
         const chords = ['Am7', 'Am7', 'Fmaj7', 'G6', 'C6', 'Em7', 'Fmaj7', 'G6'];
@@ -58,7 +58,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The whole city’s in on it. Every note she gets right turns something on, and one wrong one turns it all off again, right down to the bass.',
+      how: 'Every right note switches something on. One wrong one switches it all off, and Jiyoon’s already started again.',
       band: () => {
         const two = (line: string) => line.replace(/([A-G]#?\d)('!)?(?!\d)/g, (_, note, bang = '') => `${note}${bang} .`).replace(/\.\*(\d+)/g, (_, n) => `.*${Number(n) * 2}`);
         /** Whatever this is, it doesn't come on until she's got this far. */
@@ -95,7 +95,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Handbells, in a belfry, on a Tuesday. She’s learning the long one, and a bassoon and a drum keep the others from going home.',
+      how: 'Somebody’s learning the long tune on the handbells. A bassoon and a drum are stopping the others from going home.',
       band: () => {
         const hole = rest(8);
         const notes = ['A2', 'A2', 'F2', 'G2', 'C3', 'E2', 'F2', 'G2'];
@@ -128,7 +128,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A long corridor, and the tiles light up when she gets them right. One wrong one and she’s back on the doormat, and somebody’s moved the far end.',
+      how: 'A thumb piano goes down a long corridor. One wrong note and it’s back at the door, and the corridor’s longer.',
       band: () => {
         const hole = rest(8);
         const notes = ['A2', 'A2', 'F2', 'G2', 'C3', 'E3', 'F2', 'G2'];

@@ -10,7 +10,7 @@ export const theme: Theme = {
   idea: 'Very low and very soft, because it’s something enormous being careful. A few notes a long way apart, and each one’s put down as if it might break. Something small always checks that it hasn’t.',
   cities: {
     normal: {
-      how: 'A tuba, played by somebody who’s holding their breath, and a glockenspiel the size of a biscuit. Some strings come and stand nearby.',
+      how: 'A tuba, played by somebody who’s holding their breath. A tiny glockenspiel checks that nothing’s broken.',
       band: () => {
         const check = '. . . . D6, . . . | . . . . A5, . . . | . . . . G5, . . . | . . . . E5, . G5, .';
         return {
@@ -43,7 +43,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A cargo lift with a very good heart. It sets each thing down, and a little light comes on to say that it’s in one piece.',
+      how: 'A cargo lift, being very gentle. It puts each thing down, and a chime says that it’s still in one piece.',
       band: () => ({
         step: 0.27,
         bar: 8,
@@ -73,7 +73,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'A giant carrying somebody’s chapel to a better view, with everybody still in it. The men sing the steps, and a harp makes sure of the windows.',
+      how: 'A men’s choir carries a chapel to somewhere with a better view. A harp keeps an eye on the windows.',
       band: () => ({
         step: 0.285,
         bar: 8,
@@ -101,7 +101,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'Something enormous crossing the harbour on tiptoe. There’s a bell under the water for every step, and a glass on the bar that hasn’t spilled yet.',
+      how: 'An organ crosses the harbour on tiptoe. There’s a bell for every step, and all the drinks stay in their glasses.',
       band: () => {
         const ring = (...notes: string[]) => notes.map((note) => `. . . ${note}*5,`).join(' | ');
         const glass = (...notes: string[]) => notes.map((note) => `. . . . . ${note}, ${note}, .`).join(' | ');

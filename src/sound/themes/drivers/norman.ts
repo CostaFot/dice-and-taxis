@@ -11,7 +11,7 @@ export const theme: Theme = {
   idea: 'Low, close and quiet, going round and round one note that it never plays. When anybody else comes in it stops dead, and when they’ve gone it carries on. It’s never late and never early.',
   cities: {
     normal: {
-      how: 'A bass clarinet and a double bass in the dark, exactly together. A flute keeps coming in with something nice about the note they’re avoiding.',
+      how: 'A bass clarinet and a double bass are avoiding one note. A friendly flute keeps trying to mention it.',
       band: () => {
         const beat = "x . x' x x . x' .";
         return {
@@ -41,7 +41,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A hum in the wall that turns out to have a pattern. A door chime keeps going off, and it stops and waits for the door to shut.',
+      how: 'A hum in the wall that turns out to have a pattern. It stops whenever a door opens, and waits for it to shut.',
       band: () => {
         const wall = (line: string) => slow(line, 2);
         return {
@@ -70,7 +70,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A viol being plucked behind a curtain, with one finger on a drum. A recorder comes through with a dance in it, and the curtain keeps very still.',
+      how: 'Somebody’s plucking a viol behind a curtain. When a recorder dances past, the curtain keeps very still.',
       band: () => {
         const tap = 'x . x x x . x .';
         return {
@@ -99,7 +99,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A piano in a cellar with its lid shut, going round one note. Something bright comes down the stairs with a lamp, and the piano keeps very still until it’s gone back up.',
+      how: 'A piano in a cellar, with its lid shut. When somebody comes down with a lamp, it holds its breath until they go.',
       band: () => {
         const drops = 'x . . x . . x .';
         return {

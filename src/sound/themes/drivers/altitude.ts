@@ -14,7 +14,7 @@ export const theme: Theme = {
   idea: 'A long, level line, high up, that comes down as gently as it can and stops one step above the ground.',
   cities: {
     normal: {
-      how: 'Cabin music. Strings a long way up, an electric piano being pleasant underneath, and a vibraphone with something to tell you, calmly.',
+      how: 'The music from a very calm aeroplane. It comes down as gently as it can, and stops just above the ground.',
       band: () => {
         const cabin = (chords: string) => comp(chords, 'b x . x . x f x . x . . |', { mid: 'D4', low: 'D2', size: 4 });
         return {
@@ -48,7 +48,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'One clean tone at thirty thousand feet, and a machine flying it with nobody in the seat. Everything below’s been switched to standby.',
+      how: 'One clean note, at thirty thousand feet. A machine’s flying it, and the seat’s empty.',
       band: () => {
         const air = (chords: string) => comp(chords, 'x*12 |', { mid: 'A3', size: 4 });
         const lights = (chords: string) => comp(chords, "1' . 3' . 2' . 4' . 2' . 3' . |", { mid: 'D5', size: 4 });
@@ -85,7 +85,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A tin whistle on top of a very tall tower. There’s a harp some way below it, and pipes on the ground who’ve been waiting for it to come down.',
+      how: 'A tin whistle, at the top of a very tall tower. The bagpipes on the ground are waiting for it to come down.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         const stairs = (chords: string) => by(comp(chords, 'b . 1 . 2 . 3 . 2 . 1 . |', { mid: 'D4', low: 'D2', size: 4 }));
@@ -117,7 +117,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A level line, a long way above the fog. Somebody’s ringing a bell for it at the end of the runway, and by the sound of it the runway’s gone out with the tide.',
+      how: 'A musical saw, a long way above the fog. A bell’s ringing at the end of the runway, and the runway’s gone out to sea.',
       band: () => {
         const by = (line: string) => shift(line, -4);
         const steps = (chords: string) => by(comp(chords, 'b . 1 . 2 . 3 . 2 . 1 . |', { mid: 'D4', low: 'D2', size: 4 })).replace(/ \|$/, '');

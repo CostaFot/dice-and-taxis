@@ -61,7 +61,7 @@ export const theme: Theme = {
   idea: 'The same three notes, a step higher and a size bigger each time, until it’s ridiculous. Then the same three notes, small, because he’s hungry.',
   cities: {
     normal: {
-      how: 'One trombone, then two, then everybody in the building and a cymbal. Afterwards there’s a ukulele looking for a sandwich.',
+      how: 'A trombone, then a sax, then everybody in the building. Afterwards a ukulele goes to look for a sandwich.',
       band: () => {
         const seats: Seat[] = [
           { by: 'trombone', on: 0, up: -12, loud: 0.85, pan: -0.25 },
@@ -102,7 +102,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The readout goes up a colour each time, past red and into ones that haven’t got names. Then the fridge light comes on, and that’s the three notes as well.',
+      how: 'The tune goes up a level every time, until there aren’t any more levels. Then the fridge plays it, very quietly.',
       band: () => {
         const seats: Seat[] = [
           { by: 'fmBass', on: 0, up: -12, loud: 0.85, pan: 0 },
@@ -145,7 +145,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A bassoon starts it. By the seventh go there’s a choir, a bell and the roof. When the dust’s settled somebody’s playing it on a lute, and asking whose the pie is.',
+      how: 'A bassoon starts it, and in the end there’s a choir and the roof’s gone. Then a lute asks whose pie that is.',
       band: () => {
         const seats: Seat[] = [
           { by: 'bassoon', on: 0, up: -12, loud: 1, pan: -0.25 },
@@ -184,7 +184,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'By the seventh go the whole harbour’s on its feet, and so’s the water. Then it’s dinner time, and he plays it again on a wet piano, with a sandwich in the other hand.',
+      how: 'The tune gets bigger until the whole harbour’s standing up, and so is the water. Then it’s dinner time.',
       band: () => {
         const by = -4;
         const seats: Seat[] = [

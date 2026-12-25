@@ -12,7 +12,7 @@ export const theme: Theme = {
   idea: 'Three notes, used for everything, because they still work. The last one’s been put back slightly wrong and there are seven beats to a bar, so the whole thing leans.',
   cities: {
     normal: {
-      how: 'A street band with not enough people in it: a ukulele, a toy piano, a tuba and a box. When it needs another tune, it uses the same three notes slower.',
+      how: 'A ukulele, a toy piano, a tuba and a box. They only play three notes, because those three still work.',
       band: () => ({
         step: 0.205,
         bar: 7,
@@ -41,7 +41,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'The same three notes running at three speeds at once, like gears. A machine’s been told the wrong note is correct, so it’s wrong very precisely.',
+      how: 'Three machines play the same three notes, like gears. One of the notes is wrong, and it’s wrong very precisely.',
       band: () => {
         const gear = 'C5 . E5 . F#5 . .';
         const small = 'C6 E6 F#6';
@@ -78,7 +78,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A travelling merchant selling them to somebody. The crumhorn names a price, the recorder names a lower one, and they come down and up until they’re both on the same three notes. Then he moves on to the next village.',
+      how: 'A crumhorn names a price, and a recorder names a lower one. They go on like that until they agree on three notes.',
       band: () => {
         const low = (by: number) => shift(three, by);
         const deal = low(-2);
@@ -111,7 +111,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'Something in the harbour plays his three notes back to him with the last one put right. He won’t have it. In the end it moves the harbour instead.',
+      how: 'A banjo plays three notes. Something in the harbour plays them back with one put right, and the banjo won’t have it.',
       band: () => {
         const right = 'C4*2 E4*2 G4*3';
         const said = (by: number) => shift(three, by);

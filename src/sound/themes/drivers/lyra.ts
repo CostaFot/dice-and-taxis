@@ -22,7 +22,7 @@ export const theme: Theme = {
   idea: 'High, clean and very even, like glasses being tapped by somebody who’s washed them first. Every fourth bar there’s nothing in it at all. She counts that, and she’s never said who it’s for.',
   cities: {
     normal: {
-      how: 'The good glasses, out of the cabinet, and a double bass being careful round them. In the gap there’s only a triangle, counting to four.',
+      how: 'The good glasses, out of the cabinet. There’s a double bass as well, and it’s being very careful round them.',
       band: () => ({
         step: 0.218,
         bar: 8,
@@ -50,7 +50,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'Forty thousand people with their hands in the air, and one very tidy singer. In the gap the drums stop, and all of them count to four.',
+      how: 'Forty thousand people with their hands in the air, and every one of them’s in time.',
       band: () => ({
         step: 0.2174,
         bar: 8,
@@ -81,7 +81,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'A psaltery, up a tower, on a clear night. The ladies in the gallery come in under it, and in the gap somebody turns a page.',
+      how: 'A psaltery, at the top of a tower, on a clear night. The ladies in the gallery know when to come in.',
       band: () => ({
         step: 0.226,
         bar: 8,
@@ -109,7 +109,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'She taps a glass, and far down something taps one back. It’s very good at counting. In the gap it does all four, and it’s never once been early.',
+      how: 'She taps a glass, and something a long way down taps one back. It hasn’t been early yet.',
       band: () => ({
         step: 0.23,
         bar: 8,

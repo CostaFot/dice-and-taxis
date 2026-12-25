@@ -57,7 +57,7 @@ export const theme: Theme = {
   idea: 'It can’t wait for itself. Every phrase starts before the last one’s finished, until it’s in three places at once, and then it has to stop for something.',
   cities: {
     normal: {
-      how: 'A banjo, a xylophone and a toy piano, all of them told to wait for the others. A double bass is trying to be the traffic lights.',
+      how: 'A banjo, a xylophone and a toy piano, who were asked to wait for each other. A double bass is the traffic lights.',
       band: () => {
         const seats: Seat[] = [
           { by: 'banjo', up: 0, loud: 1.2, pan: -0.55 },
@@ -95,7 +95,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'Three machines given the same instruction a moment apart. Nobody can find the setting. It’s very quick, and then it’s a red light.',
+      how: 'Three machines play the same thing, a moment apart. It’s very quick, and then there’s a red light.',
       band: () => {
         const seats: Seat[] = [
           { by: 'blip', up: 0, loud: 1.05, pan: -0.6 },
@@ -135,7 +135,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A lute, a psaltery and a recorder reading off the same page, and none of them will turn it. There’s a cart in the way about twice a minute.',
+      how: 'A lute, a psaltery and a recorder race each other down the page. There’s a cart in the way about twice a minute.',
       band: () => {
         const by = -2;
         const seats: Seat[] = [
@@ -173,7 +173,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'The road’s in a loop tonight, so it keeps catching itself up. By the third time round it’s waving. Then the harbour bridge goes up, and all three of it have to wait.',
+      how: 'The road goes in a loop, so the tune keeps catching itself up. The third time, it waves.',
       band: () => {
         const by = -4;
         const seats: Seat[] = [

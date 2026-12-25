@@ -19,7 +19,7 @@ export const theme: Theme = {
   idea: 'A question, in five, that always stops one note before the end of it. It isn’t sad about that. It’s been looking at the gap for a long time, and as you get out it plays the note.',
   cities: {
     normal: {
-      how: 'An electric piano in a hotel bar, after everybody’s gone up. There’s a double bass, and somebody moving a brush about. Nobody’s listening, so nobody’s in a hurry.',
+      how: 'An electric piano, in a hotel bar, after everybody’s gone up. There’s no audience, so there’s no hurry.',
       band: () => ({
         step: 0.285,
         bar: 10,
@@ -45,7 +45,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'It’s one clear tone, in a very large building with the lights off. Something a long way down is keeping count. She thinks that it might be her.',
+      how: 'One clear note, in a very large building with the lights off. Something a long way down is keeping count.',
       band: () => ({
         step: 0.292,
         bar: 10,
@@ -73,7 +73,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'One viol in a stone room, and somebody humming who might be the room. They’ve asked if it’s a curse. She’s told them that it’s only Tuesday.',
+      how: 'One viol, in a stone room that hums along. They’ve asked her if it’s a curse. She says that it’s only Tuesday.',
       band: () => ({
         step: 0.29,
         bar: 10,
@@ -99,7 +99,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'The piano’s under the water and she isn’t. She plays it a question, and what comes back is the same question, off the bottom. She says that it’s nice to be asked.',
+      how: 'There’s a piano at the bottom of the sea. She asks it a question, and it asks her the same one back.',
       band: () => ({
         step: 0.3,
         bar: 10,

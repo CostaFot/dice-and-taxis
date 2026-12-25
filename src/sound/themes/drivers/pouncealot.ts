@@ -18,7 +18,7 @@ export const theme: Theme = {
   idea: 'A gallant fanfare that trips over the kerb, gets up, dusts itself off and does it again properly. He always finishes. It’s sometimes on the second go.',
   cities: {
     fantasy: {
-      how: 'Shawms, a side drum and one very proud trumpet, all in armour that doesn’t match. When it goes down you can hear the pans. The quiet part’s for the horse.',
+      how: 'A very proud trumpet trips over the kerb. It gets up, dusts itself off, and does the whole fanfare again properly.',
       band: () => {
         const troop = (chords: string) => comp(chords, "b' x' x' b' . x' x' x' |", { mid: 'G3', low: 'G2', size: 3 });
         const drum = "X . x x X . x x";

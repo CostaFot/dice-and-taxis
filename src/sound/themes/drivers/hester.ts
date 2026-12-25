@@ -14,7 +14,7 @@ export const theme: Theme = {
   idea: 'Three blunt chops and a look, in five, over and over. It’s a practical tune and it works. Every so often something grows out of the end of it, and it isn’t sorry.',
   cities: {
     fantasy: {
-      how: 'Fiddle, hurdy-gurdy and a pot being hit with a spoon. No choir, no bells, no fuss. Then a harp and a whistle come up through the floorboards, in the wrong key, smelling faintly of turnips.',
+      how: 'A fiddle, a hurdy-gurdy and spoons. Now and then a harp comes up through the floor, and Hester asks who did it.',
       band: () => {
         const chop = (chords: string) => comp(chords, "bx!' x' x!' f x' |", { mid: 'F3', low: 'D2', size: 3 });
         const grow = (chords: string) => comp(chords, 'b 1 2 3 2 |', { mid: 'F#4', low: 'D3', size: 3 });

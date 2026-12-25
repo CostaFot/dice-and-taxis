@@ -12,7 +12,7 @@ export const theme: Theme = {
   idea: 'Two notes, one in and one out, and then a great deal of nothing. Nobody fills the nothing in. Once in a while the second note’s late, and you find out how much you were listening for it.',
   cities: {
     normal: {
-      how: 'A piano with the felt down, in a room with nobody else in it. A cello turns over once.',
+      how: 'A piano, in an empty room. It plays two notes, and then nothing for a while. A cello turns over.',
       band: () => ({
         step: 0.27,
         bar: 16,
@@ -34,7 +34,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'Everything’s on standby. The two notes are a light coming up and going down, and there’s a hum you only notice because it’s so quiet.',
+      how: 'Everything’s on standby. One note comes up, one note goes down, and that’s the whole tune.',
       band: () => ({
         step: 0.27,
         bar: 16,
@@ -60,7 +60,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'A little organ somebody has to pump, and they’ve nodded off as well. The nothing’s a big stone room with the sound still going round it.',
+      how: 'A little organ that somebody has to pump. They’ve nodded off as well, so there’s a lot of room round the notes.',
       band: () => ({
         step: 0.27,
         bar: 16,
@@ -82,7 +82,7 @@ export const theme: Theme = {
       }),
     },
     eldritch: {
-      how: 'He breathes in and the tide comes in. He breathes out and the tide goes out. The harbour office has asked if he could try sleeping on his side.',
+      how: 'He breathes in, and the tide comes in. He breathes out, and it goes out. The harbour office has sent a letter.',
       band: () => ({
         step: 0.27,
         bar: 16,

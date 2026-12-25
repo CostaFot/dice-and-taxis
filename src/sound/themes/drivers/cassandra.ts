@@ -18,7 +18,7 @@ export const theme: Theme = {
   idea: 'It goes up like a question, wanders off, and comes back very sure of itself with the answer to a different one.',
   cities: {
     normal: {
-      how: 'A vibraphone in a tearoom, over somebody’s cello. The bass clarinet goes and looks for the answer, and two muted brass deliver it as though that settles it.',
+      how: 'A vibraphone asks a question, in a tea room. A trumpet and a trombone answer a different one, very firmly.',
       band: () => {
         const chords = (down: number) => ['Em', 'F#m7b5', 'F7', 'Bb6'].map((name) => name.replace(/^([A-G][#b]?)/, (root) => shift(`${root}4`, down).slice(0, -1)));
         const under = (rhythm: string) => comp(DOWN.flatMap(chords).join(' '), rhythm, { mid: 'G3', low: 'E2' });
@@ -58,7 +58,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'Somebody types a question, the machine thinks about it with lights on, and a very pleasant announcement gives the result. The result is for somebody else.',
+      how: 'Somebody types a question, and a machine thinks about it. The answer’s very clear, and it’s for somebody else.',
       band: () => {
         const typed = (down: number) => shift("E5' . G5' . B5' . D#6'*3 . . .", down);
         const thinks = (down: number) => shift('F#6 . E6 . C6 . A5 . F#5 . D5 .', down);
@@ -101,7 +101,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'An ocarina asks down a well. Something drips down after it, one step at a time. The answer comes up from the bottom in four-part harmony, and it’s wrong.',
+      how: 'An ocarina asks a question down a well. The answer comes back up in four-part harmony, and it’s wrong.',
       band: () => {
         const drop = (down: number) => shift('F#5 E5 C5 A4 F#4 D4', down);
         const from = (down: number) => shift('F3+A3+C4 F3+C4+Eb4 A3+C4+F4 Bb3+D4+F4*3', down);
@@ -139,7 +139,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A musical saw asks, a wet piano wanders off down the steps to have a look, and a harmonium answers somebody else. After a while the answers start coming first.',
+      how: 'A musical saw asks, and a harmonium answers. After a while the answers start coming first.',
       band: () => {
         const looks = (down: number) => shift(wanders, down);
         const says = (down: number) => shift('F3+A3+C4 F3+C4+Eb4 A3+C4+F4 Bb3+D4+F4*3', down);

@@ -39,7 +39,7 @@ export const theme: Theme = {
   idea: 'A bright, sensible little figure with one loose note in it, that jumps to the wrong octave whenever you’ve stopped expecting it to. Everything else carries on as if that was the plan.',
   cities: {
     normal: {
-      how: 'An electric piano off a skip, a double bass and finger clicks. It’s been wired by somebody with a lot of confidence, and the third note’s where the tape came off.',
+      how: 'An electric piano that she’s mended herself, and a double bass. One of the notes keeps coming loose.',
       band: () => {
         const bass = (list: string) => comp(list, "b*2' . b' f*2' . o' |", { low: 'E2' }).replace(/ \|$/, '');
         const clicks = '. . X . . . X .';
@@ -71,7 +71,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'Everything in the building runs off her now. It’s spotless, it’s on time, and once in a while a lift opens on a floor there isn’t.',
+      how: 'Everything’s clean, and on time. Now and then the lift opens on a floor that the building hasn’t got.',
       band: () => {
         const by = (line: string) => shift(line, 2);
         const bass = (list: string) => by(comp(list, "b' . b' b' . f' b' . |", { low: 'D1' }).replace(/ \|$/, ''));
@@ -111,7 +111,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A cabinet of small brass tongues, wound by hand. It plays for the queen on Thursdays. There’s a peg missing from the drum, and she’s got the peg.',
+      how: 'A musical cabinet that plays for the queen. One of its pegs is missing, and Voltage has got it in her pocket.',
       band: () => {
         const by = (line: string) => shift(line, -3);
         const bass = (list: string) => by(comp(list, "b*2' . . f*2' . . |", { low: 'F2' }).replace(/ \|$/, ''));
@@ -146,7 +146,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A piano that’s been under water, with one key that’s come up somewhere else. She’s found it twice now, in two different rooms.',
+      how: 'A piano that’s been under the sea. One of its keys keeps turning up in a different room.',
       band: () => {
         const by = (line: string) => shift(line, -5);
         const bass = (list: string) => by(comp(list, "b*2' . . f*2' . . |", { low: 'F2' })).replace(/ \|$/, '');

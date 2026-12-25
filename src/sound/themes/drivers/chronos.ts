@@ -17,7 +17,7 @@ export const theme: Theme = {
   idea: 'It begins with its ending. Every ending turns out to be the start of the same thing a bit higher, and four of those bring you back to where you were, so it’s always just about to finish.',
   cities: {
     normal: {
-      how: 'A palm court quintet playing a small waltz. In the middle the cello has it at half the speed, and nobody else slows down.',
+      how: 'A small waltz that starts with the end. In the middle the cello plays it at half speed, and the rest carry on.',
       band: () => {
         const waltz = (rhythm: string, more = {}) => comp(ROUND, rhythm, { mid: 'E4', low: 'E2', ...more });
         const half = ROUND.split(' ').map((name) => `${name}:2`).join(' ');
@@ -50,7 +50,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A sequencer with no off switch. The endings are played properly, the climbs are sucked in backwards, and a five-note pattern underneath never lines up with any of it.',
+      how: 'A machine that’s always just about to finish. It climbs all the way up, and the top turns out to be the bottom.',
       band: () => {
         const wide = (up: number) => slow(shift(cell, up), 2);
         const five = (up: number) => shift('C4 G4 C5 E5 G4 C4 G4 C5 E5 G4 C4 G4 | Bb3 F4 Ab4 D5 F4 Bb3 F4 Ab4 D5 F4 Bb3 F4', up);
@@ -86,7 +86,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Handbells and a round dance in a square where it’s been noon for a while. The ringers swap two of the bells every time round, which is how bells go on for three hours.',
+      how: 'Handbells, in a square where it’s been noon for a while. The ringers swap two bells each time, so it never ends.',
       band: () => {
         // Ringing the changes: each climb has the same notes with one pair swapped.
         const changes = ['D5 F5 Ab5 Bb5 Ab5 F5', 'F5 D5 Ab5 Bb5 Ab5 F5', 'D5 Ab5 F5 Bb5 Ab5 F5', 'D5 F5 Bb5 Ab5 F5 Ab5'];
@@ -121,7 +121,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'The end of a tune, coming up the steps out of the sea. It gets to the top, has a look round, and it’s at the bottom with its shoes wet.',
+      how: 'The end of a tune comes up the steps from the sea. At the top it has a look round, and it’s back at the bottom.',
       band: () => {
         const sway = (rhythm: string, more = {}) => comp(ROUND, rhythm, { mid: 'E4', low: 'C2', ...more }).replace(/ \|$/, '');
         const reeds = sway('x*6, |', { mid: 'G3' });

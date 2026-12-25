@@ -17,7 +17,7 @@ export const theme: Theme = {
   idea: 'A neat, closed little phrase that’s always finished a beat before it needs to be. Then it waits, with its hands folded, for everybody else to get to the end.',
   cities: {
     normal: {
-      how: 'A flute and a glockenspiel at the head of a long table. The brass have got the wrong page, and they get there.',
+      how: 'A flute and a glockenspiel, finished with time to spare. The brass have got the wrong page, and they get there.',
       band: () => {
         const minutes = ITEMS.map((item) => `${item} | ${waiting}`).join(' | ');
         const above = (line: string) => shift(line, 12);
@@ -57,7 +57,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'A lift that arrives before you’ve pressed anything. The rest of the building’s still finding its shoes.',
+      how: 'A lift that arrives before you’ve pressed the button. The rest of the building’s still looking for its shoes.',
       band: () => {
         const crisp = (line: string) => line.replace(/'/g, '');
         const items = (up: number) => ITEMS.map((item) => `${shift(item, up)} | ${waiting}`).join(' | ');
@@ -95,7 +95,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'The queen’s household accounts, on a cittern. Six monks on the benches, a page behind, all of them hurrying in a dignified way.',
+      how: 'A cittern does the royal accounts. Six monks are a page behind, and they’re hurrying in a dignified way.',
       band: () => {
         const down = (line: string) => shift(line, -4);
         const items = down(ITEMS.map((item) => `${item} | ${waiting}`).join(' | '));
@@ -128,7 +128,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'She’s at the bottom of the page before the clock’s cleared its throat. The tide’s a bar behind, and it’s brought a note from its mother.',
+      how: 'A clarinet’s finished before the clock’s cleared its throat. The tide’s late, with a note from its mother.',
       band: () => {
         const items = ITEMS.map((item) => `${item} | ${waiting}`).join(' | ');
         const late = (notes: string) => notes.split(' ').map((note, i) => (i % 2 ? `${note}*3, . ${note}*3, .` : rest(8))).join(' | ');

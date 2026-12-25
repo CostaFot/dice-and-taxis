@@ -15,7 +15,7 @@ export const theme: Theme = {
   idea: 'Two voices. The second one says what the first one said, with one note put right, and they get to the end together. It’s a different note each time, and it takes both of them.',
   cities: {
     normal: {
-      how: 'A bassoon in the driving seat and a flute with the map. A nylon guitar stays out of it.',
+      how: 'A bassoon’s driving, and a flute’s got the map. The guitar in the back is staying out of it.',
       band: () => {
         const pick = (chords: string) => comp(chords, "b' . 2 3 f' . 2 3 |", { mid: 'C#4', low: 'E2' });
         const k = (line: string) => shift(line, -12);
@@ -56,7 +56,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'The satnav, and the satnav’s wife. They’ve been set to different sides of the car, and neither of them’s ever been wrong for longer than a bar.',
+      how: 'Two satnavs, married. One of them says the way, and the other says it again with one thing put right.',
       band: () => {
         const tick = "A3' . E4' . C#4' . E4' .";
         const chord = (notes: string) => `. . ${notes}' . . ${notes}' . .`;
@@ -100,7 +100,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'A crumhorn and a recorder, married. The spinet’s heard all of it before and knows exactly where to come in.',
+      how: 'A crumhorn and a recorder, arguing about the turning. The spinet’s heard it before, and knows when to come in.',
       band: () => {
         const up = (line: string) => shift(line, 12 - 2);
         const down = (line: string) => shift(line, -2);
@@ -139,7 +139,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'He’s got the chart and she’s got the tide table. The same street’s in two different places, and they’re both right.',
+      how: 'A cello’s got the chart and an oboe’s got the tide table. The same street’s in two places, and they’re both right.',
       band: () => {
         const down = (line: string) => shift(line, -12);
         const strum = (chords: string) => comp(chords, "b*3, . 1, 2, 3*2, |", { mid: 'E4', low: 'E2' });

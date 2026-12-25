@@ -16,7 +16,7 @@ export const theme: Theme = {
   idea: 'Six tidy notes, on their way out. Then the same six the other way round, on their way back, a bit lower down each time and with their shoes wet. It’s never in a hurry.',
   cities: {
     eldritch: {
-      how: 'A clarinet goes out in sensible shoes. A wet piano comes back, one shelf lower, carrying them. Near the end the two of them pass on the stairs, and neither of them says anything.',
+      how: 'A clarinet goes out in sensible shoes. When the tide’s in, a wet piano comes back, and it’s carrying the shoes.',
       band: () => {
         const tidy = (chords: string) => comp(chords, "b' . x' . f' . x' . |", { mid: 'B3', low: 'E2', size: 2 }).replace(/ \|$/, '');
         const damp = (chords: string) => comp(chords, 'x*8, |', { mid: 'B3', size: 3 }).replace(/ \|$/, '');

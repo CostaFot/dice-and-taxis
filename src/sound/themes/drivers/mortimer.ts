@@ -16,7 +16,7 @@ export const theme: Theme = {
   idea: 'Slow, correct and beautifully turned out, with a spring in its step that it’s trying to hide.',
   cities: {
     normal: {
-      how: 'A chapel organ and some viols in black gloves. It’s the double bass that keeps nearly skipping, and it looks straight ahead every time.',
+      how: 'A chapel organ, beautifully dressed. The strings keep nearly skipping, and then they look straight ahead.',
       band: () => {
         const slow = (chords: string) => comp(chords, 'x*7, . |', { mid: 'A3', size: 3 });
         const tread = (chords: string) => comp(chords, "b*2' . . f*2' . . |", { low: 'D2' });
@@ -50,7 +50,7 @@ export const theme: Theme = {
       },
     },
     future: {
-      how: 'Glass, soft lighting and a carpet that swallows your shoes. There’s a dance on in the room underneath, and that’s his as well.',
+      how: 'Soft lighting, and a carpet that swallows your shoes. There’s a dance on downstairs, and that’s his as well.',
       band: () => {
         const up = (line: string) => shift(line, 12);
         const soft = (chords: string) => comp(chords, 'x*8 |', { mid: 'D4', size: 4 });
@@ -91,7 +91,7 @@ export const theme: Theme = {
       },
     },
     fantasy: {
-      how: 'Four viols in a row with their hats off, and a tenor recorder reading the names. The lute’s at the back, and one of its feet is going.',
+      how: 'Four viols, with their hats off. There’s a lute at the back, and one of its feet is tapping.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         const slow = (chords: string) => by(comp(chords, 'x*7, . |', { mid: 'A3', size: 3 }));
@@ -127,7 +127,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A cello on a barge, going up the estuary dead straight in its good coat. There’s a clarinet keeping level with it on the bank, and there’s nobody about, so it’s skipping.',
+      how: 'A cello goes up the river on a barge, very slowly. A clarinet follows on the bank, and skips when nobody’s looking.',
       band: () => {
         const by = (line: string) => shift(line, -3);
         const still = (chords: string) => by(comp(chords, 'x*7, . |', { mid: 'B3', size: 3 }));

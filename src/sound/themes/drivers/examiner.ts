@@ -32,7 +32,7 @@ export const theme: Theme = {
   idea: 'One note, ticking along evenly, until it stops. The pause is slightly too long. Then there’s one more note, and you can’t tell from it if you’ve passed.',
   cities: {
     normal: {
-      how: 'One key of a school piano, a pen, and a cello that’s been asked not to react. The last note’s a clarinet, being neutral.',
+      how: 'One piano key, a clock and a pen. After a long pause a clarinet plays one note, and it won’t say what that means.',
       band: () => ({
         step: 0.262,
         bar: 1,
@@ -62,7 +62,7 @@ export const theme: Theme = {
       }),
     },
     future: {
-      how: 'A cursor, blinking. It stops blinking. Somewhere a very expensive machine has come to a view about you, and it’s one tone long.',
+      how: 'A cursor blinks, and then it stops blinking. A very expensive machine’s made its mind up about you.',
       band: () => ({
         step: 0.25,
         bar: 1,
@@ -94,7 +94,7 @@ export const theme: Theme = {
       }),
     },
     fantasy: {
-      how: 'One key of a spinet and a quill. Three monks breathe in when it stops, hold it for longer than they’d like, and give you a single vowel.',
+      how: 'A spinet plays one note, over and over. When it stops, three monks hold their breath for longer than they’d like.',
       band: () => {
         const by = (line: string) => shift(line, -2);
         return {
@@ -125,7 +125,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A drip into a bucket, very even, until it stops. Everybody looks at the ceiling. Then there’s a bell, out past the harbour wall, and it doesn’t say who for.',
+      how: 'A drip, going into a bucket. When it stops, everybody looks up. Then there’s a bell, and it doesn’t say who for.',
       band: () => {
         const by = (line: string) => shift(line, -3);
         const marks = (line: (mark: string) => string) => PAGES.map(([ticks, wait, mark]) => `${rest(ticks * 2 + wait)} ${line(mark)}`).join(' ');
