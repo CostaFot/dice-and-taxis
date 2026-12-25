@@ -55,8 +55,8 @@ export function Icon({ name, size = 20, className }: { name: LineIcon; size?: nu
 
 /**
  * What a city goes by when there's no room for its name (issue 38): a traffic cone, a chip, a castle and an octopus. Each
- * has an outline of its own, and they're told apart by that and not by the colour. Nothing in them is thinner than a
- * pixel at 19px.
+ * has an outline of its own, and they're told apart by that and not by the colour. It's drawn in whatever the writing next
+ * to it is, because on a dark card a dark one took the chip's legs off. Nothing in them is thinner than a pixel at 19px.
  */
 const EMBLEMS: Record<CityId, ReactNode> = {
   normal: (
@@ -98,7 +98,7 @@ const EMBLEMS: Record<CityId, ReactNode> = {
 
 /** The picture by itself, for next to the name. Anywhere else it's a `CityEmblem`, which says the name when it's asked. */
 export const Emblem = ({ id, size = 19 }: { id: CityId; size?: number }) => (
-  <svg className="emblem" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke={INK} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+  <svg className="emblem" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--ink)" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
     {EMBLEMS[id]}
   </svg>
 );
