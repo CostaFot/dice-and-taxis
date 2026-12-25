@@ -26,7 +26,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     version: '0.43.0',
     date: '2026-12-25',
     changes: [
-      { says: 'Your favourite taxi company is whichever one gave you the most points in the last four days. It used to go by all of them, and that got to be a tie every time.', ticket: 'COS-657', issue: 3 },
+      { says: 'A taxi company makes you its favourite if it gave you the most points in the last four days. It used to go by all your points.', ticket: 'COS-657', issue: 3 },
       { says: 'Tap the four days on the home screen to see what each company’s given you so far.', ticket: 'COS-657', issue: 3 },
     ],
   },
