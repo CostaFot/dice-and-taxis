@@ -51,7 +51,7 @@ export function App() {
       <main className="phone">
         <Boundary key={screen}>
           <Screen {...state} />
-          {dossier && <Dossier key={dossier.id} {...dossier} />}
+          {dossier && <Dossier {...dossier} />}
         </Boundary>
         <Air />
         <Encore />
