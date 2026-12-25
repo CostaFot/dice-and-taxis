@@ -163,7 +163,7 @@ export const ELDRITCH_APPOINTMENTS: readonly Appointment[] = [
     city: 'eldritch',
     tier: 3,
     title: 'The last tour',
-    place: 'Cathedral gift shop, Cloister Street',
+    place: 'Cathedral shop, Cloister Street',
     at: [576, 1020],
     blurb: 'It’s the last tour before the cathedral goes back under the sea. The ticket says to bring a coat.',
     onTime: 'The cathedral went down while you were in the gift shop. It’s a much quieter shop at that depth.',
