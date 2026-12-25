@@ -31,11 +31,11 @@ export const NORMAL_CAST: Covers = {
   ],
   'Robber’s spelling criticised': [
     ['Bank robber cannot spell his own sack!', 'Don Meteretti went through the man’s whole career, and it was the spelling that hurt. This is what is wrong with crime today.'],
-    ['Robber is given some advice', 'Don Meteretti would like to see more ambition, and better spelling on the sack. So few people now will read a sack to the end.'],
+    ['Bank robber is advised upon his spelling', 'Don Meteretti would like to see more ambition, and better spelling on the sack. So few people now will read a sack to the end.'],
   ],
   'Bank robbery reversed': [
     ['Robber made to put it all back!', 'Don Meteretti told a robber to put the money back, and the passenger held the sack. The bank got a full refund. We never do.'],
-    ['Bank robber thinks better of it', 'Don Meteretti did the thinking, and the robber is putting everything back. One likes to see a man tidy up.'],
+    ['Bank robber puts everything back', 'Don Meteretti had asked him to think again. One likes to see a man tidy up.'],
   ],
   'Robber apologises to passenger': [
     ['Robber says sorry, but where is the sack?', 'The passenger says that it was a very good apology. Don Meteretti has the sack, and he has not said anything at all.'],
@@ -43,7 +43,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Robber gets job clearing roads': [
     ['Bank robber clears road faster than the council!', 'Don Meteretti gave a robber a job, and he started then and there. We have had men in hi-vis for months. We say put them in masks.'],
-    ['Robber finds his true calling', 'Don Meteretti has hired him to walk ahead of the taxi, and everybody moves. Few people ever learn what they are for.'],
+    ['Bank robber finds his calling, clearing roads', 'Don Meteretti has hired him to walk ahead of the taxi, and everybody moves. Few people ever learn what they are for.'],
   ],
 
   /* A favour for Don Meteretti */
@@ -105,7 +105,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Football fans learn new song': [
     ['Football fans to sing with a high kick!', 'Carrie Mehome taught them the song, and it has two key changes. It will be the best kick that ground has seen all season.'],
-    ['Supporters are given something to sing', 'Carrie Mehome taught them two changes of key and a high kick. One may go to the match, and leave before the football.'],
+    ['Football supporters are taught a high kick', 'Carrie Mehome taught them two changes of key and a high kick. One may go to the match, and leave before the football.'],
   ],
   'Fans carry taxi, singing': [
     ['Fans throw cash at taxi, and then carry it off!', 'Carrie Mehome had sung to them, so they threw flowers as well. We have written for this city for years, and nobody has lifted us.'],
@@ -159,7 +159,7 @@ export const NORMAL_CAST: Covers = {
   /* Roxie, at the lights */
   'Passenger told to think about it': [
     ['Punk cabbie tells passenger off!', 'The passenger wanted the music down, and Roxie left them to think about what they had done. She can do the mayor next.'],
-    ['Passenger is asked to reflect', 'The passenger had wanted Roxie’s music lower, and was left to think about it. One’s parents paid a school for that.'],
+    ['Passenger is asked to reflect, by Roxie', 'The passenger had wanted Roxie’s music lower, and was left to think about it. One’s parents paid a school for that.'],
   ],
   'Guitar solo outlasts green light': [
     ['Seven-minute guitar solo stops the traffic!', 'The lights changed four times, and nobody dared to move until Roxie’s song was over. It is the best that we have ever behaved.'],
@@ -185,11 +185,11 @@ export const NORMAL_CAST: Covers = {
   ],
   'Mother has photos of passenger': [
     ['Mum brings photos, and cabbie has a projector!', 'Nobody has told us why Ms Tanaka keeps one in a taxi. We hear that it was the one in the bath. It is always the one in the bath.'],
-    ['Passenger is shown at some length, on a screen', 'The passenger’s mother had the photographs, and Ms Tanaka the projector. One has been in that chair, and can still hear the click.'],
+    ['Passenger’s childhood is shown on a screen', 'The passenger’s mother had the photographs, and Ms Tanaka the projector. One has been in that chair, and can still hear the click.'],
   ],
   'Passenger told not to say “but”': [
     ['Passenger banned from saying “but”!', 'Ms Tanaka and their mum want to hear it all again without one. That is how most of our apologies start, and all of them end.'],
-    ['Passenger is asked to do without a word', 'The passenger’s mother and Ms Tanaka asked for the answer again, without the “but”. One is told that it was much quicker.'],
+    ['Passenger is asked to do without a “but”', 'The passenger’s mother and Ms Tanaka asked for the answer again, without the “but”. One is told that it was much quicker.'],
   ],
   'Passenger meets expectations': [
     ['Passenger is not a disappointment, say experts!', 'Ms Tanaka has put it on record, and their mum wants it for the fridge. We are still waiting for ours, and she has seen the paper.'],
@@ -203,7 +203,7 @@ export const NORMAL_CAST: Covers = {
   /* Priya, and her second-best Robin Hood */
   'Robin Hood collected by horse': [
     ['Priya makes one call, and a horse turns up!', 'The horse took Robin Hood away, and said nothing. We rang for a cab at six, and we would like the number of the horse.'],
-    ['Horse is sent for, and comes', 'Priya made one telephone call, and it collected Robin Hood without a word. It is how one tells a horse from a driver.'],
+    ['Priya sends for a horse, and it comes', 'Priya made one telephone call, and it collected Robin Hood without a word. It is how one tells a horse from a driver.'],
   ],
   'Passenger plays Robin Hood badly': [
     ['Passenger forgets all of Robin Hood’s lines!', 'The real Robin Hood had lost his voice, so on they went. They stole from the rich, and then they could not think who came next.'],
@@ -211,7 +211,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Robin Hood appears in submarine play': [
     ['Robin Hood ends up on a submarine!', 'Priya’s taxi took him to the wrong theatre, and he went on anyway. We do not know who he robbed down there, but nobody could leave.'],
-    ['Robin Hood is taken to sea', 'The theatre was the wrong one, and its play concerns a submarine. He did what he could. One hears that morale was never higher.'],
+    ['Robin Hood is taken to sea, by mistake', 'The theatre was the wrong one, and its play concerns a submarine. He did what he could. One hears that morale was never higher.'],
   ],
   'Robin Hood just in time': [
     ['Robin Hood gives money to a taxi passenger!', 'Priya got him to the theatre on time, and that was the thanks. He is meant to give it to the poor, and we were standing there.'],
@@ -290,16 +290,16 @@ export const NORMAL_CAST: Covers = {
 
   /* The Influencer, and somebody much more famous */
   'Man films self, misses star': [
-    ['Biggest star in city was right behind him!', 'The Influencer was busy filming himself, and only heard about the star from the comments. He had to pull over, and we did not help.'],
-    ['Celebrated person goes unnoticed', 'The Influencer was filming himself in front of a star, and read about it ten seconds later. One hears that they had a lovely time.'],
+    ['Influencer films himself, and misses huge star!', 'The Influencer was busy filming himself, and only heard about the star from the comments. He had to pull over, and we did not help.'],
+    ['The Influencer fails to notice a celebrity', 'The Influencer was filming himself in front of a star, and read about it ten seconds later. One hears that they had a lovely time.'],
   ],
   'Dog walks out on take nineteen': [
     ['Dog quits after eighteen takes!', 'The Influencer wanted it to look natural, and the dog went home. It is the first natural thing that he has ever filmed.'],
-    ['Dog declines to do it again', 'The Influencer asked a dog for a nineteenth take, so as to look natural. It went home, and one has rarely seen a truer performance.'],
+    ['Dog declines a nineteenth take', 'The Influencer asked a dog for a nineteenth take, so as to look natural. It went home, and one has rarely seen a truer performance.'],
   ],
   'Star asked to hold camera': [
     ['World-famous star made to hold the camera!', 'The Influencer wanted a picture of himself with the dog. The star is in it too, if anybody looks closely, as a thumb.'],
-    ['Celebrated person makes themselves useful', 'The Influencer handed a star the camera, and posed with their dog. One imagines that they had always wondered who does that.'],
+    ['Celebrated person is asked to hold the camera', 'The Influencer handed a star the camera, and posed with their dog. One imagines that they had always wondered who does that.'],
   ],
   'Passenger famous for standing there': [
     ['Passenger gets paid for standing still!', 'The Influencer and a star were dancing, and it was the one at the back who got the money. We have stood at the back for years.'],
@@ -405,7 +405,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Trick question leaves taxi underwater': [
     ['Examiner’s trick question sinks taxi!', 'The answer was not to drive into the underpass. The water is up to the windows, and The Examiner is still writing.'],
-    ['The Examiner sets a trick question', 'The answer has reached the car’s windows, and she has not stopped writing. One knows novelists with less discipline.'],
+    ['The Examiner’s trick question floods a taxi', 'The answer has reached the car’s windows, and she has not stopped writing. One knows novelists with less discipline.'],
   ],
   'Man in boat gets better marks': [
     ['Man in boat beats taxi in driving test!', 'The Examiner gave a man three marks for rowing down a road, and he was not even taking it. The passenger got a half.'],
@@ -439,7 +439,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Farmer pays for poet to leave': [
     ['Farmer pays cash to have poet taken away!', 'The farmer even showed Pablo’s taxi the quickest way out. That is the most that anybody in this city has ever paid for poetry.'],
-    ['Farmer gives generously to the arts', 'The farmer paid the passenger to take Pablo somewhere else. One has supported a number of theatres on the same principle.'],
+    ['Farmer pays for a poet to be taken away', 'The farmer paid the passenger to take Pablo somewhere else. One has supported a number of theatres on the same principle.'],
   ],
 
   /* Zip, and a speed camera */
@@ -453,7 +453,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Driver pulls faces at speed camera': [
     ['Cabbie speeds past camera just to pull faces!', 'Zip went by the camera over and over, with a new face each time. We have seen the pictures, and he never once does an innocent one.'],
-    ['Zip sits for a number of studies', 'Zip ran past a speed camera over and over, with a different face for each. One was brought up to have one, and to keep it.'],
+    ['Zip pulls faces at a speed camera', 'Zip ran past a speed camera over and over, with a different face for each. One was brought up to have one, and to keep it.'],
   ],
   'Speed camera makes friend': [
     ['Speed camera makes friends with a cabbie!', 'Zip waved at the camera, and it flashed back. That camera is paid to hate everybody the same, and we want it replaced.'],
@@ -471,7 +471,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Chorus line stops traffic over shoe': [
     ['Thirty dancers block road over one shoe!', 'Zip picked up a tap shoe, and the chorus line will not move until they are even. They could all take one off. Nobody asked us.'],
-    ['Chorus line declines to go on uneven', 'Zip had rescued a tap shoe that belonged to one of them. All thirty stopped the traffic, and one has never seen it done so neatly.'],
+    ['Chorus line stops the traffic over one shoe', 'Zip had rescued a tap shoe that belonged to one of them. All thirty stopped the traffic, and one has never seen it done so neatly.'],
   ],
   'Driver searches whole road for shoe': [
     ['Cabbie hunts for a shoe while passenger waits!', 'Zip found a tap shoe, and then he wanted the other one. He has done the whole road twice. Has he tried the end of a leg?'],
@@ -493,7 +493,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Pharaoh glad of some company': [
     ['Man found living in roundabout for 4,000 years!', 'The man is a pharaoh. Xandria knocked, and all he wanted was a chat. We have driven round him every day, and nobody said hello.'],
-    ['Pharaoh is found to be at home', 'The pharaoh has been in for four thousand years, and was delighted to see Xandria. One feels dreadful. One drives past twice a week.'],
+    ['Pharaoh is found at home, in a roundabout', 'The pharaoh has been in for four thousand years, and was delighted to see Xandria. One feels dreadful. One drives past twice a week.'],
   ],
   'Roundabout claimed, goat present': [
     ['Cabbie captures roundabout, with goat!', 'The roundabout is Xandria’s now, there was a ceremony, and the passenger held the goat. So does the goat give way?'],
@@ -533,7 +533,7 @@ export const NORMAL_CAST: Covers = {
   /* Professor Chronos, and some people who’ve been waiting since Monday */
   'Professor hides from bus queue': [
     ['Professor hides from a bus queue!', 'The professor got down on the floor with her passenger. Chronos says that they will remember this, and that they already did.'],
-    ['Professor Chronos is not at home', 'The professor and her passenger got down behind the dashboard, so that a bus queue should not see. One has a sofa of that height.'],
+    ['Professor Chronos hides from a bus queue', 'The professor and her passenger got down behind the dashboard, so that a bus queue should not see. One has a sofa of that height.'],
   ],
   'Bus queue wants different years': [
     ['Bus queue takes taxi to several different years!', 'The queue has waited since Monday, and Professor Chronos said yes. We ask what is wrong with this year, and we have a list.'],
@@ -555,11 +555,11 @@ export const NORMAL_CAST: Covers = {
   /* Roland Rocket, and a small pink car */
   'Shopper wins race without noticing': [
     ['World champion loses to somebody’s shopping!', 'Roland Rocket let a small pink car go first, and he saluted. It has gone home to put the milk away, and nobody has told it.'],
-    ['Race is won by somebody with bags', 'Roland Rocket let a small pink car go first, and saluted it. The driver has no idea. One feels that they should be told gently.'],
+    ['Race is won by somebody with shopping', 'Roland Rocket let a small pink car go first, and saluted it. The driver has no idea. One feels that they should be told gently.'],
   ],
   'Champion waits for trophy': [
     ['Cabbie wins at traffic lights, and wants a cup!', 'There is no cup. Roland Rocket says that he will wait, and the lights have been green for some time.'],
-    ['Roland Rocket waits to be presented', 'Roland had won, there is no trophy, and he says that he will wait. One has sent down a vase. The chip can go to the back.'],
+    ['Roland Rocket waits for a trophy', 'Roland had won, there is no trophy, and he says that he will wait. One has sent down a vase. The chip can go to the back.'],
   ],
   'Traffic asked to start again': [
     ['Whole road sent back to start again!', 'Roland Rocket said that it was a false start, so everybody reversed. This is what happens when a man brings his own helmet.'],
@@ -585,7 +585,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Speed camera brought back, with road': [
     ['Cabbie steals speed camera, pole and some road!', 'The Smudge had only gone back for the photo. We have often asked where potholes come from, and now we know.'],
-    ['The Smudge brings back a little something', 'The present is a speed camera, with its pole, and some of the road. One has never learned to travel with hand luggage either.'],
+    ['The Smudge brings back a speed camera', 'It came with its pole, and some of the road. One has never learned to travel with hand luggage either.'],
   ],
   'Moustache found on speeding photo': [
     ['Police hunt speeding passenger with a moustache!', 'The police have a photo, but The Smudge got to it before the flash had finished. She had even brought her own pen.'],
@@ -599,11 +599,11 @@ export const NORMAL_CAST: Covers = {
   /* Momentum Bird, a sign, a man and a cone */
   'Wet cement gets everywhere': [
     ['Cabbie covers whole street in wet cement!', 'Momentum Bird went through the sign, the cone and what was behind them. Everybody had better pick a pose, because it is setting.'],
-    ['Everybody is wearing grey', 'Momentum Bird had not noticed some wet cement, and now it is on all of them. One had been told that texture was coming in.'],
+    ['Everybody is wearing wet cement', 'Momentum Bird had not noticed some wet cement, and now it is on all of them. One had been told that texture was coming in.'],
   ],
   'Taxi last seen wearing sign': [
     ['Taxi drives off wearing “Road closed” sign!', 'Momentum Bird went through a sign, and it stayed on. Now every road that she goes down is closed, and she goes down a lot of them.'],
-    ['Taxi is seen in a road sign', 'Momentum Bird had gone through the sign, and it has stayed on. It is a bold thing to wear before six.'],
+    ['Taxi is seen wearing a road sign', 'Momentum Bird had gone through the sign, and it has stayed on. It is a bold thing to wear before six.'],
   ],
   'Cone lifted just in time': [
     ['Workman saves cone with a second to spare!', 'The workman saw Momentum Bird coming, and snatched his cone away. He has met her before, and it is the only one he has left.'],
@@ -617,11 +617,11 @@ export const NORMAL_CAST: Covers = {
   /* Voltage, and two wires */
   'Engine plays whole album': [
     ['Engine catches fire, and will not stop singing!', 'Voltage says that it wants to finish the album. There is a slow one coming up, and the smoke is starting to look deliberate.'],
-    ['Engine asks not to be interrupted', 'The engine was smoking, and Voltage let it finish its album. One has known pianists like that, and one simply opens a window.'],
+    ['Engine on fire asks to finish its album', 'The engine was smoking, and Voltage let it finish its album. One has known pianists like that, and one simply opens a window.'],
   ],
   'Street comes on, then goes off': [
     ['Cabbie switches on whole street, and breaks it!', 'Every light, kettle and alarm came on for Voltage, and then nothing did. We are writing this by match, and it is our last.'],
-    ['Whole street is brilliant, but briefly', 'Voltage had brought everything in it on at once, and then nothing was. One’s headmistress wrote much the same of one.'],
+    ['Voltage lights up a whole street, briefly', 'Voltage had brought everything in it on at once, and then nothing was. One’s headmistress wrote much the same of one.'],
   ],
   'Passenger picks up shipping forecast': [
     ['Passenger turns into radio, and it is all ships!', 'The passenger was holding two wires for Voltage at the time. We tried turning their ear, but nobody could get the football.'],
@@ -647,7 +647,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Two men wait for each other to move': [
     ['Two men too polite to go hold up whole road!', 'Flashstep was waiting for his rival, who was waiting for Flashstep. The lights went green, and then they gave up as well.'],
-    ['Neither gentleman cares to go first', 'The lights changed, and changed back, while Flashstep and a rival waited for each other. One has lost summers in doorways.'],
+    ['Two gentlemen wait for each other to go first', 'The lights changed, and changed back, while Flashstep and a rival waited for each other. One has lost summers in doorways.'],
   ],
   'Rivals bow, backs go': [
     ['Two old rivals bow, and both get stuck!', 'Flashstep went down, and so did the other one, and there was a loud click. This is where good manners get people.'],
@@ -661,7 +661,7 @@ export const NORMAL_CAST: Covers = {
   /* Ruts, and somebody from the bridge */
   'Toll paid, gate saluted': [
     ['Troll takes passenger’s money, salutes gate!', 'The gate is the one that Ruts keeps on his roof. The passenger got nothing, not even a nod, and they had paid the toll.'],
-    ['Gate is saluted at the bridge', 'The gate was Ruts’s, and the troll knew it, while the passenger had only paid. One can buy a great deal, but one cannot buy that.'],
+    ['Troll salutes a gate, and not the passenger', 'The gate was Ruts’s, and the troll knew it, while the passenger had only paid. One can buy a great deal, but one cannot buy that.'],
   ],
   'Two stand in rain that isn’t there': [
     ['Two hard men stand in rain on a dry day!', 'Ruts and the troll never said a word. We sent a man down with an umbrella, and he is standing there now as well.'],
@@ -699,7 +699,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Soup lifts taxi off ground': [
     ['Soup so strong that taxi leaves the ground!', 'Barry Burst is glowing, and so is the spoon. We have ordered two bowls of it, and we have tied our desk down.'],
-    ['Soup agrees with Barry Burst', 'Mr Burst is glowing, as is his spoon, and the car has left the ground. One is generally satisfied if a soup is hot.'],
+    ['Soup lifts Barry Burst’s taxi off the ground', 'Mr Burst is glowing, as is his spoon, and the car has left the ground. One is generally satisfied if a soup is hot.'],
   ],
 
   /* Clementine, and a girl at a crossing. Neither of them has the heart to be funny about this one. */
@@ -731,7 +731,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Small print read out in full': [
     ['Lawyer in briefcase reads out the small print!', 'The lawyer read all that the passenger has ever ticked, starting with their first phone. Hexa says that he is up to ringtones.'],
-    ['Small print is heard at last', 'Hexa’s solicitor read the passenger all that they have ever agreed to, from their first telephone on. One left at “hereinafter”.'],
+    ['Solicitor reads a passenger their small print', 'Hexa’s solicitor read the passenger all that they have ever agreed to, from their first telephone on. One left at “hereinafter”.'],
   ],
   'Passenger signs for briefcase': [
     ['Passenger made to sign for a lawyer, in glitter!', 'The passenger had opened Hexa’s briefcase, and he was in it. It took three signatures, and it is legal, because we asked him.'],
@@ -753,11 +753,11 @@ export const NORMAL_CAST: Covers = {
   ],
   'Robot rescues man, boat and water': [
     ['Robot saves man from flood, and saves the flood!', 'The man had told Gearshift that he was fine. Now he is in the taxi with his boat and all of the water, and it is up to the seats.'],
-    ['Robot rescues everything', 'Gearshift saved a gentleman, his boat and all of the water, which is now in the taxi. One must be careful how one says “all”.'],
+    ['Robot rescues a man, and the flood as well', 'Gearshift saved a gentleman, his boat and all of the water, which is now in the taxi. One must be careful how one says “all”.'],
   ],
   'Robot finds he is not a boat': [
     ['Robot taxi wades into flood and sinks!', 'Gearshift can turn into three things, and a boat is not one of them. This city has a harbour, and nobody thought to ask.'],
-    ['Gearshift learns something about himself', 'Gearshift waded into the flood, and is a good taxi but a heavy boat. One found out in the same way that one was not a soprano.'],
+    ['Gearshift finds that he is not a boat', 'Gearshift waded into the flood, and is a good taxi but a heavy boat. One found out in the same way that one was not a soprano.'],
   ],
   'Robot carries everyone across': [
     ['Robot carries boat and passenger through flood!', 'Gearshift had one under each arm. They were all very polite about it, so we did the screaming for them.'],
@@ -819,7 +819,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Family matter resolved': [
     ['Don cancels taxi, and nobody asks him why!', 'Don Meteretti said that it was a family matter, and that it has been resolved. We rang to ask, and then we thought better of it.'],
-    ['Don Meteretti sends his regrets', 'The Don could not come, as there was a family matter, and it has been resolved. One takes that to mean a luncheon.'],
+    ['Don Meteretti is detained by a family matter', 'The matter has been resolved, and his passenger was not collected. One takes that to mean a luncheon.'],
   ],
   'Man still saying goodbye': [
     ['Cabbie too busy saying goodbye to say hello!', 'Stavros ran into a friend, and then another one, and his passenger is still at the kerb. They should have been friends first.'],
@@ -842,7 +842,7 @@ export const NORMAL_CAST: Covers = {
     ['Roxie attends parents’ evening', 'Roxie did not come for her passenger, and is said to have carried. Nobody was ever so loud for one’s own sake.'],
   ],
   'Passenger double-books self': [
-    ['Missing taxi is not the taxi’s fault!', 'The passenger had double-booked it, and Ms Tanaka has the proof. We have been over it all night, and it hurts us to print this.'],
+    ['Missing taxi was the passenger’s own fault!', 'The passenger had double-booked it, and Ms Tanaka has the proof. We have been over it all night, and it hurts us to print this.'],
     ['Passenger had double-booked themselves', 'Ms Tanaka sent a correction, in place of a car. One has met oneself at parties, and been perfectly civil.'],
   ],
   'Ladder, cake and vicar all found': [
@@ -855,7 +855,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Driver still considering it': [
     ['Cabbie stops to think, and is still at it!', 'Singh had a passenger waiting, and then he had a thought. This newspaper has never had one, and it has never missed a deadline.'],
-    ['Singh has stopped to consider it', 'Singh was on his way to his passenger at the time. One has never taken up the habit, and is hardly ever late.'],
+    ['Singh has stopped for a thought', 'Singh was on his way to his passenger at the time. One has never taken up the habit, and is hardly ever late.'],
   ],
   'Taxi delayed by extra level': [
     ['Cabbie cancels taxi to play one more game!', 'Jiyoon says that it was the final, and that it had gone to a fifth. We went round to complain, and we stayed for the sixth.'],
@@ -871,7 +871,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Hearse passed by bus': [
     ['Cabbie cancels in shock after bus drives past!', 'Mr Mortimer called it “a sudden passing”. A bus has never been sudden in this city before, so we do understand.'],
-    ['Mr Mortimer reports a sudden passing', 'Mr Mortimer was passed by a bus. He did not feel able to come. One has worn grey all day.'],
+    ['Mr Mortimer reports a sudden passing, by bus', 'The bus had passed him, and he did not feel able to come. One has worn grey all day.'],
   ],
   'Taxi waits for permission to land': [
     ['Taxi circles city, asking for leave to land!', 'Captain Altitude has a passenger at the kerb, and a car with wheels on it. This newspaper gives him permission.'],
@@ -883,7 +883,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Examiner fails self': [
     ['Driving examiner fails herself on way to job!', 'The Examiner turned round and went home, and she cannot appeal, as she would have to mark it. Now nobody is left who has passed.'],
-    ['The Examiner applies her own standards', 'The Examiner failed herself, and so did not come for her passenger. One has always found it safest not to look into it.'],
+    ['The Examiner fails herself, and goes home', 'The Examiner had been on her way to a passenger. One has always found it safest not to look into it.'],
   ],
   'Sunset delays taxi': [
     ['Cabbie dumps passenger to look at the sun!', 'Pablo says that the sun was setting. It does that every single night, and it is the only thing in this city that runs on time.'],
@@ -895,7 +895,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Duchess busy slaying, back by tea': [
     ['Cabbie cancels to go and slay something!', 'Xandria says that she will be back by tea, and will not say what it is. We hope that she is not bringing it. We have a small table.'],
-    ['Xandria has a prior engagement', 'Xandria is slaying something, and will be back by tea. One does wish that more people would give a time.'],
+    ['Xandria is slaying something until tea', 'Xandria sent word to her passenger, who was not collected. One does wish that more people would give a time.'],
   ],
   'Taxi recalled to Rome': [
     ['Rome recalls a taxi driver!', 'Maximus had to cancel on his passenger. We have asked for years for somebody to take the cabbies back, and we meant all of them.'],
@@ -935,7 +935,7 @@ export const NORMAL_CAST: Covers = {
   ],
   'Something comes to collect taxi': [
     ['Something came to collect cabbie', 'Clementine cancelled, and that is all that she said. It was not the bins, because we rang and asked. Has anybody gone round?'],
-    ['Clementine is called for', 'Something came to collect, she said, and she left her passenger. She was very bright about it. One wishes that she had not been.'],
+    ['Clementine is called for, by something', 'Something came to collect, she said, and she left her passenger. She was very bright about it. One wishes that she had not been.'],
   ],
   'Ancient entity naps in sunbeam': [
     ['Ancient being beaten by a patch of sun!', 'Hexa is older than the stars. It saw a warm bit on the floor, and that was the end of the passenger’s taxi.'],
@@ -957,7 +957,7 @@ export const NORMAL_CAST: Covers = {
   /* What they did about it themselves */
   'Nothing happened, say witnesses': [
     ['Nothing happened in taxi, say all the witnesses!', 'Don Meteretti had a quiet word, and now nobody remembers a thing. We were there, and it was a lovely day, and that is all.'],
-    ['There is nothing whatever to report', 'Don Meteretti had a quiet word, and straightened a collar. One remembers it perfectly. It was nothing.'],
+    ['Don Meteretti has a word, and nothing happened', 'Don Meteretti had a quiet word, and straightened a collar. One remembers it perfectly. It was nothing.'],
   ],
   'Taxi trouble solved with hairgrip': [
     ['Cabbie fixes everything with one hairgrip!', 'Priya also made two phone calls and took somebody’s ladder. We hope that they had finished with it, and were on the ground.'],
@@ -969,11 +969,11 @@ export const NORMAL_CAST: Covers = {
   ],
   'Woman had folder ready': [
     ['Cabbie had a folder for this very disaster!', 'Auntie Cassandra opened a folder, and there was a diagram and a spare. We asked what was on the next page, and she closed it.'],
-    ['Auntie Cassandra had it on file', 'There was a diagram, and a spare, and it was all over in a minute. One would so like to know what she has under W.'],
+    ['Auntie Cassandra had the disaster on file', 'There was a diagram, and a spare, and it was all over in a minute. One would so like to know what she has under W.'],
   ],
   'It was all a dream': [
     ['Taxi disaster turns out to be a dream!', 'Mr Snooze turned over in bed, and none of it had happened. We had already done the front page, and it had flames on it.'],
-    ['It was only a dream', 'A journey had been going badly, and then Mr Snooze turned over. One has tried that with the morning post. It was still there.'],
+    ['Taxi trouble was only a dream', 'A journey had been going badly, and then Mr Snooze turned over. One has tried that with the morning post. It was still there.'],
   ],
   'Accident fails to have happened': [
     ['Taxi accident sent back to 1642!', 'Professor Chronos pulled a lever, and it happened to somebody there instead. Nobody had seen a taxi yet, and one still got them.'],

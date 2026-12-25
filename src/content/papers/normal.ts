@@ -46,7 +46,7 @@ const RED_LIGHT: Title = {
   ],
   trouble: [
     ['{Count} things go wrong with one cabbie!', 'It was {driver} every single time. We say give the rest of the city a turn.'],
-    ['It was {driver}, and it always is!', '{Count} things went wrong today, and one name kept coming up. We have now printed it twice.'],
+    ['{driver} is to blame, and always is!', '{Count} things went wrong today, and one name kept coming up. We have now printed it twice.'],
   ],
   profit: [
     ['Passenger gets rich in a taxi!', 'They left home with {start} and came back with {end}. Nobody has ever made money in the back of a cab, and we have tried.'],
@@ -155,7 +155,7 @@ const COVERS: Covers = {
   /* Pulled over */
   'Smaller boot found inside boot': [
     ['Police open taxi’s boot and find another boot', 'The second boot is smaller, and illegal as well, says the officer. This newspaper wants every boot in the city opened, and soon.'],
-    ['Taxi found to have hidden depths', 'An officer opened the boot, and discovered a smaller one inside it. Nobody has ever accused a taxi of depth before.'],
+    ['Police find a second boot in a taxi’s boot', 'An officer opened the boot, and discovered a smaller one inside it. Nobody has ever accused a taxi of depth before.'],
   ],
   'Taxi given spelling test': [
     ['Cabbie pulled over and made to spell', 'Police gave a taxi driver a breath test, an eye test and then a spelling test. The public has a right to see the marks.'],
@@ -166,7 +166,7 @@ const COVERS: Covers = {
     ['Passenger receives a warning about geese', 'A police officer let the taxi go with some advice about geese. One has given the same advice for years, mostly at christenings.'],
   ],
   'Police escort for late passenger': [
-    ['Blue lights for one late taxi passenger', 'Somebody running late was handed a police escort across the city. The rest of us sit in the traffic, and nobody sends us a siren.'],
+    ['Late passenger gets a police escort across city!', 'Somebody running late was handed a police escort across the city. The rest of us sit in the traffic, and nobody sends us a siren.'],
     ['Passenger escorted by the police, by choice', 'An officer was going the same way, and went ahead of the taxi. Most people who travel with the police have less say in it.'],
   ],
   'Police salute ordinary taxi driver': [
@@ -184,8 +184,8 @@ const COVERS: Covers = {
 
   /* Flash */
   'Passenger looks worse in second photo': [
-    ['Cruel speed camera strikes twice!', 'A camera photographed the same passenger two times, and the second picture was worse. We want the name of whoever is holding it.'],
-    ['Passenger sits for two portraits', 'A speed camera took both portraits at the roadside, and the second was the worse of the two. One should always stop after the first.'],
+    ['Cruel speed camera snaps passenger twice!', 'A camera photographed the same passenger two times, and the second picture was worse. We want the name of whoever is holding it.'],
+    ['Speed camera takes two portraits of a passenger', 'A speed camera took both portraits at the roadside, and the second was the worse of the two. One should always stop after the first.'],
   ],
   'Passengers to pay speeding fines': [
     ['Cabbie speeds, and passenger gets the fine!', 'Passengers are paying the drivers’ fines, in a pilot scheme. The driver puts a foot down, and the poor soul in the back pays for it.'],
@@ -215,11 +215,11 @@ const COVERS: Covers = {
   ],
   'Passenger now part of city': [
     ['Taxi passenger set in cement, possibly for good!', 'The cab drove past a cone and into the wet part. The passenger is now a pavement, and the council will be digging it up by Friday.'],
-    ['Passenger finally makes an impression', 'The passenger’s taxi drove into wet cement, and left its mark. Those roadworks had produced nothing else since 1987.'],
+    ['Passenger makes an impression, in wet cement', 'The passenger’s taxi drove into wet cement, and left its mark. Those roadworks had produced nothing else since 1987.'],
   ],
   'Man chases taxi with cone': [
     ['Cone man snaps and chases taxi down the road!', 'A workman picked up his cone and ran after a cab with it. Our only question is why nobody has done this before.'],
-    ['Workman seen running', 'A man from the roadworks pursued a taxi, carrying his cone. It is the first sign of movement there since 1987.'],
+    ['Workman seen running, after a taxi', 'A man from the roadworks pursued a taxi, carrying his cone. It is the first sign of movement there since 1987.'],
   ],
   'Cone moved slightly': [
     ['Cone nudged, and witnesses hush it up', 'A taxi moved a cone at the roadworks, and everybody there agreed not to mention it. Well, this newspaper is mentioning the cone.'],
@@ -237,7 +237,7 @@ const COVERS: Covers = {
   /* Geese */
   'Nobody asks goose to leave': [
     ['Goose seizes front seat of taxi!', 'A goose climbed into a cab, and nobody dared to ask it to leave. Today it has a taxi, and tomorrow it will want the town hall.'],
-    ['Goose takes the front seat, uninvited', 'Nobody in the taxi had the courage to mention it. One has given entire dinners under similar conditions.'],
+    ['Goose takes a taxi’s front seat, uninvited', 'Nobody in the taxi had the courage to mention it. One has given entire dinners under similar conditions.'],
   ],
   'Nineteen geese hiss, in turn': [
     ['Nineteen geese form a queue to hiss at taxi', 'Not one of them hissed out of turn. Somebody has been training those birds, and we intend to find out who is paying.'],
@@ -245,26 +245,26 @@ const COVERS: Covers = {
   ],
   'Geese reach decision': [
     ['Geese hold secret meeting in the road', 'Nineteen of them stopped a taxi, came to a decision and left without a word. The public has a right to know what was decided.'],
-    ['Geese confer, agree and go home', 'Nineteen of them settled the matter in the middle of the road. It was the best-run committee of the year.'],
+    ['Geese hold a meeting in the road, and agree', 'Nineteen of them settled the matter in the middle of the road. It was the best-run committee of the year.'],
   ],
   'Geese clear road for taxi': [
     ['Taxi gets its own squadron of geese!', 'The geese flew ahead in formation and cleared the road for a single cab. The rest of us are lucky if we get a bus lane.'],
     ['Geese clear the way for a taxi', 'Nineteen geese flew ahead of a taxi in formation. It was a better entrance than the occasion deserved.'],
   ],
   'Nineteen geese say sorry': [
-    ['Geese forced into grovelling apology', 'All nineteen said sorry after Tiny Morwenna got out of her cab to see them. The council has never managed so much as one.'],
+    ['Nineteen geese forced to grovel to a cabbie!', 'All nineteen said sorry after Tiny Morwenna got out of her cab to see them. The council has never managed so much as one.'],
     ['Nineteen geese apologise to Tiny Morwenna', 'Tiny had only stepped out of her taxi. One’s nephew ought to meet her.'],
   ],
   'Geese bow heads for nun': [
     ['What did this nun say to nineteen geese?', 'Sister Bernadette had a quiet word, and nineteen geese bowed their heads and shuffled off. We will pay good money for that word.'],
-    ['Geese withdraw, with bowed heads', 'Sister Bernadette had spoken to the geese quietly. No guest has made a more graceful exit all year.'],
+    ['Geese bow their heads to a nun, and withdraw', 'Sister Bernadette had spoken to the geese quietly. No guest has made a more graceful exit all year.'],
   ],
   'Man’s chips attract sixty geese': [
     ['Chip blunder turns nineteen geese into sixty!', 'Barry Crumb shared his chips with the birds that were blocking his taxi, and forty-one more turned up. Do the sums next time, Barry.'],
     ['Barry Crumb gives a small lunch for sixty', 'Mr Crumb had offered his chips to nineteen geese, and they must have told their friends. One should always send invitations.'],
   ],
   'Geese still being geese': [
-    ['Robot taxi defeated by birds!', 'CABBY is sitting in the road, waiting for nineteen geese to stop being geese. We were promised the future, and it has parked.'],
+    ['Robot taxi defeated by nineteen geese!', 'CABBY is sitting in the road, waiting for nineteen geese to stop being geese. We were promised the future, and it has parked.'],
     ['CABBY waits for geese to finish', 'CABBY believes that being a goose is only a phase, and it has all day. One used to think the same about taxis.'],
   ],
 
@@ -275,7 +275,7 @@ const COVERS: Covers = {
   ],
   'Passenger given heavy end of wardrobe': [
     ['Passenger hires taxi, ends up carrying wardrobe', 'The driver’s “one quick thing” was a wardrobe, going to the fourth floor. The customer got the heavy end.'],
-    ['Passenger moves in furniture circles', 'The driver’s errand was a wardrobe, and the passenger took the heavy end up four floors. One had supposed that wardrobes grew there.'],
+    ['Passenger helps to carry a wardrobe upstairs', 'The driver’s errand was a wardrobe, and the passenger took the heavy end up four floors. One had supposed that wardrobes grew there.'],
   ],
   'Taxi stops for haircut': [
     ['Cabbie stops for haircut while passenger waits!', 'The driver called it “one quick thing” and came back with a trim. We hear that it is a very nice trim, and we are still furious.'],
@@ -287,7 +287,7 @@ const COVERS: Covers = {
   ],
   'Passenger tipped for looking official': [
     ['Passenger pockets cash for looking official', 'All they did was stand beside a taxi while the driver ran an errand, and somebody tipped them. This is how councils get started.'],
-    ['Passenger briefly mistaken for somebody', 'The passenger had the look of an official, and was tipped for it. It must have been the light.'],
+    ['Passenger is taken for an official, and tipped', 'The passenger had the look of an official, and was tipped for it. It must have been the light.'],
   ],
   'Urgent errand was a pie': [
     ['Taxi makes emergency stop for a pie', 'Barry Crumb bought one for himself and another for his passenger, and took it off the fare. That is not kindness. That is hush pie.'],
@@ -305,14 +305,14 @@ const COVERS: Covers = {
   /* Is that…? */
   'Film star sad, very good at it': [
     ['Taxi drives off without Chip Vanderloin!', 'The star of “Dogs Can’t Testify” was left looking heartbroken at the kerb. We have seen all his films, and this was his best work.'],
-    ['Film star is not collected', 'A taxi left Mr Vanderloin at the kerb, looking sad. It is thought to be his most convincing performance.'],
+    ['Film star is left at the kerb by a taxi', 'A taxi left Mr Vanderloin at the kerb, looking sad. It is thought to be his most convincing performance.'],
   ],
   'Film star performs as dog in taxi': [
     ['Passenger trapped in taxi with barking star!', 'Chip Vanderloin performed his courtroom scene on the back seat, and then did it again as the dog. There ought to be a law.'],
-    ['Film star gives a performance, unasked', 'Mr Vanderloin did his courtroom scene in the back of a taxi, and then again as the dog. The dog was the more restrained.'],
+    ['Film star gives a performance in a taxi, unasked', 'Mr Vanderloin did his courtroom scene in the back of a taxi, and then again as the dog. The dog was the more restrained.'],
   ],
   'Taxi goes back for star’s hat': [
-    ['One rule for film stars’ hats, another for ours', 'Chip Vanderloin left his hat at the studio, so the whole taxi turned round for it. When did a cab ever go back for an ordinary hat?'],
+    ['Taxi goes back for film star’s hat, never ours!', 'Chip Vanderloin left his hat at the studio, so the whole taxi turned round for it. When did a cab ever go back for an ordinary hat?'],
     ['Taxi goes back for Mr Vanderloin’s hat', 'Mr Vanderloin had left his hat at the studio. One once crossed a continent for a hat, but it was a better hat.'],
   ],
   'Headrest now worth something': [
@@ -325,7 +325,7 @@ const COVERS: Covers = {
   ],
   'Flower bed died for this photo': [
     ['Flowers flattened for a snap of Chip!', 'Gloria Flash drove through a flower bed to photograph a film star. We would never do that, and would like to buy the picture.'],
-    ['Flower bed makes way for the press', 'Gloria Flash drove through it to photograph Mr Vanderloin. The flowers were the only ones behaving.'],
+    ['Gloria Flash drives through a flower bed', 'Gloria Flash drove through it to photograph Mr Vanderloin. The flowers were the only ones behaving.'],
   ],
 
   /* That noise */
@@ -347,7 +347,7 @@ const COVERS: Covers = {
   ],
   'Engine stable after surgery': [
     ['Taxi engine gets seen by a doctor before we do', 'Dr Lena Voss saved an engine at the roadside with a clamp and no waiting list. We have been waiting since April with a knee.'],
-    ['Engine comfortable after operation', 'Dr Voss operated at the roadside, and the passenger handed her the clamp. The engine is resting, and asks for no flowers.'],
+    ['Taxi’s engine comfortable after an operation', 'Dr Voss operated at the roadside, and the passenger handed her the clamp. The engine is resting, and asks for no flowers.'],
   ],
   'Taxi loses back half, keeps bass': [
     ['Half a taxi falls off, and the music plays on!', 'The back of DJ Handbrake’s cab is lying in the road, and the bass never missed a beat. We can hear it from this desk.'],
@@ -381,12 +381,12 @@ const COVERS: Covers = {
   ],
   'Taxi ruins fishing': [
     ['Taxi plunges into lake and ruins the fishing!', 'The lake was the last quiet spot in the city, and then a cab drove into the middle of it. Will nobody think of the fish?'],
-    ['Taxi joins a fishing party', 'The taxi drove into the lake where some gentlemen were fishing. The afternoon was quite spoiled, and nobody knew how to say so.'],
+    ['Taxi joins a fishing party, in the lake', 'The taxi drove into the lake where some gentlemen were fishing. The afternoon was quite spoiled, and nobody knew how to say so.'],
   ],
 
   /* The parade of lids */
   'Lids heard for miles': [
-    ['No escape from the lids!', 'A taxi went the long way round to avoid the festival, and its passenger could still hear the lids. The lids are winning.'],
+    ['Festival of Lids can be heard for miles!', 'A taxi went the long way round to avoid the festival, and its passenger could still hear the lids. The lids are winning.'],
     ['Festival of Lids proves impossible to avoid', 'A taxi went a long way round, and could hear the lids all the same. One keeps a house in the country for precisely this.'],
   ],
   'Passenger crowned Grand Lid': [
@@ -395,11 +395,11 @@ const COVERS: Covers = {
   ],
   'Queue forms behind queuing float': [
     ['Parade float about queuing causes a queue', 'A taxi was stuck behind a float, and so was everybody behind the taxi. Somebody thought of this, and somebody else said yes.'],
-    ['Float about queuing proves persuasive', 'A considerable queue formed behind the float, with a taxi in it. Art so rarely gets through to the traffic.'],
+    ['Taxi queues behind a float about queuing', 'A considerable queue formed behind the float, with a taxi in it. Art so rarely gets through to the traffic.'],
   ],
   'Passenger has lid': [
-    ['Taxi passenger had a lid on them all along!', 'The parade asked to see a lid, the passenger held it up and they were let through. What sort of person leaves the house with a lid?'],
-    ['Passenger arrives correctly equipped with a lid', 'The parade asked to see one, and they had it with them. Nobody knows why it is lids, but one likes to see it done properly.'],
+    ['Taxi passenger had a lid, and we ask why!', 'The parade asked to see a lid, the passenger held it up and they were let through. What sort of person leaves the house with a lid?'],
+    ['Passenger comes to the parade with a lid', 'The parade asked to see one, and they had it with them. Nobody knows why it is lids, but one likes to see it done properly.'],
   ],
   'Wrong passenger is guest of honour': [
     ['Impostor in taxi fools the entire parade!', 'The crowd opened the whole road for its guest of honour, and it was only some passenger. The real one is still out there.'],
@@ -417,7 +417,7 @@ const COVERS: Covers = {
   /* Somebody gets in */
   'Man still apologising': [
     ['Stranger in wrong taxi won’t stop saying sorry', 'A man climbed in by mistake, and has been apologising ever since. That is more than any cabbie in this city has ever managed.'],
-    ['A stranger’s apology outstays its welcome', 'A man had got into the wrong taxi, and was sorry at some length. It would have been quicker to keep him.'],
+    ['Stranger in a taxi is sorry, at some length', 'A man had got into the wrong taxi, and was sorry at some length. It would have been quicker to keep him.'],
   ],
   'Taxi now mostly cello': [
     ['Taxi taken over by a cello!', 'A stranger got in at the lights, then his brother, and then his brother’s cello. We are only glad that nobody plays the piano.'],
@@ -425,7 +425,7 @@ const COVERS: Covers = {
   ],
   'Stranger asleep on passenger': [
     ['Passenger used as pillow by a total stranger!', 'A man got into the taxi at the lights, sat down and fell asleep on the passenger. Do none of these doors lock?'],
-    ['Passenger found to be restful', 'A stranger got into the passenger’s taxi at the lights, and fell asleep on them. It is as close to approval as most of us ever come.'],
+    ['Stranger falls asleep on a passenger', 'A stranger got into the passenger’s taxi at the lights, and fell asleep on them. It is as close to approval as most of us ever come.'],
   ],
   'Stranger pays his half': [
     ['Honest man found in taxi!', 'A man got in at the lights, rode to the station and paid for his half. He may be the only one in the city, and nobody took his name.'],
@@ -433,7 +433,7 @@ const COVERS: Covers = {
   ],
   'Stranger leaves half a cake': [
     ['Stranger pays taxi fare and leaves half a cake', 'A man who shared a taxi paid the fare and left half a cake. It sounds generous, until one asks what became of the other half.'],
-    ['Uninvited guest brings cake, and leaves some', 'A stranger got into the taxi, paid the whole fare and left half a cake. One is not used to guests who contribute.'],
+    ['Uninvited guest in a taxi leaves half a cake', 'A stranger got into the taxi, paid the whole fare and left half a cake. One is not used to guests who contribute.'],
   ],
   'Man leaves moving taxi, pays first': [
     ['Man leaps from moving taxi!', 'A man looked at the driver, then in the mirror, then at the driver again. Then he paid and jumped. What did he see?'],
@@ -441,7 +441,7 @@ const COVERS: Covers = {
   ],
   'Civilian makes arrest': [
     ['Cabbie arrests man who got into his taxi!', 'Steve Normal had been after the man for years. That is a long time for somebody who says he is only a civilian, Steve.'],
-    ['Mr Normal runs into an old acquaintance', '“Small world,” he said to the man who had got into his taxi, and arrested him. One has been to parties like that.'],
+    ['Mr Normal arrests an old acquaintance', '“Small world,” he said to the man who had got into his taxi, and arrested him. One has been to parties like that.'],
   ],
 
   /* A man with a sack */
@@ -451,7 +451,7 @@ const COVERS: Covers = {
   ],
   'Bank raid nets parking tickets': [
     ['Bank robber escapes with sack of parking tickets', 'The passenger who shared a cab with him is now an accomplice. In this city, even the loot turns out to be a fine.'],
-    ['Robber is disappointed by his sack', 'The sack was full of parking tickets, and the passenger is now an accomplice. One is judged by the company one shares a cab with.'],
+    ['Bank robber finds that he has stolen fines', 'The sack was full of parking tickets, and the passenger is now an accomplice. One is judged by the company one shares a cab with.'],
   ],
   'Robber asks for next bank': [
     ['Taxi drives robber from one bank to the next!', 'The robber was not trying to get away. He only wanted a lift to his next job, and a cabbie in this city was happy to oblige.'],
@@ -467,17 +467,17 @@ const COVERS: Covers = {
   ],
   'Robber takes job with pensioner': [
     ['Doris Pickett hires bank robber on the spot!', 'The robber jumped into her cab with a sack, and she put on her driving gloves. By the end of the street he was on the payroll.'],
-    ['Doris Pickett takes on a member of staff', 'A robber got into Doris’s taxi, and was working for her by the end of the street. Good help will simply present itself.'],
+    ['Doris Pickett gives a bank robber a position', 'A robber got into Doris’s taxi, and was working for her by the end of the street. Good help will simply present itself.'],
   ],
   '“You’re nicked,” says taxi driver': [
     ['Cabbie nicks bank robber, and we want answers', 'Steve Normal arrested a robber in his own taxi, and there is a reward. He keeps saying that he is normal. Normal people never do.'],
-    ['Mr Normal exceeds his duties as a taxi driver', 'Mr Normal has arrested a robber, who had at least been considerate enough to label his sack. There is a reward.'],
+    ['Mr Normal arrests a robber, which is not his job', 'Mr Normal has arrested a robber, who had at least been considerate enough to label his sack. There is a reward.'],
   ],
 
   /* Road rage */
   'Passenger sorry for eleven things': [
     ['Passenger says sorry eleven times for one cabbie', 'An angry motorist had a list, and they apologised for every item on it. There should have been a twelfth, from the driver.'],
-    ['Passenger apologises on eleven counts', 'An angry gentleman initialled each one, on a laminated list. One keeps such a list oneself, but would never laminate it.'],
+    ['Passenger apologises to a motorist eleven times', 'An angry gentleman initialled each one, on a laminated list. One keeps such a list oneself, but would never laminate it.'],
   ],
   'Road rage ends in written test': [
     ['Furious motorist makes taxi sit a test!', 'The man behind read out everything the cab had done wrong, and then set questions on it. It should be compulsory, and weekly.'],
@@ -485,11 +485,11 @@ const COVERS: Covers = {
   ],
   'Nobody learns anything': [
     ['Seven-minute shouting match solves nothing', 'A taxi and a motorist yelled at each other in the road, and nobody learned a thing. It was just like our morning meeting.'],
-    ['Seven minutes of shouting, to no purpose', 'Everybody in the road shouted, and nobody was improved by it. One thought one had wandered into the other newspaper.'],
+    ['Taxi and motorist shout, to no purpose', 'Everybody in the road shouted, and nobody was improved by it. One thought one had wandered into the other newspaper.'],
   ],
   'Angry man loses his place': [
     ['Angry motorist forgets why he was angry', 'A man had eleven complaints about a taxi, lost his place at number three and went home. We beg him to come back and finish.'],
-    ['Gentleman loses his place in a complaint', 'The gentleman had reached the third item, and went home. A grievance should be learned by heart, like a sonnet.'],
+    ['Angry gentleman loses his place in a complaint', 'The gentleman had reached the third item, and went home. A grievance should be learned by heart, like a sonnet.'],
   ],
   'Angry man needed a hug': [
     ['Road rage ends in tears and a hug for cabbie', 'A furious motorist broke down, embraced the driver and let the taxi go first. We had already written the story about the punch.'],
@@ -505,7 +505,7 @@ const COVERS: Covers = {
   ],
   'Angry man worried about couple': [
     ['Angry motorist drowned out by Keith and Marge', 'A man came to shout at a taxi, but the two in the front had already started. Within a minute he was asking if they were all right.'],
-    ['Angry gentleman finds the position taken', 'Keith and Marge had begun shouting before he could. He was reduced to asking after their health.'],
+    ['Angry gentleman is outshouted by Keith and Marge', 'Keith and Marge had begun shouting before he could. He was reduced to asking after their health.'],
   ],
 
   /* The toll troll */
@@ -515,7 +515,7 @@ const COVERS: Covers = {
   ],
   'It was a towel, says troll': [
     ['Exposed: troll’s riddle is always “a towel”!', 'A taxi passenger got it wrong, and the troll charged them double to cross the bridge. Cut this out and keep it in the glovebox.'],
-    ['Passenger is undone by a towel', 'A towel was the answer to the troll’s riddle, as it always is. One had it at once, of course, and would never have said.'],
+    ['Passenger is undone by a troll’s riddle', 'A towel was the answer to the troll’s riddle, as it always is. One had it at once, of course, and would never have said.'],
   ],
   'Troll brings out whiteboard': [
     ['Troll holds up traffic to give a lecture', 'A passenger got his riddle wrong, so out came a whiteboard. We want to know who bought him the pens, and with whose money.'],
@@ -535,7 +535,7 @@ const COVERS: Covers = {
   ],
   'Troll afraid of pensioner': [
     ['What has Doris Pickett got on the bridge troll?', 'The troll stared at the floor until her taxi had gone, and he is a troll. Nobody is that scared of an innocent woman.'],
-    ['Bridge troll remembers Doris Pickett', 'The troll studied the ground until Doris had crossed. It is a pleasure to see somebody who knows how to behave.'],
+    ['Bridge troll will not look at Doris Pickett', 'The troll studied the ground until Doris had crossed. It is a pleasure to see somebody who knows how to behave.'],
   ],
 
   /* On the back seat */
@@ -553,11 +553,11 @@ const COVERS: Covers = {
   ],
   'Sandwich money found with sandwiches': [
     ['Sandwich slush fund found in back of taxi!', 'The briefcase held an envelope of cash marked “sandwiches”, next to some sandwiches. That is exactly how we would hide it.'],
-    ['Sandwiches found to have private means', 'The sandwiches were in a briefcase, with an envelope of money in their name. One knows viscounts with less put by.'],
+    ['Sandwiches in a taxi found to have private means', 'The sandwiches were in a briefcase, with an envelope of money in their name. One knows viscounts with less put by.'],
   ],
   'Someone is sorry about boat': [
     ['Unmarked cash and a confession found in taxi!', 'The card in the briefcase said “Sorry about the boat”. If any reader is missing a boat, we would like to hear from them.'],
-    ['Briefcase contains a card, with money enclosed', 'The card said “Sorry about the boat”, and the notes were unmarked. One has had that card. One’s own was thicker.'],
+    ['Briefcase in a taxi is sorry about a boat', 'The card said “Sorry about the boat”, and the notes were unmarked. One has had that card. One’s own was thicker.'],
   ],
   'It’s evidence, says taxi driver': [
     ['Cabbie calls briefcase “evidence”, but of what?', 'Steve Normal says that is only his opinion as a taxi driver. He also knew all about the finder’s fee. We are watching, Steve.'],
@@ -590,11 +590,11 @@ const COVERS: Covers = {
     ['Driver’s mother overhears an empty stomach', 'The driver’s mother could hear that the passenger had not eaten, and the fare came down. One dines before speaking to mothers.'],
   ],
   'Driver told to sit up straight': [
-    ['Cabbie’s mum does what the council never could!', 'In one phone call she got the passenger a refund and made the driver sit up straight. We have a list of others she could ring.'],
+    ['Cabbie’s mum gets passenger a refund by phone!', 'In one phone call she got the passenger a refund and made the driver sit up straight. We have a list of others she could ring.'],
     ['Driver’s posture is corrected by telephone', 'The driver’s mother rang, and had the fare returned as well. One has long felt that what this city needed was a mother.'],
   ],
   '“That woman” was steering': [
-    ['“That woman” heard every word on speakerphone!', 'Keith’s mum rang the taxi and asked if “that woman” was in it. Marge was driving at the time. We have cleared pages two to nine.'],
+    ['Keith’s mum asks for “that woman”, who hears it!', 'Keith’s mum rang the taxi and asked if “that woman” was in it. Marge was driving at the time. We have cleared pages two to nine.'],
     ['Keith’s mother asks after “that woman”', 'Keith’s mother was on the speakerphone, and that woman was steering. One would have paid for a seat.'],
   ],
   '“Detective” just a nickname': [
@@ -605,7 +605,7 @@ const COVERS: Covers = {
   /* A theory */
   'Taxi slows down to make point': [
     ['Cabbie goes on go-slow over roundabout theory', 'The passenger had no interest in roundabouts, so the driver crawled to let them think again. We will believe anything to get home.'],
-    ['Taxi slows down, for emphasis', 'The passenger had not cared to hear the driver’s theory of roundabouts. They were given time to reconsider.'],
+    ['Driver slows down, to talk about roundabouts', 'The passenger had not cared to hear the driver’s theory of roundabouts. They were given time to reconsider.'],
   ],
   'Taxi proves point, eleven times': [
     ['Taxi laps roundabout eleven times to win a row', 'The driver has a theory about roundabouts, and the passenger had to sit through all of it. We have seen one, and it was round.'],
@@ -617,11 +617,11 @@ const COVERS: Covers = {
   ],
   'Passenger nods in right places': [
     ['Passenger gets money off for nodding', 'All they did was agree with the driver’s theory about roundabouts, and the fare came down. This is how cabbies get their ideas.'],
-    ['Passenger nods, to good effect', 'The passenger nodded all through the driver’s theory, and something came off the fare. One has kept a marriage going on less.'],
+    ['Passenger nods at a driver, and the fare falls', 'The passenger nodded all through the driver’s theory, and something came off the fare. One has kept a marriage going on less.'],
   ],
   '“That’s what they want us to think”': [
     ['Revealed: the magic words that make taxis free', 'A passenger told the driver “That’s what they want us to think”, and off went the meter. Cabbies do not want this getting out.'],
-    ['Passenger’s remark proves to be worth the fare', '“That’s what they want us to think,” they said, and the driver turned off the meter. One shall try it at the dressmaker’s.'],
+    ['Passenger agrees with a driver, and rides free', '“That’s what they want us to think,” they said, and the driver turned off the meter. One shall try it at the dressmaker’s.'],
   ],
   'Man finally asked to go on': [
     ['Somebody finally told Norman Flatley to go on', 'No passenger had told Norman to go on before. He needed a moment, and then he turned off the meter. We fear that he is still going.'],
@@ -629,7 +629,7 @@ const COVERS: Covers = {
   ],
   'Passenger is one of them': [
     ['Passenger thrown out of taxi as “one of them”!', 'The passenger did not want Norman Flatley’s theory, so he stopped the car. We asked who “they” are. He said that we would say that.'],
-    ['Passenger is found to be one of them', 'The passenger had declined Norman Flatley’s theory, and he stopped the car. One had been waiting for somebody to say it.'],
+    ['Passenger is put out of Norman Flatley’s taxi', 'The passenger had declined Norman Flatley’s theory, and he stopped the car. One had been waiting for somebody to say it.'],
   ],
 
   /* The procession */
@@ -642,7 +642,7 @@ const COVERS: Covers = {
     ['Passenger says a few words at a funeral', 'Their taxi had tried to pass the hearse, and found itself at the front. They gave the eulogy, since somebody had to.'],
   ],
   'Hearse takes it personally': [
-    ['Hearse in road rage horror!', 'A taxi overtook a funeral, so the hearse overtook the taxi and slammed on its brakes. For once, this newspaper is with the hearse.'],
+    ['Hearse overtakes taxi in road rage horror!', 'A taxi overtook a funeral, so the hearse overtook the taxi and slammed on its brakes. For once, this newspaper is with the hearse.'],
     ['Hearse declines to be overtaken', 'The hearse passed the taxi in return, and braked. There is such a thing as an order of precedence.'],
   ],
   'Taxi overtakes funeral, sadly': [
@@ -714,8 +714,8 @@ const COVERS: Covers = {
     ['CABBY introduces itself a second time', 'CABBY had been restarted, and had forgotten the passenger completely. One has the same trouble with ambassadors.'],
   ],
   'Taxi says nothing happened': [
-    ['Robot taxi caught in cover-up!', 'CABBY went dead, came back on and pretended that nothing had happened. It is new to the taxi trade, and it is learning fast.'],
-    ['CABBY had no lapse, says CABBY', 'CABBY went quite blank, came back and pretended otherwise. It will do very well in society.'],
+    ['Robot taxi conks out, then pretends it did not!', 'CABBY came back on, and would not talk about it. It is new to the taxi trade, and it is learning fast.'],
+    ['CABBY goes blank, and denies it', 'CABBY went quite blank, came back and pretended otherwise. It will do very well in society.'],
   ],
   'Taxi forgets speed limit': [
     ['Robot taxi forgets there is a speed limit!', 'CABBY was turned off and on, and the speed limit was the one thing it lost. Every cabbie in this city has the same fault.'],
@@ -753,7 +753,7 @@ const COVERS: Covers = {
   ],
   'Passenger drives, driver has seconds': [
     ['Cabbie eats soup twice while passenger drives!', 'Every light was green, and Barry Crumb sat there with a second bowl. We only want to know which of them paid the fare.'],
-    ['Mr Crumb takes a second helping', 'The passenger was driving at the time, and every light was green. One always eats better when somebody else is working.'],
+    ['Mr Crumb has more soup, as the passenger drives', 'The passenger was driving at the time, and every light was green. One always eats better when somebody else is working.'],
   ],
   'Crime scene was soup': [
     ['Bloodbath in taxi turns out to be tomato soup', 'Barry Crumb’s passenger was wearing his lunch. We had already printed the front page, and it was a good one.'],
@@ -764,7 +764,7 @@ const COVERS: Covers = {
     ['Passenger is given soup to hold, indefinitely', 'The soup is very hot, and Mr Crumb shows no sign of wanting it back. One inherited a house on similar terms.'],
   ],
   'Passenger trusted with soup': [
-    ['Hold my soup: the deal that shames a city', 'Barry Crumb cut the fare for a passenger who kept hold of his lunch. It starts with soup, and it always ends in stew.'],
+    ['Passenger gets money off for holding soup!', 'Barry Crumb cut the fare for a passenger who kept hold of his lunch. It starts with soup, and it always ends in stew.'],
     ['Passenger is trusted with Mr Crumb’s soup', 'Holding the soup is the highest honour that he has to give, and it came with a discount.'],
   ],
   'Driver shares soup recipe': [
@@ -779,7 +779,7 @@ const COVERS: Covers = {
   ],
   'Couple agree it’s the passenger': [
     ['Keith and Marge agree at last: blame passenger!', 'The couple had never seen eye to eye until they had a passenger to be cross with. This newspaper was founded on the same idea.'],
-    ['Keith and Marge are reconciled', 'The couple have found that neither of them cares for the passenger. It so often takes somebody from outside to save a marriage.'],
+    ['Keith and Marge unite against the passenger', 'The couple have found that neither of them cares for the passenger. It so often takes somebody from outside to save a marriage.'],
   ],
   'Taxi waits for two apologies': [
     ['Marge stops taxi until everybody says sorry!', 'Marge pulled over, and would not budge until she had two apologies. One of the guilty parties was not even married to her.'],
@@ -787,7 +787,7 @@ const COVERS: Covers = {
   ],
   'Woman won’t share map': [
     ['Passenger backs Keith, and Marge keeps the map!', 'Keith was very grateful, which was nice for everybody until they needed to turn left. Always find out who has the map.'],
-    ['Passenger learns not to side against the map', 'The passenger had agreed with Keith, who was grateful. Marge had the map, and was not.'],
+    ['Passenger sides with Keith, but not with the map', 'The passenger had agreed with Keith, who was grateful. Marge had the map, and was not.'],
   ],
   'Man allowed to put foot down': [
     ['Marge lets Keith put his foot down, just once', 'Marge let Keith go fast one time, and that is how it starts. They said “just this once” about the bypass, and it is still there.'],
@@ -861,7 +861,7 @@ const COVERS: Covers = {
   ],
   'Owner chases own suitcase': [
     ['Suitcase chase on the airport roundabout!', 'A passenger grabbed the wrong case, and its owner ran after them for lap after lap. For once we are cheering for the pedestrian.'],
-    ['Suitcase is contested at some length', 'The case’s owner pursued the passenger round and round the roundabout. One’s own say “Not mine”, and are never troubled.'],
+    ['Suitcase’s owner chases a passenger in circles', 'The case’s owner pursued the passenger round and round the roundabout. One’s own say “Not mine”, and are never troubled.'],
   ],
   'Eleven hotel towels found': [
     ['Eleven hotel towels found in suitcase!', 'The case came off the airport roundabout, with the cash that its owner had saved on towels. How wet does one man get?'],
@@ -869,13 +869,13 @@ const COVERS: Covers = {
   ],
   'Holiday money having nice time': [
     ['Somebody’s holiday money goes home in a taxi', 'A passenger took a case off the airport roundabout, and it was full of money. Somewhere there is a man in shorts with nothing.'],
-    ['Holiday money changes its plans', 'The money was in a suitcase at the airport, and is now with the passenger. One is told that it prefers the company.'],
+    ['Holiday money goes home with a stranger', 'The money was in a suitcase at the airport, and is now with the passenger. One is told that it prefers the company.'],
   ],
 
   /* The gull */
   'Nobody here is from here': [
     ['Nobody in Layby-on-Sea knows the way!', 'A gull had the driver’s phone, so the passenger asked the way, and everybody was on holiday. Who is running that town, the gulls?'],
-    ['Directions are sought at the seaside', 'Everybody that the passenger asked was on holiday. A gull had the driver’s telephone all the while, and nobody thought to ask it.'],
+    ['Nobody at the seaside is from the seaside', 'Everybody that the passenger asked was on holiday. A gull had the driver’s telephone all the while, and nobody thought to ask it.'],
   ],
   'Gull takes taxi': [
     ['Seagull steals phone, books taxi and drives off!', 'The gull left the passenger standing at the kerb. We have seen worse behaviour from cabbies, and we have seen it today.'],
@@ -891,11 +891,11 @@ const COVERS: Covers = {
   ],
   'Gull finds quicker route': [
     ['Gull steals phone, and finds a quicker route!', 'The gull knows the roads better than the cabbie does, and it will not say how. Somebody give that bird a licence.'],
-    ['Gull proves a capable navigator', 'The gull had the driver’s telephone, found a quicker route and would not say how. The competent never explain.'],
+    ['Gull finds a taxi a quicker route', 'The gull had the driver’s telephone, found a quicker route and would not say how. The competent never explain.'],
   ],
   'Gull returns three phones': [
     ['Seagull caught with three stolen phones!', 'Tiny Morwenna held out her hand, and the gull gave back hers and then two more. If a gull has robbed anybody today, call her.'],
-    ['Gull makes a clean breast of it', 'Tiny Morwenna held out her hand, and the gull gave up three telephones. Confession is so good for the feathers.'],
+    ['Gull gives up three telephones to Tiny Morwenna', 'Tiny had only held out her hand. Confession is so good for the feathers.'],
   ],
   'Man and gull get talking': [
     ['Cabbie makes friends with thieving gull!', 'The gull had Barry Crumb’s phone, so he offered it a chip, and now they are chatting. Which of them is the bad influence?'],
@@ -965,7 +965,7 @@ const COVERS: Covers = {
   ],
   'Passenger used as ball': [
     ['Fans use passenger as football!', 'Forty supporters asked which blue the passenger followed, and it was the wrong one. The referee, as usual, was looking elsewhere.'],
-    ['Passenger takes part in a game of football', 'The passenger had named the wrong blue to forty supporters, and was the ball. It is so important to find one’s position.'],
+    ['Passenger takes part in football, as the ball', 'The passenger had named the wrong blue to forty supporters, and was the ball. It is so important to find one’s position.'],
   ],
   'Fans add verse about taxi': [
     ['Passenger made to sing nine-verse football song!', 'Forty fans would not let the taxi go until it was finished, and one of the verses is about the taxi. Not one is about us.'],
@@ -977,7 +977,7 @@ const COVERS: Covers = {
   ],
   'Fans carry taxi past traffic': [
     ['Football fans pick up taxi and run off with it!', 'Football fans carried a taxi past the traffic because its passenger follows the right blue. Football has finally done some good.'],
-    ['Taxi is carried through the streets by admirers', 'Football supporters took a taxi past all the traffic. One’s grandmother travelled that way, with fewer songs.'],
+    ['Taxi is carried past the traffic by admirers', 'Football supporters took a taxi past all the traffic. One’s grandmother travelled that way, with fewer songs.'],
   ],
   'Rival fans hug, blame DJ': [
     ['Rival fans hug in street, and DJ is to blame!', 'DJ Handbrake played the one song that both blues know. Then they threw coins at him, and missed on purpose. It is sickening.'],
@@ -995,11 +995,11 @@ const COVERS: Covers = {
   ],
   'Taxi is now a bus': [
     ['Taxi lets in three people and turns into a bus!', 'The taxi now has to stop at every stop. At last, there is one in this city that goes where it is told.'],
-    ['Taxi becomes public transport', 'The taxi had offered three people a lift from the bus stop, and now has to call at all the others. One should never begin.'],
+    ['Taxi becomes a bus, by being kind', 'The taxi had offered three people a lift from the bus stop, and now has to call at all the others. One should never begin.'],
   ],
   'Taxi route goes to vote': [
     ['Democracy breaks out in taxi, and takes ages!', 'Three strangers from a bus stop wanted to go three different ways, so they held a vote. We demand a recount.'],
-    ['Taxi holds an election', 'Three strangers had got in, and wished to go three different ways. One sees now why it had never been tried.'],
+    ['Taxi holds a vote on where it is going', 'Three strangers had got in, and wished to go three different ways. One sees now why it had never been tried.'],
   ],
   'Strangers chip in': [
     ['Strangers share taxi and all pay their way!', 'Three people got in at the bus stop, and every one of them chipped in without an argument. We are having the water tested.'],
@@ -1043,7 +1043,7 @@ const COVERS: Covers = {
   ],
   'Dead man eats headrest': [
     ['Dead man eats taxi!', 'A dead man was offered a lift, sat down nicely and started on the headrest. He said that he was sorry, and then he had some more.'],
-    ['Guest starts on the headrest', 'The gentleman was dead, and apologised as well as he could. Somebody ought to have offered him something sooner.'],
+    ['Dead guest in a taxi eats the headrest', 'The gentleman was dead, and apologised as well as he could. Somebody ought to have offered him something sooner.'],
   ],
   'Dead man pays his fare': [
     ['Dead man is best taxi passenger in the city!', 'The dead man sat quietly, bothered nobody and paid his share. The living should be ashamed, and so should whoever was driving.'],
@@ -1051,7 +1051,7 @@ const COVERS: Covers = {
   ],
   'Passenger dead, for traffic purposes': [
     ['Passenger plays dead to beat the traffic!', 'The passenger put a dead man in the front, and the others moved aside for one of their own. It is a scandal, and it does work.'],
-    ['Passenger is counted among the dead', 'The count was for traffic purposes only, and the road was cleared at once. It is all a question of whom one sits with.'],
+    ['Passenger passes for dead, in traffic', 'The dead took the passenger for one of their own, and cleared the road at once. It is all a question of whom one sits with.'],
   ],
   'Dead man sees doctor, pays': [
     ['Dead man gets a doctor before the rest of us!', 'Dr Lena Voss took his pulse in her taxi, and he paid at once. We have been on hold since nine this morning, and we are alive.'],
@@ -1089,7 +1089,7 @@ const COVERS: Covers = {
   ],
   '{driver} was right': [
     ['Norman Flatley was right about the aliens!', 'The aliens know Norman by name, and gave his taxi a lift. We called him a crank on page one, and we apologise on page nineteen.'],
-    ['Norman Flatley is greeted from above', 'The visitors knew him by name, and took his taxi the quick way. One has been going to the wrong lectures.'],
+    ['Visitors from space ask for Norman Flatley', 'The visitors knew him by name, and took his taxi the quick way. One has been going to the wrong lectures.'],
   ],
   'Taxi gets spaceship’s number': [
     ['Robot taxi swaps numbers with a spaceship!', 'CABBY was carried as far as the lights in a spaceship’s beam. If this is how the invasion starts, it will start with a dinner.'],
@@ -1107,11 +1107,11 @@ const COVERS: Covers = {
   ],
   'Tentacle sees itself in mirror': [
     ['Vain sea monster steals mirror from taxi!', 'The monster is lying across the harbour road, gazing at itself, and nobody can get past. We have all worked with somebody like that.'],
-    ['Something ancient admires its reflection', 'A tentacle has taken a taxi’s wing mirror, and was some time about it. One was tactful, and said nothing.'],
+    ['Tentacle admires itself in a taxi’s mirror', 'A tentacle has taken a taxi’s wing mirror, and was some time about it. One was tactful, and said nothing.'],
   ],
   'Three bumps go unmentioned': [
     ['Taxi drives over sea monster and says nothing!', 'There were three bumps, and nobody in the car mentioned any of them. We have offered the tentacle the number of our lawyer.'],
-    ['Three bumps, and no conversation', 'A taxi had driven over a tentacle, and nobody in it remarked on the fact. It is what the weather is for.'],
+    ['Taxi drives over a tentacle, and nobody says so', 'There were three bumps, and then a silence. It is what the weather is for.'],
   ],
   'Tentacle is ticklish': [
     ['Ticklish sea monster throws taxi across city!', 'So that is its weakness, and the army never thought to look. We ask every reader with a feather to go to the harbour.'],
@@ -1119,7 +1119,7 @@ const COVERS: Covers = {
   ],
   'Nun tells monster “not today”': [
     ['Nun sends sea monster home with two words!', '“Not today,” said Sister Bernadette, and back into the harbour went the monster. We would like her to meet the bus company.'],
-    ['Sister Bernadette sends something ancient back', '“Not today,” she said, to a creature older than the sea. One has tried that tone on waiters. It works.'],
+    ['Sister Bernadette sends a sea monster home', '“Not today,” she said, to a creature older than the sea. One has tried that tone on waiters. It works.'],
   ],
   'Sea monster leaves over lemon': [
     ['Sea monster flees man who wanted a lemon!', 'Barry Crumb looked at the monster for a while, and then asked if anybody had a lemon. For once, our sympathy is with the monster.'],
@@ -1153,11 +1153,11 @@ const COVERS: Covers = {
   ],
   'Gangsters say sorry to taxi': [
     ['Thugs say sorry to Doris, and then to her car!', 'Doris Pickett took off her glasses and said “Hello, Nigel”, and that was the end of it. We have never been so scared of a pensioner.'],
-    ['Doris Pickett meets somebody she used to know', '“Hello, Nigel,” she said to a man selling protection. Both he and his colleague apologised to her, and then to the car.'],
+    ['Two gangsters apologise to Doris Pickett', '“Hello, Nigel,” she said to a man selling protection. Both he and his colleague apologised to her, and then to the car.'],
   ],
   'Racket offers protection to police': [
-    ['Gang picks on the wrong cabbie!', 'Two crooks offered Steve Normal protection, and he nicked them both. He says that any taxi driver would have. None ever has.'],
-    ['Mr Normal is offered protection', 'Mr Normal, it turns out, has the police. The two gentlemen who asked him now have them as well.'],
+    ['Cabbie nicks gang that offered him protection!', 'Two crooks offered Steve Normal protection, and he nicked them both. He says that any taxi driver would have. None ever has.'],
+    ['Mr Normal arrests two men selling protection', 'The gentlemen had offered some to Mr Normal, who turns out to have the police. Now they have them as well.'],
   ],
   'Racket asks {driver} for protection': [
     ['Gang begs {driver} for protection!', 'Two men in suits tried to frighten a cabbie, and then the cabbie got out of the car. We would like protection too, from cabbies.'],
@@ -1165,13 +1165,13 @@ const COVERS: Covers = {
   ],
   'Racket behind with its protection': [
     ['Protection gang is behind on its protection!', 'Two men tried to sell protection to Don Meteretti, and they buy theirs from him. They are a month late, and we fear for them.'],
-    ['Two gentlemen are reminded of an account', 'The gentlemen offered Don Meteretti protection, and they owe him for theirs. One crosses the road from one’s florist.'],
+    ['Protection gang owes Don Meteretti a month', 'The gentlemen offered Don Meteretti protection, and they owe him for theirs. One crosses the road from one’s florist.'],
   ],
 
   /* A bank robbery */
   'Robbers go back for pens': [
     ['Bank robbers go back in for the pens!', 'The robbers already had the money, and they gave a cheerful wave on the way out. How is anybody meant to fill in a form now?'],
-    ['Bank robbers forget something, and go back', 'The robbers had the money, but not the pens. They did wave. One has had guests leave with less, and say nothing at all.'],
+    ['Bank robbers go back in, for the pens', 'The robbers had the money, but not the pens. They did wave. One has had guests leave with less, and say nothing at all.'],
   ],
   'Robbers hold talk on manners': [
     ['Bank robbers stop robbery to demand an apology!', 'A taxi had beeped at them, and they would not go on until everybody had said sorry. For once a cabbie has been told.'],
@@ -1179,7 +1179,7 @@ const COVERS: Covers = {
   ],
   'Robbers, police and taxi all stuck': [
     ['Bank robbery grinds to a halt, thanks to a taxi!', 'A taxi blocked in the robbers, who blocked in the taxi, and then the police blocked in everybody. Nobody got away, or got anywhere.'],
-    ['Bank robbery that nobody was able to leave', 'The robbers, the taxi and the police had all parked each other in. One has been to that party, and also blamed the cars.'],
+    ['Bank robbers, police and a taxi are parked in', 'The robbers, the taxi and the police had all parked each other in. One has been to that party, and also blamed the cars.'],
   ],
   'Getaway driver parks properly': [
     ['Getaway driver parks better than any cabbie!', 'The driver was in the middle of a bank robbery, and he still said sorry and moved the car. What excuse do the taxis have?'],
@@ -1203,11 +1203,11 @@ const COVERS: Covers = {
   ],
   'Getaway driver fails test, sixth time': [
     ['Getaway driver cannot drive, and never could!', 'The Examiner leaned in and failed the driver for the sixth time, and then again for moving. It is a scandal in a balaclava.'],
-    ['The Examiner is not put off by a robbery', 'The Examiner failed the getaway driver for the sixth time, and then for moving. One had a governess who would have failed them all.'],
+    ['The Examiner fails a getaway driver', 'The Examiner failed the getaway driver for the sixth time, and then for moving. One had a governess who would have failed them all.'],
   ],
   'Robbers say taking pens is too far': [
     ['Bank robbers shocked by thief in taxi!', 'Zip took every pen in the bank, chains and all, and the gang walked out in disgust. They say that there are limits. Since when?'],
-    ['Bank robbers say that there are limits', 'Zip had taken the bank’s pens, still on their chains, and they left at once. One had often wondered where the limits were.'],
+    ['Bank robbers are shocked by Zip, and leave', 'Zip had taken the pens, still on their chains. There are limits, said the robbers, and one had often wondered where.'],
   ],
 
   /* A warning */
@@ -1221,7 +1221,7 @@ const COVERS: Covers = {
   ],
   'Gang only has one horse’s head': [
     ['Cash-strapped gang has just one horse’s head!', 'The gang wants it back from the taxi, as there are three more threats to deliver today. This is what cuts look like.'],
-    ['Horse’s head is needed elsewhere', 'The gang has only the one, and three more warnings to deliver today. One does the same with a good hat.'],
+    ['Gang needs its only horse’s head back', 'The gang has only the one, and three more warnings to deliver today. One does the same with a good hat.'],
   ],
   'Gang opens petting zoo': [
     ['Horse’s head was an advert for a petting zoo!', 'The gang says that nobody was being threatened, and that children go free. We are more frightened than we were before.'],
@@ -1241,7 +1241,7 @@ const COVERS: Covers = {
   ],
   'Horse’s head goes on uncle’s fridge': [
     ['Gang’s horse’s head goes up on Don’s fridge!', 'Don Meteretti says that his nephew made the head, and told everybody to look at the ears. We looked, and they are very good ears.'],
-    ['Don Meteretti’s nephew shows promise', 'The nephew made the horse’s head that was left in the taxi, and it is going on the fridge. One’s own nephews only write.'],
+    ['Don Meteretti’s nephew made the horse’s head', 'The head was left in a taxi, and now it is going on the fridge. One’s own nephews only write.'],
   ],
   'Horse’s head offered half a funeral': [
     ['Undertaker offers horse’s head half a funeral!', 'The head is made of paper, and Mr Mortimer still got out his tape measure and quoted half price. Nobody has told us which half.'],
@@ -1275,14 +1275,14 @@ const COVERS: Covers = {
   ],
   'Gangs sign city over to police': [
     ['Gangs sign the whole city over to the police!', 'Steve Normal drew their border round the station, and neither side read it first. Always read it first, even if it is a map.'],
-    ['Mr Normal obtains two signatures', 'Mr Normal drew the gangs’ border round the police station, and both of them signed it. One never signs anything before tea.'],
+    ['Two gangs sign the city over to the police', 'Mr Normal drew the gangs’ border round the police station, and both of them signed it. One never signs anything before tea.'],
   ],
   'Both gangs say city’s Don Meteretti’s': [
     ['Don Meteretti pockets the entire city!', 'The Don folded up the gangs’ map and asked whose it was, and they both said that it was his. This newspaper has always admired him.'],
     ['City now belongs to Don Meteretti', 'The Don asked two gangs whose city it was, and they both said his. One sent a note at once, to say how well it suits him.'],
   ],
   'Gangs join empire, get sandals': [
-    ['Hard men end up in sandals!', 'Maximus Fareus drew a line on two gangs’ map, straight to Rome, and they are in an empire now. Nobody fears a man with his toes out.'],
+    ['Hard men of two gangs end up in sandals!', 'Maximus Fareus drew a line on two gangs’ map, straight to Rome, and they are in an empire now. Nobody fears a man with his toes out.'],
     ['Gangs are annexed, and given sandals', 'Maximus Fareus had drawn one line on their map, straight to Rome. One can only pray that nobody wears socks.'],
   ],
   'Gang border made of paw prints': [
@@ -1365,15 +1365,15 @@ const COVERS: Covers = {
   ],
   'Speaker falls on pedals': [
     ['DJ’s own speaker attacks his taxi!', 'The speaker fell on the pedals, so DJ Handbrake had to cancel. That music has been trying to stop the traffic for years.'],
-    ['DJ Handbrake is prevented by his speaker', 'The speaker fell on the pedals, and he was unable to come. It is the kindest thing that it has ever done.'],
+    ['DJ Handbrake is kept away by his own speaker', 'The speaker fell on the pedals, and he was unable to come. It is the kindest thing that it has ever done.'],
   ],
   'Driver following somebody, socially': [
     ['Steve Normal follows somebody “socially”!', 'Steve left a passenger at the kerb and went after a man. Nobody has ever been followed socially, and we follow people for a living.'],
-    ['Mr Normal has a social engagement', 'Mr Normal told his passenger that he was following somebody, socially. One has been followed that way for years. It is exhausting.'],
+    ['Mr Normal is following somebody, socially', 'He said so to his passenger, who was left at the kerb. One has been followed that way for years. It is exhausting.'],
   ],
   'Small dog stops taxi': [
     ['Small dog brings taxi to a standstill!', 'Tiny Morwenna saw a small dog, and needed a minute, and her passenger got nothing. If anybody has a picture of the dog, we will pay.'],
-    ['Tiny Morwenna sees a small dog', 'Tiny needed a minute with the dog, and her passenger needed a taxi. It was felt that the dog had the stronger case.'],
+    ['Tiny Morwenna stops for a small dog', 'Tiny needed a minute with the dog, and her passenger needed a taxi. It was felt that the dog had the stronger case.'],
   ],
   'Patient wakes up': [
     ['Patient wakes up, and doctor runs back!', 'Dr Lena Voss had already left to collect a passenger. She says only that he woke up, and she does not say it as if it is good.'],
@@ -1423,7 +1423,7 @@ const COVERS: Covers = {
   ],
   'Pigeon put in charge of trial': [
     ['Pigeon now running medical trial!', 'The pigeon got a dose because the passenger never turned up. We wrote to complain, and we have had a very sensible reply.'],
-    ['Pigeon is promoted at the Institute', 'The pigeon was given a dose meant for the passenger, and now it runs the trial. One rises so quickly in the sciences.'],
+    ['Pigeon is promoted at a medical trial', 'The pigeon was given a dose meant for the passenger, and now it runs the trial. One rises so quickly in the sciences.'],
   ],
   'Tall man walks free': [
     ['Man walks free from court because he is tall!', 'Tall was all that the passenger could tell the judge about him. We demand to know what happens to people of medium height.'],
@@ -1537,7 +1537,7 @@ const COVERS: Covers = {
   ],
   'Table six not alone': [
     ['Telly star caught at table six with somebody!', 'Gloria Flash sold the picture before they had even got the bill. She did not sell it to us, and she knows what she has done.'],
-    ['Somebody from television has company', 'The company was at table six, and Gloria Flash had sold the picture before the bill came. One always asks for table nine.'],
+    ['Television star is not alone at table six', 'The company was at table six, and Gloria Flash had sold the picture before the bill came. One always asks for table nine.'],
   ],
   'Taxi stops for very small coffee': [
     ['Whole road held up by one tiny coffee!', 'The café would not move the table until the coffee was finished. We have seen bigger thimbles, and they were drunk quicker.'],
@@ -1557,7 +1557,7 @@ const COVERS: Covers = {
   ],
   'Waiter guides taxi to safety': [
     ['Hero waiter clears road with a tray!', 'A waiter ran in front of a taxi, waving it through, and he used to do the same at airports. We ask who is doing the airports now.'],
-    ['Waiter sees a taxi out', 'The waiter ran ahead of a taxi with his tray raised, as he used to for aeroplanes. One is usually just handed one’s coat.'],
+    ['Waiter guides a taxi, as he once did aeroplanes', 'The waiter ran ahead with his tray raised, and cleared the road. One is usually just handed one’s coat.'],
   ],
 
   /* Two men and some leaves */
@@ -1567,7 +1567,7 @@ const COVERS: Covers = {
   ],
   'Leaf blowers still level': [
     ['Leaf war still level after three months!', 'Two men have been blowing the same pile at each other since October. We say send them both off, and let the leaves decide it.'],
-    ['No change in the leaves', 'Two men have been blowing leaves at each other since October, and it is a draw. Several good marriages work in the same way.'],
+    ['Two leaf blowers have been level since October', 'The two men blow the same leaves at each other, and it is a draw. Several good marriages work in the same way.'],
   ],
   'Leaves find home in taxi': [
     ['Leaf war ends, with every leaf in a taxi!', 'Two men who agree on nothing agreed on that. It is the first good use that anybody has found for a cab.'],
@@ -1601,7 +1601,7 @@ const COVERS: Covers = {
   ],
   'Bollard found in snowman': [
     ['Snowman was hiding a bollard all along!', 'A taxi found out with its front end. We have always said that children could not be trusted, and nobody would print it but us.'],
-    ['Snowman is found to have a backbone', 'There was a bollard inside it, as the front of a taxi now knows. One should always ask what a person is built on.'],
+    ['Snowman is found to have a bollard inside', 'The front of a taxi was the first to know. One should always ask what a person is built on.'],
   ],
   'Thirty children want a word': [
     ['Taxi surrounded by thirty children with snow!', 'The children built the snowman, and want a word about it. They are a mob, and they have to be in bed by seven.'],
@@ -1643,7 +1643,7 @@ const COVERS: Covers = {
   ],
   'Pigeon talk moves to bigger venue': [
     ['Pigeon so popular that he needs a bigger room!', 'Four thousand went with him, just to hear about bread. We gave a talk once, and it was us and the caretaker.'],
-    ['Speaker outgrows the square', 'The speaker is a pigeon, and four thousand others followed him out of it. One has left a great many rooms, and never been followed.'],
+    ['Pigeon’s talk outgrows the square', 'The speaker is a pigeon, and four thousand others followed him out of it. One has left a great many rooms, and never been followed.'],
   ],
 
   /* The school gates */
@@ -1665,7 +1665,7 @@ const COVERS: Covers = {
   ],
   'Committee meets on taxi': [
     ['School committee holds meeting on a taxi!', 'The meeting was about cake, and the passenger was on the committee before they could get out. We want the minutes, and the cake.'],
-    ['Passenger finds themselves on a committee', 'The committee met then and there, on the bonnet of the taxi, to discuss cake. One has lost friends over cake.'],
+    ['Passenger finds themselves on a cake committee', 'The committee met then and there, on the bonnet of the taxi, to discuss cake. One has lost friends over cake.'],
   ],
   'Child was going anyway': [
     ['Passenger sends a total stranger to school!', 'The passenger pointed at a child, and in it went. It turns out that it was going anyway, but nobody knew that at the time.'],
@@ -1705,11 +1705,11 @@ const COVERS: Covers = {
   /* A diversion */
   'Sign moved after phone call': [
     ['Road sign moved as a favour to a mate!', 'Gary Two Phones was at the sign man’s wedding, so he rang him up. We have been writing letters since 1998, like fools.'],
-    ['Sign is moved for a friend', 'Gary Two Phones had been to the wedding of the man who puts the signs out, and rang him. It is why one goes to them.'],
+    ['Road sign is moved, for a friend', 'Gary Two Phones had been to the wedding of the man who puts the signs out, and rang him. It is why one goes to them.'],
   ],
   'Sign turned round by citizen': [
     ['“Any citizen could do that,” says Steve Normal!', 'Steve had just turned a road sign to point the other way. We have met a lot of citizens, and none of them has ever used the word.'],
-    ['Mr Normal corrects a sign', 'Mr Normal took the sign down, turned it round and put it back. Any citizen could do that, he says. One has never met any citizen.'],
+    ['Mr Normal turns a road sign round', 'Mr Normal took the sign down, turned it round and put it back. Any citizen could do that, he says. One has never met any citizen.'],
   ],
   'Diversion ends eventually': [
     ['Taxi gets out of diversion alive!', 'The taxi went all the way round, and the passenger has now seen the lot. We had given them up, and written something nice.'],
@@ -1735,7 +1735,7 @@ const COVERS: Covers = {
   /* The last marrow */
   'Marrow cooked on engine': [
     ['Cabbie cooks a marrow on his engine!', 'Barry Crumb bought it at the market, with some butter. We have always said that taxis were overheated, and nobody saw the upside.'],
-    ['Mr Crumb finds a use for his engine', 'Mr Crumb had bought a marrow, and some butter. One is told that it wants an hour, or the ring road twice.'],
+    ['Mr Crumb roasts a marrow on his engine', 'Mr Crumb had bought a marrow, and some butter. One is told that it wants an hour, or the ring road twice.'],
   ],
   'Man isn’t driver’s uncle, he says': [
     ['Uncle says that he is not cabbie’s uncle!', 'Then he gave the passenger a marrow, and money for their trouble. No stranger has ever been that keen to end a conversation.'],
@@ -1747,7 +1747,7 @@ const COVERS: Covers = {
   ],
   'Passenger now runs vegetable stall': [
     ['Passenger ends up with a vegetable stall!', 'The passenger stopped a taxi for one minute, and a man talked them into running his stall. There is a queue for carrots already.'],
-    ['Passenger goes into vegetables', 'A man talked them into taking over his stall, and people are asking for carrots. One has sent somebody round.'],
+    ['Passenger goes into the vegetable trade', 'A man talked them into taking over his stall, and people are asking for carrots. One has sent somebody round.'],
   ],
   'Crowd holds marrow': [
     ['Whole street queues up to hold a marrow!', 'The seller had shouted that he was being robbed, and that brought a crowd. We had a go, and it is heavier than it looks.'],
@@ -1765,7 +1765,7 @@ const COVERS: Covers = {
   /* Somebody else's motorcade */
   'Driver hasn’t got earpiece, he says': [
     ['“What earpiece?” says man with an earpiece!', 'Steve Normal was asked about his earpiece in the mayor’s motorcade. They moved him to the front, so somebody was listening.'],
-    ['Mr Normal is moved to the front', 'A man in the motorcade had asked about his earpiece, and he said that he had none. The discreet are always placed well.'],
+    ['Mr Normal is moved to the front of a motorcade', 'A man in the motorcade had asked about his earpiece, and he said that he had none. The discreet are always placed well.'],
   ],
   'Mayor buys photo of mayor': [
     ['Mayor caught dribbling on a treaty!', 'Gloria Flash got the picture, and he bought it from her before we could. That is our money, and we paid for the treaty as well.'],
@@ -1851,7 +1851,7 @@ const COVERS: Covers = {
   /* Brenda's eleven seconds */
   'Passenger says “only” about seconds': [
     ['Passenger says “only eleven seconds” to Brenda!', 'Brenda Stopwatch has been explaining what is wrong with “only” ever since. Has anybody taken them any water?'],
-    ['Passenger uses the word “only”', 'The passenger said it to Brenda Stopwatch, about eleven seconds, and she took it up. One knew a man who said it of a duchess.'],
+    ['Passenger says “only” to Brenda Stopwatch', 'The word was about eleven seconds, and she took it up. One knew a man who said it of a duchess.'],
   ],
   'Taxi waits until it isn’t early': [
     ['Taxi made to wait outside for being early!', 'Brenda Stopwatch sat her passenger at the kerb until they were on time. We have waited thirty years for a cab that was even late.'],
@@ -1871,7 +1871,7 @@ const COVERS: Covers = {
   ],
   'Driver has laminated card for this': [
     ['Brenda has a card for when it all goes wrong!', 'Brenda Stopwatch had allowed for this, and it is even laminated. We have asked if there is one about us, and she would not say.'],
-    ['Brenda Stopwatch had allowed for this', 'Brenda has a card for the occasion, and it has been laminated. One’s own disasters are so rarely catered for.'],
+    ['Brenda Stopwatch has a card for disasters', 'Brenda has a card for the occasion, and it has been laminated. One’s own disasters are so rarely catered for.'],
   ],
   'Passenger eleven seconds late': [
     ['Cabbie dumps passenger over eleven seconds!', 'Brenda Stopwatch had counted every one of them. We have always wanted a taxi that ran on time, and we would like to take it back.'],
@@ -1885,15 +1885,15 @@ const COVERS: Covers = {
   ],
   'Taxi collects corner sofa': [
     ['Passenger picks up phone and gets a sofa!', 'The passenger answered for Gary Two Phones and said yes, and now there is a corner one to collect. This is why we never pick up.'],
-    ['Passenger says yes to a sofa', 'The passenger had answered a telephone for Gary Two Phones, and it is a corner one. One should always ask which corner.'],
+    ['Passenger says yes to a sofa, by telephone', 'The passenger had answered a telephone for Gary Two Phones, and it is a corner one. One should always ask which corner.'],
   ],
   'Mother not fooled': [
     ['Cabbie’s mum not fooled by voice on phone!', 'Gary Two Phones had his passenger answer it, and she knew in a second. She is still on the line, and it has gone very quiet.'],
-    ['Mother is not taken in', 'The mother had rung Gary Two Phones, and his passenger answered. She has not hung up. One recognises the technique.'],
+    ['Gary’s mother is not taken in by a passenger', 'The mother had rung Gary Two Phones, and his passenger answered. She has not hung up. One recognises the technique.'],
   ],
   'Voice note is mostly wind': [
     ['Taxi stops to listen to wind on a phone!', 'Somebody sent the wind to Gary Two Phones as a message, and they heard it to the end. There is wind outside, and it is free.'],
-    ['Message proves to be mostly wind', 'Gary Two Phones and his passenger heard it through to the end. One has sat through a christening that said less.'],
+    ['Telephone message proves to be mostly wind', 'Gary Two Phones and his passenger heard it through to the end. One has sat through a christening that said less.'],
   ],
   'Shortcut goes through garage': [
     ['Taxi drives straight through a man’s garage!', 'The man is called Dave, and he sent Gary Two Phones the route himself. That is what happens when people make friends with taxis.'],
@@ -1901,7 +1901,7 @@ const COVERS: Covers = {
   ],
   'Driver takes other call, goes there': [
     ['Cabbie answers other phone and drives off to it!', 'Gary Two Phones was on his way to a passenger when it rang. We say take one of them off him, and then the other.'],
-    ['Gary Two Phones is wanted elsewhere', 'Gary was coming for his passenger, took another call, and went to that. It is how one leaves most dinners.'],
+    ['Gary Two Phones takes a call, and goes to that', 'Gary had been on his way to a passenger. It is how one leaves most dinners.'],
   ],
 
   /* What was going on */
@@ -1911,7 +1911,7 @@ const COVERS: Covers = {
   ],
   'Meterborough lose to Meterborough': [
     ['Meterborough robbed by Meterborough!', 'One lot walked out on the other in 1911, and they still cannot be in the same ground without somebody losing. It is always us.'],
-    ['Meterborough lose, and also win', 'One side left the other in 1911, and they still have to meet. It is so much like visiting one’s mother.'],
+    ['Meterborough lose, to Meterborough', 'One side left the other in 1911, and they still have to meet. It is so much like visiting one’s mother.'],
   ],
   'Bus drivers want what cabbies have': [
     ['Bus drivers want to be treated like cabbies!', 'There are no buses until drivers get the same treatment. We have seen how cabbies are treated, because it is mostly us.'],
@@ -1923,7 +1923,7 @@ const COVERS: Covers = {
   ],
   'Aliens double-parked': [
     ['Aliens cross galaxy, and then double-park!', 'The aliens came all that way, and left it next to somebody’s hatchback. We say no welcome until they have been given a ticket.'],
-    ['Visitors arrive from a very long way away', 'The visitors are from another world, and have double-parked. One makes allowances, the first time.'],
+    ['Visitors from another world double-park', 'They have come a very long way to do it. One makes allowances, the first time.'],
   ],
   'Swimming not advised': [
     ['Huge old thing wakes up in harbour!', 'The official advice is not to go swimming. We would like to thank the official, and ask what he does the rest of the year.'],
@@ -1943,7 +1943,7 @@ const COVERS: Covers = {
   ],
   'Trees take over roads for autumn': [
     ['Trees dump their leaves on our roads again!', 'The trees drop them every year, and not one has ever swept up. They had all summer to think of somewhere else.'],
-    ['The trees are undressing', 'The trees do it every autumn, and in the road. One looks away until the spring.'],
+    ['The trees are undressing, in the road', 'The trees do it every autumn, and never think of the neighbours. One looks away until the spring.'],
   ],
   'City forgets how roads work': [
     ['City forgets how to drive because of some snow!', 'Nobody can remember how a road works. The taxis never knew, so for once it is a fair race.'],
@@ -1974,7 +1974,7 @@ const COVERS: Covers = {
     ['Mayor is going somewhere important', 'Nobody has been told where. It is how one can tell that it is luncheon.'],
   ],
   'Ducks enjoying flood': [
-    ['Ducks are having the time of their lives!', 'The city is flooded, and they could not be happier. This newspaper does not believe in coincidence.'],
+    ['City floods, and the ducks are loving it!', 'The ducks could not be happier if they had planned it. This newspaper does not believe in coincidence.'],
     ['Ducks are having a very good flood', 'One does not often see them on the better streets. They have been no trouble, and have kept to the middle.'],
   ],
   'Marathon runners not registered': [

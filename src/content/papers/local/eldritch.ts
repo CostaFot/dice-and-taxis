@@ -12,12 +12,12 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Fog is lost, because of our road signs', 'A fog took a taxi in the wrong city, and got thicker, because it was so embarrassed. We have written about those signs for years.'],
   ],
   'Fog gets out at bank': [
-    ['Something that nobody can see is in the bank', 'A fog took a taxi to the bank, and nobody in there can see it. We would ask everybody to go home and count their spoons.'],
+    ['Fog walks into bank, and nobody sees it', 'A fog took a taxi to the bank, and nobody in there can see it. Everybody should go home and count their spoons.'],
     ['Fog at the bank is an ordinary customer', 'A fog went into the bank, and nobody there has noticed it. Anybody who has ever waited in that bank will know how it feels.'],
   ],
   'Fog lifts for taxi': [
-    ['Fog holds up the streets, one by one', 'A fog lifted off every street in turn, so that one taxi could drive under it. Now we know that it can pick them up.'],
-    ['Fog lifts, as forecast', 'A fog lifted, one street at a time, to let a taxi go by. Fog does that in the afternoon, if somebody asks it nicely.'],
+    ['Fog lifts itself up, to let one taxi through', 'A fog lifted itself off every street in turn, so that one taxi could drive under it. If it can lift itself, it can lift us.'],
+    ['Fog lifts for a taxi, as forecast', 'A fog lifted, one street at a time, to let a taxi go by. Fog does that in the afternoon, if somebody asks it nicely.'],
   ],
   'Fog leaves through window, politely': [
     ['Fog leaves its card with a passenger', 'A fog took four minutes to leave a taxi by the window, and it left a damp card. Nobody should ring the number, or try to dry it.'],
@@ -34,7 +34,7 @@ export const ELDRITCH_LOCAL: Covers = {
 
   /* The second moon, in the road */
   'Taxi has to reverse out of moon': [
-    ['There is a door in the back of the moon', 'A taxi drove in at the back of the second moon, and had to reverse out. Somebody must have been using that door for years.'],
+    ['Taxi drives into moon through a back door', 'A taxi drove in at the back of the second moon, and had to reverse out. Somebody must have been using that door for years.'],
     ['Taxi drives into moon, which is a store room', 'A taxi went in through a door in the back of the second moon. The council keeps chairs in there, and it has lost the key.'],
   ],
   'Taxi goes into orbit': [
@@ -42,19 +42,19 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Taxi was not in orbit, but on a roundabout', 'A taxi kept going round the second moon, which was in the road. That makes it a roundabout. It only needs a sign and a bush.'],
   ],
   'Man with ladder seen behind moon': [
-    ['Somebody has been painting the moon', 'A passenger found a man behind the second moon, with a ladder and some paint, and he said to tell nobody. What is under the paint?'],
+    ['Man is seen painting the second moon', 'A passenger found a man behind the second moon, with a ladder and some paint, and he said to tell nobody. What is under the paint?'],
     ['Moon is given a new coat of paint', 'A passenger saw a man with a ladder and some paint behind the second moon. The first moon is next, when there is the money.'],
   ],
   'Moon pulls taxi across city': [
     ['The moon has learned to pull taxis', 'The second moon went down, and it pulled a taxi right across the city. The moon used to be happy with only the sea.'],
-    ['Taxi is moved by an ordinary moon', 'The second moon pulled a taxi across the city, with its handbrake on. The moon does that to the sea, twice a day, and nobody minds.'],
+    ['Moon moves a taxi, as it moves the sea', 'The second moon pulled a taxi across the city, with its handbrake on. The moon does that to the sea, twice a day, and nobody minds.'],
   ],
   'Moon told it’s lovely, glows': [
     ['Passenger is nice to the moon, and it wants more', 'A passenger told the second moon that it was lovely, and it shone so hard that nobody could drive. The old ones love to be told.'],
     ['Moon was bright because of a loose switch', 'A passenger said something kind to the second moon, and it lit up the road for four minutes. Somebody should look at the switch.'],
   ],
   'Second moon told that one’s plenty': [
-    ['Evelyn Tide sends the second moon away', 'Evelyn Tide told the second moon that one was enough, so it has gone in to write down its side of it. We will print every word.'],
+    ['Evelyn Tide sends the second moon away', 'Evelyn Tide told the second moon that one was enough, and it went in. A moon does not forget that sort of thing.'],
     ['Extra moon is withdrawn, after a complaint', 'Evelyn Tide told the second moon that the city only needs one. It was ordered by mistake. The form had two moons on it.'],
   ],
   'Man rings everybody about moon': [
@@ -64,15 +64,15 @@ export const ELDRITCH_LOCAL: Covers = {
 
   /* Rain, going up */
   'Umbrella works, taxi over chimneys': [
-    ['The rain picks up a taxi, to look at it', 'The rain was falling up, and it lifted a taxi over the chimneys, by an umbrella. Something up there wanted a closer look.'],
+    ['The rain picks up a taxi, to look at it', 'The rain was falling up, so a passenger’s umbrella lifted a taxi over the chimneys. Something up there wanted a closer look.'],
     ['Umbrella does the job that it was sold for', 'The rain was falling up, so a passenger’s umbrella lifted their taxi over the chimneys. Ours only ever turns inside out.'],
   ],
   'Fish found in passenger’s pocket': [
-    ['Somebody has sent a passenger a fish', 'Rain came up through a taxi’s floor, and left a fish in a passenger’s pocket. Before there were stamps, that was how they wrote.'],
+    ['Rain puts a fish in a passenger’s pocket', 'Rain came up through a taxi’s floor, and left a fish in a passenger’s pocket. Before there were stamps, the sea wrote like that.'],
     ['Fish in pocket came up out of a drain', 'The rain was falling up, and it left a fish in a passenger’s pocket. That is a blocked drain. There is always a fish in it.'],
   ],
   'Passenger’s hair perfect, feet wet': [
-    ['The rain wants our feet first', 'Rain came up through a taxi’s floor. It soaked a passenger’s shoes, and left their hair perfect. It is starting from the bottom.'],
+    ['Rain falls upwards, and starts with our feet', 'Rain came up through a taxi’s floor. It soaked a passenger’s shoes, and left their hair perfect. It is starting from the bottom.'],
     ['Rain from below is very good for the hair', 'A passenger had wet feet and lovely hair, after some rain that was falling upwards. A hairdresser would charge a lot for that.'],
   ],
   'Taxi slides across city on rain': [
@@ -94,15 +94,15 @@ export const ELDRITCH_LOCAL: Covers = {
 
   /* The people in robes, and what it was for */
   'Passenger guesses ancient secret': [
-    ['One passenger knows what the stars are for', 'People in robes had forgotten what they were waiting for, and a passenger guessed. We wrote it down, and we buried the pencil.'],
+    ['Passenger guesses what people in robes forgot', 'People in robes had forgotten what they were waiting for, and a passenger guessed. We wrote it down, and we buried the pencil.'],
     ['Club remembers what its meeting was about', 'Some people in robes had forgotten why they were there, and a passenger guessed. That is why one person should always write it down.'],
   ],
   'Shop gone after wrong guess': [
-    ['One wrong guess removes a shop', 'People in robes asked a passenger what the stars were right for. The passenger guessed wrong, and a shop is gone. We liked it.'],
-    ['Shop closes suddenly, like so many others', 'Some people in robes tried something that a passenger had suggested, and now there is no shop. It will have been the rent.'],
+    ['Passenger’s wrong guess makes a shop disappear', 'People in robes asked a passenger why the stars were right. The passenger guessed wrong, and a shop is gone. We liked that shop.'],
+    ['Shop disappears, like so many others', 'Some people in robes tried something that a passenger had suggested, and now there is no shop. It will have been the rent.'],
   ],
   'Ancient order goes on picnic': [
-    ['They waited 300 years, and it was a picnic', 'A passenger told some people in robes that the stars were right for a nice day out, and they went. We ask what is in the basket.'],
+    ['People in robes waited 300 years for a picnic', 'A passenger told some people in robes that the stars were right for a nice day out, and they went. We ask what is in the basket.'],
     ['People in robes were only having a picnic', 'Some people in robes had forgotten what tonight was for, and a passenger said that it was a day out. That is why we have parks.'],
   ],
   'Ancient order carries taxi': [
@@ -110,25 +110,25 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Neighbours carry taxi, and are wearing robes', 'Some people in robes picked up a taxi, and carried it to where it was going. They are neighbours. The robes are for the rain.'],
   ],
   'Stars right for dinner booking': [
-    ['The stars are right, and dinner is served', 'People in robes waited 300 years, and it was for a dinner booking. It does not say who is cooking, or who is being cooked.'],
+    ['Stars are right for dinner, booked 300 years ago', 'People in robes waited 300 years, and it was for a dinner booking. It does not say who is cooking, or who is being cooked.'],
     ['Waiting 300 years for a table is normal', 'Some people in robes had booked a table for tonight, 300 years ago. It is a popular restaurant, and that is about average.'],
   ],
   'Ancient order fetches small dish': [
-    ['The stars were right for Hexa', 'Hexa looked out of a taxi, and people in robes knelt down. It asked for the road, and a small dish. It always starts with a dish.'],
-    ['Animal lovers stop the traffic', 'Some people in robes knelt down in the road for Hexa, and fetched it a small dish. There is a club like that in every street.'],
+    ['People in robes kneel down for Hexa', 'Hexa looked out of a taxi, and people in robes knelt down. It asked for the road, and a small dish. It always starts with a dish.'],
+    ['Animal lovers kneel in the road for a cat', 'Some people in robes knelt down in the road for Hexa, and fetched it a small dish. There is a club like that in every street.'],
   ],
   'Professor not allowed to tell self': [
     ['Professor knows the secret, and told herself so', 'Professor Chronos knows why the stars are right, and has asked herself not to say. We asked her as well. She looked at the sky.'],
     ['Professor is very good at keeping a secret', 'Professor Chronos knows what the stars are right for, and has asked herself not to say. We wish that the council were like that.'],
   ],
   'Ancient prophecy was about singer': [
-    ['It was Carrie Mehome that they waited for', 'People in robes had waited 300 years for somebody, and Carrie Mehome said that it was her. The old book did mention feathers.'],
+    ['People in robes were waiting for Carrie Mehome', 'People in robes had waited 300 years for somebody, and Carrie Mehome said that it was her. The old book did mention feathers.'],
     ['Singer is thrown petals, as singers are', 'Carrie Mehome told people in robes that it was all about her, and they threw petals. That is not a prophecy. It is an audience.'],
   ],
 
   /* The green sun, and everybody lying in the road */
   'Everybody turns over': [
-    ['A whole street turns over at the same moment', 'Everybody lying in the road under the green sun has turned over, all at once. They do that so that both sides get done.'],
+    ['Sunbathers in the road all turn over at once', 'Everybody lying in the road under the green sun has turned over, all at once. They do that so that both sides get done.'],
     ['Sunbathers in the road start on the other side', 'Everybody who was lying in the road has turned over, so a taxi has to wait. The sun is not strange. It only wants a good clean.'],
   ],
   'Taxi reserved with towel': [
@@ -136,12 +136,12 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Towel on taxi is perfectly legal', 'Somebody who was lying in the road put a towel on a taxi, and that means that it is taken. We have done the same with a bench.'],
   ],
   'Passenger thanks whole beach': [
-    ['They all lift their feet, and a taxi goes under', 'Everybody who was lying in the road lifted their feet for a taxi. It is from a very old dance, and the next part is with the arms.'],
+    ['Sunbathers in road lift their feet for a taxi', 'Everybody who was lying in the road lifted their feet for a taxi. It is from a very old dance, and the next part is with the arms.'],
     ['Road is used as a beach, and nobody minds', 'People were lying in the road in the sun, and they lifted their feet for a taxi. The passenger thanked them all, one at a time.'],
   ],
   'Green sun makes taxi forty feet long': [
-    ['The green sun is growing us', 'A taxi grew forty feet in the green sunshine. That is how a greenhouse works, and somebody always comes to pick the tomatoes.'],
-    ['Taxi gets longer in hot weather', 'A taxi grew forty feet in the sun, so the front of it is nearly there. Metal gets longer in the heat. They teach that at school.'],
+    ['Green sun makes a taxi grow to forty feet', 'A taxi grew to forty feet in the green sunshine. That is how a greenhouse works, and somebody always comes to pick the tomatoes.'],
+    ['Taxi gets longer in hot weather', 'A taxi grew to forty feet in the sun, so the front of it is nearly there. Metal gets longer in the heat. They teach that at school.'],
   ],
   'Passenger catches sun, returns it': [
     ['The green sun wants a piece of itself back', 'A passenger lay down in the green sun and caught a bit of it, and the sun has asked for it back. Nobody should keep a piece of that.'],
@@ -162,20 +162,20 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Taxi was parked in a place for ships', 'A man in a boat told a taxi that was full of sea to move along. He was quite right. That road has been a harbour since lunch.'],
   ],
   'Tide goes out with taxi keys': [
-    ['The tide has our keys now', 'The tide went out of a taxi, and took the keys with it. It will be back at ten past six. By then, what will it have opened?'],
+    ['The tide has the keys to a taxi now', 'The tide went out of a taxi, and took the keys with it. It will be back at ten past six. By then, what will it have opened?'],
     ['Tide borrows keys, back at ten past six', 'The tide went out with the keys to a taxi, and it will bring them back this evening. We wish that the plumber was so exact.'],
   ],
   'Tide wipes its feet': [
     ['The tide comes into a taxi, and is very polite', 'The tide went all round the inside of a taxi, and wiped its feet on the way out. It is looking for somewhere to live.'],
-    ['High water leaves no mess', 'The tide got into a taxi, and wiped its feet when it left. People complain about the sea, and nobody ever thanks the doormat.'],
+    ['Tide in taxi leaves no mess', 'The tide got into a taxi, and wiped its feet when it left. People complain about the sea, and nobody ever thanks the doormat.'],
   ],
   'Tide drops passenger at corner': [
     ['The tide knows where a passenger lives', 'The tide was going out, and it took a taxi with it, to exactly the right corner. Nobody had told it which corner.'],
     ['Tide is the best bus that we have', 'The tide was going out anyway, so it left a taxi at the passenger’s corner. It comes twice a day, and it takes dogs.'],
   ],
   'Tide gives passenger bell': [
-    ['The bell has come up', 'The tide put everything back into a passenger’s bag, with a bell as well. There is only one bell down there. It wakes them up.'],
-    ['Tide returns too many things', 'The tide put everything back into a passenger’s bag, and added a bell. It will be off a bicycle. The sea is full of bicycles.'],
+    ['Tide gives passenger a bell from under harbour', 'The tide put everything back into a passenger’s bag, with a bell as well. There is only one bell down there. It is their alarm.'],
+    ['Tide returns passenger’s things, and a bell', 'The tide put everything back into a passenger’s bag, and added a bell. It will be off a bicycle. The sea is full of bicycles.'],
   ],
   'Tide sent back out to come in again': [
     ['The tide has a boss, and we want a name', 'Evelyn Tide looked at the clock, and the tide went out again until it was time. They both work for somebody, a long way down.'],
@@ -188,15 +188,15 @@ export const ELDRITCH_LOCAL: Covers = {
 
   /* A street, folded in half */
   'Taxi has to come down by stairs': [
-    ['Somebody is folding us up', 'A street was folded in half, and a taxi on the ceiling came down the stairs. People only fold up a map when they have finished.'],
+    ['Somebody has folded a street in half', 'A street was folded in half, and a taxi on the ceiling came down the stairs. People only fold up a map when they have finished.'],
     ['Taxi uses stairs, after a change to the street', 'A street was folded in half, so a taxi had to come down from the ceiling by the stairs. The ground here moves a little. It moved up.'],
   ],
   'Man found in crease': [
     ['Man comes out of a fold in the street', 'A taxi found a man in a fold in the street, who had been there since the last time. He asked who won the match. It is still on.'],
-    ['Man in fold was only waiting', 'A taxi found a man who had been stuck in a fold in the street for years. He is thought to be from the council. He had a flask.'],
+    ['Man stuck in folded street was only waiting', 'A taxi found a man who had been stuck in a fold in the street for years. He is thought to be from the council. He had a flask.'],
   ],
   'Number 12 now next to number 90': [
-    ['Number 12 and number 90 have met', 'A street was folded in half, so number 12 is next door to number 90. They were kept apart for a reason, and now they are waving.'],
+    ['Number 12 and number 90 are neighbours now', 'A street was folded in half, so number 12 is next door to number 90. They were kept apart for a reason, and now they are waving.'],
     ['Number 90 is now much easier to find', 'A street was folded in half, and number 90 is next door to number 12. The post will be quicker, and nobody will thank the council.'],
   ],
   'Taxi goes through city like pin': [
@@ -204,7 +204,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Taxi goes straight through the city', 'One street had been folded on top of another, so a taxi drove through both of them. It is quicker, and there are fewer corners.'],
   ],
   'Passenger throws hat down upwards': [
-    ['A hat goes up to the people above us', 'A street was folded over ours, and a passenger threw a hat back up to somebody there. They clapped. Now they know that we have arms.'],
+    ['Passenger throws hat up to the people above us', 'A street was folded over ours, and a passenger threw a hat back up to somebody there. They clapped. Now they know that we have arms.'],
     ['Hat is returned to its owner, overhead', 'A hat fell from a street that was folded over a taxi. The passenger threw it back, after four tries. It was a bit windy.'],
   ],
   'City catches up with man’s map': [
@@ -212,41 +212,41 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Man’s map is right, after a very long wait', 'Norman Flatley has had his map upside down since the spring, and the city has been folded to match it. He only had to wait.'],
   ],
   'Retired champion has best corner yet': [
-    ['Kenji drives round the edge of the city', 'A street was folded in half, and Kenji drove round the fold. He says that it was his best corner ever. It had waited for him.'],
-    ['Fold in the road is only a corner', 'Kenji drove round a fold in a street, and he said that it was a corner. He won prizes for corners, so that is the end of the matter.'],
+    ['Kenji drives round a fold in the street', 'A street was folded in half, and Kenji drove round the fold. He says that it was his best corner ever. It had waited for him.'],
+    ['Fold in the street is only a corner', 'Kenji drove round a fold in a street, and he said that it was a corner. He won prizes for corners, so that is the end of the matter.'],
   ],
   'Man turns left at hat': [
-    ['Mr Snooze has dreamed all of this before', 'Mr Snooze drove through a folded street, and turned left at a hat, as in his dream. We have asked him not to dream about Friday.'],
+    ['Mr Snooze has dreamed of this folded street', 'Mr Snooze drove through a folded street, and turned left at a hat, as in his dream. We have asked him not to dream about Friday.'],
     ['Taxi driver follows the signs, and one is a hat', 'Mr Snooze got through a folded street by turning left at a hat. It was in a better place than most of our road signs.'],
   ],
 
   /* The armchair that’s going back to the shop */
   'Armchair complains about family': [
-    ['An armchair has a list of names', 'An armchair was taking itself back to the shop, with a list of everybody who had ever sat in it. We would all stand up tonight.'],
+    ['Armchair lists everybody who ever sat in it', 'An armchair was taking itself back to the shop, with a list of everybody who had ever sat in it. We would all stand up tonight.'],
     ['Armchair makes a very clear complaint', 'An armchair stopped a taxi, because it wanted its money back, and it had written a list of reasons. That is how to complain.'],
   ],
   'Armchair won’t let passenger up': [
-    ['An armchair has kept a passenger', 'An armchair was going back to the shop, and a passenger sat down in it. It would not let them get up. It has still got the receipt.'],
+    ['Armchair will not let a passenger get up', 'An armchair was going back to the shop, and a passenger sat down in it. It would not let them get up. It has still got the receipt.'],
     ['Armchair is hard to get out of', 'A passenger sat down in an armchair, and it would not let them up. That is the springs. It was going to the shop about those.'],
   ],
   'Armchair blames curtains': [
-    ['It was the curtains, armchair is told', 'An armchair was going back to the shop, and a passenger told it to blame the curtains. Somebody should watch those curtains.'],
+    ['Curtains get the blame for an armchair', 'An armchair was going back to the shop, and a passenger told it to blame the curtains. Somebody should watch those curtains.'],
     ['Armchair did not match the curtains', 'An armchair was going back to the shop, and a passenger said that it was the curtains. We have seen the curtains, and it was.'],
   ],
   'Armchair moves sofas for taxi': [
-    ['An armchair can give orders to a sofa', 'An armchair walked in front of a taxi, and it made all of the sofas move over. We had often wondered which of them was in charge.'],
+    ['Armchair orders sofas out of a taxi’s way', 'An armchair walked in front of a taxi, and it made all of the sofas move over. We had often wondered which of them was in charge.'],
     ['Furniture is cleared from road, by furniture', 'An armchair moved some sofas out of the way of a taxi, because a passenger had asked how it was. The council sends two men for that.'],
   ],
   'Armchair gets refund, moves over': [
-    ['An armchair has got money now', 'A passenger gave an armchair its money back. It counted it, and it moved out of the way. Nobody has asked what it is saving up for.'],
+    ['Passenger gives an armchair its money back', 'A passenger gave an armchair its money back. It counted it, and it moved out of the way. Nobody has asked what it is saving up for.'],
     ['Armchair is paid, and the road opens', 'A passenger paid an armchair back, and it moved to one side. That is the job of the shop, and we will be writing to the shop.'],
   ],
   'Armchair bought and sold at lights': [
-    ['Somebody wanted that armchair very quickly', 'Uncle Cardboard bought an armchair for nothing, and sold it before it had sat down. Somebody was waiting for it at those lights.'],
+    ['Armchair is sold before it can sit down', 'Uncle Cardboard bought an armchair for nothing, and sold it before it had sat down. Somebody was waiting for it at those lights.'],
     ['Armchair is bought and sold in one minute', 'Uncle Cardboard bought an armchair in the road, and sold it at the lights. No other property in this city moves so fast.'],
   ],
   'Taxi full of armchairs': [
-    ['The armchairs have got our seats', 'Zip let two armchairs into his taxi, and there is no room for his passenger. They have waited hundreds of years to sit down.'],
+    ['Armchairs take the seats in a taxi', 'Zip let two armchairs into his taxi, and there is no room for his passenger. They have waited hundreds of years to sit down.'],
     ['Taxi is now mostly seats', 'Zip put two armchairs into his taxi, so his passenger has nowhere to sit. We have been on trains that were planned in the same way.'],
   ],
 
@@ -256,32 +256,32 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Taxi was sat on by a new tram', 'Something as high as a house sat down on a taxi. It is the new tram. There are always a few small problems in the first week.'],
   ],
   'Taxi stuck under walking': [
-    ['A taxi finds out how something walks', 'Something very long is crossing the road, and it kept lifting itself up and putting itself down on a taxi. That was one step.'],
+    ['Something enormous takes one step, on a taxi', 'Something very long is crossing the road, and it kept lifting itself up and putting itself down on a taxi. That was one step.'],
     ['Something keeps going up and down on taxi', 'Something very long went up and down on top of a taxi, again and again. It is a railway barrier, and somebody has left it on.'],
   ],
   'Something breathes in for taxi': [
-    ['Something held its breath for a taxi', 'Something as high as a house breathed in, to let a taxi get under it. Soon it will breathe out. We have shut all the windows.'],
-    ['Low bridge does its best for a taxi', 'A taxi had to drive under something very big, and it breathed in to help. We wish that the railway bridge would do the same.'],
+    ['Something enormous breathes in to let taxi under', 'Something as high as a house breathed in, to let a taxi get under it. Soon it will breathe out. We have shut all the windows.'],
+    ['Low bridge breathes in to let a taxi through', 'A taxi had to drive under something very big, and it breathed in to help. We wish that the railway bridge would do the same.'],
   ],
   'Something long gives taxi lift': [
-    ['A taxi is carried off, towards the front of it', 'Something very long gave a taxi a lift across the city. Its front had been there for an hour. We do not know what it is doing.'],
+    ['Something very long carries a taxi off', 'Something very long gave a taxi a lift across the city. Its front had got there an hour before. We do not know what it is doing.'],
     ['Long vehicle gives a taxi a lift', 'Something very long was crossing the road, and it took a taxi with it. It is a bus. They forgot to put an end on it.'],
   ],
   'Taxi waits for thin bit': [
-    ['There is a thin part, and we have marked it', 'Something very long was crossing the road, and a taxi got past at the thin part. Now we know where it is. That may matter later.'],
-    ['Taxi waits its turn, as at any crossing', 'Something very long was crossing the road, and a taxi waited for a thin part. That is how people have always got on to the motorway.'],
+    ['Taxi gets past something long, at its thin part', 'Something very long was crossing the road, and a taxi got past at the thin part. Now we know where it is. That may matter later.'],
+    ['Taxi waits for a gap in something very long', 'Something very long was crossing the road, and a taxi waited for a thin part. That is how people have always got on to the motorway.'],
   ],
   'Somebody says sorry, a long way off': [
     ['Something enormous knows the word “sorry”', 'Tiny Morwenna knocked on something long that was in the road, and a long way off, somebody said sorry. It did not say what for.'],
-    ['Builders say sorry for the delay', 'Tiny Morwenna knocked on something long in the road, and a voice at the other end said sorry. It is builders. It always is.'],
+    ['Builders at other end of something say sorry', 'Tiny Morwenna knocked on something long in the road, and a voice at the other end said sorry. It is builders. It always is.'],
   ],
   'Something long has first hug': [
-    ['Something enormous has been hugged', 'Mr Gloopkins hugged something as high as a house, and it had never had a hug before. It knows where to come for another one now.'],
+    ['Mr Gloopkins hugs something enormous', 'Mr Gloopkins hugged something as high as a house, and it had never had a hug before. It knows where to come for another one now.'],
     ['Road is cleared by a hug', 'Mr Gloopkins hugged something very long in the road, and it carried him home. We do not say that it is alive. It was lonely.'],
   ],
   'Man runs to find end of something': [
-    ['It gets longer when Zip is not looking', 'Zip ran to see where something long ends, and when he looked again, it was longer. It is not crossing the road. It is arriving.'],
-    ['Nobody took a tape measure', 'Zip ran to the end of something long in the road, twice, and it was longer the second time. He should have written it down.'],
+    ['Something long gets longer if Zip looks away', 'Zip ran to see where something long ends, and when he looked again, it was longer. It is not crossing the road. It is arriving.'],
+    ['Zip measures something long without a tape', 'Zip ran to the end of something long in the road, twice, and it was longer the second time. He should have written it down.'],
   ],
 
   /* The regatta of things that aren’t boats */
@@ -290,33 +290,33 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Winning wardrobe is checked very carefully', 'A passenger won a race for things that are not boats. The judges are looking at the wardrobe, plank by plank. A rule is a rule.'],
   ],
   'Man in lead was looking for shirt': [
-    ['A wardrobe has taken a man with it', 'A man went into his wardrobe to find a shirt, and it joined a race, with him inside. They only do that when they are sure.'],
-    ['Man is winning a race, and had not been told', 'A passenger got into a wardrobe that was winning a race, and found a man looking for a shirt. Nobody checks a wardrobe these days.'],
+    ['Wardrobe joins a race with a man still inside', 'A man went into his wardrobe to find a shirt, and it joined a race, with him inside. They only do that when they are sure.'],
+    ['Man is winning a wardrobe race by accident', 'A passenger got into a wardrobe that was winning a race, and found a man looking for a shirt. Nobody checks a wardrobe these days.'],
   ],
   'Piano comes third, crowd delighted': [
-    ['A piano came third, and it was not alone', 'A passenger in a wardrobe lost a race to two baths and a piano. Everybody clapped the piano. Nobody will say who was playing it.'],
+    ['Piano beats a wardrobe, and was not alone', 'A passenger in a wardrobe lost a race to two baths and a piano. Everybody clapped the piano. Nobody will say who was playing it.'],
     ['Two baths beat a wardrobe, as expected', 'A passenger in a wardrobe came fourth in a race, behind two baths and a piano. A bath already knows about water. It was hardly fair.'],
   ],
   'Wardrobe wins, doesn’t stop': [
-    ['A wardrobe did not stop at the finish', 'A wardrobe won a race with a passenger in it, and then it kept going, up the road. It was never in the race. It was leaving.'],
+    ['Wardrobe wins race, and does not come back', 'A wardrobe won a race with a passenger in it, and then it kept going, up the road. It was never in the race. It was leaving.'],
     ['Wardrobe turns out to have no brakes', 'A passenger won a race in a wardrobe, and it carried on for several streets. Hardly any bedroom furniture has brakes.'],
   ],
   'Passenger shouts at wardrobe': [
-    ['A wardrobe has been given an order', 'A passenger shouted “left” at a wardrobe for four minutes, in a race. It did what it could. It will remember who was shouting.'],
+    ['Passenger gives orders to a wardrobe in a race', 'A passenger shouted “left” at a wardrobe for four minutes, in a race. It did what it could. It will remember who was shouting.'],
     ['Wardrobe is slow to turn left', 'A passenger shouted “left” at a wardrobe for four minutes, and it hardly moved. We have had the same from the council.'],
   ],
   'Woman shouts wardrobe to victory': [
-    ['Two baths were afraid of Xandria', 'Xandria sat on the front of a wardrobe and shouted, and it won its race. Both of the baths let it go past. Baths know when to stop.'],
+    ['Xandria shouts, and two baths let her past', 'Xandria sat on the front of a wardrobe and shouted, and it won its race. Both of the baths let it go past. Baths know when to stop.'],
     ['Shouting works on some furniture', 'Xandria shouted at a wardrobe, and it won a race. We have tried it at home on a chest of drawers, and there was no change.'],
   ],
   'Race started again for the light': [
-    ['Time went back for The Influencer', 'The Influencer did not like the light, so a whole race was started again for him. So it can be done. We have a list of other days.'],
+    ['Race goes back to the start for The Influencer', 'The Influencer did not like the light, so a whole race was started again for him. We have a list of other days to start again.'],
     ['Race is started again, because of the light', 'The Influencer had a race started again, as the light was wrong. The light comes from the sun, and that is a different office.'],
   ],
 
   /* The librarians */
   'Librarians ask about ending': [
-    ['Even the librarians do not know how it ends', 'Two librarians stopped a passenger, to ask how a book ended. Nobody has read the end of that book. It has not happened yet.'],
+    ['Even librarians do not know how this book ends', 'Two librarians stopped a passenger, to ask how a book ended. Nobody has read the end of that book. It has not happened yet.'],
     ['Book club meets in the road', 'Two librarians got into a taxi, to ask a passenger about the end of a book. It is always the butler, or else it is the drains.'],
   ],
   'Taxi searched, very quietly': [
@@ -324,11 +324,11 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Quiet search was only two librarians', 'Two librarians looked for a book all over a taxi, without a sound. They are trained for that. Some have never been heard at all.'],
   ],
   'Book has been renewing itself': [
-    ['A library book did not want to go back', 'Two librarians found a lost book in a taxi. It had been renewing its own loan for years. It knew what it has to sit next to.'],
-    ['Lost book was never late', 'Two librarians found a book in a taxi, and it had been renewing its own loan. It is a good system, so they will put a stop to it.'],
+    ['A library book did not want to go back', 'Two librarians found a lost book in a taxi. It had been renewing its own loan for years. It knows what it has to sit next to.'],
+    ['Lost library book had been renewing itself', 'Two librarians found a book in a taxi, and it had been renewing its own loan. It is a good system, so they will put a stop to it.'],
   ],
   'Passenger rushed away from library': [
-    ['A passenger has read page three', 'Two librarians asked a passenger about a book, and had them driven away at once. Nobody else has ever got past page two.'],
+    ['Passenger reads page three, and is sent away', 'Two librarians asked a passenger about a book, and had them driven away at once. Nobody else has ever got past page two.'],
     ['Passenger read too much, say librarians', 'Two librarians sent a passenger away very fast, for getting past page two of a book. It is badly written, and they were embarrassed.'],
   ],
   'Passenger due back in three weeks': [
@@ -340,26 +340,26 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Library has run out of room for poetry', 'Two librarians offered Pablo the Poet all of his own books back. It will be about the shelves. They were very kind about it.'],
   ],
   'Teacher won’t give back atlas': [
-    ['Belgium is not where it was', 'Singh is keeping an atlas from the library, because Belgium is wrong in it. It was right when they printed it. Belgium moved.'],
+    ['Singh keeps atlas, because Belgium has moved', 'Singh is keeping an atlas from the library, because Belgium is wrong in it. It was right when they printed it. Belgium moved.'],
     ['Teacher finds mistake in Belgium', 'Singh will not give an atlas back to the library until somebody corrects Belgium. It is a printing mistake. We have told Belgium.'],
   ],
 
   /* A front door, in the road */
   'Passenger expected at dinner': [
-    ['They had already put out a plate', 'A passenger went in through a door in the road, and the people there had kept them a place at dinner. It had their name on it.'],
+    ['Passenger is expected at a stranger’s dinner', 'A passenger went in through a door in the road, and the people there had kept them a place at dinner. It had their name on it.'],
     ['Wrong door leads to a very good dinner', 'A passenger went in through a door in the road, and there was a place for them at the table. Somebody had counted properly.'],
   ],
   'Two taxis found in cupboard': [
     ['Somebody is collecting taxis, in a cupboard', 'A taxi went in through a door in the road, and it was a cupboard, with another taxi in it. They only need one more for the set.'],
-    ['Cupboard is bigger than it looks', 'Two taxis were found in one cupboard, next to a hoover. That is very good storage. Most flats in this city cannot fit one.'],
+    ['Two taxis fit in one cupboard, next to a hoover', 'Two taxis were found in one cupboard, next to a hoover. That is very good storage. Most flats in this city cannot fit one.'],
   ],
   'Taxi drives past somebody’s tea': [
-    ['They did not look up when a taxi came in', 'A taxi drove down somebody’s hall, and they went on having their tea. They have seen what comes after the taxis.'],
+    ['Taxi drives through a house, and nobody looks up', 'A taxi drove down somebody’s hall, and they went on having their tea. They have seen what comes after the taxis.'],
     ['Somebody’s hall is now a road', 'A taxi drove down somebody’s hall, while they were having tea. The front door is on the wrong house, and cars follow the door.'],
   ],
   'Taxi comes out of man’s wardrobe': [
-    ['Man in bed was expecting something else', 'A taxi drove out of a man’s wardrobe, and he only asked about the rain. He knew that something would come out of there one day.'],
-    ['Wardrobe had no back on it', 'A taxi went in through a door in the road, and came out of a man’s wardrobe. That is cheap furniture. They never fix the back on.'],
+    ['Taxi comes out of man’s wardrobe, as he expected', 'A taxi drove out of a man’s wardrobe, and he only asked about the rain. He knew that something would come out of there one day.'],
+    ['Taxi comes out of wardrobe that had no back', 'A taxi went in through a door in the road, and came out of a man’s wardrobe. That is cheap furniture. They never fix the back on.'],
   ],
   'Woman already has taxi, thank you': [
     ['Woman has a taxi already, and feeds it', 'A woman opened a door in the road, and told a taxi that they already had one. We have heard something moving in that garage.'],
@@ -370,8 +370,8 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Taxi driver waits at the door, as he should', 'Mr Vesper would not go in at a front door until somebody had asked him to. We wish that people who sell windows were the same.'],
   ],
   'Taxi stops at cousin’s': [
-    ['Behind every door there is a cousin', 'Stavros opened a door in the road, and his cousin was behind it, with food. There are more doors every day. There is more food.'],
-    ['Taxi is held up by lunch', 'Stavros found a cousin behind a door in the road, and nobody could go until they had eaten. It is not a trap. We have cousins.'],
+    ['Stavros opens a strange door, and finds a cousin', 'Stavros opened a door in the road, and his cousin was behind it, with food. There are more doors every day. There is more food.'],
+    ['Taxi is held up by lunch at a cousin’s', 'Stavros found a cousin behind a door in the road, and nobody could go until they had eaten. It is not a trap. We have cousins.'],
   ],
   'Biscuit gone, nobody seen': [
     ['A biscuit is gone, and nobody took it', 'Old Man Flashstep went through a house, and nobody saw him, and a biscuit is gone. Now we do not know which ghosts are ghosts.'],
@@ -380,11 +380,11 @@ export const ELDRITCH_LOCAL: Covers = {
 
   /* The man who counts what’s on the roofs */
   'Passenger asked for its birthday': [
-    ['The thing on the roof has a birthday', 'A man from the council was counting what is on the roofs. He asked a passenger when theirs was born. It was before there were years.'],
-    ['Council asks the usual questions about roof', 'A passenger said that the thing on the roof was theirs, so a man asked for its name and birthday. It is the same for a dog.'],
+    ['Council asks a thing on a roof for its birthday', 'A man from the council was counting what is on the roofs. He asked a passenger when theirs was born. It was before there were years.'],
+    ['Thing on roof is registered, like any dog', 'A passenger said that the thing on the roof was theirs, so a man asked for its name and birthday. It is the same for a dog.'],
   ],
   'Something quiet gets into taxi': [
-    ['It came down off the roof, and got in', 'Something on the roof of a taxi came down, and sat inside. It was very quiet, and it used up all of the light. It likes it in there.'],
+    ['Something climbs off roof, and gets into taxi', 'Something on the roof of a taxi came down, and sat inside. It was very quiet, and it used up all of the light. It likes it in there.'],
     ['Taxi goes dark inside, and it was the bulb', 'Something quiet got into a taxi from the roof, and then it was dark in there. It is the bulb. Bulbs were better when we were young.'],
   ],
   'One on roof, with passenger': [
@@ -392,33 +392,33 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Thing on roof was only an aerial', 'A man was counting what is on the roofs, and one of them waved at a passenger. It will be an aerial. They do that in the wind.'],
   ],
   'Taxi carried off, very gently': [
-    ['Something took a taxi, and was very gentle', 'Something on the roof of a taxi picked it up, and carried it there. Nobody had ever said that it was with them. It was so happy.'],
+    ['Something picks up a taxi, and is very gentle', 'A passenger said that the thing on their taxi’s roof was with them. It picked up the taxi, and carried it there. It was so happy.'],
     ['Taxi is carried off by the wind', 'Something picked a taxi up by the roof, and put it down at the right address. It was the wind. It was a thoughtful wind.'],
   ],
   'Man loses count of roofs': [
-    ['They will not be counted', 'A man was counting what is on the roofs, and one of them moved, so he must start again. They do it to him every year. They enjoy it.'],
+    ['Things on the roofs will not be counted', 'A man was counting what is on the roofs, and one of them moved, so he must start again. They do it to him every year. They enjoy it.'],
     ['Count of roofs is spoiled by a pigeon', 'A man had nearly counted what is on the roofs, and one of them moved, so he has started again. It will have been a large pigeon.'],
   ],
   'Woman says it can stay': [
-    ['Tiny Morwenna is holding its hand', 'Tiny Morwenna told the thing on her roof that it could stay, and drove off holding its hand. That is how they get in. It was lovely.'],
+    ['Tiny Morwenna holds hands with a thing on roof', 'Tiny Morwenna told the thing on her roof that it could stay, and drove off holding its hand. That is how they get in. It was lovely.'],
     ['Taxi driver holds on to something on roof', 'Tiny Morwenna was driving with one hand, and holding on to something on her roof with the other. That sounds like a loose roof rack.'],
   ],
   'Something on roof was on its break': [
-    ['The thing on the roof works for Hexa', 'Something on a roof was having a rest, until Hexa looked at the clock. So they work in shifts. Nobody will say on what.'],
+    ['Thing on a taxi’s roof works for Hexa', 'Something on a roof was having a rest, until Hexa looked at the clock. So they work in shifts. Nobody will say on what.'],
     ['Worker on roof was having a break', 'Something that works for Hexa was having a rest on a taxi roof. Everybody is allowed fifteen minutes. There is a poster about it.'],
   ],
   'Woman checks council’s list': [
-    ['Auntie Cassandra’s list is the longer one', 'Auntie Cassandra has her own list of what is on the roofs, and it is not the council’s. She has gone up. We held the ladder.'],
+    ['Auntie Cassandra goes up to count the roofs', 'Auntie Cassandra has her own list of what is on the roofs, and it is not the council’s. She has gone up. We held the ladder.'],
     ['Two lists of roofs do not match', 'Auntie Cassandra has compared her list of what is on the roofs with the council’s. One of them has counted the chimneys twice.'],
   ],
 
   /* The duck, looking at something */
   'Bonnet gone, and duck': [
-    ['A duck made a passenger look away', 'A green duck kept looking at something behind a passenger, so they turned round. There was nothing there. Then there was no duck.'],
-    ['Part of taxi is stolen, in the usual way', 'A duck made a passenger look behind them, and then the front of the taxi was gone. It is a very old trick. There is a gang.'],
+    ['Duck and taxi’s bonnet vanish together', 'A green duck kept looking at something behind a passenger. The passenger turned round, and then the duck and the bonnet had gone.'],
+    ['Front of taxi is stolen, with help from a duck', 'A duck made a passenger look behind them, and then the front of the taxi was gone. It is a very old trick. There is a gang.'],
   ],
   'Passenger comes between ducks': [
-    ['Two ducks were holding something still', 'Two green ducks were staring at each other, and a taxi stopped in the middle. We think that the staring was keeping something shut.'],
+    ['Two staring ducks were keeping something shut', 'Two green ducks were staring at each other, and a taxi stopped in the middle. We think that the staring was keeping something shut.'],
     ['Ducks disagree about a parking space', 'Two ducks were staring at each other, and a taxi stopped in between. It will be about parking. It is always about parking.'],
   ],
   'Duck also late': [
@@ -430,11 +430,11 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Only the ducks knew about this road', 'A duck showed a taxi a road that nobody had noticed. It was left off the map, to save ink. Nobody had told the ducks about the map.'],
   ],
   'Duck nods at something': [
-    ['A duck has said yes to something', 'A green duck looked at something behind a passenger, nodded slowly, and left. We would like to know what the question was.'],
+    ['Duck nods at something behind a passenger', 'A green duck looked at something behind a passenger, nodded slowly, and left. We would like to know what the question was.'],
     ['Duck agrees with something, and leaves', 'A duck nodded at something behind a passenger, and got off the taxi. We asked a man who knows about ducks, and he nodded as well.'],
   ],
   'Somebody says “bread”': [
-    ['The secret word was “bread”', 'Dollop and a duck stared until one of them said “bread”, and a hundred ducks came. We had thought that the word was longer.'],
+    ['Duck says the secret word, and it is “bread”', 'Dollop and a duck stared until one of them said “bread”, and a hundred ducks came. We had thought that the word was longer.'],
     ['Ducks come when somebody says “bread”', 'Dollop or a duck said “bread”, and a lot of ducks came, and showed a taxi the way. It is the same in any park.'],
   ],
   'Bird shouts at cousin': [
@@ -444,38 +444,38 @@ export const ELDRITCH_LOCAL: Covers = {
 
   /* The street where nothing’s happening */
   'Whole street signs something': [
-    ['A whole street promises not to say', 'A passenger saw what a man was painting over, so everybody in the street had to sign something. We asked to sign it as well.'],
+    ['Whole street signs a form, and will not say why', 'A passenger saw what a man was painting over, so everybody in the street had to sign something. We asked to sign it as well.'],
     ['Everybody in the street signs a form', 'A passenger saw what was under some new paint, so the whole street had to sign a form. They are very strict there about colours.'],
   ],
   'Door asks if passenger’s coming in': [
     ['A painted door asks a passenger in', 'A man has painted over one door every morning for thirty years. It asked a passenger if they were coming in. It is so patient.'],
-    ['Door needs a better kind of paint', 'A man has painted over one door every morning for thirty years, and now it has talked to a passenger. Cheap paint does that.'],
+    ['Painted door talks, because of cheap paint', 'A man has painted over one door every morning for thirty years, and now it has talked to a passenger. Cheap paint does that.'],
   ],
   'Man paints nicer window': [
-    ['Something waves from under the paint', 'A man had painted a nice window on top of a real one, and the real one waved at a passenger. It must be so bored under there.'],
+    ['Painted-over window waves at a passenger', 'A man had painted a nice window on top of a real one, and the real one waved at a passenger. It must be so bored under there.'],
     ['Window waves, because the paint was wet', 'A man painted a nice window on top of a real one, and the real one waved at a passenger. He should have let it dry first.'],
   ],
   'Street embarrassed about short cut': [
-    ['A street has been hiding a way through', 'A whole street was hiding a short cut. A taxi may use it, if nobody tells number 14. So who, or what, is at number 14?'],
+    ['Street has been hiding a short cut', 'A whole street was hiding a short cut. A taxi may use it, if nobody tells number 14. So who, or what, is at number 14?'],
     ['Secret in quiet street was a short cut', 'A street had closed all its curtains, because it was embarrassed about a short cut. It is a good short cut, and a taxi has used it.'],
   ],
   'Passenger agrees nothing’s happening': [
-    ['Man asks too many times about nothing', 'A passenger had to tell a man, for four minutes, that nothing was happening in his street. Nobody asks for that long about nothing.'],
+    ['Man needs to be told that nothing is happening', 'A passenger had to tell a man, for four minutes, that nothing was happening in his street. Nobody asks for that long about nothing.'],
     ['Nothing is happening, two people agree', 'A passenger told a man, for four minutes, that nothing was happening in his street. We should very much like to live there.'],
   ],
   'Ordinary man given key to street': [
-    ['Steve Normal is one of them now', 'Steve Normal told a street that he could see nothing, and they gave him a key to it. They only do that for one of their own.'],
+    ['Steve Normal sees nothing, and is given a key', 'Steve Normal told a street that he could see nothing, and they gave him a key to it. They only do that for one of their own.'],
     ['Steve Normal is thanked for seeing nothing', 'Steve Normal said that he could not see anything, and a whole street gave him a key. We should like more readers like that.'],
   ],
   'Nothing photographed, without hat': [
-    ['Nothing has its photograph taken', 'Gloria Flash took a photograph of nothing, and has asked it for one without the hat. We thought that it was better in the hat.'],
+    ['Gloria Flash takes a photograph of Nothing', 'Gloria Flash took a photograph of nothing, and has asked it for one without the hat. We thought that it was better in the hat.'],
     ['Photograph shows a street with nothing in it', 'Gloria Flash photographed nothing, in a street where nothing was happening. If it had a hat on, that was dust on the camera.'],
   ],
 
   /* The plumber from Low Tide */
   'Taxi in bucket, says plumber': [
     ['A plumber has put a taxi in a bucket', 'A plumber from Low Tide found a leak in a taxi, and put it all in a bucket. They will need a much bigger bucket for us.'],
-    ['Leak in taxi is dealt with properly', 'A plumber found a leak in a taxi, and she put the whole taxi in a bucket. We have waited years to meet somebody so careful.'],
+    ['Plumber fixes leak, with the taxi in a bucket', 'A plumber found a leak in a taxi, and she put the whole taxi in a bucket. We have waited years to meet somebody so careful.'],
   ],
   'Plumber brings own water': [
     ['A plumber from Low Tide brings the sea', 'A plumber got into a taxi, and brought her own water, and it came up to the passenger’s chin. The sea comes in by invitation now.'],
@@ -490,89 +490,89 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Traffic was a blockage, and it is clear now', 'A plumber turned something under the road, and all the traffic drained away. We have said so for years. It was the pipes.'],
   ],
   'Plumber to need van': [
-    ['The plumber is going to need the van', 'A plumber looked at a taxi for a long time, and said that she would need the van. The last time she needed the van, we lost a hill.'],
-    ['Plumber says that she will need the van', 'A plumber looked at a leak for a long time, and said that she would need the van. It is the one prophecy that always comes true.'],
+    ['Plumber wants her van, and we are afraid of it', 'A plumber looked at the sea for a long time, and said that she would need the van. The last time she needed it, we lost a hill.'],
+    ['Plumber says that she will need the van', 'A plumber looked at the sea for a long time, and said that she would need the van. It is the one prophecy that always comes true.'],
   ],
   'Taxi sent along big pipe': [
     ['Evelyn Tide went to two schools at once', 'A plumber knew Evelyn Tide from two schools, and sent her taxi along the big pipe. Nobody had told us that there was a big pipe.'],
     ['Big pipe is open to taxis', 'A plumber had been at school with Evelyn Tide, so she let her drive along the big pipe. It is meant for water. It is very well lit.'],
   ],
   'Plumber told what holds taxi up': [
-    ['A plumber has learned what holds it together', 'A plumber asked what was holding Uncle Cardboard’s taxi together, and had to sit down. She should not ask about the city.'],
-    ['Taxi is held together by the usual thing', 'A plumber asked what was holding Uncle Cardboard’s taxi together, and then she sat down on the kerb. It is tape. It is all tape.'],
+    ['Plumber learns what holds up a cardboard taxi', 'A plumber asked what was holding Uncle Cardboard’s taxi together, and had to sit down. She should not ask about the city.'],
+    ['Cardboard taxi is held together by tape', 'A plumber asked what was holding Uncle Cardboard’s taxi together, and then she sat down on the kerb. It is tape. It is all tape.'],
   ],
 
   /* The woman from Unusual Affairs */
   'Passenger signs in wrong box': [
-    ['A passenger says that they saw it', 'An official has a form for people who have seen nothing, and a passenger ticked the other box. We never knew about that box.'],
+    ['Passenger says on form that they saw everything', 'An official had a form for people who have seen nothing, and a passenger ticked the other box. We never knew about that box.'],
     ['Form is filled in wrongly, as usual', 'A passenger ticked a box to say that they had seen something. The two boxes are too close together, and we have told the department.'],
   ],
   'Blank drawing “it exactly”': [
-    ['Passenger draws it, by leaving the page blank', 'A passenger was asked to draw what they had not seen, and drew nothing. “That is it exactly,” said an official. We shut our eyes.'],
+    ['Passenger draws what nobody saw, on a blank page', 'A passenger was asked to draw what they had not seen, and drew nothing. “That is it exactly,” said an official. We shut our eyes.'],
     ['Drawing of nothing is a good likeness', 'A passenger was asked to draw what they had not seen, and left the page blank. The official was pleased. Hands are hard to draw.'],
   ],
   'Passenger given blank copy to keep': [
     ['Blank page must never be lost, says official', 'A woman from Unusual Affairs gave a passenger a blank page to keep, and told them not to lose it. It is only blank on our side.'],
-    ['Department has run out of ink', 'An official gave a passenger a copy of a form, and it was blank. Nobody is hiding anything. Somebody has forgotten to order ink.'],
+    ['Passenger’s blank form shows shortage of ink', 'An official gave a passenger a copy of a form, and it was blank. Nobody is hiding anything. Somebody has forgotten to order ink.'],
   ],
   'Nobody’s seen taxi, officially': [
-    ['Nobody can see one taxi, and we waved', 'A passenger signed a form to say that they saw nothing, and now nothing can see their taxi. We are waving, to be polite.'],
+    ['Nobody can see one taxi, so we are waving', 'A passenger signed a form to say that they saw nothing, and now nothing can see their taxi. We are waving, to be polite.'],
     ['Taxi that nobody saw drives through everything', 'A passenger signed a form, so officially nobody has seen their taxi, and it need not stop. We did not see it on Fathom Street.'],
   ],
   'Passenger told what wasn’t seen': [
-    ['One passenger knows all of it now', 'An official told a passenger everything that nobody has seen. We were listening, and we have gone home to put the lamps on.'],
+    ['Passenger is told all that nobody has seen', 'An official told a passenger everything that nobody has seen. We were listening, and we have gone home to put the lamps on.'],
     ['Long list of things that nobody saw', 'An official read a passenger a list of what nobody has seen. It was a long list, and nobody can say that they are not busy.'],
   ],
   'Woman who saw it offered job': [
-    ['They want Auntie Cassandra to stop looking', 'Auntie Cassandra has photographs of what nobody saw, so they have offered her a job. That is how they got our last editor.'],
+    ['Officials want Auntie Cassandra to stop looking', 'Auntie Cassandra has photographs of what nobody saw, so they have offered her a job. That is how they got our last editor.'],
     ['Department is looking for people with cameras', 'Auntie Cassandra told an official that she had seen all of it, and was offered a job. It must be very hard to find staff.'],
   ],
   'Warrior fought it, says it cried': [
-    ['It can cry, and Xandria made it', 'Xandria told an official that she had once fought what nobody has seen, and that it cried. It has had years to think about that.'],
-    ['Old case is closed, thanks to taxi driver', 'Nobody has seen it, but Xandria told an official that she once fought it, and that it cried. That is one folder less.'],
+    ['Xandria once fought the unseen, and it cried', 'Xandria told an official that she had once fought what nobody has seen, and that it cried. It has had years to think about that.'],
+    ['Old case is closed, thanks to taxi driver', 'Xandria told an official that she once fought the thing that nobody has seen, and that it cried. That is one folder less.'],
   ],
 
   /* The woman with a tray */
   'Passenger swaps “left” by mistake': [
-    ['A passenger has given away their left', 'A passenger made a swap with a woman with a tray, and lost “left”. They can only turn right now. She has nearly got the whole set.'],
+    ['Passenger swaps “left” with a woman with a tray', 'A passenger made a swap with a woman with a tray, and lost “left”. They can only turn right now. She has nearly got the whole set.'],
     ['Passenger can only turn right', 'A passenger gave “left” to a woman with a tray, so the taxi has to go round every block. It is not magic. It is a one-way system.'],
   ],
   'Taxi copies backwards clock': [
-    ['A clock is teaching a taxi to go back', 'A passenger got a clock that goes backwards, and now the taxi does the same. It is going back to the start. We will follow it.'],
+    ['Backwards clock teaches taxi to go backwards', 'A passenger got a clock that goes backwards, and now the taxi does the same. It is going back to the start. We will follow it.'],
     ['Taxi goes backwards, and so does clock', 'A passenger got a clock that goes backwards, and then the taxi did as well. Somebody has put the batteries in the wrong way round.'],
   ],
   'Tune swapped for key': [
-    ['A tune has got loose', 'A passenger had a tune stuck in their head, and gave it away for a key. It will need a new head now. We have started to hum.'],
+    ['Tune gets loose from a passenger’s head', 'A passenger had a tune stuck in their head, and gave it away for a key. It will need a new head now. We have started to hum.'],
     ['Passenger gets a key, and some peace', 'A passenger swapped a tune that was stuck in their head for a key. We do not know what the key opens. It was a very annoying tune.'],
   ],
   'Quiet Sunday let out of jar': [
-    ['Somebody’s Sunday has been let out', 'A passenger opened a jar with a quiet Sunday in it, and all the roads were empty. Somebody has been missing that Sunday for years.'],
-    ['Roads are quiet, as they are on a Sunday', 'A passenger opened a jar, and for a while it was Sunday, and the roads were empty. We should like one for Monday mornings.'],
+    ['Jar empties every road in the city', 'A passenger opened a jar with a quiet Sunday in it, and every road in the city emptied. Somebody under the harbour was saving that.'],
+    ['Jar makes roads as quiet as a Sunday', 'A passenger opened a jar, and for a while it was Sunday, and the roads were empty. We should like one for Monday mornings.'],
   ],
   'Passenger given sigh, for nothing': [
-    ['A passenger has somebody else’s sigh', 'A passenger wanted nothing from a woman with a tray, so she gave them a sigh. It is a very good one. Somebody must have meant it.'],
+    ['Passenger is given somebody else’s sigh', 'A passenger wanted nothing from a woman with a tray, so she gave them a sigh. It is a very good one. Somebody must have meant it.'],
     ['Woman gives away a sigh, for nothing', 'A woman with a tray gave a passenger a sigh, and wanted nothing for it. We sigh all day here, and nobody has ever paid us.'],
   ],
   'Woman gets tape measure back': [
-    ['Priya is better at this than they are', 'Priya made three swaps with a woman with a tray, and got her own tape measure back, and some money. Somebody won the moon like that.'],
+    ['Priya makes three swaps, and comes out ahead', 'Priya made three swaps with a woman with a tray, and got her own tape measure back, and some money. Somebody won the moon like that.'],
     ['Tape measure ends up where it began', 'It took Priya three swaps to get her own tape measure back, with some money. The council does the same, without the money.'],
   ],
   'Street trader has no contract': [
-    ['Something is afraid of Hexa', 'Hexa asked a woman with a tray who wrote her contracts, and she gave it the whole road to go away. Even she is afraid of Hexa.'],
+    ['Woman with a tray is afraid of Hexa', 'Hexa asked a woman with a tray who wrote her contracts, and she gave it the whole road to go away. Even she is afraid of Hexa.'],
     ['Woman with tray is told to put it in writing', 'Hexa asked a woman with a tray who wrote her contracts, and nobody does. We would call that a warning, to anybody with a tray.'],
   ],
 
   /* The ship that followed the lighthouse */
   'Taxi tied to ship, knot admired': [
-    ['Nobody tied that knot', 'A taxi was tied to a ship in the road, and nobody knows who did it. It is a very good knot. It is very like the one on the pier.'],
+    ['Nobody tied the knot that holds taxi to ship', 'A taxi was tied to a ship in the road, and nobody knows who did it. It is a very good knot. It is very like the one on the pier.'],
     ['Taxi is tied to a ship, by a good knot', 'A ship in the road moved off, with a taxi tied to it. We looked at the knot, and we have no complaints about the knot.'],
   ],
   'Passenger piped on, piped off': [
-    ['A captain lets the wrong passenger go', 'A ship’s captain whistled a passenger aboard, and then whistled them off again. They were not the one. He is still looking.'],
+    ['Captain lets passenger on ship, and off again', 'A ship’s captain whistled a passenger aboard, and then whistled them off again. They were not the one. He is still looking.'],
     ['Ship in the road has very good manners', 'A ship’s captain blew a whistle when a passenger came aboard, and again when they left. The ship is not haunted. It is well run.'],
   ],
   'Ship had wheels all along': [
-    ['That ship was always going to come ashore', 'A captain, two miles from the sea, looked under his ship, and it has always had wheels. It had been waiting for somebody to notice.'],
+    ['Ship has had wheels all along, and was waiting', 'A captain, two miles from the sea, looked under his ship, and it has always had wheels. It had been waiting for somebody to notice.'],
     ['Ship in the road is a lorry', 'A captain looked under his ship, two miles from the sea, and it has wheels. That makes it a lorry, and he will need another licence.'],
   ],
   'Ship clears road for taxi': [
@@ -580,7 +580,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Ship on road clears the way for a taxi', 'A ship set off up the road, and a taxi drove along behind it. Everything has to give way to a ship. It says so, on the ship.'],
   ],
   'Taxi passed along ship': [
-    ['Everybody on that ship has the same voice', 'A ship’s crew passed a taxi along the side, and each of them said good evening. We think that it was one man, many times.'],
+    ['Ship’s whole crew have the same voice', 'A ship’s crew passed a taxi along the side, and each of them said good evening. We think that it was one man, many times.'],
     ['Ship’s crew are very polite', 'The crew of a ship passed a taxi along the side, by hand, and they all said good evening. We have never heard that on a bus.'],
   ],
   'Captain remembers he’s wanted at sea': [
@@ -602,15 +602,15 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Scarf is nearly ready, and so is the road', 'Somebody small made a loose thread into a scarf for a passenger, and the traffic had to wait. It does get cold in the evening.'],
   ],
   'Thread leads back to same arm': [
-    ['The thread has no end, and nor do they', 'A passenger followed a loose thread all round the city, and back to the same arm. It goes round all of us, and nobody can leave.'],
+    ['Loose thread goes all round the city, and back', 'A passenger followed a loose thread all round the city, and back to the same arm. It goes round all of us, and nobody can leave.'],
     ['Loose thread was not loose', 'A passenger followed a thread all round the city, and it was joined to the same arm at the other end. So nothing was wrong with it.'],
   ],
   'Road opens like curtains': [
-    ['The road opens, and there is something behind it', 'A passenger pulled a thread, and the road opened in the middle, like curtains. People only put up curtains to hide a window.'],
+    ['Passenger pulls a thread, and the road opens', 'A passenger pulled a thread, and the road opened in the middle, like curtains. People only put up curtains to hide a window.'],
     ['Road opens when somebody pulls a string', 'A passenger pulled a loose thread, and the road opened down the middle. Our kitchen blind works in just the same way.'],
   ],
   'Small knot appreciated': [
-    ['Somebody very small has given a salute', 'A passenger tied up a loose thread for somebody made out of curtains, and they saluted. So there is an army of them, somewhere.'],
+    ['Somebody made of curtains salutes a passenger', 'A passenger tied up a loose thread for somebody made out of curtains, and they saluted. So there is an army of them, somewhere.'],
     ['Loose thread is fixed in one minute', 'A passenger tied a knot for somebody with a loose thread, and that was that. The council had said six weeks, and a ladder.'],
   ],
   'Street stopped for man with needle': [
@@ -618,8 +618,8 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Road is closed for some small repairs', 'Big Teddy sewed up a torn arm for somebody made of curtains, and the street was closed for it. It took one man. We counted.'],
   ],
   'Woman has right green thread': [
-    ['Priya already had the thread', 'Somebody made out of curtains needed green thread, and Priya had four greens on her. She knew. She always knows, that one.'],
-    ['Repair takes time, because of the green', 'Priya had four green threads, for somebody with a torn arm, and they chose the second. We would have chosen the second as well.'],
+    ['Priya already had the right green thread', 'Somebody made out of curtains needed green thread, and Priya had four greens on her. She knew. She always knows, that one.'],
+    ['Arm is sewn up, after a choice of greens', 'Priya had four green threads, for somebody with a torn arm, and they chose the second. We would have chosen the second as well.'],
   ],
 
   /* The stairs */
@@ -632,11 +632,11 @@ export const ELDRITCH_LOCAL: Covers = {
     ['There is a small shop on the stairs', 'A taxi went up some stairs, and came out at the bottom, where there is a small shop. It is a very good place to put a shop.'],
   ],
   'Taxi goes up stairs, has look round': [
-    ['Something looked back at a taxi', 'A taxi went six steps up some stairs, and six steps down, and had a look round. We went as well. Something had a look at us.'],
+    ['Taxi climbs stairs, and something looks back', 'A taxi went six steps up some stairs, and six steps down, and had a look round. We went as well. Something had a look at us.'],
     ['Stairs go up, and then down, as planned', 'A taxi went up some stairs in the road, and down again, and saw the view. That is a footbridge. We asked for it, and here it is.'],
   ],
   'Stairs downhill all the way up': [
-    ['The city is being tipped up', 'A taxi went up some stairs, and it was downhill all the way. Somebody is trying to get the last of us out, like crisps.'],
+    ['Taxi goes up stairs, and it is all downhill', 'A taxi went up some stairs, and it was downhill all the way. Somebody is trying to get the last of us out, like crisps.'],
     ['Stairs are downhill in both directions', 'A taxi went up some stairs in the road, and it was downhill all the way. That saves petrol, and nobody has thanked the council.'],
   ],
   'Man on stairs “nearly there”': [
@@ -644,11 +644,11 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Man on stairs is getting plenty of exercise', 'A man has been going up the same stairs since Monday, and says that he is nearly there. We wish that more people would walk.'],
   ],
   'Man on stairs out at last': [
-    ['The stairs have lost their man', 'Momentum Bird got out of some endless stairs, and so did a man who had been there since Monday. The stairs will want another.'],
+    ['Endless stairs lose the man who was on them', 'Momentum Bird got out of some endless stairs, and so did a man who had been there since Monday. The stairs will want another.'],
     ['Man reaches the top of the stairs, in tears', 'Momentum Bird drove up some stairs, and a man who was on them since Monday got out as well. He cried. It is dusty up there.'],
   ],
   'Two men now on stairs': [
-    ['The stairs have two men now', 'Stavros went up some endless stairs, to keep a man company, and we have seen them both go past twice. The stairs are pleased.'],
+    ['Endless stairs have two men on them now', 'Stavros went up some endless stairs, to keep a man company, and we have seen them both go past twice. The stairs are pleased.'],
     ['Man on the stairs has company at last', 'Stavros went up some stairs with a man who has been there since Monday. They have gone past twice, and they are getting on well.'],
   ],
 
@@ -659,7 +659,7 @@ export const ELDRITCH_LOCAL: Covers = {
   ],
   'Driver to be own witness': [
     ['Evelyn Tide is about to be two people', 'Evelyn Tide needed two witnesses for a form, and she says that she will be the second one herself, in a minute. We will wait up.'],
-    ['Nobody else was free to be a witness', 'Evelyn Tide needs two witnesses for a form, and will be one of them, when she has changed. It is quite legal. We checked.'],
+    ['Evelyn Tide will be her own second witness', 'Evelyn Tide needs two witnesses for a form, and will be one of them, when she has changed. It is quite legal. We checked.'],
   ],
   'Form damp, so it’s real': [
     ['A real form is always a little wet', 'A passenger signed a form for Evelyn Tide, and it was damp, so it was real. Our own papers are dry. We are looking into that.'],
@@ -670,13 +670,13 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Taxi uses the fast lane, and is allowed to', 'Evelyn Tide has two driving licences, so she counts as two people in the fast lane. It is legal, and she is good company.'],
   ],
   'Passenger looks at wall for driver': [
-    ['A pen, and a splash, and then a pen', 'A passenger looked at a wall while Evelyn Tide changed, and heard a pen, a splash and a pen. The second pen was in a different hand.'],
+    ['Evelyn Tide changes, with a pen and a splash', 'A passenger looked at a wall while Evelyn Tide changed, and heard a pen, a splash and a pen. The second pen was in a different hand.'],
     ['Splash was only a taxi driver changing', 'A passenger looked at a wall, so that Evelyn Tide could change. We know that wall. It is a good one, and nobody looks at it.'],
   ],
 
   /* Mr Gloopkins, and a sign */
   'Driver told to stop, stops fountain': [
-    ['The water has stopped for Mr Gloopkins', 'Somebody told Mr Gloopkins to stop, so he stopped a fountain, and he is holding it. Nobody must ask him to stop the sea.'],
+    ['Mr Gloopkins has stopped a fountain by hand', 'Somebody told Mr Gloopkins to stop, so he stopped a fountain, and he is holding it. Nobody must ask him to stop the sea.'],
     ['Fountain is off, and somebody is holding it', 'Somebody told Mr Gloopkins to stop, so he stopped a fountain. It had been dripping for years, and nobody else had offered.'],
   ],
   'Driver waits to hear it from sign': [
@@ -684,25 +684,25 @@ export const ELDRITCH_LOCAL: Covers = {
     ['One driver still respects road signs', 'A sign said “no stopping”, and Mr Gloopkins will not stop until it says that he can. We have waited for this man all our lives.'],
   ],
   'Driver tells sign it did very well': [
-    ['Somebody has thanked a road sign', 'Mr Gloopkins told a sign that it had done very well. The other signs will hear about this, and there are thousands of them.'],
+    ['Mr Gloopkins thanks a road sign', 'Mr Gloopkins told a sign that it had done very well. The other signs will hear about this, and there are thousands of them.'],
     ['Sign is praised by a member of the public', 'Mr Gloopkins told a sign that it had done very well. We wrote twelve letters to get that sign, and we had to sit down.'],
   ],
   'Taxi goes over top of fountain': [
-    ['There is a lot that the signs do not say', 'A sign said “no stopping”, so Mr Gloopkins drove over a fountain. The sign never said not to. What else do they not say?'],
+    ['Sign forgets to forbid driving over a fountain', 'A sign said “no stopping”, so Mr Gloopkins drove over a fountain. The sign never said not to. What else do they not say?'],
     ['Taxi drives over fountain, and breaks no rule', 'A sign said “no stopping”, so Mr Gloopkins drove over the top of a fountain. We have read the rules, and he was right.'],
   ],
   'Sign down, driver relieved': [
-    ['Somebody has taken away one of the signs', 'A passenger took down a “no stopping” sign, so that Mr Gloopkins could stop. That sign was there to keep something moving.'],
+    ['Passenger takes down a sign that we needed', 'A passenger took down a “no stopping” sign, so that Mr Gloopkins could stop. That sign was there to keep something moving.'],
     ['Stolen sign improves the traffic', 'A passenger took down a “no stopping” sign, so that Mr Gloopkins could stop. We ought to be angry, but he looked so happy.'],
   ],
 
   /* What can happen anywhere, and only goes like this here */
   'Taxi arrives yesterday, has to wait': [
-    ['A taxi got there before today did', 'A taxi took a short cut, and it arrived yesterday, so it had to wait for today to come. We have always said that there was a way in.'],
+    ['Taxi arrives before today does', 'A taxi took a short cut, and it arrived yesterday, so it had to wait for today to come. We have always said that there was a way in.'],
     ['Taxi is a day early, and has to wait', 'A taxi took a short cut, and got there yesterday. That is bad planning, and the passenger had to stand about until today.'],
   ],
   'Shortcut same length, on inside': [
-    ['There is an inside to this city', 'A taxi took a short cut, and it was as long as the normal way, but on the inside. So we are only the outside of something.'],
+    ['Taxi finds that the city has an inside', 'A taxi took a short cut, and it was as long as the normal way, but on the inside. So we are only the outside of something.'],
     ['Short cut saves no time, but is dry', 'A taxi took a short cut that went along the inside. It was no quicker, but it is dry in there. There should be a sign.'],
   ],
 
@@ -716,7 +716,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Second moon is only the spare one', 'There are two moons over the harbour. One of them is the spare. They both have to be on while somebody changes the bulb.'],
   ],
   'Rain going up, umbrellas issued': [
-    ['The water is going home', 'The rain fell upwards today. That is water, going back where it came from. People are mostly water, so they should hold on.'],
+    ['Rain falls upwards, and is going home', 'The rain fell upwards today. That is water, going back where it came from. People are mostly water, so they should hold on.'],
     ['Rain goes up, and there is a word for it', 'The rain fell upwards today, and the council gave out umbrellas. The word is evaporation. It was in more of a hurry than usual.'],
   ],
   'Stars right, council wants it written': [
@@ -732,20 +732,20 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Tide was early, and it was the calendar', 'The tide came in at the wrong time today, and got into several shops. It must have a calendar from last year.'],
   ],
   'Map folded wrong, streets go along': [
-    ['Somebody has picked us up, and folded us', 'Somebody put the map back wrong, and all of the streets moved to match it. So there is a drawer, and we are usually in it.'],
+    ['Map is folded wrong, and our streets go with it', 'Somebody put the map back wrong, and all of the streets moved to match it. So there is a drawer, and we are usually in it.'],
     ['Streets have moved, because of cheap paper', 'Somebody folded the map the wrong way, and the streets moved to match. That would never happen with a good thick map.'],
   ],
   'Shopping returns itself to shop': [
-    ['Our shopping is leaving, and it knows why', 'Everything that people had bought walked back to the shops today. It does not want to be in our houses when it happens.'],
+    ['Shopping walks out of our houses, and knows why', 'Everything that people had bought walked back to the shops today. It does not want to be in our houses when it happens.'],
     ['Shopping goes back to shop, to save us a trip', 'All over the city, shopping has been taking itself back. That is very handy. Most people had already lost the receipt.'],
   ],
   'Something still crossing road': [
-    ['Something is crossing the road, and has no end', 'Something very long has been crossing the road all day. Nobody has seen the back of it. We have begun to think that it is a circle.'],
-    ['Road crossing is working perfectly', 'Something very long has been crossing the road all day. It is using the crossing, so it is allowed. We wish others would.'],
+    ['Creature has been crossing one road all day', 'Something very long has been crossing the road all day. Nobody has seen the back of it. We have begun to think that it is a circle.'],
+    ['Something very long uses the crossing correctly', 'Something very long has been crossing the road all day. It is using the crossing, so it is allowed. We wish others would.'],
   ],
   'Boat asked to leave regatta': [
-    ['One of the wardrobes was a boat', 'A boat was found in a race for things that are not boats, and it was asked to leave. So we ask what the other ones are.'],
-    ['Race has one rule, and it was used today', 'A boat was told to leave a race for things that are not boats. We do not know why people think that this is strange. It was a boat.'],
+    ['Boat is found hiding in a wardrobe race', 'A boat was found in a race for things that are not boats, and it was asked to leave. So we ask what the other ones are.'],
+    ['Boat is thrown out of race with only one rule', 'A boat was told to leave a race for things that are not boats. We do not know why people think that this is strange. It was a boat.'],
   ],
   'Library comes for its books': [
     ['The library has left its building', 'The library is out in the streets today, looking for its books. It must have got to the last page of something, and found us in it.'],
@@ -756,21 +756,21 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Doors were mixed up, after cleaning', 'Somebody has put all of the doors back on the wrong buildings. They should have had stickers on. We did say about stickers.'],
   ],
   'Council counts what’s on the roofs': [
-    ['They are counting them, to see if it is enough', 'The council has sent a man to count what is on the roofs. Nobody counts a thing, unless they are going to need it.'],
+    ['Council counts things on roofs, for a reason', 'The council has sent a man to count what is on the roofs. Nobody counts a thing, unless they are going to need it.'],
     ['Things on the roofs are mostly chimneys', 'The council is counting what is on the roofs. There are more chimneys than last year, and some of them have moved. That is chimneys.'],
   ],
 
   /* Where they were going */
   'Swimmer does ten metres, down': [
-    ['Swimmer goes ten metres, in the old direction', 'A passenger swam ten metres in a first lesson, straight down. That is the way that counts. Somebody will have noticed.'],
+    ['Swimmer goes ten metres down, and is noticed', 'A passenger swam ten metres in a first lesson, straight down. That is the way that counts. Somebody will have noticed.'],
     ['Beginner swims ten metres, and all of it down', 'A passenger swam ten metres in a first swimming lesson, and all of it was down. Ten metres is ten metres. They get the badge.'],
   ],
   'Water goes for its lunch': [
-    ['The water had gone, and nobody knows where', 'A passenger was late for a swimming lesson, and the water had gone for its lunch. Nobody has ever seen what it eats.'],
-    ['Pool is empty between one and two', 'A passenger was late for a swimming lesson, and the water was at lunch. It gets an hour. The deep end is allowed a bit more.'],
+    ['Pool’s water goes out for lunch', 'A passenger was late for a swimming lesson, and the water had gone for its lunch. Nobody has ever seen what it eats.'],
+    ['Swimming pool is empty between one and two', 'A passenger was late for a swimming lesson, and the water was at lunch. It gets an hour. The deep end is allowed a bit more.'],
   ],
   'Thing from garden starts Monday': [
-    ['They gave the thing from the garden a desk', 'A passenger took something from their garden to Unusual Affairs, and it is going to work there. So that is where they all come from.'],
+    ['Thing from garden is given a desk by council', 'A passenger took something from their garden to Unusual Affairs, and it is going to work there. So that is where they all come from.'],
     ['Thing from the garden has found work', 'A passenger took a thing from their garden to Unusual Affairs, and it got a job. It starts on Monday. The garden looks better.'],
   ],
   'Thing from garden reports owner': [
@@ -778,7 +778,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Passenger is reported, for state of garden', 'The thing in a passenger’s garden got to Unusual Affairs first, and complained. We have seen the garden. It has a point.'],
   ],
   'Shy clock swapped for slow mirror': [
-    ['A passenger has a mirror that is behind', 'A passenger swapped a clock for a mirror that is a little slow. It will show them the room, and who was in it just before.'],
+    ['Passenger’s new mirror shows what has just left', 'A passenger swapped a clock for a mirror that is a little slow. It will show them the room, and who was in it just before.'],
     ['Slow mirror is swapped for broken clock', 'A passenger swapped a clock that keeps stopping for a mirror that is slow. Every mirror is slow, first thing in the morning.'],
   ],
   'Shop has passenger’s clock already': [
@@ -786,7 +786,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Shop had two clocks that looked the same', 'A passenger was late to swap a clock, and the shop already had it. It will be one just like it. They made thousands of them.'],
   ],
   'Ship guided safely into garden': [
-    ['Somebody knew where the sea would be', 'A passenger lit the lighthouse, two miles from the sea, and a ship came into a garden. So that is why they built it there.'],
+    ['Inland lighthouse brings a ship into a garden', 'A passenger lit the lighthouse, two miles from the sea, and a ship came into a garden. So that is why they built it there.'],
     ['Ship is parked in a garden, and very well', 'A passenger looked after the lighthouse, and got a ship into somebody’s garden. There is a hose, so it counts as a harbour.'],
   ],
   'Ship misses garden by yards': [
@@ -794,7 +794,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Ship only just misses a garden', 'A passenger was late to look after the inland lighthouse, and a ship missed the garden by a few yards. It was a narrow gate.'],
   ],
   'Choir reaches last verse': [
-    ['Somebody has sung the last verse', 'A passenger sang with the Sunken Cathedral’s choir, and they got to the last verse. It is only a name, and an address.'],
+    ['Choir’s last verse turns out to be an address', 'A passenger sang with the Sunken Cathedral’s choir, and they got to the last verse. It is only a name, and an address.'],
     ['Choir sings faster, and gets to the end', 'A passenger was on time for choir practice, and they got to the last verse. It is quite easy, when nobody stops for a chat.'],
   ],
   'Choir goes down very well': [
@@ -818,7 +818,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Job goes to a man who was on time', 'A passenger was late for an interview, so a man at the bus stop got the job. He had been there since eight. That is keen.'],
   ],
   'Buyer finds a year’s post waiting': [
-    ['A passenger has been living there for a year', 'A passenger went to see the Folded House, and a year of their own letters was on the mat. So they live there. Nobody told them.'],
+    ['Passenger finds own letters in a strange house', 'A passenger went to see the Folded House, and a year of their own letters was on the mat. So they live there. Nobody told them.'],
     ['Postman is a year ahead of himself', 'A passenger went to look at a house, and a year of their letters was already there. The postman does them early, when it is quiet.'],
   ],
   'House goes to same person twice': [
@@ -834,7 +834,7 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Lunch at the pond started without passenger', 'A passenger was late for lunch with the ducks at the pond, and they fed somebody else. The ducks did put a time on the invitation.'],
   ],
   'Pier still going, says passenger': [
-    ['A passenger is walking somewhere on the pier', 'A passenger went to find the end of the pier, and says that it is still going. We think that it is going to meet something.'],
+    ['Passenger walks along pier, and it never ends', 'A passenger went to find the end of the pier, and says that it is still going. We think that it is going to meet something.'],
     ['Pier is very good value', 'A passenger tried to walk to the end of the pier, and there was always more pier. That is very good, for a free pier.'],
   ],
   'Pier longer than this morning': [
@@ -842,23 +842,23 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Pier gets longer, because it is wet', 'A passenger was late to walk the pier, and there was more of it than this morning. It is made of wood. Wood gets bigger in water.'],
   ],
   'Chairman turns over, motion carried': [
-    ['The chairman has moved', 'The chairman of Deep Holdings turned over in his sleep, at a passenger’s meeting. They took it as a yes. We took in the washing.'],
-    ['Meeting goes well, and nobody wakes up', 'A passenger was at a meeting of Deep Holdings, and the chairman turned over in his sleep, so that was a yes. It saves time.'],
+    ['Sleeping chairman turns over, and we noticed', 'The chairman of Deep Holdings turned over in his sleep, at a passenger’s meeting. They took it as a yes. We took in the washing.'],
+    ['Meeting goes well, and chairman stays asleep', 'A passenger was at a meeting of Deep Holdings, and the chairman turned over in his sleep, so that was a yes. It saves time.'],
   ],
   'Chairman awake, wants accounts': [
-    ['He is awake', 'A passenger was late, and the chairman of Deep Holdings woke up, and asked for the accounts. We were ready for anything but that.'],
+    ['Chairman of Deep Holdings wakes up', 'A passenger was late, and the chairman of Deep Holdings woke up, and asked for the accounts. We were ready for anything but that.'],
     ['Chairman takes an interest in his company', 'A passenger was late for a meeting, and the chairman of Deep Holdings had woken up. He wants the accounts. It is only his job.'],
   ],
   'Secret society is mostly neighbours': [
-    ['It was the neighbours all along', 'A passenger went to a secret society, and it was mostly the neighbours. We have waved to those people every day for years.'],
+    ['Secret society was our neighbours all along', 'A passenger went to a secret society, and it was mostly the neighbours. We have waved to those people every day for years.'],
     ['Secret society is only a street meeting', 'A passenger took crisps to a secret society, and it was mostly neighbours. It will be about the bins. It is always the bins.'],
   ],
   'Society won’t say where it’s gone': [
     ['A secret society has gone, without its crisps', 'A passenger was late for a secret society, and it will not say where it has gone. The passenger had the crisps. So this is serious.'],
-    ['Club changes the place, and forgets to say', 'A passenger was late for a secret society, and it had moved, and will not say where. Our tennis club did the same to us.'],
+    ['Secret society moves, and forgets to say where', 'A passenger was late for a secret society, and it had moved, and will not say where. Our tennis club did the same to us.'],
   ],
   'Guests throw pebbles for luck': [
-    ['A beach has started at a wedding', 'The guests threw pebbles at a Low Tide wedding, and so did a passenger. That is how a beach is made, one couple at a time.'],
+    ['Wedding guests throw pebbles, and start a beach', 'The guests threw pebbles at a Low Tide wedding, and so did a passenger. That is how a beach is made, one couple at a time.'],
     ['Wedding in Low Tide goes very well', 'A passenger was at a Low Tide wedding, and all the guests threw pebbles for luck. Rice only blocks the drains. This is much better.'],
   ],
   'Guest in wedding photo, from below': [
@@ -866,23 +866,23 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Late guest gets into the photograph', 'A passenger was late for a wedding at Damp Hall, and is only a shape at the top of the photograph. It is a good likeness.'],
   ],
   'Tour goes down very well': [
-    ['The last tour was the last one', 'A passenger went on the last tour of the Sunken Cathedral, and it sank with them in it. The ticket did say to bring a coat.'],
+    ['Cathedral sinks with its last tour inside', 'A passenger went on the last tour of the Sunken Cathedral, and it sank with them in it. The ticket did say to bring a coat.'],
     ['Cathedral tour ends lower than it began', 'A passenger took the last tour of the Sunken Cathedral, and it sank, as it does every day. There is a gift shop at the bottom.'],
   ],
   'Cathedral gone, back soon': [
-    ['The cathedral has gone back to them', 'A passenger was late for the last tour, and the Sunken Cathedral had gone down. It says “Back soon”. So do the others.'],
+    ['Cathedral sinks, and says that it will be back', 'A passenger was late for the last tour, and the Sunken Cathedral had gone down. It says “Back soon”. So do the others.'],
     ['Cathedral is closed, and there is a sign', 'A passenger was late for the last tour, and the Sunken Cathedral had closed for the day, by sinking. The bank only has a sign.'],
   ],
   'Passenger has dream as booked': [
-    ['Somebody made a dream for a passenger', 'A passenger had the dream that they booked in March, at the Sleep Office. It had a balcony. Nobody ever looks over the edge.'],
+    ['Passenger has the dream that they ordered', 'A passenger had the dream that they booked in March, at the Sleep Office. It had a balcony. Nobody ever looks over the edge.'],
     ['Dream is ready on time, as ordered', 'A passenger went to the Sleep Office, and got the dream that they booked, with the balcony. That comes of using the form.'],
   ],
   'Passenger given one with teeth': [
-    ['Only the dream with teeth was left', 'A passenger was late for their dream, and was given the one with teeth. Nobody ever picks that one. It does the picking.'],
+    ['Late passenger gets the dream with teeth', 'A passenger was late for their dream, and was given the one with teeth. Nobody ever picks that one. It does the picking.'],
     ['Late passenger has to take a different dream', 'A passenger was late at the Sleep Office, and was given a dream with teeth. Nobody should be afraid of teeth. We have some.'],
   ],
   'Dinner guest spills soup upwards': [
-    ['Something above us is being given soup', 'A passenger had dinner at a table on the ceiling, and spilled the soup upwards. Something up there has had soup now, and liked it.'],
+    ['Passenger spills soup up, and something likes it', 'A passenger had dinner at a table on the ceiling, and spilled the soup upwards. Something up there has had soup now, and liked it.'],
     ['Soup is spilled in the normal direction', 'A passenger had dinner at a table on the ceiling, and spilled the soup. It only fell, like any soup. It will come out in the wash.'],
   ],
   'Dinner moves down to attic': [
@@ -890,11 +890,11 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Attic is on a lower floor than usual', 'A passenger was late for dinner, and everybody had gone down to the attic. Builders put them in the wrong place all the time.'],
   ],
   'Ship in at last, asks what it missed': [
-    ['A ship has come back up, and has questions', 'A passenger met a ship that sank in 1840, and it asked what it had missed. Somebody will have to tell it about the taxis.'],
+    ['Ship that sank in 1840 comes up with questions', 'A passenger met a ship that sank in 1840, and it asked what it had missed. Somebody will have to tell it about the taxis.'],
     ['Late ship gets in, and says sorry', 'A passenger went to meet a ship that sank in 1840, and it came in tonight. It was late, and so is everything on that line.'],
   ],
   'Sunken ship leaves review': [
-    ['A ship that had sunk was kept waiting', 'A passenger was late to meet a ship that sank in 1840, and it left a bad review. It waited 200 years, and then ten minutes more.'],
+    ['Ship that sank in 1840 is kept waiting again', 'A passenger was late to meet a ship that sank in 1840, and it left a bad review. It waited 200 years, and then ten minutes more.'],
     ['Old ship is unhappy with the service', 'A passenger was late to meet a ship that sank in 1840, and it left a review. It does not say anything about the sinking.'],
   ],
   'Loft knows all the words': [
