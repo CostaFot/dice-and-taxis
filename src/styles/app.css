@@ -120,7 +120,6 @@ h3,
 .receipt-total,
 .level strong,
 .perk strong,
-.owned strong,
 .stranger {
   font-family: var(--display);
   font-style: italic;
@@ -2590,16 +2589,14 @@ q > .mention:first-child {
   color: var(--on-press);
 }
 
-.perk strong,
-.owned strong {
+.perk strong {
   display: block;
   font-size: 23px;
   line-height: 1.05;
 }
 
 /* What it makes you. */
-.perk em,
-.owned em {
+.perk em {
   display: block;
   font: italic 700 17px/1.15 var(--display);
 }
@@ -2841,74 +2838,6 @@ q > .mention:first-child {
   margin-bottom: 3px;
   min-height: 46px;
   font-size: 21px;
-}
-
-.owned {
-  margin-top: 7px;
-}
-
-.owned + .owned {
-  margin-top: 11px;
-}
-
-.owned h3 {
-  font: 700 15px/1.2 var(--text);
-  color: var(--ink-2);
-}
-
-.owned ul {
-  margin-top: 4px;
-  border-radius: var(--round);
-  background: var(--card);
-}
-
-.owned li {
-  display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 8px;
-  padding: 6px 10px 7px 7px;
-  font-size: 15px;
-  line-height: 1.2;
-}
-
-.owned li + li {
-  border-top: 1px solid var(--line);
-}
-
-/* The pictures are all sorts of shapes, and a square behind them makes them one size. */
-.owned .picture {
-  box-sizing: content-box;
-  margin-top: 1px;
-  padding: 4px;
-  border-radius: 7px;
-  background: color-mix(in srgb, var(--field) 30%, var(--card));
-}
-
-.owned strong {
-  font-size: 20px;
-}
-
-/* How many of it you've got, and whether there's a button for it during the day. */
-.owned :is(b, small) {
-  display: inline-block;
-  margin-left: 3px;
-  padding: 0 5px 1px;
-  border-radius: 4px;
-  font: 700 13px/1.25 var(--text);
-  vertical-align: 2px;
-}
-
-.owned b {
-  background: var(--ink);
-  color: var(--card);
-}
-
-.owned small {
-  border: 1px solid var(--line);
-  color: var(--ink-2);
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 /* Short screens, which includes most phones while the browser's own bars are showing */

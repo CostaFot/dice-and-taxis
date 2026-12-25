@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.43.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Your perks on the home screen are small pictures now. Tap one and it says what it does.', ticket: 'COS-658', issue: 3 },
+      { says: 'The dots are how many times you can pick it. The filled ones are how many times you have.', ticket: 'COS-658', issue: 3 },
+    ],
+  },
+  {
     version: '0.42.0',
     date: '2026-12-25',
     changes: [

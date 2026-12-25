@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Icon, Picture } from '../art/icons.tsx';
+import { Icon } from '../art/icons.tsx';
 import { Logo } from '../art/Logo.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { YourFace } from '../art/You.tsx';
@@ -7,7 +7,6 @@ import { appointment } from '../content/appointments.ts';
 import { RELEASES, VERSION } from '../content/changes.ts';
 import { CITIES } from '../content/cities.ts';
 import { DRIVERS } from '../content/drivers.ts';
-import { PERK_GROUPS, perkAt } from '../content/perks.ts';
 import { POWERS } from '../content/powers.ts';
 import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
@@ -27,6 +26,7 @@ import { useHeadStart } from './headstart.ts';
 import { Villains } from './Inspector.tsx';
 import { Corner, Pips, Sheet } from './parts.tsx';
 import { Passengers } from './Passengers.tsx';
+import { Perks } from './Perks.tsx';
 import { Photo } from './Photo.tsx';
 import { isTaken, SLOTS } from './slots.ts';
 import { game, useStore } from './store.ts';
@@ -154,41 +154,6 @@ function People({ save, run }: { save: Save; run: Run | null }) {
             <p>{unmet(where, save)}</p>
           </article>
         </div>
-      ))}
-    </section>
-  );
-}
-
-function Perks({ save }: { save: Save }) {
-  const groups = PERK_GROUPS.map(({ name, perks }) => ({ name, owned: perks.filter((perk) => save.perks[perk.id]) })).filter(({ owned }) => owned.length > 0);
-  if (groups.length === 0) return null;
-  return (
-    <section>
-      <h2>Your perks</h2>
-      {groups.map(({ name, owned }) => (
-        <section key={name} className="owned">
-          <h3>{name}</h3>
-          <ul>
-            {owned.map((perk) => {
-              const rank = save.perks[perk.id] ?? 0;
-              const { title, blurb } = perkAt(perk, rank);
-              return (
-                <li key={perk.id}>
-                  <Picture name={perk.id} size={28} />
-                  <span>
-                    <strong>
-                      {perk.name}
-                      {perk.ranks > 1 && !title && <> <b>×{rank}</b></>}
-                      {perk.unlocks && <> <small>Ability</small></>}
-                    </strong>
-                    {title && <em>{title}</em>}
-                    {blurb}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
       ))}
     </section>
   );
