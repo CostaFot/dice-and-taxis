@@ -786,6 +786,11 @@ async function turns(page: Page): Promise<void> {
     const where = `${width}×${height}, turning dossiers`;
     await enter(met, 0);
     const places = [await at('back'), await at('next')].join();
+    const bad = await page.ask<string[]>(`[...document.querySelectorAll('.dossier-turn')].filter((arrow) => {
+      const { left, right, width, height } = arrow.getBoundingClientRect();
+      return left < 0 || right > innerWidth || width < 44 || height < 44;
+    }).map((arrow) => arrow.ariaLabel)`);
+    for (const arrow of bad) report(`the arrow for “${arrow}” is off the edge, or too small for a thumb`, where);
     const [x, y] = [width / 2, height / 2];
     const ways: [name: string, by: number, go: () => Promise<void>][] = [
       ['the right arrow', 1, async () => page.tap(...(await middle(page, '.dossier-next')))],
