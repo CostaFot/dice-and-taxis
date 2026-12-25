@@ -219,8 +219,12 @@ export interface Condition {
   headline: string;
   /** What the paper says about it at the end of the day. */
   news: string;
-  /** What the player is told. Say what helps as well as what hurts. */
-  effects: readonly { good: boolean; text: string }[];
+  /**
+   * What the player is told. Say what helps as well as what hurts. One or two of them have a `short`, and those are
+   * all it says until somebody taps it, so they have to fit on a line. `anywhere` is for one that counts even when the
+   * rest of it is nowhere near.
+   */
+  effects: readonly { good: boolean; short?: string; text: string; anywhere?: true }[];
   /** Journeys it lasts, shortest and longest. */
   lasts: readonly [number, number];
   /** Multiplies driving time on the affected stretch of road. */

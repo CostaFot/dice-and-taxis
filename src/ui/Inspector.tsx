@@ -7,7 +7,7 @@ import { inspectorIn, isChased, isUnusual, losing } from '../game/chase.ts';
 import { atFirst } from '../game/powers.ts';
 import type { Save } from '../game/progress.ts';
 import type { CityId, DriverId, Run } from '../game/types.ts';
-import { Chance } from './parts.tsx';
+import { Chance, Effect, GoingOn } from './parts.tsx';
 
 /** Inspector Yesterday, wherever he isn't an encounter: on the front door, in the mirror, and on the home screen. */
 
@@ -18,23 +18,31 @@ export function Warning({ run }: { run: Run }) {
   if (!isChased(run)) return null;
   const { first, again } = inspectorIn(run).notice;
   return (
-    <article className="condition">
-      <Notice size={40} />
-      <div>
-        <h3>{INSPECTOR.name}</h3>
-        <p>{run.chase?.again ? again : first}</p>
-        <ul>
-          <li className="effect-bad">
-            <Icon name="minus" size={14} />
-            Being caught can cost you 15 minutes
-          </li>
-          <li className="effect-good">
-            <Icon name="plus" size={14} />
-            {HOW}
-          </li>
-        </ul>
+    <>
+      <GoingOn about="about-inspector" name={INSPECTOR.name} picture={<Notice size={34} />}>
+        <Effect good={false}>Can cost 15 min</Effect>
+        <Effect good>Quick taxis help</Effect>
+      </GoingOn>
+      <div id="about-inspector" className="about" popover="auto">
+        <article className="condition">
+          <Notice size={40} />
+          <div>
+            <h3>{INSPECTOR.name}</h3>
+            <p>{run.chase?.again ? again : first}</p>
+            <ul>
+              <li className="effect-bad">
+                <Icon name="minus" size={14} />
+                Being caught can cost you 15 minutes
+              </li>
+              <li className="effect-good">
+                <Icon name="plus" size={14} />
+                {HOW}
+              </li>
+            </ul>
+          </div>
+        </article>
       </div>
-    </article>
+    </>
   );
 }
 

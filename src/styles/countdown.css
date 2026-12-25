@@ -54,7 +54,7 @@
 }
 
 /* When it has to be, in the same colour as what the time is now. */
-.trip:not(.trip-last) h1 + p {
+.trip:not(.trip-last) :is(h1, strong) + p {
   color: var(--cab);
 }
 

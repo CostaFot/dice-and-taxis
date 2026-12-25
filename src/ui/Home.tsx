@@ -21,7 +21,7 @@ import { Opens } from './Dossier.tsx';
 import { GlowButton, GlowCard } from './Encore.tsx';
 import { day, money, time } from './format.ts';
 import { Villains } from './Inspector.tsx';
-import { Corner, Sheet } from './parts.tsx';
+import { Corner, DaySoFar, Sheet } from './parts.tsx';
 import { Passengers } from './Passengers.tsx';
 import { Photo } from './Photo.tsx';
 import { isTaken, SLOTS } from './slots.ts';
@@ -76,7 +76,17 @@ const unmetIn = (city?: CityId): string => `unmet-${city ?? 'anywhere'}`;
 function People({ save, run }: { save: Save; run: Run | null }) {
   const trips = (id: DriverId): number => tripsSoFar(save, run, id);
   const met = DRIVERS.filter((d) => save.met.includes(d.id));
+  const strangers = DRIVERS.filter((d) => !save.met.includes(d.id));
   const known = new Set(met.filter(({ id }) => isOpenBook(id, trips(id))).map(({ id }) => id));
+  const [open, setOpen] = useState(false);
+  // Nobody's got any use for a page of question marks before they've met anybody.
+  if (save.days === 0) {
+    return (
+      <p className="lead">
+        There are {DRIVERS.length} drivers to meet. You only need {JOURNEYS === 5 ? 'five' : JOURNEYS}.
+      </p>
+    );
+  }
   return (
     <section className="people">
       <h2>Drivers</h2>
@@ -92,15 +102,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
         </span>
       </p>
       <div className="people-grid">
-        {DRIVERS.map((d) => {
-          if (!save.met.includes(d.id)) {
-            return (
-              <button key={d.id} type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={unmetIn(d.city)}>
-                ?
-                {d.city && <CityMark id={d.city} />}
-              </button>
-            );
-          }
+        {met.map((d) => {
           const { facts } = outAfter(d.id, trips(d.id));
           return (
             <span key={d.id} className={known.has(d.id) ? 'met met-known' : 'met'}>
@@ -111,6 +113,22 @@ function People({ save, run }: { save: Save; run: Run | null }) {
           );
         })}
       </div>
+      {strangers.length > 0 && (
+        <button type="button" className="button button-quiet strangers" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {strangers.length} you haven’t met
+          <Icon name={open ? 'minus' : 'plus'} size={18} />
+        </button>
+      )}
+      {open && (
+        <div className="people-grid">
+          {strangers.map((d) => (
+            <button key={d.id} type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={unmetIn(d.city)}>
+              ?
+              {d.city && <CityMark id={d.city} />}
+            </button>
+          ))}
+        </div>
+      )}
       {UNMET.map(({ city, says }) => (
         <div key={unmetIn(city)} id={unmetIn(city)} className="about" popover="auto">
           <article className="rules-card">
@@ -203,11 +221,11 @@ const Loud = () => (
 );
 
 /** The same button, but nobody on the bus finds out. Only there until they've picked one or the other. */
-const Quietly = ({ onClick }: { onClick: () => void }) => (
+const Quietly = ({ says, onClick }: { says: string; onClick: () => void }) => (
   <button type="button" className="where-to where-to-quiet" onClick={onClick}>
     <Icon name="mute" size={24} />
     <span>
-      <strong>where to?</strong>
+      <strong>{says}</strong>
       The same, but quiet. For buses.
     </span>
   </button>
@@ -235,6 +253,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
       />
     );
   }
+  const today = save.days + 1;
   const start = save.you ? game.start : () => setPosing('start');
   // Somebody who's only just got here has nobody to switch to, and nothing to lose.
   const others = SLOTS.some(isTaken);
@@ -256,10 +275,11 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
       <Sheet name="home">
         <div className="scroll">
           <div className="today">
-            <h1>Day {save.days + 1}</h1>
+            <h1>Day {today}</h1>
+            <DaySoFar run={run} />
             {!run && (
               <p className="lead">
-                {save.days === 0 ? 'You said yes to five things today. They’re all over the city, and you don’t drive.' : 'You’ve said yes to five more things.'}
+                {today === 1 ? 'You said yes to five things today, all over the city, and you don’t drive. Get a taxi to each one, on time.' : 'You’ve said yes to five more things.'}
               </p>
             )}
           </div>
@@ -267,21 +287,21 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
             <button type="button" className="where-to where-to-resume" onClick={go(game.resume)}>
               <span>
                 <strong>Carry on with today</strong>
-                {appointment(run.journey.appointment).title}, {run.index + 1} of {JOURNEYS}. It’s {time(run.clock)} and you’ve got {money(run.money)}.
+                {appointment(run.journey.appointment).title}. It’s {time(run.clock)} and you’ve got {money(run.money)}.
               </span>
               {on === null ? <Loud /> : <Icon name="next" size={24} />}
             </button>
           ) : (
             <button type="button" className="where-to" onClick={owed > 0 ? () => setPicking(true) : go(start)}>
-              <Icon name={owed > 0 ? 'plus' : 'search'} size={24} />
-              <strong>{owed > 0 ? 'Pick a perk' : 'Where to?'}</strong>
+              {owed > 0 && <Icon name="plus" size={24} />}
+              <strong>{owed > 0 ? 'Pick a perk' : `Start day ${today}`}</strong>
               {on === null && owed === 0 && <Loud />}
             </button>
           )}
-          {on === null && (run || owed === 0) && <Quietly onClick={go(run ? game.resume : start, false)} />}
+          {on === null && (run || owed === 0) && <Quietly says={run ? 'carry on' : `start day ${today}`} onClick={go(run ? game.resume : start, false)} />}
           {(save.you || save.days > 0 || others) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} onSwitch={others ? () => setSwitching(true) : undefined} />}
           <People save={save} run={run} />
-          <Villains save={save} />
+          {save.days > 0 && <Villains save={save} />}
           <Perks save={save} />
           <Best save={save} />
         </div>

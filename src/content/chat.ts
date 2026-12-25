@@ -1014,16 +1014,17 @@ export const CHAT: readonly Chat[] = [
   // She's noticed you. She doesn't say what she's going to do about it.
   ...by('una', [
     toYou('someone', 'You remind me of someone. I cannot recall who.'),
-    toYou('difficult', 'You seem to have had a difficult day.'),
+    toYou('difficult', 'You seem to have had a difficult day. There is still some of it left.'),
     toYou('again', 'You came back. I had left the seat as it was.', { when: ['again'] }),
     picked('prepared', 'It worked. I had prepared something to say if it did not.', { chose: 'risked', went: 'good' }),
     picked('courage', 'It did not work. I still think that it was courage.', { chose: 'risked', went: 'bad' }),
     picked('careful', 'You were careful. Somebody will be glad of that.', { chose: 'safe' }),
-    picked('paid', 'It was only money. People always watch it leave.', { chose: 'paid' }),
-    onTheWay('night', 'The city feels different after dark.', { when: ['night'] }),
+    picked('paid', 'It was only money. Some goodbyes take longer than others.', { chose: 'paid' }),
+    onTheWay('night', 'The city feels different after dark. I think that it is the dark.', { when: ['night'] }),
     onTheWay('late', 'We are late. Somewhere, somebody has looked at a clock.', { when: ['late'] }),
     onTheWay('last', 'This is the last ride of the day. I never know what to say to it.', { when: ['last'] }),
     justThem('memories', 'My memories are quite reliable. Their meaning is less certain.'),
-    justThem('roads', 'Some roads are longer than they appear.'),
+    justThem('roads', 'Some roads are longer than they appear. So are some afternoons.'),
+    justThem('feelings', 'I was given feelings as a free trial. Nobody has asked for them back.'),
   ]),
 ];
