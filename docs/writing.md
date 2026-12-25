@@ -106,9 +106,13 @@ means and never about what happened. If two of them could have written it, it ne
 These go for all of them, and for any paper that comes later. Costa's brother found the first lot clunky (issue 13),
 and each of these is a reason why.
 
-- **It's clear the first time,** as above. Somebody who didn't see it happen knows who did what by the end of the first
-  sentence. The headline's in much bigger type and might be read last, so the story can't lean on it: “It was a
-  wardrobe” has to say what was.
+- **The headline says who did what, by itself.** It's in the biggest type and it's read first, by somebody who hasn't
+  read the story (issue 41). Name the driver or the thing, and what happened to it, and be funny about that. “Somebody's
+  Sunday has been let out” was a riddle until you'd read about the jar. “Jar empties every road in the city” isn't, and
+  it's odder. To check, read thirty headlines in a row with the stories covered up.
+- **The story's clear the first time,** as above. Somebody who didn't see it happen knows who did what by the end of the
+  first sentence, whether or not they read the headline: “It was a wardrobe” has to say what was. It doesn't say the
+  headline again.
 - **Whole sentences, short ones included.** “Kev Pickett telephoned his” has lost a grandmother. A question's fine.
 - **First the news, then what this paper makes of it, then stop.** If the last sentence says why the one before it
   was funny, it goes. “The flask was for afterwards. That is planning.” was finished after “afterwards”.
@@ -129,7 +133,7 @@ The same thing in both of Normal City's papers, before and after:
 | The Red Light | He rang his nan! She brought a spanner! Kev Pickett was in TROUBLE and Doris TURNED UP. With a FLASK. Does every cabbie have one of these? WHY NOT? | Cabbie’s nan shames every garage in the city. Kev Pickett rang his nan for help, and Doris arrived with a spanner and a flask. No garage in this city has ever brought us a flask. |
 | The Gilded Gazette | A grandmother is sent for. Kev Pickett telephoned his, and she came with a spanner and a flask. The flask was for afterwards. That is planning. | Grandmother comes to taxi driver’s rescue. Doris Pickett went to her grandson Kev’s aid with a spanner and a flask. One’s own mechanic has never thought to bring refreshments. |
 
-A headline's 48 letters at most and a story's 132. The headline has to be funny on its own, because that's
+A headline's 48 letters at most and a story's 132. The headline has to be clear and funny on its own, because that's
 all the third story gets. Say who or what it's about: “go back” isn't one, and “go back for the washing machine” is.
 
 ## Drivers on each other

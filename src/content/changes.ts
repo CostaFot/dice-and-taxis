@@ -34,6 +34,13 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.25.2',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The headlines in all eight papers say who did what. The stories are still underneath, for anybody who wants more.', ticket: 'COS-638', issue: 41 },
+    ],
+  },
+  {
     version: '0.25.1',
     date: '2026-12-25',
     changes: [
