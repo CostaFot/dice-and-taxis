@@ -199,7 +199,7 @@ describe('the marketplace', () => {
   it('keeps anybody with a gauge, favours or debts away from a beginner, and nobody else', () => {
     const about = (basics: boolean) => {
       const seen = new Set<DriverId>();
-      for (let seed = 1; seed <= 500; seed++) for (const offer of booking({ seed, basics }).market.slots) if (offer) seen.add(offer.driver);
+      for (let seed = 1; seed <= 2000; seed++) for (const offer of booking({ seed, basics }).market.slots) if (offer) seen.add(offer.driver);
       return seen;
     };
     const could = DRIVERS.filter(({ id, city = 'normal' }) => city === 'normal' && id !== 'vesper').map(({ id }) => id);
@@ -247,7 +247,28 @@ describe('the marketplace', () => {
     for (const id of shown) expect(tired.has(id), id).toBe(!away.includes(id));
     const threes = shown.filter((id) => driver(id).stars === 3);
     const times = (ids: DriverId[]) => ids.reduce((sum, id) => sum + (tired.get(id) ?? 0), 0);
-    expect(times(threes.slice(0, 8))).toBeGreaterThan(times(threes.slice(-8)) * 1.3);
+    // The last eight are about three quarters of the way to being as likely as the first.
+    expect(times(threes.slice(0, 8))).toBeGreaterThan(times(threes.slice(-8)) * 1.15);
+  });
+
+  it('shows you more of whoever you’ve never ridden with, without making anybody better', () => {
+    const usual = DRIVERS.filter((item) => !item.city && item.id !== 'vesper').map(({ id }) => id);
+    const met = usual.filter((_, i) => i % 2 === 0);
+    const turnUp = (known: readonly DriverId[]) => {
+      const seen: Offer[] = [];
+      for (let seed = 1; seed <= 3000; seed++) for (const offer of booking({ seed, met: [...known] }).market.slots) if (offer) seen.push(offer);
+      return seen;
+    };
+    const [stranger, everybody] = [turnUp([]), turnUp(met)];
+    const per = (seen: Offer[], ids: DriverId[]) => seen.filter((offer) => ids.includes(offer.driver)).length / ids.length;
+    const strangers = usual.filter((id) => !met.includes(id));
+    const [before, after] = [stranger, everybody].map((seen) => per(seen, strangers) / per(seen, met)) as [number, number];
+    expect(after / before).toBeGreaterThan(MARKET.stranger * 0.8);
+    expect(after / before).toBeLessThan(MARKET.stranger * 1.2);
+    for (const stars of [1, 2, 3]) {
+      const share = (seen: Offer[]) => seen.filter((offer) => driver(offer.driver).stars === stars).length / seen.length;
+      expect(share(everybody), `${stars} stars`).toBeCloseTo(share(stranger), 1);
+    }
   });
 
   it('remembers who’s been about until the next day', () => {

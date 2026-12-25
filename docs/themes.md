@@ -97,14 +97,14 @@ The most ordinary tune that anybody could write, square and tidy, and he leans o
 
 ## Tiny Morwenna
 
-Very low and very soft, because it’s something enormous being careful. A few notes a long way apart, and each one’s put down as if it might break. Something small always checks that it hasn’t.
+Something enormous, dancing on tiptoe, and putting each foot down as if the floor might mind. Something small goes round after it, checking that nothing’s broken. Once, something nearly is.
 
-`G2*3, . . . . . | D3*3, . . . . . | B2*3, . . . . . | C3*4, . . . .`
+`G2 . B2 . D3 . | G3*5 . | E3 . C3 . A2 . | D3*5 .`
 
-- **Normal City:** A tuba, played by somebody who’s holding their breath. A tiny glockenspiel checks that nothing’s broken.
-- **Future City:** A cargo lift, being very gentle. It puts each thing down, and a chime says that it’s still in one piece.
-- **Fantasy City:** A men’s choir carries a chapel to somewhere with a better view. A harp keeps an eye on the windows.
-- **Eldritch City:** An organ crosses the harbour on tiptoe. There’s a bell for every step, and all the drinks stay in their glasses.
+- **Normal City:** A tuba, doing ballet on tiptoe. A tiny glockenspiel checks the floor. It only knocks something over once.
+- **Future City:** A cargo robot, on tiptoe. The shelves chime, to say that they’re all still up. Once, it has to count them.
+- **Fantasy City:** A bassoon and a men’s choir, carrying a chapel to a better view, on tiptoe. A harp keeps an eye on the windows.
+- **Eldritch City:** An organ crosses the harbour on tiptoe. There’s a bell for every step that lands, and one glass that nearly doesn’t.
 
 ## Dr Lena Voss
 
@@ -292,25 +292,25 @@ It’s all in the wait before the last note. The wait’s longer than anybody el
 
 ## Alex
 
-A few notes that wander off before the end, as if they’d lost interest. Once in a while it does finish, and it’s lovely, and nothing’s said about it.
+It’s a lovely tune, and they play all of it straight away, before they’ve had time to be embarrassed. After that they keep wandering off in the middle. The band knows how it goes, and finishes it for them.
 
 `A4 C5 B4*2 G4*2`
 
-- **Normal City:** An electric guitar, in a bedroom with the door shut. It hardly ever finishes. The bass waits, in case there’s more.
-- **Future City:** An electric piano with half a battery left. The end of every phrase goes backwards, as if it’s changed its mind.
-- **Fantasy City:** A lute, played by somebody who’s meant to be guarding a wall. Once, it’s really good, and they look at their boots.
-- **Eldritch City:** A guitar wanders off before the end. Something under the floorboards has a go at finishing it, and it’s not bad.
+- **Normal City:** An electric guitar, in a bedroom with the door shut. Whenever it loses interest, a cello next door finishes the tune.
+- **Future City:** An electric piano, on half a battery. It drifts off in the middle, and another one finishes the tune, backwards.
+- **Fantasy City:** A lute, played by somebody who’s meant to be guarding a wall. If they stop, the next wall along finishes it on a viol.
+- **Eldritch City:** A guitar keeps losing interest. Something under the floorboards knows how the tune goes, and it’s been practising.
 
 ## Big Teddy
 
-Two warm chords, rocking, slower than everything round them. Nothing can make them hurry. The rest of the band arrives in a state, and after a while it slows down to match.
+A tune to rock somebody to sleep to, on two warm chords, and everybody round it in a hurry. Nothing can make it go any faster. After a while the rest of them slow down to match, and then they join in.
 
-`F3+A3+C4+E4*8 | G3+Bb3+D4+F4*8`
+`A4*3 G4 A4*4 C5*7 . | Bb4*3 A4 Bb4*4 D5*7 .`
 
-- **Normal City:** An accordion, breathing in and out. A piano arrives late, with its coat on, and by the end it’s sitting down.
-- **Future City:** The sort of heating that asks how you slept. The dashboard’s in a panic, and it gets tucked in, one light at a time.
-- **Fantasy City:** Four very large men, humming on a mountain. A recorder runs up in a panic, and can’t remember what it was about.
-- **Eldritch City:** A harmonium breathes in and out with the tide. Something a long way down has joined in, and it sounds rested.
+- **Normal City:** A flugelhorn, in no hurry at all. The piano’s run all the way here, and by the end it’s got a blanket.
+- **Future City:** The heating’s singing you a lullaby. Every light on the dashboard’s in a panic, and they get tucked in one at a time.
+- **Fantasy City:** Four very large men hum on a mountain, and a horn joins in. A recorder runs up in a panic, and can’t remember why.
+- **Eldritch City:** A cello, as calm as the tide. The xylophone’s seen something in the water, and by the end it’s singing along.
 
 ## Roxie
 
@@ -600,14 +600,14 @@ Harmony the size of a cathedral, played by something the size of a teapot. It’
 
 ## Gearshift
 
-Separate parts that don’t seem to go together. One after another they click into place, until there’s one upright, honest chord. Then he checks them all again.
+Five parts that don’t look as if they go together, all going at once, and an upright, honest tune standing on top of them. Every so often he stops, checks each one from the bottom, and carries on.
 
-`D3' A3' D4' F#4' A4' . D3+A3+D4+F#4+A4*6 . . . .`
+`F#4*6 A4*2 | A4*8 | B4*6 A4*2 | F#4*8`
 
 - **Normal City:** A bassoon, a marimba and an electric piano, on a workbench. Somebody taps each one with a spanner, and nods.
 - **Future City:** Something as tall as a building folds itself up for the airport. Every part locks, and says that it has.
 - **Fantasy City:** A suit of armour, getting dressed by itself. There’s a small bell on top, and it’s been asked about the bell.
-- **Eldritch City:** A pump house, starting up, one part at a time. There’s a drip as well. He hasn’t found the drip.
+- **Eldritch City:** A pump house, with every pump going. There’s a drip as well. He hasn’t found the drip.
 
 ## Lady Overdrive
 
@@ -666,11 +666,11 @@ High, clean and very even, like glasses being tapped by somebody who’s washed 
 
 ## Viola Tantrum
 
-It struts, it stops dead, and it comes back somewhere else as if nothing had happened. It’s never in the same place twice, and it always lands on its feet.
+It struts, it stops dead, and before anybody can say anything it’s back, somewhere else, as if nothing had happened. It always lands on its feet.
 
-`D5*3 C#5 D5' Bb4' G4' . | A4*3 G4 A4' F#4' D4' . | G4*2' . . . . . .`
+`D5*3 C#5 D5' Bb4' G4' . | A4*3 G4 A4' F#4' D4' . | G4*2' . . G4' A4' Bb4' C5'`
 
-- **Normal City:** A fiddle storms out, and the band waits. When it comes back, they’re all in the wrong key.
+- **Normal City:** A fiddle storms out, and the door slams. It’s back before the band can sit down, and now they’re all in the wrong key.
 - **Future City:** Every time she storms out, the whole building loses power. It comes back when she does, in a different key.
 - **Fantasy City:** A shawm, at a wedding that isn’t hers. She leaves by the front door, and comes back in through the chapel.
 - **Eldritch City:** A cello storms out along the pier. It’s a short pier, so it has to come back, and it’s got more to say.

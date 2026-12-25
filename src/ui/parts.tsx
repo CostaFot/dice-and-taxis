@@ -209,10 +209,12 @@ export function Pips({ run }: { run: Run | null }) {
 }
 
 /** The same, with which one you're on in words. */
-export const DaySoFar = ({ run }: { run: Run | null }) => (
+export const DaySoFar = ({ run }: { run: Run }) => (
   <div className="so-far">
     <Pips run={run} />
-    <span aria-hidden={run !== null}>{run ? `${run.index + 1} of ${JOURNEYS}` : 'Five to get to'}</span>
+    <span aria-hidden="true">
+      {run.index + 1} of {JOURNEYS}
+    </span>
   </div>
 );
 

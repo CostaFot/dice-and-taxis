@@ -35,9 +35,9 @@ export interface Arrangement {
   beat: number;
   /** Once, as you set off. The tune's in it. */
   open: readonly Part[];
-  /** Round and round until you're nearly there. Short parts go round by themselves. */
+  /** Round and round, for as long as you're in the car and then on the results. Short parts go round by themselves. */
   body: readonly Part[];
-  /** The last couple of seconds. The last note anybody starts is the one that lands as you stop. */
+  /** How it ends, for anybody who's asked to hear it in a dossier. The last note anybody starts is the one that lands. Nobody hears it on a ride. */
   close: readonly Part[];
 }
 
@@ -150,7 +150,7 @@ interface Strip {
 }
 
 export interface Playing {
-  /** Call it often. `left` is how many seconds until you arrive, once that's certain. */
+  /** Call it often. `left` is how many seconds until it has to be over, if it does. */
   tick(left?: number): void;
   /** Whether it's played its last note. */
   over(): boolean;
@@ -249,7 +249,7 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
     played(event, began + event.at * step + late, step, event.at % music.beat !== 0);
   };
 
-  /** Where to go into the last bit, so that it lands when you do. */
+  /** Where to go into the last bit, so that it lands on time. */
   const finish = (left: number, horizon: number): boolean => {
     const arrives = ctx.currentTime + left;
     const long = music.beat * step;
@@ -275,10 +275,10 @@ export function perform(ctx: BaseAudioContext, to: AudioNode, city: CityId, musi
   };
 
   let cursor = 0;
-  // Says who it is, then gets out of the way.
+  // Says who it is, then steps back, but not so far that you'd lose it.
   const settled = start + (open.events.length > 0 ? open.steps * step : 6);
   bus.gain.setValueAtTime(1, start);
-  bus.gain.setTargetAtTime(0.74, settled, 1.6);
+  bus.gain.setTargetAtTime(0.88, settled, 1.6);
 
   return {
     tick(left) {

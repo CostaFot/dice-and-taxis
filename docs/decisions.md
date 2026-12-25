@@ -192,6 +192,15 @@ From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the
   anybody can come back, and forty before they're as likely as they were. Nobody's ever kept away. Only which
   drivers changes and not how good they are, so the game's as hard as it was. There are eight with one star and
   they're the commonest, so they'll always be the faces you know best.
+- **Somebody you've never ridden with is twice as likely to turn up,** until you do (issue 48, 25 December 2026). It goes by
+  the same list as the “New” tag. It's twice next to others with the same stars, so it never changes how good they are.
+  A beginner's never met anybody, so nothing's different on day 1. When you know everybody and go to a new city, about as
+  many of its own drivers turn up on the first day as before.
+- **Three stars are the rarest,** and come out later in the day: about 1 in 5 of the drivers on offer on the first
+  journey, going up to about 1 in 3 on the last. It was 1 in 3 all day. The rating's picked first and then who, so it's
+  the same in every city. That alone made the game harder, so they ask for about a tenth less than they did.
+  You see them less often and you're more likely to have the money. There isn't always one on the list, because then they
+  wouldn't be rare.
 - **A button you can't use says why when you press it.** What each one does is on it for good, in three words.
 - **Anything that changes your money or your time looks the same everywhere:** a coin or a clock, an
   arrow, how much, and a word. Up is always good for you, so losing three minutes points down.
@@ -378,6 +387,10 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
 - **Day 1's home screen says what to do and starts it.** The button's “Start day 1” and not “Where to?”, which was a
   good line and told nobody that there was a day. The drivers are one line, and the villains aren't there, until the
   first day's over. After that you see who you've met, and the others are behind a button that says how many there are.
+- **The home screen has a line for today, and a different one tomorrow** (issue 47). There are 13 after the first day's, and
+  they go round. Which one it is only depends on the day, so it's the same however often you come back. Once something's
+  happened it's “2 down, 3 to go. Good luck.” A missed one isn't “down”: it's “1 made, 1 missed, 3 to go.” “Five to get
+  to” went, and so did “2 of 5” on that screen. The five stamps say it already.
 - **An appointment has two numbers:** when to be there and what it pays. Tapping the time says how long the taxi and the
   ride are going to be and what that leaves. The length of the ride is on the map, on the road it's about. When there
   are two ways to go, each of them has its own there and on its button.
@@ -523,7 +536,7 @@ that one is further down. You pick one before the day starts.
   their trait while it counts. Nobody should have to guess who it means.
 - **The locals turn up more than their share.** You'd have to be lucky to see them otherwise. Where there are two of
   them it's about twice their share. Eldritch City has six, and they get a bit less each (`MARKET.locals`), or nearly
-  half of who's on offer there would be one of them. It's a third.
+  half of who's on offer there would be one of them. It's about one in six, once the ones you've just seen are resting.
 - **The app points landmarks out as you pass them,** once each. Tap one to hear it again. It's a line of small
   type with no picture, because the landmark's right there, and it keeps quiet while there's news on the map.
 - **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and
@@ -626,16 +639,23 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   empties, and the last three minutes are In the Hall of the Mountain King, getting faster. Then a
   cuckoo clock, and the hold music comes back as if nothing had happened. Every driver has their own
   radio, which you hear coming. With the music off there's a clock ticking.
-- **The music's about 7 dB under the sound effects,** which is 4 closer than it was, because Costa's brother
-  found it too quiet. Only the music was turned up, all of it by the same amount. There's no slider: there's one button
-  for the music and one for everything, and a third thing to set wouldn't help anybody who never looks for it.
+- **You can follow the tune while everything else is going on** (Costa's brother,
+  [issue 39](https://github.com/CostaFot/dice-and-taxis/issues/39)). He couldn't hear it, and worked out why: it went
+  down for every encounter, and again for every horn and voice. A third thing did it as well. The limiter that's there
+  for loud noises had the music going through it, so an airhorn took the tune down with it. Now nothing on the road
+  turns it down, a horn or a voice takes off about 2 dB instead of 5 and gives it straight back, and that limiter's only
+  for the noises. All of the music's 2 dB louder too, so on paper it's 5 dB under the effects and not 7.
+- **It was measured in the game, on four whole rides, before and after.** In encounters, whenever anything else was making
+  a noise, the music was 6 to 15 dB under it. Now it's level with it to 4 dB under. That's what a meter says, and nobody
+  had listened to it when this was written.
+- **There's no slider yet.** There's one button for the music and one for everything, and a third thing to set wouldn't
+  help anybody who never looks for it. It was his other idea, so it's next if this isn't enough.
 - **The music only changes when something has.** He found it cut out too often. Near the deadline it was
   going by whichever driver you were looking at, so comparing three of them started the Mountain King three
   times. Now which tune it is goes by the clock (`clockLeft`), and how fast it goes is still about the driver
   you've picked. The hold music and the Mountain King take over from each other at the end of a bar, a radio fades out
   while it's still playing, and somebody cancelling puts you back on hold instead of leaving you in silence.
-  It still ducks under a horn or a voice, but not so far that it sounds like it's stopped, because there's a
-  horn every time you look at somebody.
+  It ducks under a horn or a voice, but only by about 3 dB, because there's a horn every time you look at somebody.
 - **A day you've finished ends with a march.** It used to get a three-second fanfare and then the hold music, and Costa's
   brother found that relaxing ([issue 27](https://github.com/CostaFot/dice-and-taxis/issues/27)). Now a brass band plays
   the hold music as if it had won something. The fanfare is its first four notes, and the fourth lands with the paper. If
@@ -645,12 +665,22 @@ Costa asked for a meme soundboard, and his brother for "ding ding ding, level up
   rhythm, or a gap in the right place, and it's the same in every city. What changes is who's playing
   it. All of them are written down in [themes.md](themes.md). Somebody who only works in one city has one version.
 - **The radio's on until you're in the car, and then it's the theme.** Costa left that choice to Claude, 24
-  December 2026. It's only ever heard on a journey, or when somebody asks for it in a dossier: nothing in the
-  marketplace, the menus or the paper. It opens with the tune, stays out of the way, and its last note lands as
-  you arrive, however long that takes.
-- **The theme doesn't stop for encounters,** which the radio did. It carries on quietly, as if through a door,
-  and doesn't care what happened. Stopping and starting for every one would have been a reaction, and the
-  brief didn't want any.
+  December 2026. It's only heard on a journey and its results, or when somebody asks for it in a dossier: nothing in the
+  marketplace, the menus or the paper.
+- **The theme doesn't stop for encounters, or get out of the way of them.** It doesn't care what happened. It used to
+  carry on as if through a door, and with about 12 seconds of driving in a ride and the first encounter after about
+  4, that was most of the ride. The inspector's the only one who gets the music turned down for him, because it's his.
+- **It carries on over the results until “Next appointment”** (Costa's brother, issue 39), because whoever drove you is
+  still on the screen. Its last note used to land as you arrived. Now it goes straight on instead, since a tune that
+  ends and starts again is another break in it. A singer's whole song still has the floor to itself, and her band comes
+  back afterwards. The hold music's back with the next appointment, the last results of the day go into the march, and
+  a journey that nobody drove has the hold music all along.
+- **A theme gets to the point.** He found Gearshift's good part came too late to ever be heard, and Viola's too full of
+  empty bars. So Gearshift starts with everything going and the tune on top, instead of being put together one part at a
+  time, and Viola still stops dead, but only for half a second. Big Teddy, Tiny Morwenna and Alex were three more that
+  took too long to start, and he asked for them as well. Each has the whole tune in the first ten seconds now, and what
+  makes it theirs goes on round it: everybody hurrying past Big Teddy, something small checking the floor behind Tiny,
+  and the band finishing Alex's tune whenever Alex forgets to. Una Ware and Ruts are the quiet ones that are left.
 - **The themes are worked out on the phone too.** Each one's two or three kilobytes of notes, and the instruments are
   made while you wait for the car. If one isn't ready, or there's no signal, the radio carries on.
 - **You hear it when you see it.** The verdict on the dice is there as they land, not when the words

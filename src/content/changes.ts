@@ -33,6 +33,43 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'The cards about gauges have a line for each thing: where it is, what it does, and what moves it.', ticket: 'COS-648', issue: 45 },
       { says: 'Fast drivers say how fast. “A seventh faster” is “Drives 15% faster”.', ticket: 'COS-648', issue: 45 },
       { says: 'A stopwatch with a red line through it means that the clock’s stopped. It’s always in the same corner.', ticket: 'COS-648', issue: 45 },
+      { says: 'Seven badges have shorter names, so that they fit when the weather’s got something to add.', ticket: 'COS-649' },
+    ],
+  },
+  {
+    version: '0.33.4',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Big Teddy’s got a tune to go with his two chords. Everybody else in it is in a hurry, and he’s spoken to them.', ticket: 'COS-542', issue: 39 },
+      { says: 'Tiny Morwenna’s music does ballet now. Only one thing gets knocked over.', ticket: 'COS-542', issue: 39 },
+      { says: 'Alex plays the whole tune straight away. When they lose interest, the band finishes it.', ticket: 'COS-542', issue: 39 },
+      { says: 'You can hear Gearshift’s tune over the rest of Gearshift. He had the parts for it.', ticket: 'COS-542', issue: 39 },
+    ],
+  },
+  {
+    version: '0.33.3',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Drivers you’ve never ridden with turn up more often, until you ride with them.', ticket: 'COS-651', issue: 48 },
+      { says: 'Three-star drivers are rarer, most of all in the morning. They also ask for a little less money.', ticket: 'COS-651', issue: 48 },
+    ],
+  },
+  {
+    version: '0.33.2',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The home screen has a different line about today’s 5 appointments every day. It blames you for most of them.', ticket: 'COS-650', issue: 47 },
+      { says: 'During the day it says how it’s going, like “2 down, 3 to go”.', ticket: 'COS-650', issue: 47 },
+    ],
+  },
+  {
+    version: '0.33.1',
+    date: '2026-12-25',
+    changes: [
+      { says: 'The music’s louder, and it doesn’t get out of the way of encounters any more. Encounters have been informed.', ticket: 'COS-652', issue: 39 },
+      { says: 'Your driver’s tune carries on over the results, until you press “Next appointment”.', ticket: 'COS-652', issue: 39 },
+      { says: 'Gearshift’s tune starts with the good part. He’s checked it.', ticket: 'COS-542', issue: 39 },
+      { says: 'Viola still stops in the middle of her tune, but not for as long. She had more to say.', ticket: 'COS-542', issue: 39 },
     ],
   },
   {

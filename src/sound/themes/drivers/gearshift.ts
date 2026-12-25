@@ -2,8 +2,11 @@ import type { InstrumentId } from '../orchestra.ts';
 import type { Part, Theme } from '../theme.ts';
 import { again, rest, shift } from '../write.ts';
 
-/** Every part, tapped once, from the bottom. All of it's there. */
-const CHECK = "D3' A3' D4' F#4' A4' . D3+A3+D4+F#4+A4*6 . . . .";
+/** What it's all for. It stands up straight and doesn't hurry, whatever's going on underneath. */
+const TUNE = 'F#4*6 A4*2 | A4*8 | B4*6 A4*2 | F#4*8';
+const ANSWER = 'G4*6 F#4*2 | D4*8 | E4*6 F#4*2 | E4*8';
+/** The same idea, with something to carry. */
+const LOAD = 'G4*6 B4*2 | B4*8 | D5*6 B4*2 | G4*8 | F#4*6 G4*2 | A4*8 | C#4*6 E4*2 | A4*8';
 
 /** What each one does all day. None of them's a tune, and none of them's on the same beat as another. */
 const CELLS = ['X . . X . . X .', '. X . . X . . X', '. . X . . . X .', 'X . . . . X . .', '. . . X . . . .'] as const;
@@ -20,19 +23,17 @@ type Frame = keyof typeof FRAMES;
 
 const cell = (part: number, frame: Frame): string => (CELLS[part] as string).split(' ').map((step) => (step === 'X' ? `${FRAMES[frame][part]}'` : step)).join(' ');
 
-/** Assembly: the first one's by itself, and the others click in, a bar apart. Then it stands up. */
-const assemble = (part: number, order: readonly number[], frame: Frame = 'D'): string => {
-  const turn = order.indexOf(part);
-  return [...order.map((_, bar) => (bar < turn ? rest(8) : cell(part, frame))), `${FRAMES[frame][part]}*7 .`].join(' | ');
+/** Taken apart and put back together: there are two of them to start with, and another one's in every half a bar. Then it stands up. */
+const rebuild = (part: number, order: readonly number[], frame: Frame): string => {
+  const waits = Math.max(0, order.indexOf(part) - 1) * 4;
+  const going = again(cell(part, frame), 3).split(' ').slice(waits).join(' ');
+  return `${waits ? `${rest(waits)} ` : ''}${going} | ${FRAMES[frame][part]}*7 .`;
 };
-/** Click. */
-const clicks = (order: readonly number[], hit: string): string => [...order.map(() => `${hit} ${rest(7)}`), `${hit} ${rest(7)}`].join(' | ');
 const run = (part: number, frames: readonly Frame[]): string => frames.map((frame) => cell(part, frame)).join(' | ');
-/** One tap each, from the bottom, and then all of them. */
-const check = (part: number, frame: Frame = 'D'): string => `${part ? `${rest(part)} ` : ''}${FRAMES[frame][part]}' ${part < 4 ? `${rest(4 - part)} ` : ''}. ${FRAMES[frame][part]}*6 . . . .`;
+/** One tap each, from the bottom, and then all of them. He does it to everything. */
+const check = (part: number, frame: Frame = 'D'): string => `${part ? `${rest(part)} ` : ''}${FRAMES[frame][part]}' ${part < 4 ? `${rest(4 - part)} ` : ''}. ${FRAMES[frame][part]}*9 .`;
 
-const ORDER = [0, 2, 1, 4, 3];
-const REBUILD = [3, 1, 4, 0, 2];
+const REBUILD = [0, 1, 3, 4, 2];
 const SHIFT: readonly Frame[] = ['D', 'D', 'Bm', 'Bm', 'G', 'G', 'A', 'A'];
 const HAUL: readonly Frame[] = ['Em', 'Em', 'G', 'G', 'D', 'D', 'A', 'A'];
 
@@ -45,16 +46,21 @@ interface Bay {
 const works = (bays: readonly Bay[], loud: number, section: (part: number) => string): Part[] =>
   bays.map(({ by, up = 0, loud: own, pan }, part) => ({ by, line: shift(section(part), up), loud: own * loud, pan }));
 
-const FIRST = [0, 2, 1];
-/** Three bars of not going together, and then it does. */
-const OPEN = (part: number) => `${part < 3 ? `${FIRST.map((_, bar) => (bar < FIRST.indexOf(part) ? rest(8) : cell(part, 'D'))).join(' | ')}` : rest(24)} | ${check(part)}`;
-const BODY = (part: number) => `${assemble(part, ORDER)} | ${check(part)} | ${run(part, SHIFT)} | ${check(part, 'G')} | ${assemble(part, REBUILD, 'F')} | ${run(part, HAUL)} | ${check(part)}`;
+/** All of it at once, from the first beat, with the tune on top. Nobody's in the car long enough to watch it being put together. */
+const OPEN = (part: number) => run(part, SHIFT.slice(0, 4));
+const BODY = (part: number) => `${run(part, SHIFT.slice(4))} | ${check(part)} | ${run(part, HAUL)} | ${rebuild(part, REBUILD, 'F')} | ${run(part, SHIFT)} | ${check(part, 'G')}`;
+/** The spanner. */
+const CLICKS = 'X . . . X . . .';
+/** The same shape for whoever has the tune, and for whoever's keeping time. */
+const SINGS = `${ANSWER} | ${rest(16)} | ${LOAD} | ${rest(32)} | ${TUNE} | ${ANSWER} | ${rest(16)}`;
+const keeps = (busy: string, taps = rest(16), clicks = busy): string =>
+  `${again(`${busy} |`, 4)} ${taps} | ${again(`${busy} |`, 8)} ${again(`${clicks} |`, 3)} ${rest(8)} | ${again(`${busy} |`, 8)} ${taps}`;
 const CLOSE = (part: number) => `${cell(part, 'G')} | ${cell(part, 'A')} | ${part ? `${rest(part)} ` : ''}${FRAMES.D[part]}' ${part < 4 ? `${rest(4 - part)} ` : ''}. ${FRAMES.D[part]}*10`;
 
 export const theme: Theme = {
   id: 'gearshift',
-  motif: CHECK,
-  idea: 'Separate parts that don’t seem to go together. One after another they click into place, until there’s one upright, honest chord. Then he checks them all again.',
+  motif: TUNE,
+  idea: 'Five parts that don’t look as if they go together, all going at once, and an upright, honest tune standing on top of them. Every so often he stops, checks each one from the bottom, and carries on.',
   cities: {
     normal: {
       how: 'A bassoon, a marimba and an electric piano, on a workbench. Somebody taps each one with a spanner, and nods.',
@@ -66,20 +72,22 @@ export const theme: Theme = {
           { by: 'wurli', up: 0, loud: 0.85, pan: 0.15 },
           { by: 'vibes', up: 0, loud: 0.8, pan: 0.6 },
         ];
+        const brush = "x . X' x x . X' .";
         return {
-          step: 0.178,
+          step: 0.172,
           bar: 8,
           beat: 2,
           open: [
-            ...works(bays, 1, OPEN),
-            { by: 'wood', line: `X ${rest(7)} | X ${rest(7)} | X ${rest(7)} | x x x x x . X ${rest(9)}`, loud: 0.3, pan: 0.3 },
+            ...works(bays, 0.78, OPEN),
+            // The outside of him. It's very well finished.
+            { by: 'horn', line: TUNE, loud: 1.35, pan: -0.05 },
+            { by: 'brush', line: brush, loud: 0.42, pan: 0.1 },
           ],
           body: [
-            ...works(bays, 0.85, BODY),
-            { by: 'wood', line: `${clicks(ORDER, 'X')} | x x x x x . X ${rest(9)} | ${rest(64)} | x x x x x . X ${rest(9)} | ${clicks(REBUILD, 'X')} | ${rest(64)} | x x x x x . X ${rest(9)}`, loud: 0.27, pan: 0.3 },
-            // The outside of him. It's very well finished.
-            { by: 'horn', line: `${rest(64)} | F#4*6, A4*2, | A4*8, | B4*6, A4*2, | F#4*8, | G4*6, F#4*2, | D4*8, | E4*6, F#4*2, | E4*8, | ${rest(64)} | G4*6, B4*2, | B4*8, | D5*6, B4*2, | G4*8, | F#4*6, G4*2, | A4*8, | C#4*6, E4*2, | A4*8, | ${rest(16)}`, loud: 0.5, pan: -0.05 },
-            { by: 'brush', line: `${rest(64)} | ${Array.from({ length: 8 }, () => "x . X' x x . X' .").join(' | ')} | ${rest(64)} | ${Array.from({ length: 8 }, () => "x . X' x x . X' .").join(' | ')} | ${rest(16)}`, loud: 0.3, pan: 0.1 },
+            ...works(bays, 0.72, BODY),
+            { by: 'horn', line: SINGS, loud: 1.05, pan: -0.05 },
+            { by: 'brush', line: keeps(brush), loud: 0.34, pan: 0.1 },
+            { by: 'wood', line: keeps(rest(8), `x x x x x . X ${rest(9)}`, CLICKS), loud: 0.3, pan: 0.3 },
           ],
           close: [
             ...works(bays, 1, CLOSE),
@@ -98,20 +106,24 @@ export const theme: Theme = {
           { by: 'brassy', up: 0, loud: 0.62, pan: 0.2 },
           { by: 'chimes', up: 0, loud: 0.8, pan: -0.25 },
         ];
+        const punch = 'X . . x X . . .';
+        const hush = '. . x . . . x x';
         return {
-          step: 0.168,
+          step: 0.162,
           bar: 8,
           beat: 2,
           open: [
-            ...works(bays, 1, OPEN),
-            { by: 'servo', line: `X ${rest(7)} | X ${rest(7)} | X ${rest(7)} | x . x . x . X ${rest(9)}`, loud: 0.42, pan: 0.35 },
+            ...works(bays, 0.82, OPEN),
+            { by: 'robots', line: TUNE, loud: 1.2, pan: -0.05 },
+            { by: 'punch', line: punch, loud: 0.55 },
+            { by: 'hush', line: hush, loud: 0.42, pan: 0.3 },
           ],
           body: [
-            ...works(bays, 0.82, BODY),
-            { by: 'servo', line: `${clicks(ORDER, 'X')} | x . x . x . X ${rest(9)} | ${rest(64)} | x . x . x . X ${rest(9)} | ${clicks(REBUILD, 'X')} | ${rest(64)} | x . x . x . X ${rest(9)}`, loud: 0.36, pan: 0.35 },
-            { by: 'robots', line: `${rest(64)} | F#4*6 A4*2 | A4*8 | B4*6 A4*2 | F#4*8 | G4*6 F#4*2 | D4*8 | E4*6 F#4*2 | E4*8 | ${rest(64)} | G4*6 B4*2 | B4*8 | D5*6 B4*2 | G4*8 | F#4*6 G4*2 | A4*8 | C#4*6 E4*2 | A4*8 | ${rest(16)}`, loud: 0.62, pan: -0.05 },
-            { by: 'punch', line: `${rest(64)} | ${Array.from({ length: 8 }, () => 'X . . x X . . .').join(' | ')} | ${rest(64)} | ${Array.from({ length: 8 }, () => 'X . . x X . . .').join(' | ')} | ${rest(16)}`, loud: 0.42 },
-            { by: 'hush', line: `${rest(64)} | ${Array.from({ length: 8 }, () => '. . x . . . x .').join(' | ')} | ${rest(64)} | ${Array.from({ length: 8 }, () => '. . x . . . x x').join(' | ')} | ${rest(16)}`, loud: 0.36, pan: 0.3 },
+            ...works(bays, 0.74, BODY),
+            { by: 'robots', line: SINGS, loud: 0.98, pan: -0.05 },
+            { by: 'punch', line: keeps(punch), loud: 0.46 },
+            { by: 'hush', line: keeps(hush), loud: 0.38, pan: 0.3 },
+            { by: 'servo', line: keeps(rest(8), `x . x . x . X ${rest(9)}`, CLICKS), loud: 0.38, pan: 0.35 },
           ],
           close: [
             ...works(bays, 1, CLOSE),
@@ -123,26 +135,29 @@ export const theme: Theme = {
     fantasy: {
       how: 'A suit of armour, getting dressed by itself. There’s a small bell on top, and it’s been asked about the bell.',
       band: () => {
+        const by = -2;
         const bays: Bay[] = [
-          { by: 'gamba', up: -2, loud: 1, pan: -0.2 },
-          { by: 'lute', up: -2, loud: 1.05, pan: 0.45 },
-          { by: 'crumhorn', up: -2, loud: 0.62, pan: -0.5 },
-          { by: 'portative', up: -2, loud: 0.72, pan: 0.15 },
-          { by: 'handbell', up: -2, loud: 0.62, pan: 0.6 },
+          { by: 'gamba', up: by, loud: 1, pan: -0.2 },
+          { by: 'lute', up: by, loud: 1.05, pan: 0.45 },
+          { by: 'crumhorn', up: by, loud: 0.62, pan: -0.5 },
+          { by: 'portative', up: by, loud: 0.72, pan: 0.15 },
+          { by: 'handbell', up: by, loud: 0.62, pan: 0.6 },
         ];
+        const frame = 'X . . x X . x .';
         return {
-          step: 0.19,
+          step: 0.182,
           bar: 8,
           beat: 2,
           open: [
-            ...works(bays, 1, OPEN),
-            { by: 'wood', line: `X ${rest(7)} | X ${rest(7)} | X ${rest(7)} | x x x x x . X ${rest(9)}`, loud: 0.34, pan: 0.3 },
+            ...works(bays, 0.92, OPEN),
+            { by: 'tenor', line: shift(TUNE, by), loud: 0.95, pan: -0.05 },
+            { by: 'frame', line: frame, loud: 0.55 },
           ],
           body: [
             ...works(bays, 0.85, BODY),
-            { by: 'wood', line: `${clicks(ORDER, 'X')} | x x x x x . X ${rest(9)} | ${rest(64)} | x x x x x . X ${rest(9)} | ${clicks(REBUILD, 'X')} | ${rest(64)} | x x x x x . X ${rest(9)}`, loud: 0.3, pan: 0.3 },
-            { by: 'tenor', line: shift(`${rest(64)} | F#4*6 A4*2 | A4*8 | B4*6 A4*2 | F#4*8 | G4*6 F#4*2 | D4*8 | E4*6 F#4*2 | E4*8 | ${rest(64)} | G4*6 B4*2 | B4*8 | D5*6 B4*2 | G4*8 | F#4*6 G4*2 | A4*8 | C#4*6 E4*2 | A4*8 | ${rest(16)}`, -2), loud: 0.62, pan: -0.05 },
-            { by: 'frame', line: `${rest(64)} | ${Array.from({ length: 8 }, () => 'X . . x X . x .').join(' | ')} | ${rest(64)} | ${Array.from({ length: 8 }, () => 'X . . x X . x .').join(' | ')} | ${rest(16)}`, loud: 0.42 },
+            { by: 'tenor', line: shift(SINGS, by), loud: 0.76, pan: -0.05 },
+            { by: 'frame', line: keeps(frame), loud: 0.45 },
+            { by: 'wood', line: keeps(rest(8), `x x x x x . X ${rest(9)}`, CLICKS), loud: 0.32, pan: 0.3 },
           ],
           close: [
             ...works(bays, 1, CLOSE),
@@ -152,7 +167,7 @@ export const theme: Theme = {
       },
     },
     eldritch: {
-      how: 'A pump house, starting up, one part at a time. There’s a drip as well. He hasn’t found the drip.',
+      how: 'A pump house, with every pump going. There’s a drip as well. He hasn’t found the drip.',
       band: () => {
         const by = -4;
         const bays: Bay[] = [
@@ -162,28 +177,28 @@ export const theme: Theme = {
           { by: 'clarinet', up: by, loud: 0.62, pan: 0.15 },
           { by: 'xylo', up: by, loud: 0.62, pan: 0.6 },
         ];
-        const tapped = `x x x x x . X ${rest(9)}`;
-        const steady = again('X . . x X . x . |', 8).replace(/ \|$/, '');
+        const frame = 'X . . x X . x .';
         return {
-          step: 0.194,
+          step: 0.186,
           bar: 8,
           beat: 2,
           open: [
-            ...works(bays, 1, OPEN),
-            { by: 'rim', line: `X ${rest(7)} | X ${rest(7)} | X ${rest(7)} | ${tapped}`, loud: 0.3, pan: 0.3 },
-            { by: 'drip', line: `. . . . . x ${rest(14)}`, loud: 0.5, pan: -0.6 },
+            ...works(bays, 0.92, OPEN),
+            { by: 'horn', line: shift(TUNE, by), loud: 1, pan: -0.05 },
+            { by: 'frame', line: frame, loud: 0.55 },
+            { by: 'drip', line: `. . . . . x ${rest(10)}`, loud: 0.5, pan: -0.6 },
           ],
           body: [
             ...works(bays, 0.85, BODY),
-            { by: 'rim', line: `${clicks(ORDER, 'X')} | ${tapped} | ${rest(64)} | ${tapped} | ${clicks(REBUILD, 'X')} | ${rest(64)} | ${tapped}`, loud: 0.27, pan: 0.3 },
-            { by: 'horn', line: shift(`${rest(64)} | F#4*6 A4*2 | A4*8 | B4*6 A4*2 | F#4*8 | G4*6 F#4*2 | D4*8 | E4*6 F#4*2 | E4*8 | ${rest(64)} | G4*6 B4*2 | B4*8 | D5*6 B4*2 | G4*8 | F#4*6 G4*2 | A4*8 | C#4*6 E4*2 | A4*8 | ${rest(16)}`, by), loud: 0.7, pan: -0.05 },
-            { by: 'frame', line: `${rest(64)} | ${steady} | ${rest(64)} | ${steady} | ${rest(16)}`, loud: 0.4 },
+            { by: 'horn', line: shift(SINGS, by), loud: 0.82, pan: -0.05 },
+            { by: 'frame', line: keeps(frame), loud: 0.44 },
+            { by: 'rim', line: keeps(rest(8), `x x x x x . X ${rest(9)}`, CLICKS), loud: 0.29, pan: 0.3 },
             // It isn't on any of the beats. It never will be.
-            { by: 'drip', line: `. . . . . x ${rest(11)}`, loud: 0.42, pan: -0.6 },
+            { by: 'drip', line: `. . . . . x ${rest(22)}`, loud: 0.42, pan: -0.6 },
           ],
           close: [
             ...works(bays, 1, CLOSE),
-            { by: 'rim', line: `${rest(16)} | ${tapped}`, loud: 0.3, pan: 0.3 },
+            { by: 'rim', line: `${rest(16)} | x x x x x . X ${rest(9)}`, loud: 0.3, pan: 0.3 },
             { by: 'drip', line: `${rest(29)} x . .`, loud: 0.7, pan: -0.6 },
           ],
         };

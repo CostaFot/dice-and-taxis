@@ -32,3 +32,31 @@ export const REFRESHED = [
   'Refreshed. We asked them to look keen.',
   'Refreshed. This is everyone.',
 ] as const;
+
+/* What the day's got in it, on the home screen. */
+
+/** The first thing anybody ever reads here, so it has to get them into a taxi. */
+export const FIRST_DAY = 'You’ve got 5 appointments today, no car and not much time. Get a taxi.';
+
+/** One for each day after that, in this order and then round again. They start out dry and lose their nerve. Every one of them says how many appointments there are. */
+export const EVERY_DAY = [
+  '5 appointments today. You did this to yourself.',
+  'You booked 5 things again. Maybe learn to say no?',
+  'Five places to be. One day to get there.',
+  'There’s a whole week to choose from, and you put all 5 appointments on today.',
+  'Only 5 things to do before the day is over. No pressure.',
+  'You can rest tomorrow. Today you’ve got 5 appointments.',
+  'Another day, 5 appointments to get to, and you’re sitting here reading this sentence.',
+  'A sensible person books one appointment a day. You booked 5.',
+  'You’ve got 5 appointments today, and you aren’t late for any of them yet. Enjoy it while it lasts.',
+  'You’ve prepared for none of today’s 5 appointments. Turning up on time would be a start.',
+  'We counted today’s appointments again, in case there were only 4. There are 5.',
+  '5 appointments today, and the first one’s soon. Oh no. It’s really soon.',
+  '5 appointments and only one of you. Get a taxi. Any taxi.',
+] as const;
+
+/** What comes after “2 down, 3 to go.”, going by how many are down. Nobody hears it once they've missed one. */
+export const GOING_WELL = ['', 'Don’t get comfortable.', 'Good luck.', 'Don’t tell anybody it’s going well.', 'We didn’t think we’d get to say that.'] as const;
+
+/** After the last one, for somebody who left before they'd seen the end. */
+export const DAY_DONE = 'Come and see how you did.';
