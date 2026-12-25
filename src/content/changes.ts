@@ -23,13 +23,27 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.34.0',
+    version: '0.35.0',
     date: '2026-12-25',
     changes: [
       { says: 'Every four days, a taxi company makes you its favourite. Its drivers do twice as much for you for the next four.', ticket: 'COS-570', issue: 3 },
       { says: 'It’s the company that likes you most. If it’s a tie, you choose.', ticket: 'COS-570', issue: 3 },
       { says: 'On the third day something big is on, and it’s on the way to your first appointment. “Which city?” says what it is.', ticket: 'COS-570', issue: 3 },
       { says: 'The home screen shows which of the four days it is, above the companies. Only days you play count.', ticket: 'COS-570', issue: 3 },
+    ],
+  },
+  {
+    version: '0.34.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Disaster, Rough, Fine and Brilliant have a colour each. It’s the same one on the dice, in “What happened” and on the cards.', ticket: 'COS-649', issue: 46 },
+      { says: '“What happened” is a list now: how it went, what it was, and what it cost you. You were there for the rest.', ticket: 'COS-649', issue: 46 },
+      { says: 'The 8 on the dice track is under its line, and it’s an “8+”. From there on, it’s gone well.', ticket: 'COS-647', issue: 44 },
+      { says: 'If something costs money and you haven’t got any, we’ve stopped sending you a receipt for ƒ0.', ticket: 'COS-647', issue: 44 },
+      { says: 'The cards about gauges have a line for each thing: where it is, what it does, and what moves it.', ticket: 'COS-648', issue: 45 },
+      { says: 'Fast drivers say how fast. “A seventh faster” is “Drives 15% faster”.', ticket: 'COS-648', issue: 45 },
+      { says: 'A stopwatch with a red line through it means that the clock’s stopped. It’s always in the same corner.', ticket: 'COS-648', issue: 45 },
+      { says: 'Seven badges have shorter names, so that they fit when the weather’s got something to add.', ticket: 'COS-649' },
     ],
   },
   {

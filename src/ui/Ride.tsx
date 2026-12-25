@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { isDark } from '../art/Dice.tsx';
-import { Icon } from '../art/icons.tsx';
+import { Icon, StoppedClock } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
@@ -83,7 +83,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
         {ride.asking ? (
           <>
             <p className="which-way">
-              <strong>{POWERS[d.id]?.asks?.question}</strong> {POWERS[d.id]?.asks?.small}
+              <StoppedClock size={19} /> <strong>{POWERS[d.id]?.asks?.question}</strong> {POWERS[d.id]?.asks?.small}
             </p>
             <div className="choices">
               <MoveChoices run={run} ride={ride} />

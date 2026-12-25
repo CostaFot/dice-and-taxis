@@ -4,7 +4,7 @@ import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { DRIVERS, driver } from '../src/content/drivers.ts';
 import { FORMS, MOVES, OWING, POWERS } from '../src/content/powers.ts';
 import { TRAITS } from '../src/content/traits.ts';
-import type { Driver, DriverId, Effects, TraitId } from '../src/game/types.ts';
+import type { Driver, DriverId, Effects, Trait, TraitId } from '../src/game/types.ts';
 
 /**
  * The three things each of the newer drivers is known for saying, word for word as Costa wrote them. The first
@@ -299,6 +299,9 @@ const numbersIn = ({ mods, when, places, laterRolls, optionMods, whim, tips, sto
     minutes?.good,
   ].flatMap((amount) => (amount ? [Math.abs(amount)] : []));
 
+/** How much faster or slower it makes them, the way a card says it. */
+const speedsIn = ({ drive, pace, wander }: Effects & Partial<Pick<Trait, 'wander'>>): number[] => [drive ?? 1, ...Object.values({ ...pace }), ...(wander ?? [])].map((by) => Math.round(Math.abs(1 - by) * 100));
+
 const WORDS = ['no', 'a', 'two', 'three', 'four', 'five'];
 const tells = (text: string, amount: number): boolean =>
   new RegExp(`(?<!\\d)${amount}(?!\\d)${WORDS[amount] ? `|\\b${WORDS[amount]}\\b` : ''}`, 'i').test(text);
@@ -314,10 +317,10 @@ function numbersOf({ id }: Driver): number[] {
   const { meter, moves = [] } = POWERS[id] ?? {};
   const owing = OWING[id];
   return [
-    ...(meter ? [meter.most, meter.start, ...meter.forms.flatMap(({ from, form }) => [from, ...numbersIn(FORMS[form]), FORMS[form].meter ?? 0])] : []),
+    ...(meter ? [meter.most, meter.start, ...meter.forms.flatMap(({ from, form }) => [from, ...numbersIn(FORMS[form]), ...speedsIn(FORMS[form]), FORMS[form].meter ?? 0])] : []),
     ...moves.flatMap((move) => {
       const { price = 0, bill, minutes = 0, from = 0, limit = 0, meter: moved = 0, late, boost, form } = MOVES[move];
-      return [price, bill?.money ?? 0, minutes, from, limit, moved, late?.meter ?? 0, late?.from ?? 0, ...(boost ? numbersIn(boost.effects) : []), ...(form ? numbersIn(FORMS[form]) : [])];
+      return [price, bill?.money ?? 0, minutes, from, limit, moved, late?.meter ?? 0, late?.from ?? 0, ...(boost ? numbersIn(boost.effects) : []), ...(form ? [...numbersIn(FORMS[form]), ...speedsIn(FORMS[form])] : [])];
     }),
     ...(owing ? [...Array.from({ length: owing.most }, (_, i) => owing.first + owing.more * i), owing.more, owing.most, ...numbersIn(owing)] : []),
   ].map(Math.abs);
@@ -373,8 +376,8 @@ describe('what they do', () => {
       const { meter, moves = [] } = POWERS[d.id] ?? {};
       const mine = has(d).filter((id) => CAST_TRAITS.some((trait) => trait.id === id));
       const texts = [
-        ...mine.map((id) => ({ text: `${TRAITS[id].blurb} ${TRAITS[id].rules ?? ''}`, real: [...numbersIn(TRAITS[id]), TRAITS[id].bonus?.money ?? 0, ...inTheCity(id)] })),
-        ...(meter?.forms ?? []).map(({ form }) => ({ text: FORMS[form].does, real: numbersIn(FORMS[form]) })),
+        ...mine.map((id) => ({ text: `${TRAITS[id].blurb} ${TRAITS[id].rules ?? ''}`, real: [...numbersIn(TRAITS[id]), ...speedsIn(TRAITS[id]), TRAITS[id].bonus?.money ?? 0, ...inTheCity(id)] })),
+        ...(meter?.forms ?? []).map(({ form }) => ({ text: FORMS[form].does, real: [...numbersIn(FORMS[form]), ...speedsIn(FORMS[form])] })),
         ...moves.map((move) => ({ text: MOVES[move].does, real: [] as number[] })),
       ];
       for (const { text, real } of texts) for (const amount of toldIn(text)) expect([...real, ...power], `${d.name}: “${text}”`).toContain(amount);

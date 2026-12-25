@@ -1,9 +1,15 @@
 import type { Likely } from '../game/likely.ts';
+import type { Band } from '../game/types.ts';
 
 /** The app's own voice: polite, corporate, and no help at all. */
 
 /** The only words for a chance. */
 export const CHANCES: Record<Likely, string> = { high: 'High chance', even: 'Even chance', low: 'Low chance' };
+
+/** The only words for how a roll went. What they look like is a `Result`, in parts.tsx. */
+export const RESULTS: Record<Band, string> = { disaster: 'Disaster', rough: 'Rough', fine: 'Fine', brilliant: 'Brilliant' };
+/** And for when there wasn't one: something certain, or somebody cancelling. */
+export const NO_ROLL = 'No roll';
 
 export const SURGE_REASONS = [
   'because of light drizzle in another city',
