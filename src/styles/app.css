@@ -1124,24 +1124,10 @@ q > .mention:first-child {
   font-size: 18px;
 }
 
-/* Somebody who only works in this one. */
-.row-only {
-  margin-left: 5px;
-  color: var(--ink-2);
-}
-
-.row-only svg {
-  vertical-align: -1px;
-}
-
 /* Hester Bramblewick and Commander Flockhart, on the narrowest phone, when they'd be ten minutes early. */
 @media (max-width: 374px) {
   .row-name-long {
     font-size: 17px;
-  }
-
-  .row-name-long .row-only {
-    margin-left: 4px;
   }
 }
 
@@ -2737,13 +2723,6 @@ q > .mention:first-child {
   margin-bottom: 3px;
   min-height: 46px;
   font-size: 21px;
-}
-
-/* Which city, for the ones who only work in one. */
-.stranger svg {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
 }
 
 .owned {

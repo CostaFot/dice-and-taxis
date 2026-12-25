@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
-import { CityMark, Icon, Picture, Star } from '../art/icons.tsx';
+import { Icon, Picture, Star } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
@@ -12,6 +12,7 @@ import { formsAtFirst, leftAs } from '../game/powers.ts';
 import { cityFor } from '../game/run.ts';
 import { hurryFor } from '../game/time.ts';
 import type { Offer, Run } from '../game/types.ts';
+import { CityEmblem } from './CityEmblem.tsx';
 import { Countdown } from './Countdown.tsx';
 import { Opens } from './Dossier.tsx';
 import { arriving, margin, mins, money, time } from './format.ts';
@@ -23,7 +24,7 @@ import { DebtBadges } from './Power.tsx';
 import { game } from './store.ts';
 import { Traits } from './Traits.tsx';
 
-/** How many letters a city's mark takes up, next to a name. */
+/** How many letters a city's emblem takes up, next to a name. */
 const MARK = 3;
 
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
@@ -53,11 +54,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
       <span className="row-who">
         <span className={d.name.length + (d.city ? MARK : 0) > 18 ? 'row-name row-name-long' : 'row-name'}>
           {d.name}
-          {d.city && (
-            <span className="row-only" role="img" aria-label={`Only in ${CITIES[d.city].name}`}>
-              <CityMark id={d.city} />
-            </span>
-          )}
+          {d.city && <CityEmblem id={d.city} says={`Only in ${CITIES[d.city].name}`} />}
           <span className="row-stars" role="img" aria-label={`${d.stars} ${d.stars === 1 ? 'star' : 'stars'}`}>
             {Array.from({ length: d.stars }, (_, i) => (
               <Star key={i} size={13} />
