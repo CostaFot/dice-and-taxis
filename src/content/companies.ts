@@ -25,7 +25,7 @@ export const COMPANIES: Record<CompanyId, Company> = {
   },
   guild: {
     id: 'guild',
-    // This name and Brisk's are Claude's until MikeFot says otherwise (issue 3).
+    // This one and Brisk aren't what MikeFot called them first. Those names were taken, and he said yes to these (issue 3).
     name: 'The Dragonback Guild',
     short: 'The Guild',
     mascot: 'Brindle the Pack Dragon',
