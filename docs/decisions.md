@@ -1036,8 +1036,8 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
   so it's on all fours, with a saddle and a checked blanket.
 - **Their emblems are three different shapes,** a plaque, a slant and a wheel, because on the booking screen there's only
   room for a small one.
-- **The Guild's name and Brisk's are Claude's for now.** Costa's brother has been asked, and he hasn't answered yet.
-  They're only written down in `companies.ts`.
+- **The Guild's name and Brisk's are Claude's,** because the ones in the brief belong to other games. Costa's brother
+  said yes to both. They're only written down in `companies.ts`.
 
 How it came out, from simulated players over 40 days each. They get days finished out of a hundred:
 
