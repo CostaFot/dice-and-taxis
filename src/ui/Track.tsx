@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react';
-import { MascotOf } from '../art/companies.tsx';
+import { CompanyMark, MascotOf } from '../art/companies.tsx';
 import { Icon, Picture } from '../art/icons.tsx';
-import { COMPANIES } from '../content/companies.ts';
+import { COMPANIES, COMPANY_IDS } from '../content/companies.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import type { Save } from '../game/progress.ts';
-import { promisedIn, trackDay } from '../game/track.ts';
-import { TRACK } from '../game/tuning.ts';
+import { promisedIn, trackDay, wonAfter } from '../game/track.ts';
+import { LOYALTY, TRACK } from '../game/tuning.ts';
 import type { CompanyId, Run } from '../game/types.ts';
 import { unlockCues } from '../sound/cues.ts';
 import { play } from '../sound/desk.ts';
+import { signed } from './format.ts';
 import { Sheet } from './parts.tsx';
 import { game, open } from './store.ts';
 
@@ -51,6 +52,7 @@ export function Track({ save, run }: { save: Save; run: Run | null }) {
   const day = trackDay(save);
   if (day === null) return null;
   const [what, more] = sayDay(day, save, run);
+  const won = wonAfter(save.won, run?.results ?? []);
   return (
     <>
       <button type="button" className="four-days" popoverTarget={TRACK_CARD}>
@@ -75,9 +77,23 @@ export function Track({ save, run }: { save: Save; run: Run | null }) {
               The fourth day
             </dt>
             <dd>
-              The company that likes you most makes you its favourite. Its drivers do twice as much for you until the next time. If it’s a tie, you choose.
+              The company that gives you the most points in these four days makes you its favourite. Its drivers do twice as much for you until the next time. If
+              it’s a tie, you choose.
             </dd>
           </dl>
+          <h4>
+            These four days so far <small>points past {LOYALTY.most} count too</small>
+          </h4>
+          <ul className="four-won">
+            {COMPANY_IDS.map((id) => (
+              <li key={id}>
+                <CompanyMark id={id} size={32} />
+                <span>
+                  <b>{won[id] === 0 ? 0 : signed(won[id])}</b> {COMPANIES[id].short}
+                </span>
+              </li>
+            ))}
+          </ul>
           <footer>
             <small>Only days you play count.</small>
             <button type="button" className="button button-quiet" popoverTarget={TRACK_CARD} popoverTargetAction="hide">
@@ -146,7 +162,7 @@ export const Welcome = ({ amount }: { amount: number }) => (
     <Picture name="coin" size={54} />
     <span>
       <strong>No favourites this time</strong>
-      The taxi companies don’t know you yet. Here’s ƒ{amount} to start the next day with.
+      No company gave you any points in these four days. Here’s ƒ{amount} to start the next day with.
     </span>
   </>
 );

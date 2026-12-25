@@ -1,15 +1,15 @@
 import { CONDITION_LIST } from '../content/conditions.ts';
-import { COMPANY_IDS } from '../content/companies.ts';
+import { COMPANIES, COMPANY_IDS, WORKS_FOR } from '../content/companies.ts';
 import { ENCOUNTERS } from '../content/encounters.ts';
-import { introduced, standingAt } from './companies.ts';
+import { introduced, NOBODY } from './companies.ts';
 import type { Save } from './progress.ts';
 import { pickWeighted } from './rng.ts';
-import { CONDITION_ODDS, TRACK } from './tuning.ts';
-import type { CityId, CompanyId, Condition, ConditionId, Loyalty, Run } from './types.ts';
+import { CONDITION_ODDS, LOYALTY, TRACK } from './tuning.ts';
+import type { CityId, CompanyId, Condition, ConditionId, DriverId, JourneyResult, Loyalty, Run } from './types.ts';
 
 /**
  * Four days that go round and round, from when the taxi companies introduce themselves. The third has something big going
- * on, and at the end of the fourth a company picks its favourite. Only days they've played count, however far apart, and a
+ * on, and at the end of the fourth whichever company gave them the most points picks its favourite. Only days they've played count, however far apart, and a
  * bad one counts as much as a good one.
  */
 
@@ -41,17 +41,43 @@ export function promisedIn(save: Save, city: CityId): ConditionId | null {
   return pickWeighted({ rng: 7919 * (save.days + 1) }, news.length > 0 ? news : due, ({ rarity }) => CONDITION_ODDS[rarity])?.id ?? null;
 }
 
-/** What the end of a day leaves behind. Most of them leave it the way it was. */
-export function trackAfter(save: Save, run: Run, loyalty: Loyalty): Pick<Save, 'favourite' | 'wanted' | 'welcome' | 'promised'> {
-  const { favourite, wanted } = save;
-  const promised = run.promised ? [...save.promised.filter((id) => id !== run.promised), run.promised] : save.promised;
-  if (trackDay(save) !== TRACK.days) return { favourite, wanted, welcome: false, promised };
-  const most = Math.max(...COMPANY_IDS.map((id) => loyalty[id]));
-  // Nobody's got a favourite who's a stranger to all of them.
-  if (standingAt(most) === 0) return { favourite: null, wanted: [], welcome: true, promised };
-  const [first, ...others] = COMPANY_IDS.filter((id) => loyalty[id] === most) as [CompanyId, ...CompanyId[]];
-  return others.length > 0 ? { favourite: null, wanted: [first, ...others], welcome: false, promised } : { favourite: first, wanted: [], welcome: false, promised };
+/**
+ * What each company's given them in these four days, less what its rival cost them. `loyaltyAfter` stops at a hundred and
+ * at nothing, and this doesn't. Everybody gets to a hundred in the end, and then it'd be a tie every time.
+ */
+export const wonAfter = (before: Loyalty, results: readonly Pick<JourneyResult, 'review'>[]): Loyalty =>
+  results.reduce((won, { review }) => {
+    if (!review) return won;
+    const company = WORKS_FOR[review.driver];
+    const { rival } = COMPANIES[company];
+    const gives = LOYALTY.gives[review.stars] ?? 0;
+    return { ...won, [company]: won[company] + gives, [rival]: won[rival] - Math.floor(gives * LOYALTY.rival) };
+  }, before);
+
+/**
+ * The same for a save from before anybody was counting, which can be in the middle of the four days. Every driver's last
+ * ride is written down, with the day and the stars, so it only misses somebody they rode with twice.
+ */
+export function wonSoFar(save: Save): Loyalty {
+  const first = save.days + 2 - (trackDay(save) ?? 1);
+  const rides = Object.entries(save.history).flatMap(([id, { last, review }]) => (last && review && last.day >= first ? [{ review: { ...review, driver: id as DriverId } }] : []));
+  return wonAfter(NOBODY, rides);
 }
 
-/** Two or three of them like the player just as much, and this is the one that gets to. */
+/** What the end of a day leaves behind. The fourth one settles it, and the counting starts again. */
+export function trackAfter(save: Save, run: Run): Pick<Save, 'favourite' | 'wanted' | 'welcome' | 'promised' | 'won'> {
+  const { favourite, wanted } = save;
+  const day = trackDay(save);
+  const won = day === null ? NOBODY : wonAfter(save.won, run.results);
+  const promised = run.promised ? [...save.promised.filter((id) => id !== run.promised), run.promised] : save.promised;
+  if (day !== TRACK.days) return { favourite, wanted, welcome: false, promised, won };
+  const settled = { favourite: null, wanted: [], welcome: false, promised, won: NOBODY };
+  const most = Math.max(...COMPANY_IDS.map((id) => won[id]));
+  // Four days without one good rating, so nobody's got a reason to pick them.
+  if (most <= 0) return { ...settled, welcome: true };
+  const [first, ...others] = COMPANY_IDS.filter((id) => won[id] === most) as [CompanyId, ...CompanyId[]];
+  return others.length > 0 ? { ...settled, wanted: [first, ...others] } : { ...settled, favourite: first };
+}
+
+/** Two or three of them gave the player just as much, and this is the one that gets to. */
 export const chooseCompany = (save: Save, id: CompanyId): Save => (save.wanted.includes(id) ? { ...save, favourite: id, wanted: [] } : save);

@@ -235,11 +235,11 @@ export const LOYALTY = {
 
 /** The four days that go round and round. */
 export const TRACK = {
-  /** How many there are. A company picks its favourite at the end of the last one. */
+  /** How many there are. Whichever company gave them the most points picks its favourite at the end of the last one. */
   days: 4,
   /** Which of them has something big going on. */
   event: 3,
-  /** What they get to start the next day with if no company knows them yet. */
+  /** What they get to start the next day with if no company gave them anything. */
   welcome: 20,
 } as const;
 

@@ -79,9 +79,11 @@ export interface Save {
   companiesAfter: number;
   /** Whose favourite they are, since the last fourth day. See `track.ts`. */
   favourite: CompanyId | null;
-  /** The companies that like them best, when it's a tie and they haven't chosen yet. */
+  /** What each company's given them in the four days they're in, and it can be less than nothing. Saves from before it was counted get it from `wonSoFar`. */
+  won: Loyalty;
+  /** The companies that gave them the most, when it's a tie and they haven't chosen yet. */
   wanted: CompanyId[];
-  /** Their next day starts with a bit more, because no company knows them yet. */
+  /** Their next day starts with a bit more, because no company's given them anything in four days. */
   welcome: boolean;
   /** The big events they've been promised and had, latest last. */
   promised: ConditionId[];
@@ -112,6 +114,7 @@ export const newSave = (): Save => ({
   loyalty: NOBODY,
   companiesAfter: LOYALTY.quiet,
   favourite: null,
+  won: NOBODY,
   wanted: [],
   welcome: false,
   promised: [],
@@ -344,7 +347,6 @@ export function bank(save: Save, run: Run): Save {
   const had = [...(run.overheard ?? []), ...run.seen];
   const city = cityOf(run);
   const day = save.days + 1;
-  const loyalty = loyaltyAfter(save.loyalty, run.results);
   return {
     ...save,
     ...inspectorAfter(save, run),
@@ -357,7 +359,7 @@ export function bank(save: Save, run: Run): Save {
     best: Math.max(save.best, total),
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
     shown: run.market.recent,
-    loyalty,
-    ...trackAfter(save, run, loyalty),
+    loyalty: loyaltyAfter(save.loyalty, run.results),
+    ...trackAfter(save, run),
   };
 }

@@ -7,8 +7,8 @@ import { NOBODY, standingAt } from '../src/game/companies.ts';
 import { bank, chaseFor, levelFor, loadoutFor, markedIn, newSave, onBasics, OPENINGS, perkChoices, perksOwed, type Save, scoreRun, takePerk, tripsIn } from '../src/game/progress.ts';
 import { pick } from '../src/game/rng.ts';
 import { startRun } from '../src/game/run.ts';
-import { chooseCompany, promisedIn } from '../src/game/track.ts';
-import { CHASE, JOURNEYS, LOYALTY } from '../src/game/tuning.ts';
+import { chooseCompany, promisedIn, trackDay } from '../src/game/track.ts';
+import { CHASE, JOURNEYS, LOYALTY, TRACK } from '../src/game/tuning.ts';
 import type { CompanyId, Run } from '../src/game/types.ts';
 import { play, STYLES, type Style, type Trace } from './bot.ts';
 
@@ -105,6 +105,7 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
   const finished: number[] = [];
   const loyalty: number[][] = [];
   let slips = 0;
+  const ties: number[] = [];
   for (let day = 1; day <= 20; day++) {
     const { known, met, heard } = save;
     // They only ever go to the one city, so he always comes to that.
@@ -112,7 +113,9 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
     play(run, human);
     repeats.push(run.seen.filter((id) => heard.includes(id)).length / Math.max(1, run.seen.length));
     const before = save.loyalty;
+    const settles = trackDay(save) === TRACK.days;
     save = bank(save, run);
+    if (settles) ties.push(save.wanted.length > 0 ? 1 : 0);
     // They don't mind which.
     if (save.wanted[0]) save = chooseCompany(save, pick({ rng: career * 1000 + day }, save.wanted));
     finished.push(run.ending === 'complete' ? 1 : 0);
@@ -122,7 +125,7 @@ const careers = Array.from({ length: Math.min(150, DAYS) }, (_, career) => {
     levels.push(levelFor(save.points).number);
     if (!firstWin && run.ending === 'complete') firstWin = day;
   }
-  return { firstWin, levels, repeats, finished, loyalty, slips };
+  return { firstWin, levels, repeats, finished, loyalty, slips, ties };
 });
 const wins = careers.map((career) => career.firstWin).filter((day) => day > 0).sort((a, b) => a - b);
 console.log(`\ncareers: first finished day is day ${wins[Math.floor(wins.length / 2)]} (median), ${percent(wins.length / careers.length)} manage it within 20`);
@@ -134,4 +137,5 @@ console.log('open after this many days, for half of them and for nine in ten:', 
 console.log('encounters they’ve had before, on day 2, 3, 4, 5, 10:', [1, 2, 3, 4, 9].map((i) => percent(mean(careers.map((c) => c.repeats[i] ?? 0))).trim()).join(', '));
 console.log('finished on days 1–4, 5–12, 13–20:', [[0, 4], [4, 12], [12, 20]].map(([from, to]) => percent(mean(careers.flatMap((c) => c.finished.slice(from, to)))).trim()).join(', '));
 console.log(`points with ${COMPANY_IDS.map((id) => COMPANIES[id].short).join(', ')} after day 4, 8, 12, 20:`, [3, 7, 11, 19].map((i) => COMPANY_IDS.map((_, which) => mean(careers.map((c) => c.loyalty[i]?.[which] ?? 0)).toFixed(0)).join('/')).join(', '));
+console.log(`the fourth day ends in a tie ${percent(mean(careers.flatMap((c) => c.ties))).trim()} of the time`);
 console.log(`a company thinks less of them ${mean(careers.map((c) => c.slips)).toFixed(1)} times in 20 days`);

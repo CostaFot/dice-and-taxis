@@ -3,12 +3,12 @@ import { OPEN } from '../src/content/cities.ts';
 import { COMPANIES, COMPANY_IDS } from '../src/content/companies.ts';
 import { CONDITIONS } from '../src/content/conditions.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
-import { benefitsFrom } from '../src/game/companies.ts';
+import { benefitsFrom, NOBODY } from '../src/game/companies.ts';
 import { bank, loadoutFor, newSave, type Save } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
-import { bigIn, chooseCompany, promisedIn, trackDay } from '../src/game/track.ts';
+import { bigIn, chooseCompany, promisedIn, trackDay, wonSoFar } from '../src/game/track.ts';
 import { LOYALTY, START_MONEY, TRACK } from '../src/game/tuning.ts';
-import type { CompanyId, ConditionId, Loyalty, Run } from '../src/game/types.ts';
+import type { CompanyId, ConditionId, DriverId, Loyalty, Run } from '../src/game/types.ts';
 import { newRun } from './helpers.ts';
 
 const points = (crown: number, velocity: number, guild: number): Loyalty => ({ crown, velocity, guild });
@@ -16,6 +16,11 @@ const points = (crown: number, velocity: number, guild: number): Loyalty => ({ c
 const on = (day: number, more: Partial<Save> = {}): Save => ({ ...newSave(), days: LOYALTY.quiet + day - 1, ...more });
 /** A day that didn't go anywhere, so nobody rated anybody. */
 const over = (run: Partial<Run> = {}): Run => ({ ...newRun(), phase: 'over', ending: 'late', ...run });
+/** A day with these ratings in it, and nothing else. */
+const rated = (...ratings: [DriverId, number][]): Run =>
+  over({
+    results: ratings.map(([driver, stars]) => ({ appointment: newRun().journey.appointment, review: { driver, stars, text: '' }, highlights: [], drivers: [driver], stars, onTime: true, arrivedAt: 10, deadline: 20 }) as unknown as Run['results'][number]),
+  });
 
 describe('the four days', () => {
   it('start once the companies have said hello, and go round', () => {
@@ -94,23 +99,47 @@ describe('something big', () => {
 });
 
 describe('the favourite', () => {
-  it('gets picked at the end of the fourth day, by whoever likes them most', () => {
-    for (const [loyalty, id] of [[points(40, 20, 0), 'crown'], [points(0, 24, 20), 'velocity'], [points(60, 60, 61), 'guild']] as const) {
-      for (const day of [1, 2, 3]) expect(bank(on(day, { loyalty }), over()).favourite, `day ${day}`).toBeNull();
-      expect(bank(on(4, { loyalty }), over())).toMatchObject({ favourite: id, wanted: [], welcome: false });
+  it('gets picked at the end of the fourth day, by whoever gave them the most in those four', () => {
+    // However much any of them liked them before that.
+    const loyalty = points(50, 50, 50);
+    for (const [won, id] of [[points(40, 20, 0), 'crown'], [points(-6, 24, 20), 'velocity'], [points(60, 60, 61), 'guild']] as const) {
+      for (const day of [1, 2, 3]) expect(bank(on(day, { loyalty, won }), over())).toMatchObject({ favourite: null, won });
+      expect(bank(on(4, { loyalty, won }), over())).toMatchObject({ favourite: id, wanted: [], welcome: false, won: NOBODY, loyalty });
     }
   });
 
   it('counts what the last day did', () => {
-    const result = { review: { driver: 'teddy', stars: 5, text: '' } } as Run['results'][number];
-    const run = over();
-    run.results = [{ ...run.results[0], ...result, highlights: [], drivers: ['teddy'], stars: 0, onTime: false, arrivedAt: null } as unknown as Run['results'][number]];
-    expect(bank(on(4, { loyalty: points(26, 0, 24) }), run).favourite).toBe('guild');
+    expect(bank(on(4, { won: points(6, 0, 4) }), rated(['teddy', 5])).favourite).toBe('guild');
+  });
+
+  it('goes by all four days, and what a company’s rival took back', () => {
+    let save = on(1);
+    for (const run of [rated(['teddy', 5]), rated(['singh', 5], ['gloria', 4]), rated(['gloria', 5], ['teddy', 3])]) save = bank(save, run);
+    const lost = { crown: 0, velocity: 0, guild: 0 };
+    for (const [id, cost] of [['guild', 2], ['crown', 2], ['velocity', 1], ['velocity', 2]] as const) lost[COMPANIES[id].rival] += cost;
+    expect(save.won).toEqual(points(8 - lost.crown, 12 - lost.velocity, 8 - lost.guild));
+    expect(bank(save, over()).favourite).toBe('velocity');
+  });
+
+  it('still counts when none of them could like them any more', () => {
+    const loyalty = points(100, 100, 100);
+    let save = on(1, { loyalty });
+    for (const run of [rated(['teddy', 5]), rated(['teddy', 4]), rated(['singh', 5]), over()]) save = bank(save, run);
+    expect(save).toMatchObject({ favourite: 'guild', wanted: [] });
+  });
+
+  it('starts from nothing once they’ve been introduced, and again after every fourth day', () => {
+    const day = rated(['teddy', 5]);
+    let save = newSave();
+    for (let i = 0; i < LOYALTY.quiet; i++) save = bank(save, day);
+    expect(save.loyalty.guild).toBeGreaterThan(0);
+    expect(save.won).toEqual(NOBODY);
+    for (const guild of [8, 16, 24, 0, 8]) expect((save = bank(save, day)).won.guild).toBe(guild);
   });
 
   it('stays the favourite until the next fourth day, and then it’s settled again', () => {
-    let save = bank(on(4, { loyalty: points(40, 20, 0) }), over());
-    save = { ...save, loyalty: points(20, 40, 0) };
+    let save = bank(on(4, { won: points(40, 20, 0) }), over());
+    save = { ...save, won: points(20, 40, 0) };
     for (let day = 1; day <= 3; day++) {
       save = bank(save, over());
       expect(save.favourite).toBe('crown');
@@ -119,7 +148,7 @@ describe('the favourite', () => {
   });
 
   it('is up to them when it’s a tie, and only between the ones that tied', () => {
-    const save = bank(on(4, { loyalty: points(100, 40, 100), favourite: 'velocity' }), over());
+    const save = bank(on(4, { won: points(30, 14, 30), favourite: 'velocity' }), over());
     expect(save).toMatchObject({ favourite: null, wanted: ['crown', 'guild'] });
     expect(chooseCompany(save, 'velocity')).toEqual(save);
     const chosen = chooseCompany(save, 'guild');
@@ -129,13 +158,13 @@ describe('the favourite', () => {
   });
 
   it('can still be chosen a day later', () => {
-    const save = bank(bank(on(4, { loyalty: points(100, 100, 100) }), over()), over());
+    const save = bank(bank(on(4, { won: points(12, 12, 12) }), over()), over());
     expect(save.wanted).toEqual(COMPANY_IDS);
     expect(chooseCompany(save, 'crown').favourite).toBe('crown');
   });
 
-  it('is nobody when they’re a stranger to all three, and then they get something to start the next day with', () => {
-    const save = bank(on(4, { loyalty: points(19, 8, 0), favourite: 'crown' }), over());
+  it('is nobody if none of them gave anything in four days, and then they get something to start the next day with', () => {
+    const save = bank(on(4, { loyalty: points(80, 60, 100), favourite: 'crown' }), rated(['teddy', 3], ['singh', 1]));
     expect(save).toMatchObject({ favourite: null, wanted: [], welcome: true });
     expect(loadoutFor(save).money).toBe(START_MONEY + TRACK.welcome);
     // It's once, and not for all four days.
@@ -157,6 +186,22 @@ describe('the favourite', () => {
     expect(1 - (quicker.drive ?? 1)).toBeCloseTo(2 * (1 - (quick.drive ?? 1)));
     const [first, second] = COMPANIES.guild.does;
     expect(second.when?.first).toBe((first.when?.first ?? 0) * 2);
+  });
+
+  it('gets worked out for a save that was in the middle of the four days before anybody counted', () => {
+    const days = [rated(['teddy', 5], ['singh', 4]), rated(['gloria', 5]), rated(['kev', 4], ['doris', 2])];
+    let save = bank(on(1, { loyalty: points(20, 20, 20) }), over());
+    // Whatever happened in the four before those doesn't count.
+    save = { ...save, days: save.days - 2 };
+    save = bank(save, rated(['teddy', 5], ['singh', 5]));
+    expect(wonSoFar(save)).toEqual(NOBODY);
+    for (const day of days) {
+      save = bank(save, day);
+      expect(wonSoFar(save)).toEqual(save.won);
+    }
+    expect(Object.values(save.won).some((won) => won > 0)).toBe(true);
+    expect(wonSoFar(bank(save, over()))).toEqual(NOBODY);
+    expect(wonSoFar(newSave())).toEqual(NOBODY);
   });
 
   it('keeps that even if the company goes off them before the four days are over', () => {

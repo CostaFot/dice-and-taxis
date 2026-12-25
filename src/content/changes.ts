@@ -23,9 +23,17 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.43.1',
+    version: '0.44.1',
     date: '2026-12-25',
     changes: [{ says: 'When something happens on a ride, the driver’s face is next to what they say. It used to be a long white spike.', ticket: 'COS-667', issue: 52 }],
+  },
+  {
+    version: '0.44.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'A taxi company makes you its favourite if it gave you the most points in the last four days. It used to go by all your points.', ticket: 'COS-657', issue: 3 },
+      { says: 'Tap the four days on the home screen to see what each company’s given you so far.', ticket: 'COS-657', issue: 3 },
+    ],
   },
   {
     version: '0.43.0',

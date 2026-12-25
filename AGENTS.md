@@ -129,7 +129,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   - `companies.ts` is what the three taxi companies make of the player, and what their drivers do about it. That's in
     the list as well. The points are added up when the day's banked, from the stars on each result.
   - `track.ts` is the four days that go round: which one's next, the big event that's promised on the third and who
-    picks them as a favourite after the fourth.
+    picks them as a favourite after the fourth, which goes by what each company gave them in those four days (`won` on the save).
   - `time.ts` says how long you've got and how worried to be about it. Whatever reacts to the clock
     asks it.
   - `feeling.ts` reads a run and says how the player looks: `wear`, `sweat` and a `face`. Nothing in

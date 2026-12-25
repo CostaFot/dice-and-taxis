@@ -4,6 +4,7 @@ import { driver } from '../content/drivers.ts';
 import { encounter } from '../content/encounters.ts';
 import { drivable } from '../game/city.ts';
 import { newSave, type Save } from '../game/progress.ts';
+import { wonSoFar } from '../game/track.ts';
 import type { Run } from '../game/types.ts';
 import { recognise } from '../game/you.ts';
 
@@ -123,14 +124,14 @@ export const isGone = (slot: number): boolean => inside(slot)?.gone === true;
 /**
  * Who's in there, deleted or not. Anything added to a save since it was written starts out empty, and nothing that's
  * been closed to beginners since is closed to them. The taxi companies haven't met them, however long they've been
- * playing, so that's at the end of their next day.
+ * playing, so that's at the end of their next day. What those gave them in the last few days gets worked out.
  */
 export function passengerIn(slot: number): Passenger {
   const { save: old, run: day = null } = inside(slot) ?? {};
   const run = playable(day) ? mended(day) : null;
   const { companiesAfter } = newSave();
   const save: Save = old ? { ...newSave(), ...old, allOpen: old.allOpen ?? true, companiesAfter: old.companiesAfter ?? Math.max(companiesAfter, old.days + 1) } : newSave();
-  return { save: { ...save, you: recognise(save.you) }, run };
+  return { save: { ...save, you: recognise(save.you), won: old && !old.won ? wonSoFar(save) : save.won }, run };
 }
 
 /** Who they are when they sit down there. Somebody new, if whoever it was has been deleted. */

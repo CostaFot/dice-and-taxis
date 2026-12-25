@@ -1191,12 +1191,20 @@ The rules are `track.ts` and the numbers are `TRACK`.
   on the way to anything. The two things that hardly ever happen can't be promised, or they'd happen all the time.
 - **Each city has its own,** and “Which city?” says what it is where the line about the city usually goes. It goes
   through all of them before one comes back, and starts with any that have never happened to you.
-- **After the fourth day, the company that likes you most makes you its favourite,** and what its drivers do for you is
-  doubled: ƒ10 off, about two minutes, or 2 more on the first roll. It's for four days, whatever the points do in the
+- **After the fourth day, the company that gave you the most points in those four makes you its favourite,** and what its
+  drivers do for you is doubled: ƒ10 off, about two minutes, or 2 more on the first roll. It's for four days, whatever the points do in the
   meantime. The other two carry on as they were.
+- **It was the company that liked you most, until 25 December 2026.** All three get to a hundred by about day 20, and from
+  day 23 it was a tie every time. Costa's brother said yes to going by the four days. The total, the names and what they get
+  you are as they were.
+- **It counts what a rating would have given you,** less what the rival takes back, even if the company's already at a
+  hundred. If it only counted what the total moved by, it'd be nothing for all three in the end, and another tie. It can go
+  below nothing. It's `won` on a save, and the card about the four days shows it.
+- **Somebody who was in the middle of the four days** has it worked out from their history, which has the day and the stars
+  of the last ride with every driver. It only misses anybody they rode with twice.
 - **If it's a tie, you choose,** on “New today”. You can't start another day until you have, and if you leave, the home
-  screen asks again. Once all three are at a hundred it's a tie every time, so in the end it's always your choice.
-- **If you're a stranger to all of them, it's ƒ20** to start the next day with, once. The fourth day's never nothing. The
+  screen asks again.
+- **If none of them gave you anything, it's ƒ20** to start the next day with, once. The fourth day's never nothing. The
   card doesn't mention it, because hardly anybody will ever see it, and “New today” says what it's for when they do.
 - **It's one strip above the companies on the home screen:** four stops on a road, with what's coming up next to them. The
   day's own number and its five stamps are at the top, so the strip only says “Day 1 of 4” when nothing's going on.
@@ -1215,9 +1223,12 @@ How it came out, from 100 simulated players over 32 days each, on version 0.33.0
 - **It's worth 2 to 4 finished days in a hundred,** until about day 24. A couple of days either way don't mean anything
   with this many players.
 - **The day with the big event is no harder than the others.** They finish it as often, with about as much money.
-- **It's a tie about three times in five,** and nearly always between all three, because everybody likes you in the end.
-  So choosing is what usually happens, and not the exception.
-- **Nobody ever got the ƒ20.** By the seventh day somebody always knows you. It's there for a run of very bad days.
+- **It was a tie about three times in five** when it went by the total. Going by the four days it's about once in a hundred,
+  and they finish as many days: 49, 74, 86 and 93, from another 100 players on version 0.42.0. Before that it was 50, 74,
+  88 and 90, on 0.34.0.
+- **The Guild gets picked 43 times in a hundred, Velocity 37 and Crown & Co. 18.** That's about how often people ride with
+  each of them, and Crown & Co. had the fewest rides before there were any companies.
+- **Nobody ever got the ƒ20.** Somebody always gives you something in four days. It's there for a run of very bad days.
 
 ## The inspector
 
