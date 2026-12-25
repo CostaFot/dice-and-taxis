@@ -23,11 +23,24 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.24.1',
+    version: '0.25.1',
     date: '2026-12-25',
     changes: [
       { says: 'Una Ware has thought about it some more. Most of what she says is new, or has got a second half.', ticket: 'COS-629', issue: 34 },
       { says: 'Sergeant Mariner has shut his helmet. It’s got red eyes now, and he announces things through the pipes.', ticket: 'COS-633', issue: 34 },
+    ],
+  },
+  {
+    version: '0.25.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'Drivers introduce themselves one at a time. There was a lot of talking at that kerb.', ticket: 'COS-624', issue: 37 },
+      { says: 'New faces, Sob story and the others say what they do, in three words.', ticket: 'COS-624', issue: 37 },
+      { says: 'An empty place in the list says that somebody else is coming, and how long they’ll be.', ticket: 'COS-624', issue: 37 },
+      { says: 'What a driver says in an encounter comes out of the mirror, where they are.', ticket: 'COS-624', issue: 37 },
+      { says: 'It says “What do you do?” above the choices, next to a picture of who’s being asked. It’s you.', ticket: 'COS-624', issue: 37 },
+      { says: 'The dice track shows where the 8 is. An 8 or more goes well, and always has.', ticket: 'COS-624', issue: 37 },
+      { says: 'The dice on the mirror swing when you swipe them. This doesn’t affect anything.', ticket: 'COS-624', issue: 37 },
     ],
   },
   {

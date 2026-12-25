@@ -21,7 +21,7 @@ import { Opens } from './Dossier.tsx';
 import { lightFor, mins, money, signed } from './format.ts';
 import { MapStage } from './MapStage.tsx';
 import { Gauge, MoveChoices, Moves } from './Power.tsx';
-import { Chance, Change, Choice, SecretCard, Sheet, Speech, Tip, Toast, TopBar } from './parts.tsx';
+import { Chance, Change, Choice, SecretCard, Sheet, Speech, Toast, TopBar, YourPhoto } from './parts.tsx';
 import { game, useStore } from './store.ts';
 import { TurnName, useTurn } from './Turn.tsx';
 
@@ -45,9 +45,11 @@ interface TrackProps {
   extreme: boolean;
   /** It's happening now, and isn't something you've come back to. */
   live: boolean;
+  /** Nobody's told them yet what they want. */
+  first: boolean;
 }
 
-function Track({ roll, shown, extreme, live }: TrackProps) {
+function Track({ roll, shown, extreme, live, first }: TrackProps) {
   const dice = roll.kept.reduce((sum, i) => sum + (roll.dice[i] ?? 0), 0);
   const total = dice + roll.steps.slice(0, shown ?? 0).reduce((sum, step) => sum + step.value, 0);
   const done = shown !== null && shown >= roll.steps.length;
@@ -56,10 +58,12 @@ function Track({ roll, shown, extreme, live }: TrackProps) {
       <div className="track-zones" aria-hidden="true">
         {(extreme ? (['disaster', 'brilliant'] as const) : (['disaster', 'rough', 'fine', 'brilliant'] as const)).map((band) => (
           <span key={band} className={`zone zone-${band} ${done && roll.band === band ? 'zone-on' : ''}`}>
+            {band === (extreme ? 'brilliant' : 'fine') && <span className="track-goal">{DICE.fine}</span>}
             {BANDS[band]}
             {live && done && roll.band === band && <Burst of={band} />}
           </span>
         ))}
+        {shown === null && first && <span className="track-hint">{DICE.fine} or more goes well</span>}
         {shown !== null && (
           <span className="marker" style={{ left: place(total) } as CSSProperties}>
             {total}
@@ -242,7 +246,6 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   // Coming back to a result shouldn't set it off all over again.
   const live = useRef(active.stage !== 'result');
   const cause = active.because ? TRAITS[active.because] : null;
-  const busy = item.choices?.some((option) => option.certain) === false;
   // Somebody who can put it right has more to say when it's gone wrong, and nothing may jump when it does.
   const more = useRef(pleads(run, ride)).current;
   const wordy = useRef(active.says.length > 62).current;
@@ -253,9 +256,9 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
   return (
     <>
       <MapStage run={run}>
-        <TopBar run={run} onHome={game.home} />
+        <TopBar run={run} note={first && active.stage === 'setup' ? 'The clock’s stopped' : undefined} onHome={game.home} />
       </MapStage>
-      <div className={`view ${busy ? 'view-busy' : ''} ${first ? 'view-first' : ''} ${more ? 'view-more' : ''} ${wordy ? 'view-wordy' : ''} ${bursting ? 'view-bursting' : ''}`}>
+      <div className={`view ${more ? 'view-more' : ''} ${wordy ? 'view-wordy' : ''} ${bursting ? 'view-bursting' : ''}`}>
         <Windscreen
           scene={item.scene}
           city={cityFor(run).id}
@@ -280,16 +283,15 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
         <Toast notice={run.notice} />
       </div>
       <Sheet name={`encounter-${active.stage}`} className="sheet-encounter">
+        {active.stage === 'setup' && <Speech by={d.id} says={active.says} className="speech-up" />}
         <div className="scroll">
           {active.stage === 'setup' && (
             <>
               <h1>{item.title}</h1>
               <p className="lead">{fill(item.setup, d)}</p>
-              <Speech by={d.id} says={active.says} />
-              {first && <Tip>The clock’s stopped. You want 8 or more.</Tip>}
             </>
           )}
-          {active.roll && <Track roll={active.roll} shown={shown} extreme={allOrNothing(run)} live={live.current} />}
+          {active.roll && <Track roll={active.roll} shown={shown} extreme={allOrNothing(run)} live={live.current} first={first} />}
           {active.stage === 'rolling' && (
             <div className="rolling">
               <p className="over">{item.title}</p>
@@ -314,6 +316,9 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
         </div>
         {active.stage === 'setup' && (
           <footer className="actions">
+            <h2 className="asks-you">
+              <YourPhoto run={run} crop="face" /> What do you do?
+            </h2>
             <Choices run={run} item={item} />
           </footer>
         )}

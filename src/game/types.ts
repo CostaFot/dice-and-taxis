@@ -1102,7 +1102,7 @@ export interface Ability {
   /** For the button, where the name doesn't fit. */
   short?: string;
   blurb: string;
-  /** The same in a few words, for the list next to the button. */
+  /** The same in three words, which are on the button for good. */
   does: string;
   /** Game minutes. */
   cooldown: number;

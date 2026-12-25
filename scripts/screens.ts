@@ -66,7 +66,8 @@ function look(): string[] {
     if (!element.closest('.row') && (box.right > phone.right + 1 || box.left < phone.left - 1)) say('off the side', element);
     if (!scrolls && box.bottom > phone.bottom + 1) say('off the bottom', element);
     if (element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0 && getComputedStyle(element).overflowX === 'hidden') say('cut short', element);
-    if (element.matches('.row-line, .gauge, .move, .choice') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
+    if (element.matches('.ability') && element.scrollWidth > element.clientWidth) say('cut short', element);
+    if (element.matches('.row-line, .gauge, .move, .choice, .ability') && element.scrollHeight > element.clientHeight + 1) say('cut short', element);
     // A badge can't be any taller without covering something else.
     const least = element.matches('.badge-trait') ? 26 : 43.5;
     if (element.matches('button:not(.pill-home, .link)') && (!scrolls || element.matches('.badge-trait')) && box.height < least) say('too small to press', element);
@@ -454,6 +455,39 @@ async function waiting(page: Page): Promise<void> {
 }
 
 /**
+ * The list of drivers before anybody's been tapped: with nobody in it, with every button there is, and with every
+ * driver in turn being the one who's just turned up. Whatever they say, nothing under it is allowed to move.
+ */
+async function kerb(page: Page): Promise<void> {
+  const link = `document.querySelector('.panel-nobody .link').getBoundingClientRect().top`;
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    for (const [slots, abilities] of [[3, ['sobStory', 'check']], [4, ['sobStory', 'check', 'voucher']], [4, ['sobStory', 'check', 'voucher', 'airplane']]] as const) {
+      const where = `${width}×${height}, ${slots} drivers and ${abilities.length + 1} buttons`;
+      const run = startRun({ seed: 1, loadout: { ...loadoutFor(newSave()), slots, abilities: [...abilities] }, known: [] });
+      perform(run, { type: 'start' });
+      run.market.wave = 99;
+      run.market.fill = run.market.slots.map(() => 99);
+      const [offer] = run.market.slots;
+      if (!offer) throw new Error('Nobody about');
+      const nobody = structuredClone(run);
+      nobody.market.slots.fill(null);
+      await open(page, nobody, 0);
+      await check(page, `${where}, nobody there`);
+      const still = await page.ask<number>(link);
+      if ((await page.ask<number>(`document.querySelectorAll('.coming').length`)) !== slots) report('doesn’t say that somebody’s coming', where);
+      // They all have the same buttons over them, so once is enough.
+      for (const d of slots === 3 ? DRIVERS : DRIVERS.slice(0, 1)) {
+        run.market.slots = run.market.slots.map((_, i) => (i === 0 ? { ...offer, key: 1000, driver: d.id, left: 600, stay: 600 } : null));
+        await open(page, run, 0);
+        await check(page, `${where}, ${d.id} says hello`);
+        if (Math.abs((await page.ask<number>(link)) - still) > 0.5) report(`moves when they say hello: ${d.name}`, where);
+      }
+    }
+  }
+}
+
+/**
  * How every driver's end of a journey looks with the most there is to say: what each star went on, the wordier of their
  * two reviews, and then each kind of thing that can come out about them. It's allowed to scroll, and nothing else.
  */
@@ -650,6 +684,38 @@ async function choices(page: Page): Promise<void> {
         if (await page.ask<boolean>(scrolls)) report(`has to scroll: ${id}`, where);
       }
     }
+  }
+}
+
+/** Dice that are only hanging there swing with a finger that goes across them. The ones that matter don't, and nor does anything a finger goes past. */
+async function swipes(page: Page): Promise<void> {
+  const dice = `(() => { const boxes = [...document.querySelectorAll('.dice-die, .logo .die-hop')].map((die) => die.getBoundingClientRect()); return [Math.min(...boxes.map(({ left }) => left)), Math.max(...boxes.map(({ right }) => right)), (boxes[0].top + boxes[0].bottom) / 2]; })()`;
+  const swung = `(() => { const dice = [...document.querySelectorAll('.die-swiped')]; return dice.map((die) => die.style.getPropertyValue('--side')).join(); })()`;
+  const across = async (where: string, by: number, down: number, wanted: string) => {
+    const [left, right, middle] = await page.ask<[number, number, number]>(dice);
+    // The change log's button is right up against the ones at home, and a finger that starts on that is pressing it.
+    const [from, to] = by > 0 ? [left + 16, right + 10] : [right + 10, left + 16];
+    await page.swipe(...[0, 0.25, 0.5, 0.75, 1].map((t): [number, number] => [from + (to - from) * t, middle + down]));
+    await sleep(80);
+    const got = await page.ask<string>(swung);
+    if (got !== wanted) report(`a swipe does ${got || 'nothing'} and not ${wanted || 'nothing'}`, where);
+  };
+  for (const [width, height] of PHONES) {
+    await page.size(width, height);
+    const run = riding('kev');
+    meet(run, 'toll');
+    run.seen = ['toll'];
+    await open(page, run);
+    await sleep(500);
+    await across(`${width}×${height}, under the dice`, 1, 60, '');
+    await across(`${width}×${height}, an encounter`, 1, 0, '1,1');
+    await across(`${width}×${height}, an encounter, back again`, -1, 0, '-1,-1');
+    perform(run, { type: 'choose', choice: 0 });
+    await open(page, run);
+    await across(`${width}×${height}, while they roll`, 1, 0, '');
+    await start(page, { ...newSave(), days: 1, you: SOMEBODY });
+    await sleep(500);
+    await across(`${width}×${height}, home`, 1, 0, '1,1');
   }
 }
 
@@ -1078,7 +1144,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, reports, choices, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, papers, editions, gossip, chat, photo, home, passengers, where, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);

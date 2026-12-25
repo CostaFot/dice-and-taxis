@@ -16,6 +16,8 @@ export interface Page {
   before(source: string): Promise<void>;
   /** A finger, down and up again, on whatever's there. */
   tap(x: number, y: number): Promise<void>;
+  /** A finger, down at the first of these and up at the last. */
+  swipe(...along: [x: number, y: number][]): Promise<void>;
   /** The key at the top left, which is as near as this gets to a phone's back button. */
   escape(): Promise<void>;
   shot(path: string): Promise<void>;
@@ -129,6 +131,10 @@ export async function browser(): Promise<Page> {
     },
     async before(source) {
       await call('Page.addScriptToEvaluateOnNewDocument', { source });
+    },
+    async swipe(...along) {
+      for (const [i, [x, y]] of along.entries()) await call('Input.dispatchTouchEvent', { type: i === 0 ? 'touchStart' : 'touchMove', touchPoints: [{ x, y }] });
+      await call('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     },
     async tap(x, y) {
       await call('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
