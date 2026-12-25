@@ -437,6 +437,7 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
       start: 0,
       better: 'down',
       owed: true,
+      offer: { waiting: 'Her wish is ready if a roll goes badly.', made: 'That’s her wish for this ride.' },
       forms: [
         { from: 0, form: 'smiling' },
         { from: 1, form: 'strained' },

@@ -320,6 +320,9 @@ export function Gauge({ run, ride, small }: GaugeProps) {
   const setup = run.encounter?.stage === 'setup';
   const worst = worstOf(meter);
   const owing = meter.owed ? OWING[ride.driver] : undefined;
+  // Otherwise nothing says there's anything to ask for until the button turns up. Nothing to add once they won't go further.
+  const made = power.moves.some((id) => ride.moves?.includes(id));
+  const offer = meter.offer && (made ? meter.offer.made : gauge < meter.most && meter.offer.waiting);
   // What they've been told to be comes first, and how they are after it, unless that's nothing to speak of.
   const names = [...others, ...(state && (others.length === 0 || matters(state)) ? [state] : [])].map(({ name }) => name);
   return (
@@ -358,6 +361,7 @@ export function Gauge({ run, ride, small }: GaugeProps) {
                   </span>
                 ),
             )}
+            {offer && <span>{offer}</span>}
             <Waiting ride={ride} />
           </span>
         )}
