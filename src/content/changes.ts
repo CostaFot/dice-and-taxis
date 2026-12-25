@@ -26,7 +26,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     version: '0.41.0',
     date: '2026-12-25',
     changes: [
-      { says: 'Arriving with a minute to spare can happen in slow motion. So can arriving a minute late. It’s switched off, and it’s the last of these.', ticket: 'COS-663' },
+      { says: 'Arriving with a minute to spare can happen in slow motion. So can being a minute late. It’s switched off, like the others.', ticket: 'COS-663' },
       { says: 'The miss that ends your day can have a moment of silence first.', ticket: 'COS-663' },
     ],
   },
