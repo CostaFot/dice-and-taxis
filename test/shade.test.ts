@@ -70,7 +70,7 @@ describe('the inspector’s music', () => {
 });
 
 describe('being followed', () => {
-  const theme = (run: Run) => scoreFor({ who: 0, save: newSave(), run, screen: 'day', finished: null, dossier: null, sound: { on: true, music: true } } satisfies State)?.theme;
+  const theme = (run: Run) => scoreFor({ who: 0, save: newSave(), run, screen: 'day', finished: null, dossier: null, sound: { on: true, music: true }, feel: {} } satisfies State)?.theme;
   const chase = { on: 0, again: false };
 
   it('has nothing under it when nobody’s there', () => {

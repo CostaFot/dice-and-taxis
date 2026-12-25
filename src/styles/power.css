@@ -712,3 +712,28 @@
     transform: translateX(102%);
   }
 }
+
+/* What's being tried out (Feel.tsx). The tab's on the edge of every screen, but only for whoever's asked for it. */
+.feel-tab {
+  position: absolute;
+  z-index: 4;
+  top: 34%;
+  right: 0;
+  padding: 9px 5px;
+  border: 2px solid var(--outline);
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: 700 14px/1 var(--text);
+  writing-mode: vertical-rl;
+}
+
+.feel-card section {
+  padding-top: 4px;
+  border-top: 2px solid var(--line);
+}
+
+.feel-card .switch {
+  text-align: left;
+}

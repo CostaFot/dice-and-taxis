@@ -1,15 +1,18 @@
 import { useSyncExternalStore } from 'react';
 import { OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
+import type { FeelId, Feels } from '../feel.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
 import { bank, chaseFor, citiesFor, loadoutFor, markedIn, onBasics, perksOwed, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
+import { untilNext } from '../game/time.ts';
 import { chooseCompany, promisedIn } from '../game/track.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
 import type { Action, CityId, CompanyId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
 import { unlockedBy } from '../game/unlocked.ts';
 import { reading, watchCards } from './cards.ts';
+import { speedAt } from './driving.ts';
 import { sideways } from './hooks.ts';
 import { atRedLight } from './lights.ts';
 import * as slots from './slots.ts';
@@ -30,6 +33,8 @@ export interface State {
   /** Whose dossier is open, if anybody's, how much of it they'd read before now, and who else's there is to turn to. It goes over any screen, and time stops for it. */
   dossier: { id: DriverId; read: number; among?: readonly DriverId[] } | null;
   sound: SoundChoice;
+  /** What's being tried out on this phone (`feel.ts`). */
+  feel: Feels;
 }
 
 /** Belongs to the phone and not to anybody's progress, so it's the same for all three passengers. */
@@ -42,6 +47,7 @@ export interface SoundChoice {
 }
 
 const SOUND_KEY = 'dice-and-taxis:sound';
+const FEEL_KEY = 'dice-and-taxis:feel';
 
 const first = slots.lastSeen();
 
@@ -52,6 +58,7 @@ let state: State = {
   finished: null,
   dossier: null,
   sound: slots.read<SoundChoice>(SOUND_KEY, (value) => typeof value.on === 'boolean') ?? { on: null, music: true },
+  feel: slots.read<Feels>(FEEL_KEY, (value) => typeof value === 'object') ?? {},
 };
 
 const listeners = new Set<() => void>();
@@ -104,6 +111,7 @@ function update(change: (run: Run) => void): void {
     return;
   }
   if (screenOf(run) !== screenOf(state.run)) changed = performance.now();
+  if (run.phase === 'ride' && phase !== 'ride') onTheRoad = 0;
   set({ run });
   if (run.phase !== phase) keep();
 }
@@ -192,6 +200,12 @@ export const game = {
     set({ sound });
     slots.write(SOUND_KEY, sound);
   },
+  /** Tries something out, or stops. */
+  feel(id: FeelId, on: boolean): void {
+    const feel = { ...state.feel, [id]: on };
+    set({ feel });
+    slots.write(FEEL_KEY, feel);
+  },
   /** A new photo of the player. */
   pose(you: You): void {
     remember({ ...state.save, you });
@@ -237,6 +251,8 @@ export const game = {
 
 let last = 0;
 let carry = 0;
+/** Seconds since the taxi last set off, for as long as anybody's been watching. */
+let onTheRoad = Infinity;
 
 /** Whether time is passing for the player at all right now. */
 const live = ({ screen, run, dossier }: State): boolean =>
@@ -264,7 +280,12 @@ function frame(now: number): void {
   if (!moving && carry < STEP) return;
   const elapsed = carry;
   carry = 0;
-  update((run) => advance(run, elapsed));
+  update((run) => {
+    const { phase, ride } = run;
+    const speed = state.feel.brakes && phase === 'ride' && ride ? speedAt(untilNext(run, ride), onTheRoad) : 1;
+    onTheRoad += elapsed;
+    advance(run, elapsed * speed);
+  });
 }
 
 export function run(): void {

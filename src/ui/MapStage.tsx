@@ -1,5 +1,5 @@
-import { type MouseEvent, type PointerEvent, type ReactNode, useRef, useState } from 'react';
-import { CarMarker, CityMap, lengthOf, type Place, RideLength, Route, type Spot, tagSize, type View, viewOf, YouMarker } from '../art/CityMap.tsx';
+import { type MouseEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { CarMarker, CityMap, lengthOf, type Place, RideLength, Route, type Spot, tagSize, type View, viewOf, WarningMarker, YouMarker } from '../art/CityMap.tsx';
 import { FromAbove, StoppedFor } from '../art/inspector.tsx';
 import { appointment } from '../content/appointments.ts';
 import { driver } from '../content/drivers.ts';
@@ -14,10 +14,12 @@ import { atWork } from '../game/powers.ts';
 import { troubleOf } from '../game/trouble.ts';
 import type { FormId, LandmarkId, Offer, Run, Way } from '../game/types.ts';
 import { play } from '../sound/desk.ts';
+import { isWarned } from './driving.ts';
 import { lightFor } from './format.ts';
 import { UNMEASURED, useShape } from './hooks.ts';
 import { CutIn, RedLight } from './RedLight.tsx';
 import { Sight, useSight } from './Sights.tsx';
+import { useStore } from './store.ts';
 
 /** What the top bar and the checker strip cover, plus a little air. */
 const INSET = { top: 52, bottom: 24, sides: 20 };
@@ -31,6 +33,9 @@ const BESIDE = { bottom: 86, half: 58 };
 const CLOSER = 1.35;
 /** Map units across the screen while following a car. */
 const CLOSE_UP = 470;
+
+/** How far it is from the middle of the car you're in to the back of it, in CSS pixels. */
+const BUMPER = 25;
 
 /** Near enough to the right zoom that nobody would see the rest, which would otherwise take it another ten seconds. */
 const THERE = 0.005;
@@ -279,6 +284,18 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
 
   const rages = raging && measured && !tight && !still();
 
+  const { feel } = useStore();
+  const warned = feel.brakes === true && measured && isWarned(run);
+  useEffect(() => {
+    const box = frame.current?.getBoundingClientRect();
+    if (!warned || !car || !box) return;
+    // Off the back wheels.
+    const turn = (car.angle * Math.PI) / 180;
+    const x = box.left + shape.width / 2 + (car.x - view.x) / k - Math.cos(turn) * BUMPER;
+    const y = box.top + shape.height / 2 + (car.y - view.y) / k - Math.sin(turn) * BUMPER;
+    setOff('skid', { x: x - 5, y: y - 5, width: 10, height: 10 }, car.angle - 90);
+  }, [warned]);
+
   return (
     <div className="stage" ref={frame} onPointerDown={press} onClick={ask}>
       {measured && (
@@ -330,6 +347,7 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
             </g>
           )}
           {car && ride && <CarMarker city={city} {...car} k={k * 1.5} color={driver(ride.driver).car} hops={hops} />}
+          {warned && car && <WarningMarker x={car.x} y={car.y} k={k} />}
         </CityMap>
       )}
       {rages && ride && <CutIn id={ride.driver} form={raging} />}

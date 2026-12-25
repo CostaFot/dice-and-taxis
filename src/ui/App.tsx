@@ -6,6 +6,7 @@ import { DayOver } from './DayOver.tsx';
 import { Dossier } from './Dossier.tsx';
 import { Encore } from './Encore.tsx';
 import { Encounter } from './Encounter.tsx';
+import { FeelCard } from './Feel.tsx';
 import { lightFor } from './format.ts';
 import { Home } from './Home.tsx';
 import { FIELD, STRIP, useSideways, useStatusBar } from './hooks.ts';
@@ -55,6 +56,7 @@ export function App() {
         </Boundary>
         <Air />
         <Encore />
+        <FeelCard />
       </main>
       {turned && <Sideways />}
     </div>

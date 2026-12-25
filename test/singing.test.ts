@@ -107,7 +107,7 @@ describe('the singers', () => {
     const run = warmedUp('viola');
     const next = after(run);
     const heard = (music: boolean) => {
-      const day: State = { who: 0, save: newSave(), run, screen: 'day', finished: null, dossier: null, sound: { on: true, music } };
+      const day: State = { who: 0, save: newSave(), run, screen: 'day', finished: null, dossier: null, sound: { on: true, music }, feel: {} };
       return cuesFor(day, { ...day, run: next }).filter((cue) => 'sings' in cue || 'says' in cue);
     };
     expect(heard(true)).toEqual([expect.objectContaining({ by: 'viola', sings: rideOf(next).sings })]);
@@ -134,7 +134,7 @@ function dropped(id: DriverId, stars = 5, { seed = 1, trips = 40 } = {}): { was:
 }
 
 const heardAt = ({ was, run }: { was: Run; run: Run }, music = true): Cue[] => {
-  const day: State = { who: 0, save: newSave(), run: was, screen: 'day', finished: null, dossier: null, sound: { on: true, music } };
+  const day: State = { who: 0, save: newSave(), run: was, screen: 'day', finished: null, dossier: null, sound: { on: true, music }, feel: {} };
   return cuesFor(day, { ...day, run }).filter((cue) => 'sings' in cue || 'says' in cue);
 };
 

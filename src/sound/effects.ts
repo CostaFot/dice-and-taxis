@@ -1,4 +1,5 @@
 import { brass, chip, cymbal, flute, harp, kazoo, keys, kick, musicBox, pitch, playLine, snare, strings, timpani, tom, tuba } from './band.ts';
+import { FEEL } from '../feel.ts';
 import { pursued } from './inspector.ts';
 import { about, crunch, hiss, judder, knocks, level, mouth, type Points, type Sound, struck, through, tone, up, volume } from './kit.ts';
 import { fanfare, flatFanfare } from './march.ts';
@@ -114,6 +115,12 @@ const engineStart: Sound = (k, t) => {
 const cardoor: Sound = (k, t) => {
   door(k, t, 0.9);
   return 0.25;
+};
+
+/** Something's about to happen, and the driver's seen it first. It's as long as the warning is. */
+const squeal: Sound = (k, t) => {
+  skid(k, t, FEEL.brakes.warning, 0.4, about(840));
+  return FEEL.brakes.warning;
 };
 
 /** Paper, and not carefully. */
@@ -539,7 +546,7 @@ const bounce: Sound = (k, t) => {
 };
 
 export const EFFECTS = {
-  tap, pip, photo, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, engineStart, cardoor, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, gulp,
+  tap, pip, photo, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, engineStart, cardoor, squeal, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, gulp,
   rattle, drumroll, clack, good, bad,
   airhorn, tada, heavens, rimshot, polite, deskBell, slide, boing, whoopee, trombone, pipe, boom, crash,
   poke, toot, bounce,

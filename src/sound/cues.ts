@@ -14,6 +14,7 @@ import { clockLeft, LAST, timeLeft } from '../game/time.ts';
 import { CLOCK, DICE } from '../game/tuning.ts';
 import type { Unlock } from '../game/unlocked.ts';
 import type { ActiveEncounter, Band, CityId, ConditionId, DriverId, Form, FormId, MoveId, Ride, Run, SceneId, SongId } from '../game/types.ts';
+import { isWarned } from '../ui/driving.ts';
 import type { State } from '../ui/store.ts';
 import type { BootId, Turns } from './boot.ts';
 import type { EffectId } from './effects.ts';
@@ -49,7 +50,7 @@ export type Cue = {
 );
 
 /** Little things that are always on top of whatever else is going on. */
-const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo', 'poke', 'toot', 'bounce', 'unlock', 'arrivals']);
+const SMALL: ReadonlySet<EffectId> = new Set(['tap', 'pip', 'tick', 'level', 'good', 'bad', 'coin', 'photo', 'poke', 'toot', 'bounce', 'unlock', 'arrivals', 'squeal']);
 export const isSmall = (cue: Cue): boolean => 'buzz' in cue || cue.over === true || ('play' in cue && SMALL.has(cue.play));
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
@@ -237,7 +238,7 @@ function bookingCues(was: Run, run: Run, music: boolean): Cue[] {
 /** Close enough to hear them coming. */
 const NEARLY_HERE = 2.4;
 
-function drivingCues(was: Run, run: Run): Cue[] {
+function drivingCues(was: Run, run: Run, brakes?: boolean): Cue[] {
   const { ride } = run;
   if (!ride || !was.ride) return [];
   if (run.phase === 'pickup') {
@@ -246,6 +247,7 @@ function drivingCues(was: Run, run: Run): Cue[] {
   }
   // He's stopped for something else.
   if (run.chase?.ended === 'away' && !was.chase?.ended) return [{ play: 'deskBell' }, { then: 0, play: 'polite' }];
+  if (brakes && isWarned(run) && !isWarned(was)) return [{ play: 'squeal' }];
   const asked = askedCues(was, run);
   return asked.length > 0 ? asked : tickCues(was, run, CLOCK.driving);
 }
@@ -370,7 +372,7 @@ export function cuesFor(before: State, after: State): Cue[] {
     if (run.phase === 'booking') return bookingCues(was, run, after.sound.music);
     if (run.phase === 'encounter' && run.encounter) return encounterCues(was, run, run.encounter);
     if (run.phase === 'results') return moneyCues(was, run);
-    return drivingCues(was, run);
+    return drivingCues(was, run, after.feel.brakes);
   }
   switch (run.phase) {
     case 'brief':

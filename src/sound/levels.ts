@@ -13,6 +13,7 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'app/drivesOff': 0.35,
   'app/engineStart': 0.38,
   'app/cardoor': 1.1,
+  'app/squeal': 0.34,
   'app/rip': 0.38,
   'app/bingbong': 0.76,
   'app/violin': 0.42,

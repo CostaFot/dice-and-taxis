@@ -454,6 +454,21 @@ on slightly too long, and the last thing to stop is the one you're watching.
 - **Anyone who's asked their phone for less movement** gets none of it. The boot is open and the
   three perks are there.
 
+## How it feels
+
+Costa asked for a review of how the game feels (COS-634), and then for the five changes it came up with (COS-663, 25
+December 2026).
+
+- **They're all off until Costa's chosen.** Each has a switch on the card at `/?feel`, so you can play the same day with it
+  and without. The phone remembers them. Whichever ones stay will be on for everybody, and lose their switch.
+- **Every number's in `src/feel.ts`.** How hard it is stays in `tuning.ts`.
+- **Anybody whose phone asks for less movement** gets none of the shaking, the slow motion or the dust.
+- **The taxi brakes** (`brakes`). It used to go at full speed until the frame where the screen changed. The last 0.6 seconds
+  of road take 1 second, and the first 0.5 take 0.8. The rules don't know: they get told that less time has gone by, so
+  the day's clock slows down with the taxi and you arrive on the same minute. It's about ten seconds more in a day.
+- **There's a “!” and a squeal** 0.45 seconds before it stops for something. It never says what, and there isn't one for
+  getting there, because that isn't trouble.
+
 ## What opens, and when
 
 From MikeFot's notes on issue 37, 25 December 2026. Somebody new got everything at once: four cities and 64

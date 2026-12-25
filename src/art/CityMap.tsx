@@ -574,6 +574,16 @@ export function CarMarker({ city, x, y, angle = 0, color, k, chosen, hops = 0 }:
   );
 }
 
+/** Something's about to happen. It doesn't say what. */
+export const WarningMarker = ({ x, y, k }: Point & { k: number }) => (
+  <g style={{ transform: `translate(${x}px, ${y}px) scale(${k})` }}>
+    <g className="warning-marker" stroke={INK} strokeWidth={5} strokeLinejoin="round" paintOrder="stroke">
+      <path d="M-7.5-64h15l-3.6 26h-7.8z" />
+      <circle cy={-28} r={5.2} />
+    </g>
+  </g>
+);
+
 function PinMarker({ place: { x, y, name }, k }: { place: Place; k: number }) {
   return (
     <g style={{ transform: `translate(${x}px, ${y}px) scale(${k})` }}>

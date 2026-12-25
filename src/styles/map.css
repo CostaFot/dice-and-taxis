@@ -449,6 +449,25 @@
   }
 }
 
+/* It has less than half a second, so it's there at once and only then settles down. */
+.warning-marker {
+  fill: var(--pin);
+  animation: warning-marker 0.24s ease-out;
+}
+
+.app-night .warning-marker {
+  fill: #fff;
+}
+
+@keyframes warning-marker {
+  from {
+    transform: scale(0.5, 0.3);
+  }
+  45% {
+    transform: scale(1.15, 1.4);
+  }
+}
+
 /* Which way the ramp goes. The arrow's drawn going up. */
 .climb circle {
   fill: var(--sign);
