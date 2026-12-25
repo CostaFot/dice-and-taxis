@@ -97,9 +97,9 @@ export function Pursuit({ run, id }: { run: Run; id: DriverId | undefined }) {
 /** What it says about a city he might be in. It's never more than that, because he often isn't. */
 const UNUSUAL = 'Unusual activity detected';
 /** And about the one he's in, for somebody who lost him yesterday. They know who it is by now. */
-const LOOKING = 'The inspector’s looking for you';
+const HERE = 'The inspector’s here';
 
-export const markFor = (back: boolean): string => (back ? LOOKING : UNUSUAL);
+export const markFor = (back: boolean): string => (back ? HERE : UNUSUAL);
 
 /** The same on the day's map, with whatever else is going on. */
 export function UnusualBadge({ run }: { run: Run }) {
@@ -117,7 +117,7 @@ export function UnusualBadge({ run }: { run: Run }) {
           <Notice size={40} />
           <div>
             <h3>{markFor(back)}</h3>
-            <p>{back ? 'You lost him yesterday, so he’s come here. He’ll be after you later today.' : 'Somebody’s been asking taxi drivers for their paperwork. It may be nothing.'}</p>
+            <p>{back ? 'You lost him yesterday, so he’s come to look for you. He’ll be after you later today.' : 'Somebody’s been asking taxi drivers for their paperwork. It may be nothing.'}</p>
           </div>
         </article>
       </div>

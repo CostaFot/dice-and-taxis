@@ -23,6 +23,17 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.29.0',
+    date: '2026-12-25',
+    changes: [
+      { says: 'When you lose Inspector Yesterday, you can see him stop and get left behind. What he’s stopped for is up to him.', ticket: 'COS-637', issue: 40 },
+      { says: 'The red strip turns green once you’ve lost him, and says so until you get out.', ticket: 'COS-637', issue: 40 },
+      { says: 'If you lose him, he’s in another city the next day. “Which city?” says which. You can go there, or he’ll give up.', ticket: 'COS-637', issue: 40 },
+      { says: 'He only follows your third or fourth journey now. The second could be over before he’d found first gear.', ticket: 'COS-637', issue: 40 },
+      { says: 'You’re only introduced under “Villains” once he’s caught you. Until then, it’s his shadow and “You got away”.', ticket: 'COS-637', issue: 40 },
+    ],
+  },
+  {
     version: '0.28.1',
     date: '2026-12-25',
     changes: [

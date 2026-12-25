@@ -973,7 +973,7 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
   [issue 40](https://github.com/CostaFot/dice-and-taxis/issues/40): waiting ten more days wasn't any fun.
 - **The mark doesn't say it's him, unless you lost him yesterday.** The same notice is on the day's map, with whatever else
   is going on, until he's after you. Its card says it may be nothing, because it often is. There's no name on it and no
-  chance. On the day after you've lost him it says “The inspector's looking for you” in both places, because you know who
+  chance. On the day after you've lost him it says “The inspector's here” in both places, because you know who
   it is.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
   to lose him. It's never certain and never hopeless, and losing him pays nothing.
