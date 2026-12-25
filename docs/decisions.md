@@ -720,9 +720,10 @@ From the design notes on driver dossiers, December 2026.
   city they drive in, on a tag in the corner of the picture, where some of them used to say “Only in Eldritch City”. On
   the list of drivers it's only for somebody who's never anywhere else. The others would all have had the same four,
   which is a lot to look at for something that says nothing.
-- **Tap an emblem and it says which city it is,** on a small label that's the same everywhere. Pointing at it with a mouse does the
-  same. The clock waits for a tap, like it does for a card, and a tap anywhere puts the label away and does nothing else. It doesn't wait
-  for a mouse, which might only be going past. “Which city?” hasn't got the labels, because the names are there already.
+- **Tap an emblem and it says which city it is,** on a small label that's the same everywhere. Pointing at it
+  with a mouse does the same. The clock waits for a tap, like it does for a card, and a tap anywhere puts the
+  label away and does nothing else. It doesn't wait for a mouse, which might only be going past. “Which city?”
+  hasn't got the labels, because the names are there already.
 - **It comes out on the receipt,** once the journey's over, and nothing pops up. The folder on their
   picture stays purple until you've read it.
 - **The list on the home screen shows how well you know everybody** (Costa's brother, 24 December). There are three
