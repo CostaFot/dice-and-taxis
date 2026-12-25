@@ -24,13 +24,23 @@ export interface Source extends Effects {
   trait: TraitId | null;
 }
 
+/** Whether they've been helped out of a disaster by somebody who's made them slow down. */
+const isSlowed = ({ driver: id, saved }: Powered): boolean => saved === true && traitIdsOf(driver(id)).some((trait) => TRAITS[trait].saves?.slows);
+
+/** Uses up whatever saves them from their first disaster. If that slows them down, the rest of the road takes longer. */
+export function useSaver(ride: Ride): void {
+  ride.saved = true;
+  if (isSlowed(ride)) ride.left /= traitIdsOf(driver(ride.driver)).reduce((all, id) => all * Math.min(1, TRAITS[id].drive ?? 1), 1);
+}
+
 /** Everything that counts right now. `all` includes whatever the player hasn't found out about them. */
 export function atWork(run: Run, ride: Powered, all = true): Source[] {
   const d = driver(ride.driver);
   // What they're good at takes a lot longer to come out than one lucky throw. Until then there's just something about them.
   const nameOf = (id: TraitId) => (id === d.talent && !knowsTalent(run, d.id) ? 'Something' : TRAITS[id].name);
+  const slowed = isSlowed(ride);
   return [
-    ...(all ? traitIdsOf(d) : knownTraits(run, d)).map((id) => ({ ...TRAITS[id], name: nameOf(id), is: id, trait: id })),
+    ...(all ? traitIdsOf(d) : knownTraits(run, d)).map((id) => ({ ...TRAITS[id], ...(slowed && { drive: Math.max(1, TRAITS[id].drive ?? 1) }), name: nameOf(id), is: id, trait: id })),
     ...formsOf(run, ride).map((form) => ({ ...form, is: null })),
     ...(ride.boosts ?? []).map(({ move, effects }) => ({ ...effects, name: MOVES[move].label, is: null, trait: MOVES[move].trait })),
     ...(run.debts ?? []).flatMap(debtAsSource),
@@ -52,7 +62,7 @@ export const covers = (what: readonly Tag[] | true | undefined, tags: readonly T
 /* Meters and forms */
 
 /** The part of a ride that says what state the driver's in. */
-export type Powered = Pick<Ride, 'driver' | 'gauge' | 'forms' | 'boosts'>;
+export type Powered = Pick<Ride, 'driver' | 'gauge' | 'forms' | 'boosts'> & Partial<Pick<Ride, 'saved'>>;
 
 const debtTo = (run: Run, to: DriverId): Debt | undefined => run.debts?.find((debt) => debt.to === to);
 

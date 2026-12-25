@@ -31,8 +31,8 @@ const list: Trait[] = [
   {
     id: 'nansBoy',
     name: 'Rings his nan',
-    blurb: 'The first disaster of a ride gets sorted out by Doris, who is his nan.',
-    saves: { text: 'Kev rings his nan. Doris turns up with a spanner and a flask, and sorts it.', news: 'Nan turns up with spanner' },
+    blurb: 'Doris, his nan, sorts out the first disaster of a ride. After that he drives at normal speed.',
+    saves: { text: 'Kev rings his nan. Doris turns up with a spanner and a flask, and sorts it. She’s driving behind you now, so Kev’s slowed down.', news: 'Nan turns up with spanner', slows: true },
   },
   {
     id: 'gpsHater',

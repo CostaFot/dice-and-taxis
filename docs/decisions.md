@@ -204,6 +204,11 @@ From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the
 - **A button you can't use says why when you press it.** What each one does is on it for good, in three words.
 - **Anything that changes your money or your time looks the same everywhere:** a coin or a clock, an
   arrow, how much, and a word. Up is always good for you, so losing three minutes points down.
+- **Kev's fast until his nan turns up.** Issue 56: he was a one-star driver who was always early, and nothing went very
+  wrong. He's meant to be fast, so he still is. But once his nan's sorted out a disaster, he drives at normal speed for
+  the rest of that ride (`slows`), and he asks for about ƒ5 more. In 300 days with nobody but him, a bot was on time for
+  76% of its appointments and finished 58% of the days. Now it's 65% and 29%. The next best with one star is Mr Snooze,
+  with 63% and 31%.
 
 ## Money goes in fives
 

@@ -201,7 +201,10 @@ const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, a
   charges: (times) => [{ text: `You pay ${part(times)} of whatever something on the way charges you.`, good: times < 1, said: [/halve|charge/i] }],
   overtime: (by) => [{ text: `You pay ${money(by)} for every five minutes something on the way costs you.`, good: false, said: [number(by)] }],
   aside: () => [],
-  saves: () => [{ text: 'The first disaster of a ride turns out fine.', good: true, said: [/first disaster/i] }],
+  saves: ({ slows }) => [
+    { text: 'The first disaster of a ride turns out fine.', good: true, said: [/first disaster/i] },
+    ...(slows ? [{ text: 'After that it’s normal speed for the rest of the ride.', good: false, said: [/normal speed/i] }] : []),
+  ],
   guilt: (share) => [{ text: `You get ${part(share)} of the fare back whenever a roll goes badly.`, good: true, said: [/fare/i] }],
   generous: (share) => [{ text: `You get ${part(share)} of the fare back if there are no disasters.`, good: true, said: [/fare/i] }],
   bonus: ({ money: by }) => [{ text: `You get ${money(by)} when you arrive.`, good: true, said: [number(by)] }],

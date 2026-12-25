@@ -7,7 +7,7 @@ import { FORMS } from '../src/content/powers.ts';
 import { spotOn } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { shareAt, timeAt } from '../src/game/pace.ts';
-import { isTurn, movesNow, type Offered } from '../src/game/powers.ts';
+import { atWork, isTurn, movesNow, type Offered } from '../src/game/powers.ts';
 import { loadoutFor, newSave } from '../src/game/progress.ts';
 import { encounterWeight, oddsFor, told } from '../src/game/ride.ts';
 import { untilNext } from '../src/game/time.ts';
@@ -68,6 +68,29 @@ describe('encounters', () => {
     until(run, () => run.encounter?.stage === 'result', 60);
     expect(run.encounter).toMatchObject({ because: 'undercover', revealed: 'undercover', good: true });
     expect(run.known).toContain('steve');
+  });
+
+  it('cost Kev his speed once his nan’s had to come, and nobody else theirs', () => {
+    const helped = (id: 'kev' | 'viola') => {
+      for (let seed = 1; seed < 400; seed++) {
+        const run = riding(id, { seed });
+        meet(run, 'shortcut');
+        perform(run, { type: 'choose', choice: 0 });
+        until(run, () => run.encounter?.stage === 'result', 60);
+        if (run.encounter?.roll?.band === 'disaster') return run;
+      }
+      throw new Error(`No disaster for ${id}`);
+    };
+    const speeds = (run: Run) => atWork(run, run.ride as Ride).reduce((all, { drive = 1 }) => all * drive, 1);
+    for (const [id, times] of [['kev', 1 / 0.75], ['viola', 1]] as const) {
+      const run = helped(id);
+      expect(run.encounter).toMatchObject({ good: true, outcome: { minutes: 1 } });
+      const { left } = run.ride as Ride;
+      const before = speeds(run);
+      perform(run, { type: 'continue' });
+      expect(run.ride?.left, id).toBeCloseTo(left * times);
+      expect(speeds(run), id).toBeCloseTo(before * times);
+    }
   });
 
   it('have no middle ground for a GPS hater', () => {

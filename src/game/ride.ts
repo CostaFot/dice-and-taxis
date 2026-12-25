@@ -10,7 +10,7 @@ import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { gossip } from './gossip.ts';
 import { refundOf, toFive } from './money.ts';
 import { shareAt, timeAt } from './pace.ts';
-import { atWork, changing, covers, formsOf, isTurn, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove } from './powers.ts';
+import { atWork, changing, covers, formsOf, isTurn, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove, useSaver } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
 import { hasSaid, remark, unsaid } from './remark.ts';
@@ -738,7 +738,7 @@ export function closeEncounter(run: Run): void {
   if (item.settles) settleDebt(run, item.settles);
 
   if (active.roll) ride.rolls += 1;
-  if (active.because && TRAITS[active.because].saves) ride.saved = true;
+  if (active.because && TRAITS[active.because].saves) useSaver(ride);
   else if (active.went === 'disaster' && !active.good) ride.disasters += 1;
   const before = stateOf(run, ride);
   lulled(run, ride, () => changing(run, ride, () => takeStock(run, ride)));

@@ -592,8 +592,8 @@ export interface Trait extends Effects {
   blurb: string;
   /** For its card: what it does that isn't one of the numbers here, when the blurb's too short to say. The rest is worked out in explain.ts. */
   rules?: string;
-  /** Turns the first disaster of a ride into something merely fine. */
-  saves?: { text: string; news: string };
+  /** Turns the first disaster of a ride into something merely fine. If it `slows` them, whatever made them fast is gone for the rest of the ride. */
+  saves?: { text: string; news: string; slows?: true };
   /** Share of the fare handed back whenever a roll goes badly. */
   guilt?: number;
   /** Share of the fare handed back on arrival if the ride had no disasters. */

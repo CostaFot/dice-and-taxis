@@ -60,7 +60,7 @@ export const DRIVERS: readonly Driver[] = [
     stars: 1,
     traits: ['speedDemon'],
     hidden: 'nansBoy',
-    price: 1.15,
+    price: 1.3,
     willing: 0.92,
     stubborn: 3,
     patience: 2,
