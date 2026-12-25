@@ -111,7 +111,7 @@ export const ELDRITCH: Press = {
       'Sundays keep for years in a cool cupboard. It’s the lids that go.',
     ],
     'Passenger given sigh, for nothing': [
-      'A woman sells things for whatever people won’t miss, but a passenger would miss it all, so she gave them a sigh.',
+      'A passenger was asked to swap something they wouldn’t miss, said they’d miss everything, and got a sigh for free.',
       'We’ve got a sigh from under the harbour. It moves the curtains.',
       'It’s only air. You get it out of a radiator with a little key.',
     ],
