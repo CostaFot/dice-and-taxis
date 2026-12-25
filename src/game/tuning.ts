@@ -68,8 +68,8 @@ export const MARKET = {
   mix: { 1: 4, 2: 4, 3: 3.5 } satisfies Record<Stars, number>,
   /** The same for anybody who only comes out at night, each. */
   nights: 2,
-  /** And for each of the two who only work in the city you're in. */
-  locals: 1.5,
+  /** What the ones who only work in the city you're in have between them. It's 1.5 each for two, and 1 each for six. */
+  locals: (many: number): number => 1.5 + 0.75 * many,
   /** Seconds between shift changes. */
   wave: [30, 42],
   /** Map distance a driver starts from you. */

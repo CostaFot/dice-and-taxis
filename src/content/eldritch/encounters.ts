@@ -2,7 +2,7 @@ import type { Encounter } from '../../game/types.ts';
 
 /**
  * What happens to you in Eldritch City and nowhere else: one for each of its conditions, one for each
- * of its two drivers, and some that can happen on any day. The ones for any city are in `../encounters.ts`.
+ * of its six drivers, and some that can happen on any day. The ones for any city are in `../encounters.ts`.
  */
 export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
   {
@@ -66,6 +66,11 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
         trait: 'conspiracy',
         good: false,
         outcome: { text: 'Norman always said that there were two moons. He rang everybody about it, and nobody rang him back. He’s ringing them all again now.', news: 'Man rings everybody about moon', minutes: 7 },
+      },
+      {
+        trait: 'manyHands',
+        good: true,
+        outcome: { text: 'Reverend Tuesday gives the second moon a leaflet, and a sandwich for later. It reads the leaflet. It moves over, a long way from the rope.', news: 'Moon reads leaflet, moves over', minutes: -4 },
       },
     ],
   },
@@ -542,6 +547,11 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
         good: false,
         outcome: { text: 'The plumber asks Uncle Cardboard what’s holding his taxi together, and he tells her. She has to sit down on the kerb for a bit.', news: 'Plumber told what holds taxi up', minutes: 6 },
       },
+      {
+        trait: 'fieldNotes',
+        good: false,
+        outcome: { text: 'Professor Gillworthy tells the plumber that it isn’t a leak. The planet’s meant to be wet. She charges by the hour, so she lets him finish.', news: 'Plumber paid to hear lecture', minutes: 6 },
+      },
     ],
   },
   {
@@ -573,6 +583,11 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
         trait: 'fearless',
         good: true,
         outcome: { text: 'Xandria says that she did see something once. She fought it, and it cried. The woman shuts the folder. She’d wondered why it never came back.', news: 'Warrior fought it, says it cried', minutes: -4 },
+      },
+      {
+        trait: 'onlyTheWind',
+        good: true,
+        outcome: { text: 'The woman’s called Pam, and she works with Agent Morrow. They agree that they haven’t seen each other. Pam waves you through.', news: 'Two agents don’t see each other', minutes: -4 },
       },
     ],
   },
@@ -705,7 +720,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     ],
   },
 
-  /* Its own two drivers. */
+  /* Its own six drivers. */
   {
     id: 'change-of-details',
     title: 'A change of details',
@@ -744,6 +759,86 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       rough: { text: 'He says that it was the sign who told him. He’d have to hear it from the sign.', news: 'Driver waits to hear it from sign', minutes: 6 },
       fine: { text: 'He stops. He says sorry to the sign, and he tells it that it did very well.', news: 'Driver tells sign it did very well', minutes: 1 },
       brilliant: { text: 'The sign doesn’t say anything about going over the fountain, he says. He goes over the fountain.', news: 'Taxi goes over top of fountain', minutes: -6 },
+    },
+  },
+  {
+    id: 'a-few-questions',
+    title: 'A few questions',
+    tags: ['conversation'],
+    saysAs: [],
+    scene: 'fieldWork',
+    press: { section: 'Education', shows: 'The professor' },
+    onlyTrait: 'fieldNotes',
+    setup: 'Professor Gillworthy’s parked the taxi, and got his notebook out. He’s got some questions for his book about people. The first one’s “Why?”',
+    choices: [
+      { label: 'Answer him' },
+      { label: 'Pretend to be asleep', certain: { text: 'You pretend to be asleep. He writes down “Switches off when asked a question”. Then he turns the radio down for you.', news: 'Passenger switches off if asked', minutes: 3 } },
+    ],
+    outcomes: {
+      disaster: { text: 'You say, “Why not?” He goes very quiet, and crosses out twelve chapters. He’d like to write them again now, while you’re here.', news: 'Passenger ruins twelve chapters', minutes: 10 },
+      rough: { text: 'You start with umbrellas. He asks what happens when it’s windy, and you tell him. He has to get out and walk up and down.', news: 'Umbrella explained to professor', minutes: 6 },
+      fine: { text: 'You say that you don’t know. He underlines it. Everybody’s said that so far, and he’s starting to think that it’s the answer.', news: 'Nobody knows why, says professor', minutes: 1 },
+      brilliant: { text: 'It’s such a good answer that he has to tell the university. He drives there as fast as he can, and your street’s on the way.', news: 'Good answer rushed to university', minutes: -6 },
+    },
+  },
+  {
+    id: 'something-in-the-boot',
+    title: 'Something in the boot',
+    tags: ['animal'],
+    saysAs: [],
+    scene: 'bootKnock',
+    press: { section: 'Notices', shows: 'The boot' },
+    onlyTrait: 'onlyTheWind',
+    setup: 'Something’s knocking in the boot. Agent Morrow’s stopped, and she’s shut her eyes. She’d like it to be a cat. There’s only one form for a cat.',
+    choices: [
+      { label: 'Open the boot' },
+      { label: 'Say that it’s a cat', certain: { text: 'You say that it’s a cat. She writes down “cat”, and she thanks you. Somebody in the boot thanks you as well.', news: 'Voice in boot agrees it’s a cat', minutes: 4 } },
+    ],
+    outcomes: {
+      disaster: { text: 'There’s a small door in the boot. Somebody’s knocking on the other side of it. It’s the neighbours, and they’ve come about the noise.', news: 'Neighbours found in taxi boot', minutes: 10 },
+      rough: { text: 'It’s a cat. It asks Agent Morrow what time it is, and says that it can’t stay. That’s a different form, and it’s a long one.', news: 'Cat in boot can’t stay', minutes: 6 },
+      fine: { text: 'It’s a cat. It doesn’t talk, and it doesn’t glow. She holds it for a minute. It’s the nicest thing that’s happened to her all year.', news: 'Cat in boot only a cat', minutes: 1 },
+      brilliant: { text: 'It’s a ghost, and he hates forms too. If she doesn’t write him down, he’ll show you both the way through the wall. She puts her pen away.', news: 'Ghost shows taxi through wall', minutes: -6 },
+    },
+  },
+  {
+    id: 'as-long-as-nobody-says-it',
+    title: 'As long as nobody says it',
+    tags: ['route'],
+    saysAs: [],
+    scene: 'shortWay',
+    press: { section: 'Business', shows: 'The terms' },
+    onlyTrait: 'successFee',
+    setup: 'Madame Vellum can make the road shorter. It’ll work for as long as nobody in the taxi says the word “left”. The next turning’s on the left.',
+    choices: [
+      { label: 'Let her do it' },
+      { label: 'Read the terms first', certain: { text: 'There are forty pages, and thirty of them are about a spoon. By the time you’ve finished, she’s driven you there by the ordinary road.', news: 'Passenger reads all forty pages', minutes: 4 } },
+    ],
+    outcomes: {
+      disaster: { text: 'It works, and you’re nearly there. Then the satnav says “Turn left.” You’re back where you started, and so is the road.', news: 'Satnav says the word', minutes: 10 },
+      rough: { text: 'Nobody says it. You point instead. Pointing’s in the terms as well, on page six, next to a drawing of a finger.', news: 'Pointing also against terms', minutes: 6 },
+      fine: { text: 'You say “the other right” all the way there, and it works. She writes it down. It’ll be in the terms next time.', news: 'Passenger finds gap in terms', minutes: 1 },
+      brilliant: { text: 'Nobody says anything. The road folds itself up like a napkin, and you’re there. She sends the road a bill.', news: 'Road folds up, gets bill', minutes: -6 },
+    },
+  },
+  {
+    id: 'only-a-practice',
+    title: 'Only a practice',
+    tags: ['crowd'],
+    saysAs: [],
+    scene: 'moonRope',
+    press: { section: 'Clubs', shows: 'The rope' },
+    onlyTrait: 'manyHands',
+    setup: 'The Friends of the Moon are having a practice, and they’re one person short. Reverend Tuesday gives you the end of a rope. It goes straight up.',
+    choices: [
+      { label: 'Pull the rope' },
+      { label: 'Do the teas', certain: { text: 'You do the teas. There are forty-two, and you remember who has sugar. They’ve put you on the rota until March.', news: 'Passenger on tea rota until March', minutes: 4 } },
+    ],
+    outcomes: {
+      disaster: { text: 'Everybody pulls. The moon stays where it is, but the town hall comes loose. They’d like to put it back before the mayor gets up.', news: 'Club pulls town hall loose', minutes: 10 },
+      rough: { text: 'You’ve all pulled down a cloud. It isn’t what they wanted, but it’s come a long way, so they give it a cup of tea.', news: 'Cloud pulled down, given tea', minutes: 6 },
+      fine: { text: 'The moon moves an inch. Everybody claps, and then everybody looks at the sea. “That’s plenty for today,” says Reverend Tuesday.', news: 'Moon moves an inch, says club', minutes: 1 },
+      brilliant: { text: 'Something pulls back. The rope goes up, and the taxi goes with it. You land four streets away, and nobody’s spilled their tea.', news: 'Something pulls back on rope', minutes: -6 },
     },
   },
 ];

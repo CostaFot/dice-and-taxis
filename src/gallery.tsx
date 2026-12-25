@@ -73,7 +73,7 @@ const scenes = (Object.keys(SCENES) as SceneId[]).filter((id) => !query.get('sce
 const TITLES: TitleId[] = ['redLight', 'gildedGazette', 'optimisedTimes', 'nullSignal', 'bentQuill', 'royalChronicle', 'drownedHerald', 'rationalObserver'];
 
 /** Scenes that only happen with one driver. */
-const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', crossing: 'madoria', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx', daisies: 'hester', giveWay: 'pouncealot', chipVan: 'tattie', greenLights: 'misty', statue: 'mariner', bigSwitch: 'driverGuy', searchParty: 'flockhart', closedStop: 'una' };
+const STARS: Partial<Record<SceneId, DriverId>> = { update: 'cabby', soup: 'barry', argument: 'dunmores', race: 'kev', tentacle: 'bernadette', fog: 'vesper', crossing: 'madoria', stopwatch: 'brenda', phones: 'gary', bollard: 'unit404', reboot: 'nyx', daisies: 'hester', giveWay: 'pouncealot', chipVan: 'tattie', greenLights: 'misty', statue: 'mariner', bigSwitch: 'driverGuy', searchParty: 'flockhart', closedStop: 'una', changeForm: 'evelyn', noStopping: 'shoggoth', fieldWork: 'gillworthy', bootKnock: 'morrow', shortWay: 'vellum', moonRope: 'tuesday' };
 
 /** Where it happens. The ones that can happen anywhere go by `stage`. */
 const cityOfScene = (id: SceneId): CityId => {

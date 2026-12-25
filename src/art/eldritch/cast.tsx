@@ -1,7 +1,7 @@
 import type { DriverId } from '../../game/types.ts';
-import { Cheeks, type Drawing, INK, Ink, Mouth } from '../kit.tsx';
+import { Cheeks, type Drawing, Eyes, Gaze, INK, Ink, Mouth, Puff } from '../kit.tsx';
 
-/** The two who only drive in Eldritch City. How a portrait works is in `../portraits.tsx`. */
+/** The six who only drive in Eldritch City. How a portrait works is in `../portraits.tsx`. */
 
 /** What she's like with the tide out, on the turn, and in. The glasses and the badge stay on. */
 const TIDES = [
@@ -130,4 +130,161 @@ const Shoggoth: Drawing = ({ mood }) => {
   );
 };
 
-export const ELDRITCH_ART = { evelyn: Evelyn, shoggoth: Shoggoth } satisfies Partial<Record<DriverId, Drawing>>;
+const TWEED = '#A8854A';
+const CORAL = '#FF9C7A';
+const SEA = '#5FBFB2';
+
+/** He's looking at you over his glasses. They're only glass. He's noticed that people listen to glasses. */
+const Gillworthy: Drawing = ({ mood }) => {
+  const slip = mood === 'bad' ? 5 : 0;
+  return (
+    <Ink>
+      {/* Fins, where you'd have ears. They go up when it's good news and he'd rather that they didn't. */}
+      <g transform={mood === 'good' ? 'translate(0 -5)' : mood === 'bad' ? 'translate(0 7)' : undefined}>
+        <path d="M38 66C26 46 14 43 5 47c5 5 6 9 5 14 5 0 8 3 9 7 5 0 8 3 10 7zM82 66c12-20 24-23 33-19-5 5-6 9-5 14-5 0-8 3-9 7-5 0-8 3-10 7z" fill={CORAL} />
+        <path d="M14 52q9 3 15 12M106 52q-9 3-15 12" stroke="#D9694C" strokeWidth={2.4} />
+      </g>
+      <path d="M6 124c2-22 18-30 54-30s52 8 54 30z" fill={TWEED} />
+      <path d="M20 102v22M34 97v27M86 97v27M100 102v22M8 112h34M78 112h34" stroke="#7F6232" strokeWidth={2.2} />
+      <path d="M42 95l18 27 18-27z" fill="#FFF3DC" />
+      <path d="M41 94L31 104l19 20M79 94l10 10-19 20" fill={TWEED} />
+      <path d="M56 104h8l4 20H52z" fill="#7A2F3C" />
+      <path d="M54 113h12" stroke="#EBCB6E" strokeWidth={3} />
+      <path d="M36 58c0-22 10-32 24-32s24 10 24 32c0 18-10 38-24 38S36 76 36 58z" fill={SEA} />
+      {/* It's a crest. He's given it a side parting. */}
+      <path d="M36 46C28 22 44 8 78 10c-4 4-3 7 1 10 7 5 10 14 6 26-6-9-14-13-22-13-10 0-20 4-27 13z" fill={CORAL} />
+      <path d="M44 32q8-13 22-15M55 31q8-7 18-7" stroke="#D9694C" strokeWidth={2.4} />
+      {/* A beard, and it's tidier than the seabed. */}
+      <path d="M41 77q9 5 19 3 10 2 19-3c0 17-7 27-19 30-12-3-19-13-19-30z" fill="#E4EFE0" />
+      <path d="M52 94l3 6M68 94l-3 6" stroke="#A9C2B4" strokeWidth={2.4} />
+      <Cheeks y={72} gap={18} color="#FF9DA0" />
+      {mood === 'good' ? <Eyes mood="good" y={57} gap={12} /> : <Gaze y={57} gap={12} r={6.6} pupil={3} look={mood === 'bad' ? [0, -1] : [0, 2]} lid={mood === 'bad' ? 0 : 0.42} skin={SEA} />}
+      <path d={mood === 'bad' ? 'M39 49l14 4M81 49l-14 4' : 'M39 47q7-4 14 0M66 43q8-6 15 1'} strokeWidth={3.4} />
+      <g transform={`translate(0 ${slip}) rotate(${mood === 'bad' ? 6 : 0} 60 70)`} strokeWidth={2.8}>
+        <path d="M38 67h18q0 10-9 10t-9-10zM64 67h18q0 10-9 10t-9-10z" fill="#FFF" fillOpacity={0.7} />
+        <path d="M56 68q4-3 8 0" />
+      </g>
+      <Mouth mood={mood} y={mood === 'good' ? 86 : 87} w={mood === 'good' ? 13 : 11} />
+      {/* A pencil. There are two more behind the other fin. */}
+      <path d="M88 66l16-19" strokeWidth={8} />
+      <path d="M88 66l16-19" stroke="#FFC94D" strokeWidth={3.6} />
+    </Ink>
+  );
+};
+
+const TIRED = '#C68A5E';
+
+/** She's been up since the last one. The collar's for the wind, if it's the wind. */
+const Morrow: Drawing = ({ mood }) => (
+  <Ink>
+    {/* A bun. There's a pen in it, and a form. */}
+    <Puff dots={[[50, 17, 11], [66, 13, 12], [76, 22, 9]]} fill="#33283C" />
+    <path d="M36 20l50-13" strokeWidth={7} />
+    <path d="M36 20l50-13" stroke="#D9413B" strokeWidth={3} />
+    <path d="M30 84C22 48 32 22 60 22s38 26 30 62z" fill="#33283C" />
+    <path d="M4 124c2-22 18-30 56-30s54 8 56 30z" fill="#CDBFA0" />
+    <path d="M50 82h20v14c0 8-20 8-20 0z" fill="#A66F48" />
+    <path d="M43 96l17 28 17-28-8-4H51z" fill="#FFF" />
+    <path d="M56 104h8l3 20H53z" fill="#2F3B57" />
+    <path d="M44 88L25 82q-6 14 1 26l24 16zM76 88l19-6q6 14-1 26l-24 16z" fill="#CDBFA0" />
+    <path d="M31 98l8 4M89 98l-8 4" stroke="#8F8262" strokeWidth={2.6} />
+    <path d="M36 58c0-22 10-29 24-29s24 7 24 29c0 18-10 33-24 33S36 76 36 58z" fill={TIRED} />
+    <path d="M35 60c-2-26 10-36 25-36s27 10 25 36c-5-6-8-12-9-19-9 5-21 6-31 1-1 7-5 13-10 18z" fill="#33283C" />
+    <path d="M34 62q-6 10-1 20M86 60q5 8 2 16" stroke="#33283C" strokeWidth={3} />
+    {mood === 'good' ? (
+      <path d="M42 63q6 5 12 0M66 63q6 5 12 0" strokeWidth={3.4} />
+    ) : (
+      <Gaze y={62} gap={12} r={6.8} pupil={3} look={mood === 'bad' ? [0, 2.4] : [0, 1.6]} lid={mood === 'bad' ? 0.6 : 0.48} skin={TIRED} />
+    )}
+    {/* Those aren't new. */}
+    <path d="M42 73q6 4 12 0M66 73q6 4 12 0" stroke="#8D5A3C" strokeWidth={2.6} />
+    <path d={mood === 'good' ? 'M42 52q6-4 12-2M78 52q-6-4-12-2' : mood === 'bad' ? 'M41 54l12-5M79 54l-12-5' : 'M41 52l12-2M79 52l-12-2'} strokeWidth={3} />
+    <path d="M59 72q2 3 4 0" strokeWidth={2.4} />
+    {mood === 'good' ? <path d="M54 80q6 5 12 0" /> : mood === 'bad' ? <path d="M53 84q7-5 14 0" /> : <path d="M54 82h11" />}
+    {/* Her badge. It opens the car park. */}
+    <g transform="rotate(5 94 112)">
+      <path d="M84 104h20v16H84z" fill="#2F3B57" strokeWidth={2.6} />
+      <path d="M94 107l2 3.4 4 .5-3 2.6 1 4-4-2-4 2 1-4-3-2.6 4-.5z" fill="#EBCB6E" stroke="none" />
+    </g>
+  </Ink>
+);
+
+const BOTTLE = '#1D5A4B';
+const GILT = '#EBCB6E';
+const PLUM = '#4A2A5E';
+
+/** It's a business hat. It comes to a point, and so does she. */
+const Vellum: Drawing = ({ mood }) => (
+  <Ink>
+    <path d="M28 92C16 58 26 28 60 28s44 30 32 64q-8 8-20 6H48q-12 2-20-6z" fill={PLUM} />
+    <path d="M10 124c2-20 16-28 50-28s48 8 50 28z" fill={BOTTLE} />
+    <path d="M50 84h20v18H50z" fill="#5F3A29" stroke="none" />
+    <path d="M40 98L28 74q16 4 22 22l10 22zM80 98l12-24q-16 4-22 22l-10 22z" fill={BOTTLE} />
+    <path d="M32 78q10 5 14 18M88 78q-10 5-14 18" stroke={GILT} strokeWidth={2.8} />
+    <path d="M60 118v6" stroke={GILT} strokeWidth={4} />
+    <path d="M37 60c0-20 9-29 23-29s23 9 23 29c0 17-9 33-23 33S37 77 37 60z" fill="#8A573D" />
+    <path d="M36 66c-4-26 8-38 24-38 18 0 28 12 24 38-3-12-11-22-26-25-6 11-14 17-22 25z" fill={PLUM} />
+    {/* That's where the spell for the hair went in. */}
+    <path d="M59 34c12 2 20 9 25 20" stroke="#D9D3E6" strokeWidth={5} />
+    <g transform="rotate(-13 48 28)">
+      <path d="M30 28L46-6q4-3 7 1l13 33z" fill={BOTTLE} />
+      <path d="M31 24q17 6 34 0l2 6q-19 6-38 0z" fill={GILT} strokeWidth={2.8} />
+      <path d="M18 30q30 9 60 0-4 8-30 8t-30-8z" fill={BOTTLE} />
+    </g>
+    {mood === 'good' ? <Eyes mood="good" y={62} gap={11.5} /> : <Gaze y={62} gap={11.5} r={6.2} pupil={3} look={mood === 'bad' ? [2, 0.6] : [0, 1.2]} lid={mood === 'bad' ? 0.5 : 0.36} skin="#8A573D" />}
+    <path d="M42 60l-5-4M78 60l5-4" strokeWidth={3} />
+    <path d={mood === 'bad' ? 'M41 53l12 3M66 48q7-5 14 1' : 'M40 51q7-5 13-1M80 51q-7-5-13-1'} strokeWidth={2.8} />
+    <path d="M59 71q2 3 4 0" strokeWidth={2.4} />
+    {mood === 'good' ? <path d="M52 79q8 9 17-1-8 2-17 1z" fill="#B3243C" /> : mood === 'bad' ? <path d="M53 83q8-5 14 1" strokeWidth={4} stroke="#8E1B33" /> : <path d="M53 80q9 4 15-2" strokeWidth={4} stroke="#B3243C" />}
+    <path d="M37 72v5M83 72v5" strokeWidth={2.4} />
+    <path d="M37 77l4 6-4 6-4-6zM83 77l4 6-4 6-4-6z" fill={GILT} strokeWidth={2.4} />
+  </Ink>
+);
+
+const GINGER = '#E58A3C';
+
+/** His mum knitted the jumper. She's very proud of him, and she's asked what the rope's for. */
+const Tuesday: Drawing = ({ mood }) => (
+  <Ink>
+    <path d="M2 124c0-22 18-30 58-30s58 8 58 30z" fill="#4E62C9" />
+    <path d="M44 93q16 12 32 0v8q-16 12-32 0z" fill="#3A4AA3" />
+    <circle cx={60} cy={122} r={14} fill="#FFF1B0" />
+    <path d="M55 119v1M65 119v1" strokeWidth={4} />
+    <Puff dots={[[28, 50, 11], [24, 64, 10], [92, 50, 11], [96, 64, 10], [38, 36, 12], [82, 36, 12]]} fill={GINGER} />
+    <path d="M34 58c0-24 10-34 26-34s26 10 26 34c0 20-10 36-26 36S34 78 34 58z" fill="#F6C9A4" />
+    <Puff dots={[[50, 24, 9], [62, 20, 10], [73, 26, 8]]} fill={GINGER} />
+    <path d="M36 72q7 6 24 2 17 4 24-2c2 18-8 32-24 32S34 90 36 72z" fill={GINGER} />
+    <Cheeks y={69} gap={19} color="#FF6F7F" />
+    <g strokeWidth={3}>
+      <circle cx={48} cy={58} r={9.5} fill="#FFF" fillOpacity={0.75} />
+      <circle cx={72} cy={58} r={9.5} fill="#FFF" fillOpacity={0.75} />
+      <path d="M57.5 57q2.5-2 5 0" />
+    </g>
+    {mood === 'good' ? (
+      <path d="M43 60q5-7 10 0M67 60q5-7 10 0" />
+    ) : (
+      <g className="blink" fill={INK} stroke="none">
+        <circle cx={49} cy={58} r={mood === 'bad' ? 3 : 4} />
+        <circle cx={71} cy={58} r={mood === 'bad' ? 3 : 4} />
+      </g>
+    )}
+    <path d={mood === 'bad' ? 'M40 48l11-5M80 48l-11-5' : 'M40 44q7-5 13-1M80 44q-7-5-13-1'} strokeWidth={3} />
+    {mood === 'bad' ? <path d="M51 82q4-4 9 0t9-1" /> : <path d={mood === 'good' ? 'M47 76h26q-1 17-13 17T47 76z' : 'M49 78h22q-1 11-11 11t-11-11z'} fill="var(--maroon)" />}
+    {mood !== 'bad' && <path d="M56 78h8v4h-8z" fill="#FFF" strokeWidth={2} />}
+    {/* All one rope. That's the end of it that they've found. */}
+    <path d="M14 94q14 4 24 30" strokeWidth={13} />
+    <path d="M14 94q14 4 24 30" stroke="#E2B877" strokeWidth={7.5} />
+    <path d="M17 99l7-4M23 106l8-4M29 114l8-3" stroke="#A87A3D" strokeWidth={2.4} />
+    <path d="M84 95q4 12-2 18" stroke="#FFF" strokeWidth={3} />
+    <path d="M74 110h13v4a6.5 6.5 0 1 1-12 3z" fill="var(--cab)" strokeWidth={2.8} />
+  </Ink>
+);
+
+export const ELDRITCH_ART = {
+  evelyn: Evelyn,
+  shoggoth: Shoggoth,
+  gillworthy: Gillworthy,
+  morrow: Morrow,
+  vellum: Vellum,
+  tuesday: Tuesday,
+} satisfies Partial<Record<DriverId, Drawing>>;

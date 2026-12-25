@@ -696,6 +696,106 @@ export const ELDRITCH_LOCAL: Covers = {
     ['Stolen sign improves the traffic', 'A passenger took down a “no stopping” sign, so that Mr Gloopkins could stop. We ought to be angry, but he looked so happy.'],
   ],
 
+  /* Professor Gillworthy */
+  'Passenger switches off if asked': [
+    ['Passenger pretends to sleep through questions', 'A passenger was asked “Why?” and pretended to be asleep. Somebody under the harbour has been doing that for thirty years.'],
+    ['Professor’s question sends passenger to sleep', 'Professor Gillworthy asked a passenger why, and the passenger went to sleep. It was not magic. We have been to his lectures.'],
+  ],
+  'Passenger ruins twelve chapters': [
+    ['Two words ruin a book about people', 'A passenger said “Why not?” and Professor Gillworthy crossed out twelve chapters. Somebody under the harbour wanted to read those.'],
+    ['Professor has to write twelve chapters again', 'A passenger said “Why not?” and Professor Gillworthy crossed out twelve chapters. That was not a curse. That was an editor.'],
+  ],
+  'Umbrella explained to professor': [
+    ['Professor finds out what wind does to umbrellas', 'A passenger told Professor Gillworthy what happens to umbrellas in the wind, and he went very quiet. The wind is collecting them.'],
+    ['Umbrella upsets professor from Low Tide', 'Professor Gillworthy was told that umbrellas turn inside out in the wind. Nothing is wrong with the umbrella. It is the wind.'],
+  ],
+  'Nobody knows why, says professor': [
+    ['Nobody can tell the professor why', 'Professor Gillworthy asked a passenger “Why?” and the passenger did not know. We know who does. It will be up any day now.'],
+    ['Professor asks why, and does not ask us', 'Professor Gillworthy asked a passenger “Why?” and got no answer. It is usually the pipes. He only had to ring.'],
+  ],
+  'Good answer rushed to university': [
+    ['Professor races off with an answer about people', 'A passenger gave Professor Gillworthy such a good answer that he drove away with it. He has not told us. Should we sit down first?'],
+    ['Professor speeds, because library shuts at five', 'Professor Gillworthy drove to the university as fast as he could, with a passenger’s answer. The library does shut at five.'],
+  ],
+
+  /* Agent Morrow */
+  'Voice in boot agrees it’s a cat': [
+    ['Voice in taxi boot says that it is a cat', 'Something in Agent Morrow’s boot was called a cat by a passenger, and it said thank you. We have never met a cat with manners.'],
+    ['Cat in taxi boot says thank you', 'A passenger heard a cat in Agent Morrow’s boot, and it said thank you. That is just how some cats sound. They want feeding.'],
+  ],
+  'Neighbours found in taxi boot': [
+    ['Somebody lives at the back of a taxi boot', 'There is a small door in Agent Morrow’s boot, and the neighbours came out of it to complain. So they are awake down there.'],
+    ['Neighbours complain about noise from taxi', 'Agent Morrow’s neighbours came out of a door in her boot, to complain. They build houses anywhere now. We blame the council.'],
+  ],
+  'Cat in boot can’t stay': [
+    ['Talking cat will not say where it is going', 'A cat in Agent Morrow’s boot asked her the time, and said that it could not stay. It was dressed to meet somebody important.'],
+    ['Cat learns to talk from a parrot', 'A cat in Agent Morrow’s boot asked her what time it was, and left. Cats cannot talk. It had picked that up from a parrot.'],
+  ],
+  'Cat in boot only a cat': [
+    ['Knocking in taxi boot is a disappointment', 'Something knocked in Agent Morrow’s boot, and it was an ordinary cat. We had put out the good plates. She gave it a cuddle.'],
+    ['Knocking in taxi boot was only a cat', 'Something knocked in Agent Morrow’s boot, and it was a cat. We have waited years to print that. We are having it framed.'],
+  ],
+  'Ghost shows taxi through wall': [
+    ['Ghost takes Agent Morrow through a wall', 'A ghost in Agent Morrow’s boot showed her taxi the way through a wall. We have always wondered how they do it. They know a way.'],
+    ['Taxi goes through wall that had a hole in it', 'A man in Agent Morrow’s boot showed her the way through a wall. He was very pale, but he had been in a boot all day.'],
+  ],
+  'Two agents don’t see each other': [
+    ['Two women agree that neither of them was there', 'Agent Morrow met somebody from her own office, and they both said that they had seen nobody. We saw them. We have been asked not to.'],
+    ['Woman walks past Agent Morrow at work', 'Agent Morrow met a woman from her own office, and neither of them saw the other. It is a big office, and the bulbs have gone.'],
+  ],
+
+  /* Madame Vellum */
+  'Passenger reads all forty pages': [
+    ['Thirty pages of a spell are about one spoon', 'A passenger read all forty pages of Madame Vellum’s terms, and thirty were about a spoon. Somebody very old wants that spoon.'],
+    ['Passenger reads terms, and needs no magic', 'A passenger read all of Madame Vellum’s terms, so she drove there by road. Most magic goes away if somebody reads it first.'],
+  ],
+  'Satnav says the word': [
+    ['Satnav breaks a spell with one word', 'Madame Vellum had made the road shorter, and then the satnav said “left”. We have always thought that somebody lives in there.'],
+    ['Satnav takes taxi back to where it started', 'Madame Vellum’s taxi was nearly there, and then the satnav took it back to the start. Ours does that daily, with no spell.'],
+  ],
+  'Pointing also against terms': [
+    ['Passenger points left, and a spell stops', 'A passenger could not say “left”, so they pointed, and it broke Madame Vellum’s spell. Something looked where they pointed.'],
+    ['Taxi does not allow pointing, says page six', 'A passenger pointed, and Madame Vellum’s terms do not allow it. There is a drawing of a finger. That is only good manners.'],
+  ],
+  'Passenger finds gap in terms': [
+    ['Passenger gets round a spell in three words', 'A passenger said “the other right” all the way, and Madame Vellum’s spell let them. It is not cross. It is thinking about it.'],
+    ['Clear directions get taxi there early', 'A passenger called left “the other right”, and Madame Vellum got there early. It was not a spell. She was being told the way.'],
+  ],
+  'Road folds up, gets bill': [
+    ['Road folds itself up for Madame Vellum', 'Nobody in Madame Vellum’s taxi said the word, and the road folded up. It is nice when something under us makes an effort.'],
+    ['Road is shorter when nobody talks', 'Madame Vellum says that she made a road shorter, and has sent it a bill. It was always that long. Talking makes it feel longer.'],
+  ],
+
+  /* Reverend Tuesday */
+  'Passenger on tea rota until March': [
+    ['Club that wants the moon has enough tea', 'A passenger made forty-two teas for the Friends of the Moon, and is on the rota until March. We do hope that there is a March.'],
+    ['Club finds somebody who can make tea', 'A passenger made forty-two teas for a club, and remembered the sugar. They say that it is about the moon. It is a tea club.'],
+  ],
+  'Club pulls town hall loose': [
+    ['Town hall comes loose, so we looked under it', 'The Friends of the Moon pulled a rope, and the town hall came loose. We looked underneath. Nobody was in, but the bed was warm.'],
+    ['Nobody had screwed the town hall down', 'The Friends of the Moon pulled a rope, and the town hall moved. Nobody had screwed it down. We wrote to them about that in May.'],
+  ],
+  'Cloud pulled down, given tea': [
+    ['Cloud comes down on a rope, and has some tea', 'The Friends of the Moon pulled down a cloud, and gave it some tea. We asked it what is up there. It talked about the biscuits.'],
+    ['Club gives tea to some fog', 'A club says that it pulled down a cloud, and gave it some tea. A cloud on the ground is only fog. The rest of it was the urn.'],
+  ],
+  'Moon moves an inch, says club': [
+    ['The moon is one inch nearer than yesterday', 'The Friends of the Moon pulled, and the moon moved an inch. They were watching the moon. We were watching the sea, and it stood up.'],
+    ['Club moves an inch, and blames the moon', 'The Friends of the Moon say that the moon moved an inch. It was the club that moved. The grass was wet, and they were pulling.'],
+  ],
+  'Something pulls back on rope': [
+    ['Something up there pulls the rope back', 'Reverend Tuesday’s club pulled at the moon, and something pulled back. We have only been listening to the harbour. How rude of us.'],
+    ['Breeze moves taxi by four streets', 'A taxi went up with Reverend Tuesday’s rope, and landed four streets away. It was a breeze. Nobody spilled any tea, so a light one.'],
+  ],
+  'Moon reads leaflet, moves over': [
+    ['Second moon reads a leaflet, and backs away', 'Reverend Tuesday gave the second moon a leaflet about his rope, and it moved over. Nobody has shown one to the first moon.'],
+    ['Leaflet gets something large to move over', 'Reverend Tuesday gave a leaflet to something big and white in the road, and it moved. It was a lorry. Leaflets do work.'],
+  ],
+  'Plumber paid to hear lecture': [
+    ['Plumber is told that the city should be wet', 'Professor Gillworthy told a plumber that nothing is leaking, and that it should all be wet. We have said so for thirty years.'],
+    ['Professor is wrong about pipes for an hour', 'Professor Gillworthy told a plumber that there was no leak. She is paid by the hour, so she let him. It was the pipes.'],
+  ],
+
   /* What can happen anywhere, and only goes like this here */
   'Taxi arrives yesterday, has to wait': [
     ['Taxi arrives before today does', 'A taxi took a short cut, and it arrived yesterday, so it had to wait for today to come. We have always said that there was a way in.'],

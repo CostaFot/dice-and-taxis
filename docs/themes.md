@@ -214,6 +214,38 @@ A big soft step, and another one, and then a squeeze. Then all of it again, beca
 
 - **Eldritch City:** Two big soft steps and a squeeze, on the largest instruments there were. In the middle somebody’s whistling while they look for their keys. He does it all back for them, including dropping the keys.
 
+## Professor Gillworthy
+
+He plays you something, and then he plays it again, correctly. Anybody who joins in gets put right as well. By the end he’s nearly enjoying himself, and he’d like that left out of the notes.
+
+`D4*2 F#4' A4' B4*2 A4' . | G4*2 E4' F4' . . . . | D4*2 F#4' A4' C#5^B4*2 A4' . | G4*2 E4' F#4' D4*2! . .`
+
+- **Eldritch City:** A bassoon gives the lecture and a harpsichord turns the pages. A saw at the back only wants to whistle it. It gets corrected twice, and then the bassoon gives up and goes along with it.
+
+## Agent Morrow
+
+Something creeps up the stairs, one step at a time, and stops outside the door. Then there’s a sigh and a rubber stamp. It’s never what you were afraid of, and it’s always another form.
+
+`C4' . Eb4' . D4' . F4' . | Eb4' . G4' . F#4*2 . .`
+
+- **Eldritch City:** Plucked strings on the stairs, and a clarinet that’s had a long day. The third thing goes up twice as many stairs, and it’s a cat. Then she gets four bars of an evening off, and four more, and there’s somebody on the stairs.
+
+## Madame Vellum
+
+An elegant dance with a clause in it. Whenever she gets to the top note, the whole room has to stop. She lets them wait, she signs something, and then they may carry on.
+
+`A4*3 G#4 A4 B4 | C5*2 B4*2 E5*2 | D5*3 C5 D5 F5 | A5*4 . .`
+
+- **Eldritch City:** A hotel ballroom, and an oboe that’s charging by the hour. The band stops dead on the top note, every time. Near the end they try it without her, and they stop there all by themselves, to be on the safe side.
+
+## Reverend Tuesday
+
+A jolly tune for a lot of people on one rope. It goes up a step each time they pull, and something very big and very low comes down a step to meet it. They let go, and everybody claps, and there’s tea.
+
+`G4' B4' D5' G4' E5*2! D5' . | C5' A4' B4' F#4' G4*2! . .`
+
+- **Eldritch City:** An accordion, a fiddle, and as many hands as there are. Whatever’s on the other end is a horn and a lot of humming. While they’re having their tea, it tries the tune by itself, slowly, and gets it right.
+
 ## Uncle Cardboard
 
 Three notes, used for everything, because they still work. The last one’s been put back slightly wrong and there are seven beats to a bar, so the whole thing leans.

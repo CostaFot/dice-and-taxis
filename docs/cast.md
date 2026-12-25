@@ -84,6 +84,17 @@ them enough. `gossip.ts` is what the drivers think of each other, and `chat.ts` 
 | Una Ware and CABBY | CABBY would like you to like it. Una would like to know what that's like |
 | Evelyn Tide and Brenda Stopwatch | Brenda would tell the tide off for being early. Evelyn would ask it if everything was all right at home |
 | Mr Gloopkins, Dollop and CABBY | Dollop wants a bun, CABBY wants to be liked, and Mr Gloopkins would like to know where to put this |
+| Professor Gillworthy and Professor Chronos | She knows what you'll do. He knows why you shouldn't have |
+| Professor Gillworthy and The Examiner | The Examiner's marking you. Gillworthy's marking everybody, back to the first one who got out of the sea |
+| Professor Gillworthy and Una Ware | They're both studying people. Una hopes to be asked to join in |
+| Agent Morrow, Norman and Auntie Cassandra | They can't prove it. She can, and she's trying not to |
+| Agent Morrow and Evelyn Tide | The same department. Evelyn thinks that the form helps |
+| Agent Morrow and Mr Snooze | He's asleep. She remembers it |
+| Madame Vellum, Hexa and Clementine | Hexa wants something for itself. Clementine wishes that you wouldn't. Madame Vellum wants nobody to say “spoon” |
+| Madame Vellum and Hester Bramblewick | One of them's a plumber, and the other one's a firm of architects |
+| Madame Vellum and Ms Tanaka | Ms Tanaka's rules make sense |
+| Reverend Tuesday and Sister Bernadette | She's really a nun. Reverend's only his first name |
+| Reverend Tuesday and Big Teddy | Teddy wants everybody to get home safe. Reverend Tuesday wants everybody to hold the rope |
 | Mr Gloopkins and Tiny | They both hug. She's afraid of breaking you, and he's afraid of letting go too soon |
 | Uncle Cardboard, Priya and Hester Bramblewick | Any of them can mend it with what's in the glovebox. Priya's stays mended, and Hester's comes into leaf |
 
@@ -185,6 +196,10 @@ than starting a new one.
 | The piano part | Lyra's written one for Misty's sigh | Lyra |
 | Counting in | Lyra counts Viola in on four. Viola comes in on six | Both of them |
 | The show that she wasn't in | Viola walked out of Carrie Mehome's. Priya's mended the door | Carrie Mehome, Priya |
+| Bringing the moon down | Reverend Tuesday's going to, for an afternoon. Doris got him the rope, Tiny's at the front of it, Norman says that it's a lamp post, Madame Vellum's sent a price, and Evelyn's asked for it in writing | Reverend Tuesday, Doris, Tiny, Norman, Evelyn, Madame Vellum, Agent Morrow, Professor Gillworthy |
+| “Spoon” | Nobody's allowed to say it near Madame Vellum. Teddy did, and his kettle's never been the same. It's all that Kev can think about | Madame Vellum, Kev |
+| The heron | Madame Vellum's put one in her terms. Hexa wishes that it had thought of that, and Pablo's got one for a muse | Madame Vellum, Hexa |
+| The induction | Evelyn showed Agent Morrow round on her first day, and then the other Evelyn did. Morrow's got two mugs | Agent Morrow |
 | A second ahead | The Smudge thinks that she is. Professor Chronos beat her by a week | Both of them |
 
 ## The regulars
@@ -815,8 +830,9 @@ audience is never going to know.
 
 ## Locals
 
-Two for each city, and they never drive in another one. They're from Costa's note on city stages, which came with
-three lines each, and those stay as they are.
+Two for each city and six for Eldritch City, and they never drive in another one. The first six are from Costa's note
+on city stages, which came with three lines each, and those stay as they are. The six in Eldritch City are his
+brother's.
 
 ### Brenda Stopwatch
 
@@ -985,6 +1001,104 @@ exactly what he's told.
 - **Not settled:** who made him.
 
 He's got two eyes and a bow tie, and he's never wet, sticky or full of anything. What's funny is what he was told.
+
+### Professor Gillworthy
+
+*The Big Bang Theory.* Eldritch City. He's from Low Tide, and he teaches people to fish. That's people as a subject,
+and the fish are the students. He drives a taxi so that he can see some up close.
+
+- **In the data:** `gillworthy` · Field notes · hiding Peer review.
+- **Sounds:** a lecture that you're lucky to have got into. He's being patient, and he'd like you to know that.
+- **Notices:** what people carry to put up with the weather. Coats, umbrellas, boats.
+- **Gets wrong:** what any of it's for. He's sure about all of it, and he's got a diagram.
+- **Takes seriously:** evidence, footnotes, and the sea, which is most of the planet.
+- **Laughs at:** people as a design, and mostly at what they do about it. Never at you, or at how anybody looks. You're
+  doing very well, considering.
+- **Pleased:** “Excellent. I may have to move you up a chapter.”
+- **When it goes wrong:** “I've seen worse, but I had to go to a museum.”
+- **Caught out:** “I respect the law. I've read all of it, and I've sent them corrections.”
+- **Means it:** “Don't mind the notebook. It's only about you.”
+- **People:** his students, who are mostly fish. Nobody puts a hand up.
+- **Secret:** what's in the last chapter.
+- **Music:** he plays you something, and then he plays it again, correctly. Somebody at the back only wants to whistle
+  it, and gets put right as well. By the end he's nearly whistling.
+- **Not settled:** which university.
+- **Used to be:** Professor Gilliam, until 25 December 2026. That's the name of somebody who makes films.
+
+He's clever, he's kind underneath, and what's funny is that he thinks it doesn't show. He isn't rude because of where
+he's from. He's rude because he's a professor.
+
+### Agent Morrow
+
+*BoJack Horseman.* Eldritch City. She looks into the impossible for the Department of Unusual Affairs. It's all real,
+and she wishes that it wasn't, because the real ones have more forms.
+
+- **In the data:** `morrow` · Only the wind · hiding Seen worse.
+- **Sounds:** the end of a long shift. She's always telling the truth, because lying takes longer.
+- **Notices:** glowing. She'd rather not have.
+- **Gets wrong:** nothing. That's what's so tiring.
+- **Takes seriously:** cats, ordinary queues, and anything with one page.
+- **Laughs at:** the Department, very quietly. Never at anybody who's seen something. They're always right.
+- **Pleased:** “And nobody vanished. That's a good day, where I work.”
+- **When it goes wrong:** “I'll put it down as weather. Most of my career's down as weather.”
+- **Caught out:** “I've got a badge as well. It opens the car park.”
+- **Means it:** “You've only got one shadow. I checked. You've no idea how nice that is.”
+- **People:** Pam from upstairs, who hasn't seen her, either. Evelyn, who showed her round on her first day, twice.
+- **Secret:** the case that she's never closed.
+- **Music:** something creeps up the stairs, one step at a time, and stops outside the door. Then there's a sigh and a
+  rubber stamp. It happens again. It's never what you were afraid of.
+- **Not settled:** what's in the boot.
+
+She isn't frightened, she isn't losing her mind and nobody doubts her. She's tired, and it's the paperwork. Norman and
+Auntie Cassandra wish that it was true. She knows that it is, and she'd like the afternoon off.
+
+### Madame Vellum
+
+*Blackadder.* Eldritch City. She used to be a witch, and now she's a consultant. It's the same work with an invoice.
+Whatever she does for you works, and there's always one condition, and it's always very odd.
+
+- **In the data:** `vellum` · Success fee · hiding Outside the terms.
+- **Sounds:** expensive, calm and exact. She's never had to repeat herself, and she'd charge for it.
+- **Notices:** who's read the terms.
+- **Gets wrong:** nothing that she'd call a mistake. It's “phase one”.
+- **Takes seriously:** the wording. It's what the rest of it is made of.
+- **Laughs at:** people who sign first. Never at somebody who's asked for help, and she always gives it.
+- **Pleased:** “Delivered on time, and nobody had to kiss anybody.”
+- **When it goes wrong:** “Somebody said the word. I'm not cross. I only want to know who.”
+- **Caught out:** “The law has terms and conditions as well. Mine are older.”
+- **Means it:** “A returning client. You'll find that I've added a page.”
+- **People:** clients. One's a frog, and he left her five stars. One's got eternal youth, monthly.
+- **Secret:** what the conditions are for.
+- **Music:** an elegant tune that everybody's dancing to, with a clause in it. Whenever she gets to the top note, the
+  whole room has to stop. She lets them wait, and then they may carry on.
+- **Not settled:** why it's “spoon”.
+
+It's always a word, a day or a direction. It's never a soul, a favour or a debt, because Hexa and Clementine do those,
+and it's never string, because that's Hester.
+
+### Reverend Tuesday
+
+*Discworld.* Eldritch City. He runs a lovely little group with a rota, a tea urn and a newsletter. They're going to pull
+the moon down for an afternoon.
+
+- **In the data:** `tuesday` · Many hands · hiding There's a raffle.
+- **Sounds:** the notices at the end of a meeting. Everybody's thanked, and one of the notices is alarming.
+- **Notices:** who might be free in the spring.
+- **Gets wrong:** which part of it people are worried about. He thinks that it's the parking.
+- **Takes seriously:** the rota, the rope, and nobody feeling left out.
+- **Laughs at:** nothing, but he's delighted. Never at anybody for not joining in.
+- **Pleased:** “Thank you, everybody! That's going on the noticeboard, next to the warning.”
+- **When it goes wrong:** “Never mind! We'll call that a practice. We've had lots of those.”
+- **Caught out:** “They've been to two of our meetings. They took a lot of photographs.”
+- **Means it:** “If it goes dark one afternoon, that's us. Don't worry, and do wave.”
+- **People:** the Friends of the Moon. Joan brings a cake, and Malcolm brings a winch.
+- **Secret:** what the afternoon's for.
+- **Music:** a jolly tune for a lot of people on one rope. It goes up a step each time they pull, and something very big
+  and very low comes down a step to meet it. Everybody claps.
+- **Not settled:** what they'll do if it works.
+
+Nobody in the group believes in anything. It's a hobby, like a model railway. There's no church, no prayers, no chosen
+ones and no end of the world, and nobody's ever been tricked into it. They've got a bit of a plan, and biscuits.
 
 ## Legends
 
@@ -1507,15 +1621,15 @@ They're meant to be as different as the drivers are, and not all of them are tun
 
 | | |
 | --- | --- |
-| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh, Commander Flockhart |
+| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh, Commander Flockhart, Madame Vellum |
 | Hardly anything | Tiny, Mr Snooze, The Examiner, Old Man Flashstep, Una Ware |
-| One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick, Mr Gloopkins |
+| One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick, Mr Gloopkins, Reverend Tuesday |
 | Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Ruts, Misty |
 | Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird, DriverGuy |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift, Evelyn Tide |
-| Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie, Viola |
-| Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Smudge, Voltage, Clementine, Dollop |
+| Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie, Viola, Professor Gillworthy |
+| Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Smudge, Voltage, Clementine, Dollop, Agent Morrow |
 
 The ones to check against each other by ear are Keith & Marge, Clementine, Zip and The Smudge, who've all got an
 echo in them, Priya and Gearshift, who both share a line out, and Carrie Mehome and The Examiner, who both keep

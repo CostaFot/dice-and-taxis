@@ -15,7 +15,7 @@ import { Opens } from './Dossier.tsx';
 import { FIELD, useStatusBar } from './hooks.ts';
 import { Corner, Sheet } from './parts.tsx';
 import { game, useStore } from './store.ts';
-import { FromAfar, localsOf } from './Where.tsx';
+import { facesOf, FromAfar, localsOf } from './Where.tsx';
 
 /**
  * Whatever's new at the end of a day, and the last thing anybody sees of it. Everything starts face down. A finger turns
@@ -79,10 +79,10 @@ const Place = ({ id }: { id: CityId }) => (
         <Emblem id={id} size={24} />
         {CITIES[id].name}
       </strong>
-      <span>You can go there now. These two only work there.</span>
+      <span>You can go there now. These two only work there{localsOf(id).length > 2 && ', and so do some others'}.</span>
     </span>
     <span className="where-locals">
-      {localsOf(id).map((d) => (
+      {facesOf(id).map((d) => (
         <Somebody key={d.id} id={d.id} />
       ))}
     </span>

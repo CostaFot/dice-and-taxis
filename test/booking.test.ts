@@ -180,7 +180,7 @@ describe('offers', () => {
 });
 
 describe('the marketplace', () => {
-  it('keeps the two locals to their own city, and shows you plenty of them there', () => {
+  it('keeps the locals to their own city, and shows you plenty of them there', () => {
     const cities = [...new Set(APPOINTMENTS.map((item) => item.city ?? 'normal'))];
     for (const city of cities) {
       const seen = new Map<DriverId, number>();
@@ -188,7 +188,7 @@ describe('the marketplace', () => {
         for (const offer of booking({ city, seed }).market.slots) if (offer) seen.set(offer.driver, (seen.get(offer.driver) ?? 0) + 1);
       }
       const locals = DRIVERS.filter((item) => item.city === city);
-      expect(locals).toHaveLength(2);
+      expect(locals.length).toBeGreaterThanOrEqual(2);
       for (const { id } of DRIVERS.filter((item) => item.city && item.city !== city)) expect(seen.has(id), `${id} in ${city}`).toBe(false);
       const usual = DRIVERS.filter((item) => !item.city && seen.has(item.id)).map((item) => seen.get(item.id) as number);
       const average = usual.reduce((sum, times) => sum + times, 0) / usual.length;

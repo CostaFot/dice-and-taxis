@@ -460,13 +460,13 @@ note calls the City of Unreason. Eldritch City came later that day, from his bro
 that one is further down. You pick one before the day starts.
 
 - **You pick one every day,** on a screen of its own after “Start day 1”. One tap and you're there. A card
-  shows the roads, a few of the landmarks and the two drivers who are only ever in that city. Those two
+  shows the roads, a few of the landmarks and two of the drivers who are only ever in that city. Those two
   don't open their dossiers from here, because the whole card's one button.
 - **Your level, your perks and who you know go with you.** It's your level that opens them, wherever you got it, and
   there's nothing one of them is better for.
 - **A city is somewhere else, and not another game.** The booking, the dice, the money and the length
   of the day are the same everywhere. What's different is the roads, the landmarks, what's on, the
-  weather, two of the drivers and what the taxi looks like.
+  weather, a few of the drivers and what the taxi looks like.
 - **What's in the road does something to the road.** Every event has a handful of places it can be, and
   is at one of them. The roads there are shut or slow, rides go round what's shut, and every time on
   the screen has counted it. There's always another way, and it's never more than seven minutes.
@@ -482,8 +482,9 @@ that one is further down. You pick one before the day starts.
   blame has a sign over it. You can tell without reading the card.
 - **“Anyone who knows the city” is a list,** in `good-at.ts`, and a driver on it has the number next to
   their trait while it counts. Nobody should have to guess who it means.
-- **The two locals turn up more than their share.** You'd have to be lucky to see them otherwise. Since they
-  started taking turns like everybody else it's twice their share and not four times.
+- **The locals turn up more than their share.** You'd have to be lucky to see them otherwise. Where there are two of
+  them it's about twice their share. Eldritch City has six, and they get a bit less each (`MARKET.locals`), or nearly
+  half of who's on offer there would be one of them. It's a third.
 - **The app points landmarks out as you pass them,** once each. Tap one to hear it again. It's a line of small
   type with no picture, because the landmark's right there, and it keeps quiet while there's news on the map.
 - **Going over or under is quicker.** A skyway takes 0.45 of what the same distance takes on the ground, and
@@ -526,8 +527,15 @@ for it.
   counts it and nothing moves it. Anybody can say that they feel a bit odd today.
 - **None of it's a new rule.** Evelyn's tide is a gauge like the others, the wrong doors are a portal, and what's in
   the road does what it does in any other city.
-- **Two drivers to start with.** Evelyn Tide and Mr Gloopkins came first. Professor Gilliam, Agent Morrow, Madame
-  Vellum and Reverend Tuesday are a second round.
+- **It's got six drivers of its own.** Evelyn Tide and Mr Gloopkins came first. Professor Gillworthy, Agent Morrow,
+  Madame Vellum and Reverend Tuesday came the day after. The professor was Gilliam in Costa's brother's notes, which
+  is the name of somebody who makes films. “Which city?” still only shows the first two, and so does the page that
+  says that it's open.
+- **None of the four needed a new rule either.** No gauge, no favour and no debt. The professor is slow and hardly
+  anything goes badly wrong, Agent Morrow gets better when there's more going on, Madame Vellum charges for it when it
+  works, and Reverend Tuesday is cheap, likes a crowd and has a raffle.
+- **Nobody believes in Reverend Tuesday's moon.** It's a hobby with a rota. There's no church in it and no end of the
+  world, and the joke is only ever how well organised they are.
 - **When Evelyn changes, what's funny is the paperwork.** She keeps her glasses and her badge on, whichever of them she
   is, and neither of them's any worse to be driven by.
 - **The inspector hasn't got a perk there.** He's in a diving bell, and the three perks from the other cities work on

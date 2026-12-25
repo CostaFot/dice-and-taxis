@@ -719,5 +719,148 @@ export const ELDRITCH_SCENES = {
       </>
     ),
   },
+  fieldWork: {
+    back: 'street',
+    outside: () => (
+      <>
+        {/* Figure one. */}
+        <Ink width={3}>
+          <path d="M32 200l20-74M146 200l-20-74" stroke="#8A5A34" strokeWidth={7} />
+          <path d="M14 18h146v124H14z" fill="#C98C4E" />
+          <path d="M22 26h130v108H22z" fill="#2F5E4D" />
+        </Ink>
+        <g fill="none" stroke="#F4FFF0" strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round">
+          <circle cx={82} cy={74} r={9} />
+          <path d="M82 83v24M82 107l-9 18M82 107l9 18M82 90l-14 9M82 90l14-6M96 103V52M72 55q24-26 48 0-6-5-12 0-6-5-12 0-6-5-12 0-6-5-12 0zM96 103q0 7 6 5" />
+          <path d="M126 82l-20-14M112 67l-7 0 2 7M52 122h12M59 117l6 5-6 5" stroke="#FFC94D" />
+        </g>
+        <Words x={130} y={92} size={16} fill="#FFC94D" lines={['WHY?']} />
+        <Words x={38} y={118} size={13} fill="#FFC94D" lines={['ONLY', 'TWO']} />
+        <Words x={46} y={42} size={15} fill="#F4FFF0" lines={['PEOPLE']} />
+        {/* The class. He's brought his own water. */}
+        <At x={190} y={168} s={0.92}>
+          <Ink width={2.8}>
+            <path d="M-22-50h44q13 14 13 28 0 20-19 24h-32q-19-4-19-24 0-14 13-28z" fill="#BDEBFF" />
+            <path d="M-33-32q8-5 16 0t17 0 17 0 16 0q2 6 2 10 0 20-19 24h-32q-19-4-19-24 0-4 2-10z" fill="#5CC8F2" />
+            <path d="M-26-50h52" strokeWidth={6} />
+            <path d="M12-14q9-9 15-8-3 8 0 16-7 1-15-8z" fill="#FF8A1F" />
+            <path d="M-19-14c4-13 26-13 32 0-6 13-28 13-32 0z" fill="#FF8A1F" />
+            <circle cx={-9} cy={-16} r={2} fill={INK} stroke="none" />
+            <path d="M-17-11q4 2 7 0" strokeWidth={2} />
+            <path d="M-21-25L-4-32l17 6-17 7z" fill="#22355C" strokeWidth={2.4} />
+            <path d="M13-26v8" stroke="var(--cab)" strokeWidth={2.6} />
+          </Ink>
+        </At>
+      </>
+    ),
+  },
+  bootKnock: {
+    back: 'old',
+    outside: () => (
+      <>
+        {/* She's got the form out already. She's only got to tick it. */}
+        <At x={84} y={104} turn={-4}>
+          <Ink width={3.2}>
+            <path d="M-62-78H62V92H-62z" fill="#B46A34" />
+            <path d="M-54-68H54V84H-54z" fill="#FFF" />
+            <path d="M-22-86h44v16h-44z" fill="#C9D3D6" />
+            <path d="M-46-22h17v17h-17zM-46 6h17v17h-17zM-46 34h17v17h-17z" fill="#FFF3DC" strokeWidth={2.8} />
+            <path d="M-46-34H46" strokeWidth={2.2} />
+          </Ink>
+          <Words x={0} y={-51} size={19} lines={['A NOISE WAS']} />
+          <g fill={INK} stroke="none" fontFamily="var(--display)" fontWeight={900} fontSize={17}>
+            <text x={-20} y={-7}>THE WIND</text>
+            <text x={-20} y={21}>A CAT</text>
+            <text x={-20} y={49} fill="var(--flame)">OTHER</text>
+          </g>
+          <g fill={INK} stroke="none" fontFamily="var(--display)" fontWeight={700} fontSize={12} textAnchor="end">
+            <text x={48} y={66} fill="var(--flame)">(SEE PAGES 2 TO 46)</text>
+          </g>
+        </At>
+        {/* From behind you. */}
+        <g className="hover">
+          <g transform="rotate(8 188 132)">
+            <g stroke={INK} strokeWidth={6} strokeLinejoin="round" fill="#FFF" fontFamily="var(--display)" fontWeight={900} fontSize={24} textAnchor="middle" paintOrder="stroke">
+              <text x={186} y={124}>KNOCK</text>
+              <text x={194} y={148}>KNOCK</text>
+            </g>
+          </g>
+        </g>
+      </>
+    ),
+  },
+  shortWay: {
+    back: 'roundabout',
+    outside: () => (
+      <>
+        {/* Somebody's covered it up, to be on the safe side. */}
+        <Limb d="M62 200V96" color="var(--steel)" width={6} edge={2.8} />
+        <Ink width={3.2}>
+          <rect x={4} y={18} width={118} height={90} rx={8} fill="#2F5080" />
+          <rect x={10} y={24} width={106} height={78} rx={5} stroke="#FFF" strokeWidth={2.6} />
+          <path d="M104 50H42M60 33L38 50l22 17" strokeWidth={14} />
+          <path d="M104 50H42M60 33L38 50l22 17" stroke="#FFF" strokeWidth={8} />
+          <path d="M22 74l80-4 1 22-80 3z" fill="#FFF3DC" strokeWidth={2.8} />
+          <path d="M18 78l10-8M97 95l10-8" stroke="#EBCB6E" strokeWidth={7} />
+        </Ink>
+        <Words x={62} y={83} size={15} lines={['YOU KNOW']} />
+        {/* It's on page eleven to forty. It's watching. */}
+        <At x={146} y={196} s={0.88}>
+          <Limb d="M-4 0v-46" color="#E5A33A" width={3} edge={2} />
+          <Ink width={2.8}>
+            <path d="M-26-42c4-20 24-30 38-24 14 7 14 22 2 27-12 5-28 4-40-3z" fill="#A9BCCB" />
+            <path d="M-26-42c10 2 24-2 32-14" stroke="#5E7488" />
+            <path d="M8-58c14-10 14-18 6-26-9-9-8-20 2-24" strokeWidth={13} />
+            <path d="M8-58c14-10 14-18 6-26-9-9-8-20 2-24" stroke="#E6EEF2" strokeWidth={7.6} />
+            <path d="M12-118c12-5 20 1 19 9-1 7-13 9-20 4-5-4-4-11 1-13z" fill="#E6EEF2" />
+            <path d="M9-112l31 6-30 5z" fill="#E5A33A" transform="translate(20 0)" />
+            <path d="M20-117q-12-5-24 1" strokeWidth={4} />
+            <circle cx={22} cy={-111} r={2.1} fill={INK} stroke="none" />
+            <path d="M18-115l7 1" strokeWidth={2.2} />
+          </Ink>
+        </At>
+      </>
+    ),
+  },
+  moonRope: {
+    back: 'harbour',
+    outside: () => (
+      <>
+        {/* In front of where it was, so that there's only the one. */}
+        <g transform="translate(42 0)">
+         <g className="bob">
+          <Ink width={3.4}>
+            <circle cx={104} cy={44} r={50} fill="#FFF6D4" />
+          </Ink>
+          <path d="M122-3a49 49 0 0 1 0 94 68 68 0 0 0 0-94z" fill="#EBDDA6" />
+          <Ink width={3.2}>
+            {/* It hasn't said no. */}
+            <path className="blink" d="M86 48v7M116 48v7" strokeWidth={8} />
+            <path d="M79 40q6-4 11-1M112 38q6-5 12 0" strokeWidth={3} />
+            <ellipse cx={101} cy={70} rx={5} ry={6} fill="var(--maroon)" />
+            <path d="M56 24q48 14 96 0" strokeWidth={10} />
+            <path d="M56 24q48 14 96 0" stroke="#E2B877" strokeWidth={5.4} />
+          </Ink>
+         </g>
+        </g>
+        <Ink width={3}>
+          <path d="M22 200v-54" stroke="#5A4630" strokeWidth={9} />
+          <path d="M98 26L20 142q-3 12 9 12h176" strokeWidth={10} />
+          <path d="M98 26L20 142q-3 12 9 12h176" stroke="#E2B877" strokeWidth={5.4} />
+          {/* Joan did the bow. */}
+          <path d="M98 25q-20-8-18-20 14-2 18 20zM98 25q-22 4-22 16 14 4 22-16z" fill="#E2B877" strokeWidth={2.8} />
+        </Ink>
+        <Person x={92} y={205} s={1.25} top="var(--pink)" legs="#5A4630" skin="#8F5A3A" arms="out" look="happy">
+          <Puff width={2.4} fill="#E6E0EA" dots={[[-10, -70, 6], [0, -75, 7], [10, -70, 6], [13, -61, 5]]} />
+        </Person>
+        <LowTider x={138} y={205} s={1.25} top="var(--teal)" legs="#22355C" arms="out" look="happy" />
+        <Person x={184} y={205} s={1.25} top="#C8553D" legs="#22355C" skin="#F1C7A6" arms="out" look="happy">
+          <path d="M-14-65c0-17 28-17 28 0z" fill="#4E62C9" />
+          <path d="M-15-65h30" stroke="#FFF1B0" strokeWidth={4} />
+          <circle cx={0} cy={-80} r={4} fill="#FFF1B0" strokeWidth={2} />
+        </Person>
+      </>
+    ),
+  },
 } satisfies Record<string, SceneArt>;
 

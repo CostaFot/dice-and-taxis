@@ -3,6 +3,7 @@ import { brass, chip, harp, pitch, playLine, timpani } from '../band.ts';
 import { evelynHorn, gloopkinsHorn } from '../eldritch.ts';
 import { about, crunch, hiss, judder, type Kit, knocks, level, mouth, type Points, type Sound, struck, through, tone, up } from '../kit.ts';
 import { bubbles, clang, crowd, ding, engine, hoot, skid, thud, whoosh } from '../props.ts';
+import { LODGE_HORNS } from './lodge.ts';
 import { ONAIR_HORNS } from './onair.ts';
 import { SCIFI_HORNS } from './scifi.ts';
 
@@ -412,6 +413,7 @@ export const CAST_HORNS = {
   zip, xandria, maximus, chronos, rex, blur, momentum, voltage, flashstep,
   grit, burst, madoria, hexa, gearshift, overdrive, pompom,
   evelyn: evelynHorn, shoggoth: gloopkinsHorn,
+  ...LODGE_HORNS,
   ...ONAIR_HORNS,
   ...SCIFI_HORNS,
 } satisfies Partial<Record<DriverId, Sound>>;

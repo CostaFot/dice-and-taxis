@@ -78,10 +78,11 @@ function chooseDriver(run: Run): DriverId | null {
   const ready = new Map(about.map((d) => [d.id, visible.includes(d.id) ? 0 : rested(run, d.id)]));
   const sharing = new Map<Driver['stars'], number>();
   for (const d of about) if (!d.city && !nightsOnly(d)) sharing.set(d.stars, (sharing.get(d.stars) ?? 0) + (ready.get(d.id) ?? 0));
+  const locals = about.filter(({ city }) => city).length;
   const found = pickWeighted(run, about, (d) => {
     const rest = ready.get(d.id) ?? 0;
     if (nightsOnly(d)) return MARKET.nights * rest;
-    if (d.city) return MARKET.locals * rest;
+    if (d.city) return (MARKET.locals(locals) / locals) * rest;
     // Everybody with the same rating shares it, so taking somebody on doesn't make it any commoner. Neither does
     // having seen most of them lately: it's which of them that changes, and not how good they are.
     return rest && (MARKET.mix[d.stars] * rest) / (sharing.get(d.stars) ?? 1);
