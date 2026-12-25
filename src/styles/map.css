@@ -343,8 +343,13 @@
   transform-origin: 0 0;
 }
 
-/* Drawn once and then only moved. See `Squares` in CityMap.tsx. */
-.map-squares {
+/*
+ * Drawn once and then only moved. See `Squares` in CityMap.tsx. The squares say so themselves as well, because Firefox
+ * only keeps something this size if it's not much bigger than the screen, and four rows of four are. Then it draws all of
+ * them again on every frame.
+ */
+.map-squares,
+.map-square {
   will-change: transform;
 }
 .map-square,

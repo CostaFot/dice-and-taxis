@@ -10,6 +10,7 @@ import { PERK_LIST } from '../src/content/perks.ts';
 import { SURGE_REASONS } from '../src/content/words.ts';
 import { FORMS, MOVES, POWERS } from '../src/content/powers.ts';
 import { SONGS } from '../src/content/songs.ts';
+import { cityOf } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { PRESSES } from '../src/content/papers/index.ts';
 import { edition } from '../src/game/edition.ts';
@@ -665,6 +666,18 @@ async function goingOn(page: Page): Promise<void> {
       await open(page, run);
       await check(page, `${width}×${height}, ${id}, booking`);
     }
+  }
+}
+
+/** Everywhere there is to go, in every city. A day only draws five of them, and the narrowest phone's where they'd run over. */
+async function places(page: Page): Promise<void> {
+  const [width, height] = PHONES[0];
+  await page.size(width, height);
+  for (const { id, city = 'normal', at } of APPOINTMENTS) {
+    const run = startRun({ seed: 1, city, loadout: loadoutFor(newSave()) });
+    Object.assign(run.journey, { appointment: id, to: cityOf(city).near(...at) });
+    await open(page, run);
+    await check(page, `${width}×${height}, going to ${id}`);
   }
 }
 
@@ -1437,7 +1450,7 @@ const page = await browser();
 try {
   await page.size(390, 844);
   await page.go(HOME);
-  for (const [name, part] of Object.entries({ nerves, goingOn, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
+  for (const [name, part] of Object.entries({ nerves, goingOn, places, inspector, sums, waiting, kerb, reports, choices, swipes, cast, powers, cards, dossiers, turns, emblems, papers, editions, gossip, chat, photo, home, passengers, where, unlocks, sideways })) if (wanted(name)) await part(page);
   await page.before(`let now = 0; window.requestAnimationFrame = (next) => setTimeout(() => next((now += 100)), 4); window.cancelAnimationFrame = clearTimeout;`);
   for (const [width, height] of wanted('play') ? THREE : []) {
     await page.size(width, height);
