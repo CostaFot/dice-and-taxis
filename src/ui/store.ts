@@ -6,7 +6,7 @@ import { still } from '../fx/Burst.tsx';
 import { isHeld } from '../fx/hold.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
-import { bank, chaseFor, citiesFor, loadoutFor, markedIn, onBasics, perksOwed, type Save, takePerk, tripsIn } from '../game/progress.ts';
+import { bank, chaseFor, citiesFor, journeysOn, loadoutFor, markedIn, onBasics, perksOwed, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { startRun } from '../game/run.ts';
 import { chooseCompany, promisedIn } from '../game/track.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
@@ -187,6 +187,7 @@ export const game = {
       heard: save.heard,
       trips: tripsIn(save),
       shown: save.shown,
+      journeys: journeysOn(save),
       firstDay: save.days === 0,
       basics: onBasics(expecting(save)),
       ...chaseFor(expecting(save), city),

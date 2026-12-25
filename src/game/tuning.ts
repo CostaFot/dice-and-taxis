@@ -21,6 +21,8 @@ export const LULL = { least: 2.5, turning: 3.8 };
 export const STEP = 0.1;
 
 export const JOURNEYS = 5;
+/** Somebody new has this many short days first, with this many journeys in each, so that things open sooner. */
+export const SHORT = { days: 3, journeys: 2 };
 /** Missing this many appointments ends the day. */
 export const LIVES = 2;
 export const START_MONEY = 80;

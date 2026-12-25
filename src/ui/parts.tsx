@@ -16,6 +16,7 @@ import { likely } from '../game/likely.ts';
 import { movesNow } from '../game/powers.ts';
 import { hurryFor, timeLeft } from '../game/time.ts';
 import { told, troubleOf } from '../game/trouble.ts';
+import { journeysIn } from '../game/run.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { ActiveCondition, Band, CityId, DriverId, FormId, Notice, Run, TraitId } from '../game/types.ts';
 import { SOMEBODY } from '../game/you.ts';
@@ -221,13 +222,13 @@ export function Conditions({ run, children }: { run: Run; children?: ReactNode }
   );
 }
 
-/** The day's five appointments, and it's the same five stamps wherever they are: a tick, a cross, the one you're on, and the ones still to come. */
-export function Pips({ run }: { run: Run | null }) {
+/** The day's appointments, and it's the same stamps wherever they are: a tick, a cross, the one you're on, and the ones still to come. */
+export function Pips({ run, of = run ? journeysIn(run) : JOURNEYS }: { run: Run | null; of?: number }) {
   const { index, results, misses } = run ?? { index: -1, results: [], misses: 0 };
   const kept = results.filter((result) => result.onTime).length;
   return (
-    <ol className="pips" aria-label={run ? `Appointment ${index + 1} of ${JOURNEYS}. ${kept} kept, ${misses} missed.` : `${JOURNEYS} appointments`}>
-      {Array.from({ length: JOURNEYS }, (_, i) => {
+    <ol className="pips" aria-label={run ? `Appointment ${index + 1} of ${of}. ${kept} kept, ${misses} missed.` : `${of} appointments`}>
+      {Array.from({ length: of }, (_, i) => {
         const result = results[i];
         const kind = result ? (result.onTime ? 'kept' : 'missed') : i === index ? 'now' : 'later';
         return (
@@ -245,7 +246,7 @@ export const DaySoFar = ({ run }: { run: Run }) => (
   <div className="so-far">
     <Pips run={run} />
     <span aria-hidden="true">
-      {run.index + 1} of {JOURNEYS}
+      {run.index + 1} of {journeysIn(run)}
     </span>
   </div>
 );

@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { cityOf, findRoute, stretches } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import { bank, levelFor, loadoutFor, newSave, perkChoices, perksOwed, scoreRun, takePerk } from '../src/game/progress.ts';
-import { endingOf, minutesFor, nextConditions, nextUp, startRun, waysBetween } from '../src/game/run.ts';
+import { bank, journeysOn, levelFor, loadoutFor, milestoneOf, newSave, perkChoices, perksOwed, scoreRun, takePerk } from '../src/game/progress.ts';
+import { endingOf, minutesFor, moveOn, nextConditions, nextUp, startRun, waysBetween } from '../src/game/run.ts';
 import { isIn } from '../src/game/trouble.ts';
-import { DETOUR, JOURNEYS, levelCost } from '../src/game/tuning.ts';
+import { DETOUR, JOURNEYS, levelCost, SCORE } from '../src/game/tuning.ts';
 import { play, STYLES, type Style } from '../scripts/bot.ts';
-import type { Band, DriverId, Highlight, Ride, Run } from '../src/game/types.ts';
+import type { Band, DriverId, Highlight, JourneyResult, Ride, Run } from '../src/game/types.ts';
 import { booking, fork, newRun, riding, until } from './helpers.ts';
 
 const human = STYLES[0] as Style;
@@ -68,6 +68,26 @@ describe('a day', () => {
     expect(run.results[0]?.missed).toBe('broke');
     perform(run, { type: 'continue' });
     expect(run).toMatchObject({ phase: 'over', ending: 'broke' });
+  });
+
+  it('is over after two appointments for somebody’s first three days, and after five from then on', () => {
+    let save = newSave();
+    const lengths: number[] = [];
+    for (let day = 1; day <= 5; day++) {
+      const run = startRun({ seed: day, loadout: loadoutFor(save), journeys: journeysOn(save) });
+      while (run.phase !== 'over') {
+        // Everything gets there, so nothing else can end it.
+        run.phase = 'results';
+        run.results.push({ onTime: true, stars: 2, deadline: 9, arrivedAt: 1, appointment: run.journey.appointment, highlights: [], drivers: [], review: null } as unknown as JourneyResult);
+        moveOn(run);
+      }
+      expect(run.ending).toBe('complete');
+      expect(milestoneOf(run, { ...save, best: 1e6, editions: { normal: 1 } })).toBe(day <= 3 ? null : 'perfect');
+      expect(scoreRun(run).lines.at(-1)).toMatchObject({ label: day <= 3 ? 'Didn’t miss any' : 'A perfect day', points: SCORE.complete });
+      lengths.push(run.results.length);
+      save = bank(save, run);
+    }
+    expect(lengths).toEqual([2, 2, 2, 5, 5]);
   });
 
   it('never leaves anybody in debt, however badly it goes', () => {

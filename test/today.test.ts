@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DAY_DONE, EVERY_DAY, FIRST_DAY } from '../src/content/words.ts';
-import { JOURNEYS } from '../src/game/tuning.ts';
+import { DAY_DONE, EVERY_DAY, SHORT_DAYS } from '../src/content/words.ts';
+import { JOURNEYS, SHORT } from '../src/game/tuning.ts';
 import type { JourneyResult, Run } from '../src/game/types.ts';
 import { lineFor, sayToday } from '../src/ui/today.ts';
 import { newRun } from './helpers.ts';
@@ -18,21 +18,30 @@ function after(went: string, phase: Run['phase'] = 'brief'): Run {
 describe('what the home screen says about today', () => {
   it('says how many appointments there are, every day', () => {
     const words = ['none', 'one', 'two', 'three', 'four', 'five', 'six'];
-    const number = new RegExp(`\\b(${JOURNEYS}|${words[JOURNEYS]})\\b`, 'i');
-    expect([FIRST_DAY, ...EVERY_DAY].filter((line) => !number.test(line))).toEqual([]);
+    const without = (lines: readonly string[], many: number) => lines.filter((line) => !new RegExp(`\\b(${many}|${words[many]})\\b`, 'i').test(line));
+    expect(without(EVERY_DAY, JOURNEYS)).toEqual([]);
+    expect(without(SHORT_DAYS, SHORT.journeys)).toEqual([]);
+    expect(SHORT_DAYS).toHaveLength(SHORT.days);
   });
 
-  it('has a different line every day until it’s been through them all, and never the first one again', () => {
-    const lines = Array.from({ length: 1 + EVERY_DAY.length }, (_, i) => lineFor(i + 1));
+  it('has a different line every day until it’s been through them all, and never the short ones again', () => {
+    const lines = Array.from({ length: SHORT.days + EVERY_DAY.length }, (_, i) => lineFor(i + 1));
     expect(new Set(lines).size).toBe(lines.length);
-    expect(lines[0]).toBe(FIRST_DAY);
-    expect(lineFor(2 + EVERY_DAY.length)).toBe(EVERY_DAY[0]);
-    expect(Array.from({ length: 100 }, (_, i) => lineFor(i + 2))).not.toContain(FIRST_DAY);
+    expect(lines).toEqual([...SHORT_DAYS, ...EVERY_DAY]);
+    expect(lineFor(SHORT.days + EVERY_DAY.length + 1)).toBe(EVERY_DAY[0]);
   });
 
   it('doesn’t change until something’s happened', () => {
     expect(sayToday(6, null)).toBe(lineFor(6));
     expect(sayToday(6, newRun())).toBe(lineFor(6));
+  });
+
+  it('counts to however many there are today', () => {
+    const short = after('y');
+    short.journeys = SHORT.journeys;
+    expect(sayToday(1, short)).toBe('1 down, 1 to go. Don’t get comfortable.');
+    // One from before there were short days still has all of them to go.
+    expect(sayToday(1, newRun())).toBe(EVERY_DAY[0]);
   });
 
   it('says how many are down and how many are left, whether or not they’ve gone past the results', () => {

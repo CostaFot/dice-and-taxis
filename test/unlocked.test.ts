@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DRIVERS } from '../src/content/drivers.ts';
-import { bank, loadoutFor, newSave, onBasics, OPENINGS, type Save, tripsIn } from '../src/game/progress.ts';
+import { bank, journeysOn, loadoutFor, newSave, onBasics, OPENINGS, type Save, tripsIn } from '../src/game/progress.ts';
 import { startRun } from '../src/game/run.ts';
 import type { DriverId } from '../src/game/types.ts';
 import { chooseCompany } from '../src/game/track.ts';
@@ -70,7 +70,7 @@ describe('what a day’s brought', () => {
       let most = 0;
       let verdicts = 0;
       for (let day = 0; day < 60; day++) {
-        const run = startRun({ seed: day * 31 + 7, loadout: loadoutFor(save), known: save.known, met: save.met, heard: save.heard, trips: tripsIn(save), shown: save.shown, firstDay: day === 0, basics: onBasics(save) });
+        const run = startRun({ seed: day * 31 + 7, loadout: loadoutFor(save), known: save.known, met: save.met, heard: save.heard, trips: tripsIn(save), shown: save.shown, journeys: journeysOn(save), firstDay: day === 0, basics: onBasics(save) });
         play(run, style);
         const after = bank(save, run);
         const unlocks = unlockedBy(save, after);

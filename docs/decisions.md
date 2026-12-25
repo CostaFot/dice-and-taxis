@@ -392,10 +392,11 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
 - **The five appointments have one sign, wherever they are:** five stamps with a number, a tick or a cross in them, and
   “2 of 5” next to them. Under your face they're the same stamps with no room for the numbers. They were dots on one
   screen, dashes on another and only words on a third.
+- **The first three days have two stamps,** because that's how many appointments they've got.
 - **Day 1's home screen says what to do and starts it.** The button's “Start day 1” and not “Where to?”, which was a
   good line and told nobody that there was a day. The drivers are one line, and the villains aren't there, until the
   first day's over. After that you see who you've met, and the others are behind a button that says how many there are.
-- **The home screen has a line for today, and a different one tomorrow** (issue 47). There are 13 after the first day's, and
+- **The home screen has a line for today, and a different one tomorrow** (issue 47). There are 13 after the three for the short days, and
   they go round. Which one it is only depends on the day, so it's the same however often you come back. Once something's
   happened it's “2 down, 3 to go. Good luck.” A missed one isn't “down”: it's “1 made, 1 missed, 3 to go.” “Five to get
   to” went, and so did “2 of 5” on that screen. The five stamps say it already.
@@ -508,8 +509,15 @@ see the complicated parts.
   ones with a gauge, favours to ask for or something you'd owe them. Future City opens at level 5, Fantasy City at 6 and
   Eldritch City at 7. It's one thing at a time, and `OPENS_AT` in `tuning.ts` has the levels. The line about how many
   drivers there are to meet, on day 1, only counts the ones who could turn up.
-- **It doesn't take long.** In simulated games half of new players had the 12 after two days and nine in ten after three.
-  For the cities it's three and four days, four and five, and five and seven.
+- **The first three days have two appointments** (issue 55, 25 December 2026). MikeFot wants somebody new to have a couple of
+  quick rounds and open things sooner. They're days like any other: they count, the companies turn up after them as before, and
+  they pay what they'd pay for two appointments, with the whole bonus for getting to the end. `SHORT` in `tuning.ts` has the numbers, and it goes by how
+  many days a passenger's had, so it's the same for any new one. Day 4 has all five.
+- **Two out of two isn't a perfect day.** It's got its own words, and it isn't five out of five to the city's papers. “The last ride of
+  the day” isn't said either, because it's still the morning.
+- **It doesn't take long.** In 120 simulated games half of new players had the 12 after two days and nine in ten after three.
+  For the cities it's three and four days, five and six, and six and seven. That's about 4 minutes' play for the 12, 6 for Future
+  City, 15 for Fantasy City and 21 for Eldritch City. With five appointments every day it was about 13, 18, 24 and 31.
 - **It isn't there to make it easier,** and it doesn't. With it and the wait below, over 1,000 days for each of three
   kinds of player, they finished 38%, 35% and 49% of their days. Before, it was 39%, 32% and 48%.
 - **Nobody's asked which city while there's only one.** After that the closed ones are on the list too, lying flat, with

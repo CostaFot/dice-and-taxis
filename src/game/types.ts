@@ -1622,6 +1622,8 @@ export interface Run {
   loadout: Loadout;
   phase: Phase;
   index: number;
+  /** How many journeys there are today, if it isn't the usual number. `journeysIn` knows. */
+  journeys?: number;
   money: number;
   misses: number;
   /** Minutes since midnight. */

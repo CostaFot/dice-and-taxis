@@ -4,6 +4,7 @@ import { CITIES } from '../content/cities.ts';
 import { Burst, Salute, setOff } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
 import { cityOf, levelFor, milestoneOf, type Opening, opensNext, perksOwed, type Save, scoreRun } from '../game/progress.ts';
+import { journeysIn } from '../game/run.ts';
 import { JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
 import { unlockedBy } from '../game/unlocked.ts';
@@ -21,6 +22,7 @@ import { Unlocks } from './Unlocks.tsx';
 
 const WORDS = {
   perfect: { title: `${JOURNEYS} out of ${JOURNEYS}`, text: 'Nobody’s ever done that. They’re checking the tapes.' },
+  short: { title: 'All done already', text: 'That was a short day. They get longer.' },
   complete: { title: 'You got through it', text: 'Most people only noticed the one you missed.' },
   late: { title: 'That’s the day over', text: 'Word’s got round. Nobody’s expecting you now, which is a weight off.' },
   broke: { title: 'You’re out of money', text: 'You walk home. You’re the best driver you’ve had all day.' },
@@ -104,7 +106,8 @@ type Page = 'paper' | 'points' | 'perks' | 'unlocks';
 export function DayOver({ run, before, save }: { run: Run; before: Save; save: Save }) {
   const score = scoreRun(run);
   const kept = run.results.filter((result) => result.onTime).length;
-  const words = WORDS[run.ending === 'complete' ? (kept === JOURNEYS ? 'perfect' : 'complete') : (run.ending ?? 'late')];
+  const went = kept === JOURNEYS ? 'perfect' : kept === journeysIn(run) ? 'short' : 'complete';
+  const words = WORDS[run.ending === 'complete' ? went : (run.ending ?? 'late')];
   const owed = perksOwed(save);
   // On a day worth remembering the city's two papers get to comment. If they don't turn up it's an ordinary Detour.
   const rivals = useRivals(milestoneOf(run, before) && cityOf(run));

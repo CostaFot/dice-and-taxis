@@ -54,6 +54,9 @@ import type {
   Way,
 } from './types.ts';
 
+/** How many appointments there are today. */
+export const journeysIn = (run: Pick<Run, 'journeys'>): number => run.journeys ?? JOURNEYS;
+
 export const tierOf = (run: Run): Tier => TIERS[run.index] as Tier;
 
 export const cityFor = (run: Pick<Run, 'city'>): City => cityOf(run.city ?? 'normal');
@@ -332,6 +335,8 @@ export interface StartOptions {
   trips?: Run['trips'];
   /** Drivers who've been on offer lately, latest last. */
   shown?: Run['market']['recent'];
+  /** How many appointments there are, if it isn't the usual number. */
+  journeys?: number;
   /** The very first day starts quietly. */
   firstDay?: boolean;
   /** Only drivers who just drive. */
@@ -346,7 +351,7 @@ export interface StartOptions {
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], firstDay = false, basics = false, unusual, chase, promised, conditions }: StartOptions): Run {
+export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], journeys = JOURNEYS, firstDay = false, basics = false, unusual, chase, promised, conditions }: StartOptions): Run {
   const run: Run = {
     version: 2,
     city,
@@ -389,6 +394,7 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
     notice: null,
     ending: null,
   };
+  if (journeys !== JOURNEYS) run.journeys = journeys;
   if (basics) run.basics = true;
   if (unusual) run.unusual = true;
   if (chase) run.chase = { ...chase, on: chase.on ?? journeyFor(seed) };
@@ -469,7 +475,7 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
   if (onTime) stars = spare >= RATING.early ? 3 : 2;
   else if (arrived && spare > -RATING.nearly) stars = 1;
 
-  if (run.index >= JOURNEYS - 1 || run.misses >= run.loadout.lives) collectDebts(run);
+  if (run.index >= journeysIn(run) - 1 || run.misses >= run.loadout.lives) collectDebts(run);
 
   run.results.push({
     appointment: journey.appointment,
@@ -501,7 +507,7 @@ function collectDebts(run: Run): void {
 /** Why the day's over, once a journey is, or nothing if there's another one. */
 export function endingOf(run: Run): Ending | null {
   if (run.misses >= run.loadout.lives) return 'late';
-  if (run.index >= JOURNEYS - 1) return 'complete';
+  if (run.index >= journeysIn(run) - 1) return 'complete';
   return run.money < CHEAPEST_RIDE ? 'broke' : null;
 }
 

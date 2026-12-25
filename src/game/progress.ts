@@ -11,7 +11,7 @@ import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import type { StartOptions } from './run.ts';
 import { trackAfter } from './track.ts';
-import { CHASE, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, START_MONEY, TRACK } from './tuning.ts';
+import { CHASE, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, SHORT, START_MONEY, TRACK } from './tuning.ts';
 import type { AbilityId, CityId, CompanyId, ConditionId, DriverId, Highlight, Loadout, Loyalty, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
@@ -159,6 +159,9 @@ export const citiesFor = (save: Save): CityId[] => OPEN.filter((id) => isOpen(sa
 /** Whether it's too soon for anybody with a gauge, favours or debts. */
 export const onBasics = (save: Save): boolean => !isOpen(save, OPENS_AT.powers);
 
+/** How many appointments their next day has. The first few are short, for anybody. */
+export const journeysOn = ({ days }: Pick<Save, 'days'>): number => (days < SHORT.days ? SHORT.journeys : JOURNEYS);
+
 /** What's opened between one day and the next. */
 export const openedSince = (before: Save, after: Save): Opening[] => OPENINGS.filter(({ level }) => !isOpen(before, level) && isOpen(after, level));
 
@@ -227,7 +230,7 @@ export function scoreRun(run: Run): Score {
     { label: 'Minutes to spare', count: `${spare}`, points: spare * SCORE.spareMinute },
     { label: 'Money left', count: `ƒ${run.money}`, points: Math.round(run.money * SCORE.florin) },
     ...(run.ending === 'complete' && run.misses === 0
-      ? [{ label: 'A perfect day', count: '', points: SCORE.complete }]
+      ? [{ label: onTime.length === JOURNEYS ? 'A perfect day' : 'Didn’t miss any', count: '', points: SCORE.complete }]
       : run.ending === 'complete'
         ? [{ label: 'Made it to the end', count: '', points: SCORE.complete / 2 }]
         : []),
@@ -243,7 +246,7 @@ export type Milestone = 'perfect' | 'first' | 'best' | 'none';
 
 /**
  * Whether both of the city's papers get to comment on a finished day, and why. It's about one in three: the first in
- * each city, five out of five, the best one yet, and the ones where nobody got anywhere.
+ * each city, five out of five, the best one yet, and the ones where nobody got anywhere. All of a short day isn't five.
  */
 export function milestoneOf(run: Run, before: Save): Milestone | null {
   const kept = run.results.filter(({ onTime }) => onTime).length;

@@ -35,10 +35,14 @@ export const REFRESHED = [
 
 /* What the day's got in it, on the home screen. */
 
-/** The first thing anybody ever reads here, so it has to get them into a taxi. */
-export const FIRST_DAY = 'You’ve got 5 appointments today, no car and not much time. Get a taxi.';
+/** One for each of the short days somebody new starts with. The first is the first thing anybody ever reads here, so it has to get them into a taxi. */
+export const SHORT_DAYS = [
+  'You’ve got 2 appointments today, no car and not much time. Get a taxi.',
+  '2 appointments again. We’re starting you off gently.',
+  'Only 2 appointments today. Tomorrow there are 5, so enjoy this.',
+] as const;
 
-/** One for each day after that, in this order and then round again. They start out dry and lose their nerve. Every one of them says how many appointments there are. */
+/** One for each full day after that, in this order and then round again. They start out dry and lose their nerve. Every one of them says how many appointments there are. */
 export const EVERY_DAY = [
   '5 appointments today. You did this to yourself.',
   'You booked 5 things again. Maybe learn to say no?',

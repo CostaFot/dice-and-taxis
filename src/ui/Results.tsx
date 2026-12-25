@@ -9,9 +9,9 @@ import { FEEL } from '../feel.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
 import { madeOn } from '../game/money.ts';
 import { partedFrom } from '../game/powers.ts';
-import { endingOf, isLastMiss, nextUp } from '../game/run.ts';
+import { endingOf, isLastMiss, journeysIn, nextUp } from '../game/run.ts';
 import { cityOf } from '../game/progress.ts';
-import { JOURNEYS, MARKET } from '../game/tuning.ts';
+import { MARKET } from '../game/tuning.ts';
 import type { Ending, Highlight, JourneyResult, LedgerKind, Run } from '../game/types.ts';
 import { SHOWS } from '../sound/cues.ts';
 import { Opens } from './Dossier.tsx';
@@ -45,11 +45,13 @@ const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay',
 const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'for being on time' };
 
 /** Why there isn't a next one. */
-const NO_MORE: Record<Ending, string> = {
-  complete: 'That was all five',
+const NO_MORE: Record<Exclude<Ending, 'complete'>, string> = {
   late: 'You’ve missed too many',
   broke: 'You can’t pay for another ride',
 };
+
+/** The same, when there just aren't any more. */
+const allOf = (journeys: number): string => (journeys === 2 ? 'That was both of them' : `That was all ${journeys === 5 ? 'five' : journeys}`);
 
 /** What you paid first and what you were paid last. Then what that comes to, and what's in your pocket, which isn't the same thing. */
 function Receipt({ result }: { result: JourneyResult }) {
@@ -257,7 +259,7 @@ export function Results({ run }: { run: Run }) {
         <footer className="actions">
           <button type="button" className="button" onClick={() => game.act({ type: 'continue' })}>
             {over ? 'Finish the day' : 'Next appointment'}
-            <small>{over ? NO_MORE[over] : next && `${run.index + 2} of ${JOURNEYS}: ${appointment(next).title}`}</small>
+            <small>{over === 'complete' ? allOf(journeysIn(run)) : over ? NO_MORE[over] : next && `${run.index + 2} of ${journeysIn(run)}: ${appointment(next).title}`}</small>
           </button>
         </footer>
       </Sheet>

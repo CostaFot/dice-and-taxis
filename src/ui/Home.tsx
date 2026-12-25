@@ -10,8 +10,8 @@ import { DRIVERS } from '../content/drivers.ts';
 import { POWERS } from '../content/powers.ts';
 import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
-import { citiesFor, onBasics, perksOwed, type Save } from '../game/progress.ts';
-import { FAMILIAR, JOURNEYS, OPENS_AT } from '../game/tuning.ts';
+import { citiesFor, journeysOn, onBasics, perksOwed, type Save } from '../game/progress.ts';
+import { FAMILIAR, OPENS_AT } from '../game/tuning.ts';
 import type { CityId, Driver, DriverId, Run } from '../game/types.ts';
 import { bounce } from '../sound/desk.ts';
 import { Boot } from './Boot.tsx';
@@ -99,7 +99,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
   if (save.days === 0) {
     return (
       <p className="lead">
-        There are {DRIVERS.filter((d) => isAbout(d, save)).length} drivers to meet. You only need {JOURNEYS === 5 ? 'five' : JOURNEYS}.
+        There are {DRIVERS.filter((d) => isAbout(d, save)).length} drivers to meet. You only need {journeysOn(save) === 2 ? 'two' : journeysOn(save)}.
       </p>
     );
   }
@@ -263,7 +263,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
         <div className="scroll">
           <div className="today">
             <h1>Day {today}</h1>
-            <Pips run={run} />
+            <Pips run={run} of={run ? undefined : journeysOn(save)} />
             <p className="lead">{sayToday(today, run)}</p>
           </div>
           {run ? (

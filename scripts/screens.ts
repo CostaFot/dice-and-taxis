@@ -7,7 +7,7 @@ import { driver, DRIVERS } from '../src/content/drivers.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
-import { EVERY_DAY, SURGE_REASONS } from '../src/content/words.ts';
+import { EVERY_DAY, SHORT_DAYS, SURGE_REASONS } from '../src/content/words.ts';
 import { FORMS, MOVES, POWERS } from '../src/content/powers.ts';
 import { SONGS } from '../src/content/songs.ts';
 import { cityOf } from '../src/game/city.ts';
@@ -1448,7 +1448,7 @@ async function home(page: Page): Promise<void> {
     if (said !== sayToday(day, run ?? null)) report('doesn’t say what today’s like', where);
     if (button > height) report('the button’s under the edge of the phone', where);
   };
-  for (let day = 1; day < 2 + EVERY_DAY.length; day++) await says(day, '');
+  for (let day = 1; day <= SHORT_DAYS.length + EVERY_DAY.length; day++) await says(day, '');
   for (const went of ['y', 'yy', 'yyy', 'yyyy', 'n', 'yn', 'yyyn']) {
     const run = newRun();
     run.results = [...went].map((made) => ({ onTime: made === 'y', highlights: [] as Highlight[] }) as Run['results'][number]);
