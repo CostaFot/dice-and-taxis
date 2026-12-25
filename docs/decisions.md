@@ -412,9 +412,10 @@ another, with Vampire Survivors as the example again.
 - **Nothing moves when they turn over,** because every card's the size it'll be from the start. Six people, the 12
   and a city fit on a phone 360 by 640 without scrolling. More than that scrolls to whichever's turning.
 - **The 12 stay question marks at home** until you've ridden with them. Here you only see their faces.
-- **It keeps to three flashes a second.** Filmed at night, when they're brightest, and counted a frame at a time, it's
-  two when they open by themselves or all together, and three if somebody taps eight of them in a second. The rings are most of
-  it, so there are two a second at most, and the city waits until all 12 faces are there. Count again after changing it.
+- **It keeps to two flashes a second,** and three's the most there can be. That's filmed at night, when they're brightest, and counted a
+  frame at a time: when they open by themselves, all together, and with somebody tapping eight of them as fast as they can, from
+  either end. The rings are a lot of it, so there are two a second at most. A city and the 12 faces never go off
+  together: whichever's tapped second shakes until the first one's finished, which is a second at most. Count again after changing it.
 - **With less movement asked for,** everything's face up from the start.
 
 ## Four cities
