@@ -416,6 +416,8 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
   next to your money, so that the receipt's only there for anybody who wants to check. The button says what's next, or
   why nothing is.
 - **None of this changes the day.** The money, the dice, the times and what can happen are the same.
+- **Choosing the first driver starts with a card** (MikeFot, 26 December 2026) that says you're trying to get there on time
+  and that drivers may cancel. It's once for each new player, and the clock waits for it.
 
 Claude picked the words, the two or three words for each of the 58 conditions, what the stamps look like, and that a
 missed appointment's warning comes before what happened.
@@ -1354,3 +1356,18 @@ That's from 300 days of each on 25 December 2026.
 - **In the prototype:** heavy rain, dense fog, the Festival of Lids (the parade), football
   derby, transport strike, zombie outbreak, alien invasion and the Deep One. The rest of
   the brief's shortlist is on the board. (See "Four cities" for what's been added since.)
+
+## A best day to beat
+
+MikeFot, 26 December 2026: the best score didn't matter, so make it a goal, maybe with something permanent at the end of
+it, and show the last few days as a chart. The reward and the numbers are Claude's.
+
+- **Four scores to beat in one day,** `GOALS` in `tuning.ts`. Each is worth one extra perk, once. It's a perk you'd
+  have got later by levelling up, so nobody ends up any stronger than the list allows.
+- **It goes by `best` on the save,** so days from before this count. Somebody whose best is 1461 is owed two at once.
+- **A goal pick doesn't use up a level pick.** `perksOwed` adds the goals on top of the level.
+- **It’s at the bottom of the home screen,** because higher up it pushed things that matter more off it (MikeFot, 26
+  December 2026). The button with bars on it, at the end of the row with the day on, scrolls down
+  to it. On the map it was too close to the sound buttons. It isn’t a cup, which looks like achievements.
+- **The chart is the last ten days,** and it starts empty, because older days weren't written down.
+- **With every perk taken** the goals stop being mentioned. The best day and the chart stay.

@@ -23,19 +23,25 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.50.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'You can now ask Clementine for a wish when a roll has only gone Fine. It becomes Brilliant.' },
+      { says: 'A wish is ƒ20, one at a time, and 1 off every roll until you pay. Her card’s a lot shorter, and the dashboard says when a wish is ready.' },
+    ],
+  },
+  {
     version: '0.48.0',
     date: '2026-12-26',
-    changes: [{ says: 'Clementine’s wish is simpler. It’s ƒ20, one at a time, and 1 off every roll until you pay. Her card’s a lot shorter.' }],
+    changes: [{ says: 'On your first day, a card says what you’re here to do, the first time you pick a driver.' }],
   },
   {
     version: '0.47.0',
     date: '2026-12-26',
-    changes: [{ says: 'You can now ask Clementine for a wish when a roll has only gone Fine. It becomes Brilliant, and you owe her the same as ever.' }],
-  },
-  {
-    version: '0.46.1',
-    date: '2026-12-26',
-    changes: [{ says: 'With Clementine, the dashboard now says that her wish is waiting for a roll to go badly.' }],
+    changes: [
+      { says: 'There’s a chart of your last ten days at the bottom of the home screen. The button next to the day takes you to it.' },
+      { says: 'Get 900, 1200, 1500 or 1700 points in one day and you get an extra perk for each. Your best day so far counts.' },
+    ],
   },
   {
     version: '0.46.0',

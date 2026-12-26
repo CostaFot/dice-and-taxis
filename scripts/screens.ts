@@ -168,8 +168,8 @@ async function start(page: Page, save: Save, run?: Run): Promise<void> {
 
 /** Every gauge there is, for somebody who's been told about them all. Otherwise they'd open while something else was being looked at. */
 const GAUGES = Object.values(POWERS).flatMap(({ meter }) => meter?.id ?? []);
-/** And about the stopped clock, which has words next to it until they have. */
-const TOLD: Save['explained'] = [...GAUGES, 'clock'];
+/** And about the stopped clock, which has words next to it until they have, and what they're here to do on their first day. */
+const TOLD: Save['explained'] = [...GAUGES, 'clock', 'welcome'];
 /** How much taller those make a card. */
 const FIRST = 25;
 

@@ -216,5 +216,7 @@ describe('a gauge', () => {
     expect(newSave().explained).toEqual([]);
     const run = called('grit');
     expect(bank({ ...newSave(), explained: ['rage', 'clock'] }, run).explained).toEqual(['rage', 'clock']);
+    // What somebody new is here to do is read once, and finishing the day doesn't forget that they have.
+    expect(bank({ ...newSave(), explained: ['welcome'] }, run).explained).toEqual(['welcome']);
   });
 });
