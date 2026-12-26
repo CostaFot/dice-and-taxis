@@ -1,5 +1,51 @@
 /* The three taxi companies: a card each on the home screen, what's on the card behind that, a line in the driver report
-   and another in the dossier. Their own colours are only ever in the drawings. */
+   and another in the dossier. Each company has a paint (`--livery-*`), which goes on its drivers' cards, its own
+   card and the player's picture once they're its favourite. */
+
+.livery-crown {
+  --livery: var(--livery-crown);
+}
+
+.livery-velocity {
+  --livery: var(--livery-velocity);
+}
+
+.livery-guild {
+  --livery: var(--livery-guild);
+}
+
+/* A driver's card when you're booking: the company's paint behind their picture, and its emblem in the corner of it.
+   There's a lot at that end already, so it's flat colour and nothing else. The light line is for dark cards, where the
+   paint alone can't be seen. */
+.row > .livery {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 68px;
+  border-right: 2px solid var(--cream);
+  border-radius: var(--round) 0 0 var(--round);
+  background: var(--livery);
+}
+
+/* A dark edge round the timer ring. The ring's colours get 3:1 against it, which they wouldn't against the paint. */
+.livery ~ .face {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--outline);
+}
+
+.livery .company-mark {
+  position: absolute;
+  z-index: 2;
+  bottom: -1px;
+  left: 2px;
+  display: flex;
+}
+
+/* A short card has a smaller picture, so it gets less paint. */
+@container row (max-height: 64px) {
+  .row > .livery {
+    width: 62px;
+  }
+}
 
 .companies {
   display: grid;
@@ -15,9 +61,42 @@
   width: 100%;
   padding: 8px 6px 9px;
   border-radius: var(--round);
-  background: var(--card);
+  background: linear-gradient(var(--livery) 0 0) top / 100% 7px no-repeat var(--card);
   font-size: 14px;
   line-height: 1.2;
+}
+
+/* Whoever's picked you is painted all over. It's the same size as the other two. */
+.company.company-mine {
+  background: var(--livery);
+  color: #fff;
+}
+
+.company-mine > svg {
+  box-sizing: content-box;
+  margin: -4px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.company-mine > span:first-of-type {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 800;
+}
+
+.company-mine > span:first-of-type svg {
+  margin-block: -3px;
+}
+
+.company.company-mine small {
+  color: #fff;
+}
+
+.company-mine .company-bar {
+  background: linear-gradient(#fff 0 0) 0 / calc(var(--share) * 100%) 100% no-repeat rgb(255 255 255 / 0.35);
 }
 
 .company strong {
@@ -39,6 +118,22 @@
   margin-top: 5px;
   border-radius: 3px;
   background: linear-gradient(var(--ink) 0 0) 0 / calc(var(--share) * 100%) 100% no-repeat var(--line);
+}
+
+/* The player's picture, for as long as a company's made them its favourite */
+
+.profile .photo-company {
+  outline: 4px solid var(--livery);
+}
+
+.photo-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  padding: 1px;
+  border-radius: 0 9px 0 0;
+  background: var(--cream);
 }
 
 /* The card behind it */

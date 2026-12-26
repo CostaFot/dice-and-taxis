@@ -632,7 +632,6 @@ export type FormId =
   | 'charged'
   | 'overloaded'
   | 'smiling'
-  | 'strained'
   | 'dread'
   | 'purring'
   | 'sulking'
@@ -702,6 +701,8 @@ export interface Meter {
   keeps?: boolean;
   /** It says how many times over the player owes them, and nothing else moves it. */
   owed?: boolean;
+  /** For a meter that's owed: what the dashboard says while nothing's owed, before and after it's been asked for on this ride. */
+  offer?: { waiting: string; made: string };
   /** Lowest first. They're in the last one they've got enough for. */
   forms: readonly { from: number; form: FormId }[];
 }
@@ -729,8 +730,8 @@ export type MoveId =
   | 'towel'
   | 'jugOfWater';
 
-/** Before setting off, on the road, before the dice, or once they've gone badly. */
-export type MoveTime = 'start' | 'road' | 'setup' | 'bad';
+/** Before setting off, on the road, before the dice, once they've gone badly, or once they've gone only fine. */
+export type MoveTime = 'start' | 'road' | 'setup' | 'bad' | 'fine';
 
 /** Something the player can ask of a driver like that. Everything it costs is on the button: see `movesNow`. */
 export interface Move {

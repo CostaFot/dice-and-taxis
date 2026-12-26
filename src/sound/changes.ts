@@ -153,10 +153,6 @@ export const FORM_SOUNDS: Record<FormId, Sound> = {
     chime(k, t, 'C6 E6 G6 C7', 0.5);
     return 0.95;
   },
-  strained: (k, t) => {
-    chime(k, t, 'C6 E6 G6 C7', 0.5, -0.9);
-    return 1.05;
-  },
   // It's the same tune. It's coming the other way.
   dread: (k, t) => {
     for (const [i, note] of ['C5', 'G5', 'Eb5', 'B4'].entries()) {

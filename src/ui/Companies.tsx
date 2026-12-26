@@ -134,13 +134,13 @@ function Company({ id, save, run, points }: CompanyProps) {
   const { companies = {} } = run?.loadout ?? loadoutFor(save);
   return (
     <li>
-      <button type="button" className="company" popoverTarget={`company-${id}`}>
+      <button type="button" className={`company livery-${id} ${save.favourite === id ? 'company-mine' : ''}`} popoverTarget={`company-${id}`}>
         <CompanyMark id={id} size={34} />
         <strong>{short}</strong>
         <span>
           {save.favourite === id ? (
             <>
-              <Icon name="heart" size={13} /> Favourite
+              <Icon name="heart" size={20} /> Favourite
             </>
           ) : (
             STANDINGS[standingAt(points)]

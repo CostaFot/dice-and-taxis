@@ -416,6 +416,8 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
   next to your money, so that the receipt's only there for anybody who wants to check. The button says what's next, or
   why nothing is.
 - **None of this changes the day.** The money, the dice, the times and what can happen are the same.
+- **Choosing the first driver starts with a card** (MikeFot, 26 December 2026) that says you're trying to get there on time
+  and that drivers may cancel. It's once for each new player, and the clock waits for it.
 
 Claude picked the words, the two or three words for each of the 58 conditions, what the stamps look like, and that a
 missed appointment's warning comes before what happened.
@@ -964,8 +966,10 @@ thirteen who were there first. Booking, the road and the money work the way they
 - **Some gauges are how you left them** when you get in again later the same day. Barry Burst stays fed,
   Gearshift stays worn out, Dollop stays hungry and Jiyoon keeps her streak. The next day it's forgotten.
 - **What you owe follows you.** A wish from Clementine takes 1 off every roll, whoever's driving, until it's
-  paid. In her own cab it's more: 2, 4 or 5 for one, two or three of them. Costa's brother couldn't tell from
-  her card whether that was each or altogether (issue 14), so it's a table now, and it's altogether. Don Meteretti wants his favour back on a later journey. Both are on the screen the whole time, and
+  paid. It's 1 in every cab, hers included (Michael, 26 December 2026:
+  2 in hers was something nobody could follow, and it came from the trait she hides). It's one wish at a time, at ƒ20. It was up to
+  three, at ƒ20, ƒ30 and ƒ40, with a table on her card (issue 14), but hardly anybody met her often enough to owe
+  three, and it was a lot to read. Don Meteretti wants his favour back on a later journey. Both are on the screen the whole time, and
   whatever's still owed at the end of the day comes out of what you've got left.
 - **Some names have changed since,** on 24 December 2026: Carrie Mehome, Clementine Wishwell, Dollop, Roland
   Rocket, The Smudge and Don Meteretti. Their ids are what they were (`missBehave`, `madoria`, `pompom`, `rex`,
@@ -988,7 +992,7 @@ What the ten of them do. The numbers are in `src/content/powers.ts`.
 | Barry Burst | Power | Up when it goes well, down when it goes badly. Food | Mint and strawberry are faster and roll better, and strawberry burns some at every stop. Nearly full, you can ask for Extremely Vanilla: one enormous roll, a bill for the bumper and an empty Barry. Near the bottom he's hungry, and worse at everything until he's fed | Every day |
 | Jiyoon | Combo | Up when it goes well. One bad result and it's gone | Better rolls | Every day |
 | Voltage | Charge | Up when it goes well, down when it goes badly. Earthing it | Faster, with better rolls. Overloaded, she blows a fuse at every stop and you pay for it | Every ride |
-| Clementine | Wishes owed | Up with every wish, down when you pay | A wish turns a bad result into a perfect one. Each one owed makes her rolls worse, and there's something wrong with her smile | When you've paid |
+| Clementine | Wishes owed | Up with every wish, down when you pay | A wish turns any roll short of Brilliant into a Brilliant one, so somebody who's winning has a use for it too. A Fine one keeps its money and tips. It's one at a time. Owing for it takes 1 off every roll in any cab, and there's something wrong with her smile | When you've paid |
 | Don Meteretti | | | He'll have a word, and a bad result with the police or a criminal never happened. You owe him a favour | When you've paid |
 | Hexa | Sulk | Starts at 1 of 2, and up at every stop. A deal or an ear rub empties it | Sulking, which is when it's full, takes 1 off every roll. Its deals are a better roll, no disasters, or having it all again, each with small print to pay on arrival or in minutes | Every ride |
 | Gearshift | Wear | Up whenever it changes shape. Down with a service | Taxi's faster, Robot's good with people and animals, Heavy's good with roads and engines and bad in narrow streets. Worn out, it rolls worse and drops parts you pay for | Every day |
@@ -1163,10 +1167,17 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
   wonder where half a point went. If there was only room for two points, it's nothing. The third company never minds.
 - **Points go from nothing to a hundred,** with a name for every twenty: Stranger, Recognised, Preferred, Trusted and
   Favoured. Only the first step changes what they do for you. After that it's what they call you.
-- **You see it in four places.** The results have a line under the driver's rating, with a sentence more when a company
+- **You see it in five places.** The results have a line under the driver's rating, with a sentence more when a company
   has you down as something new. The home screen has a small card for each, and tapping one says the rest. A dossier says
-  who they drive for, and so does a small emblem on their picture when you're booking. Tap that for the company's name, and
-  for what it's doing for you if it is. A ride that changed nothing gets no line, and once all three are at a hundred there isn't one again.
+  who they drive for. A driver's card has their company's paint behind their picture when you're booking, with its emblem
+  in the corner. Tap that for the company's name, what it's doing for you if it is, and how many points you've got with it.
+  The last place is your own picture. A ride that changed nothing gets no line, and once all three are at a hundred there
+  isn't one again.
+- **Each company has a paint** (MikeFot, 26 December 2026): blue for Crown, orange for Velocity and green for the Guild.
+  A small emblem was too easy to miss when picking a driver. It's `--livery-*` in `palette.css`, and it's a second way of
+  telling them apart, not the only one: the three emblems are still three different shapes.
+- **The favourite's hard to miss.** Its card at home is painted all over, and your picture wears its jacket, with a frame
+  in its paint and its emblem. It goes by who's picked you every four days, and not by the standing called Favoured. It's only on the picture at home, and it doesn't change your photo.
 - **The home screen counts today's points,** but what a company does for you is what it was this morning, so a card can say
   “From tomorrow”.
 - **It only works with that company's own drivers.** So there's never more than one of them on a ride, however many
@@ -1353,11 +1364,30 @@ That's from 300 days of each on 25 December 2026.
   derby, transport strike, zombie outbreak, alien invasion and the Deep One. The rest of
   the brief's shortlist is on the board. (See "Four cities" for what's been added since.)
 
+## A best day to beat
+
+MikeFot, 26 December 2026: the best score didn't matter, so make it a goal, maybe with something permanent at the end of
+it, and show the last few days as a chart. The reward and the numbers are Claude's.
+
+- **Four scores to beat in one day,** `GOALS` in `tuning.ts`. Each is worth one extra perk, once. It's a perk you'd
+  have got later by levelling up, so nobody ends up any stronger than the list allows.
+- **It goes by `best` on the save,** so days from before this count. Somebody whose best is 1461 is owed two at once.
+- **A goal pick doesn't use up a level pick.** `perksOwed` adds the goals on top of the level.
+- **It’s at the bottom of the home screen,** because higher up it pushed things that matter more off it (MikeFot, 26
+  December 2026). The button with bars on it, at the end of the row with the day on, scrolls down
+  to it. On the map it was too close to the sound buttons. It isn’t a cup, which looks like achievements.
+- **The chart is the last ten days,** and it starts empty, because older days weren't written down.
+- **With every perk taken** the goals stop being mentioned. The best day and the chart stay.
+
 ## Old encounters coming back
 
 From MikeFot, 26 December 2026: a high-level passenger wins too much. From level 12, six common encounters can come back
 harder, once you have had the first one: -1 on the dice, costlier when they go wrong, better paid when they go right,
 and none of the trait specials. At most one a journey. `returns.ts` has them and `COMEBACK` in `tuning.ts` how often.
 
-Deadlines tighten too (MikeFot, 26 December 2026): from level 14, a minute comes off every journey for each two levels past
-12, six at most (`TIGHTER`). In 200 bot days at level 25 with his perks, that took finished days from 96% to 81%.
+Deadlines tighten too (MikeFot, 26 December 2026): from level 15, a minute comes off every journey for each three levels
+past 12, six at most (`TIGHTER`). Every two levels was too big a drop.
+
+The cities ramp as well (MikeFot, same day), so there's a reason to take a high level somewhere harder. Normal City keeps
+its deadlines, and Future, Fantasy and Eldritch City take 1, 2 and 2.5 minutes off every journey (`CITY_TIGHTER`), for
+everybody. Before this the other cities were a little easier than Normal City in the simulator.

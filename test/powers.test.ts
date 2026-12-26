@@ -397,6 +397,23 @@ describe('a bad result', () => {
     expect(offered(run)).toEqual([]);
   });
 
+  it('can be asked to make a fine one better, and keeps what that came with', () => {
+    move('wish', { at: ['bad', 'fine'], limit: 1, rescues: { outcome: { text: 'Better.', news: 'Better', minutes: -5 } } });
+    give({ moves: ['wish'] });
+    const run = riding('steve');
+    stop(run, BEST);
+    expect(offered(run)).toEqual([]);
+    perform(run, { type: 'continue' });
+    stop(run, GOOD);
+    expect(active(run).went).toBe('fine');
+    // With something to show for it.
+    active(run).outcome = { text: 'Fine.', news: 'Fine', minutes: 0, money: 20 };
+    active(run).extras = [{ label: 'Tip', amount: 5 }];
+    expect(offered(run)).toEqual(['wish']);
+    perform(run, { type: 'move', move: 'wish' });
+    expect(active(run)).toMatchObject({ good: true, went: 'brilliant', outcome: { text: 'Better.', minutes: -5, money: 20 }, extras: [{ label: 'Tip', amount: 5 }] });
+  });
+
   it('can be made to go away, but only the kind they know about', () => {
     move('quietWord', { at: ['bad'], rescues: { tags: ['police'], outcome: { text: '{driver} has a word.', news: 'Word had' } } });
     give({ moves: ['quietWord'] });

@@ -8,7 +8,7 @@ import type { BurstId } from '../fx/bursts.ts';
 import { answersAt } from '../fx/nearby.ts';
 import { legsBy, routeToYou } from '../game/booking.ts';
 import { isChased, whereHeIs } from '../game/chase.ts';
-import { alongRoute, cityOf, nodeAt, type Point } from '../game/city.ts';
+import { alongRoute, cityOf, driven, nodeAt, type Point } from '../game/city.ts';
 import { shareAt } from '../game/pace.ts';
 import { atWork } from '../game/powers.ts';
 import { troubleOf } from '../game/trouble.ts';
@@ -17,6 +17,7 @@ import { play } from '../sound/desk.ts';
 import { CLOSE_UP, lookAhead, nearly, useCamera } from './camera.ts';
 import { isWarned } from './driving.ts';
 import { lightFor } from './format.ts';
+import { fleeing } from './getaway.ts';
 import { UNMEASURED, useShape } from './hooks.ts';
 import { atRedLight } from './lights.ts';
 import { CutIn, RedLight } from './RedLight.tsx';
@@ -105,10 +106,12 @@ interface MapStageProps {
   selected?: Offer | null;
   /** Somebody's just turned into something that the whole city has to stop for. */
   raging?: FormId | null;
+  /** Seconds since whoever was on their way called it off, while they're still getting away. */
+  fled?: number;
   children?: ReactNode;
 }
 
-export function MapStage({ run, selected, raging, children }: MapStageProps) {
+export function MapStage({ run, selected, raging, fled, children }: MapStageProps) {
   const frame = useRef<HTMLDivElement>(null);
   const shape = useShape(frame);
   const tight = shape.height < 170;
@@ -127,10 +130,12 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
 
   // In the middle of what the top bar leaves.
   const closeUp = ({ x, y }: { x: number; y: number }): View => ({ x, y: y - (CLOSE_UP / shape.width) * (inset.top / 2), width: CLOSE_UP });
+  /** They're on the way to you, or were until a moment ago. */
+  const coming = ride !== null && phase === 'pickup';
   let target: View;
   if (car) {
     target = closeUp(car);
-  } else if (phase === 'pickup' && ride) {
+  } else if (coming) {
     // As close up as the ride's going to be, if they're near enough. Then there's nothing to zoom when it starts, which is slow.
     target = viewOf([...ride.pickup.route.map(nodeAt), here].map((p) => ({ ...p, above: 16, beside: 16 })), shape, inset, shape.width / CLOSE_UP);
     if (nearly(target, CLOSE_UP)) target.width = CLOSE_UP;
@@ -169,7 +174,10 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
   const looks = feel.ahead === true && phase === 'ride' && ride !== null && !atRedLight() && !still();
   const view = useCamera(target, riding, measured, looks ? lookAhead(ride.route, ride.done, shape, isChased(run)) : undefined);
   const k = view.width / shape.width;
-  const pickup = phase === 'pickup' && ride ? alongRoute(ride.pickup.route, shareAt(legsBy(run, atWork(run, ride), ride.pickup.route), 1 - ride.pickup.left / ride.pickup.total)) : null;
+  const got = coming ? shareAt(legsBy(run, atWork(run, ride), ride.pickup.route), 1 - ride.pickup.left / ride.pickup.total) : 0;
+  const theirCar = coming ? alongRoute(ride.pickup.route, got) : null;
+  // Far enough to be off the map whichever way they've gone.
+  const pickup = theirCar && ride && fled !== undefined ? { ...theirCar, ...fleeing(driven(ride.pickup.route, got).at(-1) ?? [theirCar], theirCar.angle, view.width + shape.height * k, fled) } : theirCar;
 
   /** What's drawn over the road before you've set off, which is as good as it gets for reading how long it is. */
   const lengths = () => {
@@ -251,7 +259,7 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
 
   // Before you've picked a way they both look the same, so neither looks picked.
   const others = phase === 'brief' && journey.event ? journey.ways.slice(1).map((way) => way.route) : [];
-  const theirs = phase === 'booking' && selected ? routeToYou(run, selected.node) : phase === 'pickup' && ride ? ride.pickup.route : null;
+  const theirs = phase === 'booking' && selected ? routeToYou(run, selected.node) : phase === 'pickup' && ride && fled === undefined ? ride.pickup.route : null;
   const routes = (
     <>
       {others.map((other, i) => <Route key={i} route={other} k={k} kind="main" />)}
@@ -283,9 +291,9 @@ export function MapStage({ run, selected, raging, children }: MapStageProps) {
           light={light}
           conditions={run.conditions}
           place={there}
-          focus={car ?? pickup ?? (arrived ? there : here)}
+          focus={car ?? theirCar ?? (arrived ? there : here)}
           smooth={!riding}
-          close={riding || (phase === 'pickup' && view.width === CLOSE_UP) ? { ...view, width: CLOSE_UP } : phase === 'pickup' ? closeUp(here) : undefined}
+          close={riding || (coming && view.width === CLOSE_UP) ? { ...view, width: CLOSE_UP } : coming ? closeUp(here) : undefined}
           routes={routes}
           shade={rages && <RedLight shape={shape} />}
           along={[...others, route, ...(theirs ? [theirs] : [])]}

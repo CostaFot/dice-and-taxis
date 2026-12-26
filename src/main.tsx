@@ -28,6 +28,7 @@ import './styles/track.css';
 import './styles/perks.css';
 import './styles/sideways.css';
 import './styles/brief.css';
+import './styles/welcome.css';
 import './styles/buttons.css';
 import { listen } from './sound/desk.ts';
 import { App } from './ui/App.tsx';

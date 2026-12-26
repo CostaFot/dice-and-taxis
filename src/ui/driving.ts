@@ -1,5 +1,6 @@
 import { FEEL, type Feels } from '../feel.ts';
 import { timeLeft, untilNext } from '../game/time.ts';
+import { CLOCK } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
 
 /**
@@ -37,9 +38,10 @@ export const speedAt = (until: number, since: number): number => Math.min(brakin
 /** Whether they're nearly there, and it could go either way. Nothing else can happen to them now. */
 const isClose = (run: Run): boolean => run.ride?.stops.length === 0 && Math.abs(timeLeft(run).spare) <= FEEL.finish.close;
 
-/** The same with whatever's switched on, for a run that's on the road. It's whichever of them is slowest. */
-export function speedOf(run: Run, since: number, { brakes = false, finish = false }: Feels): number {
+/** The same with whatever's switched on. On the way to you it can only be quicker, and on the road it's whichever of them is slowest. */
+export function speedOf(run: Run, since: number, { brakes = false, finish = false, pickup = false }: Feels): number {
   const { phase, ride } = run;
+  if (phase === 'pickup' && ride && pickup) return Math.max(1, ride.pickup.total / CLOCK.driving / FEEL.pickup.most);
   if (phase !== 'ride' || !ride) return 1;
   const until = untilNext(run, ride);
   return Math.min(brakes ? speedAt(until, since) : 1, finish && until <= FEEL.finish.road && isClose(run) ? FEEL.finish.speed : 1);

@@ -15,6 +15,7 @@ import { Countdown } from './Countdown.tsx';
 import { Opens } from './Dossier.tsx';
 import { arriving, isDialogue, mins, money, nested, time } from './format.ts';
 import { Pursuit, UnusualBadge } from './Inspector.tsx';
+import { useGetaway } from './getaway.ts';
 import { MapStage } from './MapStage.tsx';
 import { Conditions, Sheet, Speech, Stars, Toast, TopBar } from './parts.tsx';
 import { DebtBadges, Gauge, MoveChoices, MoveRow } from './Power.tsx';
@@ -42,9 +43,21 @@ export function Says({ driver: id, says, gossip }: Pick<RideState, 'driver' | 's
   );
 }
 
+/** Everything from booking them to getting out, and them not turning up. */
+export function Road({ run, ride }: { run: Run; ride: RideState }) {
+  const fled = useGetaway(run);
+  if (run.phase !== 'cancelled') return <Ride run={run} ride={ride} />;
+  if (fled === undefined) return <Cancelled run={run} ride={ride} />;
+  // While they're leaving it's still the screen you were waiting on, so the map stays where it is. The money isn't back
+  // until the app's said why.
+  const before: Run = { ...run, phase: 'pickup', money: run.money - ride.fare - forBeingLeft(run.loadout) };
+  return <Ride run={before} ride={ride} fled={fled} />;
+}
+
 /** Waiting for the car, then sitting in it. */
-export function Ride({ run, ride }: { run: Run; ride: RideState }) {
+function Ride({ run, ride, fled }: { run: Run; ride: RideState; fled?: number }) {
   const d = driver(ride.driver);
+  const leaving = fled !== undefined;
   const waiting = run.phase === 'pickup';
   const turn = useTurn(run, ride);
   const { deadline, appointment: id } = run.journey;
@@ -52,21 +65,21 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
   const there = `arriving ${arriving(deadline - timeLeft(run).spare)}`;
   return (
     <>
-      <MapStage run={run} raging={turn && turn.wait > 0 && turn.into.redLight ? turn.into.id : null}>
+      <MapStage run={run} fled={fled} raging={turn && turn.wait > 0 && turn.into.redLight ? turn.into.id : null}>
         <TopBar run={run} onHome={game.home} />
         <Conditions run={run}>
           <UnusualBadge run={run} />
           <DebtBadges run={run} />
         </Conditions>
         <p className="going">
-          <Icon name="pin" size={15} /> {ride.asking ? 'Not on the way to you yet' : waiting ? `With you in ${mins(ride.pickup.left)}` : `${mins(ride.left)} to ${place}`}
+          <Icon name="pin" size={15} /> {leaving ? `${d.short} is leaving` : ride.asking ? 'Not on the way to you yet' : waiting ? `With you in ${mins(ride.pickup.left)}` : `${mins(ride.left)} to ${place}`}
         </p>
         <Toast notice={run.notice} />
       </MapStage>
       <Pursuit run={run} id={ride.driver} />
-      <Sheet name={waiting ? 'pickup' : 'ride'} className={turn && turn.wait > 0 ? 'sheet-turning' : ''} style={turn ? ({ '--turn': `${turn.wait}s` } as CSSProperties) : undefined}>
+      <Sheet name={waiting ? 'pickup' : 'ride'} className={turn && turn.wait > 0 ? 'sheet-turning' : ''} style={turn ? ({ '--turn': `${turn.wait}s` } as CSSProperties) : undefined} inert={leaving}>
         <div className="driving">
-          <Turning id={d.id} mood={waiting ? 'calm' : ride.mood} forms={formsOf(run, ride).map(({ id }) => id)} turn={turn} />
+          <Turning id={d.id} mood={leaving ? 'bad' : waiting ? 'calm' : ride.mood} forms={formsOf(run, ride).map(({ id }) => id)} turn={turn} />
           {waiting && <Burst of="yes" beside wait={0.1} once={`${run.seed} ${run.index} ${run.rode.length} ${d.id}`} />}
           <Opens id={d.id} />
           <div className="driving-who">
@@ -103,7 +116,7 @@ export function Ride({ run, ride }: { run: Run; ride: RideState }) {
   );
 }
 
-export function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
+function Cancelled({ run, ride }: { run: Run; ride: RideState }) {
   const d = driver(ride.driver);
   const left = run.journey.deadline - run.clock;
   const sorry = forBeingLeft(run.loadout);

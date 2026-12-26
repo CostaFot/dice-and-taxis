@@ -527,14 +527,14 @@ export const CAST_TRAITS: readonly Trait[] = [
   { id: 'overcharge', name: 'Overcharge', blurb: 'Extremely Vanilla at 9 Power, for ƒ20.' },
 
   /* Clementine */
-  { id: 'wishGranted', name: 'Wish granted', short: 'Wishes', blurb: 'Once a ride, turns a bad result into the best.' },
+  { id: 'wishGranted', name: 'Wish granted', short: 'Wishes', blurb: 'Once a ride, turns any other result into Brilliant.' },
   {
     id: 'contractualObligation',
     name: 'Contractual obligation',
     short: 'Obligation',
-    blurb: 'Wishes are ƒ20, then ƒ30, then ƒ40. Each takes 1 off every roll, in any cab, until it’s paid.',
+    blurb: 'A wish is ƒ20, one at a time. Takes 1 off every roll, in any cab, until it’s paid.',
   },
-  { id: 'dreadAccumulation', name: 'Dread accumulation', blurb: 'The more you owe, the worse it gets.' },
+  { id: 'dreadAccumulation', name: 'Dread accumulation', blurb: 'While you owe her, it shows.' },
 
   /* Hexa */
   { id: 'temptingOffer', name: 'Tempting offer', short: 'Offer', blurb: 'Sells better dice, safer dice or another go.' },

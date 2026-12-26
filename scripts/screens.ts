@@ -24,10 +24,11 @@ import { partingFrom } from '../src/game/singing.ts';
 import { timeLeft } from '../src/game/time.ts';
 import { bigIn } from '../src/game/track.ts';
 import { SOMEBODY } from '../src/game/you.ts';
+import { standingAt } from '../src/game/companies.ts';
 import type { Theme } from '../src/sound/themes/theme.ts';
 import { isDialogue } from '../src/ui/format.ts';
 import { sayToday } from '../src/ui/today.ts';
-import { COMPANIES, COMPANY_IDS, WORKS_FOR } from '../src/content/companies.ts';
+import { COMPANIES, COMPANY_IDS, STANDINGS, WORKS_FOR } from '../src/content/companies.ts';
 import { FAMILIAR, LOYALTY, OPENS_AT } from '../src/game/tuning.ts';
 import type { Band, CityId, ConditionId, Driver, DriverId, Gossip, Highlight, Loyalty, Ride, Run } from '../src/game/types.ts';
 import { dayWith, play as playedBy, type Style, STYLES } from './bot.ts';
@@ -168,8 +169,8 @@ async function start(page: Page, save: Save, run?: Run): Promise<void> {
 
 /** Every gauge there is, for somebody who's been told about them all. Otherwise they'd open while something else was being looked at. */
 const GAUGES = Object.values(POWERS).flatMap(({ meter }) => meter?.id ?? []);
-/** And about the stopped clock, which has words next to it until they have. */
-const TOLD: Save['explained'] = [...GAUGES, 'clock'];
+/** And about the stopped clock, which has words next to it until they have, and what they're here to do on their first day. */
+const TOLD: Save['explained'] = [...GAUGES, 'clock', 'welcome'];
 /** How much taller those make a card. */
 const FIRST = 25;
 
@@ -1055,22 +1056,25 @@ async function emblems(page: Page): Promise<void> {
     // Everybody's company, in the corner of their picture, once they've been introduced. It says what they do for you if they do.
     for (const company of COMPANY_IDS) {
       const { name, does } = COMPANIES[company];
-      for (const points of [0, LOYALTY.step]) {
-        const save = { ...newSave(), days: LOYALTY.quiet, loyalty: { ...newSave().loyalty, [company]: points } };
+      // Nobody yet, somebody they've started to like, and their favourite, who gets a heart on it.
+      for (const [points, favourite] of [[0, null], [LOYALTY.step, null], [LOYALTY.step, company]] as const) {
+        const save = { ...newSave(), days: LOYALTY.quiet, favourite, loyalty: { ...newSave().loyalty, [company]: points } };
         const run = booking({ firstDay: false, loadout: loadoutFor(save) });
         const [offer] = run.market.slots;
         if (!offer) throw new Error('Nobody about');
         run.market.wave = 99;
         const theirs = DRIVERS.filter((d) => WORKS_FOR[d.id] === company && !d.city).slice(0, 2);
         run.market.slots = run.market.slots.map((_, i) => (theirs[i] ? { ...offer, key: 99 + i, driver: theirs[i].id, left: 600, stay: 600 } : null));
-        const where = `${phone}, somebody from ${company} with ${points} points`;
-        await open(page, run, save.days - 1, { loyalty: save.loyalty });
+        const where = `${phone}, somebody from ${company} with ${points} points${favourite ? ', the favourite' : ''}`;
+        await open(page, run, save.days - 1, { loyalty: save.loyalty, favourite });
         if (await page.ask<boolean>(`document.querySelector('.company-mark') !== null`)) report('a company nobody’s introduced', where);
-        await open(page, run, save.days, { loyalty: save.loyalty });
+        await open(page, run, save.days, { loyalty: save.loyalty, favourite });
         await settle(page);
         await check(page, where);
         for (const what of ['.row-name', '.traits', '.opens-tab']) if (await page.ask<boolean>(touching('.row .company-mark svg', `.row ${what}`))) report(`the company’s on top of ${what}`, where);
-        await named('.row .company-mark', `${name}${points > 0 ? does[0]?.short : ''}`, '.row-price', `String(document.querySelector('.row.picked') !== null)`, where);
+        const benefit = favourite ? does[1].short : points > 0 ? does[0].short : '';
+        const standing = `${favourite ? 'Favourite' : STANDINGS[standingAt(points)]}, ${points} of ${LOYALTY.most} points`;
+        await named('.row .company-mark', `${name}${benefit}${standing}`, '.row-price', `String(document.querySelector('.row.picked') !== null)`, where);
       }
     }
     // Nobody's met any of them, so there are two for each city.
@@ -1389,6 +1393,7 @@ async function home(page: Page): Promise<void> {
       if (save.met.length < DRIVERS.length && save.days > 0 && (await page.ask<number>(`document.querySelectorAll('.people-grid .stranger').length`)) !== DRIVERS.length - save.met.length) report('not everybody you haven’t met is there', where);
       await check(page, `${where}, with everybody`);
       if ((await page.ask<number>(`document.querySelectorAll('.company').length`)) !== (save.days < LOYALTY.quiet ? 0 : COMPANY_IDS.length)) report('the wrong number of companies', where);
+      if ((await page.ask<number>(`new Set([...document.querySelectorAll('.company')].map((card) => Math.round(card.getBoundingClientRect().top))).size`)) > 1) report('the companies aren’t side by side', where);
       for (const id of save.days < LOYALTY.quiet ? [] : COMPANY_IDS) {
         await page.ask(`document.querySelector('[popovertarget="company-${id}"]').click()`);
         await sleep(30);

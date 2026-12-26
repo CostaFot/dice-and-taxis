@@ -102,6 +102,16 @@ const drivesOff: Sound = (k, t) => {
   return 1.65;
 };
 
+/** Gone. Round on the spot, flat out the other way, and two notes to say that's that. */
+const bolt: Sound = (k, t) => {
+  skid(k, t, 0.45, 0.3, 900);
+  engine(k, t + 0.12, { revs: [[0, 50], [0.55, 210], [1.1, 260]], vol: [[0.03, 0.6], [0.55, 0.55], [1.15, 0]], top: [[0, 4700], [1.15, 900]] });
+  for (const [at, hz, long] of [[0.95, 233, 0.22], [1.2, 156, 0.55]] as const) {
+    tone(k, t + at, { wave: 'sawtooth', hz: [[0, hz], [long, hz * 0.9]], vol: [[0.02, 0.3], [long * 0.8, 0.24], [long, 0]], to: through(k, t + at, [['lowpass', 900]]) });
+  }
+  return 1.8;
+};
+
 const engineStart: Sound = (k, t) => {
   // Three goes and a cough, like every taxi.
   const heave: Points = [0.02, 0.13, 0.24, 0.35, 0.46].flatMap((at) => [[at, 0.12], [at + 0.035, 0.5], [at + 0.1, 0.12]] as const);
@@ -555,7 +565,7 @@ const bounce: Sound = (k, t) => {
 };
 
 export const EFFECTS = {
-  tap, pip, photo, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, engineStart, cardoor, squeal, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, gulp,
+  tap, pip, photo, logo, whistle, shuffle, shift, kaching, coin, buzzer, drivesOff, bolt, engineStart, cardoor, squeal, rip, bingbong, violin, drama, shout, cuckoo, tick, hangUp, scratch, gulp,
   rattle, drumroll, clack, good, bad,
   airhorn, tada, heavens, rimshot, polite, deskBell, slide, boing, whoopee, trombone, pipe, boom, crash,
   poke, toot, bounce,

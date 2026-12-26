@@ -712,12 +712,24 @@ export function makeMove(run: Run, id: MoveId): void {
     const item = tale(run, active);
     const option = active.choice === null ? undefined : item.choices?.[active.choice];
     const instead = move.rescues.outcome ?? (option?.outcomes ?? item.outcomes).brilliant;
+    // Somebody who makes a good thing better mustn't take away anything it came with.
+    const had = active.good ? active.outcome : null;
     active.outcome = { ...instead, text: fill(instead.text, d), news: fill(instead.news, d), minutes: instead.minutes ?? 0 };
+    if (had) {
+      active.outcome.minutes = Math.min(active.outcome.minutes ?? 0, had.minutes ?? 0);
+      const money = Math.max(active.outcome.money ?? 0, had.money ?? 0);
+      const refund = Math.max(active.outcome.refund ?? 0, had.refund ?? 0);
+      if (money) Object.assign(active.outcome, { money, label: had.money === money ? had.label : active.outcome.label });
+      if (refund) active.outcome.refund = refund;
+    }
     active.went = 'brilliant';
-    active.good = true;
     active.because = move.trait;
-    active.aside = null;
-    delete active.extras;
+    // Tips and the like are kept if it had gone well. What going wrong would have cost isn't.
+    if (!active.good) {
+      active.aside = null;
+      delete active.extras;
+    }
+    active.good = true;
   }
   if (move.trait === driver(ride.driver).hidden) reveal(run, active);
 }

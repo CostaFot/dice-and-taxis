@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CompanyMark } from '../art/companies.tsx';
 import { Icon } from '../art/icons.tsx';
 import { Logo } from '../art/Logo.tsx';
 import { Portrait } from '../art/portraits.tsx';
@@ -6,14 +7,17 @@ import { YourFace } from '../art/You.tsx';
 import { appointment } from '../content/appointments.ts';
 import { RELEASES, VERSION } from '../content/changes.ts';
 import { CITIES } from '../content/cities.ts';
+import { COMPANIES } from '../content/companies.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import { POWERS } from '../content/powers.ts';
+import { introduced } from '../game/companies.ts';
 import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { citiesFor, journeysOn, onBasics, perksOwed, type Save } from '../game/progress.ts';
 import { FAMILIAR, OPENS_AT } from '../game/tuning.ts';
 import type { CityId, Driver, DriverId, Run } from '../game/types.ts';
 import { bounce } from '../sound/desk.ts';
+import { BestDays, BestDaysButton } from './BestDays.tsx';
 import { Boot } from './Boot.tsx';
 import { CityEmblem } from './CityEmblem.tsx';
 import { CityStage } from './CityStage.tsx';
@@ -43,10 +47,22 @@ interface ProfileProps {
 
 /** Who the app thinks you are, and what to press if you aren't. */
 function Profile({ save, run, onPhoto, onSwitch }: ProfileProps) {
+  // A company that's picked them puts them in its jacket.
+  const firm = introduced(save) ? save.favourite : null;
   return (
     <section className="profile">
-      <button type="button" className="photo" aria-label="Change your photo" onClick={onPhoto}>
-        {save.you ? <YourFace you={save.you} crop="face" wear={run ? feelingOf(run).wear : 0} /> : <span className="stranger">?</span>}
+      <button
+        type="button"
+        className={firm ? `photo photo-company livery-${firm}` : 'photo'}
+        aria-label={firm ? `Change your photo. You’re ${COMPANIES[firm].name}’s favourite` : 'Change your photo'}
+        onClick={onPhoto}
+      >
+        {save.you ? <YourFace you={save.you} crop={firm ? 'suited' : 'face'} wear={run ? feelingOf(run).wear : 0} uniform={firm} /> : <span className="stranger">?</span>}
+        {firm && (
+          <span className="photo-badge">
+            <CompanyMark id={firm} size={19} />
+          </span>
+        )}
         <Icon name="pencil" size={15} />
       </button>
       <LevelCard save={save}>
@@ -159,8 +175,6 @@ function People({ save, run }: { save: Save; run: Run | null }) {
   );
 }
 
-const Best = ({ save: { days, best } }: { save: Save }) => (days > 0 ? <p className="small center">Your best day got {best} points.</p> : null);
-
 const LOG = 'change-log';
 
 /** Which version this is, for anybody who's asked, and what's in it. */
@@ -264,6 +278,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
           <div className="today">
             <h1>Day {today}</h1>
             <Pips run={run} of={run ? undefined : journeysOn(save)} />
+            {save.days > 0 && <BestDaysButton />}
             <p className="lead">{sayToday(today, run)}</p>
           </div>
           {run ? (
@@ -287,7 +302,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
           <People save={save} run={run} />
           {save.days > 0 && <Villains save={save} />}
           <Perks save={save} />
-          <Best save={save} />
+          {save.days > 0 && <BestDays save={save} />}
         </div>
       </Sheet>
     </>

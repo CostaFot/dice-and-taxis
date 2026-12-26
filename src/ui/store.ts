@@ -11,7 +11,7 @@ import { bank, chaseFor, citiesFor, journeysOn, loadoutFor, markedIn, onBasics, 
 import { type StartOptions, startRun } from '../game/run.ts';
 import { chooseCompany, promisedIn } from '../game/track.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
-import type { Action, CityId, CompanyId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
+import type { Action, CityId, CompanyId, ConditionId, DriverId, PerkId, Run, You } from '../game/types.ts';
 import { unlockedBy } from '../game/unlocked.ts';
 import { reading, watchCards } from './cards.ts';
 import { speedOf } from './driving.ts';
@@ -178,6 +178,9 @@ export const marked = (): CityId | null => markedIn(expecting(state.save));
 export const isBack = (): boolean => expecting(state.save).inspectorBack;
 
 export const game = {
+  /** For a screen that's changed without the game changing, so that a tap meant for the last one doesn't press it. */
+  settle,
+
   /** Another day. It has to be somewhere, so that's the first question, once there's more than one answer. */
   start(): void {
     const [only, ...others] = open();
@@ -264,8 +267,8 @@ export const game = {
     remember(save);
   },
   shut: (): void => set({ dossier: null }),
-  /** They've read how a gauge works, so it doesn't have to open by itself again. Or what a stopped clock looks like. */
-  explain(id: MeterId | 'clock'): void {
+  /** They've read how a gauge works, so it doesn't have to open by itself again. Or what a stopped clock looks like, or what they're here to do. */
+  explain(id: Save['explained'][number]): void {
     if (state.save.explained.includes(id)) return;
     remember({ ...state.save, explained: [...state.save.explained, id] });
   },
@@ -322,8 +325,8 @@ function frame(now: number): void {
   const elapsed = carry;
   carry = 0;
   update((run) => {
-    const { brakes, finish } = state.feel;
-    const speed = speedOf(run, onTheRoad, { brakes, finish: finish && !still() });
+    const { brakes, finish, pickup } = state.feel;
+    const speed = speedOf(run, onTheRoad, { brakes, pickup, finish: finish && !still() });
     onTheRoad += elapsed;
     advance(run, elapsed * speed);
   });

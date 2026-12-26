@@ -1,0 +1,74 @@
+/* What somebody new is here to do. It's the first card anybody gets, so it has a picture. */
+
+.welcome {
+  display: grid;
+  gap: 10px;
+  max-height: calc(100dvh - 49px);
+  padding: 8px 14px 16px;
+  overflow-y: auto;
+  text-align: center;
+}
+
+/* The back of a cab, on the colour of one, with the stripe along the bottom. */
+.welcome-cab {
+  position: relative;
+  margin: 0 -14px;
+  padding: 6px 0 14px;
+  background: var(--field);
+}
+
+.welcome-cab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  background: repeating-conic-gradient(var(--check) 0 25%, #0000 0 50%) 0 0 / 10px 10px;
+}
+
+/* Both halves of the cab go in the same box, the shape of the drawing. */
+.welcome-cab > div {
+  position: relative;
+  height: min(130px, 18dvh);
+  aspect-ratio: 320 / 224;
+  margin: 0 auto;
+}
+
+.welcome h3 {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.welcome ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.welcome li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.welcome-cancel {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--flame);
+  color: #fff;
+}
+
+.welcome p {
+  margin: 0;
+  font: italic 800 22px/1 var(--display);
+}

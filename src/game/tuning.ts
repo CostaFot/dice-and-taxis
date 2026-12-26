@@ -255,6 +255,16 @@ export const SCORE = {
   tried: 60,
 };
 
+/**
+ * Scores to beat in one day, from the bottom. Each one's worth an extra perk, once. Out of 600 five-appointment days,
+ * a bot with no perks got 900 on about a third and 1200 on about one in seven. One with every perk got 1500 on
+ * most and 1700 on about one in sixteen.
+ */
+export const GOALS = [900, 1200, 1500, 1700] as const;
+
+/** How many days the home screen's chart goes back. */
+export const RECENT = 10;
+
 /** Score needed to go from one loyalty level to the next. */
 export const levelCost = (level: number): number => 250 + 160 * (level - 1);
 

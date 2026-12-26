@@ -241,7 +241,7 @@ export function moveSays(move: Move, d: Driver): string {
     meter && (late ? `${signed(meter)} ${name} before you set off, ${signed(late.meter)} after` : `${signed(meter)} ${name}`),
   ].filter(Boolean);
   const when = [
-    at.includes('bad') && `after a bad roll${rescues?.tags ? ` about ${list(rescues.tags.map((tag) => SUBJECTS[tag].about), 'or')}` : ''}`,
+    at.includes('bad') && `after ${at.includes('fine') ? 'any roll short of Brilliant' : 'a bad roll'}${rescues?.tags ? ` about ${list(rescues.tags.map((tag) => SUBJECTS[tag].about), 'or')}` : ''}`,
     limit === 1 && 'once a ride',
     from && !late && `needs ${from} ${name}`,
   ].filter(Boolean);
@@ -310,7 +310,6 @@ function movesByAsking(run: Run, d: Driver): Moves[] {
 
 /** Everything that moves a meter. `offered` is when what you can ask for is on the same card already. */
 export function meterMoves(run: Run, d: Driver, meter: Meter, offered = false): Moves[] {
-  if (meter.owed) return [{ what: 'Each wish', by: `+1, up to ${meter.most}` }, { what: 'Paying up', by: 'back to 0' }];
   return [...movesByItself(meter), ...(offered ? [] : movesByAsking(run, d))];
 }
 
@@ -320,18 +319,12 @@ export function meterStarts({ start, keeps, owed }: Meter): string {
   return keeps ? `Starts at ${start}, then it’s where you left it.` : `Starts at ${start} every ride.`;
 }
 
-/** Every number of times over that somebody can be owed, and what it comes to. */
-export const owedTable = (owing: Owing) => Array.from({ length: owing.most }, (_, i) => owedFor(owing, i + 1));
-
-/** What the table can't say. */
-export function owedSays({ first, more, most }: Owing): string[] {
-  const rest = Array.from({ length: most - 1 }, (_, i) => money(first + more * (i + 1)));
-  return [
-    `Those are totals: ${money(first)} for the first${rest.length > 0 ? `, then ${list(rest)}` : ''}.`,
-    'You can pay before any journey. It clears the lot.',
-    'Anything still owed at the end of the day comes out of your money.',
-  ];
-}
+/** What owing them comes to. It's one at a time, and the same in every cab. */
+export const owedSays = (owing: Owing, d: Driver): string[] =>
+  [
+    `You owe {them} ${money(owing.first)}. Pay before any journey, or at the end of the day.`,
+    `Until you pay, ${signed(-owedFor(owing, 1).others)} on every roll.`,
+  ].map((text) => fill(text, d));
 
 /* Badges */
 

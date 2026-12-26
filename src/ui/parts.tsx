@@ -424,13 +424,13 @@ export function Ring({ id, share, mood, forms, children }: { id: DriverId; share
 }
 
 /** The bottom part of the screen. Takes focus when it changes so a screen reader starts there. */
-export function Sheet({ name, children, className = '', style }: { name: string; children: ReactNode; className?: string; style?: CSSProperties }) {
+export function Sheet({ name, children, className = '', style, inert }: { name: string; children: ReactNode; className?: string; style?: CSSProperties; inert?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     if (name) ref.current?.focus({ preventScroll: true });
   }, [name]);
   return (
-    <section ref={ref} tabIndex={-1} className={`sheet sheet-${name} ${className}`} style={style}>
+    <section ref={ref} tabIndex={-1} className={`sheet sheet-${name} ${className}`} style={style} inert={inert}>
       {children}
     </section>
   );
