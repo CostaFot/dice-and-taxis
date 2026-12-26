@@ -209,7 +209,6 @@ const Morrow: Drawing = ({ mood }) => (
   </Ink>
 );
 
-const BOTTLE = '#1D5A4B';
 const GILT = '#EBCB6E';
 const PLUM = '#4A2A5E';
 
