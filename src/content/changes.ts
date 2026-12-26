@@ -23,6 +23,11 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.47.0',
+    date: '2026-12-26',
+    changes: [{ says: 'From level 12, some things that have happened to you can happen again. It’s harder the second time, and going well is worth more.' }],
+  },
+  {
     version: '0.46.0',
     date: '2026-12-25',
     changes: [{ says: 'Somebody new only has two appointments a day for their first three days, so things open up sooner.', issue: 55 }],
