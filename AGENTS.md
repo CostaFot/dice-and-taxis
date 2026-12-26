@@ -158,7 +158,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   at it, and the one number they need gets put on the run (`grace`). How fast the taxi goes is worked out in `src/ui/driving.ts`, what a loss does in `losses.ts`, how a driver who cancels drives off in `getaway.ts`, and
   where the map's looking in `camera.ts`. `nope.ts` shakes the buttons that can't be used.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
-  looks for the player. Data only. `changes.ts` is the change log, and the version. `companies.ts` is the taxi companies and who drives for them. `powers.ts` is the drivers who change, make deals or need feeding,
+  looks for the player. Data only. `changes.ts` is the change log, and the version. `companies.ts` is the taxi companies and who drives for them. `packs.ts` is the drivers who are shown together at home. `powers.ts` is the drivers who change, make deals or need feeding,
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `papers/` has a file for each city, with everything its two papers have to say.
@@ -276,7 +276,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
   one for that encounter's id. Where hardly anybody's would, the encounter's `about` leaves the tag out.
   `cancelNews` is what the paper says when they don't turn up. `farewell` is for as you get out, and can't
-  say how it went, because it might not have. With a `city` they only work there. Who
+  say how it went, because it might not have. If they're in a pack, add their id to it in `packs.ts`. With a `city` they only work there. Who
   they are goes in `dossiers.ts`, with three facts in the order they come out. The titles are on show from
   the start, so they can't give anything away. Then give them something to say about at least five of the
   others, and three of the others something to say about them.

@@ -4,6 +4,7 @@ import { CHAT } from '../src/content/chat.ts';
 import { CITIES, OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { driver, DRIVERS } from '../src/content/drivers.ts';
+import { PACK_PLACES, PACKED, PACKS } from '../src/content/packs.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
@@ -84,7 +85,7 @@ function look(): string[] {
   }
   // Whatever can be pressed has an edge, which could be on something inside it. Pictures and underlined words are neither here nor there.
   const shadow = (element: Element, part?: string) => getComputedStyle(element, part).boxShadow;
-  for (const button of document.querySelectorAll<HTMLElement>('.app button:not(.link, .opens, .me, .photo-top .me, .profile .photo, .stranger, .emblem, .villain > button, .dossier-face, .switch)')) {
+  for (const button of document.querySelectorAll<HTMLElement>('.app button:not(.link, .opens, .me, .photo-top .me, .profile .photo, .stranger, .unreleased, .emblem, .villain > button, .dossier-face, .switch)')) {
     if (button.getClientRects().length === 0) continue;
     if ([button, ...button.querySelectorAll('span')].every((part) => shadow(part) === 'none') && shadow(button, '::before') === 'none') say('doesn’t look like a button', button);
   }
@@ -1035,6 +1036,8 @@ async function emblems(page: Page): Promise<void> {
   };
 
   const met = DRIVERS.map((d) => d.id);
+  // Their pictures are in this order at home: everybody who isn't in a pack, and then pack by pack.
+  const shelves = [met.filter((id) => !PACKED.has(id)), ...PACKS.map((pack) => met.filter((id) => pack.drivers.includes(id)))].flat();
   const locals = DRIVERS.flatMap((d) => (d.city ? [{ id: d.id, city: d.city }] : []));
   for (const [width, height] of PHONES) {
     await page.size(width, height);
@@ -1042,7 +1045,7 @@ async function emblems(page: Page): Promise<void> {
     await start(page, { ...newSave(), days: 9, met, allOpen: true });
     // Everybody who drives in all of them has the same tag, so one of them will do.
     for (const { id, cities } of [{ id: met.find((each) => !driver(each).city) as DriverId, cities: OPEN }, ...locals.map((d) => ({ id: d.id, cities: [d.city] }))]) {
-      await page.ask(`document.querySelectorAll('.met .opens')[${met.indexOf(id)}].click()`);
+      await page.ask(`document.querySelectorAll('.met .opens')[${shelves.indexOf(id)}].click()`);
       await settle(page);
       const where = `${phone}, ${id}’s dossier`;
       if ((await page.ask<number>(`document.querySelectorAll('.dossier-cities .city-emblem').length`)) !== cities.length) report('not the cities they drive in', where);
@@ -1399,6 +1402,8 @@ async function home(page: Page): Promise<void> {
       await sleep(40);
       if (save.met.length < DRIVERS.length && save.days > 0 && (await page.ask<number>(`document.querySelectorAll('.people-grid .stranger').length`)) !== DRIVERS.length - save.met.length) report('not everybody you haven’t met is there', where);
       await check(page, `${where}, with everybody`);
+      const unreleased = save.days === 0 ? 0 : PACKS.reduce((sum, { drivers }) => sum + PACK_PLACES - drivers.length, 0);
+      if ((await page.ask<number>(`document.querySelectorAll('.pack .unreleased').length`)) !== unreleased) report('the packs have the wrong number of places still to come', where);
       if ((await page.ask<number>(`document.querySelectorAll('.company').length`)) !== (save.days < LOYALTY.quiet ? 0 : COMPANY_IDS.length)) report('the wrong number of companies', where);
       if ((await page.ask<number>(`new Set([...document.querySelectorAll('.company')].map((card) => Math.round(card.getBoundingClientRect().top))).size`)) > 1) report('the companies aren’t side by side', where);
       for (const id of save.days < LOYALTY.quiet ? [] : COMPANY_IDS) {

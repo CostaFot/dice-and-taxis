@@ -9,6 +9,7 @@ import { RELEASES, VERSION } from '../content/changes.ts';
 import { CITIES } from '../content/cities.ts';
 import { COMPANIES } from '../content/companies.ts';
 import { DRIVERS } from '../content/drivers.ts';
+import { PACK_PLACES, PACKED, PACKS } from '../content/packs.ts';
 import { POWERS } from '../content/powers.ts';
 import { introduced } from '../game/companies.ts';
 import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
@@ -105,10 +106,23 @@ function isAbout(d: Driver, save: Save): boolean {
   return where === 'anywhere' || (where !== 'later' && citiesFor(save).includes(where));
 }
 
+const UNRELEASED = 'unreleased';
+
+/** A question mark, which says where they might be found. */
+const Unmet = ({ who, save }: { who: Driver; save: Save }) => (
+  <span className="unmet">
+    <button type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={`unmet-${whereabouts(who, save)}`}>
+      ?
+    </button>
+    {who.city && <CityEmblem id={who.city} size={18} says={CITIES[who.city].name} />}
+  </span>
+);
+
 function People({ save, run }: { save: Save; run: Run | null }) {
   const trips = (id: DriverId): number => tripsSoFar(save, run, id);
   const met = DRIVERS.filter((d) => save.met.includes(d.id));
-  const strangers = DRIVERS.filter((d) => !save.met.includes(d.id));
+  const regulars = DRIVERS.filter((d) => !PACKED.has(d.id));
+  const strangers = regulars.filter((d) => !save.met.includes(d.id));
   const known = new Set(met.filter(({ id }) => isOpenBook(id, trips(id))).map(({ id }) => id));
   const [open, setOpen] = useState(false);
   // Nobody's got any use for a page of question marks before they've met anybody.
@@ -119,50 +133,68 @@ function People({ save, run }: { save: Save; run: Run | null }) {
       </p>
     );
   }
+  const packs = PACKS.map((pack) => ({ ...pack, people: DRIVERS.filter((d) => pack.drivers.includes(d.id)) }));
+  // Everybody there's a picture of, in the order they're on the screen, which is the order a dossier's arrows go in.
+  const among = [regulars, ...packs.map(({ people }) => people)].flatMap((group) => group.filter((d) => save.met.includes(d.id)).map(({ id }) => id));
+  const face = ({ id }: Driver) => {
+    const { facts } = outAfter(id, trips(id));
+    return (
+      <span key={id} className={known.has(id) ? 'met met-known' : 'met'}>
+        <Portrait id={id} />
+        <Steps out={facts} />
+        <Opens id={id} out={facts} done={known.has(id)} among={among} />
+      </span>
+    );
+  };
   return (
-    <section className="people">
-      <h2>Drivers</h2>
-      <p className="tally">
-        <span>
-          Met <b>{met.length}</b> of {DRIVERS.length}
-        </span>
-        <span>
-          <span className="opens-tab opens-done">
-            <Icon name="check" size={14} />
+    <>
+      <section className="people">
+        <h2>Drivers</h2>
+        <p className="tally">
+          <span>
+            Met <b>{met.length}</b> of {DRIVERS.length}
           </span>
-          Know everything about <b>{known.size}</b> of {DRIVERS.length}
-        </span>
-      </p>
-      <div className="people-grid">
-        {met.map((d) => {
-          const { facts } = outAfter(d.id, trips(d.id));
-          return (
-            <span key={d.id} className={known.has(d.id) ? 'met met-known' : 'met'}>
-              <Portrait id={d.id} />
-              <Steps out={facts} />
-              <Opens id={d.id} out={facts} done={known.has(d.id)} among={met.map(({ id }) => id)} />
+          <span>
+            <span className="opens-tab opens-done">
+              <Icon name="check" size={14} />
             </span>
-          );
-        })}
-      </div>
-      {strangers.length > 0 && (
-        <button type="button" className="button button-quiet strangers" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {strangers.length} you haven’t met
-          <Icon name={open ? 'minus' : 'plus'} size={18} />
-        </button>
-      )}
-      {open && (
-        <div className="people-grid">
-          {strangers.map((d) => (
-            <span key={d.id} className="unmet">
-              <button type="button" className="stranger" aria-label="Somebody you haven’t met" popoverTarget={`unmet-${whereabouts(d, save)}`}>
-                ?
+            Know everything about <b>{known.size}</b> of {DRIVERS.length}
+          </span>
+        </p>
+        <div className="people-grid">{regulars.filter((d) => save.met.includes(d.id)).map(face)}</div>
+        {strangers.length > 0 && (
+          <button type="button" className="button button-quiet strangers" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {strangers.length} you haven’t met
+            <Icon name={open ? 'minus' : 'plus'} size={18} />
+          </button>
+        )}
+        {open && (
+          <div className="people-grid">
+            {strangers.map((d) => (
+              <Unmet key={d.id} who={d} save={save} />
+            ))}
+          </div>
+        )}
+      </section>
+      {packs.map(({ id, name, people }) => (
+        <section key={id} className="people pack">
+          <h2>
+            {name}
+            {/* Only whoever's been released is counted. */}
+            <span>
+              Met {people.filter((d) => save.met.includes(d.id)).length} of {people.length}
+            </span>
+          </h2>
+          <div className="people-grid">
+            {people.map((d) => (save.met.includes(d.id) ? face(d) : <Unmet key={d.id} who={d} save={save} />))}
+            {Array.from({ length: PACK_PLACES - people.length }, (_, i) => (
+              <button key={i} type="button" className="unreleased" aria-label="To be released" popoverTarget={UNRELEASED}>
+                <Icon name="hourglass" size={22} />
               </button>
-              {d.city && <CityEmblem id={d.city} size={18} says={CITIES[d.city].name} />}
-            </span>
-          ))}
-        </div>
-      )}
+            ))}
+          </div>
+        </section>
+      ))}
       {WHEREABOUTS.map((where) => (
         <div key={where} id={`unmet-${where}`} className="about" popover="auto">
           <article className="rules-card">
@@ -171,7 +203,13 @@ function People({ save, run }: { save: Save; run: Run | null }) {
           </article>
         </div>
       ))}
-    </section>
+      <div id={UNRELEASED} className="about" popover="auto">
+        <article className="rules-card">
+          <h3>To be released</h3>
+          <p>This seat’s saved for a driver who isn’t here yet.</p>
+        </article>
+      </div>
+    </>
   );
 }
 

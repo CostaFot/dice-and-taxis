@@ -3002,6 +3002,22 @@ q > .mention:first-child {
   position: relative;
 }
 
+/* A pack's six places are always all there, filled or not. */
+.pack .people-grid {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+/* A dashed hole where somebody's going to be. It can be pressed, to say so. */
+.unreleased {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px dashed var(--ink-2);
+  border-radius: var(--round);
+  color: var(--ink-2);
+}
+
 /* All the rest of them, for whoever wants to know. */
 .strangers {
   margin-top: 8px;
