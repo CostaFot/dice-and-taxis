@@ -197,7 +197,7 @@ export const CHASE = {
    * The chance of losing him: in an ordinary taxi, how much of that a quicker one adds for the share of the time
    * it saves, and the least and most it can ever be. Taking a fifth off the drive makes it about even.
    */
-  losing: { ordinary: 0.2, faster: 1.2, least: 0.05, most: 0.75 },
+  losing: { ordinary: 0.2, faster: 1.2, least: 0.05, most: 0.6 },
 } as const;
 
 export const RATING = {

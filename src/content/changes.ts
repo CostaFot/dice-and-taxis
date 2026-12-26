@@ -25,7 +25,10 @@ export const RELEASES: readonly [Release, ...Release[]] = [
   {
     version: '0.56.1',
     date: '2026-12-26',
-    changes: [{ says: 'Inspector Yesterday comes round about twice as often.' }],
+    changes: [
+      { says: 'Inspector Yesterday comes round about twice as often.' },
+      { says: 'He’s harder to lose in a very fast taxi.' },
+    ],
   },
   {
     version: '0.56.0',

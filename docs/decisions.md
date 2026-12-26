@@ -1339,7 +1339,8 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
   chance. On the day after you've lost him it says “The inspector's here” in both places, because you know who
   it is.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
-  to lose him. It's never certain and never hopeless, and losing him pays nothing.
+  to lose him. It's never certain and never hopeless, and losing him pays nothing. The
+  best chance was 75% until 26 December 2026, when MikeFot said he was too easy to shake off. It's 60% now.
 - **“Inspector activity detected” is about the journey.** It's a red warning between the map and the drivers, and it says
   the same whoever you're looking at. How likely they are to lose him goes underneath, in the same three words as
   everything else. It was a small white label on the map before, and Costa's brother didn't notice it
