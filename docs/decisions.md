@@ -1401,6 +1401,13 @@ everybody. Before this the other cities were a little easier than Normal City in
 doubles (`CITY_GROWS`), because at a high level the small one didn't show. Each city's card has stars for it
 (`DIFFICULTY`) and the best day there (`bestIn`).
 
+## Going back
+
+The phone's back button and the back swipe get out of one thing at a time: a card, a dossier, then the screen, which
+goes to the home screen. A page of the home screen goes to the home screen. From the home screen itself it leaves the
+game. It never brings anything back, so a roll that's happened stays happened, and a day that's left this way is
+carried on with like any other (`src/ui/back.ts`).
+
 ## The Movie pack
 
 Michael, 26 December 2026. Who they are is in [cast.md](cast.md). Commander Flockhart drops to two stars so that Dash can

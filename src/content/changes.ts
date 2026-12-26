@@ -23,6 +23,16 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.52.4',
+    date: '2026-12-26',
+    changes: [{ says: 'Swiping back no longer leaves the game. It closes what’s open, or goes to the home screen.' }],
+  },
+  {
+    version: '0.52.3',
+    date: '2026-12-26',
+    changes: [{ says: 'The folder on a driver’s card opens their dossier again while you’re booking.' }],
+  },
+  {
     version: '0.52.2',
     date: '2026-12-26',
     changes: [{ says: 'The words on the buttons under the drivers now keep clear of the edges.' }],

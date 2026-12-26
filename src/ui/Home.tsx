@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CompanyMark } from '../art/companies.tsx';
 import { Icon } from '../art/icons.tsx';
 import { Logo } from '../art/Logo.tsx';
@@ -33,7 +33,7 @@ import { Passengers } from './Passengers.tsx';
 import { Perks } from './Perks.tsx';
 import { Photo } from './Photo.tsx';
 import { isTaken, SLOTS } from './slots.ts';
-import { game, useStore } from './store.ts';
+import { game, onPage, useStore } from './store.ts';
 import { sayToday } from './today.ts';
 import { Choosing } from './Track.tsx';
 
@@ -237,6 +237,17 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
   /** Having their photo taken, and what they were on their way to do. */
   const [posing, setPosing] = useState<'start' | 'home' | null>(null);
   const [switching, setSwitching] = useState(false);
+  // The same order as what's shown, below.
+  const away = switching || (picking && owed > 0) || (choosing && save.wanted.length > 0) || posing !== null;
+  useEffect(() => {
+    if (!away) return;
+    return onPage(() => {
+      setSwitching(false);
+      setPicking(false);
+      setChoosing(false);
+      setPosing(null);
+    });
+  }, [away]);
   if (switching) return <Passengers onBack={() => setSwitching(false)} />;
   if (picking && owed > 0) return <Boot save={save} who={save.met.at(-1)} />;
   if (choosing && save.wanted.length > 0) return <Choosing wanted={save.wanted} />;
