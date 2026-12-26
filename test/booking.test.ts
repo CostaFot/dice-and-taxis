@@ -247,8 +247,8 @@ describe('the marketplace', () => {
     for (const id of shown) expect(tired.has(id), id).toBe(!away.includes(id));
     const threes = shown.filter((id) => driver(id).stars === 3);
     const times = (ids: DriverId[]) => ids.reduce((sum, id) => sum + (tired.get(id) ?? 0), 0);
-    // The last eight are about three quarters of the way to being as likely as the first.
-    expect(times(threes.slice(0, 8))).toBeGreaterThan(times(threes.slice(-8)) * 1.15);
+    // The last eight are most of the way to being as likely as the first, and more so the more drivers there are.
+    expect(times(threes.slice(0, 8))).toBeGreaterThan(times(threes.slice(-8)) * 1.1);
   });
 
   it('shows you more of whoever you’ve never ridden with, without making anybody better', () => {

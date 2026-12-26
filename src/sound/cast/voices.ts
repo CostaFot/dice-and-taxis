@@ -3,6 +3,7 @@ import { crunch, hiss, judder, type Kit, level, through } from '../kit.ts';
 import type { Voice } from '../speech.ts';
 import { LODGE_VOICES } from './lodge.ts';
 import { ONAIR_VOICES } from './onair.ts';
+import { MOVIE_VOICES } from './movie.ts';
 import { SCIFI_VOICES } from './scifi.ts';
 
 /** How the newer drivers talk. The first thirteen are in `cast.ts`. */
@@ -165,4 +166,5 @@ export const CAST_VOICES = {
   ...LODGE_VOICES,
   ...ONAIR_VOICES,
   ...SCIFI_VOICES,
+  ...MOVIE_VOICES,
 } satisfies Partial<Record<DriverId, Voice>>;

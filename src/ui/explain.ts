@@ -118,9 +118,12 @@ const faster = (drive: number): string => `${Math.round(Math.abs(1 - drive) * 10
 const WHEN: Record<Moment, [string, RegExp]> = {
   always: ['every roll', /every roll/i],
   first: ['the first roll of a ride', /first roll/i],
+  finale: ['the first roll of the day’s last ride', /last ride/i],
   afterGood: ['the roll after a good one', /the next/i],
   afterBad: ['the roll after a bad one', /after a bad/i],
   hurried: [`every roll when you’ve got fewer than ${SOON} minutes to spare`, /to spare/i],
+  late: ['every roll when you’re going to be late', /late\?/i],
+  sinceWrong: ['every roll after something has gone wrong on the ride', /goes wrong/i],
   happening: ['every roll where something’s going on in the city', /going on/i],
   event: ['every roll that’s down to what’s going on in the city', /going on/i],
   night: ['every roll after dark', /after dark/i],
@@ -174,6 +177,11 @@ const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, a
     return [{ text: `Adds anything from ${least < 0 ? signed(least) : least} to ${most} to every roll.`, said: [number(most)] }];
   },
   bestOfThree: () => [{ text: 'Rolls three dice and keeps the best two.', good: true, said: [/three dice/i] }],
+  middling: () => [{ text: 'No roll is ever a disaster or brilliant.', said: [/never a disaster/i] }],
+  doubleMisses: () => [{ text: 'Two dice the same are always rough.', good: false, said: [/double/i] }],
+  remarks: () => [],
+  trips: (over) => [{ text: `When you’re late, a roll over ${over} trips {them} up.`, good: false, said: [number(over), /trips/i] }],
+  tripFee: ({ money: by }) => [{ text: `You get ${money(by)} when {they} trips.`, good: true, said: [number(by), /trip/i] }],
   extremes: (tags) => [{ text: `${capital(about(tags))} go brilliantly or terribly, with nothing in between.`, said: [/brilliantly/i, ...saidOf(tags)] }],
   softens: (tags) => [
     tags === true
@@ -183,10 +191,11 @@ const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, a
   foresight: () => [{ text: 'You’re told how the dice will land before you choose.', good: true, said: [/how the dice will land/i] }],
   refuses: (tags) => [{ text: `{They} won’t take the second option${tags === true ? '' : ` about ${about(tags)}`}.`, good: false, said: [/second option/i] }],
   shrugs: ({ chance }) => [{ text: `${capital(part(chance))} of bad results come to nothing.`, good: true, said: [/bad (result|roll)/i] }],
-  minutes: ({ lost, stop, good }) => [
+  minutes: ({ lost, stop, good, brilliant }) => [
     ...(lost ? [{ text: `Delays last ${lost < 1 ? `${part(lost)} as long` : `${part(lost - 1)} as long again`}.`, good: lost < 1, said: [/delays/i] }] : []),
     ...(stop ? [{ text: `Every stop takes another ${stop} min.`, good: false, said: [/minute/i, /stop|whenever/i] }] : []),
     ...(good ? [{ text: `Every good roll saves ${-good} min.`, good: true, said: [number(good), /good roll/i] }] : []),
+    ...(brilliant ? [{ text: `A brilliant roll takes another ${brilliant} min.`, good: false, said: [number(brilliant), /brilliant/i] }] : []),
   ],
   tips: ({ good, bad, tags = [] }) =>
     [
@@ -293,6 +302,14 @@ function movesByItself({ adds = {}, undiced }: Meter): Moves[] {
   return says;
 }
 
+/** What the dice do to it by themselves, for somebody who can trip. */
+function movesByDice(d: Driver): Moves[] {
+  return d.traits.flatMap((id): Moves[] => {
+    const { trips } = TRAITS[id];
+    return trips === undefined ? [] : [{ band: 'brilliant', what: `over ${trips}, while you’re late`, by: signed(1) }];
+  });
+}
+
 /** What the player can do about it. Nothing about whatever they haven't found out, unless there's a button for it on the screen. */
 function movesByAsking(run: Run, d: Driver): Moves[] {
   const known = knownTraits(run, d);
@@ -310,7 +327,7 @@ function movesByAsking(run: Run, d: Driver): Moves[] {
 
 /** Everything that moves a meter. `offered` is when what you can ask for is on the same card already. */
 export function meterMoves(run: Run, d: Driver, meter: Meter, offered = false): Moves[] {
-  return [...movesByItself(meter), ...(offered ? [] : movesByAsking(run, d))];
+  return [...movesByItself(meter), ...movesByDice(d), ...(offered ? [] : movesByAsking(run, d))];
 }
 
 /** Where it starts, and where it'll be next time. */

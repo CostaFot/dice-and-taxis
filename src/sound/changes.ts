@@ -46,6 +46,19 @@ const chime = (k: Kit, t: number, notes: string, loud: number, off = 0): void =>
 };
 
 export const FORM_SOUNDS: Record<FormId, Sound> = {
+  /* Dash. Up and running, and then not. */
+  upright: (k, t) => {
+    ding(k, t, pitch('G5'), 0.3, 0.3);
+    ding(k, t + 0.14, pitch('D6'), 0.45, 0.35);
+    return 0.65;
+  },
+  tripped: (k, t) => {
+    whoosh(k, t, 0.3, 0.45, 2200, 500);
+    for (const at of [0.3, 0.42, 0.51]) hiss(k, t + at, { vol: [[0.003, 0.5], [0.05, 0]], pass: [['bandpass', 1100, 3]] });
+    ding(k, t + 0.75, pitch('D6'), 0.4, 0.3);
+    return 1.2;
+  },
+
   /* Ruts */
   calm: (k, t) => {
     breath(k, t, 1, 0.5, 620);

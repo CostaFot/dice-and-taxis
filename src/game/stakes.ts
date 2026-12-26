@@ -69,7 +69,7 @@ export function stakesFor(run: Run, choice: number | null): Stakes | null {
   if (!ride || !encounter) return null;
   const option = choice === null ? undefined : encounterById(encounter.id).choices?.[choice];
   const first = upFront(run, option);
-  const { trait, bands, seen } = oddsFor(run, choice);
+  const { trait, bands, seen, trips } = oddsFor(run, choice);
   // Whoever's seen the dice has seen everything else as well.
   const work = atWork(run, ride, seen !== null);
   // Any dice will do when a trait doesn't care what they say.
@@ -78,13 +78,13 @@ export function stakesFor(run: Run, choice: number | null): Stakes | null {
   const item = encounterById(encounter.id);
   const fills = [...Object.values(option?.outcomes ?? item.outcomes), option?.certain].some((outcome) => outcome?.meter);
   const ways = thrown.flatMap((band) =>
-    [false, true].map((luck): Way => {
-      const { outcome, good, extras, went } = whatComes(run, ride, choice, band, work, () => luck);
+    [false, true].flatMap((luck) => ((band && trips?.[band]) || [false]).map((tripped): Way => {
+      const { outcome, good, extras, went } = whatComes(run, ride, choice, band, work, () => luck, tripped);
       const { minutes = 0, money = 0, refund = 0, stranded = false } = outcome;
       const changes = taken(run.money + first.money, [money, refundOf(ride, refund), ...extras.map(({ amount }) => amount)]);
       const meter = fills ? meterMove(run, ride, { good, went, outcome, rolled: !option?.certain }) : null;
       return { good, minutes: minutes - first.minutes, money: changes.reduce((sum, amount) => sum + amount, 0), meter, stranded };
-    }),
+    })),
   );
   return { first, well: stakeOf(ways.filter(({ good }) => good)), badly: stakeOf(ways.filter(({ good }) => !good)) };
 }

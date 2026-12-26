@@ -10,11 +10,11 @@ import { junctionAlong, nodeAt, spotOn } from './city.ts';
 import { gossip } from './gossip.ts';
 import { refundOf, toFive } from './money.ts';
 import { shareAt, timeAt } from './pace.ts';
-import { atWork, changing, covers, formsOf, isTurn, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove, useSaver } from './powers.ts';
+import { atWork, changing, covers, formsOf, gaugeOf, isTurn, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove, useSaver } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
 import { between, chance, pick, pickWeighted, whole } from './rng.ts';
 import { hasSaid, remark, unsaid } from './remark.ts';
-import { cityFor, facing, finishJourney, notify, passMinutes, pay, placeStops, strand } from './run.ts';
+import { cityFor, facing, finishJourney, journeysIn, notify, passMinutes, pay, placeStops, strand } from './run.ts';
 import { sing } from './singing.ts';
 import { drivingPace, timeLeft } from './time.ts';
 import { conditionsAt } from './trouble.ts';
@@ -318,10 +318,13 @@ const momentsNow = (run: Run, ride: Ride, item: Encounter, conditions: readonly 
   'always',
   ...(ride.rolls === 0 ? (['first'] as const) : []),
   ...(ride.last === 'good' ? (['afterGood'] as const) : ride.last === 'bad' ? (['afterBad'] as const) : []),
+  ...(ride.rolls === 0 && run.index === journeysIn(run) - 1 ? (['finale'] as const) : []),
   ...(timeLeft(run).hurry === 'calm' ? [] : (['hurried'] as const)),
+  ...(timeLeft(run).hurry === 'late' ? (['late'] as const) : []),
   ...(conditions.length > 0 ? (['happening'] as const) : []),
   ...(item.needs ? (['event'] as const) : []),
   ...(run.journey.night ? (['night'] as const) : []),
+  ...(ride.wronged ? (['sinceWrong'] as const) : []),
   ...(item.chases ? (['chased'] as const) : []),
 ];
 
@@ -372,6 +375,20 @@ function bandOf(total: number, extreme: boolean): Band {
   return total >= DICE.fine ? 'brilliant' : 'disaster';
 }
 
+/** What dice like these come to, for somebody who might never do anything by halves or otherwise. `dice` are the ones that count. */
+function landed(dice: readonly number[], total: number, item: Encounter, work: readonly Source[]): { band: Band; held?: 'double' | 'middle' } {
+  const band = bandOf(total, isExtreme(item, work));
+  if (!work.some(({ middling }) => middling)) return { band };
+  const double = new Set(dice).size < dice.length;
+  if (double && work.some(({ doubleMisses }) => doubleMisses)) return band === 'rough' ? { band } : { band: 'rough', held: 'double' };
+  if (band === 'disaster') return { band: 'rough', held: 'middle' };
+  return band === 'brilliant' ? { band: 'fine', held: 'middle' } : { band };
+}
+
+/** Whether a roll like this trips them up. Only somebody who's late, and only once in a ride. */
+const tripsUp = (run: Run, ride: Ride, total: number, work: readonly Source[]): boolean =>
+  timeLeft(run).hurry === 'late' && work.some(({ trips }) => trips !== undefined && total > trips) && (gaugeOf(run, ride) ?? 0) === 0;
+
 const matches = (special: Special, choice: number | null, band: Band | null): boolean =>
   (special.choice === undefined || special.choice === choice) &&
   (special.bands === undefined || (band !== null && special.bands.includes(band)));
@@ -387,7 +404,8 @@ const keep = (dice: readonly number[]): number[] =>
     .map((die) => die.index)
     .sort((a, b) => a - b);
 
-const countOf = (dice: readonly number[]): number => keep(dice).reduce((sum, i) => sum + (dice[i] as number), 0);
+const counted = (dice: readonly number[]): number[] => keep(dice).map((i) => dice[i] as number);
+const countOf = (dice: readonly number[]): number => counted(dice).reduce((sum, die) => sum + die, 0);
 
 export interface Odds {
   /** The chance it goes well. */
@@ -399,6 +417,8 @@ export interface Odds {
   bands: Band[];
   /** How the dice will land, from somebody who's seen it. */
   seen: Band | null;
+  /** For each way they could land, whether it trips the driver up: never, always, or either. */
+  trips?: Partial<Record<Band, boolean[]>>;
 }
 
 /** Where a trait settles it whatever the dice say. */
@@ -436,31 +456,36 @@ export function oddsFor(run: Run, choice: number | null): Odds {
     // Whoever's seen the dice has seen everything else as well, secrets included.
     const all = atWork(run, ride);
     const total = countOf(encounter.dice) + sumOf(rollSteps(run, ride, item, choice, all, conditions));
-    const thrown = bandOf(total, isExtreme(item, all));
+    const thrown = landed(counted(encounter.dice), total, item, all).band;
     const good = turnsOut(ride, item, choice, thrown, all);
-    return { good, trait: null, helps: false, bands: [thrown], seen: softened(item, thrown, all) ? 'rough' : thrown };
+    const trips = { [thrown]: [tripsUp(run, ride, total, all)] };
+    return { good, trait: null, helps: false, bands: [thrown], seen: softened(item, thrown, all) ? 'rough' : thrown, trips };
   }
 
   const extra = sumOf(rollSteps(run, ride, item, choice, work, conditions));
-  const extreme = isExtreme(item, work);
   const three = work.some(({ bestOfThree }) => bestOfThree);
   const whims = work.find(({ whim }) => whim)?.whim ?? [0];
   const lands: Record<Band, number> = { disaster: 0, rough: 0, fine: 0, brilliant: 0 };
+  const trips: Partial<Record<Band, boolean[]>> = {};
   let all = 0;
   for (let a = 1; a <= 6; a++) {
     for (let b = 1; b <= 6; b++) {
       for (let c = 1; c <= (three ? 6 : 1); c++) {
-        const total = three ? a + b + c - Math.min(a, b, c) : a + b;
+        const dice = counted(three ? [a, b, c] : [a, b]);
         for (const whim of whims) {
+          const total = dice.reduce((sum, die) => sum + die, 0) + extra + whim;
+          const { band } = landed(dice, total, item, work);
+          const trip = tripsUp(run, ride, total, work);
           all += 1;
-          lands[bandOf(total + extra + whim, extreme)] += 1;
+          lands[band] += 1;
+          if (!trips[band]?.includes(trip)) trips[band] = [...(trips[band] ?? []), trip];
         }
       }
     }
   }
   const bands = (Object.keys(lands) as Band[]).filter((band) => lands[band] > 0);
   const good = bands.reduce((sum, band) => sum + turnsOut(ride, item, choice, band, work) * lands[band], 0);
-  return { good: good / all, trait: null, helps: false, bands, seen: null };
+  return { good: good / all, trait: null, helps: false, bands, seen: null, trips };
 }
 
 /** Whoever won't hear of this option, if there's something else the player can do instead. */
@@ -485,16 +510,23 @@ function throwDice(run: Run, ride: Ride, item: Encounter, active: ActiveEncounte
     if (value !== 0) steps.push({ label: name, value });
   }
   const total = countOf(dice) + sumOf(steps);
-  return { dice, kept: keep(dice), steps, total, band: bandOf(total, isExtreme(item, work)) };
+  return {
+    dice,
+    kept: keep(dice),
+    steps,
+    total,
+    ...landed(counted(dice), total, item, work),
+    ...(tripsUp(run, ride, total, work) ? { tripped: true as const } : {}),
+  };
 }
 
 /** Minutes an encounter really costs, once everybody's had their say. */
-function minutesAfter(work: readonly Source[], minutes: number, went: 'good' | 'bad' | null): { minutes: number; because: Source[] } {
+function minutesAfter(work: readonly Source[], minutes: number, went: 'good' | 'bad' | null, band: Band | null = null): { minutes: number; because: Source[] } {
   let now = minutes;
   const because: Source[] = [];
   for (const source of work) {
-    const { lost = 1, stop = 0, good = 0 } = source.minutes ?? {};
-    const next = (now > 0 ? Math.round(now * lost) : now) + stop + (went === 'good' ? good : 0);
+    const { lost = 1, stop = 0, good = 0, brilliant = 0 } = source.minutes ?? {};
+    const next = (now > 0 ? Math.round(now * lost) : now) + stop + (went === 'good' ? good : 0) + (band === 'brilliant' ? brilliant : 0);
     if (next !== now) because.push(source);
     now = next;
   }
@@ -529,6 +561,8 @@ export function whatComes(
   thrown: Band | null,
   work: readonly Source[],
   lucky: (odds: number) => boolean,
+  /** Whether the dice trip the driver up, which how well they went doesn't say. */
+  tripped = false,
 ): Came {
   const { id, conditions } = run.encounter as ActiveEncounter;
   const d = driver(ride.driver);
@@ -562,7 +596,7 @@ export function whatComes(
     good = true;
   }
 
-  const time = minutesAfter(work, (outcome.minutes ?? 0) + (option?.minutes ?? 0), thrown && (good ? 'good' : 'bad'));
+  const time = minutesAfter(work, (outcome.minutes ?? 0) + (option?.minutes ?? 0), thrown && (good ? 'good' : 'bad'), band);
   outcome = { ...outcome, text: fill(outcome.text, d), news: fill(outcome.news, d), minutes: time.minutes };
   // Whoever changed something about it besides the dice, so they can own up.
   const meddled: Source[] = time.because;
@@ -588,12 +622,13 @@ export function whatComes(
 
   const extras: Due[] = [];
   for (const source of work) {
-    const { charges = 1, tips, stops, overtime = 0 } = source;
+    const { charges = 1, tips, stops, tripFee, overtime = 0 } = source;
     const before = extras.length;
     if (charges !== 1 && charged && !meddled.includes(source)) meddled.push(source);
     const tip = thrown && tips && covers(tips.tags ?? true, item.tags) ? (good ? tips.good : tips.bad) : undefined;
     if (tips && tip) extras.push({ label: tips.label, amount: tip });
     if (stops) extras.push({ label: stops.label, amount: stops.money });
+    if (tripped && tripFee) extras.push({ label: tripFee.label, amount: tripFee.money });
     if (overtime && time.minutes >= 5) extras.push({ label: 'Overtime', amount: -overtime * Math.floor(time.minutes / 5) });
     if (extras.length > before && !meddled.includes(source)) meddled.push(source);
   }
@@ -604,8 +639,11 @@ export function whatComes(
 
 /** Works out what happened, but doesn't apply it: the player still gets to read it, or reroll. */
 function settle(run: Run, ride: Ride, active: ActiveEncounter): void {
-  const { meddled, extras, ...came } = whatComes(run, ride, active.choice, active.roll?.band ?? null, atWork(run, ride), (odds) => chance(run, odds));
+  const work = atWork(run, ride);
+  const { meddled, extras, ...came } = whatComes(run, ride, active.choice, active.roll?.band ?? null, work, (odds) => chance(run, odds), active.roll?.tripped);
   Object.assign(active, came);
+  // Whoever held the dice to the middle owns up to it, or a double six that's only rough looks like a mistake.
+  if (active.roll?.held) active.because ??= work.find(({ middling }) => middling)?.trait ?? null;
   if (extras.length > 0) active.extras = extras;
   else delete active.extras;
 
@@ -797,9 +835,15 @@ export function closeEncounter(run: Run): void {
   }
   ride.mood = active.good ? 'good' : 'bad';
   ride.says = pick(run, unsaid(ride, active.good ? d.good : d.bad));
+  const missed = active.roll?.held === 'double';
+  const wrong = active.roll !== null && (active.went === 'rough' || active.went === 'disaster') && !ride.wronged;
+  const happened = missed ? 'double' : wrong ? 'wrong' : active.went === 'brilliant' ? 'brilliant' : null;
+  if (wrong) ride.wronged = true;
+  const remarked = happened ? atWork(run, ride).find(({ remarks }) => remarks?.[happened])?.remarks?.[happened] : undefined;
+  if (remarked) ride.says = remarked;
   // Something that's just happened to them comes before anything they'd have had to say about the player.
   if (now?.says && now !== before) ride.says = now.says;
-  else if (!sing(run, ride, active.good)) chatAfter(run, ride, active);
+  else if (!remarked && !sing(run, ride, active.good)) chatAfter(run, ride, active);
   hasSaid(ride, ride.says);
   run.phase = 'ride';
 }

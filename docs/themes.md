@@ -719,6 +719,61 @@ A question, in five, that always stops one note before the end of it. It isn’t
 - **Fantasy City:** One viol, in a stone room that hums along. They’ve asked her if it’s a curse. She says that it’s only Tuesday.
 - **Eldritch City:** There’s a piano at the bottom of the sea. She asks it a question, and it asks her the same one back.
 
+## Shelley Rightback
+
+Shrieking strings, a sudden stop, and then somebody humming to show that they’re fine. It’s her own tune, and nobody’s film.
+
+`A5*2! A5*2! Bb5*4! . . . . . . . . | E5*4 D5*4 C5*4 E5*4`
+
+- **Normal City:** Somebody shrieks on the fiddle, stops dead, and hums as if nothing happened. The drummer stays quiet.
+- **Future City:** A machine screams, cuts out and hums to itself. The beat carries on as if it hadn’t noticed.
+- **Fantasy City:** The pit’s strings have a fright, and then the choir hums a little tune to calm everybody down.
+- **Eldritch City:** The hotel band’s saw screams in the dark, and then somebody in the bath starts humming.
+
+## Dash Sterling
+
+Driving into a sunset with the roof down, and drums that never stop running. Bright, breezy and very pleased to be late.
+
+`D5*3 F#5*3 A5*2 B5*4 A5*4 | F#5*3 A5*3 D6*2 C#6*8`
+
+- **Normal City:** A sunset drive with the roof down. The drummer started running in the first bar and hasn’t stopped.
+- **Future City:** Bright synths chase a pink sunset. The drum machine never takes a breath.
+- **Fantasy City:** The pit gallops into the sunset. Both drummers are running on the spot.
+- **Eldritch City:** The hotel band drives into the sunset on a ukulele. The sunset is under water.
+
+## Colin, Henchman Number Four
+
+The bass line for a villain’s lair, on a tuba, with one note wrong every time. He’s doing his best.
+
+`D3*4 F3*4 A3*4 G#3*4 | D3*4 F3*4 Bb3*2 A3*6`
+
+- **Normal City:** The music from a villain’s lair, on a tuba. One note’s wrong, and it’s the same one every time.
+- **Future City:** A lair’s bass line on machines that are trying. Somebody’s plugged one of them in wrong.
+- **Fantasy City:** The pit plays something evil on the wrong end of the tuba. The villain has walked out.
+- **Eldritch City:** The hotel band’s doing a lair. The tuba’s sure of it, and nobody else is.
+
+## Ruby Marquee
+
+A big swelling piano pop song that keeps being interrupted by camera flashes. She’d hate you to notice.
+
+`C5*6 F5*2 A5*8 | G5*4 F5*4 D5*8`
+
+- **Normal City:** A great big piano ballad, and somebody keeps taking photos of it.
+- **Future City:** A pop song with a huge chorus. The cameras go off on every other bar.
+- **Fantasy City:** The pit swells like the end of a romance. Somebody’s at the door with a flash powder.
+- **Eldritch City:** The hotel band does a love song on a piano that’s been damp since summer. A camera clicks.
+
+## Mr Hush
+
+A slow, heavy night-club beat that waits, then drops. It’s in no hurry until something’s been moved.
+
+`E4*6 G4*2 F#4*4 E4*4 | B3*8 C4*4 B3*4`
+
+- **Normal City:** A slow club beat in the back room. It waits, politely, and then it isn’t polite.
+- **Future City:** A heavy, patient pulse. When it drops, somebody has touched the mug.
+- **Fantasy City:** Low viols and one great drum, waiting. Somebody is about to be sorry.
+- **Eldritch City:** The hotel band keeps very quiet, and then the whole cellar comes in at once.
+
 ## Inspector Yesterday
 
 This one goes under whatever the driver's playing, in their time and in a key that suits it. Low, slow and in no doubt at all, because he’s got the form. It’s the same backwards as forwards, and so’s his clockwork. He never hurries. There just gets to be more of him.

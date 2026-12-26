@@ -12,6 +12,7 @@ import { backwards, comp, oom, pah, part, rest, type Tune } from '../score.ts';
 import { coo, munch, snore, tick, zap } from './horns.ts';
 import { LODGE_RADIOS } from './lodge.ts';
 import { ONAIR_RADIOS } from './onair.ts';
+import { MOVIE_RADIOS } from './movie.ts';
 import { SCIFI_RADIOS } from './scifi.ts';
 import { CAST_VOICES } from './voices.ts';
 
@@ -563,4 +564,5 @@ export const CAST_RADIO = {
   ...LODGE_RADIOS,
   ...ONAIR_RADIOS,
   ...SCIFI_RADIOS,
+  ...MOVIE_RADIOS,
 } satisfies Partial<Record<DriverId, Tune>>;

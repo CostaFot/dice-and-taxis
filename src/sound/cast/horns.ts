@@ -5,6 +5,7 @@ import { about, crunch, hiss, judder, type Kit, knocks, level, mouth, type Point
 import { bubbles, clang, crowd, ding, engine, hoot, skid, thud, whoosh } from '../props.ts';
 import { LODGE_HORNS } from './lodge.ts';
 import { ONAIR_HORNS } from './onair.ts';
+import { MOVIE_HORNS } from './movie.ts';
 import { SCIFI_HORNS } from './scifi.ts';
 
 /** What the newer drivers have got instead of a horn. */
@@ -416,4 +417,5 @@ export const CAST_HORNS = {
   ...LODGE_HORNS,
   ...ONAIR_HORNS,
   ...SCIFI_HORNS,
+  ...MOVIE_HORNS,
 } satisfies Partial<Record<DriverId, Sound>>;

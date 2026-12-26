@@ -161,7 +161,7 @@ export const SCIFI: readonly Driver[] = [
     name: 'Commander Flockhart',
     short: 'Flockhart',
     pronouns: she,
-    stars: 3,
+    stars: 2,
     traits: ['goodShepherd', 'headCount'],
     hidden: 'neverLeftBehind',
     price: 1.05,

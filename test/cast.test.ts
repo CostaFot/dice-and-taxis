@@ -215,6 +215,11 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'A little turbulence. Nothing to concern the flock.',
     'A good commander never loses her flock. Mind the step.',
   ],
+  shelley: ['I’m usually gone by the second scene, so let’s enjoy this one.', 'I lived! Nobody’s told me what happens now!', 'Off you go. Text me that you got in. I never get to hear.'],
+  dash: ['I do all my own stunts. Parking’s one of them.', 'Nailed it! In one take!', 'Go! Run! I’ll watch and clap!'],
+  colin: ['I’ve shot at thirty heroes, and they’re all doing really well.', 'Missed! Don’t worry, I always do.', 'Mind how you go. If you hear of a job with a pension, do say.'],
+  ruby: ['I’m a normal person with a normal car. Please don’t look at either.', 'Cut! Sorry. Habit.', 'Goodbye, darling. You never saw me. Tell nobody called anything.'],
+  hush: ['Somebody moved my mug. I’m making enquiries.', 'Nobody else needs to move anything.', 'You were never in my car. It was a pleasure.'],
   una: ['I wonder how many journeys begin with someone waiting. So far, all of them.', 'We made it. That is something. I am not sure what.', 'I hope someone is waiting for you.'],
 };
 
@@ -283,8 +288,10 @@ const LOCAL_SAYINGS: Partial<Record<DriverId, readonly string[]>> = {
 };
 
 /** Every number in one of these that somebody would want to be told, without its sign. */
-const numbersIn = ({ mods, when, places, laterRolls, optionMods, whim, tips, stops, overtime, minutes }: Effects): number[] =>
+const numbersIn = ({ trips, tripFee, mods, when, places, laterRolls, optionMods, whim, tips, stops, overtime, minutes }: Effects): number[] =>
   [
+    trips,
+    tripFee?.money,
     ...Object.values({ ...mods }),
     ...Object.values({ ...when }),
     ...Object.values({ ...places }),
@@ -297,6 +304,7 @@ const numbersIn = ({ mods, when, places, laterRolls, optionMods, whim, tips, sto
     overtime,
     minutes?.stop,
     minutes?.good,
+    minutes?.brilliant,
   ].flatMap((amount) => (amount ? [Math.abs(amount)] : []));
 
 /** How much faster or slower it makes them, the way a card says it. */
@@ -345,7 +353,7 @@ describe('what they’re known for saying', () => {
 
   it('is there for everybody who says goodbye', () => {
     expect(DRIVERS.filter((d) => d.farewell && !d.city && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
-    expect(Object.keys(SAYINGS)).toHaveLength(43);
+    expect(Object.keys(SAYINGS)).toHaveLength(48);
   });
 });
 

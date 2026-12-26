@@ -201,6 +201,12 @@ than starting a new one.
 | The heron | Madame Vellum's put one in her terms. Hexa wishes that it had thought of that, and Pablo's got one for a muse | Madame Vellum, Hexa |
 | The induction | Evelyn showed Agent Morrow round on her first day, and then the other Evelyn did. Morrow's got two mugs | Agent Morrow |
 | A second ahead | The Smudge thinks that she is. Professor Chronos beat her by a week | Both of them |
+| The missed shot | Colin shot at Mr Hush once, and was very sorry about it | Mr Hush, Colin |
+| The wrong way | Tattie filmed Dash running. It was the wrong way, and a great run | Dash, Tattie |
+| The cellar door | Shelley won't go down to Mr Vesper's cellar. He's noticed her looking at the door, from outside | Shelley, Mr Vesper |
+| The pension | Colin applied to Mr Vesper, and asked about a pension | Colin, Mr Vesper |
+| The pie | Barry threw Colin a pie. It missed, and Barry still ate it | Barry |
+| The mug at Kev's | Mr Hush told Kev to put a mug down, and he did | Kev |
 
 ## The regulars
 
@@ -1615,6 +1621,105 @@ anybody expected.
 - **Not settled:** what the sunglasses are for. She'd rather not discuss it, and that's the joke. Nobody ever wonders
   whether she can see.
 
+## Films
+
+The Movie pack.
+
+### Shelley Rightback
+
+*The Office (US).* A horror film actor whose part is to go first, usually in the shower. She's friendly, keen and very clean, and she'd love to get to the end of something.
+
+- **In the data:** `shelley` · First to go · hiding Final girl.
+- **Sounds:** bright and jumpy, and cheerful between jumps.
+- **Notices:** noises, curtains, cellars and who's standing furthest from her.
+- **Gets wrong:** the odds. She's sure that it's her.
+- **Takes seriously:** a locked door, a towel, and staying together.
+- **Laughs at:** herself. Never at anybody who's frightened.
+- **Pleased:** “I lived! Nobody’s told me what happens now!”
+- **When it goes wrong:** “There we go. That’s me usually done.”
+- **Caught out:** “Police! Oh, how nice. They usually turn up after.”
+- **Means it:** “Text me that you got in. I never get to hear.”
+- **People:** directors, who ring to hear her scream.
+- **Secret:** she's written herself an ending.
+- **Music:** shrieking strings, a sudden stop, and then her humming. It's an original tune.
+- **Not settled:** what was making the noise. The dressing gown is always done up to the chin, and nothing's ever said about her body.
+
+### Dash Sterling
+
+*The Office (US).* An action star who runs everywhere and does his own stunts. He smiles throughout, including with broken bones.
+
+- **In the data:** `dash` · Does his own stunts · hiding Won't use a double.
+- **Sounds:** big, quick and delighted. Every sentence could end a trailer.
+- **Notices:** sunsets, bonnets and anything that could be jumped.
+- **Gets wrong:** what's an emergency. A late passenger is a treat.
+- **Takes seriously:** the walk, and never looking back.
+- **Laughs at:** nothing unkind. He laughs because it's all going so well.
+- **Pleased:** “Nailed it! In one take!”
+- **When it goes wrong:** “Fantastic! Now it’s a comeback story!”
+- **Caught out:** “It’s only a leg. There’s another one.”
+- **Means it:** “Smile, it was a brave offer.”
+- **People:** his insurers, who've stopped, and the man who tried.
+- **Secret:** he made one film where he sits down all the way through, and it's his favourite.
+- **Music:** a sunset drive on bright synths, with drums that never stop running. It's an original tune.
+- **Not settled:** what he's smiling about. No real actor's name, face or film goes near him.
+
+### Colin, Henchman Number Four
+
+*The IT Crowd.* He's worked for five evil masterminds and never hit anything. He's very polite, and he'd like a job with a pension.
+
+- **In the data:** `colin` · Never hits anything · hiding Not worth arresting.
+- **Sounds:** gentle, apologetic and thorough, like a man at a job interview.
+- **Notices:** pensions, references and whether there's a button.
+- **Gets wrong:** what a normal job is like.
+- **Takes seriously:** his references, his timekeeping and his boiler suit.
+- **Laughs at:** himself. Never at anybody he's missed.
+- **Pleased:** “Did I do that? Nobody tell my old boss.”
+- **When it goes wrong:** “Missed! Don’t worry, I always do.”
+- **Caught out:** “Good afternoon, officer. I’m between employers.”
+- **Means it:** “If you hear of a job with a pension, do say.”
+- **People:** five masterminds, who all wrote him a glowing reference.
+- **Secret:** he did hit something once, at a funfair, and won a teddy bear.
+- **Music:** a villain's lair bass line, played slightly wrong on a tuba. It's an original tune.
+- **Not settled:** what happened to Number Five.
+
+### Ruby Marquee
+
+*The Office (UK).* A megastar who's slipped out of her own premiere to have one normal day. She's warm, loud and very bad at being ordinary.
+
+- **In the data:** `ruby` · Autographs · hiding Guest list.
+- **Sounds:** warm, grand and catching herself. She says darling and then takes it back.
+- **Notices:** ordinary things, which are thrilling, and cameras.
+- **Gets wrong:** how ordinary people behave.
+- **Takes seriously:** being Barbara.
+- **Laughs at:** herself, loudly, which is what gives her away.
+- **Pleased:** “That went beautifully. Nobody even cried.”
+- **When it goes wrong:** “Cut! Sorry. Habit.”
+- **Caught out:** “Officer, I’m Barbara. Ask anybody called Barbara.”
+- **Means it:** “Nobody ever tells me ordinary things.”
+- **People:** her agent, who'd cry. People at the front, who always know her.
+- **Secret:** her first part was a tree, and she's never been that happy with a performance.
+- **Music:** a big swelling piano pop song that camera flashes keep interrupting. It's an original tune.
+- **Not settled:** who's looking for her at the premiere.
+
+### Mr Hush
+
+*Blackadder.* He's retired from a job that he doesn't discuss, and he's come back because somebody moved his mug. Black suit, perfect tie, perfect manners.
+
+- **In the data:** `hush` · The good mug · hiding Professional courtesy.
+- **Sounds:** low, level and very polite. He never raises his voice.
+- **Notices:** what's been moved.
+- **Gets wrong:** how calming it is to be told not to worry by him.
+- **Takes seriously:** the mug, the coaster and the tie.
+- **Laughs at:** very little. Never at anybody who's frightened.
+- **Pleased:** “Nobody else needs to move anything.”
+- **When it goes wrong:** “I was retired. I want you to remember that.”
+- **Caught out:** “Good evening, officer. No, we haven’t met. Twice.”
+- **Means it:** “You were never in my car. It was a pleasure.”
+- **People:** his dog, who gave him the mug.
+- **Secret:** the mug was a gift from his dog.
+- **Music:** a slow, heavy night-club beat that waits and then drops. It's an original tune.
+- **Not settled:** what the old job was. Don't say, and don't hint at anybody real or at a film.
+
 ## All the music at once
 
 They're meant to be as different as the drivers are, and not all of them are tunes.
@@ -1623,8 +1728,9 @@ They're meant to be as different as the drivers are, and not all of them are tun
 | --- | --- |
 | A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh, Commander Flockhart, Madame Vellum, Tiny |
 | Hardly anything | Mr Snooze, The Examiner, Old Man Flashstep, Una Ware |
+| Waits, and then doesn't | Shelley, Mr Hush, Colin |
 | One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick, Mr Gloopkins, Reverend Tuesday |
-| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner |
+| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner, Dash, Ruby |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Ruts, Misty |
 | Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird, DriverGuy |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift, Evelyn Tide |

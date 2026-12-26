@@ -157,15 +157,17 @@ export function leftAs(run: Run, id: DriverId): Form | null {
 }
 
 /** How an encounter went, as far as the meter's concerned. */
-type Went = Pick<ActiveEncounter, 'good' | 'went' | 'outcome'> & { rolled: boolean };
+type Went = Pick<ActiveEncounter, 'good' | 'went' | 'outcome'> & Partial<Pick<ActiveEncounter, 'roll'>> & { rolled: boolean };
 
 /** How far a stop that went like this moves the meter. Null for a driver without one, or with one that's a debt. */
-export function meterMove(run: Run, ride: Ride, { good, went, outcome, rolled }: Went): number | null {
+export function meterMove(run: Run, ride: Ride, { good, went, outcome, rolled, roll }: Went): number | null {
   const meter = POWERS[ride.driver]?.meter;
   if (!meter || meter.owed) return null;
   const { adds = {}, most, undiced } = meter;
   const gauge = gaugeOf(run, ride) ?? 0;
   if (rolled && formsOf(run, ride).some(({ spends }) => spends)) return -gauge;
+  // A trip is the only thing that fills this one.
+  if (roll?.tripped) return most - gauge;
   // Strawbarry burns it, and so on. That's for the stop they've just had, so it goes by what they were in it.
   let by = (adds.stop ?? 0) + (outcome?.meter ?? 0) + formsOf(run, ride).reduce((sum, form) => sum + (form.meter ?? 0), 0);
   if (rolled || undiced) by += (good ? adds.good : adds.bad) ?? 0;

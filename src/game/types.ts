@@ -298,6 +298,11 @@ export type DriverId =
   | 'viola'
   | 'mariner'
   | 'driverGuy'
+  | 'shelley'
+  | 'dash'
+  | 'ruby'
+  | 'hush'
+  | 'colin'
   | 'flockhart'
   | 'una'
   | 'cardboard'
@@ -337,6 +342,16 @@ export type DriverId =
   | 'pompom';
 
 export type TraitId =
+  | 'firstToGo'
+  | 'finalGirl'
+  | 'ownStunts'
+  | 'noDouble'
+  | 'neverHits'
+  | 'notWorthArresting'
+  | 'autographs'
+  | 'guestList'
+  | 'goodMug'
+  | 'professionalCourtesy'
   | 'grandma'
   | 'getaway'
   | 'speedDemon'
@@ -524,7 +539,7 @@ export type TraitId =
 
 /** What can be true when the dice go, for anyone who drives differently because of it. */
 /** `happening` is anything going on around the car, `event` is when that's what they've run into, and `chased` is when it's the inspector. */
-export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'event' | 'night' | 'chased';
+export type Moment = 'always' | 'first' | 'finale' | 'afterGood' | 'afterBad' | 'hurried' | 'late' | 'sinceWrong' | 'happening' | 'event' | 'night' | 'chased';
 
 /**
  * What a trait does. What a driver has turned into, a deal they've struck and a debt they've left
@@ -558,6 +573,16 @@ export interface Effects {
   whim?: readonly number[];
   /** Rolls a third die and keeps the best two. */
   bestOfThree?: boolean;
+  /** No roll is ever a disaster or brilliant. */
+  middling?: boolean;
+  /** With `middling`, two dice the same are rough whatever they add up to. */
+  doubleMisses?: boolean;
+  /** Said on the way after a double that missed, a brilliant roll, or the first thing to go wrong. */
+  remarks?: Partial<Record<'double' | 'brilliant' | 'wrong', string>>;
+  /** When they're late, a roll that comes to more than this trips them up. */
+  trips?: number;
+  /** Florins when they trip. */
+  tripFee?: { money: number; label: string };
   /** On these tags there is no middle: every roll is a disaster or brilliant. */
   extremes?: readonly Tag[];
   /** Disasters on these tags are only rough. `true` for every one. */
@@ -570,7 +595,7 @@ export interface Effects {
   shrugs?: { chance: number; text: string; news: string };
 
   /** Minutes: `lost` multiplies the ones an encounter costs, then every stop, or every roll that goes well, adds these. */
-  minutes?: { lost?: number; stop?: number; good?: number };
+  minutes?: { lost?: number; stop?: number; good?: number; brilliant?: number };
   /** Florins for a roll that goes well or badly. Negative costs the player. */
   tips?: { good?: number; bad?: number; tags?: readonly Tag[]; label: string };
   /** Florins at every stop, however it goes. */
@@ -654,7 +679,9 @@ export type FormId =
   | 'onAir'
   | 'goalReached'
   | 'overcast'
-  | 'sunnySpell';
+  | 'sunnySpell'
+  | 'upright'
+  | 'tripped';
 
 export interface Form extends Effects {
   id: FormId;
@@ -681,7 +708,7 @@ export interface Form extends Effects {
 }
 
 /** What a meter's remembered by, once somebody's been told how it works. */
-export type MeterId = 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger' | 'tide' | 'donations' | 'sympathy';
+export type MeterId = 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger' | 'tide' | 'donations' | 'sympathy' | 'legs';
 
 /** Something about a driver that goes up and down, in plain sight. */
 export interface Meter {
@@ -1393,6 +1420,10 @@ export interface Roll {
   steps: RollStep[];
   total: number;
   band: Band;
+  /** It's tripped somebody up. */
+  tripped?: true;
+  /** Why it isn't what the total says, for somebody who never does anything by halves or otherwise. */
+  held?: 'double' | 'middle';
 }
 
 export interface ActiveEncounter {
@@ -1487,6 +1518,8 @@ export interface Ride {
   pickup: { route: NodeId[]; total: number; left: number; cancelAt: number | null };
   rolls: number;
   disasters: number;
+  /** A roll has come out rough or worse on this ride. */
+  wronged?: true;
   saved: boolean;
   mood: 'calm' | 'good' | 'bad';
   says: string;

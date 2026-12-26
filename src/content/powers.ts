@@ -13,6 +13,18 @@ import { ONAIR_FORMS, ONAIR_POWERS } from './cast/onair.ts';
  */
 
 const forms: Form[] = [
+  // Dash Sterling. One big roll too many while he's late, and he trips.
+  { id: 'upright', trait: 'ownStunts', name: 'Running', does: 'Nothing’s broken yet.' },
+  {
+    id: 'tripped',
+    trait: 'ownStunts',
+    name: 'Broken bones',
+    does: 'Drives 25% slower.',
+    drive: 1.25,
+    says: 'That’s broken! Keep rolling!',
+    report: { still: 'You’ve arrived. Dash is delighted, with several broken bones.', was: 'Dash tripped on the way, and was delighted about it.' },
+  },
+
   // Ruts. Every stop makes it worse.
   { id: 'calm', trait: 'berserker', name: 'Calm', does: 'For now.' },
   { id: 'irritated', trait: 'berserker', name: 'Irritated', does: 'Adds 1 to every roll.', when: { always: 1 } },
@@ -526,6 +538,21 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
     },
     moves: ['bun', 'cake'],
     verb: 'Feed it',
+  },
+  dash: {
+    meter: {
+      id: 'legs',
+      name: 'Trips',
+      about: 'He does his own stunts.',
+      most: 1,
+      start: 0,
+      better: 'down',
+      forms: [
+        { from: 0, form: 'upright' },
+        { from: 1, form: 'tripped' },
+      ],
+    },
+    moves: [],
   },
   ...ONAIR_POWERS,
 };

@@ -1396,3 +1396,18 @@ its deadlines, and Future, Fantasy and Eldritch City take 1, 2 and 2.5 minutes o
 everybody. Before this the other cities were a little easier than Normal City in the simulator. From level 18 the ramp
 doubles (`CITY_GROWS`), because at a high level the small one didn't show. Each city's card has stars for it
 (`DIFFICULTY`) and the best day there (`bestIn`).
+
+## The Movie pack
+
+Michael, 26 December 2026. Who they are is in [cast.md](cast.md). Commander Flockhart drops to two stars so that Dash can
+drive for Crown & Co. without the companies going uneven.
+
+- **Shelley** takes 2 off her first roll of a ride and adds 3 to the rest. A choice with no roll doesn't use the 2 up.
+  On the day’s last ride she doesn’t take it off, and that’s hidden.
+- **Dash** adds 3 while you’re going to be late. A total over 12 then, with stars and everything, trips him, and the rest
+  of the road takes a quarter longer. It’s decided when the dice are thrown, and happens once a ride. He’s a driver with a
+  meter, so like the others he doesn’t turn up until level 4.
+- **Colin** never rolls a disaster or a brilliant, adds 2, and two dice the same are rough.
+- **Ruby** drives 25% faster, and a brilliant roll costs 3 minutes of autographs.
+- **Mr Hush** adds 3 to every roll after a rough one or a disaster, until you get out.
+- **Claude picked** their prices and temperaments, their lines beyond the ones Michael approved, their pictures and music.
