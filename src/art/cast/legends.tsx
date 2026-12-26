@@ -151,46 +151,85 @@ const Chronos: Drawing = ({ mood }) => (
   </Ink>
 );
 
+/** Fifty years into the lap of honour: the gold helmet, the garland, the cup and a moustache with its own points. */
 const Rex: Drawing = ({ mood }) => (
   <Ink>
+    {/* The rocket's still going. */}
+    <path d="M60 14C62-2 84-6 120 2c-14 2-17 7-10 10-9 1-13 3-9 9-12-3-23-1-30 8z" fill="#FF6F59" />
+    <path d="M70 13c8-9 20-10 33-8-10 3-13 7-10 10-8 0-13 2-17 6z" fill="#FFE04D" stroke="none" />
+    {/* And the scarf. */}
+    <path d="M34 94C16 92 16 78-4 82c6 6 6 10 0 16 14-3 18 10 36 6z" fill="#FFF" />
+    <path d="M8 85q10 2 14 10" stroke="#FF6F59" strokeWidth={4} />
     <path d="M10 124c0-22 18-31 50-31s50 9 50 31z" fill="#FF6F59" />
-    <path d="M60 93v31" stroke="#FFF" strokeWidth={9} />
-    <path d="M56 96v28M64 96v28" strokeWidth={2} />
-    <path d="M26 106l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z" fill="#FFE04D" strokeWidth={2.5} />
-    <path d="M36 90c8 12 40 12 48 0l5 8c-10 14-48 14-58 0z" fill="#FFF" />
-    {/* The scarf has its own fan. It's in the boot. */}
-    <path d="M84 97c14-2 18 6 34 1-2 7-4 10-6 13-12 1-20-1-28-6z" fill="#FFF" />
-    <path d="M60 26c-19 0-26 14-26 33 0 21 11 37 26 37s26-16 26-37c0-19-7-33-26-33z" fill="#F6C39B" />
-    <path d="M52 91q8 5 16 0M60 88v4" strokeWidth={2.5} />
-    {/* The fin's for show. He's for show. */}
-    <path d="M54 10C56-6 70-10 92-6c-8 6-10 14-8 26z" fill="#FFE04D" />
-    <path d="M28 60C22 24 38 4 60 4s38 20 32 56l-9 5c-1-10-3-16-7-20-10-3-22-3-32 0-4 4-6 10-7 20z" fill="#FFF" />
-    <path d="M54 4c-2 12-2 26 0 39h12c2-13 2-27 0-39z" fill="#FF6F59" />
-    <path d="M30 40c4-5 8-8 13-9M90 40c-4-5-8-8-13-9" stroke="#C9D3DC" strokeWidth={3} />
-    <path d="M31 27c18-8 40-8 58 0l2 13c-20-6-42-6-62 0z" fill="#5B3FA8" />
-    <path d="M37 33c4-2 8-3 12-3M72 31l8 2" stroke="#C3B1FF" strokeWidth={3.5} />
-    <path d="M36 62c1 12 6 25 14 32M84 62c-1 12-6 25-14 32" stroke="#5B3522" strokeWidth={3.5} />
+    <path d="M30 98q-8 8-9 26M90 98q8 8 9 26" stroke="#FFF" strokeWidth={5} />
+    <path d="M38 90c6 14 38 14 44 0l5 9c-9 14-45 14-54 0z" fill="#FFF" />
+    <path d="M60 28c-18 0-26 13-26 31 0 22 11 36 26 36s26-14 26-36c0-18-8-31-26-31z" fill="#F6C39B" />
+    {/* Sideburns, 1974, never revised. */}
+    <path d="M35 52l9 2q-1 14 6 26-12-3-15-18zM85 52l-9 2q1 14-6 26 12-3 15-18z" fill="#D98E2B" strokeWidth={2.6} />
     {mood === 'bad' ? (
-      <Eyes mood="bad" y={60} gap={11} size={0.9} />
+      <Eyes mood="bad" y={59} gap={11} size={0.9} />
     ) : (
       <>
-        <path d="M43 61q6-7 12 0" />
-        {mood === 'good' ? <path d="M65 61h12" /> : <path d="M65 61q6-7 12 0" />}
+        <path d="M43 60q6-7 12 0" />
+        {mood === 'good' ? <path d="M65 60q6-7 12 0" /> : <path d="M65 59h12M66 59l-2 4M76 59l2 4" />}
       </>
     )}
-    <path d={mood === 'bad' ? 'M41 51l13-4M79 51l-13-4' : 'M40 51q7-6 14-2M80 51q-7-6-14-2'} stroke="#8A4B1E" strokeWidth={5} />
-    <path d="M58 68q3 3 6 0" strokeWidth={2.8} />
+    <path d={mood === 'bad' ? 'M40 50l14-4M80 50l-14-4' : 'M40 50q7-7 15-3M80 50q-8-6-15-1'} stroke="#D98E2B" strokeWidth={5} />
+    {/* All of the teeth he's still got, and one that's gold. */}
     {mood === 'bad' ? (
-      <path d="M49 79h22v7H49z" fill="#FFF" />
+      <path d="M50 85h20v7H50z" fill="#FFF" />
     ) : (
-      <path d="M45 74q15 5 30 0c0 10-6 15-15 15s-15-5-15-15z" fill="#FFF" />
-    )}
-    {mood !== 'bad' && (
       <>
-        <path d="M46 80q14 4 28 0" stroke="#CFE0EA" strokeWidth={2} />
-        <path d="M75 66l2.5 6 6 2.5-6 2.5L75 83l-2.5-6-6-2.5 6-2.5z" fill="#FFF" strokeWidth={2} />
+        <path d="M45 80q15 5 30 0c0 11-6 16-15 16s-15-5-15-16z" fill="#FFF" />
+        <path d="M63 84h6v6h-6z" fill="#FFC72E" strokeWidth={1.8} />
       </>
     )}
+    <path d="M58 64q-4 7 3 8" strokeWidth={2.8} />
+    <g transform="translate(0 14) scale(1 0.8)">
+      <path
+        d={
+          mood === 'bad'
+            ? 'M60 73c-8-4-18-1-22 8-3 7-10 9-16 5 2 11 16 13 24 5 5-4 10-6 14-6s9 2 14 6c8 8 22 6 24-5-6 4-13 2-16-5-4-9-14-12-22-8z'
+            : 'M60 73c-9-6-20-2-25 5-4 5-12 4-14-6-8 10-2 21 11 20 12 0 20-6 28-11 8 5 16 11 28 11 13 1 19-10 11-20-2 10-10 11-14 6-5-7-16-11-25-5z'
+        }
+        fill="#F2A93B"
+      />
+      <path d="M45 80q6-4 12-3M63 77q6-1 12 3" stroke="#FFDC8A" strokeWidth={2.4} />
+    </g>
+    <Cheeks y={71} gap={21} />
+    {/* The champion's helmet. He had it dipped. */}
+    <path d="M27 57C20 24 36 9 60 9s40 15 33 48l-9 3c0-10-2-16-7-20-11-4-23-4-34 0-5 4-7 10-7 20z" fill="#FFC72E" />
+    <path d="M52 9h16l-1 28H53z" fill="#FFF" />
+    <path d="M57 9h6v28h-6z" fill="#E5281E" stroke="none" />
+    <path d="M33 30q3-12 14-16" stroke="#FFF3BF" strokeWidth={4} />
+    {/* Goggles up, so you can see it's him. */}
+    <g fill="#5B3FA8" stroke="#240A12" strokeWidth={3}>
+      <rect x={33} y={28} width={23} height={14} rx={7} />
+      <rect x={64} y={28} width={23} height={14} rx={7} />
+    </g>
+    <path d="M56 33h8M39 33l7-1M70 33l7-1" stroke="#C3B1FF" strokeWidth={3} />
+    {/* The garland. It was fresh at the time. */}
+    <g fill="#2E8B3E" strokeWidth={2.4}>
+      {[[20, 103, -60], [27, 112, -40], [37, 118, -20], [49, 121, -5], [71, 121, 5], [83, 118, 20]].map(([x = 0, y = 0, turn = 0]) => (
+        <g key={x} transform={`translate(${x} ${y}) rotate(${turn})`}>
+          <path d="M-9 0q7-9 16-3-6 9-16 3z" />
+          <path d="M-4 3q9-3 13 6-10 4-13-6z" />
+        </g>
+      ))}
+    </g>
+    <path d="M55 116l-7 10 7-2 3 5 4-12zM65 116l7 10-7-2-3 5-4-12z" fill="#E5281E" strokeWidth={2.4} />
+    <circle cx={60} cy={115} r={9} fill="#E5281E" />
+    <path d="M58 112l3-2v10" stroke="#FFF" strokeWidth={2.8} />
+    {/* The cup, held where the public can see it. */}
+    <g transform="translate(100 82) rotate(10)">
+      <path d="M-10-6q-10 0-8 9t12 8M10-6q10 0 8 9T6 11" stroke="#240A12" strokeWidth={6} />
+      <path d="M-10-6q-10 0-8 9t12 8M10-6q10 0 8 9T6 11" stroke="#FFC72E" strokeWidth={2.4} />
+      <path d="M-12-12h24q0 24-12 27-12-3-12-27z" fill="#FFC72E" />
+      <path d="M-3 15h6v8h-6zM-9 23H9v7H-9z" fill="#FFC72E" />
+      <path d="M-7-7q0 11 4 16" stroke="#FFF3BF" strokeWidth={3} />
+      <path d="M-13 22q-5 4-2 10l12 1 3-9z" fill="#F6C39B" />
+    </g>
+    {mood !== 'bad' && <path d="M93 52l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FFF" strokeWidth={2} />}
   </Ink>
 );
 

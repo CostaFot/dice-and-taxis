@@ -15,6 +15,18 @@ const Evelyn: Drawing = ({ mood, forms }) => {
   const { skin, shade, hair, strand, lens, cheek } = TIDES[tide];
   return (
     <Ink>
+      {/* Her office has a porthole. The water in it is however far in the tide is. */}
+      <g stroke="none">
+        <circle cx={60} cy={60} r={54} fill="#BFE8EE" />
+        <path d={`M${[10, 6, 14][tide]} ${[58, 42, 26][tide]}q12-9 25 0t25 0t25 0t25 0A54 54 0 0 1 10 80z`} fill="#0D4F6B" />
+      </g>
+      <circle cx={60} cy={60} r={55} stroke={INK} strokeWidth={13} />
+      <circle cx={60} cy={60} r={55} stroke="#D9A33A" strokeWidth={7} />
+      <g fill="#FFF3BF" strokeWidth={2}>
+        {[[21, 21], [99, 21], [5, 60], [115, 60]].map(([x, y]) => (
+          <circle key={`${x} ${y}`} cx={x} cy={y} r={3.6} />
+        ))}
+      </g>
       {/* The fins go through the bob, because there was already a gap there for a pencil. */}
       {tide > 0 && (
         <path
@@ -25,6 +37,13 @@ const Evelyn: Drawing = ({ mood, forms }) => {
       {/* A bob. It's a regulation bob, and it's the same one afterwards. */}
       <path d="M25 90C16 52 26 18 60 18s44 34 35 72c-8 5-18 4-22-2H47c-4 6-14 7-22 2z" fill={hair} />
       {tide === 2 && <path d="M31 88q4 9-2 15M42 88q2 8-3 13M89 88q-4 9 2 15M78 88q-2 8 3 13" stroke={hair} strokeWidth={6} />}
+      {/* The ends of it have a life of their own. */}
+      {['M30 82C20 96 2 92 8 78q6-8 11-1', 'M90 82c10 14 28 10 22-4q-6-8-11-1', 'M38 86q-4 14-18 14', 'M82 86q4 14 18 14'].map((arm) => (
+        <g key={arm}>
+          <path d={arm} stroke={INK} strokeWidth={13} />
+          <path d={arm} stroke={hair} strokeWidth={7} />
+        </g>
+      ))}
       <path d="M8 122c1-20 16-28 52-28s51 8 52 28z" fill="#C8553D" />
       <path d="M44 94l16 26 16-26z" fill="#FFF3DC" />
       <path d="M50 84h20v11c0 9-20 9-20 0z" fill={shade} />
@@ -182,12 +201,12 @@ const Morrow: Drawing = ({ mood }) => (
     <path d="M36 20l50-13" strokeWidth={7} />
     <path d="M36 20l50-13" stroke="#D9413B" strokeWidth={3} />
     <path d="M30 84C22 48 32 22 60 22s38 26 30 62z" fill="#33283C" />
-    <path d="M4 124c2-22 18-30 56-30s54 8 56 30z" fill="#CDBFA0" />
+    <path d="M4 124c2-22 18-30 56-30s54 8 56 30z" fill="#6F6250" />
     <path d="M50 82h20v14c0 8-20 8-20 0z" fill="#A66F48" />
     <path d="M43 96l17 28 17-28-8-4H51z" fill="#FFF" />
     <path d="M56 104h8l3 20H53z" fill="#2F3B57" />
-    <path d="M44 88L25 82q-6 14 1 26l24 16zM76 88l19-6q6 14-1 26l-24 16z" fill="#CDBFA0" />
-    <path d="M31 98l8 4M89 98l-8 4" stroke="#8F8262" strokeWidth={2.6} />
+    <path d="M44 88L25 82q-6 14 1 26l24 16zM76 88l19-6q6 14-1 26l-24 16z" fill="#6F6250" />
+    <path d="M31 98l8 4M89 98l-8 4" stroke="#A39274" strokeWidth={2.6} />
     <path d="M36 58c0-22 10-29 24-29s24 7 24 29c0 18-10 33-24 33S36 76 36 58z" fill={TIRED} />
     <path d="M35 60c-2-26 10-36 25-36s27 10 25 36c-5-6-8-12-9-19-9 5-21 6-31 1-1 7-5 13-10 18z" fill="#33283C" />
     <path d="M34 62q-6 10-1 20M86 60q5 8 2 16" stroke="#33283C" strokeWidth={3} />
@@ -209,7 +228,6 @@ const Morrow: Drawing = ({ mood }) => (
   </Ink>
 );
 
-const BOTTLE = '#1D5A4B';
 const GILT = '#EBCB6E';
 const PLUM = '#4A2A5E';
 
@@ -217,9 +235,9 @@ const PLUM = '#4A2A5E';
 const Vellum: Drawing = ({ mood }) => (
   <Ink>
     <path d="M28 92C16 58 26 28 60 28s44 30 32 64q-8 8-20 6H48q-12 2-20-6z" fill={PLUM} />
-    <path d="M10 124c2-20 16-28 50-28s48 8 50 28z" fill={BOTTLE} />
+    <path d="M10 124c2-20 16-28 50-28s48 8 50 28z" fill="#8E2F55" />
     <path d="M50 84h20v18H50z" fill="#5F3A29" stroke="none" />
-    <path d="M40 98L28 74q16 4 22 22l10 22zM80 98l12-24q-16 4-22 22l-10 22z" fill={BOTTLE} />
+    <path d="M40 98L28 74q16 4 22 22l10 22zM80 98l12-24q-16 4-22 22l-10 22z" fill="#8E2F55" />
     <path d="M32 78q10 5 14 18M88 78q-10 5-14 18" stroke={GILT} strokeWidth={2.8} />
     <path d="M60 118v6" stroke={GILT} strokeWidth={4} />
     <path d="M37 60c0-20 9-29 23-29s23 9 23 29c0 17-9 33-23 33S37 77 37 60z" fill="#8A573D" />
@@ -227,9 +245,9 @@ const Vellum: Drawing = ({ mood }) => (
     {/* That's where the spell for the hair went in. */}
     <path d="M59 34c12 2 20 9 25 20" stroke="#D9D3E6" strokeWidth={5} />
     <g transform="rotate(-13 48 28)">
-      <path d="M30 28L46-6q4-3 7 1l13 33z" fill={BOTTLE} />
+      <path d="M30 28L46-6q4-3 7 1l13 33z" fill="#8E2F55" />
       <path d="M31 24q17 6 34 0l2 6q-19 6-38 0z" fill={GILT} strokeWidth={2.8} />
-      <path d="M18 30q30 9 60 0-4 8-30 8t-30-8z" fill={BOTTLE} />
+      <path d="M18 30q30 9 60 0-4 8-30 8t-30-8z" fill="#8E2F55" />
     </g>
     {mood === 'good' ? <Eyes mood="good" y={62} gap={11.5} /> : <Gaze y={62} gap={11.5} r={6.2} pupil={3} look={mood === 'bad' ? [2, 0.6] : [0, 1.2]} lid={mood === 'bad' ? 0.5 : 0.36} skin="#8A573D" />}
     <path d="M42 60l-5-4M78 60l5-4" strokeWidth={3} />

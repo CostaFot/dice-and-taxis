@@ -122,14 +122,13 @@ const DriverGuy: Drawing = ({ mood }) => {
   );
 };
 
-const NAVY = '#24405F';
 const GOLD = '#D0AE68';
 const SILVER = '#D8D2C3';
 
 /** Everybody's accounted for. You can see it in her shoulders. */
 const Flockhart: Drawing = ({ mood }) => (
   <Ink>
-    <path d="M10 124c2-20 14-29 34-32h32c20 3 32 12 34 32z" fill={NAVY} />
+    <path d="M10 124c2-20 14-29 34-32h32c20 3 32 12 34 32z" fill="#F1EAD8" />
     <path d="M12 113q5-15 23-18l5 9q-14 3-18 15zM108 113q-5-15-23-18l-5 9q14 3 18 15z" fill={GOLD} strokeWidth={3} />
     <path d="M60 104v20" stroke={GOLD} strokeWidth={4} />
     <circle cx={52} cy={112} r={2.8} fill={GOLD} strokeWidth={1.8} />
@@ -155,7 +154,7 @@ const Flockhart: Drawing = ({ mood }) => (
     {mood === 'bad' ? <path d="M52 80h15" /> : <Mouth mood={mood} y={79} w={mood === 'good' ? 13 : 12} />}
     <path d="M37 60c-3-20 5-31 23-31s26 11 23 31c-5-6-7-12-8-18-10 1-20-1-26-6-2 9-6 17-12 24z" fill={SILVER} />
     <path d="M44 27q8-5 17-4M78 33q5 6 5 14M54 12q6-3 12 0" stroke="#A79F8B" strokeWidth={2.6} />
-    <path d="M40 88l20 13 20-13 3 11-23 15-23-15z" fill="#34566D" />
+    <path d="M40 88l20 13 20-13 3 11-23 15-23-15z" fill="#B3293F" />
     <path d="M40 88l20 13 20-13" stroke={GOLD} strokeWidth={3} />
     {/* A star, for the fleet. The other thing's for the rest of them. */}
     <g transform="translate(88 110)">
@@ -176,7 +175,7 @@ const IVORY = '#EFE6D8';
 const Una: Drawing = ({ mood }) => (
   <Ink>
     {/* The coat was drawn by an architect. One side of it's still going up. */}
-    <path d="M14 124l4-20 26-12h34l28 14 4 18z" fill={MAUVE} />
+    <path d="M14 124l4-20 26-12h34l28 14 4 18z" fill="#6E2F52" />
     <path d="M78 26c18 4 24 20 22 40l-3 34-20-8z" fill={VIOLET} />
     <path d="M50 80h20v20H50z" fill="#CDBFB2" />
     <path d="M51 88h18M51 94h18" stroke={VIOLET} strokeWidth={2.4} />
