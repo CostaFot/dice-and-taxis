@@ -108,6 +108,8 @@ const Norman: Drawing = ({ mood }) => (
 
 const Bernadette: Drawing = ({ mood }) => (
   <Ink>
+    <circle cx={60} cy={52} r={47} fill="#FFE27A" stroke="none" />
+    <path d="M60 52L22 24M60 52L40 8M60 52L80 8M60 52L98 24M60 52L108 56M60 52L12 56" stroke="#FFF6C2" strokeWidth={6} />
     <path d="M60 8c-30 0-37 28-38 58-1 24-10 34-12 56h100c-2-22-11-32-12-56C97 36 90 8 60 8z" fill="#2F3480" />
     <path d="M29 84c8 18 54 18 62 0l5 26c-20 14-52 14-72 0z" fill="#FFF" />
     <path d="M60 25c-21 0-30 15-30 36s11 35 30 35 30-14 30-35-9-36-30-36z" fill="#FFF" />

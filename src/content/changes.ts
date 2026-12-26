@@ -31,6 +31,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
       { says: 'DJ Handbrake, Mr Vesper, Madame Vellum, Agent Morrow and Una Ware have changed into something that shows.' },
       { says: 'Roland Rocket now looks like a champion, and has brought the cup to prove it.' },
       { says: 'Dr Voss and Ms Tanaka are easier to pick out. One is wide awake and the other has a bigger watch.' },
+      { says: 'Sister Bernadette has a halo. Evelyn Tide has a porthole.' },
     ],
   },
   {

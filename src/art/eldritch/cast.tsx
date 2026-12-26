@@ -15,6 +15,18 @@ const Evelyn: Drawing = ({ mood, forms }) => {
   const { skin, shade, hair, strand, lens, cheek } = TIDES[tide];
   return (
     <Ink>
+      {/* Her office has a porthole. The water in it is however far in the tide is. */}
+      <g stroke="none">
+        <circle cx={60} cy={60} r={54} fill="#BFE8EE" />
+        <path d={`M${[10, 6, 14][tide]} ${[58, 42, 26][tide]}q12-9 25 0t25 0t25 0t25 0A54 54 0 0 1 10 80z`} fill="#0D4F6B" />
+      </g>
+      <circle cx={60} cy={60} r={55} stroke={INK} strokeWidth={13} />
+      <circle cx={60} cy={60} r={55} stroke="#D9A33A" strokeWidth={7} />
+      <g fill="#FFF3BF" strokeWidth={2}>
+        {[[21, 21], [99, 21], [5, 60], [115, 60]].map(([x, y]) => (
+          <circle key={`${x} ${y}`} cx={x} cy={y} r={3.6} />
+        ))}
+      </g>
       {/* The fins go through the bob, because there was already a gap there for a pencil. */}
       {tide > 0 && (
         <path
@@ -25,6 +37,13 @@ const Evelyn: Drawing = ({ mood, forms }) => {
       {/* A bob. It's a regulation bob, and it's the same one afterwards. */}
       <path d="M25 90C16 52 26 18 60 18s44 34 35 72c-8 5-18 4-22-2H47c-4 6-14 7-22 2z" fill={hair} />
       {tide === 2 && <path d="M31 88q4 9-2 15M42 88q2 8-3 13M89 88q-4 9 2 15M78 88q-2 8 3 13" stroke={hair} strokeWidth={6} />}
+      {/* The ends of it have a life of their own. */}
+      {['M30 82C20 96 2 92 8 78q6-8 11-1', 'M90 82c10 14 28 10 22-4q-6-8-11-1', 'M38 86q-4 14-18 14', 'M82 86q4 14 18 14'].map((arm) => (
+        <g key={arm}>
+          <path d={arm} stroke={INK} strokeWidth={13} />
+          <path d={arm} stroke={hair} strokeWidth={7} />
+        </g>
+      ))}
       <path d="M8 122c1-20 16-28 52-28s51 8 52 28z" fill="#C8553D" />
       <path d="M44 94l16 26 16-26z" fill="#FFF3DC" />
       <path d="M50 84h20v11c0 9-20 9-20 0z" fill={shade} />
