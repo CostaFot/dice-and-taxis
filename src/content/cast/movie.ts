@@ -10,7 +10,7 @@ export const MOVIE_TRAITS: readonly Trait[] = [
   { id: 'stuntFee', name: 'Stunt fee', blurb: 'You get ƒ10 every time the car catches fire. Somebody was filming.', fireFee: { money: 10, label: 'Stunt fee' } },
   /* Shelley Rightback */
   { id: 'firstToGo', name: 'First to go', blurb: 'Takes 1 off her first roll of a ride. Adds 4 to every roll after it.', when: { first: -1 }, laterRolls: 4 },
-  { id: 'finalGirl', name: 'Final girl', blurb: 'On the day’s last ride she doesn’t take the 1 off.', when: { finale: 1 } },
+  { id: 'finalGirl', name: 'Final girl', blurb: 'On the day’s last ride, her first roll adds 1 instead.', when: { finale: 2 } },
 
   /* Dash Sterling */
   { id: 'ownStunts', name: 'Does his own stunts', short: 'Own stunts', blurb: 'Late? Adds 3. Go over 12 and he trips, then drives 25% slower.', when: { late: 3 }, trips: 12 },

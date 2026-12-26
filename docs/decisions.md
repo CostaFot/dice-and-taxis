@@ -1429,7 +1429,7 @@ Michael, 26 December 2026. Who they are is in [cast.md](cast.md). Commander Floc
 drive for Crown & Co. without the companies going uneven.
 
 - **Shelley** takes 1 off her first roll of a ride and adds 4 to the rest. A choice with no roll doesn't use the 1 up.
-  On the day’s last ride she doesn’t take it off, and that’s hidden. It was 2 off and 3 on, until Michael said that she
+  On the day’s last ride her first roll adds 1 instead, and that’s hidden. It was 2 off and 3 on, until Michael said that she
   was too weak, the same day.
 - **Dash** adds 3 while you’re going to be late. A total over 12 then, with stars and everything, trips him, and the rest
   of the road takes a quarter longer. It’s decided when the dice are thrown, and happens once a ride. He’s a driver with a

@@ -56,11 +56,11 @@ describe('Shelley', () => {
     expect(active(run).roll!.total).toBe(6 - 1 + 4);
   });
 
-  it('doesn’t take the 1 off on the day’s last ride', () => {
+  it('adds 1 to her first roll on the day’s last ride', () => {
     const run = riding('shelley');
     run.journeys = run.index + 1;
     stop(run, [3, 3]);
-    expect(active(run).roll!.total).toBe(6 - 1);
+    expect(active(run).roll!.total).toBe(6 - 1 + 1);
   });
 });
 
