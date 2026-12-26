@@ -9,7 +9,8 @@ const up = (points: number, top: number) => ({ '--up': points / top }) as CSSPro
 /** What their last few days scored, and the next score to beat. */
 export function BestDays({ save }: { save: Save }) {
   const { recent, best } = save;
-  const goal = nextGoal(best);
+  // With every perk taken there's nothing to beat one for.
+  const goal = perksLeft(save) ? nextGoal(best) : undefined;
   const top = Math.max(best, goal ?? 0, ...recent.map(({ points }) => points), 1);
   // Only the best one and the latest say their number, or they'd all run into each other.
   const highest = recent.findLastIndex(({ points }) => points === best);

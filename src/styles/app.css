@@ -2811,8 +2811,8 @@ q > .mention:first-child {
 .bests-plot {
   --tall: 84px;
   position: relative;
-  /* Room over the tallest for its number. */
-  padding-top: 17px;
+  /* Room over the tallest for its number, and over that for the goal's. */
+  padding-top: 34px;
 }
 
 .bests-plot ol {
@@ -2876,7 +2876,7 @@ q > .mention:first-child {
 .bests-goal span {
   position: absolute;
   right: 0;
-  bottom: 1px;
+  bottom: 17px;
   font-size: 13px;
   font-weight: 700;
   color: var(--ink-2);
