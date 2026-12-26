@@ -1828,6 +1828,11 @@ q > .mention:first-child {
   font-size: 19px;
 }
 
+/* Colin, Henchman Number Four. There's no size that's both readable and on one line. */
+.driving-who .name-wraps {
+  white-space: normal;
+}
+
 /* The stars and the traits run on as one line, and as two once you know what they're hiding. */
 .driving-traits {
   display: flex;

@@ -83,7 +83,7 @@ function Ride({ run, ride, fled }: { run: Run; ride: RideState; fled?: number })
           {waiting && <Burst of="yes" beside wait={0.1} once={`${run.seed} ${run.index} ${run.rode.length} ${d.id}`} />}
           <Opens id={d.id} />
           <div className="driving-who">
-            <h1 className={d.name.length > 17 ? 'name-long' : ''}>{d.name}</h1>
+            <h1 className={d.name.length > 24 ? 'name-long name-wraps' : d.name.length > 17 ? 'name-long' : ''}>{d.name}</h1>
             <span className="fare">{money(ride.fare - ride.refunded)}</span>
           </div>
           <div className="driving-traits">
