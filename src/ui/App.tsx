@@ -11,7 +11,7 @@ import { lightFor } from './format.ts';
 import { Home } from './Home.tsx';
 import { FIELD, STRIP, useSideways, useStatusBar } from './hooks.ts';
 import { Results } from './Results.tsx';
-import { Cancelled, Ride } from './Ride.tsx';
+import { Road } from './Ride.tsx';
 import { Sideways } from './Sideways.tsx';
 import { type State, useStore } from './store.ts';
 import { Where } from './Where.tsx';
@@ -28,11 +28,10 @@ function Screen({ who, save, run, screen, finished }: State) {
       return <Booking run={run} first={first} />;
     case 'pickup':
     case 'ride':
-      return ride && <Ride run={run} ride={ride} />;
+    case 'cancelled':
+      return ride && <Road run={run} ride={ride} />;
     case 'encounter':
       return ride && encounter && <Encounter run={run} ride={ride} active={encounter} first={first && run.seen.length === 1} />;
-    case 'cancelled':
-      return ride && <Cancelled run={run} ride={ride} />;
     case 'results':
       return <Results run={run} />;
     default:

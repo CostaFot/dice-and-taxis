@@ -64,6 +64,17 @@ export const FEEL = {
     stamp: 1.6,
     shake: 1.5,
   },
+  /** Waiting for the car is sped up when it's a long one. The day loses the same minutes either way. */
+  pickup: {
+    /** The longest the wait for a car takes. Shorter ones are left as they are. */
+    most: 3.5,
+  },
+  /** Somebody who cancels spins round on the map and tears off it, before the app says so. */
+  getaway: {
+    /** How long turning round takes, and then getting out of sight. */
+    turns: 0.25,
+    leaves: 1.1,
+  },
 } as const;
 
 export type FeelId = keyof typeof FEEL;
@@ -72,7 +83,7 @@ export type FeelId = keyof typeof FEEL;
 export type Feels = Partial<Record<FeelId, boolean>>;
 
 /** The way everybody gets it. */
-export const ALL_ON: Record<FeelId, boolean> = { brakes: true, losses: true, ahead: true, taps: true, finish: true };
+export const ALL_ON: Record<FeelId, boolean> = { brakes: true, losses: true, ahead: true, taps: true, finish: true, pickup: true, getaway: true };
 
 /** What the card says about each of them, and what to look out for. */
 export const SWITCHES: Record<FeelId, { name: string; says: string; look: string }> = {
@@ -100,5 +111,15 @@ export const SWITCHES: Record<FeelId, { name: string; says: string; look: string
     name: 'Close finishes',
     says: 'The last bit of road goes in slow motion if you’ll only just make it, or only just won’t. The miss that ends your day gets a moment of silence first.',
     look: 'Arrive with a minute to spare. Then miss everything on purpose. Is it exciting, or are you waiting for it to finish?',
+  },
+  pickup: {
+    name: 'Short waits',
+    says: 'A car that’s a long way off gets to you sooner than it should. It costs the same minutes.',
+    look: 'Pick somebody far away. Is there still time to read what they say?',
+  },
+  getaway: {
+    name: 'Drivers make a run for it',
+    says: 'One who cancels spins round and leaves the map in a hurry.',
+    look: 'Get cancelled on. Do you know what happened before the screen tells you?',
   },
 };

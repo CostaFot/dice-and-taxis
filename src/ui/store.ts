@@ -315,8 +315,8 @@ function frame(now: number): void {
   const elapsed = carry;
   carry = 0;
   update((run) => {
-    const { brakes, finish } = state.feel;
-    const speed = speedOf(run, onTheRoad, { brakes, finish: finish && !still() });
+    const { brakes, finish, pickup } = state.feel;
+    const speed = speedOf(run, onTheRoad, { brakes, pickup, finish: finish && !still() });
     onTheRoad += elapsed;
     advance(run, elapsed * speed);
   });

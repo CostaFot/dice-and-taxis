@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.47.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'A car that’s a long way off now gets to you much sooner. It costs the same minutes.' },
+      { says: 'A driver who cancels can now be seen leaving. At speed.' },
+    ],
+  },
+  {
     version: '0.46.0',
     date: '2026-12-25',
     changes: [{ says: 'Somebody new only has two appointments a day for their first three days, so things open up sooner.', issue: 55 }],

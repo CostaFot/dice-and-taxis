@@ -217,6 +217,9 @@ function askedCues(was: Run, run: Run): Cue[] {
   return [...moved, { then: -0.1, who: run.ride.driver, says }];
 }
 
+/** Somebody who's called it off, making a run for it. They hang up once they're out of sight. */
+const bolting: Cue[] = [{ at: 0, buzz: [80, 40, 120] }, { play: 'bolt' }];
+
 /* Finding a car */
 
 function bookingCues(was: Run, run: Run, music: boolean): Cue[] {
@@ -422,6 +425,7 @@ export function cuesFor(before: State, after: State): Cue[] {
     if (run.phase === 'results') return moneyCues(was, run);
     return drivingCues(was, run, after.feel.brakes);
   }
+  const { getaway } = after.feel;
   switch (run.phase) {
     case 'brief':
       return newsFor(run);
@@ -431,7 +435,7 @@ export function cuesFor(before: State, after: State): Cue[] {
     case 'pickup':
       return run.ride ? [{ play: 'kaching', n: run.ride.fare }, { at: 0, buzz: [30, 40, 30] }, { then: -0.4, who: run.ride.driver, says: run.ride.says }] : [];
     case 'cancelled':
-      return run.ride ? [{ play: 'hangUp' }, { then: 0.05, who: run.ride.driver, says: driver(run.ride.driver).cancelReason }] : [];
+      return run.ride ? [...(getaway ? bolting : []), { ...(getaway ? { then: 0 } : {}), play: 'hangUp' }, { then: 0.05, who: run.ride.driver, says: driver(run.ride.driver).cancelReason }] : [];
     case 'ride':
       if (!run.ride) return [];
       if (was.phase === 'encounter') return [...moneyCues(was, run), ...minuteCues(was, run), ...turnCues(was, run), { then: -0.2, ...spoken(run.ride, after.sound.music) }];
