@@ -348,7 +348,6 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'form/charged': 0.68,
   'form/overloaded': 0.41,
   'form/smiling': 0.52,
-  'form/strained': 0.54,
   'form/dread': 0.79,
   'form/purring': 0.5,
   'form/sulking': 0.54,

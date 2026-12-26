@@ -202,24 +202,12 @@ const BarryBurst: Drawing = ({ mood, forms }) => {
 
 /** Her smile never changes size by accident. */
 const Madoria: Drawing = ({ mood, forms }) => {
-  const tight = forms.includes('strained');
   const dread = forms.includes('dread');
-  const hair = dread ? '#5E6C9E' : tight ? '#A9C2E6' : '#CDE7FF';
-  const shade = dread ? '#2B3360' : tight ? '#7390C4' : '#93BDE8';
-  const bow = dread ? '#5A1638' : tight ? '#D65C93' : '#FF8FBE';
+  const hair = dread ? '#5E6C9E' : '#CDE7FF';
+  const shade = dread ? '#2B3360' : '#93BDE8';
+  const bow = dread ? '#5A1638' : '#FF8FBE';
   return (
     <Ink>
-      {tight && (
-        <Behind fill="#C98BB4">
-          <path d="M-6 126C-14 60 8 6 60 2s76 58 66 124z" fill="#7A3F78" stroke="none" opacity={0.7} />
-          <g fill="#FFF" stroke="none">
-            <ellipse cx={8} cy={54} rx={3.5} ry={2.5} />
-            <ellipse cx={18} cy={54} rx={3.5} ry={2.5} />
-            <ellipse cx={104} cy={30} rx={3} ry={2} />
-            <ellipse cx={112} cy={30} rx={3} ry={2} />
-          </g>
-        </Behind>
-      )}
       {dread && (
         <Behind fill="#150B26">
           {/* It's the same smile. It's only further back. */}
@@ -238,7 +226,7 @@ const Madoria: Drawing = ({ mood, forms }) => {
       <path d="M22 66c-3 18-3 36-1 58M98 66c3 18 3 36 1 58" stroke={shade} strokeWidth={3} />
       {/* Two loops, tied. There's nothing in them. */}
       <path d="M40 24C20 2 0 12 6 32c4 14 22 14 34 4zM80 24c20-22 40-12 34 8-4 14-22 14-34 4z" fill={hair} />
-      <path d="M32 25c-10-9-19-6-17 4 2 7 11 7 18 3zM88 25c10-9 19-6 17 4-2 7-11 7-18 3z" fill={dread ? '#150B26' : tight ? '#7A3F78' : 'var(--car, #F9BFD6)'} strokeWidth={2.8} />
+      <path d="M32 25c-10-9-19-6-17 4 2 7 11 7 18 3zM88 25c10-9 19-6 17 4-2 7-11 7-18 3z" fill={dread ? '#150B26' : 'var(--car, #F9BFD6)'} strokeWidth={2.8} />
       <path d="M20 124c0-20 14-28 40-28s40 8 40 28z" fill={dread ? '#6C6484' : '#FFF6D0'} />
       <path d="M34 99c4 7 10 7 13 1 4 8 9 8 13 1 4 7 9 7 13-1 3 6 9 6 13-1l3 9c-14 10-44 10-58 0z" fill={dread ? '#A79FBE' : '#FFF'} strokeWidth={3} />
       <path d="M60 30c-18 0-25 12-25 30s10 33 25 33 25-15 25-33-7-30-25-30z" fill={dread ? '#C9BBD6' : '#FFE1CF'} />
@@ -253,41 +241,36 @@ const Madoria: Drawing = ({ mood, forms }) => {
           <path d={burst(72, 63, 5, 1.6, 4)} fill="#FFF" stroke="none" />
           <path d="M45 73c-1 8 0 14-2 20M75 73c1 7 0 12 1 17" stroke="#0B0616" strokeWidth={3.5} />
         </>
-      ) : mood === 'good' && !tight ? (
+      ) : mood === 'good' ? (
         <path d="M41 65q7-9 14 0M65 65q7-9 14 0" strokeWidth={3.8} />
       ) : (
         <>
           <ellipse cx={48} cy={63} rx={7.5} ry={8.5} fill="#FFF" strokeWidth={3} />
           <ellipse cx={72} cy={63} rx={7.5} ry={8.5} fill="#FFF" strokeWidth={3} />
-          <ellipse cx={48} cy={64} rx={tight ? 3 : 5} ry={tight ? 3.5 : 6.5} fill={tight ? '#7A1F55' : '#D9478F'} stroke="none" />
-          <ellipse cx={72} cy={64} rx={tight ? 3 : 5} ry={tight ? 3.5 : 6.5} fill={tight ? '#7A1F55' : '#D9478F'} stroke="none" />
-          {!tight && (
-            <g fill="#FFF" stroke="none">
-              <circle cx={49.8} cy={61} r={2.2} />
-              <circle cx={73.8} cy={61} r={2.2} />
-              <circle cx={46.5} cy={67} r={1.2} />
-              <circle cx={70.5} cy={67} r={1.2} />
-            </g>
-          )}
+          <ellipse cx={48} cy={64} rx={5} ry={6.5} fill="#D9478F" stroke="none" />
+          <ellipse cx={72} cy={64} rx={5} ry={6.5} fill="#D9478F" stroke="none" />
+          <g fill="#FFF" stroke="none">
+            <circle cx={49.8} cy={61} r={2.2} />
+            <circle cx={73.8} cy={61} r={2.2} />
+            <circle cx={46.5} cy={67} r={1.2} />
+            <circle cx={70.5} cy={67} r={1.2} />
+          </g>
           <path d="M40 58l-4-3M80 58l4-3" strokeWidth={2.6} />
         </>
       )}
-      {!dread && <path d={tight || mood === 'bad' ? 'M42 51l11-4M78 51l-11-4' : 'M43 50q5-3 10-1M77 50q-5-3-10-1'} stroke={shade} strokeWidth={3.2} />}
+      {!dread && <path d={mood === 'bad' ? 'M42 51l11-4M78 51l-11-4' : 'M43 50q5-3 10-1M77 50q-5-3-10-1'} stroke={shade} strokeWidth={3.2} />}
       {!dread && <Cheeks y={75} gap={17} color="#FF7FA8" />}
       {dread ? (
         <path d="M44 78c10 9 22 9 32 0-3 10-9 13-16 13s-13-3-16-13zM50 81.5v5M56 83.5v6M64 83.5v6M70 81.5v5" fill="#FFF" strokeWidth={2.6} />
-      ) : tight ? (
-        <path d="M45 77c10 7 20 7 30 0-2 9-8 12-15 12s-13-3-15-12zM52 80v7M60 81.5v7.5M68 80v7" fill="#FFF" strokeWidth={2.8} />
       ) : mood === 'good' ? (
         <Mouth mood="good" y={79} w={14} />
       ) : (
         <path d={mood === 'bad' ? 'M52 82q8 4 16 0' : 'M52 80q8 7 16 0'} />
       )}
-      {tight && <path d="M83 52c-3 5-3 8 0 8s3-3 0-8z" fill="#BDEBFF" strokeWidth={2.2} />}
       {/* They're only ribbons. */}
       <path d="M36 28l-13-9-1 18zM36 28l12-8 2 15z" fill={bow} strokeWidth={3} />
       <circle cx={37} cy={28} r={4} fill={bow} strokeWidth={2.8} />
-      {(tight || dread) && <path d="M23 37c-6 10 3 16-4 28s2 16-5 26M25 20C12 16 8 26-4 20" stroke={dread ? '#0B0616' : '#5A1638'} strokeWidth={4.5} />}
+      {dread && <path d="M23 37c-6 10 3 16-4 28s2 16-5 26M25 20C12 16 8 26-4 20" stroke="#0B0616" strokeWidth={4.5} />}
       <path d={burst(80, 27, 8, 3.5, 5)} fill={dread ? '#A79FBE' : '#FFE04D'} strokeWidth={2.8} />
       {/* For seeing people across. */}
       <path d="M100 124V96" strokeWidth={9} />

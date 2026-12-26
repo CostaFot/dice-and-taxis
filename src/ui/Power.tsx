@@ -3,13 +3,13 @@ import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { driver } from '../content/drivers.ts';
 import { FORMS, OWING, POWERS } from '../content/powers.ts';
-import { afterwards, formsOf, gaugeOf, movesNow, type Offered, owingSays, stateOf } from '../game/powers.ts';
+import { afterwards, formsOf, gaugeOf, movesNow, type Offered, owedFor, owingSays, stateOf } from '../game/powers.ts';
 import type { Range } from '../game/stakes.ts';
 import type { Debt, Driver, Form, FormId, Meter, Owing, Ride, Run } from '../game/types.ts';
 import { About, Card } from './Card.tsx';
 import { useReading } from './cards.ts';
 import { Opens } from './Dossier.tsx';
-import { formSays, meterMoves, meterStarts, owedSays, owedTable } from './explain.ts';
+import { formSays, meterMoves, meterStarts, owedSays } from './explain.ts';
 import { money, signed } from './format.ts';
 import { useSideways } from './hooks.ts';
 import { Change, Result } from './parts.tsx';
@@ -125,35 +125,13 @@ export function MoveRow({ run, ride }: { run: Run; ride: Ride }) {
 
 const CARD = 'about-gauge';
 
-/** What each of these comes to, for somebody who counts in favours. */
-function Owed({ owing, driver, count }: { owing: Owing; driver: Driver; count: number }) {
+/** All there is to know about a favour they can do: what it does, then what it costs. */
+function Owed({ owing, driver, about }: { owing: Owing; driver: Driver; about: string | undefined }) {
   return (
     <>
-      <table className="owed">
-        <thead>
-          <tr>
-            <th rowSpan={2}>Owed</th>
-            <th rowSpan={2}>To pay</th>
-            <th colSpan={2}>Off every roll</th>
-          </tr>
-          <tr>
-            <th>in {driver.pronouns.their} cab</th>
-            <th>in any other</th>
-          </tr>
-        </thead>
-        <tbody>
-          {owedTable(owing).map((row) => (
-            <tr key={row.count} className={row.count === count ? 'owed-now' : undefined}>
-              <th scope="row">{row.count}</th>
-              <td>{money(row.pay)}</td>
-              <td>{signed(-row.theirs)}</td>
-              <td>{signed(-row.others)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {about && <p className="owed-what">{about}</p>}
       <ul className="exactly">
-        {owedSays(owing).map((text) => (
+        {owedSays(owing, driver).map((text) => (
           <li key={text}>
             <i />
             {text}
@@ -168,8 +146,6 @@ interface MeterRulesProps {
   run: Run;
   driver: Driver;
   meter: Meter;
-  /** Where it is, for somebody who's in the car with it. */
-  gauge?: number;
   /** What it's made of them. Some moves take over from it while they last. */
   state?: FormId;
   /** What you can do about it is on the same card already. */
@@ -182,27 +158,31 @@ interface MeterRulesProps {
  * All there is to know about a meter: what they turn into and when, then what moves it, a line for each. It's the same
  * wherever it's asked. How a roll went is the same label as on the dice, so that's one thing to learn and not two.
  */
-export function MeterRules({ run, driver, meter, gauge, state, offered, named }: MeterRulesProps) {
+export function MeterRules({ run, driver, meter, state, offered, named }: MeterRulesProps) {
   const owing = meter.owed ? OWING[driver.id] : undefined;
   const moves = meterMoves(run, driver, meter, offered);
   const [rolls, others] = [moves.filter(({ band }) => band !== undefined), moves.filter(({ band }) => band === undefined)];
+  if (owing) {
+    return (
+      <section className="meter-rules">
+        {named && <h4>{meter.name}</h4>}
+        <Owed owing={owing} driver={driver} about={meter.about} />
+      </section>
+    );
+  }
   return (
     <section className="meter-rules">
       {named && <h4>{meter.name}</h4>}
-      {owing ? (
-        <Owed owing={owing} driver={driver} count={gauge ?? 0} />
-      ) : (
-        <ol className="rungs">
-          {meter.forms.map(({ from, form }) => (
-            <li key={form} className={state === form ? 'rung rung-on' : 'rung'}>
-              <b>{from}</b>
-              <span>
-                <strong>{FORMS[form].name}.</strong> {formSays(form)}
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
+      <ol className="rungs">
+        {meter.forms.map(({ from, form }) => (
+          <li key={form} className={state === form ? 'rung rung-on' : 'rung'}>
+            <b>{from}</b>
+            <span>
+              <strong>{FORMS[form].name}.</strong> {formSays(form)}
+            </span>
+          </li>
+        ))}
+      </ol>
       <h4>What moves it</h4>
       <div className="moves-it">
         {[rolls, others].map(
@@ -261,19 +241,21 @@ function GaugeCard({ run, ride, meter, first, children }: GaugeCardProps) {
       ref={ref}
       id={CARD}
       name={meter.name}
-      small={startsAt(meter)}
+      small={meter.owed ? undefined : startsAt(meter)}
       // Not until it's closed. If the phone rings before that, they haven't read it.
       onBeforeToggle={({ newState }) => newState === 'closed' && game.explain(meter.id)}
     >
-      <div className="meter gauge-now">
-        <b>
-          {gauge} of {meter.most}
-        </b>
-        {state && <strong>{state.name}</strong>}
-        <Pegs meter={meter} gauge={gauge} />
-      </div>
+      {!meter.owed && (
+        <div className="meter gauge-now">
+          <b>
+            {gauge} of {meter.most}
+          </b>
+          {state && <strong>{state.name}</strong>}
+          <Pegs meter={meter} gauge={gauge} />
+        </div>
+      )}
       {children && <div className="choices">{children}</div>}
-      <MeterRules run={run} driver={driver(ride.driver)} meter={meter} gauge={gauge} state={state?.id} offered={children !== undefined} />
+      <MeterRules run={run} driver={driver(ride.driver)} meter={meter} state={state?.id} offered={children !== undefined} />
     </Card>
   );
 }
@@ -320,6 +302,24 @@ export function Gauge({ run, ride, small }: GaugeProps) {
   const setup = run.encounter?.stage === 'setup';
   const worst = worstOf(meter);
   const owing = meter.owed ? OWING[ride.driver] : undefined;
+  if (owing && meter.offer) {
+    // There's nothing to count. Either it's owed, or it's there to be had, or it's been had and paid for.
+    const debt = run.debts?.find(({ to }) => to === ride.driver);
+    const made = power.moves.some((id) => ride.moves?.includes(id));
+    const says = debt ? `You owe ${money(debt.amount)}, ${signed(-owedFor(owing, debt.count).others)} on rolls` : made ? meter.offer.made : meter.offer.waiting;
+    return (
+      <>
+        <button type="button" className={`gauge meter gauge-wish ${small ? 'gauge-small' : ''} ${setup ? 'gauge-setup' : ''}`} popoverTarget={CARD} aria-label={`${meter.name}. ${says}.`}>
+          <strong key={says} className="gauge-state">
+            {says}
+          </strong>
+        </button>
+        <GaugeCard run={run} ride={ride} meter={meter} first={!small}>
+          {undefined}
+        </GaugeCard>
+      </>
+    );
+  }
   // What they've been told to be comes first, and how they are after it, unless that's nothing to speak of.
   const names = [...others, ...(state && (others.length === 0 || matters(state)) ? [state] : [])].map(({ name }) => name);
   return (
@@ -340,7 +340,7 @@ export function Gauge({ run, ride, small }: GaugeProps) {
         <strong key={names.join()} className="gauge-state">
           {names.join(', ')}
           {next && next !== state && ` → ${next.name}`}
-          {small && worst && !meter.owed && gauge < worst.from && (
+          {small && worst && gauge < worst.from && (
             <small>
               {FORMS[worst.form].name} at {worst.from}
             </small>
@@ -354,7 +354,7 @@ export function Gauge({ run, ride, small }: GaugeProps) {
                 (form !== state || others.length === 0 || matters(form)) && (
                   <span key={form.id}>
                     {names.length > 1 && <strong>{form.name}. </strong>}
-                    {owing && gauge > 0 ? owingSays(owing, gauge) : form.does}
+                    {form.does}
                   </span>
                 ),
             )}
