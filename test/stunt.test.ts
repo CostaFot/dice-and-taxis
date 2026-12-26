@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { FORMS } from '../src/content/powers.ts';
 import { perform } from '../src/game/engine.ts';
 import { atWork, gaugeOf } from '../src/game/powers.ts';
 import { handOf, oddsFor } from '../src/game/ride.ts';
@@ -103,5 +104,12 @@ describe('a stunt driver’s car', () => {
     rideOf(run).stops = [];
     until(run, () => run.phase === 'results');
     expect(run.gauges?.val).toBeUndefined();
+  });
+
+  it('says so when something starts while it’s still on fire', () => {
+    const run = riding('val');
+    past(run, THIRTEEN);
+    until(run, () => run.phase === 'encounter');
+    expect(active(run).says).toBe(FORMS.alight.during);
   });
 });
