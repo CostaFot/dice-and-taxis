@@ -14,7 +14,7 @@ import { citiesFor, journeysOn, onBasics, perksOwed, type Save } from '../game/p
 import { FAMILIAR, OPENS_AT } from '../game/tuning.ts';
 import type { CityId, Driver, DriverId, Run } from '../game/types.ts';
 import { bounce } from '../sound/desk.ts';
-import { BestDays } from './BestDays.tsx';
+import { BestDays, BestDaysButton } from './BestDays.tsx';
 import { Boot } from './Boot.tsx';
 import { CityEmblem } from './CityEmblem.tsx';
 import { CityStage } from './CityStage.tsx';
@@ -257,6 +257,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
         </Corner>
         <GlowCard />
         <ChangeLog />
+        {save.days > 0 && <BestDaysButton />}
       </CityStage>
       <Sheet name="home">
         <div className="scroll">
@@ -282,11 +283,11 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
           )}
           {on === null && (run || (owed === 0 && !tied)) && <Quietly says={run ? 'carry on' : `start day ${today}`} onClick={go(run ? game.resume : start, false)} />}
           {(save.you || save.days > 0 || others) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} onSwitch={others ? () => setSwitching(true) : undefined} />}
-          {save.days > 0 && <BestDays save={save} />}
           <Companies save={save} run={run} />
           <People save={save} run={run} />
           {save.days > 0 && <Villains save={save} />}
           <Perks save={save} />
+          {save.days > 0 && <BestDays save={save} />}
         </div>
       </Sheet>
     </>

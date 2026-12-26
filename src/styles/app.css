@@ -2658,6 +2658,30 @@ q > .mention:first-child {
   line-height: 1.2;
 }
 
+/* The way down to the chart. It's the change log's opposite number. */
+.chart-open {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  bottom: 0;
+  display: grid;
+  align-items: end;
+  justify-items: end;
+  min-width: 44px;
+  /* Any taller and it's under the sound buttons on a small phone. */
+  min-height: 38px;
+  padding-bottom: 8px;
+}
+
+.chart-open span {
+  display: grid;
+  place-items: center;
+  padding: 3px 9px 4px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+}
+
 .log-open b {
   margin-left: 3px;
 }

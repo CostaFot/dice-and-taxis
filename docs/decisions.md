@@ -1362,5 +1362,7 @@ it, and show the last few days as a chart. The reward and the numbers are Claude
   have got later by levelling up, so nobody ends up any stronger than the list allows.
 - **It goes by `best` on the save,** so days from before this count. Somebody whose best is 1461 is owed two at once.
 - **A goal pick doesn't use up a level pick.** `perksOwed` adds the goals on top of the level.
+- **It’s at the bottom of the home screen,** because higher up it pushed things that matter more off it (MikeFot, 26
+  December 2026). The button on the map with bars on it scrolls down to it. It isn’t a cup, which looks like achievements.
 - **The chart is the last ten days,** and it starts empty, because older days weren't written down.
 - **With every perk taken** the goals stop being mentioned. The best day and the chart stay.

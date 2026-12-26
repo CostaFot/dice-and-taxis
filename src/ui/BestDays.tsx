@@ -1,10 +1,31 @@
 import type { CSSProperties } from 'react';
 import { Icon } from '../art/icons.tsx';
+import { still } from '../fx/Burst.tsx';
 import { nextGoal, perksLeft, type Save } from '../game/progress.ts';
 import { GOALS, RECENT } from '../game/tuning.ts';
 
 /** How far up the chart something comes. */
 const up = (points: number, top: number) => ({ '--up': points / top }) as CSSProperties;
+
+const ID = 'last-days';
+
+/** On the map, across from the change log. The chart's at the bottom of the list, and this is the quick way there. */
+export const BestDaysButton = () => (
+  <button
+    type="button"
+    className="chart-open"
+    aria-label="Your last days"
+    onClick={() => {
+      // All the way to the end of the list, so that none of it's left under the fade.
+      const list = document.getElementById(ID)?.parentElement;
+      list?.scrollTo({ top: list.scrollHeight, behavior: still() ? 'auto' : 'smooth' });
+    }}
+  >
+    <span>
+      <Icon name="chart" size={18} />
+    </span>
+  </button>
+);
 
 /** What their last few days scored, and the next score to beat. */
 export function BestDays({ save }: { save: Save }) {
@@ -15,7 +36,7 @@ export function BestDays({ save }: { save: Save }) {
   // Only the best one and the latest say their number, or they'd all run into each other.
   const highest = recent.findLastIndex(({ points }) => points === best);
   return (
-    <section className="bests">
+    <section id={ID} className="bests">
       <h2>Your last days</h2>
       <div className="bests-card">
         <div className="bests-plot">
