@@ -861,8 +861,11 @@ mattered most. It's the money, and that was the smallest thing on the screen.
   are there.
 - **What they say, what they sing and anything new about them come after the last star.** Those don't wait for anybody
   to scroll, or a song could go unheard.
-- **It's three and a half seconds, and “Next appointment” works from the start.** The times are `SHOWS` and `RATES` in
-  `cues.ts`, and the screen and the sounds both go by them. The silence before the last miss goes in front of all of it.
+- **It's three and a half seconds, and a tap anywhere brings up all of it** (Michael, 26 December 2026). He tapped the
+  grey bars because he couldn't wait. That tap does nothing else, even on “Next appointment” or a driver's picture,
+  so the next one moves on. The sound button works as usual. The sounds for the stars and the money play on, and so
+  does anything the driver says. The times are `SHOWS` and `RATES` in `cues.ts`, and the screen and the sounds both go
+  by them. The silence before the last miss goes in front of all of it.
 - **It only happens once.** If you've been before, or you've just opened the app, or your phone asks for less movement,
   everything's there already.
 
@@ -1382,3 +1385,18 @@ it, and show the last few days as a chart. The reward and the numbers are Claude
   to it. On the map it was too close to the sound buttons. It isn’t a cup, which looks like achievements.
 - **The chart is the last ten days,** and it starts empty, because older days weren't written down.
 - **With every perk taken** the goals stop being mentioned. The best day and the chart stay.
+
+## Old encounters coming back
+
+From MikeFot, 26 December 2026: a high-level passenger wins too much. From level 12, six common encounters can come back
+harder, once you have had the first one: -1 on the dice, costlier when they go wrong, better paid when they go right,
+and none of the trait specials. At most one a journey. `returns.ts` has them and `COMEBACK` in `tuning.ts` how often.
+
+Deadlines tighten too (MikeFot, 26 December 2026): from level 15, a minute comes off every journey for each three levels
+past 12, six at most (`TIGHTER`). Every two levels was too big a drop.
+
+The cities ramp as well (MikeFot, same day), so there's a reason to take a high level somewhere harder. Normal City keeps
+its deadlines, and Future, Fantasy and Eldritch City take 1, 2 and 2.5 minutes off every journey (`CITY_TIGHTER`), for
+everybody. Before this the other cities were a little easier than Normal City in the simulator. From level 18 the ramp
+doubles (`CITY_GROWS`), because at a high level the small one didn't show. Each city's card has stars for it
+(`DIFFICULTY`) and the best day there (`bestIn`).

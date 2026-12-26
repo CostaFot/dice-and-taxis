@@ -50,7 +50,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['Oh, bother.', 'You’d have hanged for that in my day.'],
     cancelReason: 'Stopped to help a man with his safe',
     cancelNews: 'Pensioner helps man with safe',
-    review: { good: 'Lovely manners. Ate the sweet.', bad: 'Nice enough. Asked about the boot.' },
+    review: { good: 'Lovely manners. They ate the sweet.', bad: 'Nice enough. They asked about the boot.' },
   },
   {
     id: 'kev',
@@ -92,7 +92,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['That was there on purpose.', 'Don’t tell my nan.'],
     cancelReason: 'Overtook you by mistake',
     cancelNews: 'Driver overtakes own passenger',
-    review: { good: 'Didn’t scream until the bridge.', bad: 'Kept saying “slow down”. Rude.' },
+    review: { good: 'They didn’t scream until the bridge.', bad: 'They kept saying “slow down”. Rude.' },
   },
   {
     id: 'norman',
@@ -134,7 +134,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['They got to the road.', 'See? That’s how they do it.'],
     cancelReason: 'You know what you did',
     cancelNews: 'Passenger knows what they did',
-    review: { good: 'Not one of them. Probably.', bad: 'Blinked in a pattern.' },
+    review: { good: 'Not one of them. Probably.', bad: 'They blinked in a pattern.' },
   },
   {
     id: 'bernadette',
@@ -175,7 +175,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['Well. That’s a test.', 'I’ll be having words. Upwards.'],
     cancelReason: 'Sudden miracle, can’t discuss it',
     cancelNews: 'Taxi called away to miracle',
-    review: { good: 'A gentle soul. Paid for the candles.', bad: 'Took His name in vain. And the handbrake.' },
+    review: { good: 'A gentle soul. They paid for the candles.', bad: 'They took His name in vain. And the handbrake.' },
   },
   {
     id: 'barry',
@@ -194,7 +194,7 @@ export const DRIVERS: readonly Driver[] = [
     dice: '#FFD60A',
     quote: 'Do you mind if I finish this? It’s soup.',
     accept: ['Yeah, go on. Move the pie.', 'Suits me. Don’t sit on that trifle, it’s setting.'],
-    reject: ['I’d like to, but I’ve only just sat down.', 'Can’t do that one. I’d miss my second breakfast.'],
+    reject: ['I’d like to, but I’ve only just sat down.', 'I can’t do that one. I’d miss my second breakfast.'],
     leave: 'Barry has gone to see about a pasty.',
     idle: [
       'There’s a sandwich in the glovebox. It’s holding the engine in.',
@@ -216,7 +216,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['I’ve dropped some of that.', 'That’s my appetite gone. No, it’s back.'],
     cancelReason: 'Soup',
     cancelNews: 'Taxi cancelled over soup',
-    review: { good: 'Didn’t touch my chips. Could have.', bad: 'Sat on the quiche.' },
+    review: { good: 'They didn’t touch my chips. They could have.', bad: 'They sat on the quiche.' },
   },
   {
     id: 'gloria',
@@ -258,7 +258,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['I’ll crop that out.', 'Nobody saw. I checked.'],
     cancelReason: 'Someone from television bought a melon',
     cancelNews: 'TV person buys melon',
-    review: { good: 'Gets out of a car like a star. Isn’t one.', bad: 'Blinked in every single one.' },
+    review: { good: 'They get out of a car like a star. They aren’t one.', bad: 'They blinked in every single photo.' },
   },
   {
     id: 'handbrake',
@@ -278,7 +278,7 @@ export const DRIVERS: readonly Driver[] = [
     dice: '#1FE0D0',
     quote: 'This next one’s called Traffic. I wrote it in this.',
     accept: ['Mate. Get in. You’re on the guest list.', 'Yes. Bass is included.'],
-    reject: ['I’ve been paid more than that to stop playing.', 'Can’t hear you, mate. That’s a no.'],
+    reject: ['I’ve been paid more than that to stop playing.', 'I can’t hear you, mate. That’s a no.'],
     leave: 'DJ Handbrake has been asked to move on. By residents.',
     idle: [
       'That’s not the engine. That’s the breakdown.',
@@ -300,7 +300,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['Technical difficulties.', 'That was the remix.'],
     cancelReason: 'Speaker fell on the pedals',
     cancelNews: 'Speaker falls on pedals',
-    review: { good: 'Nodded. Twice.', bad: 'Asked if there’s a volume knob. There isn’t.' },
+    review: { good: 'They nodded. Twice.', bad: 'They asked if there’s a volume knob. There isn’t.' },
   },
   {
     id: 'steve',
@@ -363,7 +363,7 @@ export const DRIVERS: readonly Driver[] = [
     cancels: 0.02,
     car: '#C23BD9',
     dice: '#FFD60A',
-    quote: 'Retired. From hurting people, mostly.',
+    quote: 'I’m retired. From hurting people, mostly.',
     accept: ['Get in, little one. I’ll be gentle.', 'Yes. Mind the door. It minds you.'],
     reject: ['No. And I say that with love.', 'That’s less than a chair costs. I’d know.'],
     leave: 'Tiny has gone to a poetry evening. She’s reading.',
@@ -388,7 +388,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['I’m not crying. It’s sweat, from my eyes.', 'I feel awful. Take some money.'],
     cancelReason: 'Saw a small dog, needed a minute',
     cancelNews: 'Small dog stops taxi',
-    review: { good: 'Didn’t flinch. There’ll be a poem.', bad: 'Flinches.' },
+    review: { good: 'They didn’t flinch. There’ll be a poem.', bad: 'They flinch.' },
   },
   {
     id: 'voss',
@@ -660,7 +660,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['I’m not cross. I’m disappointed in time.', 'That was down for next week.'],
     cancelReason: 'You were eleven seconds late',
     cancelNews: 'Passenger eleven seconds late',
-    review: { good: 'Out of the car in two seconds. Beautiful.', bad: 'Dawdled getting out.' },
+    review: { good: 'They were out of the car in two seconds. Beautiful.', bad: 'They dawdled getting out.' },
   },
   // Knows everybody, and they all say they've never met him. He's only ever half in the car.
   {
@@ -710,7 +710,7 @@ export const DRIVERS: readonly Driver[] = [
     bad: ['That’s not what the voice note said.', 'I’ve got to take this. You carry on.'],
     cancelReason: 'Took another call, and drove to that',
     cancelNews: 'Driver takes other call, goes there',
-    review: { good: 'Said hello to the group.', bad: 'Didn’t say hello to the group.' },
+    review: { good: 'They said hello to the group.', bad: 'They didn’t say hello to the group.' },
   },
   // The last of its department. It's fair to everybody, itself included, and it goes by the old book.
   {
@@ -758,7 +758,7 @@ export const DRIVERS: readonly Driver[] = [
     cancelReason: 'You were parked without a permit',
     cancelNews: 'Passenger parked without permit',
     farewell: 'Your journey has been classified as mostly legal.',
-    review: { good: 'Indicated before getting out.', bad: 'Loitered in back seat for whole journey.' },
+    review: { good: 'They indicated before getting out.', bad: 'They loitered in the back seat for the whole journey.' },
   },
   // Used to carry parcels, and hasn't changed how she does it. She's cool. It's the knee that isn't.
   {
@@ -807,7 +807,7 @@ export const DRIVERS: readonly Driver[] = [
     cancelReason: 'You’d already been signed for',
     cancelNews: 'Passenger already signed for',
     farewell: 'Do I leave you here, or with a neighbour?',
-    review: { good: 'Arrived undamaged. Didn’t rattle.', bad: 'Badly packed. Came loose at the lights.' },
+    review: { good: 'They arrived undamaged. They didn’t rattle.', bad: 'Badly packed. They came loose at the lights.' },
   },
   // To magic what a good plumber is to plumbing. Nice to everybody, and doing her best about whoever did the last repair.
   {
@@ -856,7 +856,7 @@ export const DRIVERS: readonly Driver[] = [
     cancelReason: 'Called out to an urgent hedge',
     cancelNews: 'Witch called out to urgent hedge',
     farewell: 'If you glow a bit, that’s normal. If you hum, come back.',
-    review: { good: 'Didn’t touch anything shiny.', bad: 'Let in a draught. Nearly woke Dennis.' },
+    review: { good: 'They didn’t touch anything shiny.', bad: 'They let in a draught. It nearly woke Dennis.' },
   },
   // Home from the last quest there was, and treating the ring road as the next one. He means every word of it.
   {
@@ -909,7 +909,7 @@ export const DRIVERS: readonly Driver[] = [
     cancelReason: 'Challenged by a No Entry sign',
     cancelNews: 'Knight challenged by No Entry sign',
     farewell: 'A noble journey deserves a noble tip.',
-    review: { good: 'Bowed on the way out. Mended a gate.', bad: 'Slammed the drawbridge. Didn’t bow.' },
+    review: { good: 'They bowed on the way out, and mended a gate.', bad: 'They slammed the drawbridge. They didn’t bow.' },
   },
   ...ELDRITCH_DRIVERS,
   ...TOWN,

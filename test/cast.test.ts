@@ -16,7 +16,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
   cardboard: [
     'The meter’s broken. Good news: so is the engine.',
     'Don’t worry about the smoke. That’s the air conditioning.',
-    'You wanted luxury? Should’ve booked a bicycle.',
+    'You wanted luxury? You should’ve booked a bicycle.',
   ],
   vito: [
     'We can discuss the fare. We can discuss anything.',

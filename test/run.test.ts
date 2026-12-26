@@ -127,12 +127,12 @@ describe('what the driver thinks of you', () => {
   };
 
   it('is five stars when nothing went wrong, and there’s nothing to explain', () => {
-    expect(reviewAfter((run) => run.highlights.push(thing('kev', 'fine', true)))).toMatchObject({ stars: 5, why: [], text: 'Didn’t scream until the bridge.' });
+    expect(reviewAfter((run) => run.highlights.push(thing('kev', 'fine', true)))).toMatchObject({ stars: 5, why: [], text: 'They didn’t scream until the bridge.' });
   });
 
   it('takes stars off for what went badly, and more for a disaster', () => {
     const review = reviewAfter((run) => run.highlights.push(thing('kev', 'rough'), thing('kev', 'disaster')));
-    expect(review).toMatchObject({ stars: 2, text: 'Kept saying “slow down”. Rude.' });
+    expect(review).toMatchObject({ stars: 2, text: 'They kept saying “slow down”. Rude.' });
     expect(review?.why?.map(({ stars }) => stars)).toEqual([-1, -2]);
   });
 

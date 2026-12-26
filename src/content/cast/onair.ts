@@ -168,7 +168,7 @@ export const ONAIR: readonly Driver[] = [
     cancelReason: 'Still thanking everybody from yesterday',
     cancelNews: 'Driver still thanking everybody',
     farewell: 'This is you! Chat wants to wave, so I’ll do it for them.',
-    review: { good: 'Waved at Chat. Chat’s still talking about it.', bad: 'Very quiet. Chat’s a bit worried about them.' },
+    review: { good: 'They waved at Chat. Chat’s still talking about it.', bad: 'Very quiet. Chat’s a bit worried about them.' },
   },
 
   // The weather forecast, if it took things personally. Nothing's wrong with her that an audience can't fix.
@@ -221,7 +221,7 @@ export const ONAIR: readonly Driver[] = [
     cancelReason: 'It was going to go wrong, so she’s saved you both the trip',
     cancelNews: 'Driver cancels before it goes wrong',
     farewell: 'You’re here, and you’re fine. I don’t know what I’m going to tell Chat.',
-    review: { good: 'Listened to all of it. Even the middle.', bad: 'Looked out of the window during a really good sigh.' },
+    review: { good: 'They listened to all of it. Even the middle.', bad: 'They looked out of the window during a really good sigh.' },
   },
 
   // She hears what note everything's in. She's a projection, and she does her seat belt up all the same.
@@ -275,7 +275,7 @@ export const ONAIR: readonly Driver[] = [
     cancelReason: 'Stopped to tune a doorbell',
     cancelNews: 'Driver stops to tune doorbell',
     farewell: 'That’s the last note. Off you go, while it’s still ringing.',
-    review: { good: 'Hummed along, and got the hard part. I nearly cried.', bad: 'Whistled. It’s still in the car. I’ve had all the windows open.' },
+    review: { good: 'They hummed along, and got the hard part. I nearly cried.', bad: 'They whistled. It’s still in the car. I’ve had all the windows open.' },
   },
 
   // She's the star, the critic and the one who's just walked out. She's always back before it matters.
@@ -326,7 +326,7 @@ export const ONAIR: readonly Driver[] = [
     cancelReason: 'Stormed out of the car. She was the only one in it.',
     cancelNews: 'Driver storms out of own taxi',
     farewell: 'This is where you leave me. We’ll tell everybody that I left you.',
-    review: { good: 'Gasped in all the right places.', bad: 'Clapped when I’d only stopped for breath.' },
+    review: { good: 'They gasped in all the right places.', bad: 'They clapped when I’d only stopped for breath.' },
   },
 ];
 

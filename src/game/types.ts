@@ -1090,6 +1090,8 @@ export interface Encounter {
   onlyTrait?: TraitId;
   /** Never happens with these drivers. */
   not?: readonly DriverId[];
+  /** The harder return of this one. Only for `comebacks`, and only once the player has had it. See `returns.ts`. */
+  recalls?: string;
   /** Happens before anything else when the player owes this driver from an earlier journey, and settles it. */
   settles?: DriverId;
   /** Never happens by chance: it's whoever's been following the car, once he's caught up. See `chase.ts`. */
@@ -1224,6 +1226,10 @@ export interface Loadout {
   perks?: Partial<Record<PerkId, number>>;
   /** The same for each company that does something for them: 1, or 2 if they're its favourite. A day that started before there were any hasn't got it. */
   companies?: Partial<Record<CompanyId, number>>;
+  /** The chance at each stop that an old encounter comes back. Only there once their level's high enough. */
+  comebacks?: number;
+  /** What the city's ramp is multiplied by. Only there once their level's high enough. */
+  cityRamp?: number;
 }
 
 export type SkinId = 'one' | 'two' | 'three' | 'four' | 'five' | 'six';

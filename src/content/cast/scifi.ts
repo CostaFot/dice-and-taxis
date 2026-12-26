@@ -203,7 +203,7 @@ export const SCIFI: readonly Driver[] = [
     cancelReason: 'Somebody was missing, and she’s gone back for them',
     cancelNews: 'Commander goes back for one',
     farewell: 'A good commander never loses her flock. Mind the step.',
-    review: { good: 'Stayed where I could see them. I’d have them in any crew.', bad: 'Wandered. I counted one, then none, then one.' },
+    review: { good: 'They stayed where I could see them. I’d have them in any crew.', bad: 'They wandered. I counted one, then none, then one.' },
   },
 
   // An android in very large sunglasses. One thought at a time, and she'd rather not say what they're for.

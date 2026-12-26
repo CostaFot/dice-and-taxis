@@ -30,12 +30,14 @@ import { Speech, Stars } from './parts.tsx';
 
 /** Seconds to leave it, for somebody who's scrolled down to it later on. */
 const SCROLLED = 0.15;
+/** Seconds that anything new takes to come up, after the last star. */
+const NEWS = 0.5;
 
 /**
  * Whether it's started, which it has as soon as it's this many seconds in and somebody can see the picture. It makes its
  * own noise, because nothing else knows when that is.
  */
-function useShowing(wait: number | null, stars: number): [on: boolean, card: RefObject<HTMLElement | null>] {
+function useShowing(wait: number | null, stars: number, busy: RefObject<{ report: boolean }>): [on: boolean, card: RefObject<HTMLElement | null>] {
   const card = useRef<HTMLElement>(null);
   const [on, setOn] = useState(wait === null);
   useEffect(() => {
@@ -48,12 +50,15 @@ function useShowing(wait: number | null, stars: number): [on: boolean, card: Ref
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         eyes.disconnect();
+        busy.current.report = true;
         const left = Math.max(SCROLLED, wait - (performance.now() - since) / 1000);
         later(left, () => {
           setOn(true);
           play([FACE]);
         });
         for (let n = 0; n < stars; n++) later(left + RATES.first + RATES.gap * n, () => play([tinkFor(n)]));
+        // Anything new about them has finished coming up by then.
+        later(left + ratedIn(stars) + NEWS, () => (busy.current.report = false));
       },
       { threshold: 0.5 },
     );
@@ -61,9 +66,10 @@ function useShowing(wait: number | null, stars: number): [on: boolean, card: Ref
     return () => {
       eyes.disconnect();
       timers.forEach(clearTimeout);
+      busy.current.report = false;
     };
-  }, []);
-  return [on, card];
+  }, [wait === null]);
+  return [wait === null || on, card];
 }
 
 /** Something that's come out about them, and is in their dossier from now on. Tapping it goes there. */
@@ -121,11 +127,13 @@ interface ReportProps {
   once: string;
   /** Seconds before it starts. If there aren't any, it's all there already. */
   wait: number | null;
+  /** It says here while it's coming up. */
+  busy: RefObject<{ report: boolean }>;
 }
 
-export function DriverReport({ run, result, once, wait }: ReportProps) {
+export function DriverReport({ run, result, once, wait, busy }: ReportProps) {
   const { review } = result;
-  const [on, card] = useShowing(review ? wait : null, review?.stars ?? 0);
+  const [on, card] = useShowing(review ? wait : null, review?.stars ?? 0, busy);
   if (!review) return null;
   const { id, short, car } = driver(review.driver);
   const parting = partingFrom(run);
