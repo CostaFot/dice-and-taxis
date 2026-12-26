@@ -17,6 +17,7 @@ import { citiesFor, journeysOn, onBasics, perksOwed, type Save } from '../game/p
 import { FAMILIAR, OPENS_AT } from '../game/tuning.ts';
 import type { CityId, Driver, DriverId, Run } from '../game/types.ts';
 import { bounce } from '../sound/desk.ts';
+import { BestDays, BestDaysButton } from './BestDays.tsx';
 import { Boot } from './Boot.tsx';
 import { CityEmblem } from './CityEmblem.tsx';
 import { CityStage } from './CityStage.tsx';
@@ -174,8 +175,6 @@ function People({ save, run }: { save: Save; run: Run | null }) {
   );
 }
 
-const Best = ({ save: { days, best } }: { save: Save }) => (days > 0 ? <p className="small center">Your best day got {best} points.</p> : null);
-
 const LOG = 'change-log';
 
 /** Which version this is, for anybody who's asked, and what's in it. */
@@ -279,6 +278,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
           <div className="today">
             <h1>Day {today}</h1>
             <Pips run={run} of={run ? undefined : journeysOn(save)} />
+            {save.days > 0 && <BestDaysButton />}
             <p className="lead">{sayToday(today, run)}</p>
           </div>
           {run ? (
@@ -302,7 +302,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
           <People save={save} run={run} />
           {save.days > 0 && <Villains save={save} />}
           <Perks save={save} />
-          <Best save={save} />
+          {save.days > 0 && <BestDays save={save} />}
         </div>
       </Sheet>
     </>

@@ -30,6 +30,7 @@
 .photo-options .photo,
 .photo-colours button,
 .log-open span,
+.chart-open span,
 .badge > span,
 .badge-trait .trait,
 .dossier-shut span,
@@ -48,6 +49,7 @@
 
 /* The small ones. */
 .log-open span,
+.chart-open span,
 .badge > span,
 .dossier-shut span,
 .opens > .opens-tab,
@@ -67,7 +69,7 @@
 :root:not([data-settling]) :is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .owned-perk, .suitor):active:not(:disabled, [aria-disabled='true']),
 :root:not([data-settling]) :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
 :root:not([data-settling]) :is(.row-slot, .passenger):has(> .row-pick:active, > .row > .row-pick:active),
-:root:not([data-settling]) :is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
+:root:not([data-settling]) :is(.log-open, .chart-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
 :root:not([data-settling]) .badge-trait:active .trait,
 :root:not([data-settling]) .opens:active .opens-tab,
 :root:not([data-settling]) :is(.top > button:not(.me), .mute):active {
@@ -76,7 +78,7 @@
 
 :root:not([data-settling]) :is(.button, .where-to, .where-city, .unlock-back, .tune, .choice, .ability, .move, .perk, .gauge, .be-there, .going-on, .company, .four-days, .owned-perk, .suitor, .row-pick):active:not(:disabled, [aria-disabled='true']),
 :root:not([data-settling]) :is(.stepper, .photo-tabs, .photo-colours, .photo-options) button:active:not(:disabled),
-:root:not([data-settling]) :is(.log-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
+:root:not([data-settling]) :is(.log-open, .chart-open, .badge, .dossier-shut, .dossier-turn, .pursuit):active > span,
 :root:not([data-settling]) .badge-trait:active .trait,
 :root:not([data-settling]) .opens:active .opens-tab,
 :root:not([data-settling]) :is(.top > button:not(.me), .mute):active::before {

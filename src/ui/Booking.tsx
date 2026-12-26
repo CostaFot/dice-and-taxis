@@ -22,6 +22,7 @@ import { Chance, Change, Conditions, Ring, Sheet, Speaking, Tip, Toast, TopBar, 
 import { DebtBadges } from './Power.tsx';
 import { game, useStore } from './store.ts';
 import { Traits } from './Traits.tsx';
+import { Welcome } from './Welcome.tsx';
 import { Livery } from './WorksFor.tsx';
 
 /** How many letters a city's emblem takes up, next to a name. */
@@ -345,6 +346,7 @@ export function Booking({ run, first }: { run: Run; first: boolean }) {
         <AbilityBar run={run} />
         {selected ? <OfferPanel key={selected.key} run={run} offer={selected} /> : <Nobody run={run} first={first} />}
       </Sheet>
+      <Welcome first={first} />
     </>
   );
 }
