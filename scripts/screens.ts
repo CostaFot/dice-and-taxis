@@ -1538,7 +1538,7 @@ async function where(page: Page): Promise<void> {
     // From the first level with anything to choose, until there's nothing left that isn't open.
     for (let level = OPENS_AT.cities.future; level <= OPENS_AT.cities.eldritch; level++) {
       const where = `${width}×${height}, which city at level ${level}`;
-      const save = { ...at(level), perks, days: 1, you: SOMEBODY };
+      const save = { ...at(level), perks, days: 1, you: SOMEBODY, bestIn: { normal: 1888, future: 1888, fantasy: 1888, eldritch: 1888 } };
       const open = citiesFor(save).length;
       await start(page, save);
       await page.ask(`document.querySelector('.where-to').click()`);
@@ -1569,7 +1569,7 @@ async function where(page: Page): Promise<void> {
     const before = await page.ask<string>(sizes);
     for (const [city, back] of OPEN.flatMap((city) => [[city, false], [city, true]] as const)) {
       const where = `${width}×${height}, ${back ? 'the inspector' : 'something going on'} in ${city}`;
-      await start(page, { ...newSave(), days: 8, allOpen: true, inspectorSince: 0, inspectorDue: 9, inspectorNext: city, inspectorBack: back, you: SOMEBODY });
+      await start(page, { ...newSave(), days: 8, allOpen: true, inspectorSince: 0, inspectorDue: 9, inspectorNext: city, inspectorBack: back, you: SOMEBODY, bestIn: { normal: 1888, future: 1888, fantasy: 1888, eldritch: 1888 } });
       await page.ask(`document.querySelector('.where-to').click()`);
       await sleep(200);
       await check(page, where);

@@ -18,6 +18,7 @@ import { pick, pickWeighted, random, whole } from './rng.ts';
 import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, streetsRound, troubleOf, wayInto } from './trouble.ts';
 import {
   CHEAPEST_RIDE,
+  CITY_TIGHTER,
   CONDITION_GOES,
   CONDITION_ODDS,
   DETOUR,
@@ -56,6 +57,9 @@ import type {
 
 /** How many appointments there are today. */
 export const journeysIn = (run: Pick<Run, 'journeys'>): number => run.journeys ?? JOURNEYS;
+
+/** Minutes the city takes off every deadline. */
+export const cityTighter = (run: Pick<Run, 'city' | 'loadout'>): number => CITY_TIGHTER[run.city ?? 'normal'] * (run.loadout.cityRamp ?? 1);
 
 export const tierOf = (run: Run): Tier => TIERS[run.index] as Tier;
 
@@ -300,7 +304,7 @@ function planJourney(run: Run, { id }: Appointment, { from, to }: Trip, fromName
   const tier = tierOf(run);
   // The deadline is set as if it were an ordinary day. What's going on is your problem.
   const plain = minutesFor(findRoute(from, to), []);
-  const window = Math.round(plain + tier.slack + run.loadout.extraMinutes);
+  const window = Math.round(plain + tier.slack + run.loadout.extraMinutes - cityTighter(run));
   return {
     appointment: id,
     from,

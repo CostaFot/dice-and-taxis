@@ -23,12 +23,32 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.52.0',
+    version: '0.54.0',
     date: '2026-12-26',
     changes: [
       { says: 'There’s a new perk for bad weather, and good weather. It’s a golf umbrella.' },
       { says: 'Future City, Fantasy City and Eldritch City now have a perk each. You’re offered it once the city’s open to you.' },
     ],
+  },
+  {
+    version: '0.52.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'From level 12, some things that have happened to you can happen again. It’s harder the second time, and going well is worth more.' },
+      { says: 'Past level 12, deadlines get a little tighter as you go up.' },
+      { says: 'Each city that opens after Normal City gives you a bit less time than the one before it. From level 18 the gap is wider.' },
+      { says: 'Each city’s card has stars for how hard it is, and your best day there.' },
+    ],
+  },
+  {
+    version: '0.51.2',
+    date: '2026-12-26',
+    changes: [{ says: 'Drivers now finish their sentences. Their reviews of you say who did what.' }],
+  },
+  {
+    version: '0.51.1',
+    date: '2026-12-26',
+    changes: [{ says: 'Can’t wait for your results? Tap, and they’re all there at once.' }],
   },
   {
     version: '0.51.0',

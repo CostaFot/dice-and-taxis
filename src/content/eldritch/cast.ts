@@ -151,7 +151,7 @@ export const ELDRITCH_DRIVERS: readonly Driver[] = [
     cancelReason: 'Currently somebody else',
     cancelNews: 'Driver currently somebody else',
     farewell: 'Mind the step. One of us has been dripping.',
-    review: { good: 'Never asked which of me was real.', bad: 'Sat on my towel.' },
+    review: { good: 'They never asked which of me was real.', bad: 'They sat on my towel.' },
   },
   // Somebody made him to do as he's told, and he's never stopped being pleased about it. Mind what you tell him.
   {
@@ -206,7 +206,7 @@ export const ELDRITCH_DRIVERS: readonly Driver[] = [
     cancelReason: 'Told to hold the line, and is still holding it',
     cancelNews: 'Taxi driver still holding the line',
     farewell: 'This is you. You’re here. I’ll let go when you’re ready.',
-    review: { good: 'Said ‘bye’ to me. I’ve kept it.', bad: 'Asked me to let go. I’ve let go.' },
+    review: { good: 'They said ‘bye’ to me. I’ve kept it.', bad: 'They asked me to let go. I’ve let go.' },
   },
   // People are a design, and he's got notes. He's fond of them, and he thinks that nobody's noticed.
   {
@@ -262,7 +262,7 @@ export const ELDRITCH_DRIVERS: readonly Driver[] = [
     cancelReason: 'Marking, and it isn’t going well',
     cancelNews: 'Professor disappointed by fish',
     farewell: 'Off you go. Out of the door, and on to your feet. Marvellous.',
-    review: { good: 'Let me finish. Nobody lets me finish.', bad: 'Looked out of the window during the interesting part.' },
+    review: { good: 'Let me finish. Nobody lets me finish.', bad: 'They looked out of the window during the interesting part.' },
   },
   // It's all real, and she'd hoped that it was a cat.
   {
@@ -318,7 +318,7 @@ export const ELDRITCH_DRIVERS: readonly Driver[] = [
     cancelReason: 'A wardrobe asked for her by name',
     cancelNews: 'Wardrobe asks for driver by name',
     farewell: 'If your front door’s open, ring me. If it’s gone, ring Pam.',
-    review: { good: 'One shadow. Kept it with them all the way.', bad: 'Asked me what the knocking was.' },
+    review: { good: 'One shadow. They kept it with them all the way.', bad: 'They asked me what the knocking was.' },
   },
   // It works, it's worth it, and there's a condition. There's a reason for the condition, and nobody's asked.
   {
@@ -373,7 +373,7 @@ export const ELDRITCH_DRIVERS: readonly Driver[] = [
     cancelReason: 'Somebody near the car said ‘spoon’',
     cancelNews: 'Taxi stops working at word “spoon”',
     farewell: 'It’s been a pleasure. Don’t look back at the car. It’s shy.',
-    review: { good: 'Signed where I pointed.', bad: 'Read page thirty, and had questions.' },
+    review: { good: 'They signed where I pointed.', bad: 'They read page thirty, and had questions.' },
   },
   // It's a hobby, there's a rota, and you'd be so welcome. The moon's only for the afternoon.
   {
@@ -428,7 +428,7 @@ export const ELDRITCH_DRIVERS: readonly Driver[] = [
     cancelReason: 'Somebody let go of the rope',
     cancelNews: 'Somebody lets go of the rope',
     farewell: 'If it goes dark one afternoon, that’s us. Don’t worry, and do wave.',
-    review: { good: 'Took a leaflet! Took another one, for a friend!', bad: 'Said that the moon’s fine where it is.' },
+    review: { good: 'They took a leaflet! They took another one, for a friend!', bad: 'They said that the moon’s fine where it is.' },
   },
 ];
 

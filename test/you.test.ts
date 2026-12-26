@@ -109,6 +109,8 @@ describe('the day shows on the player', () => {
   it('who looks behind them in Eldritch City, now and again, and nowhere else', () => {
     const looks = (city: CityId): number => {
       const run = riding('doris', { city });
+      // Plenty of time, because nobody who's sweating about it looks behind them.
+      run.journey.deadline += 10;
       const clock = run.clock;
       return Array.from({ length: 90 }, (_, i) => face({ ...run, clock: clock + i / 5 })).filter((it) => it === 'behind').length;
     };

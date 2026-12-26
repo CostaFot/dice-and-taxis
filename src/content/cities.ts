@@ -48,3 +48,6 @@ export const CITIES: Record<CityId, Card> = {
 
 /** The ones there's anything to do in. */
 export const OPEN = (Object.keys(CITIES) as CityId[]).filter((id) => APPOINTMENTS.some(({ city = 'normal' }) => city === id));
+
+/** How hard each one is, out of as many stars as there are cities. It goes with `CITY_TIGHTER` in `tuning.ts`. */
+export const DIFFICULTY: Record<CityId, number> = { normal: 1, future: 2, fantasy: 3, eldritch: 4 };
