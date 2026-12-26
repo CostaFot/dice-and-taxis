@@ -301,7 +301,7 @@ function movesByItself({ adds = {}, undiced }: Meter): Moves[] {
 function movesByDice(d: Driver): Moves[] {
   return d.traits.flatMap((id): Moves[] => {
     const { overheats } = TRAITS[id];
-    return overheats === undefined ? [] : [{ what: `Dice over ${overheats}`, by: signed(1) }, { what: 'The roll after that', by: signed(-1) }];
+    return overheats === undefined ? [] : [{ what: `Dice over ${overheats}`, by: signed(1) }, { what: 'The one-die roll', by: signed(-1) }];
   });
 }
 

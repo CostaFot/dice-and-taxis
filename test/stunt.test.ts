@@ -112,4 +112,20 @@ describe('a stunt driver’s car', () => {
     until(run, () => run.phase === 'encounter');
     expect(active(run).says).toBe(FORMS.alight.during);
   });
+
+  it('goes by the dice that stand after a reroll, into a fire and out of one', () => {
+    for (const [first, second] of [[TWELVE, THIRTEEN], [THIRTEEN, TWELVE]] as const) {
+      const run = riding('val');
+      stop(run, [...first]);
+      expect(fees(run)).toHaveLength(first === THIRTEEN ? 1 : 0);
+      // What `reroll` comes to, with the dice chosen.
+      active(run).stage = 'setup';
+      active(run).dice = [...second];
+      perform(run, { type: 'choose', choice: 0 });
+      until(run, () => active(run).stage === 'result', 60);
+      expect(fees(run)).toHaveLength(second === THIRTEEN ? 1 : 0);
+      perform(run, { type: 'continue' });
+      expect(fire(run)).toBe(second === THIRTEEN ? 1 : 0);
+    }
+  });
 });

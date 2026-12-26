@@ -37,11 +37,15 @@ const Val: Drawing = ({ mood, forms }) => {
         <Eyes mood={mood} y={60} gap={11} />
         <Mouth mood={mood} y={76} />
       </Ink>
-      {/* Her glasses, which are goggles as far as anybody else knows. */}
-      <Ink width={3.5}>
-        <rect x={38} y={50} width={20} height={19} rx={8} />
-        <rect x={62} y={50} width={20} height={19} rx={8} />
-        <path d="M58 58h4M38 57l-4-3M82 57l4-3" />
+      {/* Goggles, as far as anybody knows. They're her glasses, and only her dossier says so. */}
+      <path d="M36 55q-6 1-6 6M84 55q6 1 6 6" fill="none" stroke={MAT} strokeWidth={8} />
+      <g fill={MAT} fillOpacity={0.25} stroke={MAT} strokeWidth={6.5}>
+        <rect x={37} y={49} width={21} height={21} rx={9} />
+        <rect x={62} y={49} width={21} height={21} rx={9} />
+      </g>
+      <Ink width={2.5}>
+        <rect x={34} y={46} width={27} height={27} rx={12} />
+        <rect x={59} y={46} width={27} height={27} rx={12} />
       </Ink>
       <Cheeks y={72} />
       {alight && (

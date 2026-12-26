@@ -1632,7 +1632,7 @@ about every fall and very careful with small things: she puts goggles on to open
 - **Laughs at:** never at a passenger who's frightened.
 - **Pleased:** “First take! I never get it on the first take.”
 - **When it goes wrong:** “That’s fine. I’m trained to land like that.”
-- **Caught out:** “It’s a stunt car, officer. It’s meant to look like that.”
+- **Caught out:** “It’s a stunt car. It’s meant to look like that.”
 - **Means it:** “I’ve been trying for another ten ever since.”
 - **People:** her dad, who gave her ten out of ten. Fans, who only know her when she's on fire.
 - **Secret:** her first fall was off the garden shed, and she still has the cereal box it was marked on.
