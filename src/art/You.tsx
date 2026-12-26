@@ -775,7 +775,7 @@ export const YourFace = memo(function YourFace({ you, wear = 0, sweat = 0, face 
   const lenses = LENSES[you.extra];
   const slipped = wear > 2 ? 'rotate(8 60 62)' : undefined;
   return (
-    <svg className="you" viewBox={CROPS[crop === 'face' && big ? 'big' : crop]} aria-hidden="true">
+    <svg className="you" viewBox={CROPS[big && crop === 'face' ? 'big' : big && crop === 'suited' ? 'all' : crop]} aria-hidden="true">
       <Ink>
         {back?.(paint)}
         <g className="you-body">

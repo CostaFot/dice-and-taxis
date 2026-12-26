@@ -19,7 +19,7 @@
 .row > .livery {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 62px;
+  width: 68px;
   border-radius: var(--round) 0 0 var(--round);
   background:
     repeating-conic-gradient(var(--cream) 0 25%, transparent 0 50%) right / 4px 8px repeat-y,
@@ -41,11 +41,33 @@
   left: 0;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border: 2px solid var(--livery);
   border-radius: 50%;
   background: var(--cream);
+}
+
+.livery .company-mark > svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* A short card has a smaller picture, so it gets less paint and a smaller emblem. */
+@container row (max-height: 64px) {
+  .row > .livery {
+    width: 62px;
+  }
+
+  .livery .company-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .livery .company-mark > svg {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 .company-heart {
