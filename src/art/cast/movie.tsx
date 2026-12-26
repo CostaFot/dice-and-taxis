@@ -247,6 +247,8 @@ const Hush: Drawing = ({ mood }) => (
     {/* There's one lamp on. He's sat in front of it. */}
     <circle cx={60} cy={54} r={50} fill="#8E2F3C" stroke="none" />
     <circle cx={60} cy={54} r={39} fill="#B4463F" stroke="none" />
+    {/* He's not had it cut since he retired. */}
+    <path d="M60 12C34 12 27 32 29 56q0 22-8 42 12 6 22-2h34q10 8 22 2-8-20-8-42 2-44-31-44z" fill="#2B1D1A" />
     <path d="M10 124c2-22 18-31 40-34h20c22 3 38 12 40 34z" fill="#343A52" />
     <path d="M50 80h20v16l-10 10-10-10z" fill="#D7A27C" />
     <path d="M45 90l15 14 15-14 3 4-18 30-18-30z" fill="#FFF" />
@@ -255,13 +257,15 @@ const Hush: Drawing = ({ mood }) => (
     <path d="M25 108l10-3 2 6-11 2z" fill="#FFF" strokeWidth={2.4} />
     <path d="M36 56c-8-3-9 12 1 13M84 56c8-3 9 12-1 13" fill="#D7A27C" />
     <path d="M60 24c-17 0-24 13-24 31v12q1 14 12 23l12 4 12-4q11-9 12-23V55c0-18-7-31-24-31z" fill="#D7A27C" />
-    <path d="M35 58c-7-30 5-44 25-44s32 14 25 44q-2-16-9-24-16 4-28-4-9 10-13 28z" fill="#C3C5CF" />
-    <path d="M47 23q13-7 27 1M50 30q12 3 24 1M39 40q2-10 7-15" stroke="#80838F" strokeWidth={2.6} />
     <Eyes mood={mood} y={58} gap={11} />
     {mood === 'calm' && <path d="M43 55h12M65 55h12" strokeWidth={3} />}
-    <path d={mood === 'bad' ? 'M40 45l15 4M80 45l-15 4' : 'M40 48h15M65 48h15'} stroke="#5B5B63" strokeWidth={4.2} />
+    <path d={mood === 'bad' ? 'M40 45l15 4M80 45l-15 4' : 'M40 48h15M65 48h15'} stroke="#2B1D1A" strokeWidth={4.2} />
+    {/* A short beard, kept as well as the tie. */}
+    <path d="M37 66q4 8 9 7 6-4 14-1 8-3 14 1 5 1 9-7 1 18-8 27l-10 7H55l-10-7q-9-9-8-27z" fill="#3A2822" strokeWidth={2.6} />
+    <path d="M50 78q10-6 20 0 2 8-10 9t-10-9z" fill="#D7A27C" stroke="none" />
+    <path d="M62 17C44 12 31 26 32 48q0 20-5 34 9-4 12-16-1-20 8-30 10-4 15-19 4 14 18 21 8 10 7 28 2 12 10 17-7-16-5-35 1-28-30-31z" fill="#2B1D1A" />
+    <path d="M50 23q-9 5-12 18M70 24q11 6 15 20M34 62q0 8-2 13M87 62q0 8 2 13" stroke="#6B4C40" strokeWidth={2.6} />
     <path d="M60 58l-3 14h6" strokeWidth={2.8} />
-    <path d="M45 70l4 8M75 70l-4 8" stroke="#A9744F" strokeWidth={2.2} />
     <path d={mood === 'good' ? 'M51 80q9 4 18-2' : mood === 'bad' ? 'M51 83q9-4 18 0' : 'M51 81h18'} strokeWidth={3.2} />
     {/* It's got a chip. */}
     <path d="M94 93q-4-6 1-10M103 92q4-6-1-11" stroke="#FFF" strokeWidth={2.6} />
