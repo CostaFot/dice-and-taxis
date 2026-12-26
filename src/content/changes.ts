@@ -23,6 +23,11 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.52.5',
+    date: '2026-12-26',
+    changes: [{ says: 'Tapping Clementine no longer moves the booking screen on a small phone. Her wish says it in fewer words.' }],
+  },
+  {
     version: '0.52.4',
     date: '2026-12-26',
     changes: [{ says: 'Swiping back no longer leaves the game. It closes what’s open, or goes to the home screen.' }],
