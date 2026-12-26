@@ -1422,4 +1422,6 @@ drive for Crown & Co. without the companies going uneven.
 - **Ruby** drives 25% faster, and a brilliant roll costs 3 minutes of autographs.
 - **Mr Hush** adds 3 to every roll after a rough one or a disaster, until you get out.
 - **Claude picked** their prices and temperaments, their lines beyond the ones Michael approved, their pictures and music.
-  Claude also took Flockhart’s price down from 1.05 to 0.9, to go with her two stars.
+  Claude also took Flockhart’s price down from 1.05 to 0.9, to go with her two stars, and had Good
+  shepherd add 3 to traffic and finding the way as well, because she was near the bottom of the two-star drivers. Michael
+  hasn’t seen that one yet.
