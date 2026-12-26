@@ -25,7 +25,10 @@ export const RELEASES: readonly [Release, ...Release[]] = [
   {
     version: '0.56.1',
     date: '2026-12-26',
-    changes: [{ says: 'The movie pack has had new portraits. You can now see where Shelley’s dressing gown stops.' }],
+    changes: [
+      { says: 'The movie pack has had new portraits. You can now see where Shelley’s dressing gown stops.' },
+      { says: 'Commander Flockhart is in her dress uniform, which you can see.' },
+    ],
   },
   {
     version: '0.56.0',
