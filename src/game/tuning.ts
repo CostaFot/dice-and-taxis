@@ -187,7 +187,7 @@ export const CHASE = {
    * The first and last days he can come on, counting from the day he was last seen, or from the last day he could have
    * been. Somewhere's marked on all of them. Which one he's there from is picked each time, so nobody can set a watch by him.
    */
-  every: [9, 11],
+  every: [4, 6],
   /**
    * The first and last journeys he can turn up on, counting from 0. You get to start the day, and to finish it, and the
    * second one can be so short that he's gone again in two seconds.

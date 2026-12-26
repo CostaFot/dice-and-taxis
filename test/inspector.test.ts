@@ -122,10 +122,10 @@ describe('who he is', () => {
 });
 
 describe('when he turns up', () => {
-  it('is every nine to eleven days, and not on any day in particular', () => {
+  it('is every four to six days, and not on any day in particular', () => {
     const gaps = Array.from({ length: 300 }, (_, seed) => gapAfter(seed * 104729));
-    expect([...new Set(gaps)].sort((a, b) => a - b)).toEqual([9, 10, 11]);
-    for (const gap of [9, 10, 11]) expect(gaps.filter((it) => it === gap).length, `${gap} days`).toBeGreaterThan(60);
+    expect([...new Set(gaps)].sort((a, b) => a - b)).toEqual([4, 5, 6]);
+    for (const gap of [4, 5, 6]) expect(gaps.filter((it) => it === gap).length, `${gap} days`).toBeGreaterThan(60);
   });
 
   it('is on a journey with one before it and one after it', () => {
@@ -135,12 +135,12 @@ describe('when he turns up', () => {
     expect(CHASE.journeys[1]).toBeLessThan(JOURNEYS - 1);
   });
 
-  it('is about one day in ten, never the first, and never soon after the last time', () => {
+  it('is about one day in five, never the first, and never soon after the last time', () => {
     // Long enough that somebody loses him at least once.
     const { seen, again } = days(newSave(), 200);
     expect(again).toBeGreaterThan(0);
-    expect(seen.length).toBeGreaterThanOrEqual(12);
-    expect(seen.length).toBeLessThanOrEqual(22);
+    expect(seen.length).toBeGreaterThanOrEqual(28);
+    expect(seen.length).toBeLessThanOrEqual(44);
     expect(seen[0]).toBeGreaterThanOrEqual(CHASE.every[0]);
     for (const [i, day] of seen.slice(1).entries()) expect(day - (seen[i] ?? 0)).toBeGreaterThanOrEqual(CHASE.every[0]);
   });
@@ -148,12 +148,12 @@ describe('when he turns up', () => {
   it('is in one city at a time, and a different one each day', () => {
     // Never where he is, so it goes all the way round every time.
     const elsewhere = (marked: CityId | null): CityId => HERE.find((city) => city !== marked) ?? 'normal';
-    const { seen, marks } = days(anywhere, 45, elsewhere, true);
+    const { seen, marks } = days(anywhere, 24, elsewhere, true);
     expect(seen).toEqual([]);
-    const window = (from: number) => [9, 10, 11].map((day) => from + day);
-    expect(marks.map(([day]) => day)).toEqual([0, 11, 22, 33].flatMap(window));
+    const window = (from: number) => [4, 5, 6].map((day) => from + day);
+    expect(marks.map(([day]) => day)).toEqual([0, 6, 12, 18].flatMap(window));
     expect(marks.map(([, city]) => city)).toEqual(marks.map((_, i) => OPEN[i % OPEN.length]));
-    expect(marks.slice(0, 3)).toEqual([[9, 'normal'], [10, 'future'], [11, 'fantasy']]);
+    expect(marks.slice(0, 3)).toEqual([[4, 'normal'], [5, 'future'], [6, 'fantasy']]);
   });
 
   it('is up to them, because they’ve been told where', () => {
@@ -161,10 +161,11 @@ describe('when he turns up', () => {
     // As often as he ever came.
     expect(often()).toBeGreaterThanOrEqual(Math.floor(900 / CHASE.every[1]));
     expect(often()).toBeLessThanOrEqual(900 / CHASE.every[0]);
-    // About half that, for somebody who isn't looking.
-    const byChance = often((_, day) => OPEN[(day * 7919) % 101 % OPEN.length] ?? 'normal') / often();
-    expect(byChance).toBeGreaterThan(0.35);
-    expect(byChance).toBeLessThan(0.7);
+    // Well under half that, for somebody who isn't looking. The days are scrambled so that their picks don't keep step with his.
+    const scrambled = (day: number) => Math.imul(Math.imul(day, 0x9e3779b1) ^ (day >>> 3), 0x85ebca6b) >>> 13;
+    const byChance = often((_, day) => OPEN[scrambled(day) % OPEN.length] ?? 'normal') / often();
+    expect(byChance).toBeGreaterThan(0.25);
+    expect(byChance).toBeLessThan(0.55);
   });
 
   it('carries on from the last city that was marked, once he’s been', () => {
@@ -180,8 +181,8 @@ describe('when he turns up', () => {
   it('is only ever in a city that’s open', () => {
     /** The three days, for somebody who doesn't earn anything on them. */
     const marks = (points: number, inspectorNext: CityId = 'normal') => {
-      let save: Save = { ...newSave(), points, days: 8, inspectorSince: 0, inspectorDue: 11, inspectorNext };
-      return [9, 10, 11].map(() => {
+      let save: Save = { ...newSave(), points, days: 3, inspectorSince: 0, inspectorDue: 6, inspectorNext };
+      return [4, 5, 6].map(() => {
         const marked = markedIn(save);
         save = { ...bank(save, { ...startRun({ seed: 1, loadout: loadoutFor(save) }), money: 0 }), points };
         return marked;
@@ -197,7 +198,7 @@ describe('when he turns up', () => {
   });
 
   it('doesn’t say he’s there, and stops saying anything once he is', () => {
-    const save: Save = { ...newSave(), days: 8, inspectorSince: 0, inspectorDue: 10 };
+    const save: Save = { ...newSave(), days: 3, inspectorSince: 0, inspectorDue: 5 };
     expect(chaseFor(save, 'normal')).toEqual({ unusual: true });
     expect(chaseFor(save, 'future')).toEqual({});
     const quiet = startRun({ seed: 3, loadout: loadoutFor(save), ...chaseFor(save, 'normal') });
@@ -468,7 +469,7 @@ describe('what’s remembered about him', () => {
   it('has him give up if they go somewhere else, and start counting from there', () => {
     let save = another(after('away', 'normal'), 'fantasy');
     expect(save).toMatchObject({ days: 22, inspectorBack: false, inspectorSince: 22 });
-    for (let day = 23; day <= 30; day++) {
+    for (let day = 23; day < 22 + CHASE.every[0]; day++) {
       expect(markedIn(save)).toBeNull();
       save = another(save, 'normal');
     }

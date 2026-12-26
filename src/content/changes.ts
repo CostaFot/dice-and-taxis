@@ -23,6 +23,11 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.56.1',
+    date: '2026-12-26',
+    changes: [{ says: 'Inspector Yesterday comes round about twice as often.' }],
+  },
+  {
     version: '0.56.0',
     date: '2026-12-26',
     changes: [
