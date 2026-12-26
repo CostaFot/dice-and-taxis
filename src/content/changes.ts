@@ -23,9 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.51.1',
+    version: '0.51.2',
     date: '2026-12-26',
     changes: [{ says: 'Swiping back no longer leaves the game. It closes what’s open, or goes to the home screen.' }],
+  },
+  {
+    version: '0.51.1',
+    date: '2026-12-26',
+    changes: [{ says: 'Can’t wait for your results? Tap, and they’re all there at once.' }],
   },
   {
     version: '0.51.0',
