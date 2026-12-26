@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { bank, isQuick, loadoutFor, markedIn, milestoneOf, newSave, type Save, scoreRun } from '../src/game/progress.ts';
 import { startRun, tierOf } from '../src/game/run.ts';
 import { trackDay } from '../src/game/track.ts';
-import { TIERS, TRACK } from '../src/game/tuning.ts';
+import { CHASE, TIERS, TRACK } from '../src/game/tuning.ts';
 import type { Run } from '../src/game/types.ts';
 import { unlockedBy } from '../src/game/unlocked.ts';
 import { lightFor } from '../src/ui/format.ts';
 import { play, STYLES } from '../scripts/bot.ts';
 
-const had = (days: number): Save => ({ ...newSave(), days, inspectorSince: 0, inspectorDue: days + 1, inspectorNext: 'normal', welcome: true, best: 900, recent: [{ day: days, points: 900 }] });
+const had = (days: number): Save => ({ ...newSave(), days, inspectorSince: days - CHASE.every[0], inspectorDue: days + 1, inspectorNext: 'normal', welcome: true, best: 900, recent: [{ day: days, points: 900 }] });
 
 function day(save: Save, quick: boolean, seed = 7): Run {
   const run = startRun({ seed, loadout: loadoutFor(save, quick), quick });
@@ -43,7 +43,12 @@ describe('a short day somebody’s chosen', () => {
     const save = had(6);
     const after = bank(save, day(save, true));
     expect(trackDay(after)).toBe(trackDay(save));
-    expect(markedIn(after)).toBe(markedIn(save));
+    expect(markedIn(save)).toBe('normal');
+    expect(markedIn(after)).toBe('normal');
+    // However many short days go by, he's still the same distance off.
+    let later = save;
+    for (let seed = 1; seed <= CHASE.every[1] + 1; seed++) later = bank(later, day(later, true, seed));
+    expect([markedIn(later), later.inspectorDue! - later.days]).toEqual(['normal', save.inspectorDue! - save.days]);
     expect([after.loyalty, after.won, after.welcome]).toEqual([save.loyalty, save.won, true]);
     expect(loadoutFor(save, true).money).toBe(loadoutFor(save).money - TRACK.welcome);
   });

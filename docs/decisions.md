@@ -1329,8 +1329,8 @@ From Costa's brother, 24 December 2026, in [issue 6](https://github.com/CostaFot
 Yesterday is after you for driving without a permit. It was sent in next year and turned down last year. He's the same
 brass man in every city, in a filing cabinet, an office with legs, a dragon with number plates or a diving bell.
 
-- **He comes every 9 to 11 days, and he's only in one city at a time.** On the 9th, 10th and 11th day since you last saw
-  him, one city's marked “Unusual activity detected” on “Which city?”, a different one each day, and that's the only one
+- **He comes every 4 to 6 days, and he's only in one city at a time.** It was 9 to 11 until 26 December 2026, when
+  MikeFot said he didn't show up often enough. On the 4th, 5th and 6th day since you last saw him, one city's marked “Unusual activity detected” on “Which city?”, a different one each day, and that's the only one
   he can be in. The first time it's normal, future and then fantasy. After that it carries on from the last one, through
   every city that's open, so a new one joins in by itself. From Costa's brother, in
   [issue 31](https://github.com/CostaFot/dice-and-taxis/issues/31).
@@ -1338,9 +1338,9 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
   on the second and certain on the third, if you're in the right city and the day lasts long enough. Once you've seen him,
   or the three days are over, the count starts again.
 - **Whether you meet him is up to you.** Somebody who follows the marks meets him as often as everybody used to. Somebody
-  who picks cities without looking meets him about half as often, and somebody who stays away from the marks never does.
+  who picks cities without looking meets him about two fifths as often, and somebody who stays away from the marks never does.
 - **If you lose him, he's back the next day.** He's in the next city that's open, for certain, and he's there again the day
-  after that if you lose him again. Go anywhere else and he gives up, and the 9 to 11 days start from that day. Go where he
+  after that if you lose him again. Go anywhere else and he gives up, and the 4 to 6 days start from that day. Go where he
   is and have the day end before he turns up, and he's still looking. With only one city open, he comes back to that one.
   The bots have all four by the first time they meet him. From Costa's brother, in
   [issue 40](https://github.com/CostaFot/dice-and-taxis/issues/40): waiting ten more days wasn't any fun.
@@ -1349,7 +1349,8 @@ brass man in every city, in a filing cabinet, an office with legs, a dragon with
   chance. On the day after you've lost him it says “The inspector's here” in both places, because you know who
   it is.
 - **You're told before the clock starts,** and you haven't picked a driver yet. The quicker the taxi, the likelier you are
-  to lose him. It's never certain and never hopeless, and losing him pays nothing.
+  to lose him. It's never certain and never hopeless, and losing him pays nothing. The
+  best chance was 75% until 26 December 2026, when MikeFot said he was too easy to shake off. It's 60% now.
 - **“Inspector activity detected” is about the journey.** It's a red warning between the map and the drivers, and it says
   the same whoever you're looking at. How likely they are to lose him goes underneath, in the same three words as
   everything else. It was a small white label on the map before, and Costa's brother didn't notice it
