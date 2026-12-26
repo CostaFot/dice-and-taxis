@@ -1,4 +1,4 @@
-import { type CSSProperties, Fragment, type RefObject, useEffect, useMemo, useRef } from 'react';
+import { type CSSProperties, Fragment, type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Portrait } from '../art/portraits.tsx';
 import { appointment } from '../content/appointments.ts';
@@ -165,6 +165,34 @@ function Flight({ amount, wait, from, to }: { amount: number; wait: number; from
   );
 }
 
+/**
+ * A tap while things are still coming up puts all of it there at once, and does nothing else, so nobody presses something
+ * they couldn't see properly. The sound button is the exception. `busy` says whether anything's still on its way: the top
+ * of the screen until the money's been counted, and the report for as long as somebody's watching it come up.
+ */
+function useHurry(coming: boolean, seconds: number): [done: boolean, busy: RefObject<{ top: boolean; report: boolean }>] {
+  const [done, setDone] = useState(false);
+  const busy = useRef({ top: coming, report: false });
+  useEffect(() => {
+    if (!coming || done) return;
+    const timer = setTimeout(() => (busy.current.top = false), seconds * 1000);
+    const hurry = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest('.mute, [popover], .dossier')) return;
+      if (busy.current.top || busy.current.report) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      setDone(true);
+    };
+    window.addEventListener('click', hurry, true);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('click', hurry, true);
+    };
+  }, [done]);
+  return [done, busy];
+}
+
 /** How it went, and what it cost. */
 export function Results({ run }: { run: Run }) {
   const result = run.results[run.results.length - 1];
@@ -182,14 +210,15 @@ export function Results({ run }: { run: Run }) {
   useEffect(() => {
     if (over) sendFor(city).catch(() => {});
   }, [over, city]);
+  // The miss that ends the day gets a moment of nothing first, and then everything's that much later.
+  const last = result !== undefined && feel.finish === true && isLastMiss(run);
+  const { silence, stamp, shake } = FEEL.finish;
+  const wait = last ? silence : 0;
+  const [done, busy] = useHurry(fresh, wait + SHOWS.counted);
   if (!result) return null;
   const went = appointment(result.appointment);
   const strikes = run.loadout.lives - run.misses;
   const made = madeOn(result);
-  // The miss that ends the day gets a moment of nothing first, and then everything's that much later.
-  const last = feel.finish === true && isLastMiss(run);
-  const { silence, stamp, shake } = FEEL.finish;
-  const wait = last ? silence : 0;
   // What's come out of the purse leaves it first, and what's going in it has to be read first.
   const [shown, moves] = flies > 0 ? [SHOWS.made, SHOWS.leaves] : [SHOWS.leaves, SHOWS.made];
   return (
@@ -198,27 +227,27 @@ export function Results({ run }: { run: Run }) {
         <header className="top results-top">
           <DaySoFar run={run} />
           <strong ref={purse} className="purse">
-            <Purse run={run} wait={wait + moves} from={flies !== 0 ? result.moneyAfter - flies : undefined} />
+            <Purse key={done ? 'counted' : 'counting'} run={run} wait={done ? undefined : wait + moves} from={!done && flies !== 0 ? result.moneyAfter - flies : undefined} />
           </strong>
           <SoundButton />
         </header>
       </MapStage>
-      <Sheet name="results" className="sheet-tall">
+      <Sheet name="results" className={done ? 'sheet-tall results-done' : 'sheet-tall'}>
         <div className="scroll">
-          {last && <Jolt weight={shake} wait={wait + 0.1} once={`${once} last`} />}
+          {last && !done && <Jolt weight={shake} wait={wait + 0.1} once={`${once} last`} />}
           <div className="results-title">
             <YourPhoto run={run} />
             <div className={result.onTime ? 'stamp stamp-good' : 'stamp stamp-bad'} style={last ? ({ '--wait': `${wait}s`, '--big': stamp } as CSSProperties) : undefined}>
               {result.onTime ? 'On time' : 'Missed it'}
-              <Burst of={result.onTime ? 'onTime' : 'missed'} wait={wait + 0.2} once={`${once} stamp`} />
+              {!done && <Burst of={result.onTime ? 'onTime' : 'missed'} wait={wait + 0.2} once={`${once} stamp`} />}
             </div>
             <h1>{went.title}</h1>
             <p className="results-stars">
-              <Stars n={result.stars} size={26} land={wait + SHOWS.stars.first} once={`${once} star`} />
+              <Stars n={result.stars} size={26} land={done ? undefined : wait + SHOWS.stars.first} once={`${once} star`} />
               <span>{verdict(result)}</span>
             </p>
             {made !== 0 && (
-              <p ref={sum} className={`made meter ${made > 0 ? '' : 'made-less'} ${flies !== 0 ? 'made-comes' : ''}`} style={{ '--wait': `${wait + shown}s` } as CSSProperties}>
+              <p ref={sum} className={`made meter ${made > 0 ? '' : 'made-less'} ${flies !== 0 && !done ? 'made-comes' : ''}`} style={{ '--wait': `${wait + shown}s` } as CSSProperties}>
                 <Change money={made} />
               </p>
             )}
@@ -252,7 +281,7 @@ export function Results({ run }: { run: Run }) {
             </section>
           )}
 
-          <DriverReport run={run} result={result} once={once} wait={fresh ? wait + SHOWS.report : null} />
+          <DriverReport run={run} result={result} once={once} wait={fresh && !done ? wait + SHOWS.report : null} busy={busy} />
           <Waiting run={run} />
           <Receipt result={result} />
         </div>
@@ -263,7 +292,7 @@ export function Results({ run }: { run: Run }) {
           </button>
         </footer>
       </Sheet>
-      {flies !== 0 && <Flight amount={flies} wait={wait + moves} from={flies > 0 ? sum : purse} to={flies > 0 ? purse : sum} />}
+      {flies !== 0 && !done && <Flight amount={flies} wait={wait + moves} from={flies > 0 ? sum : purse} to={flies > 0 ? purse : sum} />}
     </>
   );
 }

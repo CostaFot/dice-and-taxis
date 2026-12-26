@@ -1442,7 +1442,7 @@ Chat says comes from her, and there's never a real message on the screen.
 *The IT Crowd.* She expects the worst, and she's streaming, so that somebody'll see it. She gives how she's feeling
 as a weather forecast.
 
-- **In the data:** `misty` · Sympathy vote · Expects the worst · hiding Told you so.
+- **In the data:** `misty` · Sympathy vote · hiding Told you so.
 - **Sounds:** the shipping forecast, sulking. Long, flat, and then a very quick bit where she cares.
 - **Notices:** clouds, and whether you were looking.
 - **Gets wrong:** good news. She holds it up to the light, to see what's the matter with it.

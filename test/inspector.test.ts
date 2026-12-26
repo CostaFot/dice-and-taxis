@@ -136,10 +136,11 @@ describe('when he turns up', () => {
   });
 
   it('is about one day in ten, never the first, and never soon after the last time', () => {
-    const { seen, again } = days(newSave(), 120);
+    // Long enough that somebody loses him at least once.
+    const { seen, again } = days(newSave(), 200);
     expect(again).toBeGreaterThan(0);
-    expect(seen.length).toBeGreaterThanOrEqual(7);
-    expect(seen.length).toBeLessThanOrEqual(13);
+    expect(seen.length).toBeGreaterThanOrEqual(12);
+    expect(seen.length).toBeLessThanOrEqual(22);
     expect(seen[0]).toBeGreaterThanOrEqual(CHASE.every[0]);
     for (const [i, day] of seen.slice(1).entries()) expect(day - (seen[i] ?? 0)).toBeGreaterThanOrEqual(CHASE.every[0]);
   });

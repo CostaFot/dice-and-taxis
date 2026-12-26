@@ -861,8 +861,11 @@ mattered most. It's the money, and that was the smallest thing on the screen.
   are there.
 - **What they say, what they sing and anything new about them come after the last star.** Those don't wait for anybody
   to scroll, or a song could go unheard.
-- **It's three and a half seconds, and “Next appointment” works from the start.** The times are `SHOWS` and `RATES` in
-  `cues.ts`, and the screen and the sounds both go by them. The silence before the last miss goes in front of all of it.
+- **It's three and a half seconds, and a tap anywhere brings up all of it** (Michael, 26 December 2026). He tapped the
+  grey bars because he couldn't wait. That tap does nothing else, even on “Next appointment” or a driver's picture,
+  so the next one moves on. The sound button works as usual. The sounds for the stars and the money play on, and so
+  does anything the driver says. The times are `SHOWS` and `RATES` in `cues.ts`, and the screen and the sounds both go
+  by them. The silence before the last miss goes in front of all of it.
 - **It only happens once.** If you've been before, or you've just opened the app, or your phone asks for less movement,
   everything's there already.
 
@@ -1032,7 +1035,7 @@ Costa's brother asked for them on 24 December 2026 (issue 17): Tattie Jackett, M
 Tantrum. They drive taxis in every city like anybody else, and he settled which of them does what.
 
 - **A donation's a gauge.** Good rolls bring Tattie donations, and at 3 her next roll gets 3 added. Bad stops bring Misty
-  hers, and at 2 her next roll gets 2 added and can't be a disaster. The good end uses up all of it, which no other
+  hers, and at 2 her next roll gets 3 added and can't be a disaster. The good end uses up all of it, which no other
   gauge does (`Form.spends`). Neither of them has any buttons, because nobody can make Chat do anything. They keep what
   they've got until the end of the day.
 - **They start the day one short.** Tattie's mum sends the first two, and Chat sends Misty's first one early. They
@@ -1042,6 +1045,10 @@ Tantrum. They drive taxis in every city like anybody else, and he settled which 
 - **Misty's go by the stop and not by the dice** (`Meter.undiced`). Anybody careful takes the safe way out with her,
   because she hasn't got many stars. That often goes badly and never had any dice in it, so nobody sent her anything.
   Tattie's still go by the roll. People do roll with her.
+- **Misty's comeback is the point of her** (Michael, 26 December 2026, who didn't enjoy riding with her). It added 2,
+  which on a one-star driver only took a roll to Even, and she lost 1 after every good roll. Now it adds 3, which nearly
+  always shows High, and there's no penalty. She's got one trait on show. It's used as often as before, on about six
+  rides in ten.
 - **What Chat says comes from them.** There's never a message, a name or a number of viewers on the screen that could be
   taken for a real one.
 - **The singers sing after two good stops on a ride,** and then the count starts again. It's five seconds with no words
@@ -1378,3 +1385,18 @@ it, and show the last few days as a chart. The reward and the numbers are Claude
   to it. On the map it was too close to the sound buttons. It isn’t a cup, which looks like achievements.
 - **The chart is the last ten days,** and it starts empty, because older days weren't written down.
 - **With every perk taken** the goals stop being mentioned. The best day and the chart stay.
+
+## Old encounters coming back
+
+From MikeFot, 26 December 2026: a high-level passenger wins too much. From level 12, six common encounters can come back
+harder, once you have had the first one: -1 on the dice, costlier when they go wrong, better paid when they go right,
+and none of the trait specials. At most one a journey. `returns.ts` has them and `COMEBACK` in `tuning.ts` how often.
+
+Deadlines tighten too (MikeFot, 26 December 2026): from level 15, a minute comes off every journey for each three levels
+past 12, six at most (`TIGHTER`). Every two levels was too big a drop.
+
+The cities ramp as well (MikeFot, same day), so there's a reason to take a high level somewhere harder. Normal City keeps
+its deadlines, and Future, Fantasy and Eldritch City take 1, 2 and 2.5 minutes off every journey (`CITY_TIGHTER`), for
+everybody. Before this the other cities were a little easier than Normal City in the simulator. From level 18 the ramp
+doubles (`CITY_GROWS`), because at a high level the small one didn't show. Each city's card has stars for it
+(`DIFFICULTY`) and the best day there (`bestIn`).

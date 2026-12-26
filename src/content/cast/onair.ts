@@ -20,8 +20,7 @@ export const ONAIR_TRAITS: readonly Trait[] = [
   { id: 'goesWithAnything', name: 'Goes with anything', blurb: 'Adds 1 to every roll. She’s a potato.', when: { always: 1 } },
 
   /* Misty Overcast */
-  { id: 'sympathyVote', name: 'Sympathy vote', short: 'Sympathy', blurb: 'A bad stop brings a donation. At 2, her next roll gets 2 added and can’t be a disaster.' },
-  { id: 'expectsTheWorst', name: 'Expects the worst', short: 'Gloomy', blurb: 'Takes 1 off the roll after a good one.', when: { afterGood: -1 } },
+  { id: 'sympathyVote', name: 'Sympathy vote', short: 'Sympathy', blurb: 'A bad stop brings a donation. At 2, her next roll gets 3 added and can’t be a disaster.' },
   { id: 'toldYouSo', name: 'Told you so', blurb: 'Adds 2 when something’s going on in the city.', when: { happening: 2 } },
 
   /* Lyra Limelight */
@@ -71,8 +70,8 @@ export const ONAIR_FORMS: readonly Form[] = [
     id: 'sunnySpell',
     trait: 'sympathyVote',
     name: 'Sunny spell',
-    does: 'Adds 2 to the next roll, which can’t be a disaster. That uses up all of them.',
-    when: { always: 2 },
+    does: 'Adds 3 to the next roll, which can’t be a disaster. That uses up all of them.',
+    when: { always: 3 },
     softens: true,
     spends: true,
     says: 'Everybody’s being nice to me. I don’t know where to look.',
@@ -169,7 +168,7 @@ export const ONAIR: readonly Driver[] = [
     cancelReason: 'Still thanking everybody from yesterday',
     cancelNews: 'Driver still thanking everybody',
     farewell: 'This is you! Chat wants to wave, so I’ll do it for them.',
-    review: { good: 'Waved at Chat. Chat’s still talking about it.', bad: 'Very quiet. Chat’s a bit worried about them.' },
+    review: { good: 'They waved at Chat. Chat’s still talking about it.', bad: 'Very quiet. Chat’s a bit worried about them.' },
   },
 
   // The weather forecast, if it took things personally. Nothing's wrong with her that an audience can't fix.
@@ -179,7 +178,7 @@ export const ONAIR: readonly Driver[] = [
     short: 'Misty',
     pronouns: she,
     stars: 1,
-    traits: ['sympathyVote', 'expectsTheWorst'],
+    traits: ['sympathyVote'],
     hidden: 'toldYouSo',
     price: 1,
     willing: 0.9,
@@ -222,7 +221,7 @@ export const ONAIR: readonly Driver[] = [
     cancelReason: 'It was going to go wrong, so she’s saved you both the trip',
     cancelNews: 'Driver cancels before it goes wrong',
     farewell: 'You’re here, and you’re fine. I don’t know what I’m going to tell Chat.',
-    review: { good: 'Listened to all of it. Even the middle.', bad: 'Looked out of the window during a really good sigh.' },
+    review: { good: 'They listened to all of it. Even the middle.', bad: 'They looked out of the window during a really good sigh.' },
   },
 
   // She hears what note everything's in. She's a projection, and she does her seat belt up all the same.
@@ -276,7 +275,7 @@ export const ONAIR: readonly Driver[] = [
     cancelReason: 'Stopped to tune a doorbell',
     cancelNews: 'Driver stops to tune doorbell',
     farewell: 'That’s the last note. Off you go, while it’s still ringing.',
-    review: { good: 'Hummed along, and got the hard part. I nearly cried.', bad: 'Whistled. It’s still in the car. I’ve had all the windows open.' },
+    review: { good: 'They hummed along, and got the hard part. I nearly cried.', bad: 'They whistled. It’s still in the car. I’ve had all the windows open.' },
   },
 
   // She's the star, the critic and the one who's just walked out. She's always back before it matters.
@@ -327,7 +326,7 @@ export const ONAIR: readonly Driver[] = [
     cancelReason: 'Stormed out of the car. She was the only one in it.',
     cancelNews: 'Driver storms out of own taxi',
     farewell: 'This is where you leave me. We’ll tell everybody that I left you.',
-    review: { good: 'Gasped in all the right places.', bad: 'Clapped when I’d only stopped for breath.' },
+    review: { good: 'They gasped in all the right places.', bad: 'They clapped when I’d only stopped for breath.' },
   },
 ];
 
