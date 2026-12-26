@@ -1378,3 +1378,10 @@ it, and show the last few days as a chart. The reward and the numbers are Claude
   to it. On the map it was too close to the sound buttons. It isn’t a cup, which looks like achievements.
 - **The chart is the last ten days,** and it starts empty, because older days weren't written down.
 - **With every perk taken** the goals stop being mentioned. The best day and the chart stay.
+
+## Going back
+
+The phone's back button and the back swipe get out of one thing at a time: a card, a dossier, then the screen, which
+goes to the home screen. A page of the home screen goes to the home screen. From the home screen itself it leaves the
+game. It never brings anything back, so a roll that's happened stays happened, and a day that's left this way is
+carried on with like any other (`src/ui/back.ts`).

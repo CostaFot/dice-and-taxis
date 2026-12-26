@@ -14,6 +14,11 @@ const CARD = '[popover="auto"]';
 /** Whether there's a card open. One that's gone from the page isn't, so nothing can leave the clock stopped. */
 export const reading = (): boolean => card?.matches(`${CARD}:popover-open`) === true;
 
+/** Shuts whichever's open, for anything that isn't a tap on it. */
+export const shutCard = (): void => {
+  if (reading()) (card as HTMLElement).hidePopover();
+};
+
 export const useReading = (): boolean =>
   useSyncExternalStore((changed) => {
     // It doesn't bubble.

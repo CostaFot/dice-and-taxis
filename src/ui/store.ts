@@ -12,7 +12,8 @@ import { chooseCompany, promisedIn } from '../game/track.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
 import type { Action, CityId, CompanyId, ConditionId, DriverId, PerkId, Run, You } from '../game/types.ts';
 import { unlockedBy } from '../game/unlocked.ts';
-import { reading, watchCards } from './cards.ts';
+import { depthOf, type Out, trail } from './back.ts';
+import { reading, shutCard, watchCards } from './cards.ts';
 import { speedOf } from './driving.ts';
 import { sideways } from './hooks.ts';
 import { atRedLight } from './lights.ts';
@@ -81,6 +82,45 @@ export const subscribe = (listener: () => void) => {
 };
 
 export const useStore = (): State => useSyncExternalStore(subscribe, now);
+
+/** Gets off a page of the home screen, which only the home screen knows it's on. */
+let offPage: Out | null = null;
+
+/** For the home screen to say which page it's on, or that it's on none. Call what comes back when that changes. */
+export function onPage(out: Out | null): () => void {
+  offPage = out;
+  stepped();
+  return () => {
+    offPage = null;
+    stepped();
+  };
+}
+
+/** Everything there is to get out of, from the bottom up: a screen, whoever's dossier is over it, and a card over that. */
+const inside = (): Out[] =>
+  [state.screen === 'home' ? offPage : game.home, state.dossier && game.shut, reading() ? shutCard : null].filter((out): out is Out => Boolean(out));
+
+/** Something's opened or shut, so the browser's history might need to catch up. It waits until the screen has. */
+let stepped: () => void = () => {};
+
+function watchBack(): void {
+  const back = trail(history, inside);
+  let due = false;
+  stepped = () => {
+    if (due) return;
+    due = true;
+    setTimeout(() => {
+      due = false;
+      back.sync();
+    });
+  };
+  window.addEventListener('popstate', ({ state }) => back.arrived(depthOf(state)));
+  // It doesn't bubble.
+  document.addEventListener('toggle', () => stepped(), true);
+  subscribe(() => stepped());
+  // After a reload the browser can be part of the way along what was there before.
+  back.arrived(depthOf(history.state));
+}
 
 /** Writes the day down, wherever it's got to. */
 const keep = () => slots.keep(state.who, { run: state.run });
@@ -327,6 +367,7 @@ function frame(now: number): void {
 
 export function run(): void {
   watchCards();
+  watchBack();
   requestAnimationFrame((now) => {
     last = now;
     frame(now);

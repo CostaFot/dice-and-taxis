@@ -59,6 +59,7 @@ describe('a tap on somebody else while a driver’s thinking', () => {
     vi.stubGlobal('localStorage', { getItem: (key: string) => phone.get(key) ?? null, setItem: (key: string, value: string) => phone.set(key, value), removeItem: (key: string) => phone.delete(key) });
     vi.stubGlobal('window', { addEventListener: nothing, matchMedia: () => ({ matches: false }) });
     vi.stubGlobal('document', { addEventListener: nothing, hidden: false, documentElement: { dataset: {} } });
+    vi.stubGlobal('history', { state: null, pushState: nothing, go: nothing });
     vi.stubGlobal('requestAnimationFrame', (then: (now: number) => void) => (next = then));
   });
   afterAll(() => vi.unstubAllGlobals());
