@@ -247,7 +247,7 @@
   gap: 12px;
 }
 
-.profile .photo svg:last-child:not(.you) {
+.profile .photo > svg:last-child:not(.you) {
   position: absolute;
   right: 0;
   bottom: 0;

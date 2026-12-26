@@ -213,8 +213,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   `Report.tsx` is the driver's part of the results: the one picture of them, their stars and anything new. It's an
   empty frame until somebody can see it. When everything on the results comes up is `SHOWS` and `RATES` in `cues.ts`.
   `Companies.tsx` is the three taxi companies: their cards on the home screen, and the line about them in the driver
-  report. `WorksFor.tsx` is the one in a dossier, and the emblem on a driver's picture when
-  you're booking. None of them shows before the fourth day.
+  report. `WorksFor.tsx` is the one in a dossier, and the paint and emblem on a driver's card
+  when you're booking. None of them shows before the fourth day.
   `Track.tsx` is the four days above those cards, and choosing between companies when it's a tie.
   `BestDays.tsx` is the chart of the last few days on the home screen, and the scores to beat.
   `Turn.tsx` is the moment a driver turns into something. It shows what's happened already, so nothing waits for it.

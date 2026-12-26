@@ -31,6 +31,15 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.49.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'Each taxi company has a colour now, and it’s behind its drivers’ pictures when you’re booking.' },
+      { says: 'Tap that emblem to see how many points you’ve got with them.' },
+      { says: 'The company that’s made you its favourite is painted all over on the home screen, and your picture wears its jacket.' },
+    ],
+  },
+  {
     version: '0.48.0',
     date: '2026-12-26',
     changes: [{ says: 'On your first day, a card says what you’re here to do, the first time you pick a driver.' }],
