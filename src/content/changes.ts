@@ -25,7 +25,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
   {
     version: '0.52.5',
     date: '2026-12-26',
-    changes: [{ says: 'Tapping Clementine no longer moves the booking screen on a small phone. Her wish says it in fewer words.' }],
+    changes: [{ says: 'The booking screen no longer moves on a small phone when you tap Clementine.' }],
   },
   {
     version: '0.52.4',
