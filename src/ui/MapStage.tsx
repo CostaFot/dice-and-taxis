@@ -259,7 +259,7 @@ export function MapStage({ run, selected, raging, fled, children }: MapStageProp
 
   // Before you've picked a way they both look the same, so neither looks picked.
   const others = phase === 'brief' && journey.event ? journey.ways.slice(1).map((way) => way.route) : [];
-  const theirs = phase === 'booking' && selected ? routeToYou(run, selected.node) : phase === 'pickup' && ride ? ride.pickup.route : null;
+  const theirs = phase === 'booking' && selected ? routeToYou(run, selected.node) : phase === 'pickup' && ride && fled === undefined ? ride.pickup.route : null;
   const routes = (
     <>
       {others.map((other, i) => <Route key={i} route={other} k={k} kind="main" />)}
