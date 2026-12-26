@@ -11,7 +11,7 @@ import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import type { StartOptions } from './run.ts';
 import { trackAfter } from './track.ts';
-import { CHASE, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, SHORT, START_MONEY, TRACK } from './tuning.ts';
+import { CHASE, GOALS, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, RECENT, SAVINGS, SCORE, SHORT, START_MONEY, TRACK } from './tuning.ts';
 import type { AbilityId, CityId, CompanyId, ConditionId, DriverId, Highlight, Loadout, Loyalty, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
@@ -49,6 +49,8 @@ export interface Save {
   heard: string[];
   days: number;
   best: number;
+  /** What their last few days scored, latest last. Saves from before the chart start with none. */
+  recent: { day: number; points: number }[];
   /** What they look like, once they've said. */
   you: You | null;
   /** Every driver they've got a history with. Missing from saves older than the dossiers, which start counting from there. */
@@ -100,6 +102,7 @@ export const newSave = (): Save => ({
   heard: [],
   days: 0,
   best: 0,
+  recent: [],
   you: null,
   history: {},
   read: {},
@@ -177,9 +180,19 @@ const available = (save: Save): Perk[] => {
   return PERK_LIST.filter((perk) => rank(save, perk.id) < perk.ranks && perk.fromLevel < level && (!perk.after || save.inspector[perk.after] !== undefined));
 };
 
-/** One perk per level gained, for as long as there are any left. */
+/** How many of the scores to beat their best day has got past. */
+export const goalsPassed = (best: number): number => GOALS.filter((goal) => best >= goal).length;
+
+/** The next one to beat, if there's one left. */
+export const nextGoal = (best: number): number | undefined => GOALS[goalsPassed(best)];
+
+/** Whether there's anything a goal could still get them, now or once they've levelled up. */
+export const perksLeft = (save: Save): boolean =>
+  PERK_LIST.some((perk) => rank(save, perk.id) < perk.ranks && (!perk.after || save.inspector[perk.after] !== undefined));
+
+/** One perk per level gained and one per goal passed, for as long as there are any left. */
 export const perksOwed = (save: Save): number =>
-  available(save).length === 0 ? 0 : Math.max(0, levelFor(save.points).number - 1 - owned(save));
+  available(save).length === 0 ? 0 : Math.max(0, levelFor(save.points).number - 1 + goalsPassed(save.best) - owned(save));
 
 /** Three to choose from. The same three until one is taken, however often the app is reopened. */
 export function perkChoices(save: Save): Perk[] {
@@ -360,6 +373,7 @@ export function bank(save: Save, run: Run): Save {
     history: historyWith(save, run),
     days: day,
     best: Math.max(save.best, total),
+    recent: [...save.recent, { day, points: total }].slice(-RECENT),
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
     shown: run.market.recent,
     loyalty: loyaltyAfter(save.loyalty, run.results),
