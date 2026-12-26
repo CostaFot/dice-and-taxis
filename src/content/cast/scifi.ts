@@ -35,7 +35,7 @@ export const SCIFI_TRAITS: readonly Trait[] = [
 
   /* Commander Flockhart */
   { id: 'goodShepherd', name: 'Good shepherd', short: 'Shepherd', blurb: 'Adds 4 to crowds, animals, traffic and finding the way.', mods: { crowd: 4, animal: 4, traffic: 4, route: 4 } },
-  { id: 'headCount', name: 'Head count', blurb: 'Counts her passengers at every stop. It takes a minute. There’s one of you.', minutes: { stop: 1 } },
+  { id: 'headCount', name: 'Head count', blurb: 'Counts you at every stop. It takes a minute.', minutes: { stop: 1 } },
   {
     id: 'neverLeftBehind',
     name: 'Nobody gets left behind',
