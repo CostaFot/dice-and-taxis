@@ -1064,7 +1064,7 @@ async function emblems(page: Page): Promise<void> {
       await settle(page);
       await named('.row .city-emblem', CITIES[city].name, '.row-price', `String(document.querySelector('.row.picked') !== null)`, `${phone}, ${id}’s card`);
     }
-    // Everybody's company, in the corner of their picture, once they've been introduced. It says what they do for you if they do.
+    // Everybody's company, after their name, once they've been introduced. It says what they do for you if they do.
     for (const company of COMPANY_IDS) {
       const { name, does } = COMPANIES[company];
       // Nobody yet, somebody they've started to like, and their favourite, who gets a heart on it.
@@ -1082,7 +1082,7 @@ async function emblems(page: Page): Promise<void> {
         await open(page, run, save.days, { loyalty: save.loyalty, favourite });
         await settle(page);
         await check(page, where);
-        for (const what of ['.row-name', '.traits', '.opens-tab']) if (await page.ask<boolean>(touching('.row .company-mark svg', `.row ${what}`))) report(`the company’s on top of ${what}`, where);
+        for (const what of ['.row-price > *', '.city-emblem', '.traits', '.opens-tab']) if (await page.ask<boolean>(touching('.row .company-mark svg', `.row ${what}`))) report(`the company’s on top of ${what}`, where);
         const benefit = favourite ? does[1].short : points > 0 ? does[0].short : '';
         const standing = `${favourite ? 'Favourite' : STANDINGS[standingAt(points)]}, ${points} of ${LOYALTY.most} points`;
         await named('.row .company-mark', `${name}${benefit}${standing}`, '.row-price', `String(document.querySelector('.row.picked') !== null)`, where);
