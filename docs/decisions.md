@@ -861,8 +861,11 @@ mattered most. It's the money, and that was the smallest thing on the screen.
   are there.
 - **What they say, what they sing and anything new about them come after the last star.** Those don't wait for anybody
   to scroll, or a song could go unheard.
-- **It's three and a half seconds, and “Next appointment” works from the start.** The times are `SHOWS` and `RATES` in
-  `cues.ts`, and the screen and the sounds both go by them. The silence before the last miss goes in front of all of it.
+- **It's three and a half seconds, and a tap anywhere brings up all of it** (Michael, 26 December 2026). He tapped the
+  grey bars because he couldn't wait. That tap does nothing else, even on “Next appointment” or a driver's picture,
+  so the next one moves on. The sound button works as usual. The sounds for the stars and the money play on, and so
+  does anything the driver says. The times are `SHOWS` and `RATES` in `cues.ts`, and the screen and the sounds both go
+  by them. The silence before the last miss goes in front of all of it.
 - **It only happens once.** If you've been before, or you've just opened the app, or your phone asks for less movement,
   everything's there already.
 
