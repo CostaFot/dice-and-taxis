@@ -29,9 +29,10 @@
   --teal: #10b5a4;
   --violet: #7a3df0;
   /* What each taxi company paints its cabs. White writing has to be readable on all three, at any hour. */
-  /* Deep, so that the timer ring, the folder tab and the emblems all stand out on them. */
+  /* Deep, so that the timer ring, the folder tab and the emblems stand out on them. Velocity's is lighter than the
+     others, or it reads as brown (MikeFot, 26 December). */
   --livery-crown: #16265c;
-  --livery-velocity: #672305;
+  --livery-velocity: #b34700;
   --livery-guild: #0d3b22;
   --tarmac: #6e5862;
   --steel: #b3a0a4;
