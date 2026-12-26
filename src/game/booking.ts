@@ -13,7 +13,7 @@ import { atFirst, atWork, formsAtFirst } from './powers.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
 import { cityFor, endingOf, finishJourney, legsOf, notify, passMinutes, pay, slotOf, wayOf } from './run.ts';
 import { conditionsAt, streetsNow } from './trouble.ts';
-import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, JOURNEYS, MARKET } from './tuning.ts';
+import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, JOURNEYS, MARKET, STARS } from './tuning.ts';
 import type { AbilityId, DistrictId, Driver, DriverId, Effects, NodeId, Offer, Ride, Run, Stars, Trait } from './types.ts';
 
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
@@ -99,7 +99,7 @@ function chooseDriver(run: Run): DriverId | null {
   const locals = about.filter(({ city }) => city).length;
   const total = (some: readonly Driver[], of: (d: Driver) => number) => some.reduce((sum, d) => sum + of(d), 0);
   const likelihood = new Map<DriverId, number>();
-  for (const stars of [1, 2, 3] as const) {
+  for (const stars of STARS) {
     const rated = about.filter((d) => d.stars === stars);
     const sharing = total(rated.filter((d) => !d.city && !nightsOnly(d)), readiness) || 1;
     const pull = (d: Driver) =>

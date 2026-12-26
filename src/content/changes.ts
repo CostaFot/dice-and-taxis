@@ -23,6 +23,19 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.58.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'Drivers now have one to five stars. Everybody has been looked at again.' },
+      { says: 'Four and five stars turn up less often, and roll better.' },
+      { says: 'One and two stars charge a little less.' },
+      { says: 'On a driver’s card, their stars are under their picture and their company is after their name.' },
+      { says: 'A yellow dot means you’ve never ridden with them. The one you’ve picked has a line round it.' },
+      { says: 'Some drivers have moved to another company.' },
+      { says: 'Barry Crumb is now Terry Crumb. There was already a Barry.' },
+    ],
+  },
+  {
     version: '0.57.0',
     date: '2026-12-26',
     changes: [

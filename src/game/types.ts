@@ -1,6 +1,9 @@
 /** Everything the game rules pass around. No React and no DOM in `src/game`. */
 
-export type Stars = 1 | 2 | 3;
+export type Stars = 1 | 2 | 3 | 4 | 5;
+
+/** What one journey is worth, by how early you got there. Not to be confused with a driver’s stars. */
+export type JourneyStars = 1 | 2 | 3;
 
 /** How a roll went, worst first. */
 export type Band = 'disaster' | 'rough' | 'fine' | 'brilliant';
@@ -860,6 +863,8 @@ export interface Driver {
   /** The only one they work in. */
   city?: CityId;
   name: string;
+  /** A shorter way of writing it, for one that won’t fit on a card when you’re booking. */
+  onCard?: string;
   /** What the app calls them mid-sentence. */
   short: string;
   pronouns: Pronouns;
@@ -1629,7 +1634,7 @@ export interface JourneyResult {
   /** Null when the player never got there. */
   arrivedAt: number | null;
   startedAt: number;
-  stars: 0 | Stars;
+  stars: 0 | JourneyStars;
   ledger: LedgerLine[];
   highlights: Highlight[];
   drivers: DriverId[];

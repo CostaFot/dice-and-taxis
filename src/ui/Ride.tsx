@@ -87,7 +87,7 @@ function Ride({ run, ride, fled }: { run: Run; ride: RideState; fled?: number })
             <span className="fare">{money(ride.fare - ride.refunded)}</span>
           </div>
           <div className="driving-traits">
-            <Stars n={d.stars} size={15} />
+            <Stars n={d.stars} of={5} size={13} />
             <Traits run={run} driver={d} known={run.known.includes(d.id)} />
           </div>
           <Says key={ride.says} driver={d.id} says={ride.says} gossip={ride.gossip} />

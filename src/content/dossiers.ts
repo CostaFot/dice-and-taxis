@@ -239,7 +239,7 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
       },
       {
         title: 'The spoon',
-        text: 'She once took a spoon out of Barry. It wasn’t what he’d come in for.',
+        text: 'She once took a spoon out of Terry. It wasn’t what he’d come in for.',
         says: 'He asked for it back. He had soup.',
       },
       {

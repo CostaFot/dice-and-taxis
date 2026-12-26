@@ -10,6 +10,7 @@ import { remarks } from '../src/game/remark.ts';
 import { fill } from '../src/game/ride.ts';
 import type { Encounter, TraitId } from '../src/game/types.ts';
 import { outcomesOf } from './helpers.ts';
+import { STARS } from '../src/game/tuning.ts';
 
 const held = new Set<TraitId>(DRIVERS.flatMap(traitIdsOf));
 
@@ -39,7 +40,7 @@ describe('the cast', () => {
 
   it('covers every rating in daylight', () => {
     const day = DRIVERS.filter((driver) => !driver.city && !driver.traits.some((id) => TRAITS[id].nightsOnly));
-    for (const stars of [1, 2, 3]) expect(day.filter((driver) => driver.stars === stars).length).toBeGreaterThan(2);
+    for (const stars of STARS) expect(day.filter((driver) => driver.stars === stars).length).toBeGreaterThan(2);
   });
 });
 

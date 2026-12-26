@@ -166,7 +166,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'lunch',
         good: false,
-        outcome: { text: 'Barry unwraps a sandwich. That’s how a picnic starts, he says. Now there’s a blanket down, and you’re sitting on it.', news: 'Sandwich turns into picnic', minutes: 7 },
+        outcome: { text: 'Terry unwraps a sandwich. That’s how a picnic starts, he says. Now there’s a blanket down, and you’re sitting on it.', news: 'Sandwich turns into picnic', minutes: 7 },
       },
       {
         trait: 'electricBoost',

@@ -16,7 +16,7 @@ describe('how likely something is', () => {
 
   it('says what a star is worth', () => {
     // Nothing about any of these three makes a difference to a drop of soup.
-    const chances = (['kev', 'norman', 'voss'] as const).map((id) => {
+    const chances = (['gloria', 'kev', 'zip'] as const).map((id) => {
       const run = riding(id);
       meet(run, 'soup');
       return likely(oddsFor(run, 0).good);

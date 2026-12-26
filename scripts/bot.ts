@@ -73,7 +73,7 @@ export function looksLike(run: Run, choice: number | null): number {
 }
 
 /** Rough minutes lost per encounter, which is what the stars are for. */
-const TROUBLE: Record<Stars, number> = { 1: 3.4, 2: 2.4, 3: 0.9 };
+const TROUBLE: Record<Stars, number> = { 1: 3.4, 2: 2.4, 3: 1.6, 4: 1.4, 5: 1.1 };
 
 function worth(run: Run, offer: Offer): number {
   const d = driver(offer.driver);
@@ -97,7 +97,7 @@ function chooseOffer(run: Run, style: Style, waited: number): Offer | null {
   if (style.chooses === 'cheapest') return offers.reduce((a, b) => (priceOf(b) < priceOf(a) ? b : a));
 
   const best = offers.reduce((a, b) => (worth(run, b) > worth(run, a) ? b : a));
-  const good = driver(best.driver).stars === 3 || worth(run, best) > run.journey.pay + 140 - 52;
+  const good = driver(best.driver).stars >= 3 || worth(run, best) > run.journey.pay + 140 - 52;
   return good || waited >= style.holdOut ? best : null;
 }
 
@@ -274,8 +274,8 @@ export function play(run: Run, style: Style, watch?: (run: Run) => void): Trace 
       }
       case 'results':
         trace.seconds += 7;
-        // Three stars and money to spare. Which is most of what anybody knows about who's worth keeping.
-        if (style.reads && run.money >= 100 && driver(couldWait(run) ?? 'gloria').stars === 3) perform(run, { type: 'wait' });
+        // Three stars or better and money to spare. Which is most of what anybody knows about who's worth keeping.
+        if (style.reads && run.money >= 100 && driver(couldWait(run) ?? 'gloria').stars >= 3) perform(run, { type: 'wait' });
         perform(run, { type: 'continue' });
         break;
       default:

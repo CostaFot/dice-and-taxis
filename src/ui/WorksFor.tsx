@@ -18,11 +18,17 @@ export function WorksFor({ id }: { id: DriverId }) {
   );
 }
 
+/** Their company's paint behind their picture, on a driver's card when you're booking. */
+export function Livery({ id }: { id: DriverId }) {
+  const { save } = useStore();
+  return introduced(save) ? <span className={`livery livery-${WORKS_FOR[id]}`} /> : null;
+}
+
 /**
- * The same on a driver's card when you're booking: their company's paint behind their picture, and its emblem in the
- * corner of it. Tapping the emblem says what they'd do for the player because of it, and how far the player's got.
+ * Its emblem, after their name on the same card. Tapping it says what they'd do for the player because of it, and how
+ * far the player's got.
  */
-export function Livery({ id, run }: { id: DriverId; run: Run }) {
+export function CompanyBadge({ id, run }: { id: DriverId; run: Run }) {
   const { save } = useStore();
   if (!introduced(save)) return null;
   const company = WORKS_FOR[id];
@@ -32,20 +38,18 @@ export function Livery({ id, run }: { id: DriverId; run: Run }) {
   const points = loyaltyAfter(save.loyalty, run.results)[company];
   const standing = `${favourite ? 'Favourite' : STANDINGS[standingAt(points)]}, ${points} of ${LOYALTY.most} points`;
   return (
-    <span className={`livery livery-${company}`}>
-      <Named
-        className="company-mark"
-        says={`Drives for ${name}${benefit ? `: ${benefit.short}` : ''}. ${standing}`}
-        name={
-          <>
-            {name}
-            {benefit && <small>{benefit.short}</small>}
-            <small>{standing}</small>
-          </>
-        }
-      >
-        <CompanyMark id={company} size={24} />
-      </Named>
-    </span>
+    <Named
+      className="company-mark"
+      says={`Drives for ${name}${benefit ? `: ${benefit.short}` : ''}. ${standing}`}
+      name={
+        <>
+          {name}
+          {benefit && <small>{benefit.short}</small>}
+          <small>{standing}</small>
+        </>
+      }
+    >
+      <CompanyMark id={company} size={20} />
+    </Named>
   );
 }

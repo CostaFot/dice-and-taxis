@@ -1,3 +1,4 @@
+import { driver } from '../src/content/drivers.ts';
 import { describe, expect, it } from 'vitest';
 import { FORMS } from '../src/content/powers.ts';
 import { perform } from '../src/game/engine.ts';
@@ -90,8 +91,7 @@ describe('a stunt driver’s car', () => {
     const run = riding('val');
     meet(run, 'geese');
     const faces = [1, 2, 3, 4, 5, 6];
-    // Two stars add nothing.
-    const threes = faces.flatMap((a) => faces.flatMap((b) => faces.map((c) => a + b + c)));
+    const threes = faces.flatMap((a) => faces.flatMap((b) => faces.map((c) => a + b + c + DICE.stars[driver('val').stars])));
     expect(oddsFor(run, 0).good).toBeCloseTo(threes.filter((total) => total >= DICE.fine).length / threes.length);
     active(run).stage = 'setup';
     run.ride!.gauge = 1;

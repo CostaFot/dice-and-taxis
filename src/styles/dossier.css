@@ -29,13 +29,9 @@
   color: var(--card);
 }
 
-/* Somebody they've never ridden with. A word, because a folder looks the same whoever's it is. */
+/* Somebody they've never ridden with. A yellow dot, because a folder looks the same whoever's it is. */
 .opens-stranger {
-  width: auto;
-  padding: 0 5px 1px;
   background: var(--cab);
-  font: italic 800 14px/1 var(--display);
-  color: var(--outline);
 }
 
 /* Nothing left to find out. */
@@ -142,7 +138,10 @@
 }
 
 .row-slot .opens-stranger {
-  width: auto;
+  width: 13px;
+  height: 13px;
+  margin-top: -28px;
+  border-radius: 50%;
 }
 
 .met,
@@ -504,6 +503,12 @@
 .past-review {
   display: grid;
   gap: 1px;
+}
+
+/* Those are your stars, and not theirs. */
+.past-rated {
+  font-size: 14px;
+  color: var(--ink-2);
 }
 
 /* Cut out of the paper, by hand. */

@@ -21,7 +21,7 @@ const passing = (by: InstrumentId, tune: string, at: number, steps: number, loud
   });
 };
 
-/** Doris's, Mr Normal's, CABBY's and Barry's. They're all going somewhere as well. */
+/** Doris's, Mr Normal's, CABBY's and Terry's. They're all going somewhere as well. */
 const DORIS = 'E4*2 G4 A4 G4*2 . E4 G4 F4 E4 D4 A4*3';
 const STEVE = 'E4*2 F4*2 G4*2 E4*2 D4*2 E4*2 F4*4';
 const CABBY = 'C5 E5 D5 G5 E5 A5 G5 B5';
@@ -37,7 +37,7 @@ export const theme: Theme = {
   idea: 'One level line that doesn’t stop for breath. Bar lines and other people’s tunes go past it. It never gets louder or quicker, because it isn’t angry and it isn’t racing. It just isn’t stopping.',
   cities: {
     normal: {
-      how: 'A guitar, a bass and a drum that never stop. You can hear Doris’s tune go past the window, and then Barry’s.',
+      how: 'A guitar, a bass and a drum that never stop. You can hear Doris’s tune go past the window, and then Terry’s.',
       band: () => {
         const road = (chords: string) => comp(chords, "b' . b' . b' . b' . |", { low: 'E2' }).replace(/ \|$/, '');
         const chords = 'Am Am F F C C G G Dm Dm Am Am F F G G Am Am C C F F Dm Dm Em Em Am Am F F C C G G Am';

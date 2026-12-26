@@ -60,11 +60,14 @@ export const TIERS: readonly [Tier, Tier, Tier, Tier, Tier] = [
   { distance: [800, 1260], slack: 12, pay: 90, surge: 1.3, encounters: 3, due: 21 * 60 + 30, night: true },
 ];
 
+/** Every rating a driver can have, worst first. */
+export const STARS: readonly Stars[] = [1, 2, 3, 4, 5];
+
 export const FARE = {
   flat: 10,
   perMinute: 1.7,
-  /** Three stars used to be 1.4. They're rarer than they were, so they ask for less when they do turn up, and the day's as hard as it was. */
-  stars: { 1: 0.75, 2: 1, 3: 1.25 } satisfies Record<Stars, number>,
+  /** By stars. One and two ask for less than they're worth, and the dice do the rest of the sorting out. */
+  stars: { 1: 0.7, 2: 0.95, 3: 1, 4: 1.05, 5: 1.1 } satisfies Record<Stars, number>,
   /** Each asking price is nudged by up to this much either way. */
   spread: 0.12,
   /** Nobody asks for less than this, whatever they're driving. */
@@ -78,9 +81,9 @@ export const MARKET = {
   /** Seconds until an empty slot fills. */
   gap: [2.5, 7],
   /** Seconds a driver waits around. Better ones don't. */
-  stay: { 1: [17, 28], 2: [14, 24], 3: [10, 18] } satisfies Record<Stars, readonly [number, number]>,
+  stay: { 1: [17, 28], 2: [14, 24], 3: [12, 21], 4: [10, 18], 5: [10, 18] } satisfies Record<Stars, readonly [number, number]>,
   /** How many in a hundred have each rating, on the day's first journey and on its last. It goes evenly from one to the other, and it's the same whoever's about to share it. */
-  mix: { 1: [36, 34], 2: [44, 36], 3: [20, 30] } satisfies Record<Stars, readonly [number, number]>,
+  mix: { 1: [32, 28], 2: [32, 28], 3: [23, 27], 4: [9, 12], 5: [4, 5] } satisfies Record<Stars, readonly [number, number]>,
   /** What everybody who works anywhere has of their rating between them, next to the two below. */
   usual: 4,
   /** The same for anybody who only comes out at night, each. */
@@ -124,7 +127,7 @@ export const BID = {
 } as const;
 
 export const DICE = {
-  stars: { 1: -1, 2: 0, 3: 2 } satisfies Record<Stars, number>,
+  stars: { 1: -1, 2: 0, 3: 0, 4: 1, 5: 2 } satisfies Record<Stars, number>,
   /** Lowest total for each band above disaster. */
   rough: 5,
   fine: 8,

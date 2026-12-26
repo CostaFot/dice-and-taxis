@@ -24,7 +24,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'lunch',
         good: false,
-        outcome: { text: 'Barry’s read the menu. Barry’s asked about the specials. Barry’s got a napkin in.', news: 'Taxi driver has the specials', minutes: 8 },
+        outcome: { text: 'Terry’s read the menu. Terry’s asked about the specials. Terry’s got a napkin in.', news: 'Taxi driver has the specials', minutes: 8 },
       },
       {
         trait: 'celebrityHunter',
@@ -240,7 +240,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'lunch',
         good: false,
-        outcome: { text: 'Barry’s already bought it. And some butter. He asks if anybody’s using the engine.', news: 'Marrow cooked on engine', minutes: 6 },
+        outcome: { text: 'Terry’s already bought it. And some butter. He asks if anybody’s using the engine.', news: 'Marrow cooked on engine', minutes: 6 },
       },
       {
         trait: 'connected',

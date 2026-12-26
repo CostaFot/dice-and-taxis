@@ -32,12 +32,11 @@
   box-shadow: 0 0 0 2px var(--outline);
 }
 
-.livery .company-mark {
-  position: absolute;
+.row-name .company-mark {
+  position: relative;
   z-index: 2;
-  bottom: -1px;
-  left: 2px;
-  display: flex;
+  margin: -4px 0 -4px 4px;
+  vertical-align: middle;
 }
 
 /* A short card has a smaller picture, so it gets less paint. */

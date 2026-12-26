@@ -276,7 +276,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   a horn in `cast.ts`, a radio station in `tunes.ts` and a theme. They say their lines by themselves.
   (There are a lot of them, so each of those files gets most of its drivers from a `cast/` folder.)
   They drive for one of the three companies, in `WORKS_FOR` (`companies.ts`). Pick the one that suits who they already
-  are, out of the ones with the fewest drivers with as many stars, because the tests keep those level.
+  are, out of the ones with the fewest drivers with as many stars, because the tests keep those level. Stars go from one
+  to five, by what they can do (“Five stars” in [docs/decisions.md](docs/decisions.md)).
   A line in `says` turns up at every encounter with its tag. Where it wouldn't make sense, `saysAt` has
   one for that encounter's id. Where hardly anybody's would, the encounter's `about` leaves the tag out.
   `cancelNews` is what the paper says when they don't turn up. `farewell` is for as you get out, and can't

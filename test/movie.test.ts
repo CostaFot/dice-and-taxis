@@ -49,27 +49,27 @@ function spread(driver: DriverId, ready: (run: Run) => void = () => {}): Partial
 
 describe('Shelley', () => {
   it('is poor on her first roll, and much better after it', () => {
-    expect(spread('shelley')).toEqual({ disaster: 15, rough: 15, fine: 6 });
+    expect(spread('shelley')).toEqual({ disaster: 10, rough: 16, fine: 9, brilliant: 1 });
     const run = riding('shelley');
     past(run, [3, 3]);
     stop(run, [3, 3]);
-    expect(active(run).roll!.total).toBe(6 - 1 + 4);
+    expect(active(run).roll!.total).toBe(6 + 4);
   });
 
   it('adds 1 to her first roll on the day’s last ride', () => {
     const run = riding('shelley');
     run.journeys = run.index + 1;
     stop(run, [3, 3]);
-    expect(active(run).roll!.total).toBe(6 - 1 + 1);
+    expect(active(run).roll!.total).toBe(6 + 1);
   });
 });
 
 describe('Colin', () => {
   it('is rough or fine and nothing else, with doubles always rough', () => {
-    expect(spread('colin')).toEqual({ rough: 18, fine: 18 });
+    expect(spread('colin')).toEqual({ rough: 14, fine: 22 });
     const run = riding('colin');
     meet(run, 'geese');
-    expect(oddsFor(run, 0).good).toBeCloseTo(0.5);
+    expect(oddsFor(run, 0).good).toBeCloseTo(22 / 36);
     expect(oddsFor(run, 0).bands.toSorted()).toEqual(['fine', 'rough']);
   });
 
@@ -92,7 +92,7 @@ describe('Dash', () => {
         return active(run).roll!.tripped;
       }).length;
     expect(trips(() => {})).toBe(0);
-    expect(trips(late)).toBe(15);
+    expect(trips(late)).toBe(6);
   });
 
   it('drives the rest of the way a quarter slower, once, and pays ƒ10 the once', () => {

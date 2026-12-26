@@ -143,7 +143,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'pushover',
         good: false,
-        outcome: { text: 'Barry’s said yes to all of it. That’s rain, fog, sleet and a rainbow at weekends. Half of it’s yours.', news: 'Man buys all the weather', minutes: 3, money: -15, label: 'Weather, your half' },
+        outcome: { text: 'Terry’s said yes to all of it. That’s rain, fog, sleet and a rainbow at weekends. Half of it’s yours.', news: 'Man buys all the weather', minutes: 3, money: -15, label: 'Weather, your half' },
       },
     ],
   },
@@ -200,7 +200,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'millionaire',
         good: true,
-        outcome: { text: 'Barry has a quiet word with her. He’s owned the lot since March. He’d be grateful if you didn’t tell the others.', news: 'Owner of company not named', minutes: -4 },
+        outcome: { text: 'Terry has a quiet word with her. He’s owned the lot since March. He’d be grateful if you didn’t tell the others.', news: 'Owner of company not named', minutes: -4 },
       },
     ],
   },
@@ -311,7 +311,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'lunch',
         good: true,
-        outcome: { text: 'Barry empties his pockets. It takes a while. They’ve made him president for life.', news: 'Taxi driver now president of drones', minutes: -3 },
+        outcome: { text: 'Terry empties his pockets. It takes a while. They’ve made him president for life.', news: 'Taxi driver now president of drones', minutes: -3 },
       },
     ],
   },

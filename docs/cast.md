@@ -44,7 +44,7 @@ them enough. `gossip.ts` is what the drivers think of each other, and `chat.ts` 
 | | The difference |
 | --- | --- |
 | Norman and Auntie Cassandra | He mutters about lamp posts. She tells the whole bus about birds, and she's got a folder |
-| Barry Crumb and Barry Burst | Crumb eats because it's nice. Burst eats because he's run out |
+| Terry Crumb and Barry Burst | Crumb eats because it's nice. Burst eats because he's run out |
 | CABBY, Gearshift and Unit 404 | CABBY wants to be liked. Gearshift wants you to arrive. Unit 404 wants it done properly |
 | Zip, The Smudge and Momentum Bird | Zip can't wait. The Smudge's been, and she's back. Momentum Bird doesn't know that you can stop |
 | Kev and Roland Rocket | Kev would like his nan to hear about it. Roland would like everybody to |
@@ -107,7 +107,7 @@ than starting a new one.
 | --- | --- | --- |
 | The leaf | Kev raced CABBY, and won, because CABBY stopped for a leaf | Kev, CABBY |
 | The roundabout | Keith and Marge go round it. Kev's lapped them nine times, and CABBY followed them, to learn | Kev, CABBY, Keith & Marge |
-| The boot | Norman leaves sandwiches in CABBY's boot, for the man he thinks is in there. Barry eats them | Norman, Barry, CABBY |
+| The boot | Norman leaves sandwiches in CABBY's boot, for the man he thinks is in there. Terry eats them | Norman, Terry, CABBY |
 | The volume knob | Tiny asked DJ Handbrake to turn it down, and he said “make me” | DJ Handbrake, Tiny |
 | The arm-wrestle | Sister Bernadette beat Tiny | Both of them |
 | The roof | Tiny patted CABBY on it. CABBY's got a sunroof now | Both of them |
@@ -116,13 +116,13 @@ than starting a new one.
 | The spleen | Dr Voss told Gloria that hers is lovely | Both of them |
 | The bow | Mr Vesper bowed to Tiny. She picked him up | Both of them |
 | The minuet | DJ Handbrake put a drop in it. Mr Vesper knew the composer | Mr Vesper |
-| The pie | Barry bought Steve one. They remember his order differently | Both of them |
+| The pie | Terry bought Steve one. They remember his order differently | Both of them |
 | The notebook | Steve asked Kev how fast he goes, and wrote it down | Both of them |
 | Weekends | Steve and CABBY are both trying to find out what people do at them | Both of them |
 | Being followed | Norman is. It's Steve, and Gloria, who he paid to prove it | Steve, Gloria, Tiny |
 | Being watched over | Sister Bernadette told Norman he is, and meant it kindly. He thinks it's the lamp posts | Both of them |
 | The soul | CABBY asked Sister Bernadette if it's got one. She's looking into it | Both of them |
-| The Christmas do | Mr Vesper brought a red, Keith and Marge had a row, and Steve danced for four hours | Barry, DJ Handbrake |
+| The Christmas do | Mr Vesper brought a red, Keith and Marge had a row, and Steve danced for four hours | Terry, DJ Handbrake |
 | The gig at ten | It said ten, so Brenda was there at ten. DJ Handbrake counted her as the crowd | Both of them |
 | Nine decimal places | CABBY told Brenda the time. She had to look away | Both of them |
 | Tuesday | Steve asks people where they were. Keith and Marge were lost, and Brenda brought a chart | Keith & Marge, Brenda |
@@ -137,7 +137,7 @@ than starting a new one.
 | The warning | Unit 404 let CABBY off with one. CABBY's framed it | Both of them |
 | Not parked | Unit 404 told Tiny that she couldn't park there, so she picked the car up. It looked up whether that counts | Both of them |
 | The department | Norman says that Unit 404's was shut years ago. Unit 404's written to it, to check | Both of them |
-| The cheese | Nyx-9 left Barry a parcel to look after | Both of them |
+| The cheese | Nyx-9 left Terry a parcel to look after | Both of them |
 | The knee | It gets on with CABBY. Dr Voss rang a helpline about it, and it rang Dr Voss | CABBY, Nyx-9, Dr Voss |
 | The tunnels | Keith and Marge were in them. So was Nyx-9. Somebody was lost | Keith & Marge, Nyx-9 |
 | The map of the tunnels | It's Norman's. Nyx-9 told him it's wrong, so now he's sure | Both of them |
@@ -146,7 +146,7 @@ than starting a new one.
 | The umbrella | Sir Pouncealot lent CABBY his sword, and that's what CABBY filed it under | Both of them |
 | The gate | Sir Pouncealot says that it was a draw. Tiny says that he lost, and she's moved it | Both of them |
 | The oath | Sir Pouncealot and Steve swore one. He was very moved. Steve read his off his hand | Both of them |
-| The cauldron | Hester had left it to soak. Barry says that it was lovely soup | Both of them |
+| The cauldron | Hester had left it to soak. Terry says that it was lovely soup | Both of them |
 | The jars | Hester and Dr Voss swap them. One of them writes down what's inside, and the other one gives it a name | Both of them |
 | The cloak | Sir Pouncealot puts one over a puddle whenever Doris goes by. She's got six | Doris |
 | The locker | Mr Vesper and Evelyn share one, and he sleeps in it. He says that hers gets the weekends off | Both of them |
@@ -191,7 +191,7 @@ than starting a new one.
 | The video | The Influencer filmed Kev. It's one frame, and Kev's delighted | Both of them |
 | Take-off | Captain Altitude says that Kev got up to the speed for it, by the chemist's, and that they stayed on the ground. Kev says that they didn't | Both of them |
 | The wash | Doris gave Tattie one, and put her on the window sill. Tattie says that it was thoughtful | Tattie |
-| Lunch with a potato | Barry would never. He's thought about it. Stavros asked her to lunch, and she did check | Barry, Tattie |
+| Lunch with a potato | Terry would never. He's thought about it. Stavros asked her to lunch, and she did check | Terry, Tattie |
 | The sigh | Viola sighed at Misty, who sighed back. They were there until lunch | Misty |
 | The piano part | Lyra's written one for Misty's sigh | Lyra |
 | Counting in | Lyra counts Viola in on four. Viola comes in on six | Both of them |
@@ -206,7 +206,7 @@ than starting a new one.
 | The wrong way | Tattie filmed Dash running. It was the wrong way, and a great run | Dash, Tattie |
 | The cellar door | Shelley won't go down to Mr Vesper's cellar. He's noticed her looking at the door, from outside | Shelley, Mr Vesper |
 | The pension | Colin applied to Mr Vesper, and asked about a pension | Colin, Mr Vesper |
-| The pie | Colin threw Barry a pie. It missed, and Barry still ate it | Barry |
+| The pie | Colin threw Terry a pie. It missed, and Terry still ate it | Terry |
 | The mug at Kev's | Mr Hush told Kev to put a mug down, and he did | Kev |
 
 ## The regulars
@@ -294,7 +294,7 @@ than starting a new one.
   there, and some days she gets to seven.
 - **Not settled:** which order she's in.
 
-### Barry Crumb
+### Terry Crumb
 
 *The Office (US).* A secret millionaire who drives for the company, and is always in the middle of lunch.
 
@@ -404,7 +404,7 @@ than starting a new one.
 - **When it goes wrong:** “We did everything we could.”
 - **Caught out:** “Nobody write that down.”
 - **Means it:** “What day is it? Don't tell me. I'll only worry.” It's the nearest she's come.
-- **People:** whoever's open, and whoever woke up. Barry Crumb, and his spoon. Mr Vesper, who she wrote a
+- **People:** whoever's open, and whoever woke up. Terry Crumb, and his spoon. Mr Vesper, who she wrote a
   reference for.
 - **Secret:** she's a vet. Her dossier says so last of all, so everywhere else she's a surgeon. She's also in
   somebody else's dossier, with no name on her.
@@ -1752,7 +1752,7 @@ They're meant to be as different as the drivers are, and not all of them are tun
 | Waits, and then doesn't | Shelley, Mr Hush, Colin |
 | One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick, Mr Gloopkins, Reverend Tuesday |
 | Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner, Dash, Ruby, Val Headfirst |
-| In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Ruts, Misty |
+| In no hurry | Terry Crumb, Big Teddy, Captain Altitude, Ruts, Misty |
 | Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird, DriverGuy |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift, Evelyn Tide |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie, Viola, Professor Gillworthy |

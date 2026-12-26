@@ -60,7 +60,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'lunch',
         good: false,
-        outcome: { text: 'Barry’s eaten the door. He’s ever so sorry. He thought that it was for sharing.', news: 'Taxi door eaten in good faith', minutes: 7 },
+        outcome: { text: 'Terry’s eaten the door. He’s ever so sorry. He thought that it was for sharing.', news: 'Taxi door eaten in good faith', minutes: 7 },
       },
       {
         trait: 'hedgeMagic',
@@ -336,7 +336,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
       {
         trait: 'pushover',
         good: false,
-        outcome: { text: 'Barry’s joined the strike. He isn’t a troll. He says that he knows how it feels.', news: 'Man joins troll’s strike', minutes: 8 },
+        outcome: { text: 'Terry’s joined the strike. He isn’t a troll. He says that he knows how it feels.', news: 'Man joins troll’s strike', minutes: 8 },
       },
       {
         trait: 'knightErrant',

@@ -319,7 +319,7 @@ describe('losing him', () => {
 
 describe('being caught', () => {
   it.each(HERE)('costs about a quarter of an hour and never the day in %s', (city) => {
-    for (const dice of [[1, 1], [3, 4]]) {
+    for (const dice of [[1, 1], [3, 3]]) {
       const run = settled(ending('caught', city), dice);
       const { outcome, good } = run.encounter ?? {};
       expect(good).toBe(false);

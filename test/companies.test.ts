@@ -8,7 +8,7 @@ import { perform } from '../src/game/engine.ts';
 import { atWork } from '../src/game/powers.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
 import { oddsFor } from '../src/game/ride.ts';
-import { FARE, LOYALTY } from '../src/game/tuning.ts';
+import { FARE, LOYALTY, STARS } from '../src/game/tuning.ts';
 import type { CompanyId, DriverId, Loyalty, Review, Run } from '../src/game/types.ts';
 import { booking, meet, newRun, riding, until } from './helpers.ts';
 
@@ -28,7 +28,7 @@ describe('who drives for whom', () => {
   });
 
   it('gives each company as many drivers of each rating as the others, or one fewer', () => {
-    for (const stars of [1, 2, 3]) {
+    for (const stars of STARS) {
       const counts = COMPANY_IDS.map((id) => DRIVERS.filter((d) => d.stars === stars && WORKS_FOR[d.id] === id).length);
       expect(Math.max(...counts) - Math.min(...counts), `${stars} stars: ${counts.join(', ')}`).toBeLessThanOrEqual(1);
     }

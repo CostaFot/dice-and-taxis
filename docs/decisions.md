@@ -156,9 +156,9 @@ From Costa's notes on the choices, 23 December 2026.
 - **A gamble that goes wrong costs more than playing safe.** Before this a bad roll often cost less than the
   safe option, so gambling was nearly free and the safe button was a trap. Now a rough roll costs at least two
   minutes more than playing safe, a disaster at least two more than that, and a good one is clearly worth
-  having. Trusting a one-star driver costs you on average, a two-star one breaks about even, and a three-star
-  one is what you paid for. The game came out as hard as it was before.
-- **When both are gambles, one asks for something up front** and has better dice for it. Barry's soup and the
+  having. Trusting a driver whose stars take 1 off costs you on average, one whose stars add nothing breaks about
+  even, and one whose stars add 2 is what you paid for. The game came out as hard as it was before.
+- **When both are gambles, one asks for something up front** and has better dice for it. Terry's soup and the
   Dunmores' argument are the exceptions. There, one side pays in money and the other in time.
 - **The dice show their working:** what was rolled, what each thing added or took off, and what it came to.
   What a driver's stars do is called “Driver skill”, because “−1 1 star” looked like a rating.
@@ -190,17 +190,14 @@ From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the
   remembered overnight and the drivers you turned down didn't count. Now it's under one in three, and somebody
   from the journey before turns up one time in a hundred, where it was eight. Four others have to turn up before
   anybody can come back, and forty before they're as likely as they were. Nobody's ever kept away. Only which
-  drivers changes and not how good they are, so the game's as hard as it was. There are eight with one star and
-  they're the commonest, so they'll always be the faces you know best.
+  drivers changes and not how good they are, so the game's as hard as it was. One and two stars
+  are the commonest, so they'll always be the faces you know best.
 - **Somebody you've never ridden with is twice as likely to turn up,** until you do (issue 48, 25 December 2026). It goes by
   the same list as the “New” tag. It's twice next to others with the same stars, so it never changes how good they are.
   A beginner's never met anybody, so nothing's different on day 1. When you know everybody and go to a new city, about as
   many of its own drivers turn up on the first day as before.
-- **Three stars are the rarest,** and come out later in the day: about 1 in 5 of the drivers on offer on the first
-  journey, going up to about 1 in 3 on the last. It was 1 in 3 all day. The rating's picked first and then who, so it's
-  the same in every city. That alone made the game harder, so they ask for about a tenth less than they did.
-  You see them less often and you're more likely to have the money. There isn't always one on the list, because then they
-  wouldn't be rare.
+- **The better ones are rarer,** and come out later in the day. The rating's picked first and then who, so it's the
+  same in every city. How many in a hundred have each is under “Five stars” at the end.
 - **A button you can't use says why when you press it.** What each one does is on it for good, in three words.
 - **Anything that changes your money or your time looks the same everywhere:** a coin or a clock, an
   arrow, how much, and a word. Up is always good for you, so losing three minutes points down.
@@ -987,8 +984,7 @@ thirteen who were there first. Booking, the road and the money work the way they
 - **Some names have changed since,** on 24 December 2026: Carrie Mehome, Clementine Wishwell, Dollop, Roland
   Rocket, The Smudge and Don Meteretti. Their ids are what they were (`missBehave`, `madoria`, `pompom`, `rex`,
   `blur` and `vito`), because that's what a save goes by.
-- **Nobody has four stars.** Some of them do in the notes, and here three is the most there is, so they cost
-  more instead. The euros are florins, and go by how far it is like everybody's.
+- **Stars go up to five** (see “Five stars” at the end), and the ratings in Costa's notes weren't used. The euros are florins, and go by how far it is like everybody's.
 - **Two traits have another name.** The Smudge's Impatient is Overshoots and Mr Snooze's Lucky is Oddly lucky,
   because somebody else had a trait called that and it did something else.
 - **You meet more people and know each of them less.** After five days a player's ridden with about 17 of
@@ -1131,12 +1127,12 @@ anybody chooses.
 From Michael, 26 December 2026. Some drivers go together, and the home screen shows them by pack under everybody else:
 the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 
-- **A pack has six places,** two for each number of stars, so that one day a whole day could be played with it.
+- **A pack has six places,** one for each number of stars and a second for one star or two, so that one day a whole day could be played with it.
 - **A place with nobody in it yet says it's to be released,** and isn't counted until there is somebody.
 - **It's only a way of showing them.** Nothing's locked or bought, and nobody turns up any more or less often.
   They're out of the main grid, and still count towards everybody you've met.
 - **Later:** playing a day with one pack, once you've got all of it, and anything to do with buying.
-- Commander Flockhart has three stars until Dash Sterling arrives, so the Sci-fi pack has one too many for now.
+- Neither pack fits that since everybody was rated again. It waits for the roster to be put right.
 
 ## Perks that change what's worth doing
 
@@ -1233,7 +1229,7 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
 - **It's in the prices, the times and the dice that were already there.** A company's name goes on the dice the way a
   perk's does. There's nothing to spend and nothing to manage.
 - **Everybody's in the company that suits who they are,** and nobody was changed to fit. Each has as many drivers with
-  one star, two and three as the others, or one fewer. The reasons for the first 64 are
+  each number of stars as the others, or one fewer. Nine moved when everybody was rated again. The reasons for the first 64 are
   [on the issue](https://github.com/CostaFot/dice-and-taxis/issues/3#issuecomment-8050079080).
 - **Somebody who was already playing starts from nothing,** because nobody had been counting. The companies introduce
   themselves after their next day. `companiesAfter` on a save is how many days that is.
@@ -1448,8 +1444,7 @@ carried on with like any other (`src/ui/back.ts`).
 
 ## The Movie pack
 
-Michael, 26 December 2026. Who they are is in [cast.md](cast.md). Commander Flockhart drops to two stars so that Dash can
-drive for Crown & Co. without the companies going uneven.
+Michael, 26 December 2026. Who they are is in [cast.md](cast.md).
 
 - **Shelley** takes 1 off her first roll of a ride and adds 4 to the rest. A choice with no roll doesn't use the 1 up.
   On the day’s last ride her first roll gets 2 added, and that’s hidden. It was 2 off and 3 on, until Michael said that she
@@ -1464,3 +1459,24 @@ drive for Crown & Co. without the companies going uneven.
   Claude also took Flockhart’s price down from 1.05 to 0.9, to go with her two stars, and Good shepherd now adds 4 to
   crowds, animals, traffic and finding the way, where it added 3 to the first two, because Michael said that she was too
   weak.
+
+## Five stars
+
+Michael, 26 December 2026. Playtesters found that the three-star drivers were very strong, and asked why they weren't
+out of five.
+
+- **Everybody's rated by what they can do,** and there's no quota. A bot rode 1,200 days with each of them and nobody
+  else, with everybody's dice and price the same, and counted the appointments out of five that it was on time for.
+  A plain taxi gets 1.42. Under 1.75 is one star, under 2.25 two, under 2.75 three, under 3.5 four, and anything else
+  five. That made 8, 18, 23, 18 and 7. It's a bot, so anybody with a meter or something to ask for may be out by one.
+- **Stars add to the dice:** −1, nothing, nothing, +1 and +2. Below four it's what a driver does that sets them apart.
+- **Fares:** 0.7, 0.95, 1, 1.05 and 1.1 times the going rate. One and two are a bit under what they were, because they
+  were to have a small boost.
+- **Of every hundred on offer:** 32, 32, 23, 9 and 4 on the first journey, and 28, 28, 27, 12 and 5 on the last. Three
+  stars wait 12 to 21 seconds, and four and five 10 to 18.
+- **It's a little harder.** The bot that reads the cards finishes about 37% of full days in Normal City, where it was 39%,
+  and 92% of short ones, where it was 94%.
+- **On a card,** all five stars are along the bottom of the picture, filled or empty, and the company's emblem has moved
+  to after the name. Whoever's picked has a thick line round them instead of a tick. Somebody new is a yellow dot.
+- **Neither pack fits** one of each number of stars and a second one or two, and the roster is to be put right later.
+- **Barry Crumb is Terry Crumb,** because there were two Barrys. His id is still `barry`, which is what a save goes by.

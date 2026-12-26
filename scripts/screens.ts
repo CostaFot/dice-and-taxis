@@ -139,9 +139,10 @@ function look(): string[] {
   for (const row of document.querySelectorAll('.row:not(.row-empty)')) {
     const box = row.getBoundingClientRect();
     const who = row.querySelector('.row-who') as HTMLElement;
-    const stars = row.querySelector('.row-stars')?.getBoundingClientRect();
+    // Whatever comes after their name is the end of it.
+    const end = row.querySelector('.row-name > :last-child')?.getBoundingClientRect();
     const prices = [...row.querySelectorAll('.row-price > *')].map((price) => price.getBoundingClientRect());
-    if (stars && prices.some((price) => stars.right > price.left && stars.bottom > price.top && stars.top < price.bottom)) say('runs into the price', row);
+    if (end && prices.some((price) => end.right > price.left && end.bottom > price.top && end.top < price.bottom)) say('runs into the price', row);
     // A joke that doesn't fit has gone off the side.
     const lines = [...who.children].map((line) => line.getBoundingClientRect()).filter((line) => line.height > 0 && line.left < box.right);
     if (lines.some((line) => line.top < box.top - 0.5 || line.bottom > box.bottom + 0.5)) say('too tall for its row', row);

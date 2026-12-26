@@ -8,8 +8,10 @@ import { acceptChance, highestBid, inUse, offerBy, priceOf, refreshCost } from '
 import { COIN } from '../game/money.ts';
 import { outlookFor } from '../game/outlook.ts';
 import { formsAtFirst, leftAs } from '../game/powers.ts';
+import { introduced } from '../game/companies.ts';
 import { cityFor } from '../game/run.ts';
 import { hurryFor } from '../game/time.ts';
+import { STARS } from '../game/tuning.ts';
 import type { Offer, Run } from '../game/types.ts';
 import { CityEmblem } from './CityEmblem.tsx';
 import { Countdown } from './Countdown.tsx';
@@ -23,9 +25,9 @@ import { DebtBadges } from './Power.tsx';
 import { game, useStore } from './store.ts';
 import { Traits } from './Traits.tsx';
 import { Welcome } from './Welcome.tsx';
-import { Livery } from './WorksFor.tsx';
+import { CompanyBadge, Livery } from './WorksFor.tsx';
 
-/** How many letters a city's emblem takes up, next to a name. */
+/** How many letters a city's emblem or a company's takes up, next to a name. */
 const MARK = 3;
 
 function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected: boolean }) {
@@ -38,6 +40,8 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
   // Somebody else is thinking about it. They can be next.
   const waits = run.market.bid !== null && !pending;
   const next = waits && after?.key === offer.key;
+  const name = d.onCard ?? d.name;
+  const marks = (d.city ? MARK : 0) + (introduced(useStore().save) ? MARK : 0);
   return (
     <div className={`row ${selected ? 'picked' : ''} ${offer.says ? 'row-says' : ''} ${next ? 'row-after' : waits ? 'row-waits' : ''}`}>
       {/* Over everything but the badges, which have something of their own to say. */}
@@ -49,24 +53,20 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
         disabled={waits && !feel.taps}
         onClick={() => (waits ? game.after(offer.key) : game.act({ type: 'select', key: offer.key }))}
       />
-      <Livery id={d.id} run={run} />
+      <Livery id={d.id} />
       <Ring id={d.id} share={pending ? 1 : Math.max(0, offer.left / offer.stay)} mood={offer.says ? 'bad' : 'calm'} forms={formsAtFirst(run, d.id).map(({ id }) => id)}>
-        {selected && (
-          <span className="face-picked">
-            <Icon name="check" size={15} />
-          </span>
-        )}
-        {next && <span className="face-picked face-after">Next</span>}
+        {next && <span className="face-after">Next</span>}
       </Ring>
+      <span className="face-stars" role="img" aria-label={`${d.stars} of 5 stars`}>
+        {STARS.map((n) => (
+          <Star key={n} on={n <= d.stars} size={10.8} />
+        ))}
+      </span>
       <span className="row-who">
-        <span className={d.name.length + (d.city ? MARK : 0) > 18 ? 'row-name row-name-long' : 'row-name'}>
-          {d.name}
+        <span className={name.length + marks > 18 ? 'row-name row-name-long' : 'row-name'}>
+          {name}
           {d.city && <CityEmblem id={d.city} says={`Only in ${CITIES[d.city].name}`} />}
-          <span className="row-stars" role="img" aria-label={`${d.stars} ${d.stars === 1 ? 'star' : 'stars'}`}>
-            {Array.from({ length: d.stars }, (_, i) => (
-              <Star key={i} size={13} />
-            ))}
-          </span>
+          <CompanyBadge id={d.id} run={run} />
         </span>
         {offer.says ? (
           <span className="row-line row-line-says">
@@ -296,7 +296,7 @@ function Nobody({ run, first }: { run: Run; first: boolean }) {
           <p className="aside">New faces is for when you don’t like who you’ve got.</p>
         </>
       )}
-      {first && <Tip>Stars cost more, and get into less trouble.</Tip>}
+      {first && <Tip>More stars cost more, and are better at the job.</Tip>}
       <button type="button" className="link" onClick={() => (sure ? game.act({ type: 'skip' }) : setSure(true))}>
         {sure ? 'Tap again to miss it on purpose' : 'Don’t go to this one'}
       </button>

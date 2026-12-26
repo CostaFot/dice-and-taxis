@@ -6,7 +6,7 @@ import { advance, perform } from '../src/game/engine.ts';
 import { toFive } from '../src/game/money.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
 import { POWERS } from '../src/content/powers.ts';
-import { MARKET } from '../src/game/tuning.ts';
+import { MARKET, STARS } from '../src/game/tuning.ts';
 import type { AbilityId, DriverId, Offer, Run } from '../src/game/types.ts';
 import { booking, newRun, until } from './helpers.ts';
 
@@ -190,9 +190,12 @@ describe('the marketplace', () => {
       const locals = DRIVERS.filter((item) => item.city === city);
       expect(locals.length).toBeGreaterThanOrEqual(2);
       for (const { id } of DRIVERS.filter((item) => item.city && item.city !== city)) expect(seen.has(id), `${id} in ${city}`).toBe(false);
-      const usual = DRIVERS.filter((item) => !item.city && seen.has(item.id)).map((item) => seen.get(item.id) as number);
-      const average = usual.reduce((sum, times) => sum + times, 0) / usual.length;
-      for (const { id } of locals) expect(seen.get(id), id).toBeGreaterThan(average * 0.9);
+      // Against others with as many stars, because the best are rare wherever they're from.
+      for (const { id, stars } of locals) {
+        const usual = DRIVERS.filter((item) => !item.city && item.stars === stars).map((item) => seen.get(item.id) ?? 0);
+        const average = usual.reduce((sum, times) => sum + times, 0) / usual.length;
+        expect(seen.get(id) ?? 0, id).toBeGreaterThan(average * 0.9);
+      }
     }
   });
 
@@ -237,7 +240,7 @@ describe('the marketplace', () => {
     const [fresh, tired] = [turnUp([]), turnUp(shown)];
     const share = (seen: Map<DriverId, number>, stars: number) =>
       [...seen].reduce((sum, [id, times]) => sum + (driver(id).stars === stars ? times : 0), 0) / [...seen.values()].reduce((sum, times) => sum + times, 0);
-    for (const stars of [1, 2, 3]) {
+    for (const stars of STARS) {
       const change = share(tired, stars) / share(fresh, stars);
       expect(change, `${stars} stars`).toBeGreaterThan(0.85);
       expect(change, `${stars} stars`).toBeLessThan(1.15);
@@ -265,7 +268,7 @@ describe('the marketplace', () => {
     const [before, after] = [stranger, everybody].map((seen) => per(seen, strangers) / per(seen, met)) as [number, number];
     expect(after / before).toBeGreaterThan(MARKET.stranger * 0.8);
     expect(after / before).toBeLessThan(MARKET.stranger * 1.2);
-    for (const stars of [1, 2, 3]) {
+    for (const stars of STARS) {
       const share = (seen: Offer[]) => seen.filter((offer) => driver(offer.driver).stars === stars).length / seen.length;
       expect(share(everybody), `${stars} stars`).toBeCloseTo(share(stranger), 1);
     }

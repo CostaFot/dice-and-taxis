@@ -10,7 +10,7 @@ import { toFive } from '../src/game/money.ts';
 import { costOf, oddsFor, refusalOf, sureOf } from '../src/game/ride.ts';
 import { wayOf } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
-import { JOURNEYS, MARKET } from '../src/game/tuning.ts';
+import { JOURNEYS, MARKET, STARS } from '../src/game/tuning.ts';
 import type { ActiveEncounter, ConditionId, DistrictId, Ride, Run, Stars, Trait } from '../src/game/types.ts';
 import { booking, meet, newRun, riding, until } from './helpers.ts';
 
@@ -358,7 +358,7 @@ describe('the marketplace', () => {
   it('has the same mix of ratings in every city, however many drivers there are, and more of the best ones late in the day', () => {
     for (const city of OPEN) {
       for (const [index, when] of [[0, 0], [JOURNEYS - 1, 1]] as const) {
-        const counts: Record<Stars, number> = { 1: 0, 2: 0, 3: 0 };
+        const counts: Record<Stars, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
         for (let seed = 1; seed < 700; seed++) {
           const run = newRun({ city, seed });
           run.index = index;
@@ -366,17 +366,18 @@ describe('the marketplace', () => {
           perform(run, { type: 'start' });
           for (const offer of run.market.slots) if (offer) counts[driver(offer.driver).stars] += 1;
         }
-        const total = counts[1] + counts[2] + counts[3];
-        for (const stars of [1, 2, 3] as const) expect(counts[stars] / total, `${stars} stars in ${city}, journey ${index + 1}`).toBeCloseTo(MARKET.mix[stars][when] / 100, 1);
+        const total = STARS.reduce((sum, stars) => sum + counts[stars], 0);
+        for (const stars of STARS) expect(counts[stars] / total, `${stars} stars in ${city}, journey ${index + 1}`).toBeCloseTo(MARKET.mix[stars][when] / 100, 1);
       }
     }
   });
 
-  it('has fewer three-star drivers than any other kind, all day', () => {
+  it('has fewer of four and five stars than of anything else, all day', () => {
     for (const when of [0, 1] as const) {
-      const [one, two, three] = [MARKET.mix[1][when], MARKET.mix[2][when], MARKET.mix[3][when]];
-      expect(one + two + three).toBe(100);
-      expect(three).toBeLessThan(Math.min(one, two));
+      const [one, two, three, four, five] = STARS.map((stars) => MARKET.mix[stars][when]) as [number, number, number, number, number];
+      expect(one + two + three + four + five).toBe(100);
+      expect(five).toBeLessThan(four);
+      expect(four).toBeLessThan(Math.min(one, two, three));
     }
   });
 

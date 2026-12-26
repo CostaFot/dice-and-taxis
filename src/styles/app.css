@@ -1094,6 +1094,17 @@ q > .mention:first-child {
   background: var(--field);
 }
 
+/* A thick line round the one you've picked, as well as it turning inside out. */
+.row.picked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 3px solid var(--cream);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 .row-waits {
   opacity: 0.55;
 }
@@ -1104,17 +1115,21 @@ q > .mention:first-child {
   outline-offset: -5px;
 }
 
-.face-picked.face-after {
-  right: auto;
+/* In the middle of their face, clear of their stars. */
+.face-after {
+  position: absolute;
+  top: 50%;
   left: 50%;
-  width: auto;
+  display: grid;
+  place-items: center;
   height: 20px;
   padding: 0 6px;
-  border-color: var(--card);
+  border: 2px solid var(--card);
   border-radius: 10px;
+  background: var(--ink);
   color: var(--card);
   font: 700 13px/1 var(--text);
-  translate: -50%;
+  translate: -50% -50%;
 }
 
 .row-says .face {
@@ -1145,19 +1160,26 @@ q > .mention:first-child {
   border-radius: 50%;
 }
 
-/* A tick on whoever you've picked, for anyone who can't tell from the row turning inside out. */
-.face-picked {
+/* How good they are, out of five, along the bottom of their picture. A tap goes through to whatever's under it. */
+.face-stars {
   position: absolute;
-  right: -3px;
-  bottom: -3px;
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  border: 2px solid var(--field);
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--field);
+  bottom: 1px;
+  left: 2px;
+  z-index: 1;
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--outline);
+  box-shadow: 0 0 0 1px var(--cream);
+  pointer-events: none;
+}
+
+.face-stars .star {
+  color: var(--gold);
+}
+
+.face-stars .star-off {
+  color: var(--steel);
 }
 
 .countdown {
@@ -1225,12 +1247,6 @@ q > .mention:first-child {
   .row-name-long {
     font-size: 17px;
   }
-}
-
-.row-stars {
-  display: inline-flex;
-  margin-left: 5px;
-  vertical-align: -1px;
 }
 
 .row-line {

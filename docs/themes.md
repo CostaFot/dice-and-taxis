@@ -51,7 +51,7 @@ A calm, even phrase that’s ten beats long, because she’s counting. Something
 - **Fantasy City:** A choir of nuns, and a harp. There’s something in the crypt as well, and it’s brought a very loud oboe.
 - **Eldritch City:** A harmonium counts to ten, and a bell counts with it. Something comes up to look, and goes back down.
 
-## Barry Crumb
+## Terry Crumb
 
 An easy, friendly tune that stops halfway for as long as it likes, then finishes as if it hadn’t. The last chord costs a great deal more than the rest of it.
 
@@ -527,7 +527,7 @@ One level line that doesn’t stop for breath. Bar lines and other people’s tu
 
 `A4 A4 B4 A4 A4 G4 A4`
 
-- **Normal City:** A guitar, a bass and a drum that never stop. You can hear Doris’s tune go past the window, and then Barry’s.
+- **Normal City:** A guitar, a bass and a drum that never stop. You can hear Doris’s tune go past the window, and then Terry’s.
 - **Future City:** One line on a screen. It should have gone up or down by now, and somebody’s been sent to check.
 - **Fantasy City:** A hurdy-gurdy’s got a wheel, so it never has to breathe. One village after another goes by, with its band out.
 - **Eldritch City:** A cello goes straight across the harbour, along the bottom. Other people’s tunes pass over it, and one waves.

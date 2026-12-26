@@ -55,7 +55,7 @@ export function Opens({ id, first, out, done = false, choosing = false, among }:
   return (
     <button type="button" className="opens" aria-haspopup="dialog" aria-label={`${name}’s dossier${about}`} onClick={open}>
       <span className={news ? 'opens-tab opens-new' : stranger ? 'opens-tab opens-stranger' : done ? 'opens-tab opens-done' : 'opens-tab'}>
-        {stranger ? 'New' : <Icon name={done && !news ? 'check' : 'folder'} size={14} />}
+        {stranger ? null : <Icon name={done && !news ? 'check' : 'folder'} size={14} />}
       </span>
     </button>
   );
@@ -111,7 +111,9 @@ function Past({ d, history }: { d: Driver; history: History }) {
         )}
         {review && (
           <div className="past-review">
-            <Stars n={review.stars} of={5} size={16} />
+            <p className="past-rated">
+              {d.short} rated you <Stars n={review.stars} of={5} size={16} />
+            </p>
             <Speech by={d.id} says={review.text} className="speech-plain" />
           </div>
         )}
@@ -199,7 +201,7 @@ function File({ id, read, way, shut }: { id: DriverId; read: number; way: number
       <div className="dossier-name meter">
         <h1>{d.name}</h1>
         <p>
-          <Stars n={d.stars} size={15} /> {file?.role}
+          <Stars n={d.stars} of={5} size={14} /> {file?.role}
         </p>
         <WorksFor id={id} />
         <p className="dossier-trips">

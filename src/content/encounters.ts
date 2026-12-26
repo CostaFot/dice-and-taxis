@@ -184,7 +184,7 @@ const list: readonly Encounter[] = [
       {
         trait: 'lunch',
         good: false,
-        outcome: { text: 'Barry shares his chips with them. There are now sixty geese.', news: 'Man’s chips attract sixty geese', minutes: 7 },
+        outcome: { text: 'Terry shares his chips with them. There are now sixty geese.', news: 'Man’s chips attract sixty geese', minutes: 7 },
       },
       {
         trait: 'selfDriving',
@@ -218,7 +218,7 @@ const list: readonly Encounter[] = [
         trait: 'lunch',
         choice: 0,
         good: true,
-        outcome: { text: 'The quick thing was a pie. Barry got you one, and took it off the fare.', news: 'Urgent errand was a pie', minutes: 4, refund: 0.6 },
+        outcome: { text: 'The quick thing was a pie. Terry got you one, and took it off the fare.', news: 'Urgent errand was a pie', minutes: 4, refund: 0.6 },
       },
       {
         trait: 'onCall',
@@ -996,7 +996,7 @@ const list: readonly Encounter[] = [
         trait: 'lunch',
         choice: 0,
         good: true,
-        outcome: { text: 'It’s Barry’s lunch. He’s been looking for it since Sunday. He’s so happy he halves the fare.', news: 'Missing lunch found safe', refund: 0.5 },
+        outcome: { text: 'It’s Terry’s lunch. He’s been looking for it since Sunday. He’s so happy he halves the fare.', news: 'Missing lunch found safe', refund: 0.5 },
       },
       {
         trait: 'onCall',
@@ -1122,7 +1122,7 @@ const list: readonly Encounter[] = [
       {
         trait: 'lunch',
         good: false,
-        outcome: { text: 'There’s a buffet afterwards. Barry follows them all the way to it.', news: 'Taxi follows funeral to buffet', minutes: 8, refund: 0.5 },
+        outcome: { text: 'There’s a buffet afterwards. Terry follows them all the way to it.', news: 'Taxi follows funeral to buffet', minutes: 8, refund: 0.5 },
       },
       {
         trait: 'amateurDj',
@@ -1232,7 +1232,7 @@ const list: readonly Encounter[] = [
     press: { section: 'Food', shows: 'The soup' },
     onlyTrait: 'lunch',
     weight: 1.2,
-    setup: 'Barry is eating soup. Barry is also driving. He’s got two hands and three jobs.',
+    setup: 'Terry is eating soup. Terry is also driving. He’s got two hands and three jobs.',
     choices: [
       { label: 'Hold the soup' },
       {
@@ -1240,8 +1240,8 @@ const list: readonly Encounter[] = [
         outcomes: {
           disaster: { text: 'You clip a bollard. Then you clip the rest of them.', news: 'Passenger hits all the bollards', minutes: 9 },
           rough: { text: 'You’re a careful driver. People are overtaking on foot.', news: 'Taxi overtaken on foot', minutes: 5 },
-          fine: { text: 'You’re better at this than Barry.', news: 'Passenger drives better than driver', minutes: -5 },
-          brilliant: { text: 'You get every light on green. Barry has seconds.', news: 'Passenger drives, driver has seconds', minutes: -9 },
+          fine: { text: 'You’re better at this than Terry.', news: 'Passenger drives better than driver', minutes: -5 },
+          brilliant: { text: 'You get every light on green. Terry has seconds.', news: 'Passenger drives, driver has seconds', minutes: -9 },
         },
       },
     ],
@@ -1377,7 +1377,7 @@ const list: readonly Encounter[] = [
         trait: 'lunch',
         choice: 0,
         good: false,
-        outcome: { text: 'Barry offers it a chip. They get talking. They’ve got a lot in common.', news: 'Man and gull get talking', minutes: 7, refund: 0.3 },
+        outcome: { text: 'Terry offers it a chip. They get talking. They’ve got a lot in common.', news: 'Man and gull get talking', minutes: 7, refund: 0.3 },
       },
     ],
   },
@@ -1574,7 +1574,7 @@ const list: readonly Encounter[] = [
         trait: 'lunch',
         choice: 0,
         good: true,
-        outcome: { text: 'Barry gives him a pie. He prefers the pie. Word gets round, and it’s all pies now.', news: 'Dead prefer pies', minutes: 1, refund: 0.5 },
+        outcome: { text: 'Terry gives him a pie. He prefers the pie. Word gets round, and it’s all pies now.', news: 'Dead prefer pies', minutes: 1, refund: 0.5 },
       },
     ],
   },
@@ -1644,7 +1644,7 @@ const list: readonly Encounter[] = [
       {
         trait: 'lunch',
         good: true,
-        outcome: { text: 'Barry looks at it for a while and asks if anybody’s got a lemon. It leaves.', news: 'Sea monster leaves over lemon', minutes: -4 },
+        outcome: { text: 'Terry looks at it for a while and asks if anybody’s got a lemon. It leaves.', news: 'Sea monster leaves over lemon', minutes: -4 },
       },
       {
         trait: 'nightsOnly',
