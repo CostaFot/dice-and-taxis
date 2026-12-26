@@ -320,7 +320,7 @@ function resultCues(was: Run, run: Run, music: boolean, finish = false): Cue[] {
 
 /**
  * When everything on the results happens, in seconds, and the screen goes by the same numbers. How you did comes first,
- * then the money, then whoever brought you. That's three seconds, and the button works from the start.
+ * then the money, then whoever brought you. That's three seconds, and a tap in that time brings up all of it.
  */
 export const SHOWS = {
   stamp: 0.1,
@@ -332,6 +332,8 @@ export const SHOWS = {
   made: 1.15,
   leaves: 1.5,
   lands: 1.85,
+  /** The purse has finished counting. Until then a tap on the results only hurries them up. */
+  counted: 2.4,
   /** The driver's report. On a small phone it's further down, and it waits until somebody's got that far. */
   report: 2.1,
 } as const;

@@ -24,6 +24,9 @@ first language might not be English.
   hot breakfast in four years” needs to say first that he films it.
 - **Every sentence is a whole one,** with somebody in it doing something. Short is good. “No soul. Good shoes.” is
   fine as well, because it's how people talk and nobody has to guess the rest. “Rang his nan. Spanner.” isn't.
+  A verb has somebody in front of it: “They ate the sweet”, and not “Ate the sweet”. That goes for reviews too, where the
+  passenger is “they” if they aren't “you”. Only `cancelReason`, which is a box on a form, and DriverGuy, whose lines
+  are stage directions, leave it out.
 - **“It”, “that”, “one” and “they” have something to point at,** and it's in the same piece of text. A line gets read
   by itself, so it can't lean on the line that came before it last time. A heading only helps if it's always right there,
   the way a fact's is in a dossier.

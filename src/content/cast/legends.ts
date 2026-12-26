@@ -46,7 +46,7 @@ export const LEGENDS: readonly Driver[] = [
     cancelReason: 'Finished the ride already. You weren’t in it.',
     cancelNews: 'Taxi finishes ride without passenger',
     farewell: 'Here! Out! Bye! You’re still in! How are you still in?',
-    review: { good: 'Kept up. Nobody keeps up.', bad: 'Put a seat belt on. Four whole seconds.' },
+    review: { good: 'They kept up. Nobody keeps up.', bad: 'They put a seat belt on. That took four whole seconds.' },
   },
   {
     id: 'xandria',
@@ -89,7 +89,7 @@ export const LEGENDS: readonly Driver[] = [
     cancelReason: 'Slaying something. Back by tea.',
     cancelNews: 'Duchess busy slaying, back by tea',
     farewell: 'Your destination is reached. Your enemies are not.',
-    review: { good: 'Did not flee. Held the axe well.', bad: 'Asked me to indicate. In battle.' },
+    review: { good: 'They did not flee. They held the axe well.', bad: 'They asked me to indicate. In battle.' },
   },
   {
     id: 'maximus',
@@ -137,7 +137,7 @@ export const LEGENDS: readonly Driver[] = [
     cancelReason: 'Recalled to Rome',
     cancelNews: 'Taxi recalled to Rome',
     farewell: 'All roads lead to Rome. Unfortunately, this one leads to the airport.',
-    review: { good: 'Sat to attention. I’d have them in the legion.', bad: 'Broke ranks for a sandwich.' },
+    review: { good: 'They sat to attention. I’d have them in the legion.', bad: 'They broke ranks for a sandwich.' },
   },
   {
     id: 'chronos',
@@ -180,7 +180,7 @@ export const LEGENDS: readonly Driver[] = [
     cancelReason: 'You cancelled. You just haven’t done it yet.',
     cancelNews: 'Taxi cancelled before it was booked',
     farewell: 'Please don’t ask about the receipt. It’s from tomorrow.',
-    review: { good: 'We’re going to get on. You’ll see.', bad: 'Stepped on a butterfly. We’ll see.' },
+    review: { good: 'We’re going to get on. You’ll see.', bad: 'They stepped on a butterfly. We’ll see.' },
   },
   {
     id: 'rex',
@@ -223,7 +223,7 @@ export const LEGENDS: readonly Driver[] = [
     cancelReason: 'On the podium. They’re trying to get him down.',
     cancelNews: 'Champion refuses to leave podium',
     farewell: 'And that’s another personal best! Shame about the passenger.',
-    review: { good: 'Waved to both sides. A natural.', bad: 'Let the trophy roll about.' },
+    review: { good: 'They waved to both sides. A natural.', bad: 'They let the trophy roll about.' },
   },
   {
     id: 'blur',
@@ -266,7 +266,7 @@ export const LEGENDS: readonly Driver[] = [
     cancelReason: 'Waited nearly a whole second',
     cancelNews: 'Taxi waits nearly a second',
     farewell: 'Your destination is three minutes away. In the past.',
-    review: { good: 'Got a whole sentence out. Impressive.', bad: 'Took a breath before answering.' },
+    review: { good: 'They got a whole sentence out. Impressive.', bad: 'They took a breath before answering.' },
   },
   {
     id: 'momentum',
@@ -304,12 +304,12 @@ export const LEGENDS: readonly Driver[] = [
       police: 'Are they chasing us? Good. It’s good for them.',
       mechanical: 'Only the front’s come off. The front’s always first.',
     },
-    good: ['Straight through.', 'Didn’t even feel it. What was it?'],
+    good: ['Straight through.', 'I didn’t even feel it. What was it?'],
     bad: ['That was a wall. It was a wall.', 'I’d go back and say sorry, but I can’t.'],
     cancelReason: 'Missed your street. Next time round’s in April.',
     cancelNews: 'Taxi due round again in April',
     farewell: 'I arrived before the map updated.',
-    review: { good: 'Got on while I was moving. Professional.', bad: 'Kept saying “here”. We were past here.' },
+    review: { good: 'They got on while I was moving. Professional.', bad: 'They kept saying “here”. We were past here.' },
   },
   {
     id: 'voltage',
@@ -353,7 +353,7 @@ export const LEGENDS: readonly Driver[] = [
     cancelReason: 'There was a power cut. It was her.',
     cancelNews: 'Power cut blamed on taxi',
     farewell: 'Please don’t touch the dashboard. It’s charging.',
-    review: { good: 'Excellent insulator.', bad: 'Wore nylon.' },
+    review: { good: 'Excellent insulator.', bad: 'They wore nylon.' },
   },
   {
     id: 'flashstep',
@@ -396,6 +396,6 @@ export const LEGENDS: readonly Driver[] = [
     cancelReason: 'Sat in a low chair',
     cancelNews: 'Man defeated by low chair',
     farewell: 'The ancient art of… finding a parking space.',
-    review: { good: 'Walks quietly. Knocked. Good.', bad: 'Crisps. In a stealth vehicle.' },
+    review: { good: 'They walk quietly, and they knocked. Good.', bad: 'Crisps. In a stealth vehicle.' },
   },
 ];

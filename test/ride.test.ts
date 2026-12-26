@@ -347,6 +347,8 @@ describe('where you are', () => {
     for (const { id, city } of CONDITION_LIST) for (let seed = 1; seed < 9; seed++) look(riding('gloria', { seed, city, conditions: [id] }));
     // These need somewhere the first journey never goes near, somebody who's owed a favour, or somebody who's after you.
     const elsewhere = ['baggage', 'gull', 'tentacle', 'fans', 'away-end', 'acquired', 'the-fountain', 'favour', 'inspector', 'the-tide-is-early', 'the-other-half', 'before-you-were-born'];
+    // And the ones that come back, which have `comebacks.test.ts`.
+    elsewhere.push(...ENCOUNTERS.flatMap((item) => (item.recalls ? [item.id] : [])));
     expect(ENCOUNTERS.map((item) => item.id).filter((id) => !possible.has(id) && !elsewhere.includes(id))).toEqual([]);
   });
 });

@@ -46,7 +46,7 @@ export const WONDERS: readonly Driver[] = [
     cancelReason: 'The darkness called. It was a wrong number.',
     cancelNews: 'Darkness calls wrong number',
     farewell: 'If the engine dies, we walk. If the road dies, we dig.',
-    review: { good: 'Didn’t talk. Nodded once. I won’t forget it.', bad: 'Asked if I was all right.' },
+    review: { good: 'They didn’t talk. They nodded once. I won’t forget it.', bad: 'They asked if I was all right.' },
   },
   {
     id: 'burst',
@@ -69,7 +69,7 @@ export const WONDERS: readonly Driver[] = [
     leave: 'Barry Burst has gone. You can see where he was standing.',
     idle: [
       'I do a thousand press-ups before breakfast. Then I do breakfast.',
-      'There’s ten rules for going up a flavour. Eight of them are lunch.',
+      'There are ten rules for going up a flavour. Eight of them are lunch.',
       'I trained on a mountain for a year. Wrong mountain.',
     ],
     says: {
@@ -89,7 +89,7 @@ export const WONDERS: readonly Driver[] = [
     cancelReason: 'Shouting on a cliff. Could be a while.',
     cancelNews: 'Man shouts on cliff until teatime',
     farewell: 'Shut the door gently! One of us should!',
-    review: { good: 'Shared the crisps. That takes real strength.', bad: 'Told me to use my indoor voice.' },
+    review: { good: 'They shared the crisps. That takes real strength.', bad: 'They told me to use my indoor voice.' },
   },
   {
     // Everything she does for you is paid for by somebody. She'd so much rather you didn't ask.
@@ -132,7 +132,7 @@ export const WONDERS: readonly Driver[] = [
     cancelReason: 'Something came to collect',
     cancelNews: 'Something comes to collect taxi',
     farewell: 'Please… don’t make me wish again.',
-    review: { good: 'Said thank you, and nothing happened. It was lovely.', bad: 'They always wish for something.' },
+    review: { good: 'They said thank you, and nothing happened. It was lovely.', bad: 'They always wish for something.' },
   },
   {
     // Nobody's driving. The wheel has been spoken to.
@@ -177,7 +177,7 @@ export const WONDERS: readonly Driver[] = [
     cancelReason: 'Fell asleep in a sunbeam',
     cancelNews: 'Ancient entity naps in sunbeam',
     farewell: 'No refunds. The paw print is legally binding.',
-    review: { good: 'Warm lap. Soul in good condition.', bad: 'Tried the tummy. Nobody tries the tummy.' },
+    review: { good: 'Warm lap. Soul in good condition.', bad: 'They tried the tummy. Nobody tries the tummy.' },
   },
   {
     id: 'gearshift',
@@ -221,7 +221,7 @@ export const WONDERS: readonly Driver[] = [
     cancelReason: 'Found a bolt on the floor. Finding out whose.',
     cancelNews: 'Taxi finds one bolt too many',
     farewell: 'Please remain seated. This transformation is fully certified. Mostly.',
-    review: { good: 'Wore the belt. Read the leaflet. My hero.', bad: 'Stood up before I’d finished being a car.' },
+    review: { good: 'They wore the belt and read the leaflet. My hero.', bad: 'They stood up before I’d finished being a car.' },
   },
   {
     id: 'overdrive',
@@ -264,7 +264,7 @@ export const WONDERS: readonly Driver[] = [
     cancelReason: 'Summoned to a budget meeting',
     cancelNews: 'Commander called to budget meeting',
     farewell: 'Command to passenger: please stop touching the tactical display.',
-    review: { good: 'Follows orders. Passable salute.', bad: 'Pressed the red one. Twice.' },
+    review: { good: 'They follow orders. Passable salute.', bad: 'They pressed the red button. Twice.' },
   },
   {
     // Nobody knows what it is. It's round.
@@ -309,6 +309,6 @@ export const WONDERS: readonly Driver[] = [
     cancelReason: 'Smelled a bakery',
     cancelNews: 'Taxi smells bakery, is gone',
     farewell: 'Was that your lunch? It was delicious!',
-    review: { good: 'Soft. Crumbs in every pocket.', bad: 'Shared nothing. Nothing!' },
+    review: { good: 'Soft. Crumbs in every pocket.', bad: 'They shared nothing. Nothing!' },
   },
 ];

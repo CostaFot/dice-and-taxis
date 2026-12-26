@@ -18,7 +18,7 @@ import { cityFor, facing, finishJourney, notify, passMinutes, pay, placeStops, s
 import { sing } from './singing.ts';
 import { drivingPace, timeLeft } from './time.ts';
 import { conditionsAt } from './trouble.ts';
-import { CLOCK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD, LULL } from './tuning.ts';
+import { CLOCK, COMEBACK, CONDITION_ENCOUNTER_WEIGHT, DICE, HEARD, LULL } from './tuning.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import type {
   ActiveEncounter,
@@ -183,6 +183,7 @@ export function encounterWeight(run: Run, ride: Ride, item: Encounter): number {
   // Those turn up when they're owed, and not by chance.
   if (item.settles || item.chases) return 0;
   if (run.seen.includes(item.id)) return 0;
+  if (item.recalls && !(run.loadout.comebacks && run.heard.includes(item.recalls) && !run.seen.includes(item.recalls))) return 0;
   if (item.not?.includes(ride.driver)) return 0;
   if (item.onlyTrait && !work.some(({ is }) => is === item.onlyTrait)) return 0;
   if (item.cities && !item.cities.includes(cityFor(run).id)) return 0;
@@ -219,6 +220,23 @@ export function tale(run: Pick<Run, 'city' | 'chase'>, { id, conditions }: Pick<
   return item.chases && run.chase?.again ? { ...item, setup: AGAIN[city] } : item;
 }
 
+const ORDINARY = ENCOUNTERS.filter(({ recalls }) => !recalls);
+const RETURNS = ENCOUNTERS.filter(({ recalls }) => recalls);
+
+/**
+ * Sometimes an old one comes back instead. They're drawn on their own, or they'd swamp everything a regular has heard
+ * before. Nobody below the level rolls for it, so their days go exactly as they did.
+ */
+function comeback(run: Run, weigh: (item: Encounter) => number): Encounter | null {
+  const { comebacks } = run.loadout;
+  if (!comebacks || run.highlights.some(({ encounter }) => RETURNS.some(({ id }) => id === encounter?.id))) return null;
+  if (!RETURNS.some((item) => weigh(item) > 0) || !chance(run, comebacks)) return null;
+  const found = pickWeighted(run, RETURNS, weigh);
+  // Not both of them on the same day.
+  if (found?.recalls) run.seen.push(found.recalls);
+  return found;
+}
+
 function startEncounter(run: Run, ride: Ride): void {
   const d = driver(ride.driver);
   const work = atWork(run, ride);
@@ -229,7 +247,7 @@ function startEncounter(run: Run, ride: Ride): void {
   const ahead = facing(run.journey, run.conditions);
   const waiting = ahead ? ENCOUNTERS.filter(({ id, needs }) => needs?.includes(ahead.id) && (run.journey.event || !run.heard.includes(id))) : [];
   const weigh = (item: Encounter) => encounterWeight(run, ride, item);
-  const found = calledIn ?? pickWeighted(run, waiting, weigh) ?? pickWeighted(run, ENCOUNTERS, weigh);
+  const found = calledIn ?? pickWeighted(run, waiting, weigh) ?? comeback(run, weigh) ?? pickWeighted(run, ORDINARY, weigh);
   if (!found) return;
   const missed = calledIn
     ? undefined
@@ -326,6 +344,7 @@ function rollSteps(
   };
 
   add('Driver skill', DICE.stars[d.stars]);
+  if (item.recalls) add('Second time round', COMEBACK.dice);
   if (option?.mod) add(option.costLabel ?? option.label, option.mod);
   for (const { name, mods, when, places, laterRolls = 0, optionMods } of work) {
     const later = ride.rolls > 0 ? laterRolls : 0;

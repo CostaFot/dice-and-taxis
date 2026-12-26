@@ -46,8 +46,8 @@ export const TOWN: readonly Driver[] = [
     bad: ['We didn’t need that bit.', 'You wouldn’t get that in a proper taxi.'],
     cancelReason: 'Left the car out in the damp',
     cancelNews: 'Taxi goes soggy',
-    farewell: 'You wanted luxury? Should’ve booked a bicycle.',
-    review: { good: 'Held the window in the whole way. Never complained.', bad: 'Leaned on a door. It’s a wall now.' },
+    farewell: 'You wanted luxury? You should’ve booked a bicycle.',
+    review: { good: 'They held the window in the whole way. They never complained.', bad: 'They leaned on a door. It’s a wall now.' },
   },
   {
     id: 'vito',
@@ -94,7 +94,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'A family matter. It’s been resolved.',
     cancelNews: 'Family matter resolved',
     farewell: 'You have arrived safely. And you owe me.',
-    review: { good: 'Respectful. Kept their hands where I could see them.', bad: 'Slammed the door. That’s been written down.' },
+    review: { good: 'Respectful. They kept their hands where I could see them.', bad: 'They slammed the door. That’s been written down.' },
   },
   {
     id: 'stavros',
@@ -141,7 +141,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Ran into a friend. Then another friend.',
     cancelNews: 'Man still saying goodbye',
     farewell: 'That traffic? My cousin caused it. Good man.',
-    review: { good: 'You’re family now. Sunday, two o’clock.', bad: 'Didn’t finish the plate.' },
+    review: { good: 'You’re family now. Sunday, two o’clock.', bad: 'You didn’t finish the plate.' },
   },
   {
     id: 'missBehave',
@@ -184,7 +184,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Lost an eyelash. Everyone’s very shaken.',
     cancelNews: 'City mourns lost eyelash',
     farewell: 'Tip generously, sweetheart. The lashes aren’t cheap.',
-    review: { good: 'Clapped in the right places. A star.', bad: 'Sat on the sequins. I’ve counted them.' },
+    review: { good: 'They clapped in the right places. A star.', bad: 'They sat on the sequins. I’ve counted them.' },
   },
   {
     id: 'alex',
@@ -232,7 +232,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Mercury’s doing something',
     cancelNews: 'Taxi blames Mercury',
     farewell: 'We arrived. Was it the destination? I forget.',
-    review: { good: 'Never asked what was on. Perfect.', bad: 'Hummed. Different song.' },
+    review: { good: 'They never asked what was on. Perfect.', bad: 'They hummed. It was a different song.' },
   },
   {
     id: 'teddy',
@@ -279,7 +279,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'There was a duck in the road. He’s fine now.',
     cancelNews: 'Duck helped across road',
     farewell: 'Everyone got home safe. That’s what matters.',
-    review: { good: 'Smashing. Nodded off, so I went the smooth way.', bad: 'Bit snappy. Needs a hot meal.' },
+    review: { good: 'Smashing. They nodded off, so I went the smooth way.', bad: 'A bit snappy. They need a hot meal.' },
   },
   {
     id: 'roxie',
@@ -328,7 +328,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Parents’ evening',
     cancelNews: 'Parents’ evening gets loud',
     farewell: 'I’ve raised three kids. Traffic can’t scare me.',
-    review: { good: 'Sat still, said thank you. Raised right.', bad: 'Slouches. Doesn’t know any B-sides.' },
+    review: { good: 'They sat still and said thank you. Raised right.', bad: 'They slouch. They don’t know any B-sides.' },
   },
   {
     id: 'tanaka',
@@ -371,7 +371,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Double-booked. By you.',
     cancelNews: 'Passenger double-books self',
     farewell: 'Please rate your experience. I have already rated you.',
-    review: { good: 'Punctual. Quiet. Some creasing.', bad: 'Carried crumbs. None were declared.' },
+    review: { good: 'Punctual. Quiet. Some creasing.', bad: 'They carried crumbs. None were declared.' },
   },
   {
     // Fifteen years a stage manager on tour, some of it with a circus. Mends radios and does the crossword.
@@ -415,7 +415,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Someone needed a ladder, a cake and a vicar',
     cancelNews: 'Ladder, cake and vicar all found',
     farewell: 'Problem solved. Please don’t ask how.',
-    review: { good: 'Held the torch steady. Hired.', bad: 'Panicked at plan B. There were five.' },
+    review: { good: 'They held the torch steady. Hired.', bad: 'They panicked at plan B. There were five.' },
   },
   {
     id: 'kenji',
@@ -457,7 +457,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Found a better corner',
     cancelNews: 'Retired champion finds better corner',
     farewell: 'Your stomach will recover. My cornering is perfect.',
-    review: { good: 'Kept their eyes open. Respect.', bad: 'Went green at the second bend.' },
+    review: { good: 'They kept their eyes open. Respect.', bad: 'They went green at the second bend.' },
   },
   {
     // Taught geography for thirty-one years. Ballroom on Wednesdays, with his wife, who leads.
@@ -505,7 +505,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Stopped to consider it',
     cancelNews: 'Driver still considering it',
     farewell: 'You cannot control traffic. You can control your rating.',
-    review: { good: 'A thoughtful pupil. Sits up straight.', bad: 'Hadn’t done the reading.' },
+    review: { good: 'A thoughtful pupil. They sit up straight.', bad: 'They hadn’t done the reading.' },
   },
   {
     id: 'jiyoon',
@@ -551,7 +551,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'The final went to a fifth game',
     cancelNews: 'Taxi delayed by extra level',
     farewell: 'I could have done that faster on a controller.',
-    review: { good: 'Good support player. Held the map.', bad: 'Breathes loudly. Couldn’t find the mute.' },
+    review: { good: 'A good support player. They held the map.', bad: 'They breathe loudly. I couldn’t find the mute.' },
   },
   {
     id: 'influencer',
@@ -594,7 +594,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'The ring light died. We’re not ready to talk about it.',
     cancelNews: 'Ring light dies, tributes pour in',
     farewell: 'This breakdown is going viral.',
-    review: { good: 'So real. Great reaction face.', bad: 'Asked “is that on?” all through the advert.' },
+    review: { good: 'So real. Great reaction face.', bad: 'They asked “is that on?” all through the advert.' },
   },
   {
     id: 'cassandra',
@@ -638,7 +638,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Kept seeing the same car. It was hers.',
     cancelNews: 'Woman followed by own car',
     farewell: 'I knew this day would come. I have a folder.',
-    review: { good: 'Clean. I checked.', bad: 'Asked too many questions. One.' },
+    review: { good: 'Clean. I checked.', bad: 'They asked too many questions. One.' },
   },
   {
     id: 'mortimer',
@@ -681,7 +681,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'A sudden passing. It was a bus.',
     cancelNews: 'Hearse passed by bus',
     farewell: 'Another satisfied customer. Hopefully.',
-    review: { good: 'Quiet. Very still. I did check.', bad: 'Fidgeted. They don’t usually.' },
+    review: { good: 'Quiet. Very still. I did check.', bad: 'They fidgeted. Most of mine don’t.' },
   },
   {
     id: 'altitude',
@@ -725,7 +725,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Still circling',
     cancelNews: 'Taxi waits for permission to land',
     farewell: 'I miss the sky. There are fewer speed bumps.',
-    review: { good: 'Stowed their bag. Watched the safety talk.', bad: 'Undid their belt before the light went off.' },
+    review: { good: 'They stowed their bag and watched the safety talk.', bad: 'They undid their belt before the light went off.' },
   },
   {
     // It isn't a car so much as a bed with a meter. He's dreaming the driving, and nobody should try it.
@@ -769,7 +769,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Zzz',
     cancelNews: 'Man oversleeps, still at it',
     farewell: 'Wake me when we’re there.',
-    review: { good: 'Warm. Left me the blanket.', bad: 'Snored. Or I did.' },
+    review: { good: 'Warm. They left me the blanket.', bad: 'They snored. Or I did.' },
   },
   {
     id: 'examiner',
@@ -816,7 +816,7 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Failed herself',
     cancelNews: 'Examiner fails self',
     farewell: 'Please pull over. I need to explain what you did wrong.',
-    review: { good: 'Four minor faults. Promising.', bad: 'Crossed their arms. Both of them.' },
+    review: { good: 'Four minor faults. Promising.', bad: 'They crossed their arms. Both of them.' },
   },
   {
     id: 'pablo',
@@ -861,6 +861,6 @@ export const TOWN: readonly Driver[] = [
     cancelReason: 'Sunset',
     cancelNews: 'Sunset delays taxi',
     farewell: 'I have arrived. But have we truly travelled?',
-    review: { good: 'Sighed, once, on the bridge. Beautiful.', bad: 'No soul. Good shoes.' },
+    review: { good: 'They sighed, once, on the bridge. Beautiful.', bad: 'No soul. Good shoes.' },
   },
 ];

@@ -41,6 +41,7 @@ For looking at rare things while developing:
   somebody he's met. `/?unusual` marks a city and puts him in it, as on the days he could come, and `&again` is
   for the day after somebody's lost him. They apply when a day starts, so finish the current one first, or switch to
   an empty passenger.
+- `/?comeback` brings an old encounter back, harder, on every journey. They're in `src/content/returns.ts`.
 - `/?open` has every city and driver open, whatever level you're on. A passenger from before 25 December 2026 has that
   anyway, so to see how it starts for somebody new, use an empty one.
 - `/?feel` has a card with a switch for each change to how the game feels. They're all on until you turn
