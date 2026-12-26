@@ -48,15 +48,15 @@ function spread(driver: DriverId, ready: (run: Run) => void = () => {}): Partial
 }
 
 describe('Shelley', () => {
-  it('is mostly a disaster on her first roll, and much better after it', () => {
-    expect(spread('shelley')).toEqual({ disaster: 21, rough: 12, fine: 3 });
+  it('is poor on her first roll, and much better after it', () => {
+    expect(spread('shelley')).toEqual({ disaster: 15, rough: 15, fine: 6 });
     const run = riding('shelley');
     past(run, [3, 3]);
     stop(run, [3, 3]);
-    expect(active(run).roll!.total).toBe(6 - 1 + 3);
+    expect(active(run).roll!.total).toBe(6 - 1 + 4);
   });
 
-  it('doesn’t take the 2 off on the day’s last ride', () => {
+  it('doesn’t take the 1 off on the day’s last ride', () => {
     const run = riding('shelley');
     run.journeys = run.index + 1;
     stop(run, [3, 3]);

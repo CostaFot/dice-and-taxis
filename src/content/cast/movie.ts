@@ -9,8 +9,8 @@ export const MOVIE_TRAITS: readonly Trait[] = [
   { id: 'bigFinish', name: 'Big finish', blurb: 'Rolls three dice. Over 12, the car catches fire, and the next roll is one die.', keepsAll: true, overheats: 12 },
   { id: 'stuntFee', name: 'Stunt fee', blurb: 'You get ƒ10 every time the car catches fire. Somebody was filming.', fireFee: { money: 10, label: 'Stunt fee' } },
   /* Shelley Rightback */
-  { id: 'firstToGo', name: 'First to go', blurb: 'Takes 2 off her first roll of a ride. Adds 3 to every roll after it.', when: { first: -2 }, laterRolls: 3 },
-  { id: 'finalGirl', name: 'Final girl', blurb: 'On the day’s last ride she doesn’t take the 2 off.', when: { finale: 2 } },
+  { id: 'firstToGo', name: 'First to go', blurb: 'Takes 1 off her first roll of a ride. Adds 4 to every roll after it.', when: { first: -1 }, laterRolls: 4 },
+  { id: 'finalGirl', name: 'Final girl', blurb: 'On the day’s last ride she doesn’t take the 1 off.', when: { finale: 1 } },
 
   /* Dash Sterling */
   { id: 'ownStunts', name: 'Does his own stunts', short: 'Own stunts', blurb: 'Late? Adds 3. Go over 12 and he trips, then drives 25% slower.', when: { late: 3 }, trips: 12 },

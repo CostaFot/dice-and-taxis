@@ -1428,8 +1428,9 @@ carried on with like any other (`src/ui/back.ts`).
 Michael, 26 December 2026. Who they are is in [cast.md](cast.md). Commander Flockhart drops to two stars so that Dash can
 drive for Crown & Co. without the companies going uneven.
 
-- **Shelley** takes 2 off her first roll of a ride and adds 3 to the rest. A choice with no roll doesn't use the 2 up.
-  On the day’s last ride she doesn’t take it off, and that’s hidden.
+- **Shelley** takes 1 off her first roll of a ride and adds 4 to the rest. A choice with no roll doesn't use the 1 up.
+  On the day’s last ride she doesn’t take it off, and that’s hidden. It was 2 off and 3 on, until Michael said that she
+  was too weak, the same day.
 - **Dash** adds 3 while you’re going to be late. A total over 12 then, with stars and everything, trips him, and the rest
   of the road takes a quarter longer. It’s decided when the dice are thrown, and happens once a ride. He’s a driver with a
   meter, so like the others he doesn’t turn up until level 4.
@@ -1437,6 +1438,6 @@ drive for Crown & Co. without the companies going uneven.
 - **Ruby** drives 25% faster, and a brilliant roll costs 3 minutes of autographs.
 - **Mr Hush** adds 3 to every roll after a rough one or a disaster, until you get out.
 - **Claude picked** their prices and temperaments, their lines beyond the ones Michael approved, their pictures and music.
-  Claude also took Flockhart’s price down from 1.05 to 0.9, to go with her two stars, and had Good
-  shepherd add 3 to traffic and finding the way as well, because she was near the bottom of the two-star drivers. Michael
-  hasn’t seen that one yet.
+  Claude also took Flockhart’s price down from 1.05 to 0.9, to go with her two stars, and Good shepherd now adds 4 to
+  crowds, animals, traffic and finding the way, where it added 3 to the first two, because Michael said that she was too
+  weak.
