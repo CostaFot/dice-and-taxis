@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.56.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'The movie pack is full. Shelley Rightback, Dash Sterling, Colin, Ruby Marquee and Mr Hush are new drivers.' },
+      { says: 'Commander Flockhart now has two stars. She charges less, and she’s good in traffic and at finding the way.' },
+    ],
+  },
+  {
     version: '0.55.0',
     date: '2026-12-26',
     changes: [{ says: 'Some drivers come in packs now. The sci-fi pack and the movie pack are on the home screen, under everybody else.' }],

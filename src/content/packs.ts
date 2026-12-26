@@ -17,7 +17,7 @@ export const PACK_PLACES = 6;
 
 export const PACKS: readonly Pack[] = [
   { id: 'scifi', name: 'Sci-fi pack', drivers: ['mariner', 'flockhart', 'driverGuy', 'una'] },
-  { id: 'movie', name: 'Movie pack', drivers: ['val'] },
+  { id: 'movie', name: 'Movie pack', drivers: ['val', 'shelley', 'colin', 'ruby', 'dash', 'hush'] },
 ];
 
 export const PACKED: ReadonlySet<DriverId> = new Set(PACKS.flatMap(({ drivers }) => drivers));
