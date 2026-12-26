@@ -964,7 +964,8 @@ thirteen who were there first. Booking, the road and the money work the way they
 - **Some gauges are how you left them** when you get in again later the same day. Barry Burst stays fed,
   Gearshift stays worn out, Dollop stays hungry and Jiyoon keeps her streak. The next day it's forgotten.
 - **What you owe follows you.** A wish from Clementine takes 1 off every roll, whoever's driving, until it's
-  paid. In her own cab it's 2. It's one wish at a time, at ƒ20. It was up to
+  paid. It's 1 in every cab, hers included (Michael, 26 December 2026:
+  2 in hers was something nobody could follow, and it came from the trait she hides). It's one wish at a time, at ƒ20. It was up to
   three, at ƒ20, ƒ30 and ƒ40, with a table on her card (issue 14), but hardly anybody met her often enough to owe
   three, and it was a lot to read. Don Meteretti wants his favour back on a later journey. Both are on the screen the whole time, and
   whatever's still owed at the end of the day comes out of what you've got left.
@@ -989,7 +990,7 @@ What the ten of them do. The numbers are in `src/content/powers.ts`.
 | Barry Burst | Power | Up when it goes well, down when it goes badly. Food | Mint and strawberry are faster and roll better, and strawberry burns some at every stop. Nearly full, you can ask for Extremely Vanilla: one enormous roll, a bill for the bumper and an empty Barry. Near the bottom he's hungry, and worse at everything until he's fed | Every day |
 | Jiyoon | Combo | Up when it goes well. One bad result and it's gone | Better rolls | Every day |
 | Voltage | Charge | Up when it goes well, down when it goes badly. Earthing it | Faster, with better rolls. Overloaded, she blows a fuse at every stop and you pay for it | Every ride |
-| Clementine | Wishes owed | Up with every wish, down when you pay | A wish turns any roll short of Brilliant into a Brilliant one, so somebody who's winning has a use for it too. A Fine one keeps its money and tips. It's one at a time. Owing for it makes her rolls worse, and there's something wrong with her smile | When you've paid |
+| Clementine | Wishes owed | Up with every wish, down when you pay | A wish turns any roll short of Brilliant into a Brilliant one, so somebody who's winning has a use for it too. A Fine one keeps its money and tips. It's one at a time. Owing for it takes 1 off every roll in any cab, and there's something wrong with her smile | When you've paid |
 | Don Meteretti | | | He'll have a word, and a bad result with the police or a criminal never happened. You owe him a favour | When you've paid |
 | Hexa | Sulk | Starts at 1 of 2, and up at every stop. A deal or an ear rub empties it | Sulking, which is when it's full, takes 1 off every roll. Its deals are a better roll, no disasters, or having it all again, each with small print to pay on arrival or in minutes | Every ride |
 | Gearshift | Wear | Up whenever it changes shape. Down with a service | Taxi's faster, Robot's good with people and animals, Heavy's good with roads and engines and bad in narrow streets. Worn out, it rolls worse and drops parts you pay for | Every day |

@@ -96,8 +96,7 @@ const forms: Form[] = [
     id: 'dread',
     trait: 'dreadAccumulation',
     name: 'Something’s smiling',
-    does: 'Another 1 off every roll in her cab.',
-    when: { always: -1 },
+    does: 'You owe her, and it shows.',
     report: { still: 'Clementine has stopped smiling. Something else in the car hasn’t.', was: 'Clementine stopped smiling for a while. Something else in the car didn’t.' },
   },
 
@@ -198,7 +197,7 @@ const moves: Move[] = [
     id: 'wish',
     trait: 'wishGranted',
     label: 'Make a wish',
-    does: 'It goes perfectly instead',
+    does: 'This roll becomes Brilliant',
     says: 'The wish was granted. I never promised it would be kind.',
     at: ['bad', 'fine'],
     limit: 1,
@@ -430,13 +429,13 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
   madoria: {
     meter: {
       id: 'wishes',
-      name: 'Wishes owed',
-      about: 'Once a ride, she can make a roll that wasn’t Brilliant go perfectly.',
+      name: 'Clementine’s wish',
+      about: 'Once a ride, turn a Fine or worse roll into Brilliant.',
       most: 1,
       start: 0,
       better: 'down',
       owed: true,
-      offer: { waiting: 'Her wish is ready for any roll short of Brilliant.', made: 'That’s her wish for this ride.' },
+      offer: { waiting: 'Wish ready', made: 'Wish used' },
       forms: [
         { from: 0, form: 'smiling' },
         { from: 1, form: 'dread' },
@@ -539,7 +538,7 @@ export const OWING: Partial<Record<DriverId, Owing>> = {
     first: 20,
     more: 0,
     most: 1,
-    does: 'Takes {n} off every roll until it’s paid, or {theirs} in her cab.',
+    does: 'Takes {n} off every roll until it’s paid.',
     when: { always: -1 },
   },
   vito: {

@@ -701,7 +701,7 @@ export interface Meter {
   keeps?: boolean;
   /** It says how many times over the player owes them, and nothing else moves it. */
   owed?: boolean;
-  /** For a meter that's owed: a line for the dashboard about what's still there to ask for on this ride, and once it's been asked for. */
+  /** For a meter that's owed: what the dashboard says while nothing's owed, before and after it's been asked for on this ride. */
   offer?: { waiting: string; made: string };
   /** Lowest first. They're in the last one they've got enough for. */
   forms: readonly { from: number; form: FormId }[];

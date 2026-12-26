@@ -26,8 +26,8 @@ const moves = (run: Run, id: DriverId, meter: Meter): string => meterMoves(run, 
 describe('Clementine’s wishes', () => {
   it('cost what the card says, one at a time', () => {
     expect(wishes.most).toBe(1);
-    expect(owedFor(wishes, 1)).toEqual({ count: 1, pay: 20, theirs: 2, others: 1 });
-    expect(owedSays(wishes)[0]).toBe('It’s ƒ20, one at a time. Takes 1 off every roll until it’s paid, or 2 in her cab.');
+    expect(owedFor(wishes, 1)).toEqual({ count: 1, pay: 20, theirs: 1, others: 1 });
+    expect(owedSays(wishes, clementine)).toEqual(['You owe her ƒ20. Pay before any journey, or at the end of the day.', 'Until you pay, −1 on every roll.']);
   });
 
   it('take off a roll what the card says, in her cab and in somebody else’s', () => {
@@ -54,7 +54,7 @@ describe('Clementine’s wishes', () => {
   });
 
   it('say the same thing on the button, on the debt and in the car', () => {
-    expect(owingSays(wishes, 1)).toBe('Takes 1 off every roll until it’s paid, or 2 in her cab.');
+    expect(owingSays(wishes, 1)).toBe('Takes 1 off every roll until it’s paid.');
     expect(owedFor(wishes, 0)).toEqual({ count: 0, pay: 0, theirs: 0, others: 0 });
   });
 });
@@ -149,7 +149,8 @@ describe('a gauge', () => {
 
   it('says what moves it and where it starts', () => {
     for (const [id, meter] of meters) {
-      expect(moves({ ...newRun(), known: [id] }, id, meter), id).not.toBe('');
+      // A favour has a card of its own, with nothing that moves.
+      if (!meter.owed) expect(moves({ ...newRun(), known: [id] }, id, meter), id).not.toBe('');
       if (!meter.owed) expect(meterStarts(meter), id).toMatch(new RegExp(`^Starts at ${meter.start}${meter.keeps ? ', then it’s where you left it' : ' every ride'}`));
       for (const { form } of meter.forms) expect(formSays(form), form).not.toBe('');
     }

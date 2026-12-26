@@ -100,6 +100,16 @@
   color: var(--ink-2);
 }
 
+.gauge-wish .gauge-state {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+}
+
+.owed-what {
+  font: italic 800 22px/1.1 var(--display);
+}
+
 .gauge-does {
   grid-area: does;
   display: grid;

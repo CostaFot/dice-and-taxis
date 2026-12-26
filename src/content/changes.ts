@@ -25,7 +25,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
   {
     version: '0.48.0',
     date: '2026-12-26',
-    changes: [{ says: 'You can only owe Clementine for one wish at a time now. It’s ƒ20, and her smile goes as soon as you do.' }],
+    changes: [{ says: 'Clementine’s wish is simpler. It’s ƒ20, one at a time, and 1 off every roll until you pay. Her card’s a lot shorter.' }],
   },
   {
     version: '0.47.0',

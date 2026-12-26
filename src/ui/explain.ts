@@ -4,7 +4,7 @@ import { ENCOUNTERS } from '../content/encounters.ts';
 import { FORMS, MOVES, OWING, POWERS } from '../content/powers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { knownTraits } from '../game/familiar.ts';
-import { movesNow, owingSays } from '../game/powers.ts';
+import { movesNow, owedFor } from '../game/powers.ts';
 import { fill } from '../game/ride.ts';
 import { cityFor, wayOf } from '../game/run.ts';
 import { SOON } from '../game/time.ts';
@@ -310,7 +310,6 @@ function movesByAsking(run: Run, d: Driver): Moves[] {
 
 /** Everything that moves a meter. `offered` is when what you can ask for is on the same card already. */
 export function meterMoves(run: Run, d: Driver, meter: Meter, offered = false): Moves[] {
-  if (meter.owed) return [{ what: 'A wish', by: '+1' }, { what: 'Paying up', by: 'back to 0' }];
   return [...movesByItself(meter), ...(offered ? [] : movesByAsking(run, d))];
 }
 
@@ -320,12 +319,12 @@ export function meterStarts({ start, keeps, owed }: Meter): string {
   return keeps ? `Starts at ${start}, then it’s where you left it.` : `Starts at ${start} every ride.`;
 }
 
-/** What owing them comes to. It's one at a time. */
-export const owedSays = (owing: Owing): string[] => [
-  `It’s ${money(owing.first)}, one at a time. ${owingSays(owing, 1)}`,
-  'You can pay before any journey.',
-  'Anything still owed at the end of the day comes out of your money.',
-];
+/** What owing them comes to. It's one at a time, and the same in every cab. */
+export const owedSays = (owing: Owing, d: Driver): string[] =>
+  [
+    `You owe {them} ${money(owing.first)}. Pay before any journey, or at the end of the day.`,
+    `Until you pay, ${signed(-owedFor(owing, 1).others)} on every roll.`,
+  ].map((text) => fill(text, d));
 
 /* Badges */
 
