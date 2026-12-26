@@ -1273,6 +1273,8 @@ export interface Loadout {
   acceptBonus: number;
   /** Share of the fare you get back when you arrive late. */
   lateRefund: number;
+  /** Share of an appointment's pay you still get when you miss it. A day that started when this was an extra life hasn't got it. */
+  excuse?: number;
   /** Whether whoever brought you can be paid to wait. A day that started before anybody could hasn't got it. */
   waits?: boolean;
   /** How far they've got with each perk, for the ones with titles. */
@@ -1582,7 +1584,7 @@ export interface Ride {
 export type SongId = 'lyraAlone' | 'lyraDuet' | 'violaAlone' | 'violaDuet';
 
 /** What a line on the receipt is for, which is also the order they're printed in. */
-export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay' | 'early';
+export type LedgerKind = 'fare' | 'cost' | 'refund' | 'reward' | 'pay' | 'excused' | 'early';
 
 /** Money on its way in or out, before it's happened. */
 export interface Due {

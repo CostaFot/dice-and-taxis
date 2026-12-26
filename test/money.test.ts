@@ -184,7 +184,7 @@ describe('an offer', () => {
         expect(result?.arrivedAt ?? 0).toBeGreaterThanOrEqual(guess.arrival);
         expect((result?.arrivedAt ?? 0) - guess.arrival).toBeLessThan(1);
         const lines = result?.ledger ?? [];
-        expect(lines.map((line) => line.kind)).toEqual(['fare', ...(late ? (guess.back > 0 ? ['refund'] : []) : ['pay', ...(early > 0 ? ['early'] : [])])]);
+        expect(lines.map((line) => line.kind)).toEqual(['fare', ...(late ? [...(loadout.excuse ? ['excused'] : []), ...(loadout.lateRefund > 0 ? ['refund'] : [])] : ['pay', ...(early > 0 ? ['early'] : [])])]);
         expect(lines.reduce((sum, line) => sum + line.amount, 0)).toBe(guess.change - slip);
       }
     }

@@ -4,6 +4,7 @@ import { CONDITION_LIST, CONDITIONS } from '../content/conditions.ts';
 import { DISTRICTS } from '../content/districts.ts';
 import { driver } from '../content/drivers.ts';
 import { ENCOUNTERS } from '../content/encounters.ts';
+import { PERKS } from '../content/perks.ts';
 import { OWING } from '../content/powers.ts';
 import { SURGE_REASONS } from '../content/words.ts';
 import { journeyFor } from './chase.ts';
@@ -12,7 +13,7 @@ import { type City, cityOf, cityWith, findRoute, nodeAt, routeLength, spotOn, st
 import { gossipBy } from './gossip.ts';
 import { toFive } from './money.ts';
 import type { Leg } from './pace.ts';
-import { forBeingEarly } from './perks.ts';
+import { excusedPay, forBeingEarly } from './perks.ts';
 import { isRemark } from './remark.ts';
 import { pick, pickWeighted, random, whole } from './rng.ts';
 import { conditionsAt, delayOn, isIn, reaches, spotIn, steps, streetsNow, streetsRound, troubleOf, wayInto } from './trouble.ts';
@@ -477,6 +478,8 @@ export function finishJourney(run: Run, missed: MissReason | null): void {
     for (const { label, amount } of forBeingEarly(run.loadout, spare)) pay(run, label, amount, 'early');
   } else {
     run.misses += 1;
+    const believed = excusedPay(run.loadout, journey.pay);
+    if (believed > 0) pay(run, PERKS.excuse.name, believed, 'excused');
     if (arrived && ride && run.loadout.lateRefund > 0) {
       pay(run, 'Travel insurance', ride.fare * run.loadout.lateRefund, 'refund');
     }

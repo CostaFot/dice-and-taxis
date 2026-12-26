@@ -3,7 +3,7 @@ import { TRAITS } from '../content/traits.ts';
 import { arrivalWith, wanders } from './booking.ts';
 import { knownTraits } from './familiar.ts';
 import { toFive } from './money.ts';
-import { forBeingEarly } from './perks.ts';
+import { excusedPay, forBeingEarly } from './perks.ts';
 import type { Offer, Run } from './types.ts';
 
 /** What a booking should come to if nothing happens on the way. It promises nothing. */
@@ -31,7 +31,7 @@ export function outlookFor(run: Run, offer: Offer, amount: number): Outlook {
   const arrival = arrivalWith(run, offer);
   const spare = journey.deadline - arrival;
   const early = forBeingEarly(loadout, spare).reduce((sum, { amount }) => sum + amount, 0);
-  const back = spare < 0 ? toFive(amount * loadout.lateRefund) : journey.pay + early;
+  const back = spare < 0 ? toFive(amount * loadout.lateRefund) + excusedPay(loadout, journey.pay) : journey.pay + early;
   const d = driver(offer.driver);
   const bonus = knownTraits(run, d).map((id) => TRAITS[id].bonus).find((found) => found) ?? null;
   const change = back + (bonus?.money ?? 0) - amount;

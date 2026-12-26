@@ -11,8 +11,8 @@ not mentioned here. Balance numbers live in `src/game/tuning.ts`, not in this fi
 | Stack | TypeScript, React, Vite, an SVG map. No game engine and no 3D: it has to pass for a real taxi app |
 | Hosting | Railway |
 | Clock during encounters | Frozen while the player reads. The outcome then adds or removes minutes |
-| Missing a deadline | You survive one miss. The second ends the run, and so does running out of money |
-| Income | Every appointment pays, but only if you arrive on time |
+| Missing a deadline | You survive one miss. The second ends the run, and so does running out of money. Nothing changes that |
+| Income | Every appointment pays, but only if you arrive on time, unless you've got a really good excuse |
 | Setting | Meterborough, a made-up city. The currency is the florin (ƒ) |
 | Tone | Crime, minor injuries and swearing are fine. No real people, and nothing that punches down |
 | Art | SVG drawn in code for the prototype. An illustrator or AI art is a later question, once the game is fun |
@@ -1188,6 +1188,13 @@ Person of interest, which is only about running into what's going on. The visito
 table add 1 to every roll in Future, Fantasy and Eldritch City. One rank each, because every roll in a city is far more
 than one kind of encounter. They're offered once that city's open, and they're listed by district, so they can't work
 anywhere else. Eldritch City still has no inspector perk. How it all looks and reads is Claude's.
+
+**A really good excuse pays half, and doesn't save the day.** It used to let you miss one more appointment, and
+MikeFot said on 26 December 2026 that it broke the rule for game over. It did worse on a short day, where there are only
+two appointments, so it couldn't end early at all. Now an appointment you miss still pays half, whether or not anybody
+turned up for you, on top of any travel insurance. That's something to book the next ride with. A day that was already
+under way keeps its extra miss, and anybody who owns it has the new one from their next day. Half is Claude's, and it's
+`EXCUSE` in `tuning.ts`.
 
 ## Three taxi companies
 
