@@ -14,59 +14,68 @@
   --livery: var(--livery-guild);
 }
 
-/* A driver's card when you're booking: the company's paint down the end with their picture, with a taxi's checks where
-   it stops. It's in space the picture already had, so nothing on the card moves. */
+/* A driver's card when you're booking. Their picture has enough going on round it, so the company is at the other
+   end: a stripe of its paint down the edge, and its emblem next to the price. The blue is hard to see on a dark card
+   by itself, so the stripe has a light line beside it. */
 .row > .livery {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 68px;
-  border-radius: var(--round) 0 0 var(--round);
-  background:
-    repeating-conic-gradient(var(--cream) 0 25%, transparent 0 50%) right / 4px 8px repeat-y,
-    var(--livery);
+  inset: 0 0 0 auto;
+  width: 9px;
+  border-left: 2px solid var(--cream);
+  border-radius: 0 var(--round) var(--round) 0;
+  background: var(--livery);
 }
 
-.livery ~ .face {
-  border-radius: 50%;
-  background: var(--card);
-  box-shadow: 0 0 0 2px var(--card);
-}
-
-/* The emblem, on a light disc so that it stands out from its own paint. It's in the corner of the picture, and above
-   both that and the button that picks the card. */
-.livery .company-mark {
-  position: absolute;
+/* On a light disc with a ring of the paint, so it looks the same on any card. It's above the button that picks it. */
+.row-ask .company-mark {
+  position: relative;
   z-index: 2;
-  bottom: 0;
-  left: 0;
+  align-self: center;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
+  margin-block: -3px;
   border: 2px solid var(--livery);
   border-radius: 50%;
   background: var(--cream);
 }
 
-.livery .company-mark > svg {
-  width: 28px;
-  height: 28px;
+@container row (max-height: 64px) {
+  .row-ask .company-mark {
+    width: 25px;
+    height: 25px;
+  }
+
+  .row-ask .company-mark > svg {
+    width: 19px;
+    height: 19px;
+  }
 }
 
-/* A short card has a smaller picture, so it gets less paint and a smaller emblem. */
-@container row (max-height: 64px) {
-  .row > .livery {
-    width: 62px;
-  }
+/* The longest names come right up to the price on a narrow phone, so the price and the emblem both give way. */
+@container row (max-width: 340px) {
+  .row-who:has(.row-name-long) ~ .row-price .row-ask {
+    gap: 2px;
 
-  .livery .company-mark {
-    width: 30px;
-    height: 30px;
-  }
+    .company-mark {
+      width: 22px;
+      height: 22px;
 
-  .livery .company-mark > svg {
-    width: 24px;
-    height: 24px;
+      > svg {
+        width: 17px;
+        height: 17px;
+      }
+    }
+
+    .price {
+      font-size: 20px;
+    }
+
+    /* With a voucher the new price is still in its own colour, and there's no room for the old one. */
+    s {
+      display: none;
+    }
   }
 }
 

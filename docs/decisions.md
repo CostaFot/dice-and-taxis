@@ -1165,13 +1165,14 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
   Favoured. Only the first step changes what they do for you. After that it's what they call you.
 - **You see it in five places.** The results have a line under the driver's rating, with a sentence more when a company
   has you down as something new. The home screen has a small card for each, and tapping one says the rest. A dossier says
-  who they drive for. A driver's card has their company's paint behind their picture when you're booking, with its emblem
-  in the corner. Tap that for the company's name, what it's doing for you if it is, and how many points you've got with it.
+  who they drive for. A driver's card has their company's emblem next to the price when you're booking, and a stripe of its
+  paint down that end. Tap that for the company's name, what it's doing for you if it is, and how many points you've got with it.
   The last place is your own picture. A ride that changed nothing gets no line, and once all three are at a hundred there
   isn't one again.
 - **Each company has a paint** (MikeFot, 26 December 2026): blue for Crown, orange for Velocity and green for the Guild.
   A small emblem was too easy to miss when picking a driver. It's `--livery-*` in `palette.css`, and it's a second way of
-  telling them apart, not the only one: the three emblems are still three different shapes.
+  telling them apart, not the only one: the three emblems are still three different shapes. On the card both are away
+  from the picture, which has enough round it already (MikeFot, 26 December).
 - **The favourite's hard to miss.** Its card at home is painted all over, and your picture wears its jacket, with a frame
   in its paint and its emblem. It goes by who's picked you every four days, and not by the standing called Favoured. A
   heart goes on the emblem on its drivers' cards too. It's only on the picture at home, and it doesn't change your photo.

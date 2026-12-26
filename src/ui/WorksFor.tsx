@@ -20,10 +20,17 @@ export function WorksFor({ id }: { id: DriverId }) {
 }
 
 /**
- * The same on a driver's card when you're booking: their company's paint behind their picture, and its emblem in the
- * corner of it. Tapping the emblem says what they'd do for the player because of it, and how far the player's got.
+ * The same on a driver's card when you're booking, well away from their picture: the company's emblem next to the
+ * price, and its paint down that end of the card. Tapping the emblem says what they'd do for the player because of it,
+ * and how far the player's got.
  */
-export function Livery({ id, run }: { id: DriverId; run: Run }) {
+export function Livery({ id }: { id: DriverId }) {
+  const { save } = useStore();
+  if (!introduced(save)) return null;
+  return <span className={`livery livery-${WORKS_FOR[id]}`} />;
+}
+
+export function WorksForMark({ id, run }: { id: DriverId; run: Run }) {
   const { save } = useStore();
   if (!introduced(save)) return null;
   const company = WORKS_FOR[id];
@@ -33,9 +40,8 @@ export function Livery({ id, run }: { id: DriverId; run: Run }) {
   const points = loyaltyAfter(save.loyalty, run.results)[company];
   const standing = `${favourite ? 'Favourite' : STANDINGS[standingAt(points)]}, ${points} of ${LOYALTY.most} points`;
   return (
-    <span className={`livery livery-${company}`}>
-      <Named
-        className="company-mark"
+    <Named
+        className={`company-mark livery-${company}`}
         says={`Drives for ${name}${benefit ? `: ${benefit.short}` : ''}. ${standing}`}
         name={
           <>
@@ -45,13 +51,12 @@ export function Livery({ id, run }: { id: DriverId; run: Run }) {
           </>
         }
       >
-        <CompanyMark id={company} size={24} />
+        <CompanyMark id={company} size={22} />
         {favourite && (
           <span className="company-heart">
             <Icon name="heart" size={10} />
           </span>
         )}
       </Named>
-    </span>
   );
 }

@@ -26,7 +26,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     version: '0.47.0',
     date: '2026-12-26',
     changes: [
-      { says: 'Each taxi company has a colour now, and it’s behind its drivers’ pictures when you’re booking. The emblem’s bigger too.' },
+      { says: 'Each taxi company has a colour now, and it’s down the side of its drivers’ cards when you’re booking. The emblem’s moved next to the price.' },
       { says: 'Tap that emblem to see how many points you’ve got with them.' },
       { says: 'The company that’s made you its favourite is painted all over on the home screen, and your picture wears its jacket.' },
     ],
