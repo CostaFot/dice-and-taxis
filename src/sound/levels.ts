@@ -331,6 +331,9 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'horn/driverGuy': 0.86,
   'horn/flockhart': 0.26,
   'horn/una': 0.7,
+  'horn/val': 0.66,
+  'form/unlit': 0.6,
+  'form/alight': 1.7,
   'form/calm': 3.9,
   'form/irritated': 0.49,
   'form/berserker': 0.2,
@@ -457,6 +460,7 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'voice/misty': 0.43,
   'voice/lyra': 0.2,
   'voice/viola': 0.34,
+  'voice/val': 0.41,
   'voice/mariner': 0.37,
   'voice/driverGuy': 1.1,
   'voice/flockhart': 0.38,
@@ -533,4 +537,5 @@ export const LEVELS: Readonly<Record<string, number>> = {
   'music/driverGuy': 0.44,
   'music/flockhart': 0.37,
   'music/una': 0.93,
+  'music/val': 0.57,
 };

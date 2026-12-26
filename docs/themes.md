@@ -719,6 +719,17 @@ A question, in five, that always stops one note before the end of it. It isn’t
 - **Fantasy City:** One viol, in a stone room that hums along. They’ve asked her if it’s a curse. She says that it’s only Tuesday.
 - **Eldritch City:** There’s a piano at the bottom of the sea. She asks it a question, and it asks her the same one back.
 
+## Val Headfirst
+
+The opening of a programme where somebody jumps something every week. A bass that doesn’t stop, a tune that’s very pleased with itself, a fill, a crash, one beat of nothing, and the bass carries on.
+
+`D4*2! A4*6 G4*2 A4*2 F4*4 | D5*8! C5*2 A4*2 G4*4 | F4*2 C5*6 Bb4*2 C5*2 A4*4 | E5*8 D5*4 . . C#5*2`
+
+- **Normal City:** A pub band doing a car chase. The trumpet thinks it’s on television, and the bass player won’t stop for anything.
+- **Future City:** Every part’s a machine, and they’ve all watched the same programme. The big lead doesn’t know it’s showing off.
+- **Fantasy City:** The pit plays a hero riding in. The viols gallop, the horns are delighted, and somebody has a very big drum.
+- **Eldritch City:** The hotel band’s attempting an action theme. The slide guitar’s doing its own stunts, and the tuba’s on the stairs.
+
 ## Inspector Yesterday
 
 This one goes under whatever the driver's playing, in their time and in a key that suits it. Low, slow and in no doubt at all, because he’s got the form. It’s the same backwards as forwards, and so’s his clockwork. He never hurries. There just gets to be more of him.

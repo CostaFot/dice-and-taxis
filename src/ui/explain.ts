@@ -175,6 +175,10 @@ const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, a
     return [{ text: `Adds anything from ${least < 0 ? signed(least) : least} to ${most} to every roll.`, said: [number(most)] }];
   },
   bestOfThree: () => [{ text: 'Rolls three dice and keeps the best two.', good: true, said: [/three dice/i] }],
+  keepsAll: () => [{ text: 'Rolls three dice and keeps all three.', good: true, said: [/three dice/i] }],
+  oneDie: () => [{ text: 'Rolls one die.', good: false, said: [/one die/i] }],
+  overheats: (over) => [{ text: `The car catches fire when the dice come to more than ${over}.`, good: false, said: [number(over), /fire/i] }],
+  fireFee: ({ money: by }) => [{ text: `You get ${money(by)} every time the car catches fire.`, good: true, said: [number(by), /fire/i] }],
   extremes: (tags) => [{ text: `${capital(about(tags))} go brilliantly or terribly, with nothing in between.`, said: [/brilliantly/i, ...saidOf(tags)] }],
   softens: (tags) => [
     tags === true
@@ -294,6 +298,14 @@ function movesByItself({ adds = {}, undiced }: Meter): Moves[] {
   return says;
 }
 
+/** What the dice do to it by themselves, for a car that can catch fire. */
+function movesByDice(d: Driver): Moves[] {
+  return d.traits.flatMap((id): Moves[] => {
+    const { overheats } = TRAITS[id];
+    return overheats === undefined ? [] : [{ what: `Dice over ${overheats}`, by: signed(1) }, { what: 'The one-die roll', by: signed(-1) }];
+  });
+}
+
 /** What the player can do about it. Nothing about whatever they haven't found out, unless there's a button for it on the screen. */
 function movesByAsking(run: Run, d: Driver): Moves[] {
   const known = knownTraits(run, d);
@@ -311,7 +323,7 @@ function movesByAsking(run: Run, d: Driver): Moves[] {
 
 /** Everything that moves a meter. `offered` is when what you can ask for is on the same card already. */
 export function meterMoves(run: Run, d: Driver, meter: Meter, offered = false): Moves[] {
-  return [...movesByItself(meter), ...(offered ? [] : movesByAsking(run, d))];
+  return [...movesByItself(meter), ...movesByDice(d), ...(offered ? [] : movesByAsking(run, d))];
 }
 
 /** Where it starts, and where it'll be next time. */

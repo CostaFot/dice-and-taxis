@@ -1072,6 +1072,20 @@ export const CHAT: readonly Chat[] = [
   ]),
 
   // She's noticed you. She doesn't say what she's going to do about it.
+  ...by('val', [
+    toYou('sitting', 'You sit very well. Loose shoulders. Have you fallen before?'),
+    toYou('double', 'You’d be easy to double. It’s mostly the coat.'),
+    toYou('again', 'You again. You’ve got the nerve for this.', { when: ['again'] }),
+    picked('commit', 'You committed. That’s most of it.', { chose: 'risked', went: 'good' }),
+    picked('landed', 'Didn’t come off. You landed it well, though.', { chose: 'risked', went: 'bad' }),
+    picked('safe', 'Very sensible. I’ve heard good things about that.', { chose: 'safe' }),
+    picked('paid', 'Paying for it. That’s one way to skip a fall.', { chose: 'paid' }),
+    onTheWay('night', 'Night shoot. You get paid extra for these.', { when: ['night'] }),
+    onTheWay('late', 'We’re behind schedule. I’ve seen films saved from worse.', { when: ['late'] }),
+    justThem('helmet', 'I keep a spare helmet. It’s for the first helmet.'),
+    justThem('knees', 'Both my knees click. I call that applause.'),
+  ]),
+
   ...by('una', [
     toYou('someone', 'You remind me of someone. I cannot recall who.'),
     toYou('difficult', 'You seem to have had a difficult day. There is still some of it left.'),

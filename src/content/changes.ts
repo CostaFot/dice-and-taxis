@@ -31,6 +31,14 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     ],
   },
   {
+    version: '0.53.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'There’s a new driver: Val Headfirst, a stunt double. She keeps all three dice.' },
+      { says: 'Throw over 12 and her car catches fire. The next roll is one die.' },
+    ],
+  },
+  {
     version: '0.52.5',
     date: '2026-12-26',
     changes: [{ says: 'The booking screen no longer moves on a small phone when you tap Clementine.' }],

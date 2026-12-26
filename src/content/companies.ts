@@ -75,6 +75,7 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   mortimer: 'crown',
   examiner: 'crown',
   una: 'crown',
+  val: 'guild',
   gloria: 'velocity',
   gary: 'velocity',
   alex: 'velocity',

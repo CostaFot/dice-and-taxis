@@ -1,6 +1,7 @@
 import type { DriverId } from '../game/types.ts';
 import { CAST_DOSSIERS } from './cast/dossiers.ts';
 import { ONAIR_DOSSIERS } from './cast/onair.ts';
+import { MOVIE_DOSSIERS } from './cast/movie.ts';
 import { SCIFI_DOSSIERS } from './cast/scifi.ts';
 import { ELDRITCH_DOSSIERS } from './eldritch/cast.ts';
 
@@ -449,4 +450,5 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
   ...CAST_DOSSIERS,
   ...ONAIR_DOSSIERS,
   ...SCIFI_DOSSIERS,
+  ...MOVIE_DOSSIERS,
 };

@@ -983,6 +983,18 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'una-flockhart', category: 'respect', segments: say`${'flockhart'} counted me once. Nobody had done that before.` },
   ]),
 
+  ...by('val', [
+    { id: 'val-zip', category: 'opinion', segments: say`${'zip'} never stops for a second take.` },
+    { id: 'val-driver-guy', category: 'respect', segments: say`${'driverGuy'} nodded at my landing. High praise.` },
+    { id: 'val-flockhart', category: 'shared_history', segments: say`${'flockhart'} counted me back in after a jump.` },
+    { id: 'val-tattie', category: 'shared_history', segments: say`${'tattie'} filmed me once. Chat wanted a retake.` },
+    { id: 'val-blur', category: 'reputation', segments: say`${'blur'} wants to race. I want to jump something.` },
+    { id: 'val-mortimer', category: 'shared_history', segments: say`${'mortimer'} measured me. I said not yet.` },
+  ]),
+  ...by('doris', [{ id: 'doris-val', category: 'opinion', segments: say`${'val'} wears goggles to stir her tea, love.` }]),
+  ...by('kev', [{ id: 'kev-val', category: 'respect', segments: say`${'val'} went through a WINDOW. On purpose.` }]),
+  ...by('tiny', [{ id: 'tiny-val', category: 'shared_history', segments: say`${'val'} lets me pick her up. She goes all floppy.` }]),
+
   // And what everybody else makes of those four.
   ...by('doris', [{ id: 'doris-mariner', category: 'opinion', segments: say`I asked ${'mariner'} to keep it down, love. He announced that he would.` }]),
   ...by('maximus', [{ id: 'maximus-mariner', category: 'rivalry', segments: say`${'mariner'} announced my breakfast. Rome never announced my breakfast.` }]),
