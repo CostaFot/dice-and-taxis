@@ -47,6 +47,14 @@
   }
 }
 
+.companies {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  /* Room for the bottom of the buttons. */
+  margin-bottom: 3px;
+}
+
 .company {
   display: grid;
   justify-items: center;

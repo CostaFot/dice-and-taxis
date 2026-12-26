@@ -1393,6 +1393,7 @@ async function home(page: Page): Promise<void> {
       if (save.met.length < DRIVERS.length && save.days > 0 && (await page.ask<number>(`document.querySelectorAll('.people-grid .stranger').length`)) !== DRIVERS.length - save.met.length) report('not everybody you haven’t met is there', where);
       await check(page, `${where}, with everybody`);
       if ((await page.ask<number>(`document.querySelectorAll('.company').length`)) !== (save.days < LOYALTY.quiet ? 0 : COMPANY_IDS.length)) report('the wrong number of companies', where);
+      if ((await page.ask<number>(`new Set([...document.querySelectorAll('.company')].map((card) => Math.round(card.getBoundingClientRect().top))).size`)) > 1) report('the companies aren’t side by side', where);
       for (const id of save.days < LOYALTY.quiet ? [] : COMPANY_IDS) {
         await page.ask(`document.querySelector('[popovertarget="company-${id}"]').click()`);
         await sleep(30);
