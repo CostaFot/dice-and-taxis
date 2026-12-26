@@ -90,15 +90,14 @@ const forms: Form[] = [
     report: { still: 'Voltage is still full of electricity. Touch the door with your sleeve.', was: 'Voltage had too much electricity for a while. You can still smell it.' },
   },
 
-  // Clementine. It goes by how much you owe her.
+  // Clementine. It goes by whether you owe her.
   { id: 'smiling', trait: 'contractualObligation', name: 'She’s smiling', does: 'You don’t owe her a thing.' },
-  { id: 'strained', trait: 'dreadAccumulation', name: 'She’s still smiling', does: 'Another 1 off every roll in her cab.', when: { always: -1 } },
   {
     id: 'dread',
     trait: 'dreadAccumulation',
     name: 'Something’s smiling',
-    does: 'Another 2 off every roll in her cab.',
-    when: { always: -2 },
+    does: 'Another 1 off every roll in her cab.',
+    when: { always: -1 },
     report: { still: 'Clementine has stopped smiling. Something else in the car hasn’t.', was: 'Clementine stopped smiling for a while. Something else in the car didn’t.' },
   },
 
@@ -433,15 +432,14 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
       id: 'wishes',
       name: 'Wishes owed',
       about: 'Once a ride, she can make a roll that wasn’t Brilliant go perfectly.',
-      most: 3,
+      most: 1,
       start: 0,
       better: 'down',
       owed: true,
       offer: { waiting: 'Her wish is ready for any roll short of Brilliant.', made: 'That’s her wish for this ride.' },
       forms: [
         { from: 0, form: 'smiling' },
-        { from: 1, form: 'strained' },
-        { from: 2, form: 'dread' },
+        { from: 1, form: 'dread' },
       ],
     },
     moves: ['wish'],
@@ -539,8 +537,8 @@ export const OWING: Partial<Record<DriverId, Owing>> = {
     to: 'madoria',
     name: 'Clementine’s wish',
     first: 20,
-    more: 10,
-    most: 3,
+    more: 0,
+    most: 1,
     does: 'Takes {n} off every roll until it’s paid, or {theirs} in her cab.',
     when: { always: -1 },
   },

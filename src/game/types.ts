@@ -632,7 +632,6 @@ export type FormId =
   | 'charged'
   | 'overloaded'
   | 'smiling'
-  | 'strained'
   | 'dread'
   | 'purring'
   | 'sulking'

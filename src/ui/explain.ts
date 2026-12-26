@@ -4,7 +4,7 @@ import { ENCOUNTERS } from '../content/encounters.ts';
 import { FORMS, MOVES, OWING, POWERS } from '../content/powers.ts';
 import { TRAITS } from '../content/traits.ts';
 import { knownTraits } from '../game/familiar.ts';
-import { movesNow, owedFor } from '../game/powers.ts';
+import { movesNow, owingSays } from '../game/powers.ts';
 import { fill } from '../game/ride.ts';
 import { cityFor, wayOf } from '../game/run.ts';
 import { SOON } from '../game/time.ts';
@@ -310,7 +310,7 @@ function movesByAsking(run: Run, d: Driver): Moves[] {
 
 /** Everything that moves a meter. `offered` is when what you can ask for is on the same card already. */
 export function meterMoves(run: Run, d: Driver, meter: Meter, offered = false): Moves[] {
-  if (meter.owed) return [{ what: 'Each wish', by: `+1, up to ${meter.most}` }, { what: 'Paying up', by: 'back to 0' }];
+  if (meter.owed) return [{ what: 'A wish', by: '+1' }, { what: 'Paying up', by: 'back to 0' }];
   return [...movesByItself(meter), ...(offered ? [] : movesByAsking(run, d))];
 }
 
@@ -320,18 +320,12 @@ export function meterStarts({ start, keeps, owed }: Meter): string {
   return keeps ? `Starts at ${start}, then it’s where you left it.` : `Starts at ${start} every ride.`;
 }
 
-/** Every number of times over that somebody can be owed, and what it comes to. */
-export const owedTable = (owing: Owing) => Array.from({ length: owing.most }, (_, i) => owedFor(owing, i + 1));
-
-/** What the table can't say. */
-export function owedSays({ first, more, most }: Owing): string[] {
-  const rest = Array.from({ length: most - 1 }, (_, i) => money(first + more * (i + 1)));
-  return [
-    `Those are totals: ${money(first)} for the first${rest.length > 0 ? `, then ${list(rest)}` : ''}.`,
-    'You can pay before any journey. It clears the lot.',
-    'Anything still owed at the end of the day comes out of your money.',
-  ];
-}
+/** What owing them comes to. It's one at a time. */
+export const owedSays = (owing: Owing): string[] => [
+  `It’s ${money(owing.first)}, one at a time. ${owingSays(owing, 1)}`,
+  'You can pay before any journey.',
+  'Anything still owed at the end of the day comes out of your money.',
+];
 
 /* Badges */
 

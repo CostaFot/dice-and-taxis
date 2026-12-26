@@ -532,9 +532,9 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'contractualObligation',
     name: 'Contractual obligation',
     short: 'Obligation',
-    blurb: 'Wishes are ƒ20, then ƒ30, then ƒ40. Each takes 1 off every roll, in any cab, until it’s paid.',
+    blurb: 'A wish is ƒ20, one at a time. Takes 1 off every roll, in any cab, until it’s paid.',
   },
-  { id: 'dreadAccumulation', name: 'Dread accumulation', blurb: 'The more you owe, the worse it gets.' },
+  { id: 'dreadAccumulation', name: 'Dread accumulation', blurb: 'While you owe her, it’s worse in her cab.' },
 
   /* Hexa */
   { id: 'temptingOffer', name: 'Tempting offer', short: 'Offer', blurb: 'Sells better dice, safer dice or another go.' },

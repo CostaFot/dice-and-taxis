@@ -9,7 +9,7 @@ import type { Debt, Driver, Form, FormId, Meter, Owing, Ride, Run } from '../gam
 import { About, Card } from './Card.tsx';
 import { useReading } from './cards.ts';
 import { Opens } from './Dossier.tsx';
-import { formSays, meterMoves, meterStarts, owedSays, owedTable } from './explain.ts';
+import { formSays, meterMoves, meterStarts, owedSays } from './explain.ts';
 import { money, signed } from './format.ts';
 import { useSideways } from './hooks.ts';
 import { Change, Result } from './parts.tsx';
@@ -125,42 +125,17 @@ export function MoveRow({ run, ride }: { run: Run; ride: Ride }) {
 
 const CARD = 'about-gauge';
 
-/** What each of these comes to, for somebody who counts in favours. */
-function Owed({ owing, driver, count }: { owing: Owing; driver: Driver; count: number }) {
+/** What there is to know about owing them. */
+function Owed({ owing }: { owing: Owing }) {
   return (
-    <>
-      <table className="owed">
-        <thead>
-          <tr>
-            <th rowSpan={2}>Owed</th>
-            <th rowSpan={2}>To pay</th>
-            <th colSpan={2}>Off every roll</th>
-          </tr>
-          <tr>
-            <th>in {driver.pronouns.their} cab</th>
-            <th>in any other</th>
-          </tr>
-        </thead>
-        <tbody>
-          {owedTable(owing).map((row) => (
-            <tr key={row.count} className={row.count === count ? 'owed-now' : undefined}>
-              <th scope="row">{row.count}</th>
-              <td>{money(row.pay)}</td>
-              <td>{signed(-row.theirs)}</td>
-              <td>{signed(-row.others)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <ul className="exactly">
-        {owedSays(owing).map((text) => (
-          <li key={text}>
-            <i />
-            {text}
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul className="exactly">
+      {owedSays(owing).map((text) => (
+        <li key={text}>
+          <i />
+          {text}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -168,8 +143,6 @@ interface MeterRulesProps {
   run: Run;
   driver: Driver;
   meter: Meter;
-  /** Where it is, for somebody who's in the car with it. */
-  gauge?: number;
   /** What it's made of them. Some moves take over from it while they last. */
   state?: FormId;
   /** What you can do about it is on the same card already. */
@@ -182,7 +155,7 @@ interface MeterRulesProps {
  * All there is to know about a meter: what they turn into and when, then what moves it, a line for each. It's the same
  * wherever it's asked. How a roll went is the same label as on the dice, so that's one thing to learn and not two.
  */
-export function MeterRules({ run, driver, meter, gauge, state, offered, named }: MeterRulesProps) {
+export function MeterRules({ run, driver, meter, state, offered, named }: MeterRulesProps) {
   const owing = meter.owed ? OWING[driver.id] : undefined;
   const moves = meterMoves(run, driver, meter, offered);
   const [rolls, others] = [moves.filter(({ band }) => band !== undefined), moves.filter(({ band }) => band === undefined)];
@@ -190,7 +163,7 @@ export function MeterRules({ run, driver, meter, gauge, state, offered, named }:
     <section className="meter-rules">
       {named && <h4>{meter.name}</h4>}
       {owing ? (
-        <Owed owing={owing} driver={driver} count={gauge ?? 0} />
+        <Owed owing={owing} />
       ) : (
         <ol className="rungs">
           {meter.forms.map(({ from, form }) => (
@@ -273,7 +246,7 @@ function GaugeCard({ run, ride, meter, first, children }: GaugeCardProps) {
         <Pegs meter={meter} gauge={gauge} />
       </div>
       {children && <div className="choices">{children}</div>}
-      <MeterRules run={run} driver={driver(ride.driver)} meter={meter} gauge={gauge} state={state?.id} offered={children !== undefined} />
+      <MeterRules run={run} driver={driver(ride.driver)} meter={meter} state={state?.id} offered={children !== undefined} />
     </Card>
   );
 }
