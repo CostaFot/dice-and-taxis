@@ -1607,6 +1607,8 @@ async function unlocks(page: Page): Promise<void> {
     const save = { ...VETERAN, allOpen: !to, points, perks, companiesAfter: hello ? 4 : verdict ? 0 : 3, loyalty: verdict ?? { crown: 38, velocity: 72, guild: 14 }, won: verdict ?? newSave().won };
     const results = verdict ? day.results.map((result) => ({ ...result, review: null })) : day.results;
     await open(page, { ...day, results, met: people.slice(0, met), phase: 'results', ending: null }, 3, save);
+    // With things moving, the first tap only brings up the rest of the receipt.
+    await press(page, '.results-title');
     await press(page, '.actions .button');
     if (!(await landed(page, '.paper'))) throw new Error('No paper before what’s new');
     await press(page, '.actions .button');

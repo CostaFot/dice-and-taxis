@@ -24,6 +24,19 @@ const forms: Form[] = [
     says: 'That’s broken! Keep rolling!',
     report: { still: 'You’ve arrived. Dash is delighted, with several broken bones.', was: 'Dash tripped on the way, and was delighted about it.' },
   },
+  // Val Headfirst. A big enough throw sets the car on fire.
+  { id: 'unlit', trait: 'bigFinish', name: 'Not on fire', does: 'Nothing’s alight.' },
+  {
+    id: 'alight',
+    trait: 'bigFinish',
+    name: 'On fire',
+    does: 'The next roll is one die.',
+    oneDie: true,
+    spends: true,
+    says: 'I might have overdone it with this one.',
+    during: 'Stay calm. I’ve been on fire in far nicer cars.',
+    report: { still: 'You’ve arrived, and the car is still on fire.', was: 'The car was on fire for some of the way. Val called it a good take.' },
+  },
 
   // Ruts. Every stop makes it worse.
   { id: 'calm', trait: 'berserker', name: 'Calm', does: 'For now.' },
@@ -550,6 +563,21 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
       forms: [
         { from: 0, form: 'upright' },
         { from: 1, form: 'tripped' },
+      ],
+    },
+    moves: [],
+  },
+  val: {
+    meter: {
+      id: 'fire',
+      name: 'Fire',
+      about: 'Somebody’s always filming.',
+      most: 1,
+      start: 0,
+      better: 'down',
+      forms: [
+        { from: 0, form: 'unlit' },
+        { from: 1, form: 'alight' },
       ],
     },
     moves: [],

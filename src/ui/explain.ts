@@ -126,6 +126,7 @@ const WHEN: Record<Moment, [string, RegExp]> = {
   sinceWrong: ['every roll after something has gone wrong on the ride', /goes wrong/i],
   happening: ['every roll where something’s going on in the city', /going on/i],
   event: ['every roll that’s down to what’s going on in the city', /going on/i],
+  weather: ['every roll in any weather', /weather/i],
   night: ['every roll after dark', /after dark/i],
   chased: ['the roll when an inspector’s caught you', /inspector/i],
 };
@@ -182,6 +183,10 @@ const SAYS: { [K in keyof Required<Numbers>]: (value: NonNullable<Numbers[K]>, a
   remarks: () => [],
   trips: (over) => [{ text: `When you’re late, a roll over ${over} trips {them} up.`, good: false, said: [number(over), /trips/i] }],
   tripFee: ({ money: by }) => [{ text: `You get ${money(by)} when {they} trips.`, good: true, said: [number(by), /trip/i] }],
+  keepsAll: () => [{ text: 'Rolls three dice and keeps all three.', good: true, said: [/three dice/i] }],
+  oneDie: () => [{ text: 'Rolls one die.', good: false, said: [/one die/i] }],
+  overheats: (over) => [{ text: `The car catches fire when the dice come to more than ${over}.`, good: false, said: [number(over), /fire/i] }],
+  fireFee: ({ money: by }) => [{ text: `You get ${money(by)} every time the car catches fire.`, good: true, said: [number(by), /fire/i] }],
   extremes: (tags) => [{ text: `${capital(about(tags))} go brilliantly or terribly, with nothing in between.`, said: [/brilliantly/i, ...saidOf(tags)] }],
   softens: (tags) => [
     tags === true
@@ -302,11 +307,12 @@ function movesByItself({ adds = {}, undiced }: Meter): Moves[] {
   return says;
 }
 
-/** What the dice do to it by themselves, for somebody who can trip. */
+/** What the dice do to it by themselves, for somebody who can trip or a car that can catch fire. */
 function movesByDice(d: Driver): Moves[] {
   return d.traits.flatMap((id): Moves[] => {
-    const { trips } = TRAITS[id];
-    return trips === undefined ? [] : [{ band: 'brilliant', what: `over ${trips}, while you’re late`, by: signed(1) }];
+    const { trips, overheats } = TRAITS[id];
+    if (trips !== undefined) return [{ band: 'brilliant', what: `over ${trips}, while you’re late`, by: signed(1) }];
+    return overheats === undefined ? [] : [{ what: `Dice over ${overheats}`, by: signed(1) }, { what: 'The one-die roll', by: signed(-1) }];
   });
 }
 

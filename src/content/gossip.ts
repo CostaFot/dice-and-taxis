@@ -993,6 +993,7 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'shelley-hush', category: 'reputation', segments: say`${'hush'} stood behind me. I did my best scream.` },
   ]),
   ...by('dash', [
+    { id: 'dash-val', category: 'shared_history', segments: say`${'val'} was hired as my double. I wouldn’t let her!` },
     { id: 'dash-zip', category: 'rivalry', segments: say`I raced ${'zip'}! I was on foot. Great day.` },
     { id: 'dash-kenji', category: 'respect', segments: say`${'kenji'} drifts. I clapped out the window!` },
     { id: 'dash-blur', category: 'rivalry', segments: say`${'blur'} says she’s faster. I love her confidence!` },
@@ -1053,6 +1054,17 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('vito', [{ id: 'vito-hush', category: 'respect', segments: say`${'hush'} and I don’t discuss work. Lovely chat.` }]),
   ...by('voltage', [{ id: 'voltage-dash', category: 'rivalry', segments: say`${'dash'} swung on my cable. Big smile.` }]),
   ...by('singh', [{ id: 'singh-shelley', category: 'respect', segments: say`I taught ${'shelley'} caves. She wouldn’t go in one.` }]),
+  ...by('val', [
+    { id: 'val-zip', category: 'opinion', segments: say`${'zip'} never stops for a second take.` },
+    { id: 'val-driver-guy', category: 'respect', segments: say`${'driverGuy'} nodded at my landing. High praise.` },
+    { id: 'val-flockhart', category: 'shared_history', segments: say`${'flockhart'} counted me back in after a jump.` },
+    { id: 'val-tattie', category: 'shared_history', segments: say`${'tattie'} filmed me once. Chat wanted a retake.` },
+    { id: 'val-blur', category: 'reputation', segments: say`${'blur'} wants to race. I want to jump something.` },
+    { id: 'val-mortimer', category: 'shared_history', segments: say`${'mortimer'} measured me. I said not yet.` },
+  ]),
+  ...by('doris', [{ id: 'doris-val', category: 'opinion', segments: say`${'val'} wears goggles to stir her tea, love.` }]),
+  ...by('kev', [{ id: 'kev-val', category: 'respect', segments: say`${'val'} went through a WINDOW. On purpose.` }]),
+  ...by('tiny', [{ id: 'tiny-val', category: 'shared_history', segments: say`${'val'} lets me pick her up. She goes all floppy.` }]),
 
   // And what everybody else makes of those four.
   ...by('doris', [{ id: 'doris-mariner', category: 'opinion', segments: say`I asked ${'mariner'} to keep it down, love. He announced that he would.` }]),

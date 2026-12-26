@@ -58,6 +58,17 @@ export const FORM_SOUNDS: Record<FormId, Sound> = {
     ding(k, t + 0.75, pitch('D6'), 0.4, 0.3);
     return 1.2;
   },
+  /* Val. An extinguisher, and then up she goes. */
+  unlit: (k, t) => {
+    hiss(k, t, { vol: [[0.05, 0.3], [0.45, 0.2], [0.6, 0]], pass: [['highpass', 2600]] });
+    return 0.65;
+  },
+  alight: (k, t) => {
+    whoosh(k, t, 0.6, 0.5, 260, 1900);
+    for (const at of [0.1, 0.22, 0.31, 0.44, 0.52]) hiss(k, t + at, { vol: [[0.004, 0.35], [0.05, 0]], pass: [['bandpass', 1700, 2]] });
+    ding(k, t + 0.6, pitch('D6'), 0.5, 0.35);
+    return 1.15;
+  },
 
   /* Ruts */
   calm: (k, t) => {

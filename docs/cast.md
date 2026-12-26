@@ -201,6 +201,7 @@ than starting a new one.
 | The heron | Madame Vellum's put one in her terms. Hexa wishes that it had thought of that, and Pablo's got one for a muse | Madame Vellum, Hexa |
 | The induction | Evelyn showed Agent Morrow round on her first day, and then the other Evelyn did. Morrow's got two mugs | Agent Morrow |
 | A second ahead | The Smudge thinks that she is. Professor Chronos beat her by a week | Both of them |
+| The double | Val was hired to double for Dash, and he wouldn't let her | Dash |
 | The missed shot | Colin shot at Mr Hush once, and was very sorry about it | Mr Hush |
 | The wrong way | Tattie filmed Dash running. It was the wrong way, and a great run | Dash, Tattie |
 | The cellar door | Shelley won't go down to Mr Vesper's cellar. He's noticed her looking at the door, from outside | Shelley, Mr Vesper |
@@ -1719,6 +1720,26 @@ The Movie pack.
 - **Secret:** the mug was a gift from his dog.
 - **Music:** a slow, heavy night-club beat that waits and then drops. It's an original tune.
 - **Not settled:** what the old job was. Don't say, and don't hint at anybody real or at a film.
+### Val Headfirst
+
+*The Office* (UK). A retired stunt double, and the gap between how it's going and how she says it's going. She's calm
+about every fall and very careful with small things: she puts goggles on to open a yoghurt.
+
+- **In the data:** `val` · Big finish · hiding Stunt fee.
+- **Sounds:** cheerful, unhurried, a professional reassuring you. Everything's a take, a landing or a safety rule.
+- **Notices:** windows, ramps, roofs, and anything small with a lid.
+- **Gets wrong:** what needs care. A yoghurt's dangerous and a window isn't.
+- **Takes seriously:** the goggles, the mirrors, and staying loose.
+- **Laughs at:** never at a passenger who's frightened.
+- **Pleased:** “First take! I never get it on the first take.”
+- **When it goes wrong:** “That’s fine. I’m trained to land like that.”
+- **Caught out:** “It’s a stunt car. It’s meant to look like that.”
+- **Means it:** “I’ve been trying for another ten ever since.”
+- **People:** her dad, who gave her ten out of ten. Fans, who only know her when she's on fire.
+- **Secret:** her first fall was off the garden shed, and she still has the cereal box it was marked on.
+- **Music:** the opening of an action programme from the eighties: a bass that doesn't stop, a tune that's very pleased
+  with itself, a big fill, a crash, one beat of silence, and the bass carries on. It's an original tune.
+- **Not settled:** why she retired, either time.
 
 ## All the music at once
 
@@ -1730,7 +1751,7 @@ They're meant to be as different as the drivers are, and not all of them are tun
 | Hardly anything | Mr Snooze, The Examiner, Old Man Flashstep, Una Ware |
 | Waits, and then doesn't | Shelley, Mr Hush, Colin |
 | One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick, Mr Gloopkins, Reverend Tuesday |
-| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner, Dash, Ruby |
+| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner, Dash, Ruby, Val Headfirst |
 | In no hurry | Barry Crumb, Big Teddy, Captain Altitude, Ruts, Misty |
 | Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird, DriverGuy |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift, Evelyn Tide |

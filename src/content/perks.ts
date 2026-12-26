@@ -1,4 +1,8 @@
-import type { Perk, PerkId } from '../game/types.ts';
+import type { CityId, DistrictId, Perk, PerkId } from '../game/types.ts';
+import { DISTRICTS_IN } from './districts.ts';
+
+/** A bonus in every district of one city, and so nowhere else. */
+const allOver = (city: CityId): Partial<Record<DistrictId, number>> => Object.fromEntries(DISTRICTS_IN[city].map(({ id }) => [id, 1]));
 
 /**
  * Permanent. Offered three at a time when the player's loyalty level goes up. The ones with titles
@@ -126,6 +130,41 @@ const list: Perk[] = [
       { name: 'Witness', blurb: 'Adds 2 to rolls about what’s going on in the city. You were only passing, twice.', when: { event: 2 } },
       { name: 'Suspect', blurb: 'Adds 3 to rolls about what’s going on in the city. You were there before it started.', when: { event: 3 } },
     ],
+  },
+  {
+    id: 'weatherEye',
+    name: 'Golf umbrella',
+    ranks: 2,
+    fromLevel: 2,
+    titles: [
+      { name: 'Prepared', blurb: 'Adds 1 to every roll when there’s weather. You’ve brought an umbrella.', when: { weather: 1 } },
+      { name: 'Over-prepared', blurb: 'Adds 2 to every roll when there’s weather. Other people are under it with you.', when: { weather: 2 } },
+    ],
+  },
+  // One for each city that isn't open from the start.
+  {
+    id: 'lanyard',
+    name: 'Visitor’s lanyard',
+    ranks: 1,
+    fromLevel: 1,
+    city: 'future',
+    titles: [{ name: 'Visitor’s lanyard', blurb: 'Adds 1 to every roll in Future City. It doesn’t open anything.', places: allOver('future') }],
+  },
+  {
+    id: 'guildCard',
+    name: 'Guild membership',
+    ranks: 1,
+    fromLevel: 1,
+    city: 'fantasy',
+    titles: [{ name: 'Guild membership', blurb: 'Adds 1 to every roll in Fantasy City. Nobody’s said which guild.', places: allOver('fantasy') }],
+  },
+  {
+    id: 'tideTable',
+    name: 'Tide table',
+    ranks: 1,
+    fromLevel: 1,
+    city: 'eldritch',
+    titles: [{ name: 'Tide table', blurb: 'Adds 1 to every roll in Eldritch City. It’s for a different sea.', places: allOver('eldritch') }],
   },
   {
     id: 'priority',

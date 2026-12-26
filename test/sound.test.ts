@@ -4,6 +4,7 @@ import { DRIVERS, driver } from '../src/content/drivers.ts';
 import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
 import { FORMS, MOVES, POWERS } from '../src/content/powers.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { movesNow } from '../src/game/powers.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
 import { startRun, wayOf } from '../src/game/run.ts';
 import { FAMILIAR } from '../src/game/tuning.ts';
@@ -46,6 +47,8 @@ function play(seed: number) {
     else if (run.phase === 'booking' && !run.market.bid && offer?.key === run.market.selected) act({ type: 'offer' });
     else if (run.phase === 'encounter' && run.encounter?.stage === 'setup') act({ type: 'choose', choice: (encounter(run.encounter.id).choices?.[0]?.cost ?? 0) > run.money ? 1 : 0 });
     else if ((run.phase === 'encounter' && run.encounter?.stage === 'result') || run.phase === 'results' || run.phase === 'cancelled') act({ type: 'continue' });
+    // Somebody who won't set off until they've been told how.
+    else if (run.phase === 'pickup' && run.ride?.asking) act({ type: 'move', move: movesNow(run)[0]!.move.id });
     else change((it) => advance(it, 0.1));
   }
   return { heard, state };

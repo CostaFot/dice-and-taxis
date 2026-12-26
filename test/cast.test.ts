@@ -220,6 +220,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
   colin: ['I’ve shot at thirty heroes, and they’re all doing really well.', 'Missed! Don’t worry, I always do.', 'Mind how you go. If you hear of a job with a pension, do say.'],
   ruby: ['I’m a normal person with a normal car. Please don’t look at either.', 'Cut! Sorry. Habit.', 'Goodbye, darling. You never saw me. Tell nobody called anything.'],
   hush: ['Somebody moved my mug. I’m making enquiries.', 'Nobody else needs to move anything.', 'You were never in my car. It was a pleasure.'],
+  val: ['I’ve gone through most kinds of window. Yours winds down, which is nice.', 'First take! I never get it on the first take.', 'Out you get. Remember to roll when you land.'],
   una: ['I wonder how many journeys begin with someone waiting. So far, all of them.', 'We made it. That is something. I am not sure what.', 'I hope someone is waiting for you.'],
 };
 
@@ -288,10 +289,12 @@ const LOCAL_SAYINGS: Partial<Record<DriverId, readonly string[]>> = {
 };
 
 /** Every number in one of these that somebody would want to be told, without its sign. */
-const numbersIn = ({ trips, tripFee, mods, when, places, laterRolls, optionMods, whim, tips, stops, overtime, minutes }: Effects): number[] =>
+const numbersIn = ({ trips, tripFee, overheats, fireFee, mods, when, places, laterRolls, optionMods, whim, tips, stops, overtime, minutes }: Effects): number[] =>
   [
     trips,
     tripFee?.money,
+    overheats,
+    fireFee?.money,
     ...Object.values({ ...mods }),
     ...Object.values({ ...when }),
     ...Object.values({ ...places }),
@@ -353,7 +356,7 @@ describe('what they’re known for saying', () => {
 
   it('is there for everybody who says goodbye', () => {
     expect(DRIVERS.filter((d) => d.farewell && !d.city && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
-    expect(Object.keys(SAYINGS)).toHaveLength(48);
+    expect(Object.keys(SAYINGS)).toHaveLength(49);
   });
 });
 

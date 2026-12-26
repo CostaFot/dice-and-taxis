@@ -300,6 +300,33 @@ const PICTURES: Record<ConditionId | AbilityId | PerkId | 'coin' | 'watch' | 'ga
       <path d="M27 5v6M24 8h6M5 9v5M2.5 11.5h5" stroke="var(--cab)" strokeWidth={2.4} />
     </>
   ),
+  weatherEye: (
+    <>
+      <path d="M3 16C3 0 29 0 29 16c-3-3-6-3-8.7 0-2.6-3-6-3-8.6 0C9 13 6 13 3 16z" fill="var(--flame)" />
+      <path d="M16 14v11c0 4-6 4-6 0" fill="none" strokeWidth={2.6} />
+    </>
+  ),
+  lanyard: (
+    <>
+      <path d="M7 2l9 13 9-13" fill="none" stroke="#FF5B8E" strokeWidth={3.4} />
+      <path d="M7 14h18v16H7z" fill="#FFF" />
+      <circle cx={16} cy={20} r={3} fill="#8CFFEA" strokeWidth={1.8} />
+      <path d="M11 26h10" strokeWidth={2.4} />
+    </>
+  ),
+  guildCard: (
+    <>
+      <path d="M5 4h22v13c0 7-6 11-11 13-5-2-11-6-11-13z" fill="#A3213A" />
+      <path d="M16 9l2 4.5 5 .5-3.7 3.2 1.2 4.8-4.5-2.6-4.5 2.6 1.2-4.8L9 14l5-.5z" fill="var(--cab)" strokeWidth={1.6} />
+    </>
+  ),
+  tideTable: (
+    <>
+      <path d="M5 3h22v26H5z" fill="#FFE1A0" />
+      <path d="M9 9h14M9 14h14" strokeWidth={2} />
+      <path d="M8 22q4-5 8 0t8 0" fill="none" stroke="#2F6BD8" strokeWidth={3} />
+    </>
+  ),
   meter: (
     <>
       <path d="M5 11h22v16H5z" fill="var(--flame)" />

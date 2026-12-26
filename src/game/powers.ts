@@ -59,6 +59,10 @@ function debtAsSource({ to, count }: Debt): Source[] {
 export const covers = (what: readonly Tag[] | true | undefined, tags: readonly Tag[]): boolean =>
   what === true || (what?.some((tag) => tags.includes(tag)) ?? false);
 
+/** Whether dice like these set the car on fire. It's the dice by themselves, before anything's added. */
+export const catchesFire = (work: readonly Source[], dice: readonly number[]): boolean =>
+  work.some(({ overheats }) => overheats !== undefined && dice.reduce((sum, die) => sum + die, 0) > overheats);
+
 /* Meters and forms */
 
 /** The part of a ride that says what state the driver's in. */
@@ -168,6 +172,8 @@ export function meterMove(run: Run, ride: Ride, { good, went, outcome, rolled, r
   if (rolled && formsOf(run, ride).some(({ spends }) => spends)) return -gauge;
   // A trip is the only thing that fills this one.
   if (roll?.tripped) return most - gauge;
+  // Nothing else fills a fire.
+  if (roll && catchesFire(atWork(run, ride), roll.dice)) return most - gauge;
   // Strawbarry burns it, and so on. That's for the stop they've just had, so it goes by what they were in it.
   let by = (adds.stop ?? 0) + (outcome?.meter ?? 0) + formsOf(run, ride).reduce((sum, form) => sum + (form.meter ?? 0), 0);
   if (rolled || undiced) by += (good ? adds.good : adds.bad) ?? 0;

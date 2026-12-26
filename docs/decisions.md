@@ -1108,6 +1108,14 @@ Ware. A lot of their lines are his, and so are their colours.
 - **Claude picked** which skills they've got, what they're each hiding, their prices, their encounters, what's in their
   dossiers and what's on their radios.
 
+## A car that catches fire
+
+Val Headfirst is the first of the Movie pack (Michael, 26 December 2026). Val rolls three dice and keeps all three. If
+the dice by themselves come to more than 12, the car catches fire, and the next roll is one die. A choice with no roll
+doesn't put it out, and it doesn't follow anybody into the next ride. Each time it catches, the player's paid ƒ10, which
+stays off the buttons until they've seen it happen. It's a meter of 0 or 1, so the dashboard says it's on fire before
+anybody chooses.
+
 ## Perks that change what's worth doing
 
 From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you
@@ -1155,6 +1163,13 @@ them is lighter than a card usually is. How it looks is Claude's.
 Five encounters came with them, because there was only one with a criminal in it. The city's gangs are
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
 Anybody who'd have a word to say to them has one. Don Meteretti's got one in all five, because he knows them.
+
+**A perk for the weather, and one for each city that isn't open from the start.** MikeFot asked for those on 26 December
+2026. The golf umbrella adds 1, then 2, to every roll while there's weather of any kind, pleasant or not. It's on top of
+Person of interest, which is only about running into what's going on. The visitor's lanyard, guild membership and tide
+table add 1 to every roll in Future, Fantasy and Eldritch City. One rank each, because every roll in a city is far more
+than one kind of encounter. They're offered once that city's open, and they're listed by district, so they can't work
+anywhere else. Eldritch City still has no inspector perk. How it all looks and reads is Claude's.
 
 ## Three taxi companies
 

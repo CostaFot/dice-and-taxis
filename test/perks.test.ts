@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
+import { DISTRICTS_IN, forDistrict } from '../src/content/districts.ts';
 import { PERK_LIST, PERKS } from '../src/content/perks.ts';
 import { canWait, couldWait } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import { loadoutFor, newSave } from '../src/game/progress.ts';
+import { levelFor, loadoutFor, newSave, perkChoices, perksLeft, perksOwed, type Save } from '../src/game/progress.ts';
 import { oddsFor } from '../src/game/ride.ts';
 import { CHEAPEST_RIDE, JOURNEYS, MARKET } from '../src/game/tuning.ts';
 import type { ActiveEncounter, ConditionId, PerkId, Run, Title } from '../src/game/types.ts';
@@ -36,16 +37,16 @@ describe('perks with titles', () => {
     for (const { id, ranks, titles = [] } of titled) {
       expect(titles, id).toHaveLength(ranks);
       expect(new Set(titles.map(({ name }) => name)).size, id).toBe(ranks);
-      const worth = titles.map(({ mods, when, tips, early }) => (mods?.crime ?? 0) + (when?.event ?? 0) + (when?.chased ?? 0) + (tips?.bad ?? 0) + (early ? early.pays / early.every : 0));
+      const worth = titles.map(({ mods, when, places, tips, early }) => (mods?.crime ?? 0) + Object.values(places ?? {}).length + (when?.weather ?? 0) + (when?.event ?? 0) + (when?.chased ?? 0) + (tips?.bad ?? 0) + (early ? early.pays / early.every : 0));
       expect(worth, id).toEqual([...worth].sort((a, b) => a - b));
       expect(new Set(worth).size, id).toBe(ranks);
     }
   });
 
   it('say what they really do', () => {
-    for (const { blurb, mods, when, tips, early } of titled.flatMap(({ titles = [] }) => titles)) {
-      const added = mods?.crime ?? when?.event ?? when?.chased;
-      if (added) expect(blurb).toMatch(new RegExp(`^Adds ${added} to rolls `));
+    for (const { blurb, mods, when, places, tips, early } of titled.flatMap(({ titles = [] }) => titles)) {
+      const added = mods?.crime ?? when?.event ?? when?.chased ?? when?.weather ?? Object.values(places ?? {})[0];
+      if (added) expect(blurb).toMatch(new RegExp(`^Adds ${added} to (rolls|every roll) `));
       if (tips?.bad) expect(blurb).toMatch(new RegExp(`^ƒ${tips.bad} every time it goes badly`));
       if (early) expect(blurb).toMatch(new RegExp(`^ƒ${early.pays} for every ${early.every} minutes`));
     }
@@ -210,5 +211,54 @@ describe('having a driver wait', () => {
     run.money += 5;
     perform(run, { type: 'wait' });
     expect(run.waiting).toBe('gloria');
+  });
+});
+
+describe('the weather and the cities', () => {
+  const bonus = (run: Run, name: string, conditions: ConditionId[] = []) => take(run, 'geese', GOOD, conditions).roll?.steps.find(({ label }) => label === name)?.value;
+
+  it('adds to any roll in weather, and not for anything else going on', () => {
+    for (const [i, { name }] of titlesFor('weatherEye').entries()) {
+      const run = riding('gloria', having({ weatherEye: i + 1 }));
+      expect(bonus(run, name, ['rain'])).toBe(i + 1);
+      run.money = 100;
+      expect(bonus(run, name, ['festival'])).toBeUndefined();
+    }
+  });
+
+  it('adds in its own city and no other', () => {
+    for (const [id, city] of [['lanyard', 'future'], ['guildCard', 'fantasy'], ['tideTable', 'eldritch']] as const) {
+      const places = titlesFor(id)[0]?.places ?? {};
+      expect(PERKS[id].city).toBe(city);
+      expect(Object.keys(places), id).toEqual(DISTRICTS_IN[city].map((district) => district.id));
+      for (const district of Object.values(DISTRICTS_IN).flat()) expect(forDistrict(places, district.id), district.id).toBe(DISTRICTS_IN[city].includes(district) ? 1 : undefined);
+    }
+  });
+
+  const at = (level: number): Save => {
+    let points = 0;
+    while (levelFor(points).number < level) points += 100;
+    return { ...newSave(), points };
+  };
+
+  /** The city perks that turn up in the three on offer, over plenty of days. */
+  const offered = (start: Save): PerkId[] => {
+    const seen = new Set<PerkId>();
+    for (let days = 0; days < 300; days += 1) for (const { id, city } of perkChoices({ ...start, days })) if (city) seen.add(id);
+    return [...seen].sort();
+  };
+
+  it('is only offered once its city is open', () => {
+    expect(offered(at(4))).toEqual([]);
+    expect(offered(at(5))).toEqual(['lanyard']);
+    expect(offered(at(6))).toEqual(['guildCard', 'lanyard']);
+    expect(offered(at(7))).toEqual(['guildCard', 'lanyard', 'tideTable']);
+  });
+
+  it('is still something to play for before then, and never an empty choice', () => {
+    const rest = Object.fromEntries(PERK_LIST.filter(({ city }) => !city).map(({ id, ranks }) => [id, ranks]));
+    const save = { ...at(4), perks: rest };
+    expect(perksLeft(save)).toBe(true);
+    expect(perksOwed(save)).toBe(0);
   });
 });

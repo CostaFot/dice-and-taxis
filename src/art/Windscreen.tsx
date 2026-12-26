@@ -1,6 +1,5 @@
 import { memo, type ReactNode } from 'react';
 import { driver } from '../content/drivers.ts';
-import { TRAITS } from '../content/traits.ts';
 import type { CityId, ConditionId, DriverId, FormId, Roll, SceneId, You } from '../game/types.ts';
 import type { Light } from './backdrops.tsx';
 import { HangingDice } from './Dice.tsx';
@@ -389,6 +388,7 @@ export function Windscreen({
   meter,
   roll,
   seen,
+  holds = 2,
   rolling,
   you,
   onKnock,
@@ -405,13 +405,15 @@ export function Windscreen({
   roll: Roll | null;
   /** The dice somebody already knows they're going to throw. */
   seen?: readonly number[];
+  /** How many they'd throw as things stand. */
+  holds?: number;
   rolling: boolean;
   you?: You;
   /** When somebody taps the dice. They can't be tapped without it. */
   onKnock?: () => void;
 }) {
   const d = driver(id);
-  const faces = roll?.dice ?? seen ?? (d.traits.some((trait) => TRAITS[trait].bestOfThree) ? LOOSE : LOOSE.slice(0, 2));
+  const faces = roll?.dice ?? seen ?? LOOSE.slice(0, holds);
   return (
     <svg className="windscreen" viewBox="0 0 360 236" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <Outside scene={scene} city={city} light={light} conditions={conditions} you={you} />

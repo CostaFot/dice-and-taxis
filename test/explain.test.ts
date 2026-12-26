@@ -159,7 +159,8 @@ describe('a gauge', () => {
   it('moves by what the card says it does, however a roll went', () => {
     const WENT: Band[] = ['disaster', 'rough', 'fine', 'brilliant'];
     for (const [id, meter] of meters) {
-      if (meter.owed) continue;
+      // A fire goes by what's on the dice and not by how it went. `stunt.test.ts` has it.
+      if (meter.owed || id === 'val') continue;
       // With room to go either way, and nothing they've turned into that burns any of it.
       const wide = { ...meter, most: 100 };
       const power = POWERS[id];

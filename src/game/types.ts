@@ -297,6 +297,7 @@ export type DriverId =
   | 'lyra'
   | 'viola'
   | 'mariner'
+  | 'val'
   | 'driverGuy'
   | 'shelley'
   | 'dash'
@@ -352,6 +353,8 @@ export type TraitId =
   | 'guestList'
   | 'goodMug'
   | 'professionalCourtesy'
+  | 'bigFinish'
+  | 'stuntFee'
   | 'grandma'
   | 'getaway'
   | 'speedDemon'
@@ -538,7 +541,7 @@ export type TraitId =
 
 /** What can be true when the dice go, for anyone who drives differently because of it. */
 /** `happening` is anything going on around the car, `event` is when that's what they've run into, and `chased` is when it's the inspector. */
-export type Moment = 'always' | 'first' | 'finale' | 'afterGood' | 'afterBad' | 'hurried' | 'late' | 'sinceWrong' | 'happening' | 'event' | 'night' | 'chased';
+export type Moment = 'always' | 'first' | 'finale' | 'afterGood' | 'afterBad' | 'hurried' | 'late' | 'sinceWrong' | 'happening' | 'event' | 'weather' | 'night' | 'chased';
 
 /**
  * What a trait does. What a driver has turned into, a deal they've struck and a debt they've left
@@ -582,6 +585,14 @@ export interface Effects {
   trips?: number;
   /** Florins when they trip. */
   tripFee?: { money: number; label: string };
+  /** Rolls a third die and keeps all three. */
+  keepsAll?: boolean;
+  /** Rolls one die. It beats however many they'd roll otherwise. */
+  oneDie?: boolean;
+  /** The car catches fire when the dice by themselves come to more than this. */
+  overheats?: number;
+  /** Florins every time the car catches fire. */
+  fireFee?: { money: number; label: string };
   /** On these tags there is no middle: every roll is a disaster or brilliant. */
   extremes?: readonly Tag[];
   /** Disasters on these tags are only rough. `true` for every one. */
@@ -675,6 +686,8 @@ export type FormId =
   | 'lowWater'
   | 'halfTide'
   | 'highWater'
+  | 'unlit'
+  | 'alight'
   | 'onAir'
   | 'goalReached'
   | 'overcast'
@@ -695,6 +708,8 @@ export interface Form extends Effects {
   spends?: true;
   /** What they say when a stop turns them into it, in place of what they'd usually say. */
   says?: string;
+  /** What they say when something starts while they're still in it, in place of what they'd usually say. */
+  during?: string;
   /** The whole car can feel it. */
   shakes?: boolean;
   /**
@@ -707,7 +722,7 @@ export interface Form extends Effects {
 }
 
 /** What a meter's remembered by, once somebody's been told how it works. */
-export type MeterId = 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger' | 'tide' | 'donations' | 'sympathy' | 'legs';
+export type MeterId = 'fire' | 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger' | 'tide' | 'donations' | 'sympathy' | 'legs';
 
 /** Something about a driver that goes up and down, in plain sight. */
 export interface Meter {
@@ -1178,7 +1193,11 @@ export type PerkId =
   | 'meter'
   | 'unofficialPen'
   | 'filingDevice'
-  | 'rubberStamp';
+  | 'rubberStamp'
+  | 'weatherEye'
+  | 'lanyard'
+  | 'guildCard'
+  | 'tideTable';
 
 export interface Perk {
   id: PerkId;
@@ -1190,6 +1209,8 @@ export interface Perk {
   fromLevel: number;
   /** Nor before the player's seen the inspector in this city, because it's no use to anybody else. */
   after?: CityId;
+  /** Nor while this city isn't open to them, because it only works there. */
+  city?: CityId;
   unlocks?: AbilityId;
   /** For one that's at work on every ride, what each rank makes the player. */
   titles?: readonly Title[];

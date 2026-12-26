@@ -162,7 +162,7 @@ export function HangingDice({
 }) {
   const shown = useTumble(faces, rolling);
   const [knock, tap, area] = useKnock(onKnock);
-  const spread = faces.length === 3 ? [-43, 0, 43] : [-22, 22];
+  const spread = faces.length === 3 ? [-43, 0, 43] : faces.length === 1 ? [0] : [-22, 22];
   /** The outside ones have room for a finger that misses. */
   const edge = 8;
   return (

@@ -256,7 +256,7 @@ describe('the marketplace', () => {
     const met = usual.filter((_, i) => i % 2 === 0);
     const turnUp = (known: readonly DriverId[]) => {
       const seen: Offer[] = [];
-      for (let seed = 1; seed <= 3000; seed++) for (const offer of booking({ seed, met: [...known] }).market.slots) if (offer) seen.push(offer);
+      for (let seed = 1; seed <= 8000; seed++) for (const offer of booking({ seed, met: [...known] }).market.slots) if (offer) seen.push(offer);
       return seen;
     };
     const [stranger, everybody] = [turnUp([]), turnUp(met)];
