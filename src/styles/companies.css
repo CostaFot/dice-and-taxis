@@ -26,6 +26,12 @@
   background: var(--livery);
 }
 
+/* A dark edge round the timer ring. The ring's colours get 3:1 against it, which they wouldn't against the paint. */
+.livery ~ .face {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--outline);
+}
+
 .livery .company-mark {
   position: absolute;
   z-index: 2;
