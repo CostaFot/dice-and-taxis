@@ -501,7 +501,6 @@ export type TraitId =
   | 'thankYous'
   | 'goesWithAnything'
   | 'sympathyVote'
-  | 'expectsTheWorst'
   | 'toldYouSo'
   | 'goodEar'
   | 'perfectionist'
