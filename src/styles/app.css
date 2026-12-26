@@ -2722,7 +2722,7 @@ q > .mention:first-child {
 /* Which day it is, and what you've got yourself into. */
 .today {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 7px 14px;
 }
@@ -2733,6 +2733,29 @@ q > .mention:first-child {
 
 .today h1 {
   white-space: nowrap;
+}
+
+/* The way down to the chart. It's drawn the size of the pips, and it's as big as a thumb without making the row any taller. */
+.chart-open {
+  grid-row: 1;
+  grid-column: 3;
+  display: grid;
+  place-items: center end;
+  width: 44px;
+  height: 44px;
+  margin-block: -11px;
+  margin-left: -14px;
+}
+
+/* The white part, which is what says it can be pressed. */
+.chart-open span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 25px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
 }
 
 .where-to {
@@ -2794,6 +2817,124 @@ q > .mention:first-child {
 .where-to-quiet strong {
   display: block;
   font-size: 22px;
+}
+
+/* The last few days, against the next score to beat. */
+.bests-card {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 10px 12px 11px;
+  border-radius: var(--round);
+  background: var(--card);
+  font-size: 15px;
+  line-height: 1.22;
+}
+
+.bests-plot {
+  --tall: 84px;
+  position: relative;
+  /* Room over the tallest for its number, and over that for the goal's. */
+  padding-top: 34px;
+}
+
+.bests-plot ol {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+
+.bests-plot li {
+  display: grid;
+  grid-template-rows: var(--tall) 16px;
+  align-items: end;
+  text-align: center;
+}
+
+.bests-bar,
+.bests-none {
+  position: relative;
+  display: block;
+  height: max(3px, var(--up) * var(--tall));
+  border-radius: 4px 4px 0 0;
+  background: var(--ink-2);
+}
+
+.bests-best .bests-bar {
+  background: var(--press);
+}
+
+.bests-none {
+  --up: 0;
+  opacity: 0.3;
+}
+
+.bests-bar span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50%;
+  /* So the dashed line doesn't go through it. */
+  padding: 0 2px;
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.bests-day {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-2);
+}
+
+/* The line to get over. It's behind the bars, so anything that's passed it covers it. */
+.bests-goal {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(16px + var(--up) * var(--tall));
+  border-top: 2px dashed var(--ink-2);
+}
+
+.bests-goal span {
+  position: absolute;
+  right: 0;
+  bottom: 17px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.bests-goals {
+  display: flex;
+  gap: 6px;
+}
+
+.bests-goals li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 0;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.bests-goals .bests-passed {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.goal-passed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--round);
+  background: var(--card);
+  line-height: 1.22;
 }
 
 .people h2 {

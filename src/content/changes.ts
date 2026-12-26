@@ -23,11 +23,33 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.47.0',
+    version: '0.51.0',
     date: '2026-12-26',
     changes: [
       { says: 'The wait for a car that’s a long way off now goes by much faster. You lose the same minutes as before.' },
       { says: 'You can now watch a driver who cancels leave. They don’t hang about.' },
+    ],
+  },
+  {
+    version: '0.49.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'Each taxi company has a colour now, and it’s behind its drivers’ pictures when you’re booking.' },
+      { says: 'Tap that emblem to see how many points you’ve got with them.' },
+      { says: 'The company that’s made you its favourite is painted all over on the home screen, and your picture wears its jacket.' },
+    ],
+  },
+  {
+    version: '0.48.0',
+    date: '2026-12-26',
+    changes: [{ says: 'On your first day, a card says what you’re here to do, the first time you pick a driver.' }],
+  },
+  {
+    version: '0.47.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'There’s a chart of your last ten days at the bottom of the home screen. The button next to the day takes you to it.' },
+      { says: 'Get 900, 1200, 1500 or 1700 points in one day and you get an extra perk for each. Your best day so far counts.' },
     ],
   },
   {

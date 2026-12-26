@@ -10,7 +10,7 @@ import { bank, chaseFor, citiesFor, journeysOn, loadoutFor, markedIn, onBasics, 
 import { startRun } from '../game/run.ts';
 import { chooseCompany, promisedIn } from '../game/track.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
-import type { Action, CityId, CompanyId, ConditionId, DriverId, MeterId, PerkId, Run, You } from '../game/types.ts';
+import type { Action, CityId, CompanyId, ConditionId, DriverId, PerkId, Run, You } from '../game/types.ts';
 import { unlockedBy } from '../game/unlocked.ts';
 import { reading, watchCards } from './cards.ts';
 import { speedOf } from './driving.ts';
@@ -260,8 +260,8 @@ export const game = {
     remember(save);
   },
   shut: (): void => set({ dossier: null }),
-  /** They've read how a gauge works, so it doesn't have to open by itself again. Or what a stopped clock looks like. */
-  explain(id: MeterId | 'clock'): void {
+  /** They've read how a gauge works, so it doesn't have to open by itself again. Or what a stopped clock looks like, or what they're here to do. */
+  explain(id: Save['explained'][number]): void {
     if (state.save.explained.includes(id)) return;
     remember({ ...state.save, explained: [...state.save.explained, id] });
   },

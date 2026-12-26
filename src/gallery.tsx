@@ -210,7 +210,7 @@ function Companies() {
     <div key={id}>
       <h2>{COMPANIES[id].name}</h2>
       <div className="row" style={{ alignItems: 'center' }}>
-        {[160, 40, 28, 19, 14].map((size) => (
+        {[160, 40, 28, 24, 19, 14].map((size) => (
           <CompanyMark key={size} id={id} size={size} />
         ))}
         {(['day', 'dusk', 'night'] as const).map((time) => (

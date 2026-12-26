@@ -74,12 +74,6 @@
   height: 34px;
 }
 
-/* Who they drive for, in the corner of their picture. The other three corners are taken. */
-.company-mark {
-  position: absolute;
-  bottom: -5px;
-  left: -5px;
-}
 
 .emblem-name small {
   display: block;

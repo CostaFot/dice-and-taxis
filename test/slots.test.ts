@@ -115,6 +115,16 @@ describe('somebody who was here before anything had to be opened', () => {
   });
 });
 
+describe('a save from before the chart', () => {
+  it('starts with no days on it, and keeps the best one', async () => {
+    const { recent: _, ...old } = had(5);
+    put(0, old as Save);
+    const { now } = await visit();
+    expect(now().save.recent).toEqual([]);
+    expect(now().save.best).toBe(5);
+  });
+});
+
 describe('starting a day', () => {
   it('goes straight there while there’s one city, and asks once there are two', async () => {
     const { game, now } = await visit();

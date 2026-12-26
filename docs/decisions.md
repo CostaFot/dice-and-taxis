@@ -416,6 +416,8 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
   next to your money, so that the receipt's only there for anybody who wants to check. The button says what's next, or
   why nothing is.
 - **None of this changes the day.** The money, the dice, the times and what can happen are the same.
+- **Choosing the first driver starts with a card** (MikeFot, 26 December 2026) that says you're trying to get there on time
+  and that drivers may cancel. It's once for each new player, and the clock waits for it.
 
 Claude picked the words, the two or three words for each of the 58 conditions, what the stamps look like, and that a
 missed appointment's warning comes before what happened.
@@ -1163,10 +1165,17 @@ The numbers are Claude's, 25 December 2026, and they're `LOYALTY` in `tuning.ts`
   wonder where half a point went. If there was only room for two points, it's nothing. The third company never minds.
 - **Points go from nothing to a hundred,** with a name for every twenty: Stranger, Recognised, Preferred, Trusted and
   Favoured. Only the first step changes what they do for you. After that it's what they call you.
-- **You see it in four places.** The results have a line under the driver's rating, with a sentence more when a company
+- **You see it in five places.** The results have a line under the driver's rating, with a sentence more when a company
   has you down as something new. The home screen has a small card for each, and tapping one says the rest. A dossier says
-  who they drive for, and so does a small emblem on their picture when you're booking. Tap that for the company's name, and
-  for what it's doing for you if it is. A ride that changed nothing gets no line, and once all three are at a hundred there isn't one again.
+  who they drive for. A driver's card has their company's paint behind their picture when you're booking, with its emblem
+  in the corner. Tap that for the company's name, what it's doing for you if it is, and how many points you've got with it.
+  The last place is your own picture. A ride that changed nothing gets no line, and once all three are at a hundred there
+  isn't one again.
+- **Each company has a paint** (MikeFot, 26 December 2026): blue for Crown, orange for Velocity and green for the Guild.
+  A small emblem was too easy to miss when picking a driver. It's `--livery-*` in `palette.css`, and it's a second way of
+  telling them apart, not the only one: the three emblems are still three different shapes.
+- **The favourite's hard to miss.** Its card at home is painted all over, and your picture wears its jacket, with a frame
+  in its paint and its emblem. It goes by who's picked you every four days, and not by the standing called Favoured. It's only on the picture at home, and it doesn't change your photo.
 - **The home screen counts today's points,** but what a company does for you is what it was this morning, so a card can say
   “From tomorrow”.
 - **It only works with that company's own drivers.** So there's never more than one of them on a ride, however many
@@ -1352,3 +1361,18 @@ That's from 300 days of each on 25 December 2026.
 - **In the prototype:** heavy rain, dense fog, the Festival of Lids (the parade), football
   derby, transport strike, zombie outbreak, alien invasion and the Deep One. The rest of
   the brief's shortlist is on the board. (See "Four cities" for what's been added since.)
+
+## A best day to beat
+
+MikeFot, 26 December 2026: the best score didn't matter, so make it a goal, maybe with something permanent at the end of
+it, and show the last few days as a chart. The reward and the numbers are Claude's.
+
+- **Four scores to beat in one day,** `GOALS` in `tuning.ts`. Each is worth one extra perk, once. It's a perk you'd
+  have got later by levelling up, so nobody ends up any stronger than the list allows.
+- **It goes by `best` on the save,** so days from before this count. Somebody whose best is 1461 is owed two at once.
+- **A goal pick doesn't use up a level pick.** `perksOwed` adds the goals on top of the level.
+- **It’s at the bottom of the home screen,** because higher up it pushed things that matter more off it (MikeFot, 26
+  December 2026). The button with bars on it, at the end of the row with the day on, scrolls down
+  to it. On the map it was too close to the sound buttons. It isn’t a cup, which looks like achievements.
+- **The chart is the last ten days,** and it starts empty, because older days weren't written down.
+- **With every perk taken** the goals stop being mentioned. The best day and the chart stay.
