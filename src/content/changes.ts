@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.47.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'The home screen has a chart of your last ten days.' },
+      { says: 'Get 900, 1200, 1500 or 1700 points in one day and you get an extra perk for each. Your best day so far counts.' },
+    ],
+  },
+  {
     version: '0.46.0',
     date: '2026-12-25',
     changes: [{ says: 'Somebody new only has two appointments a day for their first three days, so things open up sooner.', issue: 55 }],

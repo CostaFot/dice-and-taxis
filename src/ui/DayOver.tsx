@@ -1,11 +1,11 @@
 import { type CSSProperties, type ReactNode, type RefObject, useEffect, useRef, useState } from 'react';
-import { Emblem } from '../art/icons.tsx';
+import { Emblem, Icon } from '../art/icons.tsx';
 import { CITIES } from '../content/cities.ts';
 import { Burst, Salute, setOff } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
-import { cityOf, levelFor, milestoneOf, type Opening, opensNext, perksOwed, type Save, scoreRun } from '../game/progress.ts';
+import { cityOf, goalsPassed, levelFor, milestoneOf, type Opening, opensNext, perksLeft, perksOwed, type Save, scoreRun } from '../game/progress.ts';
 import { journeysIn } from '../game/run.ts';
-import { JOURNEYS } from '../game/tuning.ts';
+import { GOALS, JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
 import { unlockedBy } from '../game/unlocked.ts';
 import { SOMEBODY } from '../game/you.ts';
@@ -112,6 +112,7 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
   // On a day worth remembering the city's two papers get to comment. If they don't turn up it's an ordinary Detour.
   const rivals = useRivals(milestoneOf(run, before) && cityOf(run));
   const unlocks = unlockedBy(before, save);
+  const passed = GOALS.slice(goalsPassed(before.best), goalsPassed(save.best));
   const [page, setPage] = useState<Page>('paper');
   if (page === 'perks' && owed > 0) return <Boot save={save} who={run.results.flatMap((result) => result.drivers).at(-1)} />;
   if (page === 'perks' || page === 'unlocks') return <Unlocks unlocks={unlocks} light={lightFor(run)} />;
@@ -180,6 +181,14 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
               </div>
             </dl>
           </section>
+          {passed.length > 0 && perksLeft(before) && (
+            <p className="goal-passed">
+              <Icon name="check" size={18} />
+              <span>
+                <b>You beat {passed.at(-1)} in a day.</b> {passed.length > 1 ? `That’s ${passed.length} extra perks.` : 'That’s an extra perk.'}
+              </span>
+            </p>
+          )}
           <LevelBar from={before.points} save={save} />
         </div>
         <footer className="actions">
