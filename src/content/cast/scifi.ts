@@ -164,7 +164,7 @@ export const SCIFI: readonly Driver[] = [
     stars: 2,
     traits: ['goodShepherd', 'headCount'],
     hidden: 'neverLeftBehind',
-    price: 1.05,
+    price: 0.9,
     willing: 0.82,
     stubborn: 2.5,
     patience: 3,
