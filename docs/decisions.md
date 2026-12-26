@@ -1116,6 +1116,18 @@ doesn't put it out, and it doesn't follow anybody into the next ride. Each time 
 stays off the buttons until they've seen it happen. It's a meter of 0 or 1, so the dashboard says it's on fire before
 anybody chooses.
 
+## Character packs
+
+From Michael, 26 December 2026. Some drivers go together, and the home screen shows them by pack under everybody else:
+the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
+
+- **A pack has six places,** two for each number of stars, so that one day a whole day could be played with it.
+- **A place with nobody in it yet says it's to be released,** and isn't counted until there is somebody.
+- **It's only a way of showing them.** Nothing's locked or bought, and nobody turns up any more or less often.
+  They're out of the main grid, and still count towards everybody you've met.
+- **Later:** playing a day with one pack, once you've got all of it, and anything to do with buying.
+- Commander Flockhart has three stars until Dash Sterling arrives, so the Sci-fi pack has one too many for now.
+
 ## Perks that change what's worth doing
 
 From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you
