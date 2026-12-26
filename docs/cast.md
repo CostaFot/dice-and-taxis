@@ -201,11 +201,11 @@ than starting a new one.
 | The heron | Madame Vellum's put one in her terms. Hexa wishes that it had thought of that, and Pablo's got one for a muse | Madame Vellum, Hexa |
 | The induction | Evelyn showed Agent Morrow round on her first day, and then the other Evelyn did. Morrow's got two mugs | Agent Morrow |
 | A second ahead | The Smudge thinks that she is. Professor Chronos beat her by a week | Both of them |
-| The missed shot | Colin shot at Mr Hush once, and was very sorry about it | Mr Hush, Colin |
+| The missed shot | Colin shot at Mr Hush once, and was very sorry about it | Mr Hush |
 | The wrong way | Tattie filmed Dash running. It was the wrong way, and a great run | Dash, Tattie |
 | The cellar door | Shelley won't go down to Mr Vesper's cellar. He's noticed her looking at the door, from outside | Shelley, Mr Vesper |
 | The pension | Colin applied to Mr Vesper, and asked about a pension | Colin, Mr Vesper |
-| The pie | Barry threw Colin a pie. It missed, and Barry still ate it | Barry |
+| The pie | Colin threw Barry a pie. It missed, and Barry still ate it | Barry |
 | The mug at Kev's | Mr Hush told Kev to put a mug down, and he did | Kev |
 
 ## The regulars
