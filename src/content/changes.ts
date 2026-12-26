@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.47.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'Each taxi company has a colour now, and it’s behind its drivers’ pictures when you’re booking. The emblem’s bigger too.' },
+      { says: 'Tap that emblem to see how many points you’ve got with them.' },
+      { says: 'The company that’s made you its favourite is painted all over on the home screen, and your picture wears its jacket.' },
+    ],
+  },
+  {
     version: '0.46.0',
     date: '2026-12-25',
     changes: [{ says: 'Somebody new only has two appointments a day for their first three days, so things open up sooner.', issue: 55 }],

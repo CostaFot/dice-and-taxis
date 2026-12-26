@@ -28,6 +28,10 @@
   --lime: #c4f000;
   --teal: #10b5a4;
   --violet: #7a3df0;
+  /* What each taxi company paints its cabs. White writing has to be readable on all three, at any hour. */
+  --livery-crown: #2a4aa8;
+  --livery-velocity: #c2440e;
+  --livery-guild: #1e7a45;
   --tarmac: #6e5862;
   --steel: #b3a0a4;
   --leather: #34131f;

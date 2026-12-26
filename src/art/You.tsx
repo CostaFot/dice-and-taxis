@@ -1,5 +1,5 @@
 import { memo, type ReactNode } from 'react';
-import type { BeardId, ClothesId, ColourId, ExtraId, Expression, Feeling, HairId, SkinId, You } from '../game/types.ts';
+import type { BeardId, ClothesId, ColourId, CompanyId, ExtraId, Expression, Feeling, HairId, SkinId, You } from '../game/types.ts';
 import { INK, Ink, Puff } from './kit.tsx';
 import { Limb } from './props.tsx';
 
@@ -57,6 +57,17 @@ interface Paint {
 /* Clothes */
 
 const SHOULDERS = 'M8 124c1-24 20-30 52-30s51 6 52 30z';
+
+/** What a company puts its favourite in: a jacket in its paint, a shirt, a tie and a brass button. */
+const Jacket = ({ company }: { company: CompanyId }) => (
+  <>
+    <path d={SHOULDERS} style={{ fill: `var(--livery-${company})` }} />
+    <path d="M43 94l17 26 17-26-6-5H49z" fill="#fff" />
+    <path d="M60 103l-5.5 5 3 14h5l3-14z" fill="#FFC93C" strokeWidth={2.8} />
+    <path d="M45 93l-13 9 11 5-3 6 19 11M75 93l13 9-11 5 3 6-19 11" style={{ fill: `var(--livery-${company})` }} strokeWidth={3} />
+    <circle cx={90} cy={111} r={4} fill="#FFD60A" strokeWidth={2.2} />
+  </>
+);
 
 const flower = (x: number, y: number, fill: string, r = 4) => (
   <g key={`${x}-${y}`} stroke="none">
@@ -735,15 +746,17 @@ const Crack = ({ x }: { x: number }) => <path d={`M${x - 8} ${LINE - 9}l5 6-3 4 
 const FLUSH = [0, 6, 20, 36];
 
 /** All of it, just the face for small sizes, or what they've got on. */
-const CROPS = { all: '0 0 120 120', face: '15 11 90 90', big: '9 0 102 102', chest: '18 38 84 84' };
+const CROPS = { all: '0 0 120 120', face: '15 11 90 90', big: '9 0 102 102', chest: '18 38 84 84', suited: '7 13 106 106' };
 
 export interface FaceProps extends Partial<Feeling> {
   you: You;
-  crop?: 'all' | 'face' | 'chest';
+  crop?: 'all' | 'face' | 'chest' | 'suited';
+  /** The company whose jacket they've got on, over whatever they chose. */
+  uniform?: CompanyId | null;
 }
 
 /** The drawing alone, without a frame. */
-export const YourFace = memo(function YourFace({ you, wear = 0, sweat = 0, face = 'fine', crop = 'all' }: FaceProps) {
+export const YourFace = memo(function YourFace({ you, wear = 0, sweat = 0, face = 'fine', crop = 'all', uniform = null }: FaceProps) {
   const { hair, dark, strand = dark } = HAIR_PAINT[you.colour];
   const paint: Paint = { ...SKIN[you.skin], hair, dark, strand, ...CLOTH[you.clothes] };
   const { back, front, loose, hidesEars, big } = HAIR[you.hair];
@@ -767,7 +780,7 @@ export const YourFace = memo(function YourFace({ you, wear = 0, sweat = 0, face 
         {back?.(paint)}
         <g className="you-body">
           <path d="M47 82v16c4 9 22 9 26 0V82z" style={skin} />
-          {CLOTHES[you.clothes](paint)}
+          {uniform ? <Jacket company={uniform} /> : CLOTHES[you.clothes](paint)}
           {wear > 1 && <Stain />}
         </g>
         <g className="you-head">

@@ -22,7 +22,7 @@ import { Chance, Change, Conditions, Ring, Sheet, Speaking, Tip, Toast, TopBar, 
 import { DebtBadges } from './Power.tsx';
 import { game, useStore } from './store.ts';
 import { Traits } from './Traits.tsx';
-import { WorksForMark } from './WorksFor.tsx';
+import { Livery } from './WorksFor.tsx';
 
 /** How many letters a city's emblem takes up, next to a name. */
 const MARK = 3;
@@ -48,6 +48,7 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
         disabled={waits && !feel.taps}
         onClick={() => (waits ? game.after(offer.key) : game.act({ type: 'select', key: offer.key }))}
       />
+      <Livery id={d.id} run={run} />
       <Ring id={d.id} share={pending ? 1 : Math.max(0, offer.left / offer.stay)} mood={offer.says ? 'bad' : 'calm'} forms={formsAtFirst(run, d.id).map(({ id }) => id)}>
         {selected && (
           <span className="face-picked">
@@ -55,7 +56,6 @@ function DriverRow({ run, offer, selected }: { run: Run; offer: Offer; selected:
           </span>
         )}
         {next && <span className="face-picked face-after">Next</span>}
-        <WorksForMark id={d.id} loadout={run.loadout} />
       </Ring>
       <span className="row-who">
         <span className={d.name.length + (d.city ? MARK : 0) > 18 ? 'row-name row-name-long' : 'row-name'}>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CompanyMark } from '../art/companies.tsx';
 import { Icon } from '../art/icons.tsx';
 import { Logo } from '../art/Logo.tsx';
 import { Portrait } from '../art/portraits.tsx';
@@ -6,8 +7,10 @@ import { YourFace } from '../art/You.tsx';
 import { appointment } from '../content/appointments.ts';
 import { RELEASES, VERSION } from '../content/changes.ts';
 import { CITIES } from '../content/cities.ts';
+import { COMPANIES } from '../content/companies.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import { POWERS } from '../content/powers.ts';
+import { introduced } from '../game/companies.ts';
 import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
 import { citiesFor, journeysOn, onBasics, perksOwed, type Save } from '../game/progress.ts';
@@ -43,10 +46,22 @@ interface ProfileProps {
 
 /** Who the app thinks you are, and what to press if you aren't. */
 function Profile({ save, run, onPhoto, onSwitch }: ProfileProps) {
+  // A company that's picked them puts them in its jacket.
+  const firm = introduced(save) ? save.favourite : null;
   return (
     <section className="profile">
-      <button type="button" className="photo" aria-label="Change your photo" onClick={onPhoto}>
-        {save.you ? <YourFace you={save.you} crop="face" wear={run ? feelingOf(run).wear : 0} /> : <span className="stranger">?</span>}
+      <button
+        type="button"
+        className={firm ? `photo photo-company livery-${firm}` : 'photo'}
+        aria-label={firm ? `Change your photo. You’re ${COMPANIES[firm].name}’s favourite` : 'Change your photo'}
+        onClick={onPhoto}
+      >
+        {save.you ? <YourFace you={save.you} crop={firm ? 'suited' : 'face'} wear={run ? feelingOf(run).wear : 0} uniform={firm} /> : <span className="stranger">?</span>}
+        {firm && (
+          <span className="photo-badge">
+            <CompanyMark id={firm} size={19} />
+          </span>
+        )}
         <Icon name="pencil" size={15} />
       </button>
       <LevelCard save={save}>
