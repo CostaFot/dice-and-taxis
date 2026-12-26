@@ -1382,6 +1382,21 @@ it, and show the last few days as a chart. The reward and the numbers are Claude
 - **The chart is the last ten days,** and it starts empty, because older days weren't written down.
 - **With every perk taken** the goals stop being mentioned. The best day and the chart stay.
 
+## Old encounters coming back
+
+From MikeFot, 26 December 2026: a high-level passenger wins too much. From level 12, six common encounters can come back
+harder, once you have had the first one: -1 on the dice, costlier when they go wrong, better paid when they go right,
+and none of the trait specials. At most one a journey. `returns.ts` has them and `COMEBACK` in `tuning.ts` how often.
+
+Deadlines tighten too (MikeFot, 26 December 2026): from level 15, a minute comes off every journey for each three levels
+past 12, six at most (`TIGHTER`). Every two levels was too big a drop.
+
+The cities ramp as well (MikeFot, same day), so there's a reason to take a high level somewhere harder. Normal City keeps
+its deadlines, and Future, Fantasy and Eldritch City take 1, 2 and 2.5 minutes off every journey (`CITY_TIGHTER`), for
+everybody. Before this the other cities were a little easier than Normal City in the simulator. From level 18 the ramp
+doubles (`CITY_GROWS`), because at a high level the small one didn't show. Each city's card has stars for it
+(`DIFFICULTY`) and the best day there (`bestIn`).
+
 ## Going back
 
 The phone's back button and the back swipe get out of one thing at a time: a card, a dossier, then the screen, which

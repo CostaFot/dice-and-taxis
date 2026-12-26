@@ -5,7 +5,7 @@ import { Notice } from '../art/inspector.tsx';
 import { INK } from '../art/kit.tsx';
 import { LANDMARKS } from '../art/landmarks.tsx';
 import { Portrait } from '../art/portraits.tsx';
-import { CITIES, OPEN } from '../content/cities.ts';
+import { CITIES, DIFFICULTY, OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import { promisedIn } from '../game/track.ts';
@@ -13,7 +13,7 @@ import { OPENS_AT } from '../game/tuning.ts';
 import type { CityId, ConditionId } from '../game/types.ts';
 import { STRIP, useShape, useStatusBar } from './hooks.ts';
 import { markFor } from './Inspector.tsx';
-import { Sheet } from './parts.tsx';
+import { Sheet, Stars } from './parts.tsx';
 import { game, isBack, marked, open, useStore } from './store.ts';
 
 /** Far enough out to see how the roads go, and for the map to leave its names off. */
@@ -60,18 +60,24 @@ export function FromAfar({ id }: { id: CityId }) {
 }
 
 /** The two on its card have no dossiers to open, because the whole card is one button. */
-function City({ id, unusual, event }: { id: CityId; unusual: boolean; event: ConditionId | null }) {
+function City({ id, unusual, event, best }: { id: CityId; unusual: boolean; event: ConditionId | null; best: number | undefined }) {
   const { name, line } = CITIES[id];
   const faces = facesOf(id);
   return (
     <button type="button" className="where-city" onClick={() => game.go(id)}>
       <FromAfar id={id} />
-      {unusual && (
-        <span className="where-unusual">
-          <Notice size={20} />
-          {markFor(isBack())}
+      <span className="where-tags">
+        <span className="where-record meter">
+          <Stars n={DIFFICULTY[id]} of={OPEN.length} size={15} />
+          {best !== undefined && <b>Best {best}</b>}
         </span>
-      )}
+        {unusual && (
+          <span className="where-unusual">
+            <Notice size={20} />
+            {markFor(isBack())}
+          </span>
+        )}
+      </span>
       <span className="where-says">
         <strong>
           <Emblem id={id} size={24} />
@@ -127,7 +133,7 @@ export function Where() {
       </header>
       <Sheet name="where" className="sheet-page" style={{ '--open': ready.length } as CSSProperties}>
         {ready.map((id) => (
-          <City key={id} id={id} unusual={id === watched} event={promisedIn(save, id)} />
+          <City key={id} id={id} unusual={id === watched} event={promisedIn(save, id)} best={save.bestIn?.[id]} />
         ))}
         {OPEN.filter((id) => !ready.includes(id)).map((id) => (
           <Closed key={id} id={id} />

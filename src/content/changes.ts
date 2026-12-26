@@ -23,9 +23,24 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
-    version: '0.51.2',
+    version: '0.52.3',
     date: '2026-12-26',
     changes: [{ says: 'Swiping back no longer leaves the game. It closes what’s open, or goes to the home screen.' }],
+  },
+  {
+    version: '0.52.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'From level 12, some things that have happened to you can happen again. It’s harder the second time, and going well is worth more.' },
+      { says: 'Past level 12, deadlines get a little tighter as you go up.' },
+      { says: 'Each city that opens after Normal City gives you a bit less time than the one before it. From level 18 the gap is wider.' },
+      { says: 'Each city’s card has stars for how hard it is, and your best day there.' },
+    ],
+  },
+  {
+    version: '0.51.2',
+    date: '2026-12-26',
+    changes: [{ says: 'Drivers now finish their sentences. Their reviews of you say who did what.' }],
   },
   {
     version: '0.51.1',
