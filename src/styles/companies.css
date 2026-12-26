@@ -14,90 +14,31 @@
   --livery: var(--livery-guild);
 }
 
-/* A driver's card when you're booking. Their picture has enough going on round it, so the company is at the other
-   end: a stripe of its paint down the edge, and its emblem next to the price. The blue is hard to see on a dark card
-   by itself, so the stripe has a light line beside it. */
+/* A driver's card when you're booking: the company's paint behind their picture, and its emblem in the corner of it.
+   There's a lot at that end already, so it's flat colour and nothing else. The light line is for dark cards, where the
+   paint alone can't be seen. */
 .row > .livery {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: 9px;
-  border-left: 2px solid var(--cream);
-  border-radius: 0 var(--round) var(--round) 0;
+  inset: 0 auto 0 0;
+  width: 68px;
+  border-right: 2px solid var(--cream);
+  border-radius: var(--round) 0 0 var(--round);
   background: var(--livery);
 }
 
-/* On a light disc with a ring of the paint, so it looks the same on any card. It's above the button that picks it. */
-.row-ask .company-mark {
-  position: relative;
-  z-index: 2;
-  align-self: center;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  margin-block: -3px;
-  border: 2px solid var(--livery);
-  border-radius: 50%;
-  background: var(--cream);
-}
-
-@container row (max-height: 64px) {
-  .row-ask .company-mark {
-    width: 25px;
-    height: 25px;
-  }
-
-  .row-ask .company-mark > svg {
-    width: 19px;
-    height: 19px;
-  }
-}
-
-/* The longest names come right up to the price on a narrow phone, so the price and the emblem both give way. */
-@container row (max-width: 340px) {
-  .row-who:has(.row-name-long) ~ .row-price .row-ask {
-    gap: 2px;
-
-    .company-mark {
-      width: 22px;
-      height: 22px;
-
-      > svg {
-        width: 17px;
-        height: 17px;
-      }
-    }
-
-    .price {
-      font-size: 20px;
-    }
-
-    /* With a voucher the new price is still in its own colour, and there's no room for the old one. */
-    s {
-      display: none;
-    }
-  }
-}
-
-.company-heart {
+.livery .company-mark {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  display: grid;
-  place-items: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--pink-deep);
-  color: #fff;
+  z-index: 2;
+  bottom: -1px;
+  left: 2px;
+  display: flex;
 }
 
-.companies {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  /* Room for the bottom of the buttons. */
-  margin-bottom: 3px;
+/* A short card has a smaller picture, so it gets less paint. */
+@container row (max-height: 64px) {
+  .row > .livery {
+    width: 62px;
+  }
 }
 
 .company {
