@@ -2747,6 +2747,17 @@ q > .mention:first-child {
   margin-left: -14px;
 }
 
+/* The white part, which is what says it can be pressed. */
+.chart-open span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 25px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+}
+
 .where-to {
   display: flex;
   align-items: center;

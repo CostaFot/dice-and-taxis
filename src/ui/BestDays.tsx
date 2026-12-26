@@ -21,7 +21,9 @@ export const BestDaysButton = () => (
       list?.scrollTo({ top: list.scrollHeight, behavior: still() ? 'auto' : 'smooth' });
     }}
   >
-    <Icon name="chart" size={22} />
+    <span>
+      <Icon name="chart" size={18} />
+    </span>
   </button>
 );
 
