@@ -9,7 +9,7 @@ const up = (points: number, top: number) => ({ '--up': points / top }) as CSSPro
 
 const ID = 'last-days';
 
-/** On the map, across from the change log. The chart's at the bottom of the list, and this is the quick way there. */
+/** At the end of the day's row. The chart's at the bottom of the list, and this is the quick way there. */
 export const BestDaysButton = () => (
   <button
     type="button"
@@ -21,9 +21,7 @@ export const BestDaysButton = () => (
       list?.scrollTo({ top: list.scrollHeight, behavior: still() ? 'auto' : 'smooth' });
     }}
   >
-    <span>
-      <Icon name="chart" size={18} />
-    </span>
+    <Icon name="chart" size={22} />
   </button>
 );
 

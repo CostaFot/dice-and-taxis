@@ -2658,30 +2658,6 @@ q > .mention:first-child {
   line-height: 1.2;
 }
 
-/* The way down to the chart. It's the change log's opposite number. */
-.chart-open {
-  position: absolute;
-  z-index: 2;
-  right: 8px;
-  bottom: 0;
-  display: grid;
-  align-items: end;
-  justify-items: end;
-  min-width: 44px;
-  /* Any taller and it's under the sound buttons on a small phone. */
-  min-height: 38px;
-  padding-bottom: 8px;
-}
-
-.chart-open span {
-  display: grid;
-  place-items: center;
-  padding: 3px 9px 4px;
-  border-radius: 6px;
-  background: var(--card);
-  color: var(--ink);
-}
-
 .log-open b {
   margin-left: 3px;
 }
@@ -2746,7 +2722,7 @@ q > .mention:first-child {
 /* Which day it is, and what you've got yourself into. */
 .today {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 7px 14px;
 }
@@ -2757,6 +2733,18 @@ q > .mention:first-child {
 
 .today h1 {
   white-space: nowrap;
+}
+
+/* The way down to the chart. It's drawn the size of the pips, and it's as big as a thumb without making the row any taller. */
+.chart-open {
+  grid-row: 1;
+  grid-column: 3;
+  display: grid;
+  place-items: center end;
+  width: 44px;
+  height: 44px;
+  margin-block: -11px;
+  margin-left: -14px;
 }
 
 .where-to {

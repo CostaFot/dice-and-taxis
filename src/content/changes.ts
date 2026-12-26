@@ -26,7 +26,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     version: '0.47.0',
     date: '2026-12-26',
     changes: [
-      { says: 'There’s a chart of your last ten days at the bottom of the home screen. The button on the map takes you to it.' },
+      { says: 'There’s a chart of your last ten days at the bottom of the home screen. The button next to the day takes you to it.' },
       { says: 'Get 900, 1200, 1500 or 1700 points in one day and you get an extra perk for each. Your best day so far counts.' },
     ],
   },

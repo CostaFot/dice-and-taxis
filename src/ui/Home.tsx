@@ -257,13 +257,13 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
         </Corner>
         <GlowCard />
         <ChangeLog />
-        {save.days > 0 && <BestDaysButton />}
       </CityStage>
       <Sheet name="home">
         <div className="scroll">
           <div className="today">
             <h1>Day {today}</h1>
             <Pips run={run} of={run ? undefined : journeysOn(save)} />
+            {save.days > 0 && <BestDaysButton />}
             <p className="lead">{sayToday(today, run)}</p>
           </div>
           {run ? (
