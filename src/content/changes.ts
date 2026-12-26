@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.51.1',
+    date: '2026-12-26',
+    changes: [
+      { says: 'Misty Overcast’s sunny spell now adds 3 to a roll. It used to add 2.' },
+      { says: 'Misty no longer loses 1 on the roll after a good one. She says that she doesn’t trust it.' },
+    ],
+  },
+  {
     version: '0.51.0',
     date: '2026-12-26',
     changes: [

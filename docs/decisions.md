@@ -1032,7 +1032,7 @@ Costa's brother asked for them on 24 December 2026 (issue 17): Tattie Jackett, M
 Tantrum. They drive taxis in every city like anybody else, and he settled which of them does what.
 
 - **A donation's a gauge.** Good rolls bring Tattie donations, and at 3 her next roll gets 3 added. Bad stops bring Misty
-  hers, and at 2 her next roll gets 2 added and can't be a disaster. The good end uses up all of it, which no other
+  hers, and at 2 her next roll gets 3 added and can't be a disaster. The good end uses up all of it, which no other
   gauge does (`Form.spends`). Neither of them has any buttons, because nobody can make Chat do anything. They keep what
   they've got until the end of the day.
 - **They start the day one short.** Tattie's mum sends the first two, and Chat sends Misty's first one early. They
@@ -1042,6 +1042,10 @@ Tantrum. They drive taxis in every city like anybody else, and he settled which 
 - **Misty's go by the stop and not by the dice** (`Meter.undiced`). Anybody careful takes the safe way out with her,
   because she hasn't got many stars. That often goes badly and never had any dice in it, so nobody sent her anything.
   Tattie's still go by the roll. People do roll with her.
+- **Misty's comeback is the point of her** (Michael, 26 December 2026, who didn't enjoy riding with her). It added 2,
+  which on a one-star driver only took a roll to Even, and she lost 1 after every good roll. Now it adds 3, which nearly
+  always shows High, and there's no penalty. She's got one trait on show. It's used as often as before, on about six
+  rides in ten.
 - **What Chat says comes from them.** There's never a message, a name or a number of viewers on the screen that could be
   taken for a real one.
 - **The singers sing after two good stops on a ride,** and then the count starts again. It's five seconds with no words
