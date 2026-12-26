@@ -47,12 +47,10 @@ interface CardProps extends Omit<AboutProps, 'label'> {
   aside?: ReactNode;
   /** The last thing there is to know, next to the button. */
   small?: ReactNode;
-  /** What the button says. */
-  close?: string;
 }
 
 /** A card that explains how something works: what it is now, then what it does, then what changes it, a line for each. */
-export const Card = ({ name, aside, small, close = 'Close', children, ...about }: CardProps) => (
+export const Card = ({ name, aside, small, children, ...about }: CardProps) => (
   <About {...about} label={name}>
     <article className="rules-card">
       <h3>
@@ -62,7 +60,7 @@ export const Card = ({ name, aside, small, close = 'Close', children, ...about }
       <footer>
         {small && <small>{small}</small>}
         <button type="button" className="button button-quiet" popoverTarget={about.id} popoverTargetAction="hide">
-          {close}
+          Close
         </button>
       </footer>
     </article>

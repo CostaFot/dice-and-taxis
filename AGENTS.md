@@ -233,7 +233,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   player, `power.css` gauges and debts, `paper.css` the front page, `comments.css` what the two papers say on it, `dossier.css` the drivers' dossiers,
   `report.css` the driver report, `companies.css` the taxi companies, `track.css` the four days, `brief.css` the five stamps, the next appointment
   and whatever's going on, `where.css` choosing a city, `unlocks.css` what's new, `emblems.css` the cities' emblems,
-  `soundtest.css` the sound test, `buttons.css` the edge round anything you can press,
+  `soundtest.css` the sound test, `welcome.css` the card somebody new gets, `buttons.css` the edge round anything you can press,
   `map.css` and `art.css` the drawings.
 - `src/sound/`: every sound, made in code the way the drawings are. No files, nothing downloaded.
   - `kit.ts` is the tools, `band.ts` the instruments, `props.ts` horns, engines and crowds.
