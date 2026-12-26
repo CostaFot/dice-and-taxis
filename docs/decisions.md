@@ -416,6 +416,8 @@ might want, and somebody new reads all of it. Now each says what it's for, and t
   next to your money, so that the receipt's only there for anybody who wants to check. The button says what's next, or
   why nothing is.
 - **None of this changes the day.** The money, the dice, the times and what can happen are the same.
+- **Choosing the first driver starts with a card** (MikeFot, 26 December 2026) that says you're trying to get there on time
+  and that drivers may cancel. It's once for each new player, and the clock waits for it.
 
 Claude picked the words, the two or three words for each of the 58 conditions, what the stamps look like, and that a
 missed appointment's warning comes before what happened.

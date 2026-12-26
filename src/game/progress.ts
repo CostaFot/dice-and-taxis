@@ -71,8 +71,8 @@ export interface Save {
   inspectorSince: number | null;
   /** The city that gets marked next. */
   inspectorNext: CityId;
-  /** The gauges they've read the card for, and `clock` once they've read what a stopped one looks like. The rest open theirs by themselves. Missing from older saves, which haven't had any opened for them. */
-  explained: (MeterId | 'clock')[];
+  /** The gauges they've read the card for, `clock` once they've read what a stopped one looks like, and `welcome` once they've read what they're here to do. Cards that aren't in here yet open by themselves. Missing from older saves, which haven't had any opened for them. */
+  explained: (MeterId | 'clock' | 'welcome')[];
   /** What each taxi company makes of them. Older saves haven't got it, and start from nothing. */
   loyalty: Loyalty;
   /** How many days they'll have had when the companies introduce themselves. */

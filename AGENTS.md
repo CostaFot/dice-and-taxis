@@ -202,7 +202,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
 - `src/ui/`: the app. `store.ts` is the only place that holds state. It copies the run, lets the
   rules change the copy, and saves it with `slots.ts`, which has a place for each of the three passengers. A
   passenger is one piece with everything in it, and what's only about the phone (who's playing, the sound) isn't in
-  there. `Passengers.tsx` is the list to pick one from. `Where.tsx` is where you pick a city. `Unlocks.tsx` is the page
+  there. `Passengers.tsx` is the list to pick one from. `Welcome.tsx` is the card that tells somebody new what they're here to do, once. `Where.tsx` is where you pick a city. `Unlocks.tsx` is the page
   with everything new on it, after a day. `FrontPage.tsx` is the paper and `headline.ts`
   sets the headline. It has a table of how wide each letter is, which goes with the typeface.
   `Comments.tsx` is what the city's two papers say on it. It comes in a piece of its own with their
