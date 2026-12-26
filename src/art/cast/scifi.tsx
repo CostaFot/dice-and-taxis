@@ -175,7 +175,7 @@ const IVORY = '#EFE6D8';
 const Una: Drawing = ({ mood }) => (
   <Ink>
     {/* The coat was drawn by an architect. One side of it's still going up. */}
-    <path d="M14 124l4-20 26-12h34l28 14 4 18z" fill={MAUVE} />
+    <path d="M14 124l4-20 26-12h34l28 14 4 18z" fill="#6E2F52" />
     <path d="M78 26c18 4 24 20 22 40l-3 34-20-8z" fill={VIOLET} />
     <path d="M50 80h20v20H50z" fill="#CDBFB2" />
     <path d="M51 88h18M51 94h18" stroke={VIOLET} strokeWidth={2.4} />

@@ -207,8 +207,8 @@ const Gloria: Drawing = ({ mood }) => (
 
 const Handbrake: Drawing = ({ mood }) => (
   <Ink>
-    <path d="M10 122c2-22 18-30 50-30s48 8 50 30z" fill="var(--violet)" />
-    <path d="M36 96q24 20 48 0l-6-10H42z" fill="#5A22CC" />
+    <path d="M10 122c2-22 18-30 50-30s48 8 50 30z" fill="#2B2440" />
+    <path d="M36 96q24 20 48 0l-6-10H42z" fill="#453A66" />
     <path d="M51 104v12M69 104v12" stroke="#FFF" strokeWidth={3} />
     <path d="M60 34c-18 0-25 12-25 28s11 32 25 32 25-16 25-32-7-28-25-28z" fill="#8F5A3A" />
     {mood === 'calm' ? (
@@ -440,7 +440,9 @@ const Cabby: Drawing = ({ mood }) => (
 
 const Vesper: Drawing = ({ mood }) => (
   <Ink>
-    <path d="M6 124c0-14 8-26 20-30L16 44l34 44h20l34-44-10 50c12 4 20 16 20 30z" fill="#2A0F3E" />
+    {/* The moon's behind him. It's always behind him. */}
+    <circle cx={60} cy={48} r={45} fill="#B9A3DA" stroke="none" />
+    <path d="M6 124c0-14 8-26 20-30L16 44l34 44h20l34-44-10 50c12 4 20 16 20 30z" fill="#7A1F4B" />
     <path d="M22 54l28 38h20l28-38-9 38-29 32-29-32z" fill="var(--flame)" />
     <path d="M50 92h20l4 14-14 12-14-12z" fill="#FFF" />
     <circle cx={60} cy={99} r={4.5} fill="var(--flame)" strokeWidth={2.8} />
