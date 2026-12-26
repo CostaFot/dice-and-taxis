@@ -50,6 +50,11 @@ function game() {
       open.push(...names);
       back.sync();
     },
+    /** Somebody taps, and something opens. */
+    tap(...names: string[]) {
+      open.push(...names);
+      back.tapped();
+    },
     /** Somebody swipes. */
     swipe(by = 1) {
       back.arrived(phone.move(-by));
@@ -111,7 +116,7 @@ describe('going back', () => {
     const g = game();
     g.into('day');
     g.close('day');
-    g.into('where');
+    g.tap('where');
     g.back.arrived(g.phone.move());
     expect(g.phone.behind).toBe(1);
     g.swipe();
@@ -125,6 +130,16 @@ describe('going back', () => {
     g.back.sync();
     expect(g.phone.behind).toBe(1);
     expect(g.phone.sent).toBe(0);
+  });
+
+  it('waits for a tap before it adds one for whatever’s opened by itself since it last moved', () => {
+    const g = game();
+    g.into('day', 'dossier');
+    g.swipe();
+    g.into('card');
+    expect(g.phone.behind).toBe(1);
+    g.back.tapped();
+    expect(g.phone.behind).toBe(2);
   });
 
   it('won’t go forwards to what’s been shut', () => {

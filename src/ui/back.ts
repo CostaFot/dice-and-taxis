@@ -15,9 +15,15 @@ export function trail(history: Pick<History, 'pushState' | 'go'>, inside: () => 
   let at = 0;
   /** It's been asked to move and hasn't got there. */
   let going = false;
+  /**
+   * Whether there's been a tap since the browser last moved. An entry that's added without one can have Chrome skip
+   * all of them, and then back leaves the game. So whatever opens by itself waits for the next tap to get its own.
+   */
+  let touched = true;
 
   const go = (by: number) => {
     going = true;
+    touched = false;
     history.go(by);
   };
 
@@ -25,7 +31,7 @@ export function trail(history: Pick<History, 'pushState' | 'go'>, inside: () => 
   const sync = (): void => {
     if (going) return;
     const want = inside().length;
-    while (at < want) history.pushState({ back: ++at }, '');
+    while (touched && at < want) history.pushState({ back: ++at }, '');
     if (at > want) {
       go(want - at);
       at = want;
@@ -34,6 +40,10 @@ export function trail(history: Pick<History, 'pushState' | 'go'>, inside: () => 
 
   return {
     sync,
+    tapped(): void {
+      touched = true;
+      sync();
+    },
     /** The browser's got somewhere, which is `depth` of our entries in. */
     arrived(depth: number): void {
       if (going) {
@@ -46,6 +56,7 @@ export function trail(history: Pick<History, 'pushState' | 'go'>, inside: () => 
       } else if (depth < at) {
         const out = inside().slice(depth).reverse();
         at = depth;
+        touched = false;
         for (const leave of out) leave();
       } else {
         sync();

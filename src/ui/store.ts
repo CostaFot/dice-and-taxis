@@ -117,6 +117,7 @@ function watchBack(): void {
   window.addEventListener('popstate', ({ state }) => back.arrived(depthOf(state)));
   // It doesn't bubble.
   document.addEventListener('toggle', () => stepped(), true);
+  for (const type of ['pointerup', 'keydown']) window.addEventListener(type, () => back.tapped(), true);
   subscribe(() => stepped());
   // After a reload the browser can be part of the way along what was there before.
   back.arrived(depthOf(history.state));
