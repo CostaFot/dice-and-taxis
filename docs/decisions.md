@@ -1390,4 +1390,6 @@ past 12, six at most (`TIGHTER`). Every two levels was too big a drop.
 
 The cities ramp as well (MikeFot, same day), so there's a reason to take a high level somewhere harder. Normal City keeps
 its deadlines, and Future, Fantasy and Eldritch City take 1, 2 and 2.5 minutes off every journey (`CITY_TIGHTER`), for
-everybody. Before this the other cities were a little easier than Normal City in the simulator.
+everybody. Before this the other cities were a little easier than Normal City in the simulator. From level 18 the ramp
+doubles (`CITY_GROWS`), because at a high level the small one didn't show. Each city's card has stars for it
+(`DIFFICULTY`) and the best day there (`bestIn`).

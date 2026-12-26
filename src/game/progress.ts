@@ -11,7 +11,7 @@ import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import type { StartOptions } from './run.ts';
 import { trackAfter } from './track.ts';
-import { CHASE, COMEBACK, GOALS, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, RECENT, SAVINGS, SCORE, SHORT, START_MONEY, TIGHTER, TRACK } from './tuning.ts';
+import { CHASE, CITY_GROWS, COMEBACK, GOALS, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, RECENT, SAVINGS, SCORE, SHORT, START_MONEY, TIGHTER, TRACK } from './tuning.ts';
 import type { AbilityId, CityId, CompanyId, ConditionId, DriverId, Highlight, Loadout, Loyalty, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
@@ -49,6 +49,8 @@ export interface Save {
   heard: string[];
   days: number;
   best: number;
+  /** The best day in each city. Saves from before it was written down have none, because `best` doesn't say where. */
+  bestIn?: Partial<Record<CityId, number>>;
   /** What their last few days scored, latest last. Saves from before the chart start with none. */
   recent: { day: number; points: number }[];
   /** What they look like, once they've said. */
@@ -228,6 +230,7 @@ export function loadoutFor(save: Save): Loadout {
     perks: Object.fromEntries(PERK_LIST.filter(({ id, titles }) => titles && rank(save, id) > 0).map(({ id }) => [id, rank(save, id)])),
     companies: knownBy(save),
     ...(levelFor(save.points).number >= OPENS_AT.comebacks && { comebacks: COMEBACK.chance }),
+    ...(levelFor(save.points).number >= CITY_GROWS.from && { cityRamp: CITY_GROWS.times }),
   };
 }
 
@@ -377,6 +380,7 @@ export function bank(save: Save, run: Run): Save {
     history: historyWith(save, run),
     days: day,
     best: Math.max(save.best, total),
+    bestIn: { ...save.bestIn, [city]: Math.max(save.bestIn?.[city] ?? 0, total) },
     recent: [...save.recent, { day, points: total }].slice(-RECENT),
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
     shown: run.market.recent,

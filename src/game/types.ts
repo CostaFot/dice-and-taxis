@@ -1229,6 +1229,8 @@ export interface Loadout {
   companies?: Partial<Record<CompanyId, number>>;
   /** The chance at each stop that an old encounter comes back. Only there once their level's high enough. */
   comebacks?: number;
+  /** What the city's ramp is multiplied by. Only there once their level's high enough. */
+  cityRamp?: number;
 }
 
 export type SkinId = 'one' | 'two' | 'three' | 'four' | 'five' | 'six';

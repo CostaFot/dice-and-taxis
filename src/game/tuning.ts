@@ -292,6 +292,9 @@ export const TIGHTER = { from: 12, every: 3, minutes: 1, most: 6 };
 /** Minutes off every deadline for where the day is. Normal City is the easy one, and each one that opens after it is a bit harder. */
 export const CITY_TIGHTER: Record<CityId, number> = { normal: 0, future: 1, fantasy: 2, eldritch: 2.5 };
 
+/** From this level the ramp grows by this much, because a regular doesn't notice the small one. `times: 1` keeps it flat. */
+export const CITY_GROWS = { from: 18, times: 2 };
+
 /**
  * How many journeys a driver has to finish with you before each thing about them comes out, and
  * then their talent. Four or five journeys get finished in a day, out of 50 people who might turn up,

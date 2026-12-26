@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
 import { loadoutFor, tighterAt } from '../src/game/progress.ts';
 import { advanceEncounter, choose, encounterWeight } from '../src/game/ride.ts';
-import { CITY_TIGHTER, COMEBACK, OPENS_AT } from '../src/game/tuning.ts';
+import { CITY_GROWS, CITY_TIGHTER, COMEBACK, OPENS_AT } from '../src/game/tuning.ts';
+import { cityTighter } from '../src/game/run.ts';
 import { timeLeft } from '../src/game/time.ts';
 import type { Ride } from '../src/game/types.ts';
 import { play, STYLES } from '../scripts/bot.ts';
@@ -76,5 +77,13 @@ describe('the cities', () => {
     expect(cities.map((city) => CITY_TIGHTER[city])).toEqual([0, 1, 2, 2.5]);
     const spare = cities.map((city) => timeLeft(newRun({ city })).full);
     expect(spare.map((full) => (spare[0] as number) - full)).toEqual([0, 1, 2, 2.5]);
+  });
+});
+
+describe('the city ramp at a high level', () => {
+  it('doubles from level 18', () => {
+    expect(loadoutFor(at(CITY_GROWS.from - 1)).cityRamp).toBeUndefined();
+    const run = newRun({ city: 'fantasy', loadout: loadoutFor(at(CITY_GROWS.from)) });
+    expect(cityTighter(run)).toBe(CITY_TIGHTER.fantasy * CITY_GROWS.times);
   });
 });

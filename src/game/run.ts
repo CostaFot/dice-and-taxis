@@ -58,6 +58,9 @@ import type {
 /** How many appointments there are today. */
 export const journeysIn = (run: Pick<Run, 'journeys'>): number => run.journeys ?? JOURNEYS;
 
+/** Minutes the city takes off every deadline. */
+export const cityTighter = (run: Pick<Run, 'city' | 'loadout'>): number => CITY_TIGHTER[run.city ?? 'normal'] * (run.loadout.cityRamp ?? 1);
+
 export const tierOf = (run: Run): Tier => TIERS[run.index] as Tier;
 
 export const cityFor = (run: Pick<Run, 'city'>): City => cityOf(run.city ?? 'normal');
@@ -301,7 +304,7 @@ function planJourney(run: Run, { id }: Appointment, { from, to }: Trip, fromName
   const tier = tierOf(run);
   // The deadline is set as if it were an ordinary day. What's going on is your problem.
   const plain = minutesFor(findRoute(from, to), []);
-  const window = Math.round(plain + tier.slack + run.loadout.extraMinutes - CITY_TIGHTER[cityFor(run).id]);
+  const window = Math.round(plain + tier.slack + run.loadout.extraMinutes - cityTighter(run));
   return {
     appointment: id,
     from,
