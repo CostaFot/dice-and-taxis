@@ -20,8 +20,7 @@ export const ONAIR_TRAITS: readonly Trait[] = [
   { id: 'goesWithAnything', name: 'Goes with anything', blurb: 'Adds 1 to every roll. She’s a potato.', when: { always: 1 } },
 
   /* Misty Overcast */
-  { id: 'sympathyVote', name: 'Sympathy vote', short: 'Sympathy', blurb: 'A bad stop brings a donation. At 2, her next roll gets 2 added and can’t be a disaster.' },
-  { id: 'expectsTheWorst', name: 'Expects the worst', short: 'Gloomy', blurb: 'Takes 1 off the roll after a good one.', when: { afterGood: -1 } },
+  { id: 'sympathyVote', name: 'Sympathy vote', short: 'Sympathy', blurb: 'A bad stop brings a donation. At 2, her next roll gets 3 added and can’t be a disaster.' },
   { id: 'toldYouSo', name: 'Told you so', blurb: 'Adds 2 when something’s going on in the city.', when: { happening: 2 } },
 
   /* Lyra Limelight */
@@ -71,8 +70,8 @@ export const ONAIR_FORMS: readonly Form[] = [
     id: 'sunnySpell',
     trait: 'sympathyVote',
     name: 'Sunny spell',
-    does: 'Adds 2 to the next roll, which can’t be a disaster. That uses up all of them.',
-    when: { always: 2 },
+    does: 'Adds 3 to the next roll, which can’t be a disaster. That uses up all of them.',
+    when: { always: 3 },
     softens: true,
     spends: true,
     says: 'Everybody’s being nice to me. I don’t know where to look.',
@@ -179,7 +178,7 @@ export const ONAIR: readonly Driver[] = [
     short: 'Misty',
     pronouns: she,
     stars: 1,
-    traits: ['sympathyVote', 'expectsTheWorst'],
+    traits: ['sympathyVote'],
     hidden: 'toldYouSo',
     price: 1,
     willing: 0.9,
