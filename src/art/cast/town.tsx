@@ -269,11 +269,18 @@ const Tanaka: Drawing = ({ mood }) => (
     <circle cx={35} cy={76} r={2.8} fill="#FFF" strokeWidth={2.2} />
     <circle cx={85} cy={76} r={2.8} fill="#FFF" strokeWidth={2.2} />
     {/* You've got nine seconds. */}
-    <path d="M82 124c-2-9 2-16 10-17l12 3 4 14z" fill="#F3CDAE" />
-    <path d="M84 119l25-4 1 9H83z" fill="#FFF" />
-    <circle cx={96} cy={108} r={8.5} fill="#FFF" stroke="#8A93AD" strokeWidth={6.5} />
-    <circle cx={96} cy={108} r={11.5} strokeWidth={2.5} />
-    <path d="M96 108v-5M96 108l4 2" strokeWidth={2.5} />
+    <g transform="translate(92 95) rotate(8) scale(0.9) translate(-85 -103)">
+      <path d="M85 69v10" strokeWidth={10} />
+      <path d="M77 68h16" strokeWidth={7} />
+      <path d="M104 82l8-7" strokeWidth={7} />
+      <circle cx={85} cy={103} r={27} fill="#FFC72E" />
+      <circle cx={85} cy={103} r={20} fill="#FFF" strokeWidth={2.8} />
+      <path d="M85 103V86A17 17 0 0 1 101 109z" fill="#D3354A" stroke="none" />
+      <path d="M85 85v4M103 103h-4M85 121v-4M67 103h4" strokeWidth={2.6} />
+      <path d="M85 103V88M85 103l13 5" strokeWidth={3.4} />
+      <circle cx={85} cy={103} r={2.8} fill={INK} stroke="none" />
+    </g>
+    <path d="M68 124c-4-12 2-20 11-18l6 8-3 10z" fill="#F3CDAE" />
   </Ink>
 );
 

@@ -108,6 +108,8 @@ const Norman: Drawing = ({ mood }) => (
 
 const Bernadette: Drawing = ({ mood }) => (
   <Ink>
+    <circle cx={60} cy={52} r={47} fill="#FFE27A" stroke="none" />
+    <path d="M60 52L22 24M60 52L40 8M60 52L80 8M60 52L98 24M60 52L108 56M60 52L12 56" stroke="#FFF6C2" strokeWidth={6} />
     <path d="M60 8c-30 0-37 28-38 58-1 24-10 34-12 56h100c-2-22-11-32-12-56C97 36 90 8 60 8z" fill="#2F3480" />
     <path d="M29 84c8 18 54 18 62 0l5 26c-20 14-52 14-72 0z" fill="#FFF" />
     <path d="M60 25c-21 0-30 15-30 36s11 35 30 35 30-14 30-35-9-36-30-36z" fill="#FFF" />
@@ -207,8 +209,8 @@ const Gloria: Drawing = ({ mood }) => (
 
 const Handbrake: Drawing = ({ mood }) => (
   <Ink>
-    <path d="M10 122c2-22 18-30 50-30s48 8 50 30z" fill="var(--violet)" />
-    <path d="M36 96q24 20 48 0l-6-10H42z" fill="#5A22CC" />
+    <path d="M10 122c2-22 18-30 50-30s48 8 50 30z" fill="#2B2440" />
+    <path d="M36 96q24 20 48 0l-6-10H42z" fill="#453A66" />
     <path d="M51 104v12M69 104v12" stroke="#FFF" strokeWidth={3} />
     <path d="M60 34c-18 0-25 12-25 28s11 32 25 32 25-16 25-32-7-28-25-28z" fill="#8F5A3A" />
     {mood === 'calm' ? (
@@ -306,6 +308,8 @@ const Tiny: Drawing = ({ mood }) => (
 
 const Voss: Drawing = ({ mood }) => (
   <Ink>
+    {/* The monitor hasn't been switched off either. */}
+    <path d="M-2 40h20l6-16 8 34 7-18h8M82 40h8l6-22 7 36 5-14h14" stroke="#9CFF8A" strokeWidth={4} />
     <path d="M12 122c2-22 18-30 48-30s46 8 48 30z" fill="#FFF" />
     <path d="M44 92l16 18 16-18-6-6H50z" fill="var(--teal)" />
     <path d="M36 95c-2 14 4 22 12 22M84 95c1 7 0 12-3 16" stroke="#5C4152" strokeWidth={4} />
@@ -320,35 +324,21 @@ const Voss: Drawing = ({ mood }) => (
       <path d="M46 28c-3-4-8 0-3 5l3 3 3-3c5-5 0-9-3-5zM72 25c-3-4-8 0-3 5l3 3 3-3c5-5 0-9-3-5z" />
     </g>
     <path d="M42 68q8 6 15 1M63 69q8 5 15-1" stroke="#92567A" strokeWidth={3.5} />
-    {mood === 'bad' ? (
-      <>
-        <circle cx={49.5} cy={61} r={7.5} fill="#FFF" strokeWidth={2.8} />
-        <circle cx={71} cy={61} r={5} fill="#FFF" strokeWidth={2.8} />
-        <circle cx={49.5} cy={61} r={1.8} fill={INK} stroke="none" />
-        <circle cx={71} cy={61} r={2.8} fill={INK} stroke="none" />
-        <path d="M80 54l4-2M81 59l5 0" strokeWidth={2.5} />
-      </>
-    ) : mood === 'good' ? (
-      <>
-        <path d="M44 62h11" />
-        <circle cx={70} cy={61} r={5.5} fill="#FFF" strokeWidth={2.8} />
-        <circle cx={70} cy={61.5} r={2.7} fill={INK} stroke="none" />
-        <path d="M63 50q7-5 14-1" strokeWidth={3} />
-      </>
-    ) : (
-      <>
-        <circle cx={49.5} cy={62} r={5.5} fill="#FFF" strokeWidth={2.8} />
-        <circle cx={70.5} cy={62} r={5.5} fill="#FFF" strokeWidth={2.8} />
-        <circle cx={49.5} cy={64} r={2.5} fill={INK} stroke="none" />
-        <circle cx={70.5} cy={64} r={2.5} fill={INK} stroke="none" />
-        <path d="M43 62c0-9 13-9 13 0zM64 62c0-9 13-9 13 0z" fill="#CB9067" strokeWidth={2.8} />
-      </>
-    )}
+    {/* One's open much further than the other, and has been since Tuesday. */}
+    <circle cx={49} cy={62} r={mood === 'good' ? 7 : 9} fill="#FFF" strokeWidth={2.8} />
+    <circle cx={72} cy={62} r={mood === 'good' ? 5 : 6} fill="#FFF" strokeWidth={2.8} />
+    <circle cx={49} cy={62} r={mood === 'bad' ? 1.6 : 2.6} fill={INK} stroke="none" />
+    <circle cx={72} cy={62} r={mood === 'bad' ? 2.8 : 2} fill={INK} stroke="none" />
+    <path d={mood === 'good' ? 'M40 50q8-7 17-1M65 52q7-3 13 1' : 'M39 49q8-9 18-2M65 54l13-2'} strokeWidth={3.2} />
     <path d="M57.5 72q3 2 5 0" strokeWidth={2.5} />
     <path d={mood === 'good' ? 'M52 77q9 5 16-2' : mood === 'bad' ? 'M53 78q4-3 7 0t7 0' : 'M54 77h12'} strokeWidth={3} />
     <path d="M85 98h22l-3 24H88z" fill="#F8F1E0" />
     <path d="M85 105h21" stroke="#A25620" strokeWidth={6} />
     <path d="M92 92c-3-4 3-5 0-10M100 92c-3-4 3-5 0-10" stroke="#FFF" strokeWidth={3} />
+    <path d="M34 40q26-12 52 0" stroke="#3B3440" strokeWidth={4.5} />
+    <circle cx={74} cy={32} r={12} fill="#DDEAF2" />
+    <circle cx={74} cy={32} r={3} fill={INK} stroke="none" />
+    <path d="M67 29q2-5 7-5" stroke="#FFF" />
   </Ink>
 );
 
@@ -440,7 +430,9 @@ const Cabby: Drawing = ({ mood }) => (
 
 const Vesper: Drawing = ({ mood }) => (
   <Ink>
-    <path d="M6 124c0-14 8-26 20-30L16 44l34 44h20l34-44-10 50c12 4 20 16 20 30z" fill="#2A0F3E" />
+    {/* The moon's behind him. It's always behind him. */}
+    <circle cx={60} cy={48} r={45} fill="#B9A3DA" stroke="none" />
+    <path d="M6 124c0-14 8-26 20-30L16 44l34 44h20l34-44-10 50c12 4 20 16 20 30z" fill="#7A1F4B" />
     <path d="M22 54l28 38h20l28-38-9 38-29 32-29-32z" fill="var(--flame)" />
     <path d="M50 92h20l4 14-14 12-14-12z" fill="#FFF" />
     <circle cx={60} cy={99} r={4.5} fill="var(--flame)" strokeWidth={2.8} />
