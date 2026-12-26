@@ -170,6 +170,9 @@ export const marked = (): CityId | null => markedIn(expecting(state.save));
 export const isBack = (): boolean => expecting(state.save).inspectorBack;
 
 export const game = {
+  /** For a screen that's changed without the game changing, so that a tap meant for the last one doesn't press it. */
+  settle,
+
   /** Another day. It has to be somewhere, so that's the first question, once there's more than one answer. */
   start(): void {
     const [only, ...others] = open();

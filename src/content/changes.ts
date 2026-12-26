@@ -26,8 +26,8 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     version: '0.47.0',
     date: '2026-12-26',
     changes: [
-      { says: 'A car that’s a long way off now gets to you much sooner. It costs the same minutes.' },
-      { says: 'A driver who cancels can now be seen leaving. At speed.' },
+      { says: 'The wait for a car that’s a long way off now goes by much faster. You lose the same minutes as before.' },
+      { says: 'You can now watch a driver who cancels leave. They don’t hang about.' },
     ],
   },
   {

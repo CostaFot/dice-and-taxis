@@ -114,12 +114,12 @@ export const SWITCHES: Record<FeelId, { name: string; says: string; look: string
   },
   pickup: {
     name: 'Short waits',
-    says: 'A car that’s a long way off gets to you sooner than it should. It costs the same minutes.',
+    says: 'The wait for a car that’s a long way off goes by faster. You lose the same minutes either way.',
     look: 'Pick somebody far away. Is there still time to read what they say?',
   },
   getaway: {
     name: 'Drivers make a run for it',
-    says: 'One who cancels spins round and leaves the map in a hurry.',
+    says: 'A driver who cancels spins round and drives off the map in a hurry.',
     look: 'Get cancelled on. Do you know what happened before the screen tells you?',
   },
 };

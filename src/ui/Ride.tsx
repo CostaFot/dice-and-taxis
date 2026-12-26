@@ -46,15 +46,19 @@ export function Says({ driver: id, says, gossip }: Pick<RideState, 'driver' | 's
 /** Everything from booking them to getting out, and them not turning up. */
 export function Road({ run, ride }: { run: Run; ride: RideState }) {
   const fled = useGetaway(run);
-  // While they're leaving it's still the screen you were waiting on, so the map stays where it is.
-  return run.phase === 'cancelled' && fled === undefined ? <Cancelled run={run} ride={ride} /> : <Ride run={run} ride={ride} fled={fled} />;
+  if (run.phase !== 'cancelled') return <Ride run={run} ride={ride} />;
+  if (fled === undefined) return <Cancelled run={run} ride={ride} />;
+  // While they're leaving it's still the screen you were waiting on, so the map stays where it is. The money isn't back
+  // until the app's said why.
+  const before: Run = { ...run, phase: 'pickup', money: run.money - ride.fare - forBeingLeft(run.loadout) };
+  return <Ride run={before} ride={ride} fled={fled} />;
 }
 
 /** Waiting for the car, then sitting in it. */
 function Ride({ run, ride, fled }: { run: Run; ride: RideState; fled?: number }) {
   const d = driver(ride.driver);
   const leaving = fled !== undefined;
-  const waiting = run.phase === 'pickup' || leaving;
+  const waiting = run.phase === 'pickup';
   const turn = useTurn(run, ride);
   const { deadline, appointment: id } = run.journey;
   const { title, place } = appointment(id);

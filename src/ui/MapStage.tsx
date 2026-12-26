@@ -131,7 +131,7 @@ export function MapStage({ run, selected, raging, fled, children }: MapStageProp
   // In the middle of what the top bar leaves.
   const closeUp = ({ x, y }: { x: number; y: number }): View => ({ x, y: y - (CLOSE_UP / shape.width) * (inset.top / 2), width: CLOSE_UP });
   /** They're on the way to you, or were until a moment ago. */
-  const coming = ride !== null && (phase === 'pickup' || fled !== undefined);
+  const coming = ride !== null && phase === 'pickup';
   let target: View;
   if (car) {
     target = closeUp(car);

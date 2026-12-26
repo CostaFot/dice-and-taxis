@@ -3,7 +3,7 @@ import { FEEL } from '../feel.ts';
 import { still } from '../fx/Burst.tsx';
 import type { Point } from '../game/city.ts';
 import type { Run } from '../game/types.ts';
-import { useStore } from './store.ts';
+import { game, useStore } from './store.ts';
 
 const { turns, leaves } = FEEL.getaway;
 
@@ -56,8 +56,11 @@ export function useGetaway(run: Run): number | undefined {
     const step = (now: number) => {
       began ??= now;
       const gone = (now - began) / 1000;
-      if (gone >= turns + leaves) watched = which;
-      else frame = requestAnimationFrame(step);
+      if (gone >= turns + leaves) {
+        watched = which;
+        // The button's only just turned up.
+        game.settle();
+      } else frame = requestAnimationFrame(step);
       setSeconds(gone);
     };
     frame = requestAnimationFrame(step);
