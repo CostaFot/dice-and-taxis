@@ -30,6 +30,8 @@ export const SHORT = { days: 3, journeys: 2 };
 export const QUICK = { slots: [0, 4] } as const;
 /** Missing this many appointments ends the day. */
 export const LIVES = 2;
+/** The share of an appointment's pay that a really good excuse still gets you when you miss it. Nothing gets you a third miss. */
+export const EXCUSE = 0.5;
 export const START_MONEY = 80;
 /** And this much more for each rank of the rainy day fund. */
 export const SAVINGS = 10;

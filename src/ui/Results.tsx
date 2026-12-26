@@ -39,10 +39,10 @@ function verdict(result: JourneyResult): string {
   }
 }
 
-const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay', 'early'];
+const ORDER: readonly LedgerKind[] = ['fare', 'cost', 'refund', 'reward', 'pay', 'excused', 'early'];
 
 /** Where it came from, for the lines you couldn't tell from their name. */
-const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'for being on time' };
+const WHY: Partial<Record<LedgerKind, string>> = { reward: 'on the way', pay: 'for being on time', excused: 'half the pay' };
 
 /** Why there isn't a next one. */
 const NO_MORE: Record<Exclude<Ending, 'complete'>, string> = {

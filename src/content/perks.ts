@@ -208,7 +208,7 @@ const list: Perk[] = [
   {
     id: 'excuse',
     name: 'A really good excuse',
-    blurb: 'Survive one more missed appointment each day.',
+    blurb: 'Missed appointments still pay half. They believe you.',
     ranks: 1,
     fromLevel: 7,
   },

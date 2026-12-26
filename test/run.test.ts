@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { CONDITION_LIST, CONDITIONS } from '../src/content/conditions.ts';
 import { cityOf, findRoute, stretches } from '../src/game/city.ts';
 import { advance, perform } from '../src/game/engine.ts';
+import { toFive } from '../src/game/money.ts';
 import { bank, journeysOn, levelFor, loadoutFor, milestoneOf, newSave, perkChoices, perksOwed, scoreRun, takePerk } from '../src/game/progress.ts';
 import { endingOf, minutesFor, moveOn, nextConditions, nextUp, startRun, waysBetween } from '../src/game/run.ts';
 import { isIn } from '../src/game/trouble.ts';
-import { DETOUR, JOURNEYS, levelCost, SCORE } from '../src/game/tuning.ts';
+import { DETOUR, EXCUSE, JOURNEYS, levelCost, SCORE } from '../src/game/tuning.ts';
 import { play, STYLES, type Style } from '../scripts/bot.ts';
 import type { Band, DriverId, Highlight, JourneyResult, Ride, Run } from '../src/game/types.ts';
 import { booking, fork, newRun, riding, until } from './helpers.ts';
@@ -40,6 +41,18 @@ describe('a day', () => {
     perform(run, { type: 'skip' });
     perform(run, { type: 'continue' });
     expect(run).toMatchObject({ phase: 'brief', index: 1, misses: 1 });
+    perform(run, { type: 'start' });
+    perform(run, { type: 'skip' });
+    perform(run, { type: 'continue' });
+    expect(run).toMatchObject({ phase: 'over', ending: 'late' });
+  });
+
+  it('pays half for a missed appointment with a really good excuse, and still ends on the second', () => {
+    const run = booking({ loadout: loadoutFor({ ...newSave(), perks: { excuse: 1 } }) });
+    const before = run.money;
+    perform(run, { type: 'skip' });
+    expect(run.money).toBe(before + toFive(run.journey.pay * EXCUSE));
+    perform(run, { type: 'continue' });
     perform(run, { type: 'start' });
     perform(run, { type: 'skip' });
     perform(run, { type: 'continue' });
