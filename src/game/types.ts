@@ -524,7 +524,7 @@ export type TraitId =
 
 /** What can be true when the dice go, for anyone who drives differently because of it. */
 /** `happening` is anything going on around the car, `event` is when that's what they've run into, and `chased` is when it's the inspector. */
-export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'event' | 'night' | 'chased';
+export type Moment = 'always' | 'first' | 'afterGood' | 'afterBad' | 'hurried' | 'happening' | 'event' | 'weather' | 'night' | 'chased';
 
 /**
  * What a trait does. What a driver has turned into, a deal they've struck and a debt they've left
@@ -1150,7 +1150,11 @@ export type PerkId =
   | 'meter'
   | 'unofficialPen'
   | 'filingDevice'
-  | 'rubberStamp';
+  | 'rubberStamp'
+  | 'weatherEye'
+  | 'lanyard'
+  | 'guildCard'
+  | 'tideTable';
 
 export interface Perk {
   id: PerkId;
@@ -1162,6 +1166,8 @@ export interface Perk {
   fromLevel: number;
   /** Nor before the player's seen the inspector in this city, because it's no use to anybody else. */
   after?: CityId;
+  /** Nor while this city isn't open to them, because it only works there. */
+  city?: CityId;
   unlocks?: AbilityId;
   /** For one that's at work on every ride, what each rank makes the player. */
   titles?: readonly Title[];

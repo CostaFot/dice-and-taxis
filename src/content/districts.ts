@@ -4,7 +4,7 @@ import type { CityId, District, DistrictId } from '../game/types.ts';
  * Where they are is in each city's `map.ts`. This is what they're like. `like` is the district in
  * Normal City that's nearest to it in spirit: anything said about that one goes for this one too.
  */
-const list: Record<CityId, readonly District[]> = {
+export const DISTRICTS_IN: Record<CityId, readonly District[]> = {
   normal: [
     { id: 'muchHonking', name: 'Much Honking', plain: 'Downtown', weights: { traffic: 1.5, conflict: 1.6 } },
     { id: 'contraflow', name: 'The Contraflow', plain: 'Financial district', weights: { opportunity: 1.6, police: 1.4 } },
@@ -48,14 +48,14 @@ const list: Record<CityId, readonly District[]> = {
 };
 
 export const DISTRICTS = Object.fromEntries(
-  Object.values(list)
+  Object.values(DISTRICTS_IN)
     .flat()
     .map((district) => [district.id, district]),
 ) as Record<DistrictId, District>;
 
 /** Some words that name districts in Normal City, for somebody who isn’t there. It’s the nearest thing to each of them. */
 export const nearestTo = (text: string, city: CityId): string =>
-  list[city].reduce((said, { name, like }) => (like ? said.replace(DISTRICTS[like].name, name.replace(/^The /, 'the ')) : said), text);
+  DISTRICTS_IN[city].reduce((said, { name, like }) => (like ? said.replace(DISTRICTS[like].name, name.replace(/^The /, 'the ')) : said), text);
 
 /** What a list that goes by district has for this one. Away from Normal City that's often what it has for the nearest thing to it. */
 export const forDistrict = <T>(list: Partial<Record<DistrictId, T>> | undefined, id: DistrictId): T | undefined => list?.[id] ?? list?.[DISTRICTS[id].like ?? id];

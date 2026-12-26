@@ -303,6 +303,7 @@ const momentsNow = (run: Run, ride: Ride, item: Encounter, conditions: readonly 
   ...(timeLeft(run).hurry === 'calm' ? [] : (['hurried'] as const)),
   ...(conditions.length > 0 ? (['happening'] as const) : []),
   ...(item.needs ? (['event'] as const) : []),
+  ...(conditions.some(({ group }) => group === 'weather') ? (['weather'] as const) : []),
   ...(run.journey.night ? (['night'] as const) : []),
   ...(item.chases ? (['chased'] as const) : []),
 ];

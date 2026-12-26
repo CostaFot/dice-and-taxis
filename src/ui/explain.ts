@@ -123,6 +123,7 @@ const WHEN: Record<Moment, [string, RegExp]> = {
   hurried: [`every roll when you’ve got fewer than ${SOON} minutes to spare`, /to spare/i],
   happening: ['every roll where something’s going on in the city', /going on/i],
   event: ['every roll that’s down to what’s going on in the city', /going on/i],
+  weather: ['every roll in any weather', /weather/i],
   night: ['every roll after dark', /after dark/i],
   chased: ['the roll when an inspector’s caught you', /inspector/i],
 };

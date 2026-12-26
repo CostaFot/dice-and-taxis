@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.52.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'There’s a new perk for bad weather, and good weather. It’s a golf umbrella.' },
+      { says: 'Future City, Fantasy City and Eldritch City now have a perk each. You’re offered it once the city’s open to you.' },
+    ],
+  },
+  {
     version: '0.51.0',
     date: '2026-12-26',
     changes: [

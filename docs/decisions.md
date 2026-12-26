@@ -1149,6 +1149,13 @@ Five encounters came with them, because there was only one with a criminal in it
 well organised, polite and not very good at it. They're about that and not about where anybody's from.
 Anybody who'd have a word to say to them has one. Don Meteretti's got one in all five, because he knows them.
 
+**A perk for the weather, and one for each city that isn't open from the start.** MikeFot asked for those on 26 December
+2026. The golf umbrella adds 1, then 2, to every roll while there's weather of any kind, pleasant or not. It's on top of
+Person of interest, which is only about running into what's going on. The visitor's lanyard, guild membership and tide
+table add 1 to every roll in Future, Fantasy and Eldritch City. One rank each, because every roll in a city is far more
+than one kind of encounter. They're offered once that city's open, and they're listed by district, so they can't work
+anywhere else. Eldritch City still has no inspector perk. How it all looks and reads is Claude's.
+
 ## Three taxi companies
 
 From Costa's brother, in [issue 3](https://github.com/CostaFot/dice-and-taxis/issues/3). Every driver works for one of

@@ -177,7 +177,8 @@ const owned = (save: Save): number => PERK_LIST.reduce((sum, perk) => sum + rank
 
 const available = (save: Save): Perk[] => {
   const level = levelFor(save.points).number;
-  return PERK_LIST.filter((perk) => rank(save, perk.id) < perk.ranks && perk.fromLevel < level && (!perk.after || save.inspector[perk.after] !== undefined));
+  const cities = citiesFor(save);
+  return PERK_LIST.filter((perk) => rank(save, perk.id) < perk.ranks && perk.fromLevel < level && (!perk.after || save.inspector[perk.after] !== undefined) && (!perk.city || cities.includes(perk.city)));
 };
 
 /** How many of the scores to beat their best day has got past. */
