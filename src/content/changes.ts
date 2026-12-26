@@ -27,7 +27,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     date: '2026-12-26',
     changes: [
       { says: 'You can now ask Clementine for a wish when a roll has only gone Fine. It becomes Brilliant.' },
-      { says: 'A wish is ƒ20, one at a time, and 1 off every roll until you pay. Her card’s a lot shorter, and the dashboard says when a wish is ready.' },
+      { says: 'A wish is ƒ20, one at a time, and 1 off every roll until you pay. Her card’s a lot shorter.' },
     ],
   },
   {
