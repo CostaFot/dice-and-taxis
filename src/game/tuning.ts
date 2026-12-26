@@ -276,6 +276,9 @@ export const OPENS_AT = {
  */
 export const COMEBACK = { chance: 0.35, dice: -1 };
 
+/** Deadlines get tighter past `from`: `minutes` less on every journey for each `every` levels, and never more than `most`. */
+export const TIGHTER = { from: 12, every: 2, minutes: 1, most: 6 };
+
 /**
  * How many journeys a driver has to finish with you before each thing about them comes out, and
  * then their talent. Four or five journeys get finished in a day, out of 50 people who might turn up,

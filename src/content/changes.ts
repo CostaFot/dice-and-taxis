@@ -25,7 +25,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
   {
     version: '0.47.0',
     date: '2026-12-26',
-    changes: [{ says: 'From level 12, some things that have happened to you can happen again. It’s harder the second time, and going well is worth more.' }],
+    changes: [{ says: 'From level 12, some things that have happened to you can happen again. It’s harder the second time, and going well is worth more.' }, { says: 'Past level 12, deadlines get a little tighter as you go up.' }],
   },
   {
     version: '0.46.0',

@@ -1358,3 +1358,6 @@ That's from 300 days of each on 25 December 2026.
 From MikeFot, 26 December 2026: a high-level passenger wins too much. From level 12, six common encounters can come back
 harder, once you have had the first one: -1 on the dice, costlier when they go wrong, better paid when they go right,
 and none of the trait specials. At most one a journey. `returns.ts` has them and `COMEBACK` in `tuning.ts` how often.
+
+Deadlines tighten too (MikeFot, 26 December 2026): from level 14, a minute comes off every journey for each two levels past
+12, six at most (`TIGHTER`). In 200 bot days at level 25 with his perks, that took finished days from 96% to 81%.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
-import { loadoutFor } from '../src/game/progress.ts';
+import { loadoutFor, tighterAt } from '../src/game/progress.ts';
 import { advanceEncounter, choose, encounterWeight } from '../src/game/ride.ts';
 import { COMEBACK, OPENS_AT } from '../src/game/tuning.ts';
 import type { Ride } from '../src/game/types.ts';
@@ -59,5 +59,12 @@ describe('an old encounter coming back', () => {
       }
     }
     expect(had).toBeGreaterThan(40);
+  });
+});
+
+describe('deadlines at high levels', () => {
+  it('lose a minute every two levels past 12, and six at most', () => {
+    expect([1, 12, 13, 14, 18, 24, 40].map(tighterAt)).toEqual([0, 0, 0, 1, 3, 6, 6]);
+    expect(loadoutFor(at(18)).extraMinutes).toBe(-3);
   });
 });

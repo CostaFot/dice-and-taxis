@@ -11,7 +11,7 @@ import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
 import type { StartOptions } from './run.ts';
 import { trackAfter } from './track.ts';
-import { CHASE, COMEBACK, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, SHORT, START_MONEY, TRACK } from './tuning.ts';
+import { CHASE, COMEBACK, JOURNEYS, levelCost, LIVES, LOYALTY, MARKET, OPENS_AT, SAVINGS, SCORE, SHORT, START_MONEY, TIGHTER, TRACK } from './tuning.ts';
 import type { AbilityId, CityId, CompanyId, ConditionId, DriverId, Highlight, Loadout, Loyalty, MeterId, Perk, PerkId, Review, Run, You } from './types.ts';
 
 export interface Trip {
@@ -193,6 +193,9 @@ export function takePerk(save: Save, id: PerkId): Save {
   return { ...save, perks: { ...save.perks, [id]: rank(save, id) + 1 } };
 }
 
+/** Minutes that come off every deadline at this level. */
+export const tighterAt = (level: number): number => Math.min(TIGHTER.most, Math.max(0, Math.floor((level - TIGHTER.from) / TIGHTER.every)) * TIGHTER.minutes);
+
 export function loadoutFor(save: Save): Loadout {
   const abilities: AbilityId[] = ['sobStory', 'check'];
   for (const perk of PERK_LIST) {
@@ -205,7 +208,7 @@ export function loadoutFor(save: Save): Loadout {
     cooldownScale: 0.85 ** rank(save, 'shameless'),
     freeRefresh: rank(save, 'refresher') > 0,
     lives: LIVES + rank(save, 'excuse'),
-    extraMinutes: rank(save, 'early'),
+    extraMinutes: rank(save, 'early') - tighterAt(levelFor(save.points).number),
     acceptBonus: 0.05 * rank(save, 'handshake'),
     lateRefund: 0.3 * rank(save, 'insurance'),
     waits: rank(save, 'meter') > 0,
