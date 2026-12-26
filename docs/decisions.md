@@ -1408,3 +1408,10 @@ its deadlines, and Future, Fantasy and Eldritch City take 1, 2 and 2.5 minutes o
 everybody. Before this the other cities were a little easier than Normal City in the simulator. From level 18 the ramp
 doubles (`CITY_GROWS`), because at a high level the small one didn't show. Each city's card has stars for it
 (`DIFFICULTY`) and the best day there (`bestIn`).
+
+## Going back
+
+The phone's back button and the back swipe get out of one thing at a time: a card, a dossier, then the screen, which
+goes to the home screen. A page of the home screen goes to the home screen. From the home screen itself it leaves the
+game. It never brings anything back, so a roll that's happened stays happened, and a day that's left this way is
+carried on with like any other (`src/ui/back.ts`).
