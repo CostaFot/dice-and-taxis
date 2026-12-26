@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAY_DONE, EVERY_DAY, SHORT_DAYS } from '../src/content/words.ts';
+import { DAY_DONE, EVERY_DAY, QUICK_DAYS, SHORT_DAYS, UNDECIDED } from '../src/content/words.ts';
 import { JOURNEYS, SHORT } from '../src/game/tuning.ts';
 import type { JourneyResult, Run } from '../src/game/types.ts';
 import { lineFor, sayToday } from '../src/ui/today.ts';
@@ -31,8 +31,17 @@ describe('what the home screen says about today', () => {
     expect(lineFor(SHORT.days + EVERY_DAY.length + 1)).toBe(EVERY_DAY[0]);
   });
 
+  it('has no number in it until they’ve said how long the day is', () => {
+    expect(UNDECIDED.filter((line) => /\d|\b(two|five)\b/i.test(line))).toEqual([]);
+    expect(UNDECIDED).toContain(sayToday(SHORT.days + 1, null));
+    expect(sayToday(SHORT.days, null)).toBe(SHORT_DAYS[SHORT.days - 1]);
+    const quick = newRun();
+    quick.quick = true;
+    quick.journeys = 2;
+    expect(QUICK_DAYS).toContain(sayToday(6, quick));
+  });
+
   it('doesn’t change until something’s happened', () => {
-    expect(sayToday(6, null)).toBe(lineFor(6));
     expect(sayToday(6, newRun())).toBe(lineFor(6));
   });
 

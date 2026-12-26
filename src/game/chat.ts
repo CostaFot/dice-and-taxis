@@ -2,6 +2,7 @@ import { CHAT } from '../content/chat.ts';
 import { encounter as encounterById } from '../content/encounters.ts';
 import { tripsWith } from './familiar.ts';
 import { chance, pickWeighted, type Rng } from './rng.ts';
+import { slotOf } from './run.ts';
 import { timeLeft, toRead, untilNext } from './time.ts';
 import { JOURNEYS, REVIEW } from './tuning.ts';
 import type { ActiveEncounter, Chat, Chose, Fact, Ride, Run } from './types.ts';
@@ -46,7 +47,7 @@ export function factsNow(run: Run, ride: Ride): Set<Fact> {
     tipped: fare > asked * REVIEW.tipped,
     round: journey.event !== undefined && journey.way === 1,
     first: index === 0,
-    last: index === JOURNEYS - 1,
+    last: slotOf(run) === JOURNEYS - 1,
     night: journey.night,
     early: spare >= EARLY,
     late: spare < 0,

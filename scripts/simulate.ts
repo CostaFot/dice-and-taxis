@@ -29,13 +29,13 @@ const basics = (save: Save): boolean => CITY === 'normal' && onBasics(save);
 const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / Math.max(1, values.length);
 const percent = (value: number) => `${(value * 100).toFixed(0)}%`.padStart(4);
 
-function report(label: string, save: Save, style: Style) {
+function report(label: string, save: Save, style: Style, quick = false) {
   const runs: Run[] = [];
   const traces: Trace[] = [];
   for (let seed = 1; seed <= DAYS; seed++) {
     // The inspector's about as often as he would be for one person playing every day.
     const chase = seed % CHASE.every[0] === 0 ? { chase: { again: seed % 2 === 0 } } : {};
-    const run = startRun({ seed: seed * 7907, city: CITY, loadout: loadoutFor(save), known: save.known, basics: basics(save), ...chase });
+    const run = startRun({ seed: seed * 7907, city: CITY, loadout: loadoutFor(save, quick), known: save.known, basics: basics(save), quick, ...(!quick && chase) });
     traces.push(play(run, style));
     runs.push(run);
   }
@@ -58,6 +58,9 @@ console.log(`${DAYS} days each, in ${CITY}. "on time" is per journey, for those 
 for (const style of STYLES) report(`${style.name}, new player`, newSave(), style);
 console.log();
 for (const style of STYLES) report(`${style.name}, every perk`, maxed, style);
+console.log('\nshort days, where perfect and the later columns don’t apply');
+for (const style of STYLES) report(`${style.name}, new player`, newSave(), style, true);
+for (const style of STYLES) report(`${style.name}, every perk`, maxed, style, true);
 
 const human = STYLES[0] as Style;
 /** Somebody new, apart from these companies having heard of them. */

@@ -11,7 +11,7 @@ import { COIN, toFive } from './money.ts';
 import type { Leg } from './pace.ts';
 import { atFirst, atWork, formsAtFirst } from './powers.ts';
 import { between, chance, pick, pickWeighted } from './rng.ts';
-import { cityFor, endingOf, finishJourney, legsOf, notify, passMinutes, pay, wayOf } from './run.ts';
+import { cityFor, endingOf, finishJourney, legsOf, notify, passMinutes, pay, slotOf, wayOf } from './run.ts';
 import { conditionsAt, streetsNow } from './trouble.ts';
 import { AIRPLANE_SECONDS, BID, CHEAPEST_RIDE, CLOCK, FARE, JOURNEYS, MARKET } from './tuning.ts';
 import type { AbilityId, DistrictId, Driver, DriverId, Effects, NodeId, Offer, Ride, Run, Stars, Trait } from './types.ts';
@@ -84,7 +84,7 @@ function rested({ market }: Run, id: DriverId): number {
 /** How many in a hundred have this many stars on this journey. The best ones come out later. */
 function shareOf(run: Run, stars: Stars): number {
   const [first, last] = MARKET.mix[stars];
-  return first + ((last - first) * run.index) / (JOURNEYS - 1);
+  return first + ((last - first) * slotOf(run)) / (JOURNEYS - 1);
 }
 
 /**

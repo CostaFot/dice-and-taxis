@@ -14,7 +14,7 @@ import { POWERS } from '../content/powers.ts';
 import { introduced } from '../game/companies.ts';
 import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
-import { citiesFor, journeysOn, onBasics, perksOwed, type Save } from '../game/progress.ts';
+import { canBeQuick, citiesFor, journeysOn, onBasics, perksOwed, type Save } from '../game/progress.ts';
 import { FAMILIAR, OPENS_AT } from '../game/tuning.ts';
 import type { CityId, Driver, DriverId, Run } from '../game/types.ts';
 import { bounce } from '../sound/desk.ts';
@@ -326,7 +326,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
         <div className="scroll">
           <div className="today">
             <h1>Day {today}</h1>
-            <Pips run={run} of={run ? undefined : journeysOn(save)} />
+            {(run || !canBeQuick(save)) && <Pips run={run} of={run ? undefined : journeysOn(save)} />}
             {save.days > 0 && <BestDaysButton />}
             <p className="lead">{sayToday(today, run)}</p>
           </div>

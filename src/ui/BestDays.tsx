@@ -1,8 +1,9 @@
-import type { CSSProperties } from 'react';
+import { type CSSProperties, useState } from 'react';
 import { Icon } from '../art/icons.tsx';
 import { still } from '../fx/Burst.tsx';
-import { nextGoal, perksLeft, type Save } from '../game/progress.ts';
+import { canBeQuick, isQuick, nextGoal, perksLeft, type Save, scoresOf } from '../game/progress.ts';
 import { GOALS, RECENT } from '../game/tuning.ts';
+import { Lengths } from './Lengths.tsx';
 
 /** How far up the chart something comes. */
 const up = (points: number, top: number) => ({ '--up': points / top }) as CSSProperties;
@@ -29,9 +30,12 @@ export const BestDaysButton = () => (
 
 /** What their last few days scored, and the next score to beat. */
 export function BestDays({ save }: { save: Save }) {
-  const { recent, best } = save;
-  // With every perk taken there's nothing to beat one for.
-  const goal = perksLeft(save) ? nextGoal(best) : undefined;
+  // It opens on whichever length they play.
+  const [quick, setQuick] = useState(isQuick(save));
+  const { recent, best } = scoresOf(save, quick);
+  // Goals are for full days, and with every perk taken there's nothing to beat one for.
+  const goals = !quick && perksLeft(save);
+  const goal = goals ? nextGoal(best) : undefined;
   const top = Math.max(best, goal ?? 0, ...recent.map(({ points }) => points), 1);
   // Only the best one and the latest say their number, or they'd all run into each other.
   const highest = recent.findLastIndex(({ points }) => points === best);
@@ -39,6 +43,7 @@ export function BestDays({ save }: { save: Save }) {
     <section id={ID} className="bests">
       <h2>Your last days</h2>
       <div className="bests-card">
+        {canBeQuick(save) && <Lengths quick={quick} onPick={setQuick} />}
         <div className="bests-plot">
           {goal !== undefined && (
             <span className="bests-goal" style={up(goal, top)}>
@@ -65,9 +70,9 @@ export function BestDays({ save }: { save: Save }) {
           </ol>
         </div>
         <p>
-          Your best day got <b>{best}</b> points.{recent.length === 0 && ' The chart starts with your next one.'}
+          Your best {quick ? 'short day' : 'day'} got <b>{best}</b> points.{recent.length === 0 && ' The chart starts with your next one.'}
         </p>
-        {perksLeft(save) && (
+        {goals && (
           <>
             <p>{goal === undefined ? 'You’ve beaten every goal.' : `Get ${goal} in one day for an extra perk.`}</p>
             <ul className="bests-goals">

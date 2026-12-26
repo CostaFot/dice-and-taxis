@@ -159,7 +159,7 @@ function Company({ id, save, run, points }: CompanyProps) {
 /** Where you stand with all three, counting what's happened today. */
 export function Companies({ save, run }: { save: Save; run: Run | null }) {
   if (!introduced(save)) return null;
-  const loyalty = loyaltyAfter(save.loyalty, run?.results ?? []);
+  const loyalty = loyaltyAfter(save.loyalty, run?.quick ? [] : (run?.results ?? []));
   return (
     <section className="partners">
       <Track save={save} run={run} />
@@ -175,7 +175,8 @@ export function Companies({ save, run }: { save: Save; run: Run | null }) {
 /** What the last ride did to where you stand. It's part of the driver's report, and it's their rating that did it. */
 export function CompanyLine({ run }: { run: Run }) {
   const { save } = useStore();
-  const moved = introduced(save) ? movedBy(save.loyalty, run.results) : [];
+  // Nothing moves on a short day.
+  const moved = introduced(save) && !run.quick ? movedBy(save.loyalty, run.results) : [];
   if (moved.length === 0) return null;
   return (
     <div className="report-companies">

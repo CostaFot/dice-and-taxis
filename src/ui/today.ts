@@ -1,5 +1,5 @@
-import { DAY_DONE, EVERY_DAY, GOING_WELL, SHORT_DAYS } from '../content/words.ts';
-import { journeysOn } from '../game/progress.ts';
+import { DAY_DONE, EVERY_DAY, GOING_WELL, QUICK_DAYS, SHORT_DAYS, UNDECIDED } from '../content/words.ts';
+import { canBeQuick, journeysOn } from '../game/progress.ts';
 import { endingOf, journeysIn } from '../game/run.ts';
 import { JOURNEYS, SHORT } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
@@ -13,6 +13,9 @@ export function lineFor(day: number, journeys = journeysOn({ days: day - 1 })): 
 
 /** What the home screen says about today: what's in it, and then how it's going once anything's gone one way or the other. */
 export function sayToday(day: number, run: Run | null): string {
+  // Until it's started, nobody knows whether it's a short one.
+  if (!run && canBeQuick({ days: day - 1 })) return UNDECIDED[(day - 1 - SHORT.days) % UNDECIDED.length] as string;
+  if (run?.quick && run.results.length === 0) return QUICK_DAYS[day % QUICK_DAYS.length] as string;
   if (!run || run.results.length === 0) return lineFor(day, run ? journeysIn(run) : undefined);
   const made = run.results.filter(({ onTime }) => onTime).length;
   const missed = run.results.length - made;

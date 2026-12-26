@@ -3,7 +3,7 @@ import { CompanyMark, MascotOf } from '../art/companies.tsx';
 import { Icon, Picture } from '../art/icons.tsx';
 import { COMPANIES, COMPANY_IDS } from '../content/companies.ts';
 import { CONDITIONS } from '../content/conditions.ts';
-import type { Save } from '../game/progress.ts';
+import { isQuick, type Save } from '../game/progress.ts';
 import { promisedIn, trackDay, wonAfter } from '../game/track.ts';
 import { LOYALTY, TRACK } from '../game/tuning.ts';
 import type { CompanyId, Run } from '../game/types.ts';
@@ -29,6 +29,10 @@ function eventToday(save: Save, run: Run | null): string | null {
 
 /** What's coming, and a bit more about it. */
 function sayDay(day: number, save: Save, run: Run | null): [string, string] {
+  // Neither of the big two happens on a short day.
+  const quick = run ? run.quick === true : isQuick(save);
+  if (quick && day === TRACK.event) return ['Something big next full day', 'Short days are quiet.'];
+  if (quick && day === TRACK.days) return ['A company is waiting', 'It picks after a full day.'];
   if (day === TRACK.event) return ['Something big today', eventToday(save, run) ?? 'It’s different in every city.'];
   if (day === TRACK.days) return ['A company picks tonight', 'You could be its favourite.'];
   return [day === TRACK.event - 1 ? 'Something big tomorrow' : 'Something big in two days', `Day ${day} of ${TRACK.days}`];

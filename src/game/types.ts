@@ -1684,6 +1684,8 @@ export interface Run {
   index: number;
   /** How many journeys there are today, if it isn't the usual number. `journeysIn` knows. */
   journeys?: number;
+  /** It's a short day they chose, and not one of somebody's first ones. It has a morning and a night. */
+  quick?: true;
   money: number;
   misses: number;
   /** Minutes since midnight. */

@@ -23,6 +23,11 @@ export const STEP = 0.1;
 export const JOURNEYS = 5;
 /** Somebody new has this many short days first, with this many journeys in each, so that things open sooner. */
 export const SHORT = { days: 3, journeys: 2 };
+/**
+ * The short day anybody can choose once those are over. It's these two of the five, counting from 0: the first one in the
+ * morning, and the last one at night.
+ */
+export const QUICK = { slots: [0, 4] } as const;
 /** Missing this many appointments ends the day. */
 export const LIVES = 2;
 export const START_MONEY = 80;

@@ -515,6 +515,16 @@ see the complicated parts.
   quick rounds and open things sooner. They're days like any other: they count, the companies turn up after them as before, and
   they pay what they'd pay for two appointments, with the whole bonus for getting to the end. `SHORT` in `tuning.ts` has the numbers, and it goes by how
   many days a passenger's had, so it's the same for any new one. Day 4 has all five.
+- **From day 4 anybody can choose a short day** (MikeFot, 26 December 2026), for when they're in a hurry. It's the
+  first ride of the morning and the last one at night (`QUICK` in `tuning.ts`), with a Short / Full switch over the
+  cities that remembers what was picked. The first time it's on Short, a card says what's different.
+- **A short day is worth less.** There's nothing for getting to the end, so it makes about half a full day's points or
+  less, at about the same points a minute for somebody new. It keeps its own best scores and chart, and doesn't count
+  towards the score goals.
+- **Some things wait for a full day:** the inspector, the companies' points and four days, the big event that's been
+  promised, and the money after four days of nothing. The companies' drivers treat you as usual. It still counts as a
+  day in “Day 6”.
+- **The home screen doesn't say how many appointments there are** until the day's started, once there's a choice.
 - **Two out of two isn't a perfect day.** It's got its own words, and it isn't five out of five to the city's papers. “The last ride of
   the day” isn't said either, because it's still the morning.
 - **It doesn't take long.** In 120 simulated games half of new players had the 12 after two days and nine in ten after three.
@@ -522,7 +532,7 @@ see the complicated parts.
   City, 15 for Fantasy City and 21 for Eldritch City. With five appointments every day it was about 13, 18, 24 and 31.
 - **It isn't there to make it easier,** and it doesn't. With it and the wait below, over 1,000 days for each of three
   kinds of player, they finished 38%, 35% and 49% of their days. Before, it was 39%, 32% and 48%.
-- **Nobody's asked which city while there's only one.** After that the closed ones are on the list too, lying flat, with
+- **Nobody's asked which city while there's only one,** until there's a length to choose on day 4. The closed ones are on the list too, lying flat, with
   the level they open at. You can press one. It says no, and that's all it does.
 - **There's always a line about what's next** under your level, at home and with the points, until it's all open.
 - **Anybody who'd played before this kept everything.** `allOpen` on a save is what says so.

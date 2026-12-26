@@ -8,7 +8,7 @@ import { coverOf, type Press } from './edition.ts';
 import { feelingOf } from './feeling.ts';
 import { fill, tale } from './ride.ts';
 import { pick, type Rng, shuffled } from './rng.ts';
-import { wentWrong } from './run.ts';
+import { slotOf, wentWrong } from './run.ts';
 import type { ConditionId, DriverId, Expression, Feeling, Highlight, JourneyResult, Run, SceneId } from './types.ts';
 
 /**
@@ -199,7 +199,8 @@ function feelingIn(run: Run, { kind, journey, highlight }: Item): Feeling {
 
 function photoOf(run: Run, item: Item): Photo {
   const { journey, result } = item;
-  const shared = { journey, feeling: feelingIn(run, item) };
+  // The light goes by the time of day, and a short day's second ride is at night.
+  const shared = { journey: slotOf({ ...run, index: journey }), feeling: feelingIn(run, item) };
   if (!item.highlight && result.missed) {
     const { id, press } = appointment(result.appointment);
     const caption = `${press.shows}, left. The passenger, inset, ${ELSEWHERE[result.missed ?? 'late']}.`;

@@ -3,7 +3,7 @@ import { Emblem, Icon } from '../art/icons.tsx';
 import { CITIES } from '../content/cities.ts';
 import { Burst, Salute, setOff } from '../fx/Burst.tsx';
 import { useRise } from '../fx/rise.ts';
-import { cityOf, goalsPassed, levelFor, milestoneOf, type Opening, opensNext, perksLeft, perksOwed, type Save, scoreRun } from '../game/progress.ts';
+import { cityOf, goalsPassed, scoresOf, levelFor, milestoneOf, type Opening, opensNext, perksLeft, perksOwed, type Save, scoreRun } from '../game/progress.ts';
 import { journeysIn } from '../game/run.ts';
 import { GOALS, JOURNEYS } from '../game/tuning.ts';
 import type { Run } from '../game/types.ts';
@@ -23,6 +23,7 @@ import { Unlocks } from './Unlocks.tsx';
 const WORDS = {
   perfect: { title: `${JOURNEYS} out of ${JOURNEYS}`, text: 'Nobody’s ever done that. They’re checking the tapes.' },
   short: { title: 'All done already', text: 'That was a short day. They get longer.' },
+  quick: { title: 'All done already', text: 'A morning, a night and nothing in between. Very efficient.' },
   complete: { title: 'You got through it', text: 'Most people only noticed the one you missed.' },
   late: { title: 'That’s the day over', text: 'Word’s got round. Nobody’s expecting you now, which is a weight off.' },
   broke: { title: 'You’re out of money', text: 'You walk home. You’re the best driver you’ve had all day.' },
@@ -106,7 +107,8 @@ type Page = 'paper' | 'points' | 'perks' | 'unlocks';
 export function DayOver({ run, before, save }: { run: Run; before: Save; save: Save }) {
   const score = scoreRun(run);
   const kept = run.results.filter((result) => result.onTime).length;
-  const went = kept === JOURNEYS ? 'perfect' : kept === journeysIn(run) ? 'short' : 'complete';
+  const went = kept === JOURNEYS ? 'perfect' : kept === journeysIn(run) ? (run.quick ? 'quick' : 'short') : 'complete';
+  const had = scoresOf(before, run.quick === true).best;
   const words = WORDS[run.ending === 'complete' ? went : (run.ending ?? 'late')];
   const owed = perksOwed(save);
   // On a day worth remembering the city's two papers get to comment. If they don't turn up it's an ordinary Detour.
@@ -174,7 +176,7 @@ export function DayOver({ run, before, save }: { run: Run; before: Save; save: S
                 </div>
               ))}
               <div className="receipt-total">
-                <dt>{score.total > before.best && before.days > 0 ? 'Your best day yet' : 'Points'}</dt>
+                <dt>{score.total > had && before.days > 0 ? (!run.quick ? 'Your best day yet' : had > 0 ? 'Your best short day yet' : 'Points') : 'Points'}</dt>
                 <dd>
                   <Counted from={0} to={score.total} />
                 </dd>

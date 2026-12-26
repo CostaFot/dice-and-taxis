@@ -59,6 +59,21 @@ export const EVERY_DAY = [
   '5 appointments and only one of you. Get a taxi. Any taxi.',
 ] as const;
 
+/** Before they've said how long the day is, once there's a choice. So none of these has a number in it. */
+export const UNDECIDED = [
+  'You said yes to things today. No car, as usual.',
+  'People are expecting you. We won’t say how many yet.',
+  'You’ve got places to be. How many is your business.',
+  'Your diary has things in it. It’s being vague about how many.',
+  'Another day, and somebody’s waiting for you somewhere.',
+] as const;
+
+/** A short day that's under way, before anything's happened on it. */
+export const QUICK_DAYS = [
+  '2 appointments today: a morning one and a night one. The rest is yours.',
+  'Just 2 appointments today. You must be in a hurry.',
+] as const;
+
 /** What comes after “2 down, 3 to go.”, going by how many are down. Nobody hears it once they've missed one. */
 export const GOING_WELL = ['', 'Don’t get comfortable.', 'Good luck.', 'Don’t tell anybody it’s going well.', 'We didn’t think we’d get to say that.'] as const;
 

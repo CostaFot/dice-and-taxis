@@ -9,11 +9,14 @@ import { CITIES, DIFFICULTY, OPEN } from '../content/cities.ts';
 import { CONDITIONS } from '../content/conditions.ts';
 import { DRIVERS } from '../content/drivers.ts';
 import { promisedIn } from '../game/track.ts';
+import { canBeQuick, isQuick, scoresOf } from '../game/progress.ts';
 import { OPENS_AT } from '../game/tuning.ts';
 import type { CityId, ConditionId } from '../game/types.ts';
 import { STRIP, useShape, useStatusBar } from './hooks.ts';
 import { markFor } from './Inspector.tsx';
+import { Lengths } from './Lengths.tsx';
 import { Sheet, Stars } from './parts.tsx';
+import { ShortDay } from './ShortDay.tsx';
 import { game, isBack, marked, open, useStore } from './store.ts';
 
 /** Far enough out to see how the roads go, and for the map to leave its names off. */
@@ -123,6 +126,8 @@ export function Where() {
   const watched = marked();
   const ready = open();
   const { save } = useStore();
+  const [quick, choice] = [isQuick(save), canBeQuick(save)];
+  const { bestIn } = scoresOf(save, quick);
   return (
     <>
       <header className="top photo-top">
@@ -132,13 +137,15 @@ export function Where() {
         <strong>Which city?</strong>
       </header>
       <Sheet name="where" className="sheet-page" style={{ '--open': ready.length } as CSSProperties}>
+        {choice && <Lengths quick={quick} onPick={game.length} />}
         {ready.map((id) => (
-          <City key={id} id={id} unusual={id === watched} event={promisedIn(save, id)} best={save.bestIn?.[id]} />
+          <City key={id} id={id} unusual={!quick && id === watched} event={quick ? null : promisedIn(save, id)} best={bestIn[id]} />
         ))}
         {OPEN.filter((id) => !ready.includes(id)).map((id) => (
           <Closed key={id} id={id} />
         ))}
       </Sheet>
+      {quick && <ShortDay />}
     </>
   );
 }

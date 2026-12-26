@@ -126,7 +126,7 @@ describe('a save from before the chart', () => {
 });
 
 describe('starting a day', () => {
-  it('goes straight there while there’s one city, and asks once there are two', async () => {
+  it('goes straight there for the first days, and asks once there’s a length or a city to choose', async () => {
     const { game, now } = await visit();
     game.start();
     expect(now()).toMatchObject({ screen: 'day', run: { city: 'normal', basics: true } });
@@ -146,6 +146,8 @@ describe('starting a day', () => {
     for (const [who, basics] of [[0, true], [1, undefined]] as const) {
       game.switchTo(who);
       game.start();
+      expect(now().screen).toBe('where');
+      game.go('normal');
       expect(now().run?.city).toBe('normal');
       expect(now().run?.basics).toBe(basics);
     }

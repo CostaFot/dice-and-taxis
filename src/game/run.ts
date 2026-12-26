@@ -24,6 +24,7 @@ import {
   DETOUR,
   IN_THE_WAY,
   JOURNEYS,
+  QUICK,
   LONGEST_DIVERSION,
   MOST_CONDITIONS,
   NEARBY,
@@ -61,7 +62,9 @@ export const journeysIn = (run: Pick<Run, 'journeys'>): number => run.journeys ?
 /** Minutes the city takes off every deadline. */
 export const cityTighter = (run: Pick<Run, 'city' | 'loadout'>): number => CITY_TIGHTER[run.city ?? 'normal'] * (run.loadout.cityRamp ?? 1);
 
-export const tierOf = (run: Run): Tier => TIERS[run.index] as Tier;
+/** Which of a full day's five this journey is like, counting from 0. It's what decides the time of day. */
+export const slotOf = ({ quick, index }: Pick<Run, 'quick' | 'index'>): number => (quick ? (QUICK.slots[index] ?? index) : index);
+export const tierOf = (run: Run): Tier => TIERS[slotOf(run)] as Tier;
 
 export const cityFor = (run: Pick<Run, 'city'>): City => cityOf(run.city ?? 'normal');
 
@@ -288,7 +291,7 @@ function nextAppointment(run: Run, from: NodeId, promised?: ConditionId): Appoin
   const tier = tierOf(run);
   const [shortest, longest] = tier.distance;
   const city = cityFor(run);
-  const options = APPOINTMENTS.filter((item) => item.tier === run.index && (item.city ?? 'normal') === city.id).map((item) => {
+  const options = APPOINTMENTS.filter((item) => item.tier === slotOf(run) && (item.city ?? 'normal') === city.id).map((item) => {
     const length = routeLength(findRoute(from, city.near(...item.at)));
     const miss = length < shortest ? shortest - length : Math.max(0, length - longest);
     return { item, miss };
@@ -341,6 +344,8 @@ export interface StartOptions {
   shown?: Run['market']['recent'];
   /** How many appointments there are, if it isn't the usual number. */
   journeys?: number;
+  /** A short day they chose. It says how many there are by itself. */
+  quick?: boolean;
   /** The very first day starts quietly. */
   firstDay?: boolean;
   /** Only drivers who just drive. */
@@ -355,7 +360,7 @@ export interface StartOptions {
   conditions?: readonly ConditionId[];
 }
 
-export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], journeys = JOURNEYS, firstDay = false, basics = false, unusual, chase, promised, conditions }: StartOptions): Run {
+export function startRun({ seed, city = 'normal', loadout, known = [], met = [], heard = [], trips = {}, shown = [], journeys = JOURNEYS, quick = false, firstDay = false, basics = false, unusual, chase, promised, conditions }: StartOptions): Run {
   const run: Run = {
     version: 2,
     city,
@@ -398,7 +403,9 @@ export function startRun({ seed, city = 'normal', loadout, known = [], met = [],
     notice: null,
     ending: null,
   };
-  if (journeys !== JOURNEYS) run.journeys = journeys;
+  if (quick) run.quick = true;
+  if (quick) run.journeys = QUICK.slots.length;
+  else if (journeys !== JOURNEYS) run.journeys = journeys;
   if (basics) run.basics = true;
   if (unusual) run.unusual = true;
   if (chase) run.chase = { ...chase, on: chase.on ?? journeyFor(seed) };

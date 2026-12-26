@@ -7,7 +7,7 @@ import { still } from '../fx/Burst.tsx';
 import { isHeld } from '../fx/hold.ts';
 import { advance, perform } from '../game/engine.ts';
 import { outAfter, tripsSoFar } from '../game/familiar.ts';
-import { bank, chaseFor, citiesFor, journeysOn, loadoutFor, markedIn, onBasics, perksOwed, type Save, takePerk, tripsIn } from '../game/progress.ts';
+import { bank, canBeQuick, chaseFor, citiesFor, isQuick, journeysOn, loadoutFor, markedIn, onBasics, perksOwed, type Save, takePerk, tripsIn } from '../game/progress.ts';
 import { type StartOptions, startRun } from '../game/run.ts';
 import { chooseCompany, promisedIn } from '../game/track.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
@@ -188,7 +188,7 @@ function update(change: (run: Run) => void): void {
 /** `?stage=future` picks the city, `?city=aliens,rain` forces conditions, `?chase=1` sends the inspector after the first journey (`&again` if you've met), `?unusual` makes it a day he could come on (`&again` if you lost him yesterday), `?open` opens everything whatever level you're on, `?comeback` brings old encounters back on every journey and `?seed=7` repeats a day. For looking at rare things. */
 /** Every journey has an old encounter come back, as if they'd had them all before. */
 function returning(save: Save): Pick<StartOptions, 'loadout' | 'heard'> {
-  const loadout = loadoutFor(save);
+  const loadout = loadoutFor(save, isQuick(save));
   if (!new URLSearchParams(location.search).has('comeback')) return { loadout, heard: save.heard };
   return { loadout: { ...loadout, comebacks: 1 }, heard: [...save.heard, ...ENCOUNTERS.flatMap(({ recalls }) => recalls ?? [])] };
 }
@@ -225,12 +225,14 @@ export const game = {
   /** Another day. It has to be somewhere, so that's the first question, once there's more than one answer. */
   start(): void {
     const [only, ...others] = open();
-    const { city = others.length === 0 ? only : undefined } = asked();
+    // Once there's a short day to choose, there's something to ask even with one city.
+    const { city = others.length === 0 && !canBeQuick(state.save) ? only : undefined } = asked();
     if (city) game.go(city);
     else set({ screen: 'where', finished: null });
   },
   go(city: CityId): void {
     const { save } = state;
+    const quick = isQuick(save);
     const run = startRun({
       seed: Math.floor(Math.random() * 2 ** 31),
       known: save.known,
@@ -239,10 +241,12 @@ export const game = {
       trips: tripsIn(save),
       shown: save.shown,
       journeys: journeysOn(save),
+      quick,
       firstDay: save.days === 0,
       basics: onBasics(expecting(save)),
-      ...chaseFor(expecting(save), city),
-      promised: promisedIn(save, city),
+      // Neither the inspector nor anything big that's been promised turns up on a short day. They wait.
+      ...(!quick && chaseFor(expecting(save), city)),
+      promised: quick ? null : promisedIn(save, city),
       city,
       ...asked(),
     });
@@ -309,6 +313,10 @@ export const game = {
   },
   shut: (): void => set({ dossier: null }),
   /** They've read how a gauge works, so it doesn't have to open by itself again. Or what a stopped clock looks like, or what they're here to do. */
+  /** Which length of day they want. It's remembered, so anybody in a hurry only says once. */
+  length(quick: boolean): void {
+    if ((state.save.quick === true) !== quick) remember({ ...state.save, quick });
+  },
   explain(id: Save['explained'][number]): void {
     if (state.save.explained.includes(id)) return;
     remember({ ...state.save, explained: [...state.save.explained, id] });

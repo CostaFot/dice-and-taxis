@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.57.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'From day 4 you can choose a short day: one appointment in the morning and one at night.' },
+      { says: 'Short days are worth fewer points, and keep their own best scores and chart.' },
+      { says: 'The home screen no longer says how many appointments there are until you’ve started the day.' },
+    ],
+  },
+  {
     version: '0.56.0',
     date: '2026-12-26',
     changes: [

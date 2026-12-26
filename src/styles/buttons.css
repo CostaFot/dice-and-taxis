@@ -27,6 +27,7 @@
 .stepper button,
 .row-pick,
 .photo-tabs button,
+.lengths button,
 .photo-options .photo,
 .photo-colours button,
 .log-open span,
@@ -94,6 +95,7 @@
 
 .ability.picked,
 .photo-tabs .picked,
+.lengths .picked,
 .picked > .row-pick {
   box-shadow: 0 var(--deep) 0 var(--field);
 }

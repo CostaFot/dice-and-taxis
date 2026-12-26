@@ -1,4 +1,5 @@
 import type { Light } from '../art/backdrops.tsx';
+import { slotOf } from '../game/run.ts';
 import { hurryFor } from '../game/time.ts';
 import type { Run } from '../game/types.ts';
 
@@ -43,7 +44,7 @@ export const count = (n: number, one: string, many = `${one}s`): string => `${n}
 /** What time of day it is by the nth journey, counting from 0. */
 export const lightAt = (journey: number): Light => (journey >= 4 ? 'night' : journey === 3 ? 'dusk' : 'day');
 
-export const lightFor = (run: Run): Light => lightAt(run.index);
+export const lightFor = (run: Run): Light => lightAt(slotOf(run));
 
 /** Whether all of it's in quote marks already, because it's two people talking to each other. */
 export const isDialogue = (says: string): boolean => /^“.*”$/.test(says);

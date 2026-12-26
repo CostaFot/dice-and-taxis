@@ -53,6 +53,12 @@ export interface Save {
   bestIn?: Partial<Record<CityId, number>>;
   /** What their last few days scored, latest last. Saves from before the chart start with none. */
   recent: { day: number; points: number }[];
+  /** They asked for a short day last time, so that's what's picked. */
+  quick?: boolean;
+  /** Short days keep their own scores: the best, the best in each city and the last few. Missing until there's been one. */
+  quickBest?: number;
+  quickBestIn?: Partial<Record<CityId, number>>;
+  quickRecent?: { day: number; points: number }[];
   /** What they look like, once they've said. */
   you: You | null;
   /** Every driver they've got a history with. Missing from saves older than the dossiers, which start counting from there. */
@@ -75,8 +81,8 @@ export interface Save {
   inspectorSince: number | null;
   /** The city that gets marked next. */
   inspectorNext: CityId;
-  /** The gauges they've read the card for, `clock` once they've read what a stopped one looks like, and `welcome` once they've read what they're here to do. Cards that aren't in here yet open by themselves. Missing from older saves, which haven't had any opened for them. */
-  explained: (MeterId | 'clock' | 'welcome')[];
+  /** The gauges they've read the card for, `clock` once they've read what a stopped one looks like, `welcome` once they've read what they're here to do, and `short` once they've read what a short day is. Cards that aren't in here yet open by themselves. Missing from older saves, which haven't had any opened for them. */
+  explained: (MeterId | 'clock' | 'welcome' | 'short')[];
   /** What each taxi company makes of them. Older saves haven't got it, and start from nothing. */
   loyalty: Loyalty;
   /** How many days they'll have had when the companies introduce themselves. */
@@ -167,6 +173,17 @@ export const onBasics = (save: Save): boolean => !isOpen(save, OPENS_AT.powers);
 /** How many appointments their next day has. The first few are short, for anybody. */
 export const journeysOn = ({ days }: Pick<Save, 'days'>): number => (days < SHORT.days ? SHORT.journeys : JOURNEYS);
 
+/** Whether there's a choice between a short day and a full one yet. */
+export const canBeQuick = ({ days }: Pick<Save, 'days'>): boolean => days >= SHORT.days;
+/** Whether their next day is a short one they chose. */
+export const isQuick = (save: Pick<Save, 'days' | 'quick'>): boolean => canBeQuick(save) && save.quick === true;
+
+/** The scores for one length of day or the other. */
+export const scoresOf = (save: Save, quick: boolean): { best: number; bestIn: Partial<Record<CityId, number>>; recent: Save['recent'] } =>
+  quick
+    ? { best: save.quickBest ?? 0, bestIn: save.quickBestIn ?? {}, recent: save.quickRecent ?? [] }
+    : { best: save.best, bestIn: save.bestIn ?? {}, recent: save.recent };
+
 /** What's opened between one day and the next. */
 export const openedSince = (before: Save, after: Save): Opening[] => OPENINGS.filter(({ level }) => !isOpen(before, level) && isOpen(after, level));
 
@@ -212,13 +229,14 @@ export function takePerk(save: Save, id: PerkId): Save {
 /** Minutes that come off every deadline at this level. */
 export const tighterAt = (level: number): number => Math.min(TIGHTER.most, Math.max(0, Math.floor((level - TIGHTER.from) / TIGHTER.every)) * TIGHTER.minutes);
 
-export function loadoutFor(save: Save): Loadout {
+/** The money for four days of nothing from the companies waits for a full day. */
+export function loadoutFor(save: Save, quick = false): Loadout {
   const abilities: AbilityId[] = ['sobStory', 'check'];
   for (const perk of PERK_LIST) {
     if (perk.unlocks && rank(save, perk.id) > 0) abilities.push(perk.unlocks);
   }
   return {
-    money: START_MONEY + SAVINGS * rank(save, 'savings') + (save.welcome ? TRACK.welcome : 0),
+    money: START_MONEY + SAVINGS * rank(save, 'savings') + (save.welcome && !quick ? TRACK.welcome : 0),
     slots: MARKET.slots + rank(save, 'priority'),
     abilities: abilities.filter((id) => ABILITIES[id]),
     cooldownScale: 0.85 ** rank(save, 'shameless'),
@@ -250,7 +268,10 @@ export function scoreRun(run: Run): Score {
     { label: 'Stars', count: `${stars}`, points: stars * SCORE.star },
     { label: 'Minutes to spare', count: `${spare}`, points: spare * SCORE.spareMinute },
     { label: 'Money left', count: `ƒ${run.money}`, points: Math.round(run.money * SCORE.florin) },
-    ...(run.ending === 'complete' && run.misses === 0
+    // A short day has nothing for getting to the end, or it'd be the quick way up.
+    ...(run.quick
+      ? []
+      : run.ending === 'complete' && run.misses === 0
       ? [{ label: onTime.length === JOURNEYS ? 'A perfect day' : 'Didn’t miss any', count: '', points: SCORE.complete }]
       : run.ending === 'complete'
         ? [{ label: 'Made it to the end', count: '', points: SCORE.complete / 2 }]
@@ -274,7 +295,8 @@ export function milestoneOf(run: Run, before: Save): Milestone | null {
   if (kept === JOURNEYS) return 'perfect';
   if (!before.editions[cityOf(run)]) return 'first';
   if (kept === 0) return 'none';
-  return scoreRun(run).total > before.best ? 'best' : null;
+  // A short day's best isn't the best yet.
+  return !run.quick && scoreRun(run).total > before.best ? 'best' : null;
 }
 
 const NOTHING_YET: History = { trips: 0, first: null, last: null, review: null, news: null };
@@ -365,27 +387,44 @@ function inspectorAfter(save: Save, run: Run): Pick<Save, 'inspector' | 'inspect
   };
 }
 
+/**
+ * The inspector and the companies count days, and a short one isn't one of theirs. So whatever they're counting from moves
+ * up by one, and everything's where it was.
+ */
+const waited = (save: Save): Pick<Save, 'inspectorDue' | 'inspectorSince' | 'companiesAfter'> => ({
+  inspectorDue: save.inspectorDue === null ? null : save.inspectorDue + 1,
+  inspectorSince: save.inspectorSince === null ? null : save.inspectorSince + 1,
+  companiesAfter: save.companiesAfter + 1,
+});
+
+/** Where a finished day's score goes, and what it moves along besides. */
+function scored(save: Save, run: Run, total: number): Partial<Save> {
+  const city = cityOf(run);
+  const quick = run.quick === true;
+  const had = scoresOf(save, quick);
+  const best = Math.max(had.best, total);
+  const bestIn = { ...had.bestIn, [city]: Math.max(had.bestIn[city] ?? 0, total) };
+  const recent = [...had.recent, { day: save.days + 1, points: total }].slice(-RECENT);
+  return quick
+    ? { quickBest: best, quickBestIn: bestIn, quickRecent: recent, ...waited(save) }
+    : { best, bestIn, recent, ...inspectorAfter(save, run), loyalty: loyaltyAfter(save.loyalty, run.results), ...trackAfter(save, run) };
+}
+
 /** Banks a finished run. Even a terrible day is worth something. */
 export function bank(save: Save, run: Run): Save {
   const { total } = scoreRun(run);
   const had = [...(run.overheard ?? []), ...run.seen];
   const city = cityOf(run);
-  const day = save.days + 1;
   return {
     ...save,
-    ...inspectorAfter(save, run),
+    ...scored(save, run, total),
     points: save.points + total,
     known: [...new Set([...save.known, ...run.known])],
     met: [...new Set([...save.met, ...run.met])],
     heard: [...save.heard.filter((id) => !had.includes(id)), ...had],
     history: historyWith(save, run),
-    days: day,
-    best: Math.max(save.best, total),
-    bestIn: { ...save.bestIn, [city]: Math.max(save.bestIn?.[city] ?? 0, total) },
-    recent: [...save.recent, { day, points: total }].slice(-RECENT),
+    days: save.days + 1,
     editions: milestoneOf(run, save) ? { ...save.editions, [city]: (save.editions[city] ?? 0) + 1 } : save.editions,
     shown: run.market.recent,
-    loyalty: loyaltyAfter(save.loyalty, run.results),
-    ...trackAfter(save, run),
   };
 }

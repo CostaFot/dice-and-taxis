@@ -1,7 +1,7 @@
 {
   "name": "Get in the Fkin Taxi",
   "short_name": "Fkin Taxi",
-  "description": "A comedy game about getting to five appointments in the wrong taxis.",
+  "description": "A comedy game about getting to your appointments in the wrong taxis.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",

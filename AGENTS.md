@@ -112,6 +112,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   carries its own random state, so the same seed and the same actions give the same day.
   - `engine.ts` has the only two ways in: `advance(run, seconds)` and `perform(run, action)`.
     Both change the run they're given.
+  - A short day somebody chose has `quick` on the run. `slotOf` says which of a full day's five each of its journeys is
+    like, so go by that and not `run.index` for anything about the time of day.
   - `run.ts` is the day and its journeys, `booking.ts` the drivers on offer, `ride.ts` the drive
     and its encounters, `progress.ts` what's kept between days.
   - `chase.ts` is when the inspector turns up and whether you lose him, and `markedIn` in `progress.ts`

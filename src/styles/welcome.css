@@ -72,3 +72,25 @@
   margin: 0;
   font: italic 800 22px/1 var(--display);
 }
+
+/* The short day's: the sky behind the cab goes from the morning to the night, and its two rides are stamps. */
+.welcome-short .welcome-cab {
+  background: linear-gradient(105deg, var(--field) 0 50%, var(--outline) 50%);
+}
+
+.welcome-stamp {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  border: 3px solid var(--outline);
+  border-radius: 50%;
+  background: var(--field);
+  font: italic 800 17px/1 var(--display);
+}
+
+.welcome-stamp-night {
+  background: var(--outline);
+  color: var(--cab);
+}

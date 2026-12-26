@@ -3,6 +3,13 @@
 .sheet-where {
   display: grid;
   grid-template-rows: repeat(var(--open), minmax(0, 1fr));
+}
+
+.sheet-where:has(> .lengths) {
+  grid-template-rows: auto repeat(var(--open), minmax(0, 1fr));
+}
+
+.sheet-where {
   grid-auto-rows: auto;
   gap: 10px;
   padding-top: 20px;
@@ -163,5 +170,46 @@
   }
   80% {
     transform: translateX(-2px);
+  }
+}
+
+/* Short or full. It's over the cities, and on the chart of the last few days. */
+.lengths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lengths button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: var(--round);
+  background: var(--card);
+  color: var(--ink);
+  font: italic 800 20px/1 var(--display);
+  white-space: nowrap;
+}
+
+.lengths small {
+  font: 700 13px/1 var(--text);
+}
+
+.lengths .picked {
+  background: var(--outline);
+  color: var(--cab);
+}
+
+/* On the shortest phones the gaps go, so that the maps still have room for what's over them. */
+@media (max-height: 600px) {
+  .sheet-where {
+    gap: 6px;
+    padding-top: 10px;
+  }
+
+  .where-says {
+    padding-block: 4px 5px;
   }
 }
