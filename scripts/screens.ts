@@ -230,6 +230,13 @@ async function cast(page: Page): Promise<void> {
           const count = (what: string) => page.ask<number>(`document.querySelectorAll('.rows ${what}').length`);
           if ((await count('.opens-stranger')) !== (known ? 0 : people.length)) report('the wrong people are new', where);
           if ((await count('.city-emblem')) !== people.filter((d) => d.city).length) report('the wrong people only work here', where);
+          // The whole row's a button as well, so whatever's on top of the folder is what a tap gets.
+          const buried = await page.ask<number>(`[...document.querySelectorAll('.rows .opens-tab')].filter((tab) => {
+            const { x, y, width, height } = tab.getBoundingClientRect();
+            const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+            return hit?.closest('.rows') && !hit.closest('.opens');
+          }).length`);
+          if (buried > 0) report('tapping the folder picks the driver and doesn’t open the dossier', where);
         };
         for (let i = 0; i < refusals; i++) await crowd(false, i);
         for (const known of [false, true]) {
