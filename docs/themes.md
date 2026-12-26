@@ -675,17 +675,6 @@ It struts, it stops dead, and before anybody can say anything it’s back, somew
 - **Fantasy City:** A shawm, at a wedding that isn’t hers. She leaves by the front door, and comes back in through the chapel.
 - **Eldritch City:** A cello storms out along the pier. It’s a short pier, so it has to come back, and it’s got more to say.
 
-## Val Headfirst
-
-The opening of a programme where somebody jumps something every week. A bass that doesn’t stop, a tune that’s very pleased with itself, a fill, a crash, one beat of nothing, and the bass carries on.
-
-`D4*2! A4*6 G4*2 A4*2 F4*4 | D5*8! C5*2 A4*2 G4*4 | F4*2 C5*6 Bb4*2 C5*2 A4*4 | E5*8 D5*4 . . C#5*2`
-
-- **Normal City:** A pub band doing a car chase. The trumpet thinks it’s on television, and the bass player won’t stop for anything.
-- **Future City:** Every part’s a machine, and they’ve all watched the same programme. The big lead doesn’t know it’s showing off.
-- **Fantasy City:** The pit plays a hero riding in. The viols gallop, the horns are delighted, and somebody’s waiting with a very big drum.
-- **Eldritch City:** The hotel band’s attempting an action theme. The slide guitar’s doing its own stunts, and the tuba’s on the stairs.
-
 ## Sergeant Mariner
 
 Something enormous announces itself, and a man with a guitar answers as if he’d only asked the time. By the end they’ve joined up, and you can’t say which of them’s in charge.
@@ -729,6 +718,17 @@ A question, in five, that always stops one note before the end of it. It isn’t
 - **Future City:** One clear note, in a very large building with the lights off. Something a long way down is keeping count.
 - **Fantasy City:** One viol, in a stone room that hums along. They’ve asked her if it’s a curse. She says that it’s only Tuesday.
 - **Eldritch City:** There’s a piano at the bottom of the sea. She asks it a question, and it asks her the same one back.
+
+## Val Headfirst
+
+The opening of a programme where somebody jumps something every week. A bass that doesn’t stop, a tune that’s very pleased with itself, a fill, a crash, one beat of nothing, and the bass carries on.
+
+`D4*2! A4*6 G4*2 A4*2 F4*4 | D5*8! C5*2 A4*2 G4*4 | F4*2 C5*6 Bb4*2 C5*2 A4*4 | E5*8 D5*4 . . C#5*2`
+
+- **Normal City:** A pub band doing a car chase. The trumpet thinks it’s on television, and the bass player won’t stop for anything.
+- **Future City:** Every part’s a machine, and they’ve all watched the same programme. The big lead doesn’t know it’s showing off.
+- **Fantasy City:** The pit plays a hero riding in. The viols gallop, the horns are delighted, and somebody has a very big drum.
+- **Eldritch City:** The hotel band’s attempting an action theme. The slide guitar’s doing its own stunts, and the tuba’s on the stairs.
 
 ## Inspector Yesterday
 
