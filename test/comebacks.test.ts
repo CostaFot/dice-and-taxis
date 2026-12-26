@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { encounter, ENCOUNTERS } from '../src/content/encounters.ts';
 import { loadoutFor, tighterAt } from '../src/game/progress.ts';
 import { advanceEncounter, choose, encounterWeight } from '../src/game/ride.ts';
-import { COMEBACK, OPENS_AT } from '../src/game/tuning.ts';
+import { CITY_TIGHTER, COMEBACK, OPENS_AT } from '../src/game/tuning.ts';
+import { timeLeft } from '../src/game/time.ts';
 import type { Ride } from '../src/game/types.ts';
 import { play, STYLES } from '../scripts/bot.ts';
 import { at, meet, newRun, riding } from './helpers.ts';
@@ -63,8 +64,17 @@ describe('an old encounter coming back', () => {
 });
 
 describe('deadlines at high levels', () => {
-  it('lose a minute every two levels past 12, and six at most', () => {
-    expect([1, 12, 13, 14, 18, 24, 40].map(tighterAt)).toEqual([0, 0, 0, 1, 3, 6, 6]);
-    expect(loadoutFor(at(18)).extraMinutes).toBe(-3);
+  it('lose a minute every three levels past 12, and six at most', () => {
+    expect([1, 12, 14, 15, 18, 25, 30, 50].map(tighterAt)).toEqual([0, 0, 0, 1, 2, 4, 6, 6]);
+    expect(loadoutFor(at(18)).extraMinutes).toBe(-2);
+  });
+});
+
+describe('the cities', () => {
+  it('give you a little less time, in the order they open', () => {
+    const cities = ['normal', 'future', 'fantasy', 'eldritch'] as const;
+    expect(cities.map((city) => CITY_TIGHTER[city])).toEqual([0, 1, 2, 2.5]);
+    const spare = cities.map((city) => timeLeft(newRun({ city })).full);
+    expect(spare.map((full) => (spare[0] as number) - full)).toEqual([0, 1, 2, 2.5]);
   });
 });

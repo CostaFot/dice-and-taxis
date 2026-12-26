@@ -1,7 +1,7 @@
 import { legsNow, offerBy, rideMinutes } from './booking.ts';
 import { timeAt } from './pace.ts';
 import { tierOf, wayOf } from './run.ts';
-import { CLOCK } from './tuning.ts';
+import { CLOCK, CITY_TIGHTER } from './tuning.ts';
 import type { Ride, Run } from './types.ts';
 
 /** Minutes until an ordinary driver reaches you, for guessing before you've picked one. */
@@ -38,7 +38,7 @@ export function timeLeft(run: Run): TimeLeft {
   else if (chosen) needed = chosen.away + rideMinutes(run, chosen.driver);
 
   const spare = journey.deadline - run.clock - needed;
-  return { spare, full: tierOf(run).slack + run.loadout.extraMinutes - PICKUP, hurry: hurryFor(spare) };
+  return { spare, full: tierOf(run).slack + run.loadout.extraMinutes - CITY_TIGHTER[run.city ?? 'normal'] - PICKUP, hurry: hurryFor(spare) };
 }
 
 /** The same, whoever you're looking at. It only goes down while you're finding a car, so it's for whatever shouldn't change its mind with every tap. */
