@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.52.0',
+    date: '2026-12-26',
+    changes: [
+      { says: 'There’s a new driver: Val Headfirst, a stunt double. She keeps all three dice.' },
+      { says: 'Throw over 12 and her car catches fire. The next roll is one die.' },
+    ],
+  },
+  {
     version: '0.51.0',
     date: '2026-12-26',
     changes: [

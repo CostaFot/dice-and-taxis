@@ -1,5 +1,6 @@
 import type { Trait } from '../../game/types.ts';
 import { ONAIR_TRAITS } from './onair.ts';
+import { MOVIE_TRAITS } from './movie.ts';
 import { SCIFI_TRAITS } from './scifi.ts';
 
 /**
@@ -578,4 +579,5 @@ export const CAST_TRAITS: readonly Trait[] = [
   },
   ...ONAIR_TRAITS,
   ...SCIFI_TRAITS,
+  ...MOVIE_TRAITS,
 ];

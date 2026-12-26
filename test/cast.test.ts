@@ -215,6 +215,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'A little turbulence. Nothing to concern the flock.',
     'A good commander never loses her flock. Mind the step.',
   ],
+  val: ['I’ve gone through most kinds of window. Yours winds down, which is nice.', 'First take! I never get it on the first take.', 'Out you get. Remember to roll when you land.'],
   una: ['I wonder how many journeys begin with someone waiting. So far, all of them.', 'We made it. That is something. I am not sure what.', 'I hope someone is waiting for you.'],
 };
 
@@ -283,8 +284,10 @@ const LOCAL_SAYINGS: Partial<Record<DriverId, readonly string[]>> = {
 };
 
 /** Every number in one of these that somebody would want to be told, without its sign. */
-const numbersIn = ({ mods, when, places, laterRolls, optionMods, whim, tips, stops, overtime, minutes }: Effects): number[] =>
+const numbersIn = ({ overheats, fireFee, mods, when, places, laterRolls, optionMods, whim, tips, stops, overtime, minutes }: Effects): number[] =>
   [
+    overheats,
+    fireFee?.money,
     ...Object.values({ ...mods }),
     ...Object.values({ ...when }),
     ...Object.values({ ...places }),
@@ -345,7 +348,7 @@ describe('what they’re known for saying', () => {
 
   it('is there for everybody who says goodbye', () => {
     expect(DRIVERS.filter((d) => d.farewell && !d.city && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
-    expect(Object.keys(SAYINGS)).toHaveLength(43);
+    expect(Object.keys(SAYINGS)).toHaveLength(44);
   });
 });
 

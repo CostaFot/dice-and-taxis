@@ -13,6 +13,20 @@ import { ONAIR_FORMS, ONAIR_POWERS } from './cast/onair.ts';
  */
 
 const forms: Form[] = [
+  // Val Headfirst. A big enough throw sets the car on fire.
+  { id: 'unlit', trait: 'bigFinish', name: 'Not on fire', does: 'Nothing’s alight.' },
+  {
+    id: 'alight',
+    trait: 'bigFinish',
+    name: 'On fire',
+    does: 'The next roll is one die.',
+    oneDie: true,
+    spends: true,
+    says: 'I might have overdone it with this one.',
+    during: 'Stay calm. I’ve been on fire in far nicer cars.',
+    report: { still: 'You’ve arrived, and the car is still on fire.', was: 'The car was on fire for some of the way. Val called it a good take.' },
+  },
+
   // Ruts. Every stop makes it worse.
   { id: 'calm', trait: 'berserker', name: 'Calm', does: 'For now.' },
   { id: 'irritated', trait: 'berserker', name: 'Irritated', does: 'Adds 1 to every roll.', when: { always: 1 } },
@@ -526,6 +540,21 @@ export const POWERS: Partial<Record<DriverId, Power>> = {
     },
     moves: ['bun', 'cake'],
     verb: 'Feed it',
+  },
+  val: {
+    meter: {
+      id: 'fire',
+      name: 'Fire',
+      about: 'The fire goes out after one roll.',
+      most: 1,
+      start: 0,
+      better: 'down',
+      forms: [
+        { from: 0, form: 'unlit' },
+        { from: 1, form: 'alight' },
+      ],
+    },
+    moves: [],
   },
   ...ONAIR_POWERS,
 };

@@ -9,8 +9,8 @@ import { TRAITS } from '../content/traits.ts';
 import { Burst, Jolt } from '../fx/Burst.tsx';
 import { cooldownOf, ready } from '../game/booking.ts';
 import { refundOf, taken } from '../game/money.ts';
-import { formsOf, meterMove, movesNow, pleads } from '../game/powers.ts';
-import { allOrNothing, canChoose, costOf, fill, oddsFor, refusalOf, rollSeconds, tale } from '../game/ride.ts';
+import { atWork, formsOf, meterMove, movesNow, pleads } from '../game/powers.ts';
+import { allOrNothing, canChoose, costOf, fill, handOf, oddsFor, refusalOf, rollSeconds, tale } from '../game/ride.ts';
 import { cityFor } from '../game/run.ts';
 import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
@@ -297,6 +297,7 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
           meter={money(ride.fare)}
           roll={active.roll}
           seen={active.dice}
+          holds={handOf(atWork(run, ride)).thrown}
           rolling={active.stage === 'rolling' && shown === null}
           you={you ?? SOMEBODY}
           onKnock={active.stage === 'rolling' ? undefined : bounce}

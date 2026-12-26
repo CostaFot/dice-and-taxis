@@ -297,6 +297,7 @@ export type DriverId =
   | 'lyra'
   | 'viola'
   | 'mariner'
+  | 'val'
   | 'driverGuy'
   | 'flockhart'
   | 'una'
@@ -337,6 +338,8 @@ export type DriverId =
   | 'pompom';
 
 export type TraitId =
+  | 'bigFinish'
+  | 'stuntFee'
   | 'grandma'
   | 'getaway'
   | 'speedDemon'
@@ -558,6 +561,14 @@ export interface Effects {
   whim?: readonly number[];
   /** Rolls a third die and keeps the best two. */
   bestOfThree?: boolean;
+  /** Rolls a third die and keeps all three. */
+  keepsAll?: boolean;
+  /** Rolls one die. It beats however many they'd roll otherwise. */
+  oneDie?: boolean;
+  /** The car catches fire when the dice by themselves come to more than this. */
+  overheats?: number;
+  /** Florins every time the car catches fire. */
+  fireFee?: { money: number; label: string };
   /** On these tags there is no middle: every roll is a disaster or brilliant. */
   extremes?: readonly Tag[];
   /** Disasters on these tags are only rough. `true` for every one. */
@@ -651,6 +662,8 @@ export type FormId =
   | 'lowWater'
   | 'halfTide'
   | 'highWater'
+  | 'unlit'
+  | 'alight'
   | 'onAir'
   | 'goalReached'
   | 'overcast'
@@ -669,6 +682,8 @@ export interface Form extends Effects {
   spends?: true;
   /** What they say when a stop turns them into it, in place of what they'd usually say. */
   says?: string;
+  /** What they say when something starts while they're still in it, in place of what they'd usually say. */
+  during?: string;
   /** The whole car can feel it. */
   shakes?: boolean;
   /**
@@ -681,7 +696,7 @@ export interface Form extends Effects {
 }
 
 /** What a meter's remembered by, once somebody's been told how it works. */
-export type MeterId = 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger' | 'tide' | 'donations' | 'sympathy';
+export type MeterId = 'fire' | 'rage' | 'power' | 'combo' | 'charge' | 'wishes' | 'sulk' | 'wear' | 'energy' | 'hunger' | 'tide' | 'donations' | 'sympathy';
 
 /** Something about a driver that goes up and down, in plain sight. */
 export interface Meter {

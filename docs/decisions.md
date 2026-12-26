@@ -1101,6 +1101,14 @@ Ware. A lot of their lines are his, and so are their colours.
 - **Claude picked** which skills they've got, what they're each hiding, their prices, their encounters, what's in their
   dossiers and what's on their radios.
 
+## A car that catches fire
+
+Val Headfirst is the first of the Movie pack (Michael, 26 December 2026). Val rolls three dice and keeps all three. If
+the dice by themselves come to more than 12, the car catches fire, and the next roll is one die. A choice with no roll
+doesn't put it out, and it doesn't follow anybody into the next ride. Each time it catches, the player's paid ƒ10, which
+stays off the buttons until they've seen it happen. It's a meter of 0 or 1, so the dashboard says it's on fire before
+anybody chooses.
+
 ## Perks that change what's worth doing
 
 From the file about synergies that Costa sent on 24 December 2026: things should combine, so that you
