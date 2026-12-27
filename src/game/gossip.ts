@@ -1,5 +1,6 @@
 import { driver } from '../content/drivers.ts';
 import { GOSSIP } from '../content/gossip.ts';
+import { heldBack } from '../content/packs.ts';
 import { chance, pickWeighted } from './rng.ts';
 import { toRead, untilNext } from './time.ts';
 import type { DriverId, Gossip, Ride, Run, Segment } from './types.ts';
@@ -32,7 +33,7 @@ export const secondsToRead = (line: Gossip): number => toRead(plain(line));
 
 /**
  * Now and then, what a driver says as they set off is about one of the others. Only if there's time to read
- * it before anything happens, and it's never about somebody who only drives in another city. It has dice of its own, so the rest of the day goes the way it would have.
+ * it before anything happens, and it's never about somebody who only drives in another city, or who a beginner couldn't meet yet. It has dice of its own, so the rest of the day goes the way it would have.
  */
 export function gossip(run: Run, ride: Ride): void {
   const dice = { rng: run.seed + 7919 * run.index + 104729 * run.rode.length };
@@ -47,7 +48,7 @@ export function gossip(run: Run, ride: Ride): void {
   const could = GOSSIP.filter(
     (line) =>
       line.speaker === ride.driver &&
-      mentions(line).every((id) => (driver(id).city ?? city) === city) &&
+      mentions(line).every((id) => (driver(id).city ?? city) === city && !(run.basics && heldBack(driver(id)))) &&
       secondsToRead(line) <= seconds &&
       (line.needs ?? []).every((id) => run.conditions.some((condition) => condition.id === id)) &&
       !told.slice(-REST.line).includes(line.id) &&

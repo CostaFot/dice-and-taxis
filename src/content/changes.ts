@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.62.0',
+    date: '2026-12-27',
+    changes: [
+      { says: 'Twelve regulars have a section of their own on the home screen.' },
+      { says: 'A new passenger starts with the regulars. Everybody else in Normal City joins at level 8.' },
+    ],
+  },
+  {
     version: '0.61.4',
     date: '2026-12-27',
     changes: [

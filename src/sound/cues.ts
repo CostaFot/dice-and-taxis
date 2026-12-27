@@ -381,6 +381,8 @@ export function levelCues(from: number, to: number): Cue[] {
 
 /** Seconds from a card turning over to whoever's on it turning up. */
 export const TURNS = 0.15;
+/** The most faces on the card for more drivers. There isn't room for all of them. */
+export const CROWD = 12;
 
 /** Something new, once its card's turned over. `n` is how many there were before it. */
 export function unlockCues(unlock: Unlock, n: number): Cue[] {
@@ -390,7 +392,7 @@ export function unlockCues(unlock: Unlock, n: number): Cue[] {
   if ('favourite' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: 1 }];
   if ('wanted' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: unlock.wanted.length }];
   if ('welcome' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'coin' }];
-  if ('drivers' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: unlock.drivers.length }];
+  if ('drivers' in unlock) return [pop, { at: 0, buzz: 30 }, { at: TURNS, play: 'arrivals', n: Math.min(unlock.drivers.length, CROWD) }];
   return [pop, { at: 0, buzz: 30 }];
 }
 

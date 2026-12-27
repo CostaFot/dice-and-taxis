@@ -31,5 +31,6 @@ export const unlockedBy = (before: Save, after: Save): Unlock[] => [
   ...added(openBooks(before), openBooks(after)).map((known) => ({ known })),
   ...(introduced(after) && !introduced(before) ? [{ companies: after.loyalty }] : []),
   ...verdict(before, after),
-  ...openedSince(before, after),
+  // More drivers open after the last city, so they're moved in front of it.
+  ...openedSince(before, after).toSorted((a, b) => Number('city' in a) - Number('city' in b)),
 ];

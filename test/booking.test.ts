@@ -5,6 +5,7 @@ import { acceptChance, priceOf, refreshCost } from '../src/game/booking.ts';
 import { advance, perform } from '../src/game/engine.ts';
 import { toFive } from '../src/game/money.ts';
 import { bank, loadoutFor, newSave } from '../src/game/progress.ts';
+import { REGULARS } from '../src/content/packs.ts';
 import { POWERS } from '../src/content/powers.ts';
 import { MARKET, STARS } from '../src/game/tuning.ts';
 import type { AbilityId, DriverId, Offer, Run } from '../src/game/types.ts';
@@ -199,7 +200,7 @@ describe('the marketplace', () => {
     }
   });
 
-  it('keeps anybody with a gauge, favours or debts away from a beginner, and nobody else', () => {
+  it('only brings a beginner the regulars', () => {
     const about = (basics: boolean) => {
       const seen = new Set<DriverId>();
       for (let seed = 1; seed <= 2000; seed++) for (const offer of booking({ seed, basics }).market.slots) if (offer) seen.add(offer.driver);
@@ -207,7 +208,7 @@ describe('the marketplace', () => {
     };
     const could = DRIVERS.filter(({ id, city = 'normal' }) => city === 'normal' && id !== 'vesper').map(({ id }) => id);
     expect([...about(false)].sort()).toEqual(could.toSorted());
-    expect([...about(true)].sort()).toEqual(could.filter((id) => !POWERS[id]).sort());
+    expect([...about(true)].sort()).toEqual(REGULARS.filter((id) => id !== 'vesper').toSorted());
   });
 
   it('doesn’t keep anybody away from their own city', () => {
@@ -215,6 +216,7 @@ describe('the marketplace', () => {
     for (let seed = 1; seed <= 200; seed++) for (const offer of booking({ seed, city: 'eldritch', basics: true }).market.slots) if (offer) seen.add(offer.driver);
     expect(POWERS.evelyn).toBeTruthy();
     expect(seen.has('evelyn')).toBe(true);
+    expect(seen.has('gloria')).toBe(false);
   });
 
   it('never shows the same driver twice', () => {

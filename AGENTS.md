@@ -160,7 +160,7 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   at it, and the one number they need gets put on the run (`grace`). How fast the taxi goes is worked out in `src/ui/driving.ts`, what a loss does in `losses.ts`, how a driver who cancels drives off in `getaway.ts`, and
   where the map's looking in `camera.ts`. `nope.ts` shakes the buttons that can't be used.
 - `src/content/`: drivers, traits, encounters, conditions, appointments, abilities, perks, and
-  looks for the player. Data only. `changes.ts` is the change log, and the version. `companies.ts` is the taxi companies and who drives for them. `packs.ts` is the drivers who are shown together at home. `powers.ts` is the drivers who change, make deals or need feeding,
+  looks for the player. Data only. `changes.ts` is the change log, and the version. `companies.ts` is the taxi companies and who drives for them. `packs.ts` is the drivers who are shown together at home, and the regulars everybody starts with. `powers.ts` is the drivers who change, make deals or need feeding,
   and `dossiers.ts` is who they all are once you get to know them.
   `paper.ts` is the paper's name, its adverts, its headlines for a day as a whole and what it prints on
   a quiet one. `papers/` has a file for each city, with everything its two papers have to say.
@@ -317,7 +317,7 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
   A meter needs an id in `MeterId`, because its card opens by itself once and a save remembers which have.
   A debt goes in `OWING`, and follows the player from cab to cab until it's paid. Their portrait gets `forms`,
   so somebody who turns into something can look like it. Every form and move has a sound in `changes.ts`.
-  They don't turn up until level 4, unless they come with a city.
+  They don't turn up until level 8, unless they come with a city.
   A form that `shakes` the screen should be one that costs something to get to. One with a `report` is one you couldn't
   miss: `Turn.tsx` makes something of the moment, and the results have a line about it. `redLight` darkens the whole
   map as well, and there should only ever be one of those.

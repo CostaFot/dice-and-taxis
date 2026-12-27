@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { OPEN } from '../src/content/cities.ts';
 import { DRIVERS } from '../src/content/drivers.ts';
-import { POWERS } from '../src/content/powers.ts';
+import { heldBack, PACKED, REGULARS } from '../src/content/packs.ts';
 import { citiesFor, levelFor, newSave, onBasics, OPENINGS, openedSince, opensNext, type Save } from '../src/game/progress.ts';
 import { OPENS_AT } from '../src/game/tuning.ts';
 import { at } from './helpers.ts';
@@ -12,17 +12,17 @@ const veteran: Save = { ...newSave(), allOpen: true };
 const what = (openings: readonly (typeof OPENINGS)[number][]) => openings.map((opening) => ('city' in opening ? opening.city : 'drivers'));
 
 describe('what opens as you go up a level', () => {
-  it('starts with one city, and nobody who needs explaining', () => {
+  it('starts with one city, and only the regulars', () => {
     expect(citiesFor(newSave())).toEqual(['normal']);
     expect(onBasics(newSave())).toBe(true);
     expect(OPENINGS.every(({ level }) => level > 1)).toBe(true);
   });
 
   it('is one thing at a time, in this order', () => {
-    expect(OPENINGS.map((opening) => [opening.level, ...what([opening])])).toEqual([[4, 'drivers'], [5, 'future'], [6, 'fantasy'], [7, 'eldritch']]);
+    expect(OPENINGS.map((opening) => [opening.level, ...what([opening])])).toEqual([[5, 'future'], [6, 'fantasy'], [7, 'eldritch'], [8, 'drivers']]);
     const cities = [1, 2, 3, 4, 5, 6, 7, 8, 20].map((level) => citiesFor(at(level)).length);
     expect(cities).toEqual([1, 1, 1, 1, 2, 3, 4, 4, 4]);
-    expect([1, 2, 3, 4, 5, 20].map((level) => onBasics(at(level)))).toEqual([true, true, true, false, false, false]);
+    expect([1, 4, 7, 8, 20].map((level) => onBasics(at(level)))).toEqual([true, true, true, false, false]);
     expect(citiesFor(at(20))).toEqual(OPEN);
   });
 
@@ -36,13 +36,13 @@ describe('what opens as you go up a level', () => {
   });
 
   it('comes all together after a very good day', () => {
-    expect(what(openedSince(at(3), at(6)))).toEqual(['drivers', 'future', 'fantasy']);
-    expect(openedSince(at(1), at(3))).toEqual([]);
+    expect(what(openedSince(at(6), at(9)))).toEqual(['eldritch', 'drivers']);
+    expect(openedSince(at(1), at(4))).toEqual([]);
   });
 
   it('always has something to look forward to, until there isn’t', () => {
-    expect([1, 3, 4, 5, 6].map((level) => opensNext(at(level))?.level)).toEqual([4, 4, 5, 6, 7]);
-    expect(opensNext(at(OPENS_AT.cities.eldritch))).toBeUndefined();
+    expect([1, 4, 5, 6, 7].map((level) => opensNext(at(level))?.level)).toEqual([5, 5, 6, 7, 8]);
+    expect(opensNext(at(OPENS_AT.everyone))).toBeUndefined();
   });
 
   it('is all of it already, for anybody who was here before', () => {
@@ -52,12 +52,11 @@ describe('what opens as you go up a level', () => {
     expect(openedSince(veteran, { ...veteran, points: 99999 })).toEqual([]);
   });
 
-  it('has everybody with a gauge, favours or debts in it, apart from the ones who come with their city', () => {
+  it('holds back everybody but the regulars, apart from the ones who come with their city', () => {
     const opened = OPENINGS.flatMap((opening) => ('drivers' in opening ? opening.drivers : []));
-    const special = DRIVERS.filter(({ id }) => POWERS[id]);
-    expect(special.filter(({ id }) => !opened.includes(id)).every(({ city }) => city && city !== 'normal')).toBe(true);
-    expect(opened.every((id) => POWERS[id])).toBe(true);
-    // Nobody could learn the game from the ones who are left if there were only a few of them.
-    expect(DRIVERS.filter(({ id, city = 'normal' }) => city === 'normal' && !opened.includes(id)).length).toBeGreaterThan(40);
+    expect(REGULARS).toHaveLength(12);
+    expect(REGULARS.some((id) => PACKED.has(id))).toBe(false);
+    expect(opened).toEqual(DRIVERS.filter(heldBack).map(({ id }) => id));
+    expect(DRIVERS.filter(({ id }) => !opened.includes(id) && !REGULARS.includes(id)).every(({ city }) => city && city !== 'normal')).toBe(true);
   });
 });

@@ -9,9 +9,8 @@ import { appointment } from '../content/appointments.ts';
 import { RELEASES, VERSION } from '../content/changes.ts';
 import { CITIES } from '../content/cities.ts';
 import { COMPANIES } from '../content/companies.ts';
-import { DRIVERS } from '../content/drivers.ts';
-import { PACKED, PACKS } from '../content/packs.ts';
-import { POWERS } from '../content/powers.ts';
+import { DRIVERS, driver } from '../content/drivers.ts';
+import { heldBack, PACKED, PACKS, REGULARS } from '../content/packs.ts';
 import { introduced } from '../game/companies.ts';
 import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
 import { feelingOf } from '../game/feeling.ts';
@@ -90,13 +89,13 @@ const Steps = ({ out }: { out: number }) => (
   </span>
 );
 
-/** Where somebody you haven't met could be: in one city, in any of them, or in any of them once you've got a bit further. */
+/** Where somebody you haven't met could be: in one city, in any of them, or nowhere until you've got a bit further. */
 type Whereabouts = CityId | 'anywhere' | 'later';
-const whereabouts = ({ id, city }: Driver, save: Save): Whereabouts => city ?? (POWERS[id] && onBasics(save) ? 'later' : 'anywhere');
+const whereabouts = (d: Driver, save: Save): Whereabouts => (onBasics(save) && heldBack(d) ? 'later' : (d.city ?? 'anywhere'));
 
 function unmet(where: Whereabouts, save: Save): string {
   if (where === 'anywhere') return 'They could turn up in any city.';
-  if (where === 'later') return `They could turn up in any city, once you’re on level ${OPENS_AT.powers}.`;
+  if (where === 'later') return `They could turn up once you’re on level ${OPENS_AT.everyone}.`;
   return `They only work in ${CITIES[where].name}${citiesFor(save).includes(where) ? '' : `, which opens at level ${OPENS_AT.cities[where]}`}.`;
 }
 const WHEREABOUTS: readonly Whereabouts[] = ['anywhere', 'later', ...(Object.keys(CITIES) as CityId[])];
@@ -122,8 +121,10 @@ const Unmet = ({ who, save }: { who: Driver; save: Save }) => (
 function People({ save, run }: { save: Save; run: Run | null }) {
   const trips = (id: DriverId): number => tripsSoFar(save, run, id);
   const met = DRIVERS.filter((d) => save.met.includes(d.id));
-  const regulars = DRIVERS.filter((d) => !PACKED.has(d.id));
-  const strangers = regulars.filter((d) => !save.met.includes(d.id));
+  const regulars = REGULARS.map(driver);
+  // Everybody who's neither a regular nor in a pack.
+  const others = DRIVERS.filter((d) => !PACKED.has(d.id) && !REGULARS.includes(d.id));
+  const strangers = others.filter((d) => !save.met.includes(d.id));
   const known = new Set(met.filter(({ id }) => isOpenBook(id, trips(id))).map(({ id }) => id));
   const [open, setOpen] = useState(false);
   // Nobody's got any use for a page of question marks before they've met anybody.
@@ -136,7 +137,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
   }
   const packs = PACKS.map((pack) => ({ ...pack, people: DRIVERS.filter((d) => pack.drivers.includes(d.id)).sort((a, b) => a.stars - b.stars) }));
   // Everybody there's a picture of, in the order they're on the screen, which is the order a dossier's arrows go in.
-  const among = [regulars, ...packs.map(({ people }) => people)].flatMap((group) => group.filter((d) => save.met.includes(d.id)).map(({ id }) => id));
+  const among = [regulars, others, ...packs.map(({ people }) => people)].flatMap((group) => group.filter((d) => save.met.includes(d.id)).map(({ id }) => id));
   const face = ({ id }: Driver) => {
     const { facts } = outAfter(id, trips(id));
     return (
@@ -149,6 +150,15 @@ function People({ save, run }: { save: Save; run: Run | null }) {
   };
   return (
     <>
+      <section className="people pack">
+        <h2>
+          Regulars
+          <span>
+            Met {regulars.filter((d) => save.met.includes(d.id)).length} of {regulars.length}
+          </span>
+        </h2>
+        <div className="people-grid">{regulars.map((d) => (save.met.includes(d.id) ? face(d) : <Unmet key={d.id} who={d} save={save} />))}</div>
+      </section>
       <section className="people">
         <h2>Drivers</h2>
         <p className="tally">
@@ -162,7 +172,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
             Know everything about <b>{known.size}</b> of {DRIVERS.length}
           </span>
         </p>
-        <div className="people-grid">{regulars.filter((d) => save.met.includes(d.id)).map(face)}</div>
+        <div className="people-grid">{others.filter((d) => save.met.includes(d.id)).map(face)}</div>
         {strangers.length > 0 && (
           <button type="button" className="button button-quiet strangers" aria-expanded={open} onClick={() => setOpen(!open)}>
             {strangers.length} you haven’t met

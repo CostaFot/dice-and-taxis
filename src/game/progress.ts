@@ -2,9 +2,9 @@ import { ABILITIES } from '../content/abilities.ts';
 import { appointment } from '../content/appointments.ts';
 import { OPEN } from '../content/cities.ts';
 import { driver, DRIVERS } from '../content/drivers.ts';
+import { heldBack } from '../content/packs.ts';
 import { INSPECTOR } from '../content/inspector.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
-import { POWERS } from '../content/powers.ts';
 import { gapAfter, pickFrom } from './chase.ts';
 import { knownBy, loyaltyAfter, NOBODY } from './companies.ts';
 import { sizeOf } from './paper.ts';
@@ -153,12 +153,12 @@ export function levelFor(points: number): Level {
   return { number, name, into, cost: levelCost(number) };
 }
 
-/** Something that isn't there on the first day: a city, or the drivers there's more to. */
+/** Something that isn't there on the first day: a city, or everybody who isn't a regular. */
 export type Opening = { level: number } & ({ city: CityId } | { drivers: readonly DriverId[] });
 
 /** All of it, in the order it comes. */
 export const OPENINGS: readonly Opening[] = [
-  { level: OPENS_AT.powers, drivers: DRIVERS.filter(({ id, city }) => POWERS[id] && !city).map(({ id }) => id) },
+  { level: OPENS_AT.everyone, drivers: DRIVERS.filter(heldBack).map(({ id }) => id) },
   ...OPEN.map((city) => ({ level: OPENS_AT.cities[city], city })),
 ]
   .filter(({ level }) => level > 1)
@@ -169,8 +169,8 @@ const isOpen = ({ allOpen, points }: Save, level: number): boolean => allOpen ||
 /** The cities they can have a day in. */
 export const citiesFor = (save: Save): CityId[] => OPEN.filter((id) => isOpen(save, OPENS_AT.cities[id]));
 
-/** Whether it's too soon for anybody with a gauge, favours or debts. */
-export const onBasics = (save: Save): boolean => !isOpen(save, OPENS_AT.powers);
+/** Whether it's still only the regulars. */
+export const onBasics = (save: Save): boolean => !isOpen(save, OPENS_AT.everyone);
 
 /** How many appointments their next day has. The first few are short, for anybody. */
 export const journeysOn = ({ days }: Pick<Save, 'days'>): number => (days < SHORT.days ? SHORT.journeys : JOURNEYS);

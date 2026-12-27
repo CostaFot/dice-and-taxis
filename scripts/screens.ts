@@ -4,7 +4,7 @@ import { CHAT } from '../src/content/chat.ts';
 import { CITIES, OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { driver, DRIVERS } from '../src/content/drivers.ts';
-import { PACKED, PACKS } from '../src/content/packs.ts';
+import { PACKED, PACKS, REGULARS } from '../src/content/packs.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
@@ -1037,8 +1037,8 @@ async function emblems(page: Page): Promise<void> {
   };
 
   const met = DRIVERS.map((d) => d.id);
-  // Their pictures are in this order at home: everybody who isn't in a pack, and then pack by pack.
-  const shelves = [met.filter((id) => !PACKED.has(id)), ...PACKS.map((pack) => met.filter((id) => pack.drivers.includes(id)))].flat();
+  // Their pictures are in this order at home: the regulars, everybody else who isn't in a pack, and then pack by pack.
+  const shelves = [REGULARS, met.filter((id) => !PACKED.has(id) && !REGULARS.includes(id)), ...PACKS.map((pack) => met.filter((id) => pack.drivers.includes(id)))].flat();
   const locals = DRIVERS.flatMap((d) => (d.city ? [{ id: d.id, city: d.city }] : []));
   for (const [width, height] of PHONES) {
     await page.size(width, height);
@@ -1385,7 +1385,7 @@ async function home(page: Page): Promise<void> {
     'home, after one': { ...newSave(), days: 1, met: everybody.slice(0, 5), you: SOMEBODY },
     'home, on the day the companies turn up': { ...newSave(), days: LOYALTY.quiet, met: everybody.slice(0, 12), you: SOMEBODY },
     'home, with something big tomorrow': { ...newSave(), days: LOYALTY.quiet + 1, met: everybody.slice(0, 12), loyalty: { crown: 38, velocity: 72, guild: 14 }, won: { crown: -12, velocity: 104, guild: -10 }, you: SOMEBODY },
-    'home, with something big today': { ...at(OPENS_AT.powers), perks, days: LOYALTY.quiet + 2, met: everybody.slice(0, 12), favourite: 'guild', you: SOMEBODY },
+    'home, with something big today': { ...at(OPENS_AT.everyone), perks, days: LOYALTY.quiet + 2, met: everybody.slice(0, 12), favourite: 'guild', you: SOMEBODY },
     'home, after a tie': { ...newSave(), days: LOYALTY.quiet + 4, met: everybody.slice(0, 12), wanted: [...COMPANY_IDS], you: SOMEBODY },
     'home, after a lot of them': { ...newSave(), days: 99, loyalty: { crown: 100, velocity: 100, guild: 100 }, best: 9999, points: 99999, perks, met: everybody, known: everybody, history, read, you: SOMEBODY },
   };
@@ -1604,15 +1604,17 @@ async function unlocks(page: Page): Promise<void> {
   const day = played.find((run) => run.city === 'normal' && run.ending === 'complete') as Run;
   // Whoever takes up the most room first.
   const people = DRIVERS.filter(({ id, city }) => !city && !POWERS[id]).sort((a, b) => b.short.length - a.short.length).map(({ id }) => id);
-  const { powers, cities } = OPENS_AT;
+  const { everyone, cities } = OPENS_AT;
   /** From the last receipt to whatever's new, having got to this level from that one. With no levels, everything was open already. */
   const show = async (met: number, from?: number, to?: number, hello = false, verdict?: Loyalty) => {
-    const points = from && to ? Math.max(at(from).points, at(to).points - scoreRun(day).total) : 0;
+    // Two levels at once takes a day worth more than most, so this one went home rich.
+    const banked = from && to && to - from > 1 ? { ...day, money: 3000 } : day;
+    const points = from && to ? Math.max(at(from).points, at(to).points - scoreRun(banked).total) : 0;
     // The companies say hello at the end of this one, or they did ages ago. One of them's got something for them already.
     // Or it's the last of the four days, and this is what they make of it.
     const save = { ...VETERAN, allOpen: !to, points, perks, companiesAfter: hello ? 4 : verdict ? 0 : 3, loyalty: verdict ?? { crown: 38, velocity: 72, guild: 14 }, won: verdict ?? newSave().won };
     const results = verdict ? day.results.map((result) => ({ ...result, review: null })) : day.results;
-    await open(page, { ...day, results, met: people.slice(0, met), phase: 'results', ending: null }, 3, save);
+    await open(page, { ...banked, results, met: people.slice(0, met), phase: 'results', ending: null }, 3, save);
     // With things moving, the first tap only brings up the rest of the receipt.
     await press(page, '.results-title');
     await press(page, '.actions .button');
@@ -1627,13 +1629,13 @@ async function unlocks(page: Page): Promise<void> {
   await page.calm(true);
   const mixes = [
     ['nothing else', 0],
-    ['the drivers', 1, powers - 1, powers],
+    ['the drivers', 1, everyone - 1, everyone],
     ['a city', 1, cities.eldritch - 1, cities.eldritch],
-    ['both', 2, powers - 1, cities.future],
+    ['both', 2, cities.eldritch - 1, everyone],
     ['the companies', 1, undefined, undefined, true],
-    ['the companies and the drivers', 2, powers - 1, powers, true],
+    ['the companies and the drivers', 2, everyone - 1, everyone, true],
     ['the companies and a city', 2, cities.eldritch - 1, cities.eldritch, true],
-    ['the companies and both', 3, powers - 1, cities.future, true],
+    ['the companies and both', 3, cities.eldritch - 1, everyone, true],
     ['a favourite', 1, undefined, undefined, false, { crown: 40, velocity: 60, guild: 100 }],
     ['a favourite and a city', 2, cities.eldritch - 1, cities.eldritch, false, { crown: 40, velocity: 60, guild: 100 }],
     ['no favourite', 1, undefined, undefined, false, { crown: 0, velocity: 0, guild: 0 }],
@@ -1654,7 +1656,7 @@ async function unlocks(page: Page): Promise<void> {
         // The least there's room for on the smallest phone with both of them is six, so it only has to fit when it can. The
         // companies only turn up once, so with the drivers or everything they get to scroll sooner.
         const over = await page.ask<number>(`document.querySelector('.unlocks').scrollHeight - document.querySelector('.unlocks').clientHeight`);
-        if (over > 0 && (height >= 640 && met <= (hello && to === powers ? 3 : extra === 3 ? 0 : 6))) report(`${over}px too tall`, where);
+        if (over > 0 && (height >= 640 && met <= (extra === 3 ? 0 : hello && to === everyone ? 3 : 6))) report(`${over}px too tall`, where);
       }
       await page.size(360, 640);
     }
@@ -1666,7 +1668,7 @@ async function unlocks(page: Page): Promise<void> {
   await check(page, 'what’s new, once they’ve chosen');
   if (await page.ask<boolean>(`document.querySelector('.actions .button').disabled || document.querySelector('.unlock-note') === null`)) report('doesn’t say who they chose', 'what’s new, two that want them');
   await page.calm(false);
-  await show(6, powers - 1, cities.future);
+  await show(6, cities.eldritch - 1, everyone);
   await check(page, 'what’s new, before any of it’s open');
   await press(page, '.unlock-back');
   await sleep(80);
@@ -1681,7 +1683,7 @@ async function unlocks(page: Page): Promise<void> {
   // A city and all those faces together would be too much flashing, so the second one that's tapped waits for the first,
   // whatever else gets tapped in the meantime. They'd go by themselves in the end, but not this soon.
   for (const [first, second] of [['place', 'crowd'], ['crowd', 'place']]) {
-    await show(1, powers - 1, cities.future);
+    await show(1, cities.eldritch - 1, everyone);
     const tapped = await page.ask<string>(`(async () => {
       for (const which of ['${first}', '${second}', 'person']) {
         document.querySelector('.unlock-' + which + ' .unlock-back').click();

@@ -518,10 +518,9 @@ From MikeFot's notes on issue 37, 25 December 2026. Somebody new got everything 
 drivers, a dozen of them with a gauge or favours to explain. He wants people to have played two or three days before they
 see the complicated parts.
 
-- **You start in Normal City with 46 drivers,** and all they do is drive. At level 4 the other 12 can turn up as well: the
-  ones with a gauge, favours to ask for or something you'd owe them. Future City opens at level 5, Fantasy City at 6 and
-  Eldritch City at 7. It's one thing at a time, and `OPENS_AT` in `tuning.ts` has the levels. The line about how many
-  drivers there are to meet, on day 1, only counts the ones who could turn up.
+- **You start with the regulars,** and everybody else waits for level 8 (see “Regulars”). Future City opens at level 5,
+  Fantasy City at 6 and Eldritch City at 7. It's one thing at a time, and `OPENS_AT` in `tuning.ts` has the levels. The
+  line about how many drivers there are to meet, on day 1, only counts the ones who could turn up.
 - **The first three days have two appointments** (issue 55, 25 December 2026). MikeFot wants somebody new to have a couple of
   quick rounds and open things sooner. They're days like any other: they count, the companies turn up after them as before, and
   they pay what they'd pay for two appointments, with the whole bonus for getting to the end. `SHORT` in `tuning.ts` has the numbers, and it goes by how
@@ -538,7 +537,7 @@ see the complicated parts.
 - **The home screen doesn't say how many appointments there are** until the day's started, once there's a choice.
 - **Two out of two isn't a perfect day.** It's got its own words, and it isn't five out of five to the city's papers. “The last ride of
   the day” isn't said either, because it's still the morning.
-- **It doesn't take long.** In 120 simulated games half of new players had the 12 after two days and nine in ten after three.
+- **It doesn't take long.** When the drivers with a gauge opened at level 4, in 120 simulated games half of new players had them after two days and nine in ten after three.
   For the cities it's three and four days, five and six, and six and seven. That's about 4 minutes' play for the 12, 6 for Future
   City, 15 for Fantasy City and 21 for Eldritch City. With five appointments every day it was about 13, 18, 24 and 31.
 - **It isn't there to make it easier,** and it doesn't. With it and the wait below, over 1,000 days for each of three
@@ -1135,6 +1134,22 @@ the dice by themselves come to more than 12, the car catches fire, and the next 
 doesn't put it out, and it doesn't follow anybody into the next ride. Each time it catches, the player's paid ƒ10, which
 stays off the buttons until they've seen it happen. It's a meter of 0 or 1, so the dashboard says it's on fire before
 anybody chooses.
+
+## Regulars
+
+From Michael, 27 December 2026. Twelve drivers everybody starts with, on the home screen in a section of their own above
+the packs. They've had good feedback. `REGULARS` in `packs.ts` has who.
+
+- **They're Costa's first thirteen without Gloria,** who's in the Movie pack: Terry, CABBY, Dr Voss, Doris, DJ Handbrake,
+  Steve, Vesper, Norman, Tiny, Kev, Keith & Marge and Sister Bernadette.
+- **Nobody else in Normal City turns up until level 8,** which is after the last city. Brenda and Gary wait too. Another
+  city brings its own local drivers as well as the regulars. A passenger from before 25 December 2026 has everybody.
+- **Vesper only works nights,** so there are eleven by day.
+- **They don't gossip about anybody who can't turn up yet.**
+- **The card for more drivers shows twelve of them,** because there's no room for the rest.
+- **Their stars and abilities are still to be rebalanced.** Agreed as the aim: three on one star, three on two, three on
+  three, two on four and one on five.
+- **Later:** unlocking packs one at a time.
 
 ## Character packs
 

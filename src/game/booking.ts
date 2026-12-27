@@ -1,7 +1,7 @@
 import { ABILITIES } from '../content/abilities.ts';
 import { forDistrict } from '../content/districts.ts';
 import { DRIVERS, driver } from '../content/drivers.ts';
-import { POWERS } from '../content/powers.ts';
+import { heldBack } from '../content/packs.ts';
 import { TRAITS } from '../content/traits.ts';
 import { REFRESHED, SHIFT_CHANGE } from '../content/words.ts';
 import { findRoute, junctionsWithin, nodeAt } from './city.ts';
@@ -64,9 +64,9 @@ export const routeToYou = (run: Run, node: NodeId): NodeId[] => findRoute(node, 
 
 const nightsOnly = (d: Driver): boolean => traitsOf(d).some((trait) => trait.nightsOnly);
 
-/** Whether they're working at all right now. Anybody there's more to leaves a beginner alone, unless it's their own city. */
+/** Whether they're working at all right now. A beginner only gets the regulars, and whoever comes with another city. */
 const working = (run: Run, d: Driver): boolean =>
-  (run.journey.night || !nightsOnly(d)) && (d.city ? d.city === cityFor(run).id : !run.basics || !POWERS[d.id]);
+  (run.journey.night || !nightsOnly(d)) && (!d.city || d.city === cityFor(run).id) && !(run.basics && heldBack(d));
 
 /** Puts somebody at the end of the list of who's been about, which outlasts the day. */
 function seen({ market }: Run, id: DriverId): void {

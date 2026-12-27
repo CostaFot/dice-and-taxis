@@ -289,8 +289,8 @@ export const levelCost = (level: number): number => 250 + 160 * (level - 1);
  */
 export const OPENS_AT = {
   cities: { normal: 1, future: 5, fantasy: 6, eldritch: 7 } satisfies Record<CityId, number>,
-  /** The drivers with a gauge, favours or debts. */
-  powers: 4,
+  /** Everybody who isn't a regular, apart from those who come with their city. After the cities, so it's a day of its own. */
+  everyone: 8,
   /** Old encounters start coming back, harder. It's where the last level name starts. */
   comebacks: 12,
 };

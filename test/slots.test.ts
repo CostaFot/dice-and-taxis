@@ -136,12 +136,13 @@ describe('starting a day', () => {
     expect(now()).toMatchObject({ screen: 'where', run: null });
     game.go('future');
     expect(now().run?.city).toBe('future');
-    expect(now().run?.basics).toBeUndefined();
+    // Another city, and still nobody from Normal City but the regulars.
+    expect(now().run?.basics).toBe(true);
   });
 
-  it('brings in everybody else at level 4', async () => {
-    put(0, { ...had(3), points: 1229 });
-    put(1, { ...had(3), points: 1230 });
+  it('brings in everybody else at level 8', async () => {
+    put(0, { ...had(3), points: 5109 });
+    put(1, { ...had(3), points: 5110 });
     const { game, now } = await visit();
     for (const [who, basics] of [[0, true], [1, undefined]] as const) {
       game.switchTo(who);

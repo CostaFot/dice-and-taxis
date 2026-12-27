@@ -11,7 +11,7 @@ import type { Car, Paint } from '../fx/paint.ts';
 import { standingAt } from '../game/companies.ts';
 import type { CityId, CompanyId, DriverId, Loyalty } from '../game/types.ts';
 import type { Unlock } from '../game/unlocked.ts';
-import { TURNS, unlockCues } from '../sound/cues.ts';
+import { CROWD, TURNS, unlockCues } from '../sound/cues.ts';
 import { play } from '../sound/desk.ts';
 import { ARRIVE } from '../sound/effects.ts';
 import { Opens } from './Dossier.tsx';
@@ -59,13 +59,13 @@ const Person = ({ id, done }: { id: DriverId; done?: boolean }) => (
   </>
 );
 
-/** All of them at once, one after another. */
+/** A few of them, one after another. There are too many for all of them to fit. */
 const Crowd = ({ drivers, open }: { drivers: readonly DriverId[]; open: boolean }) => (
   <>
     <strong>{drivers.length} more drivers can turn up</strong>
-    <span>They all do more than drive.</span>
-    <ul style={{ '--across': Math.ceil(drivers.length / 2) } as CSSProperties}>
-      {drivers.map((id, i) => (
+    <span>Here are a few of them.</span>
+    <ul style={{ '--across': Math.ceil(Math.min(drivers.length, CROWD) / 2) } as CSSProperties}>
+      {drivers.slice(0, CROWD).map((id, i) => (
         <li key={id} style={{ animationDelay: `${TURNS + i * ARRIVE}s` }}>
           <Somebody id={id} />
           {open && <Burst of="arrives" car={carOf(id)} wait={TURNS + i * ARRIVE} />}
@@ -162,7 +162,7 @@ export function Unlocks({ unlocks, light }: { unlocks: readonly Unlock[]; light:
   const turn = (i: number, patient: number) => {
     const [unlock, card] = [unlocks[i], cards.current[i]];
     if (!unlock || opened.includes(i)) return;
-    if (isBig(unlock)) finished.current = performance.now() + ('drivers' in unlock ? TURNS + unlock.drivers.length * ARRIVE : SPLASH) * 1000;
+    if (isBig(unlock)) finished.current = performance.now() + ('drivers' in unlock ? TURNS + Math.min(unlock.drivers.length, CROWD) * ARRIVE : SPLASH) * 1000;
     // Somebody can still turn over a small one while they're waiting for it.
     setAsked((waiting) => (waiting === i ? null : waiting));
     patience.current = patient;

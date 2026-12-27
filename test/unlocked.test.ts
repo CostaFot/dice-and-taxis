@@ -5,7 +5,7 @@ import { startRun } from '../src/game/run.ts';
 import type { DriverId } from '../src/game/types.ts';
 import { chooseCompany } from '../src/game/track.ts';
 import { type Unlock, unlockedBy } from '../src/game/unlocked.ts';
-import { unlockCues } from '../src/sound/cues.ts';
+import { unlockCues, CROWD } from '../src/sound/cues.ts';
 import { play, STYLES } from '../scripts/bot.ts';
 import { at } from './helpers.ts';
 
@@ -24,13 +24,13 @@ describe('what a day’s brought', () => {
   });
 
   it('goes from the smallest to the biggest, with a city last', () => {
-    const before = riddenWith({ ...at(3), met: ['doris', 'gloria'] }, { doris: 3, gloria: 1 });
-    const after = riddenWith({ ...before, met: ['doris', 'gloria', 'steve', 'kev'], points: at(5).points }, { doris: 4, gloria: 2, steve: 1, kev: 1 });
+    const before = riddenWith({ ...at(6), met: ['doris', 'gloria'] }, { doris: 3, gloria: 1 });
+    const after = riddenWith({ ...before, met: ['doris', 'gloria', 'steve', 'kev'], points: at(8).points }, { doris: 4, gloria: 2, steve: 1, kev: 1 });
     const unlocks = unlockedBy(before, after);
     expect(unlocks.map(kindOf)).toEqual(['met', 'met', 'known', 'drivers', 'city']);
     // In the order they turned up.
     expect(unlocks.slice(0, 3)).toEqual([{ met: 'steve' }, { met: 'kev' }, { known: 'doris' }]);
-    expect(unlocks.at(-1)).toMatchObject({ city: 'future' });
+    expect(unlocks.at(-1)).toMatchObject({ city: 'eldritch' });
   });
 
   it('has the taxi companies on it once, at the end of the third day, with where they stand by then', () => {
@@ -42,7 +42,7 @@ describe('what a day’s brought', () => {
     });
     expect(days).toEqual([[], [], [{ companies: { crown: 33, velocity: 0, guild: 0 } }], [], []]);
     // After anybody new, and before anything that opens.
-    const [before, after] = [{ ...at(3), days: 2 }, { ...at(5), days: 3, met: ['doris'] as DriverId[] }];
+    const [before, after] = [{ ...at(6), days: 2 }, { ...at(8), days: 3, met: ['doris'] as DriverId[] }];
     expect(unlockedBy(before, after).map(kindOf)).toEqual(['met', 'companies', 'drivers', 'city']);
   });
 
@@ -107,7 +107,7 @@ describe('what it sounds like', () => {
   it('makes more of a city than of anything else, and has a pop for every face on the wide one', () => {
     const [crowd, city] = [OPENINGS.find((opening) => 'drivers' in opening), OPENINGS.find((opening) => 'city' in opening)] as [Unlock & { drivers: DriverId[] }, Unlock];
     expect(unlockCues(city, 0)).toContainEqual(expect.objectContaining({ play: 'tada' }));
-    expect(unlockCues(crowd, 0)).toContainEqual(expect.objectContaining({ play: 'arrivals', n: crowd.drivers.length }));
+    expect(unlockCues(crowd, 0)).toContainEqual(expect.objectContaining({ play: 'arrivals', n: Math.min(crowd.drivers.length, CROWD) }));
     expect(unlockCues({ met: 'doris' }, 0).filter((cue) => 'play' in cue)).toHaveLength(1);
   });
 });
