@@ -255,7 +255,9 @@ async function main(): Promise<void> {
       else if (half !== expected[0] || most !== expected[1]) off('progression', `${name} opens (half, nine in ten)`, `${when(expected[0])} and ${when(expected[1])}`, `${when(half)} and ${when(most)}`, PROGRESSION.from);
     }
     for (const [stars, expected] of Object.entries(PRICES.asks)) {
-      const got = asks[Number(stars)] ?? 0;
+      const got = asks[Number(stars)];
+      // Nobody asked, so there is no price to judge. A missing rating is the next check's job.
+      if (got === undefined) continue;
       if (Math.abs(got - expected) > PRICES.within) off('progression', `${stars}★ asking price, first journey`, `about ƒ${expected}`, `ƒ${got}`, PRICES.from);
     }
     // Each set of people somebody can be offered has to have every rating, or that rating's share quietly goes to the others.
