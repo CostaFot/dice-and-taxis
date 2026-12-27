@@ -68,7 +68,7 @@ function whoIsIt(): string | null {
   // The tests load the store without a browser round it.
   if (typeof location === 'undefined') return null;
   const name = new URLSearchParams(location.search).get('tester');
-  if (!name || !/^[\w-]{1,24}$/.test(name)) return null;
+  if (!name || name === 'off' || !/^[\w-]{1,24}$/.test(name)) return null;
   const had = kept();
   if (had?.name !== name) {
     // Somebody else's yes doesn't count.
