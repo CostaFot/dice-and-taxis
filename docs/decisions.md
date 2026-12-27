@@ -1132,6 +1132,9 @@ the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 - **It's only a way of showing them.** Nothing's locked or bought, and nobody turns up any more or less often.
   They're out of the main grid, and still count towards everybody you've met.
 - **Later:** playing a day with one pack, and anything to do with buying. Proposed, and not yet agreed: it opens once you've met all eight, only they turn up, three at a time with at least one of one or two stars, and they come back sooner.
+- **A pack mixes its abilities** (Michael, 27 December 2026): some fixed, which are always the same, some random, and some
+  situational, which count when something's true.
+- **Not many slow drivers** (Michael, 27 December 2026). The Movie pack has three out of eight, so treat that as the most.
 - **The Movie pack is the baseline** for the others: 21 stars, and about 19.8 appointments added up across the eight (27 December). That's 2,000 bot days each, with nobody else about, at the same price and dice, and with the bot told that everybody has three stars. It judges an offer by its stars, so without that a change of rating changes the answer.
 
 ## Perks that change what's worth doing
