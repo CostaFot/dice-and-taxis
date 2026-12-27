@@ -1132,7 +1132,7 @@ the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 - **It's only a way of showing them.** Nothing's locked or bought, and nobody turns up any more or less often.
   They're out of the main grid, and still count towards everybody you've met.
 - **Later:** playing a day with one pack, and anything to do with buying. Proposed, and not yet agreed: it opens once you've met all eight, only they turn up, three at a time with at least one of one or two stars, and they come back sooner.
-- **The Movie pack is the baseline** for the others: 21 stars, and about 20.5 appointments added up across the eight (27 December). That's 2,000 bot days each, with nobody else about, at the same price and dice, and with the bot told that everybody has three stars. It judges an offer by its stars, so without that a change of rating changes the answer.
+- **The Movie pack is the baseline** for the others: 21 stars, and about 19.8 appointments added up across the eight (27 December). That's 2,000 bot days each, with nobody else about, at the same price and dice, and with the bot told that everybody has three stars. It judges an offer by its stars, so without that a change of rating changes the answer.
 
 ## Perks that change what's worth doing
 
@@ -1456,14 +1456,15 @@ Michael, 26 and 27 December 2026. Who they are is in [cast.md](cast.md). The rat
 | Stars | Driver | What they do |
 | --- | --- | --- |
 | 1 | Dennis Nobody, new | Takes 2 off his first roll of a ride and drives 15% slower. Hiding: adds 3 to crowds. |
-| 1 | Gloria Flash | As she was. |
-| 2 | Shelley | Takes 1 off her first roll of a ride, adds 2 to the rest, drives 10% slower. Hiding: adds 2 at the last stop of the day. |
-| 2 | Colin | Never a disaster or brilliant, adds 2, two dice the same are rough, drives 15% slower. |
+| 1 | Gloria Flash | Drives 10% slower, and adds −2 to 2, going by who she's looking at. |
+| 2 | Shelley | Takes 3 off her first roll of a ride and adds 2 to the rest. Hiding: adds 2 at the last stop of the day. |
+| 2 | Colin | Never a disaster or brilliant, adds 1, two dice the same are rough, and every stop costs ƒ10. |
 | 3 | Ruby | Drives 15% faster, and a brilliant roll costs 3 minutes of autographs. |
 | 3 | Val | Three dice, kept. Over 10 sets the car on fire. Drives 15% slower. |
-| 4 | Dash | Drives 20% faster, adds 1, and 3 more while late. Over 12 then trips him. |
+| 4 | Dash | Drives 25% faster and adds 3 while late. Over 12 then trips him. |
 | 5 | Mr Hush | Adds 2 to every roll, and 3 more once anything's gone wrong. |
 
+- **Only three of the eight drive slowly.** It was five, until Michael said to cut them, so that a day with the pack doesn't crawl.
 - **Final girl** used to add 2 to her first roll of the day's last ride. A final girl makes it to the end.
 - **What a driver says about being on fire** is said once a ride, now that Val is alight more often.
 - **Val and Dash changed companies,** to the Crown and the Guild, to keep the three level. Dennis drives for the Guild.

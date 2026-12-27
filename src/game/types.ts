@@ -374,6 +374,7 @@ export type TraitId =
   | 'pushover'
   | 'millionaire'
   | 'celebrityHunter'
+  | 'isThatSomeone'
   | 'parksAnywhere'
   | 'amateurDj'
   | 'bass'

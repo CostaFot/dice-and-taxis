@@ -175,7 +175,7 @@ describe('refunds', () => {
 describe('the car', () => {
   /** Setting off through a parade, with nothing to stop for. */
   const throughIt = () => {
-    const run = riding('gloria', { conditions: ['festival'] });
+    const run = riding('kev', { conditions: ['festival'] });
     const ride = run.ride as Ride;
     ride.stops = [];
     delete ride.catches;

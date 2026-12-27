@@ -317,7 +317,7 @@ than starting a new one.
 
 *The Office (UK).* A photographer who's sure that somebody famous is about to get in, and makes do with you.
 
-- **In the data:** `gloria` · Celebrity hunter · hiding Parks anywhere.
+- **In the data:** `gloria` · Celebrity hunter · Is that someone? · hiding Parks anywhere.
 - **Sounds:** “darling”, and directions. She's always lining something up.
 - **Notices:** hats, light, and anybody who might have been on television.
 - **Laughs at:** people being dignified. Never at somebody crying.

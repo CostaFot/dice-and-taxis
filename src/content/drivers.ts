@@ -225,7 +225,7 @@ export const DRIVERS: readonly Driver[] = [
     short: 'Gloria',
     pronouns: she,
     stars: 1,
-    traits: ['celebrityHunter'],
+    traits: ['celebrityHunter', 'isThatSomeone'],
     hidden: 'parksAnywhere',
     talent: 'readsLips',
     price: 1.05,

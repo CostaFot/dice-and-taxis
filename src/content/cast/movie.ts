@@ -9,11 +9,11 @@ export const MOVIE_TRAITS: readonly Trait[] = [
   { id: 'bigFinish', name: 'Big finish', blurb: 'Drives 15% slower. Rolls three dice. Over 10 starts a fire, then one die.', keepsAll: true, overheats: 10, drive: 1.15 },
   { id: 'stuntFee', name: 'Stunt fee', blurb: 'You get ƒ10 every time the car catches fire. Somebody was filming.', fireFee: { money: 10, label: 'Stunt fee' } },
   /* Shelley Rightback */
-  { id: 'firstToGo', name: 'First to go', blurb: 'Drives 10% slower. Takes 1 off her first roll, and adds 2 after it.', when: { first: -1 }, laterRolls: 2, drive: 1.1 },
+  { id: 'firstToGo', name: 'First to go', blurb: 'Takes 3 off her first roll of a ride. Adds 2 to every roll after it.', when: { first: -3 }, laterRolls: 2 },
   { id: 'finalGirl', name: 'Final girl', blurb: 'Adds 2 at the last stop of the day.', when: { finale: 2 } },
 
   /* Dash Sterling */
-  { id: 'ownStunts', name: 'Does his own stunts', short: 'Own stunts', blurb: 'Drives 20% faster. Adds 1, and 3 more if late. Over 12 trips him: 25% slower.', when: { always: 1, late: 3 }, trips: 12, drive: 0.8 },
+  { id: 'ownStunts', name: 'Does his own stunts', short: 'Own stunts', blurb: 'Drives 25% faster. Late? Adds 3. Over 12 trips him: 25% slower.', when: { late: 3 }, trips: 12, drive: 0.75 },
   { id: 'noDouble', name: 'Won’t use a double', short: 'No double', blurb: 'You get ƒ10 when he trips. The insurers hate it.', tripFee: { money: 10, label: 'Insurance, to keep quiet' } },
 
   /* Colin */
@@ -21,11 +21,11 @@ export const MOVIE_TRAITS: readonly Trait[] = [
     id: 'neverHits',
     name: 'Never hits anything',
     short: 'Always misses',
-    blurb: 'Drives 15% slower. Adds 2. No disasters or brilliants. Doubles miss.',
+    blurb: 'Adds 1. No disasters or brilliants. Doubles miss. ƒ10 a stop.',
     middling: true,
     doubleMisses: true,
-    drive: 1.15,
-    when: { always: 2 },
+    when: { always: 1 },
+    stops: { money: -10, label: 'Stray shot' },
     remarks: { double: 'Point blank! That’s a personal best.' },
   },
   { id: 'notWorthArresting', name: 'Not worth arresting', short: 'Not worth it', blurb: 'Adds 3 to police rolls.', mods: { police: 3 } },

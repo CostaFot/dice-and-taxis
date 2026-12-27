@@ -8,7 +8,7 @@ import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { FILLERS, NUMBERS, PROFIT, TROUBLE } from '../src/content/paper.ts';
 import { TRAITS } from '../src/content/traits.ts';
 import { advance, perform } from '../src/game/engine.ts';
-import { counted, frontPage } from '../src/game/paper.ts';
+import { counted, frontPage, kindOf } from '../src/game/paper.ts';
 import { fill } from '../src/game/ride.ts';
 import type { Band, ConditionId, DriverId, Highlight, Run, TraitId } from '../src/game/types.ts';
 import { CAPITAL, GAP, setHeadline, widthOf } from '../src/ui/headline.ts';
@@ -121,7 +121,7 @@ describe('the front page', () => {
       const run = played(seed, 1);
       const things = run.results.flatMap((result) => result.highlights);
       const strange = things.some(({ encounter }) => encounter?.conditions.some((id) => ['zombies', 'aliens', 'deepOne'].includes(id)));
-      const disasters = things.filter(({ encounter }) => encounter?.band === 'disaster' && !encounter.because);
+      const disasters = things.filter((thing) => kindOf(thing) === 'disaster');
       if (strange || disasters.length === 0 || special(run)) continue;
       seen++;
       expect(disasters.map(({ news }) => news)).toContain(frontPage(run).lead.news);

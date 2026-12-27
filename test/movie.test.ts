@@ -49,7 +49,7 @@ function spread(driver: DriverId, ready: (run: Run) => void = () => {}): Partial
 
 describe('Shelley', () => {
   it('is poor on her first roll, and much better after it', () => {
-    expect(spread('shelley')).toEqual({ disaster: 10, rough: 16, fine: 9, brilliant: 1 });
+    expect(spread('shelley')).toEqual({ disaster: 21, rough: 12, fine: 3 });
     const run = riding('shelley');
     past(run, [3, 3]);
     stop(run, [3, 3]);
@@ -68,16 +68,16 @@ describe('Shelley', () => {
     early.journeys = early.index + 1;
     rideOf(early).stops = [0.9];
     stop(early, [3, 3]);
-    expect(active(early).roll!.total).toBe(6 - 1);
+    expect(active(early).roll!.total).toBe(6 - 3);
   });
 });
 
 describe('Colin', () => {
   it('is rough or fine and nothing else, with doubles always rough', () => {
-    expect(spread('colin')).toEqual({ rough: 14, fine: 22 });
+    expect(spread('colin')).toEqual({ rough: 18, fine: 18 });
     const run = riding('colin');
     meet(run, 'geese');
-    expect(oddsFor(run, 0).good).toBeCloseTo(22 / 36);
+    expect(oddsFor(run, 0).good).toBeCloseTo(18 / 36);
     expect(oddsFor(run, 0).bands.toSorted()).toEqual(['fine', 'rough']);
   });
 
@@ -100,7 +100,7 @@ describe('Dash', () => {
         return active(run).roll!.tripped;
       }).length;
     expect(trips(() => {})).toBe(0);
-    expect(trips(late)).toBe(15);
+    expect(trips(late)).toBe(10);
   });
 
   it('drives the rest of the way a quarter slower, once, and pays ƒ10 the once', () => {
@@ -132,7 +132,7 @@ describe('Dash', () => {
 
 describe('Ruby', () => {
   it('spends three minutes on autographs after a brilliant roll', () => {
-    const [plain, ruby] = (['gloria', 'ruby'] as const).map((id) => {
+    const [plain, ruby] = (['val', 'ruby'] as const).map((id) => {
       const run = riding(id);
       stop(run, [6, 6]);
       expect(active(run).roll!.band).toBe('brilliant');
@@ -151,5 +151,22 @@ describe('Mr Hush', () => {
     expect(rideOf(run).says).toBe('I was retired. I want you to remember that.');
     stop(run, [1, 1]);
     expect(active(run).roll!.total).toBe(first + 3);
+  });
+});
+
+describe('Gloria', () => {
+  it('slows down, and isn’t sure who she’s looking at', () => {
+    const work = atWork(riding('gloria'), rideOf(riding('gloria')));
+    const found = work.find((source) => source.whim);
+    expect(found?.whim).toEqual([-2, -1, 0, 2]);
+    expect(found?.drive).toBe(1.1);
+  });
+});
+
+describe('Colin’s stray shots', () => {
+  it('cost 10 at every stop', () => {
+    const run = riding('colin');
+    stop(run, [3, 3]);
+    expect(active(run).extras).toContainEqual({ label: 'Stray shot', amount: -10 });
   });
 });
