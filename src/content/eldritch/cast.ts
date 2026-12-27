@@ -29,16 +29,17 @@ export const ELDRITCH_TRAITS: readonly Trait[] = [
   {
     id: 'bigHug',
     name: 'Big hug',
-    blurb: 'Nothing’s ever a disaster, because he’s hugged you by then. The hugs take a minute a stop.',
+    blurb: 'Nothing’s ever a disaster, because he’s hugged you by then. The hugs take half a minute a stop.',
     softens: true,
-    minutes: { stop: 1 },
+    minutes: { stop: 0.5 },
   },
 
   /* Professor Gillworthy */
   {
     id: 'fieldNotes',
     name: 'Field notes',
-    blurb: 'You’re in his book, so you get ƒ5 at every stop. Writing it down takes a minute.',
+    blurb: 'You’re in his book, so you get ƒ5 at every stop. Writing takes a minute. Adds 1 to chats and animals.',
+    mods: { conversation: 1, animal: 1 },
     stops: { money: 5, label: 'For being in a book' },
     minutes: { stop: 1 },
   },
@@ -84,10 +85,10 @@ export const ELDRITCH_TRAITS: readonly Trait[] = [
   {
     id: 'manyHands',
     name: 'Many hands',
-    blurb: 'Twice the crowds. Adds 4 to them, and 2 to errands. Drives 10% slower, for the leaflets.',
+    blurb: 'Twice the crowds. Adds 4 to them, and 2 to errands. Drives 5% slower, for the leaflets.',
     weights: { crowd: 2 },
     mods: { crowd: 4, errand: 2 },
-    drive: 1.1,
+    drive: 1.05,
   },
   {
     id: 'theRaffle',

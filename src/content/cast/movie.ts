@@ -53,7 +53,7 @@ export const MOVIE_TRAITS: readonly Trait[] = [
   { id: 'professionalCourtesy', name: 'Professional courtesy', short: 'Courtesy', blurb: 'Adds 3 to crime. Criminals are very polite to him.', mods: { crime: 3 } },
 
   /* Dennis Nobody */
-  { id: 'waitsForAction', name: 'Waits for action', blurb: 'Delays last half as long again. Nobody notices him waiting.', minutes: { lost: 1.5 } },
+  { id: 'waitsForAction', name: 'Waits for action', blurb: 'Delays last a quarter as long again. Nobody notices him waiting.', minutes: { lost: 1.25 } },
   { id: 'backgroundArtist', name: 'Background artist', short: 'Background', blurb: 'Adds 3 to crowds. He blends right in.', mods: { crowd: 3 } },
 ];
 

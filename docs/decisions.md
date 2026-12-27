@@ -1494,8 +1494,8 @@ Michael, 26 and 27 December 2026. Who they are is in [cast.md](cast.md). The rat
 
 | Stars | Driver | What they do |
 | --- | --- | --- |
-| 1 | Dennis Nobody, new | Delays last half as long again. Hiding: adds 3 to crowds. |
-| 1 | Gloria Flash | Adds −1 to 1, going by who she's looking at, and every stop takes a minute longer. |
+| 1 | Dennis Nobody, new | Delays last a quarter as long again. Hiding: adds 3 to crowds. |
+| 1 | Gloria Flash | Adds 0 or 1, going by who she’s looking at, and every stop takes a minute longer. |
 | 2 | Shelley | Takes 3 off her first roll of a ride and adds 2 to the rest. Hiding: adds 2 at the last stop of the day. |
 | 2 | Colin | Never a disaster or brilliant, adds 1, two dice the same are rough, and every stop costs ƒ10. |
 | 3 | Ruby | Drives 15% faster, and a brilliant roll costs 3 minutes of autographs. |
@@ -1532,6 +1532,13 @@ out of five.
   and 92% of short ones, where it was 94%.
 - **On a card,** all five stars are along the bottom of the picture, filled or empty, and the company's emblem has moved
   to after the name. Whoever's picked has a thick line round them instead of a tick. Somebody new is a yellow dot.
+- **One-stars were about 10% stronger from 27 December 2026** (Michael), who found that they felt too weak, and that
+  Wally's −4 was too harsh. Wally takes 2 off later rolls, Carrie, Dennis and Wally’s delays are a quarter as long again and not half,
+  Gloria adds 0 or 1, the Influencer and Reverend Tuesday are 5% slower and not 10%, Mr Gloopkins's hugs take half a
+  minute, Gillworthy adds 1 to conversations and animals, and the Anthropomorph rolls −1 to 2. Terry and Pablo were
+  already there. Queen of Glades, on two, takes 1 off in weather and not 3, and adds 2 to arguments and errands,
+  which takes her a bit over the two-star line. Michael asked for that, so she keeps two stars
+  though she measures 2.50.
 - **Neither pack fits** one of each number of stars and a second one or two, and the roster is to be put right later.
 - **Barry Crumb is Terry Crumb,** because there were two Barrys. His id is still `barry`, which is what a save goes by.
 

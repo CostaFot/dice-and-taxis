@@ -158,7 +158,7 @@ describe('Gloria', () => {
   it('stops for photos, and isn’t sure who she’s looking at', () => {
     const work = atWork(riding('gloria'), rideOf(riding('gloria')));
     const found = work.find((source) => source.whim);
-    expect(found?.whim).toEqual([-1, 0, 1]);
+    expect(found?.whim).toEqual([0, 1]);
     expect(found?.minutes).toEqual({ stop: 1 });
   });
 });

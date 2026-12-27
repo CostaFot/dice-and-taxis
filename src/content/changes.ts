@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.61.3',
+    date: '2026-12-27',
+    changes: [
+      { says: 'Most one star drivers are a bit better, and Queen of Glades is too.' },
+      { says: 'One-Shot Wally loses less after his first roll, and his delays are shorter.' },
+    ],
+  },
+  {
     version: '0.61.2',
     date: '2026-12-27',
     changes: [{ says: 'Four and five star drivers charge more. Every appointment pays ƒ10 more.' }],

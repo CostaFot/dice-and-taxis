@@ -49,15 +49,15 @@ export const SCIFI_TRAITS: readonly Trait[] = [
   { id: 'sunglasses', name: 'The sunglasses', blurb: 'Adds 2 to police, crime and crowds. She would rather not discuss it.', mods: { police: 2, crime: 2, crowd: 2 } },
 
   /* One-Shot Wally */
-  { id: 'oneShot', name: 'One shot', blurb: 'Adds 2 to his first roll and takes 4 off the rest. Delays last half as long again.', when: { first: 2 }, laterRolls: -4, minutes: { lost: 1.5 } },
+  { id: 'oneShot', name: 'One shot', blurb: 'Adds 2 to his first roll and takes 2 off the rest. Delays last a quarter as long again.', when: { first: 2 }, laterRolls: -2, minutes: { lost: 1.25 } },
   { id: 'farmRaised', name: 'Grew up on a farm', short: 'Farm boy', blurb: 'Adds 2 to anything wrong with the car.', mods: { mechanical: 2 } },
 
   /* The Anthropomorph */
   {
     id: 'disguise',
     name: 'The disguise',
-    blurb: 'Adds anything from −2 to 2 to a roll. You pay ƒ10 at every stop, for slime.',
-    whim: [-2, -1, 0, 1, 2],
+    blurb: 'Adds anything from −1 to 2 to a roll. You pay ƒ10 at every stop, for slime.',
+    whim: [-1, 0, 1, 2],
     stops: { money: -10, label: 'Slime damage' },
   },
   {
@@ -72,7 +72,7 @@ export const SCIFI_TRAITS: readonly Trait[] = [
   { id: 'claimsReward', name: 'Claims the reward', short: 'Reward', blurb: 'You get ƒ10 when the police or a crime goes well.', tips: { good: 10, tags: ['crime', 'police'], label: 'Your cut of the reward' } },
 
   /* Queen of Glades */
-  { id: 'theSwarm', name: 'The swarm', blurb: 'Adds 3 to crowds and animals. Takes 3 off every roll in any weather.', mods: { crowd: 3, animal: 3 }, when: { weather: -3 } },
+  { id: 'theSwarm', name: 'The swarm', blurb: 'Adds 3 to crowds and animals, and 2 to arguments and errands. Takes 1 off every roll in any weather.', mods: { crowd: 3, animal: 3, conflict: 2, errand: 2 }, when: { weather: -1 } },
   {
     id: 'oldHabits',
     name: 'Old habits',
