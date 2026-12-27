@@ -23,6 +23,9 @@ export const journeyFor = (seed: number): number => whole(diceFor(seed), ...CHAS
 /** How many days it is until he's there, going by the day that's just been. */
 export const gapAfter = (seed: number): number => whole(diceFor(~seed), ...CHASE.every);
 
+/** Which of these cities gets the next mark. Any of them will do. */
+export const pickFrom = <T,>(seed: number, cities: readonly T[]): T | undefined => cities[whole(diceFor(seed ^ 0x2c1b), 0, cities.length - 1)];
+
 /** Whether he's after them on this journey, and hasn't been lost or met yet. */
 export const isChased = ({ chase, index }: Pick<Run, 'chase' | 'index'>): boolean => chase !== undefined && chase.on === index && !chase.ended;
 
