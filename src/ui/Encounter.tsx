@@ -17,6 +17,7 @@ import { DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Choice as Option, DriverId, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
 import { NO_ROLL, RESULTS } from '../content/words.ts';
 import { SOMEBODY } from '../game/you.ts';
+import { TAG } from '../sound/cues.ts';
 import { bounce } from '../sound/desk.ts';
 import { Opens } from './Dossier.tsx';
 import { lightFor, mins, money, signed } from './format.ts';
@@ -351,13 +352,17 @@ export function Encounter({ run, ride, active, first }: { run: Run; ride: Ride; 
             </div>
           )}
           {result && active.outcome && (
-            <div className="outcome" role="status">
+            <div
+              className={live.current ? 'outcome outcome-live' : 'outcome'}
+              style={{ '--wait': `${TAG.stamp}s`, '--falls': `${TAG.falls}s` } as CSSProperties}
+              role="status"
+            >
               {secret ? (
                 <SecretCard who={d.short} name={secret.name} />
               ) : (
                 <h1 className={cause || !active.roll ? (active.good ? 'went-well' : 'went-badly') : 'went'}>
                   {cause?.name ?? (active.roll ? <Result of={active.roll.band} /> : item.title)}
-                  {live.current && !active.roll && <Burst of={active.good ? 'fine' : 'rough'} />}
+                  {live.current && !active.roll && <Burst of={active.good ? 'fine' : 'rough'} wait={TAG.stamp + TAG.falls} />}
                 </h1>
               )}
               <p className="lead">{active.outcome.text}</p>

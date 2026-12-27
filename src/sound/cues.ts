@@ -117,18 +117,26 @@ function thud(run: Run, at: number, usual: number | number[], losses?: boolean):
   return loss ? [{ at, buzz: buzzFor(weightOf(loss)) }] : [];
 }
 
+/**
+ * How a stop went is stamped onto the sheet, and what happened comes up under it. Seconds from when the result's there:
+ * when the stamp starts down, and how long it takes to hit. The styles get both from here.
+ */
+export const TAG = { stamp: 0.1, falls: 0.3 } as const;
+
 /** Whatever the dice haven't said already. */
 function outcomeCues(run: Run, active: ActiveEncounter, losses?: boolean): Cue[] {
   const { outcome, roll, good, revealed } = active;
   if (!outcome) return [];
-  if (outcome.stranded) return [{ play: 'crash' }, ...thud(run, 0, [90, 60, 160], losses)];
+  // Its name comes down on top of whatever else there is. Something that's come out has a card instead.
+  const tag: Cue[] = revealed && !outcome.stranded ? [] : [{ at: TAG.stamp, play: 'stamp' }];
+  if (outcome.stranded) return [{ play: 'crash' }, ...tag, ...thud(run, 0, [90, 60, 160], losses)];
   // The dice had it wrong, because of something about the driver.
   const turned = roll !== null && wentWell(roll.band) !== good;
   const cues: Cue[] = good || (roll && !turned) ? [] : thud(run, 0, 70, losses);
   if (revealed) return [{ play: 'drama' }, ...cues];
   // No dice, no drama.
-  if (!roll) return [{ play: good ? 'deskBell' : 'gulp' }, ...cues];
-  return turned ? [sting(run, active, good ? 'fine' : 'rough'), ...cues] : [];
+  if (!roll) return [{ play: good ? 'deskBell' : 'gulp' }, ...tag, ...cues];
+  return turned ? [sting(run, active, good ? 'fine' : 'rough'), ...tag, ...cues] : [...tag, ...cues];
 }
 
 /** The dice land, then everything that's added to them lands, one rung at a time, and then you know. */
