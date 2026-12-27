@@ -5,9 +5,10 @@ import { eventsBetween, started, type Tracked } from './events.ts';
 import * as slots from './slots.ts';
 
 /**
- * Analytics for testers, and nobody else. `?tester=name` makes a phone a tester's, and it remembers. Nothing's sent,
- * and Firebase isn't even fetched, until they've said yes on the card (`Tester.tsx`), which is also where they can stop.
- * `?tester=off` makes it anybody's phone again.
+ * Analytics for testers, and nobody else. It's only there while the address has `?tester=name` on it: without that
+ * nothing's shown, recorded or fetched, so the bots and everybody else never come near it. Even with it, nothing's sent
+ * until they've said yes on the card (`Tester.tsx`), which is also where they can stop. The phone only remembers what
+ * they said.
  */
 
 /** A web app's config is made to be public. It says where to send things, and doesn't let anybody read them. */
@@ -35,36 +36,6 @@ interface Tester {
 
 const kept = (): Tester | null => slots.read<Tester>(TESTER_KEY, (value) => typeof value.name === 'string');
 
-/** Whose phone it is, if it's a tester's. */
-function whoIsIt(): string | null {
-  // The tests load the store without a browser round it.
-  if (typeof location === 'undefined') return null;
-  const asked = new URLSearchParams(location.search).get('tester');
-  if (asked !== null) {
-    const name = /^[\w-]{1,24}$/.test(asked) && asked !== 'off' ? asked : '';
-    // Somebody else's yes doesn't count.
-    const had = kept();
-    if (had?.name !== name) {
-      if (had?.agreed) forget();
-      slots.write(TESTER_KEY, { name } satisfies Tester);
-    }
-  }
-  return kept()?.name || null;
-}
-
-export const tester = whoIsIt();
-
-/** What they've said, if they have. */
-export const consent = (): boolean | undefined => (tester ? kept()?.agreed : undefined);
-
-/** Whether the card should open by itself: the first time on this phone, and never again. */
-export function firstTime(): boolean {
-  const had = tester ? kept() : null;
-  if (!had || had.shown || had.agreed !== undefined) return false;
-  slots.write(TESTER_KEY, { ...had, shown: true } satisfies Tester);
-  return true;
-}
-
 /** Google Analytics won't send anything while this is set. */
 function gag(on: boolean): void {
   (window as unknown as Record<string, boolean>)[`ga-disable-${CONFIG.measurementId}`] = on;
@@ -90,6 +61,34 @@ async function connect(name: string): Promise<Send | null> {
   setUserId(analytics, name);
   setUserProperties(analytics, { app_version: RELEASES[0].version });
   return (event) => logEvent(analytics, event.name, event.values);
+}
+
+/** Who's testing, going by the address. */
+function whoIsIt(): string | null {
+  // The tests load the store without a browser round it.
+  if (typeof location === 'undefined') return null;
+  const name = new URLSearchParams(location.search).get('tester');
+  if (!name || !/^[\w-]{1,24}$/.test(name)) return null;
+  const had = kept();
+  if (had?.name !== name) {
+    // Somebody else's yes doesn't count.
+    if (had?.agreed) forget();
+    slots.write(TESTER_KEY, { name } satisfies Tester);
+  }
+  return name;
+}
+
+export const tester = whoIsIt();
+
+/** What they've said, if they have. */
+export const consent = (): boolean | undefined => (tester ? kept()?.agreed : undefined);
+
+/** Whether the card should open by itself: the first time on this phone, and never again. */
+export function firstTime(): boolean {
+  const had = tester ? kept() : null;
+  if (!had || had.shown || had.agreed !== undefined) return false;
+  slots.write(TESTER_KEY, { ...had, shown: true } satisfies Tester);
+  return true;
 }
 
 let sending: Promise<Send | null> | null = null;

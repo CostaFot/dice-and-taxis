@@ -25,7 +25,7 @@ export const RELEASES: readonly [Release, ...Release[]] = [
   {
     version: '0.60.1',
     date: '2026-12-27',
-    changes: [{ says: 'People testing the game can now send back what they pick.' }],
+    changes: [{ says: 'Tidied up behind the scenes.' }],
   },
   {
     version: '0.60.0',
