@@ -55,11 +55,11 @@ export interface Tier {
 }
 
 export const TIERS: readonly [Tier, Tier, Tier, Tier, Tier] = [
-  { distance: [380, 720], slack: 20, pay: 35, surge: 1, encounters: 2, due: 9 * 60 + 40, night: false },
-  { distance: [380, 800], slack: 18, pay: 40, surge: 1.05, encounters: 2, due: 12 * 60 + 15, night: false },
-  { distance: [700, 1100], slack: 16.5, pay: 55, surge: 1.1, encounters: 3, due: 15 * 60 + 30, night: false },
-  { distance: [650, 1100], slack: 14, pay: 70, surge: 1.2, encounters: 3, due: 18 * 60 + 45, night: true },
-  { distance: [800, 1260], slack: 12, pay: 90, surge: 1.3, encounters: 3, due: 21 * 60 + 30, night: true },
+  { distance: [380, 720], slack: 20, pay: 45, surge: 1, encounters: 2, due: 9 * 60 + 40, night: false },
+  { distance: [380, 800], slack: 18, pay: 50, surge: 1.05, encounters: 2, due: 12 * 60 + 15, night: false },
+  { distance: [700, 1100], slack: 16.5, pay: 65, surge: 1.1, encounters: 3, due: 15 * 60 + 30, night: false },
+  { distance: [650, 1100], slack: 14, pay: 80, surge: 1.2, encounters: 3, due: 18 * 60 + 45, night: true },
+  { distance: [800, 1260], slack: 12, pay: 100, surge: 1.3, encounters: 3, due: 21 * 60 + 30, night: true },
 ];
 
 /** Every rating a driver can have, worst first. */
@@ -70,6 +70,11 @@ export const FARE = {
   perMinute: 1.7,
   /** By stars. One and two ask for less than they're worth, and the dice do the rest of the sorting out. */
   stars: { 1: 0.7, 2: 0.95, 3: 1, 4: 1.05, 5: 1.1 } satisfies Record<Stars, number>,
+  /**
+   * Florins on top for the best, by stars, whatever the distance. So one of them takes most of what you start with,
+   * and weighs less once you've been paid a few times.
+   */
+  premium: { 1: 0, 2: 0, 3: 0, 4: 10, 5: 35 } satisfies Record<Stars, number>,
   /** Each asking price is nudged by up to this much either way. */
   spread: 0.12,
   /** Nobody asks for less than this, whatever they're driving. */

@@ -1503,6 +1503,7 @@ out of five.
 - **Stars add to the dice:** −1, nothing, nothing, +1 and +2. Below four it's what a driver does that sets them apart.
 - **Fares:** 0.7, 0.95, 1, 1.05 and 1.1 times the going rate. One and two are a bit under what they were, because they
   were to have a small boost.
+- **Four and five stars cost a flat extra,** ƒ10 and ƒ35, whatever the distance. See “The best aren’t a given”.
 - **Of every hundred on offer:** 32, 32, 23, 9 and 4 on the first journey, and 28, 28, 27, 12 and 5 on the last. Three
   stars wait 12 to 21 seconds, and four and five 10 to 18.
 - **It's a little harder.** The bot that reads the cards finishes about 37% of full days in Normal City, where it was 39%,
@@ -1511,6 +1512,19 @@ out of five.
   to after the name. Whoever's picked has a thick line round them instead of a tick. Somebody new is a yellow dot.
 - **Neither pack fits** one of each number of stars and a second one or two, and the roster is to be put right later.
 - **Barry Crumb is Terry Crumb,** because there were two Barrys. His id is still `barry`, which is what a save goes by.
+
+## The best aren’t a given
+
+Michael, 27 December 2026. A five-star driver asked about ƒ45 of a new player's ƒ80, so booking one on the first
+day was no decision. He wants booking them to be something you try for, without spoiling the balance.
+
+- **ƒ35 on top for five stars and ƒ10 for four,** before discounts and vouchers. On a new player's first journey a
+  five-star usually asks about ƒ75, where it was ƒ40. It's flat and not a bigger multiple, so that it weighs less on
+  a long ride late in the day, when you've been paid a few times.
+- **Every appointment pays ƒ10 more,** to make up for it. Raising the price alone took about 4 days in 100 off the
+  bot that reads the cards, and more off the one that's quicker. With the pay, over 1,000 new players' days in Normal
+  City, the first finishes as often as before (36 in 100) and the second about 4 in 100 less.
+- **The bots book five stars about half as often** on the first journey.
 
 ## Testers
 

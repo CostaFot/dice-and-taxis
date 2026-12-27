@@ -116,7 +116,7 @@ function askingPrice(run: Run, d: Driver): number {
   const nudge = between(run, 1 - FARE.spread, 1 + FARE.spread);
   const rate = traitsOf(d).reduce((all, { price = 1, nightPrice = 1 }) => all * price * (run.journey.night ? nightPrice : 1), d.price);
   const off = benefitsFrom(run.loadout, d.id).reduce((sum, benefit) => sum + (benefit.off ?? 0), 0);
-  return Math.max(FARE.least, toFive(going * FARE.stars[d.stars] * rate * run.journey.surge * local * nudge) - off);
+  return Math.max(FARE.least, toFive(going * FARE.stars[d.stars] * rate * run.journey.surge * local * nudge + FARE.premium[d.stars]) - off);
 }
 
 /** Somebody who's been paid to be there stays as long as they ever would. Anybody else might not. */
