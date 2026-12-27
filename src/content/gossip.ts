@@ -944,7 +944,6 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('mariner', [
     { id: 'mariner-flockhart', category: 'respect', segments: say`${'flockhart'} OUTRANKS ME. SHE HAS NEVER MENTIONED IT. I HAVE.` },
     { id: 'mariner-driver-guy', category: 'shared_history', segments: say`${'driverGuy'} AND I HAVE SPOKEN AT LENGTH. IT WAS MOSTLY ME.` },
-    { id: 'mariner-cassandra', category: 'shared_history', segments: say`${'cassandra'} OFFERED ME A BOILED SWEET. I ACCEPTED ITS SURRENDER.` },
     { id: 'mariner-blur', category: 'reputation', segments: say`${'blur'} HAS OVERTAKEN ME. IT HAS BEEN WRITTEN DOWN.` },
     { id: 'mariner-tiny', category: 'respect', segments: say`${'tiny'} HAS HUGGED THE ARMOUR. THE ARMOUR HAS A WAIST NOW.` },
     { id: 'mariner-maximus', category: 'rivalry', segments: say`${'maximus'} AND I HAVE SHARED A TENT. HE TOOK THE MIDDLE.` },
@@ -981,6 +980,58 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'una-mortimer', category: 'opinion', segments: say`${'mortimer'} says that every journey ends. He is always on time for it.` },
     { id: 'una-snooze', category: 'shared_history', segments: say`I asked ${'snooze'} what it is like to dream. He showed me.` },
     { id: 'una-flockhart', category: 'respect', segments: say`${'flockhart'} counted me once. Nobody had done that before.` },
+  ]),
+
+  ...by('wally', [
+    { id: 'wally-singh', category: 'respect', segments: say`${'singh'} asked a question about it. One!` },
+    { id: 'wally-burst', category: 'rivalry', segments: say`${'burst'} has hit more. Faster isn’t better.` },
+    { id: 'wally-flockhart', category: 'respect', segments: say`${'flockhart'} counted me. I was the only one.` },
+    { id: 'wally-mariner', category: 'rivalry', segments: say`${'mariner'} says his was bigger. His what?` },
+    { id: 'wally-dash', category: 'opinion', segments: say`${'dash'} did it forty times. Show-off.` },
+    { id: 'wally-stavros', category: 'shared_history', segments: say`${'stavros'} heard it all. He had more.` },
+    { id: 'wally-val', category: 'respect', segments: say`${'val'} does it twice a day. Twice!` },
+    { id: 'wally-bernadette', category: 'shared_history', segments: say`${'bernadette'} says it was a miracle. Fair.` },
+  ]),
+
+  ...by('anthropomorph', [
+    { id: 'anthropomorph-burst', category: 'respect', segments: say`Tries to run like ${'burst'}. Legs everywhere.` },
+    { id: 'anthropomorph-lyra', category: 'opinion', segments: say`Screams along to ${'lyra'}. It isn’t helping.` },
+    { id: 'anthropomorph-colin', category: 'respect', segments: say`Practises ${'colin'}’s salute, with three arms.` },
+    { id: 'anthropomorph-voltage', category: 'shared_history', segments: say`Copies ${'voltage'}’s wink. With three eyes.` },
+    { id: 'anthropomorph-driver-guy', category: 'opinion', segments: say`Screams at ${'driverGuy'}. He nods. It’s thrilled.` },
+    { id: 'anthropomorph-gloria', category: 'opinion', segments: say`Holds up ${'gloria'}’s photo. It’s all teeth.` },
+    { id: 'anthropomorph-una', category: 'shared_history', segments: say`Draws ${'una'} and itself, being people.` },
+    { id: 'anthropomorph-stavros', category: 'respect', segments: say`Copies ${'stavros'}’s wave. Knocks a sign over.` },
+  ]),
+
+  ...by('anita', [
+    { id: 'anita-priya', category: 'respect', segments: say`${'priya'} reads maps. Good quality in a witness.` },
+    { id: 'anita-voltage', category: 'rivalry', segments: say`${'voltage'} outran my bulletin.` },
+    { id: 'anita-overdrive', category: 'respect', segments: say`${'overdrive'} keeps records. I’ve borrowed them.` },
+    { id: 'anita-viola', category: 'shared_history', segments: say`${'viola'} was my man for a week. Acting.` },
+    { id: 'anita-jiyoon', category: 'opinion', segments: say`${'jiyoon'} wears a mask. I’ve noted it.` },
+    { id: 'anita-gloria', category: 'shared_history', segments: say`${'gloria'} had his photo. Blurred.` },
+    { id: 'anita-vito', category: 'reputation', segments: say`I looked into ${'vito'}. Then I looked away.` },
+    { id: 'anita-driver-guy', category: 'opinion', segments: say`${'driverGuy'} could be anybody. I’ve checked.` },
+    { id: 'anita-brenda', category: 'respect', segments: say`${'brenda'} found my man once. Wrong man.` },
+    { id: 'anita-misty', category: 'shared_history', segments: say`${'misty'} saw my man. In a teacup.` },
+    { id: 'anita-flockhart', category: 'respect', segments: say`${'flockhart'} counts people. I check them.` },
+    { id: 'anita-evelyn', category: 'rivalry', segments: say`${'evelyn'} changes shape. Very suspicious.` },
+  ]),
+
+  ...by('queen', [
+    { id: 'queen-kenji', category: 'respect', segments: say`${'kenji'} bowed to my bees. Manners.` },
+    { id: 'queen-singh', category: 'opinion', segments: say`${'singh'} asked if bees pray. Some do.` },
+    { id: 'queen-voltage', category: 'opinion', segments: say`${'voltage'} charged a bee. It’s still going.` },
+    { id: 'queen-misty', category: 'respect', segments: say`${'misty'} saw my past. She sat down.` },
+    { id: 'queen-lyra', category: 'opinion', segments: say`${'lyra'} hums. Half my hive followed.` },
+    { id: 'queen-gloria', category: 'opinion', segments: say`${'gloria'} photographed a drone. It posed.` },
+    { id: 'queen-stavros', category: 'shared_history', segments: say`${'stavros'} talks to my bees. They left.` },
+    { id: 'queen-mariner', category: 'opinion', segments: say`${'mariner'} announced a bee. It was thrilled.` },
+    { id: 'queen-hexa', category: 'rivalry', segments: say`${'hexa'} wants the world. I’ve had several.` },
+    { id: 'queen-flockhart', category: 'respect', segments: say`${'flockhart'} counted my hive. Good woman.` },
+    { id: 'queen-tiny', category: 'respect', segments: say`${'tiny'} apologised to a wasp. I wept.` },
+    { id: 'queen-pouncealot', category: 'opinion', segments: say`${'pouncealot'} challenged a bee. He lost.` },
   ]),
 
   /* The Movie pack. */
@@ -1172,4 +1223,52 @@ export const GOSSIP: readonly Gossip[] = [
   ...by('altitude', [{ id: 'altitude-tuesday', category: 'shared_history', segments: say`${'tuesday'} asked me how to land the moon. I said, ‘Gently.’` }]),
   ...by('teddy', [{ id: 'teddy-tuesday', category: 'shared_history', segments: say`${'tuesday'} gave me a whistle. It’s for if the moon falls on us.` }]),
   ...by('evelyn', [{ id: 'evelyn-tuesday', category: 'shared_history', segments: say`${'tuesday'} filled in my form. Under ‘Risks’, he’s put ‘Some’.` }]),
+  ...by('flockhart', [
+    { id: 'flockhart-wally', category: 'opinion', segments: say`${'wally'} tells it well. All four times.` },
+  ]),
+
+  ...by('doris', [
+    { id: 'doris-wally', category: 'shared_history', segments: say`${'wally'}’s ever so proud of that hole, love.` },
+  ]),
+
+  ...by('kev', [
+    { id: 'kev-wally', category: 'respect', segments: say`${'wally'} hit it first go. FIRST GO.` },
+  ]),
+
+  ...by('colin', [
+    { id: 'colin-anthropomorph', category: 'opinion', segments: say`${'anthropomorph'} saluted me. All of it.` },
+  ]),
+
+  ...by('gloria', [
+    { id: 'gloria-anthropomorph', category: 'opinion', segments: say`${'anthropomorph'} wants headshots. Which head?` },
+  ]),
+
+  ...by('driverGuy', [
+    { id: 'driver-guy-anthropomorph', category: 'respect', segments: say`Draws ${'anthropomorph'} a tie. A nice one.` },
+  ]),
+
+  ...by('mariner', [
+    { id: 'mariner-anita', category: 'opinion', segments: say`${'anita'} ASKED TO SEE MY FACE. NOBODY SEES IT.` },
+  ]),
+
+  ...by('brenda', [
+    { id: 'brenda-anita', category: 'rivalry', segments: say`${'anita'}? Fourteen years? I’d have had him by tea.` },
+  ]),
+
+  ...by('vito', [
+    { id: 'vito-anita', category: 'reputation', segments: say`${'anita'} asked after a friend. Which friend.` },
+  ]),
+
+  ...by('una', [
+    { id: 'una-queen', category: 'respect', segments: say`${'queen'} let me hold a bee. It held me back.` },
+  ]),
+
+  ...by('hexa', [
+    { id: 'hexa-queen', category: 'opinion', segments: say`${'queen'} gave up a galaxy. For jam!` },
+  ]),
+
+  ...by('tiny', [
+    { id: 'tiny-queen', category: 'shared_history', segments: say`${'queen'} gave me honey. I cried a bit.` },
+  ]),
+  ...by('flockhart', [{ id: 'flockhart-anita', category: 'respect', segments: say`${'anita'} never loses a man. She’s yet to find one.` }]),
 ];

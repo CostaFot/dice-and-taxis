@@ -75,8 +75,8 @@ them enough. `gossip.ts` is what the drivers think of each other, and `chat.ts` 
 | Sergeant Mariner and Lady Overdrive | She wants a report. He is the report |
 | Sergeant Mariner and Captain Altitude | The captain says that it's fine, very smoothly. Mariner says that it's historic, very loudly |
 | Sergeant Mariner and Ruts | The bigger it is, the more Mariner says and the less Ruts does |
-| DriverGuy and Ruts | Ruts doesn't say much, and he's furious. DriverGuy's never said anything, and he's all right |
-| DriverGuy and CABBY | CABBY's got no face and never stops talking. DriverGuy's got a face, presumably |
+| Driver Guy and Ruts | Ruts doesn't say much, and he's furious. Driver Guy's never said anything, and he's all right |
+| Driver Guy and CABBY | CABBY's got no face and never stops talking. Driver Guy's got a face, presumably |
 | Commander Flockhart and Captain Altitude | He makes announcements to a cabin that isn't there. She knows exactly how many of you there are |
 | Commander Flockhart and Lady Overdrive | Lady Overdrive gives an order and it's done. Flockhart gives one, and then checks that everybody's all right |
 | Commander Flockhart and Xandria | Xandria's first in. Flockhart's last out |
@@ -1517,9 +1517,10 @@ How it goes is in `src/sound/singing.ts`.
 
 ## From space, or somewhere like it
 
-Three who've come down to drive taxis, and one who was built to. They're ordinary drivers with ordinary skills, in every
+Seven who've come down to drive taxis, and one who was built to. They're ordinary drivers with ordinary skills, in every
 city. Nothing they wear, say or play belongs to anybody's film, game or book, and it has to stay like that: no eagles,
-skulls or wax seals for the soldier, no green armour, no striped arm or sheep costume, no white bob or blindfold.
+skulls or wax seals for the soldier, no green armour, no striped arm or sheep costume, no blindfold. Michael asked for Una's near-white hair (27
+December 2026), so it's long, and hers.
 
 ### Sergeant Mariner
 
@@ -1543,12 +1544,12 @@ as if somebody's going to carve it in stone.
   the time. By the end they've joined up. There are deep voices behind it, with no words.
 - **Not settled:** which war it was, and who won. And his face: the helmet's shut, and nobody's seen it.
 
-You can tell him from DriverGuy by the two red eyes and the organ pipes. DriverGuy's got one dark window and no eyes.
+You can tell him from Driver Guy by the two red eyes and the organ pipes. Driver Guy's got one dark window and no eyes.
 
 It's the only voice in the game that's in capitals, and `shouts` is what puts other people's names in capitals when he
 says them. Nobody else gets it.
 
-### DriverGuy
+### Driver Guy
 
 *Discworld.* He's very large, he's in armour from top to toe, and he's never said a word to anybody.
 
@@ -1571,7 +1572,7 @@ says them. Nobody else gets it.
 - **Not settled:** what's under the helmet. It never comes off, and nobody in the game may describe it. That includes
   the barber.
 
-The papers can only say what he did. If somebody writes “says DriverGuy”, it's a mistake. `silent` does the italics.
+The papers can only say what he did. If somebody writes “says Driver Guy”, it's a mistake. `silent` does the italics.
 
 ### Commander Flockhart
 
@@ -1621,6 +1622,87 @@ anybody expected.
   one note before it gets there.
 - **Not settled:** what the sunglasses are for. She'd rather not discuss it, and that's the joke. Nobody ever wonders
   whether she can see.
+
+### One-Shot Wally
+
+*Friends.* A farm boy who went up once, twenty-six years ago, and hit something the size of a dinner plate. It's been
+the whole of the conversation since.
+
+- **In the data:** `wally` · One shot · hiding Grew up on a farm.
+- **Sounds:** eager and friendly, and always halfway back to the story.
+- **Notices:** who hasn't asked about it yet.
+- **Gets wrong:** how interested you are.
+- **Takes seriously:** the size of the hole, and his medal.
+- **Laughs at:** people who need a second go. Never at anybody who missed something that mattered.
+- **Pleased:** “Did you see that? Now there are two stories!”
+- **When it goes wrong:** “I used up my good one already.”
+- **Caught out:** “We don't need to tell anybody about that one.”
+- **Means it:** “You've got a good face for listening.”
+- **People:** his aunt, who lets him tell it while he's under the tractor.
+- **Secret:** he grew up on a farm, and he's good with an engine.
+- **Music:** a fanfare for a great hero, which gets to the top and then has to do it again, and again.
+- **Not settled:** what he hit.
+
+### The Anthropomorph
+
+*Muppets.* It's something from very far away, doing its best impression of a person. It screams all the time, and it's
+trying to be polite.
+
+- **In the data:** `anthropomorph` · The disguise · hiding The scream.
+- **Sounds:** it doesn't talk. Every line is something that it does, in italics. It starts with a verb.
+- **Notices:** what people do, so that it can have a go.
+- **Gets wrong:** how many of each thing. Teeth, arms, claps.
+- **Takes seriously:** its tie, its newspaper and small talk.
+- **Laughs at:** whatever you laugh at, a moment later. Never at anybody's face.
+- **Pleased:** *Claps, a bit too many times.*
+- **When it goes wrong:** *Screams into its hat.*
+- **Caught out:** *Listens to your shout. Saves it for later.*
+- **Means it:** *Draws Una and itself, being people.*
+- **People:** a night class on Mondays.
+- **Secret:** what the scream does to crowds and animals.
+- **Music:** a polite little waltz on whatever's nearest, with a note that's far too big at the end of every line.
+- **Drawn as:** something teal with too many parts, in a hat and a bow tie, holding up a face that it cut out, on a stick. Michael picked it (27 December 2026).
+- **Not settled:** what it is. Nobody in the game may describe it beyond the third eye and the slime.
+
+It's never to look or sound like a film monster: no banana head, no second mouth, no acid.
+
+### Anita Payday
+
+*Parks and Recreation.* A bounty hunter who's been after one man for fourteen years. She thinks you might be him.
+
+- **In the data:** `anita` · Has a warrant · hiding Claims the reward.
+- **Sounds:** brisk and flat. Questions that are really a search.
+- **Notices:** chins, ears, hats and anybody who won't turn sideways.
+- **Gets wrong:** who's who.
+- **Takes seriously:** the poster, her handcuffs and the small print.
+- **Laughs at:** his excuses. Never at anybody she's had to let go.
+- **Pleased:** “Got it. I wish it was always that easy to get things.”
+- **When it goes wrong:** “He'd have got away in that. He probably did.”
+- **Caught out:** “That goes on the poster. Not yours. His.”
+- **Means it:** “You're free to go. I don't say that often.”
+- **People:** forty men who weren't him.
+- **Secret:** she claims every reward, and splits it with whoever was in the car.
+- **Music:** a slow walk down an empty street, with somebody whistling who keeps checking over their shoulder.
+- **Not settled:** what he did.
+
+### Queen of Glades
+
+*Gormenghast.* She once ruled a swarm that ate worlds. Now it's mostly bees, and a jam business.
+
+- **In the data:** `queen` · The swarm · hiding Old habits.
+- **Sounds:** grand and old, and then something very small and domestic.
+- **Notices:** who started it, and nice hedges.
+- **Gets wrong:** how people take being told that they're spared.
+- **Takes seriously:** the bees, especially Keith, and her word.
+- **Laughs at:** conquerors. Never at anybody who's been stung.
+- **Pleased:** “A victory, and the planet's still there.”
+- **When it goes wrong:** “I used to have billions for this sort of thing.”
+- **Caught out:** “I gave up conquest on doctor's orders.”
+- **Means it:** “Calm yourselves, my children.”
+- **People:** Keith, a bee an inch long who used to eat moons. He isn't Keith Dunmore.
+- **Secret:** she can still do the voice that ended civilisations.
+- **Music:** something vast and low that's plainly meant for an empire, with a hum over it that wanders off after flowers.
+- **Not settled:** what happened to the rest of the swarm.
 
 ## Films
 
@@ -1768,16 +1850,16 @@ They're meant to be as different as the drivers are, and not all of them are tun
 
 | | |
 | --- | --- |
-| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh, Commander Flockhart, Madame Vellum, Tiny |
-| Hardly anything | Mr Snooze, The Examiner, Old Man Flashstep, Una Ware |
+| A proper tune | Lyra, Doris, Steve, Mr Vesper, Don Meteretti, Mr Mortimer, Singh, Commander Flockhart, Madame Vellum, Tiny, One-Shot Wally |
+| Hardly anything | Mr Snooze, The Examiner, Old Man Flashstep, Una Ware, Anita Payday |
 | Waits, and then doesn't | Shelley, Mr Hush, Colin |
 | One small thing, again and again | Tattie, Brenda, Dr Voss, CABBY, Uncle Cardboard, Jiyoon, The Influencer, Professor Chronos, Barry Burst, Hester Bramblewick, Mr Gloopkins, Reverend Tuesday |
-| Too big for a taxi | Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner, Dash, Ruby, Val Headfirst |
+| Too big for a taxi | Queen of Glades, Carrie Mehome, Pablo, Xandria, Roland Rocket, Hexa, Lady Overdrive, Sir Pouncealot, Sergeant Mariner, Dash, Ruby, Val Headfirst |
 | In no hurry | Terry Crumb, Big Teddy, Captain Altitude, Ruts, Misty |
-| Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird, DriverGuy |
+| Goes one way and won't be told | Unit 404, Ms Tanaka, Kenji, Maximus, Momentum Bird, Driver Guy |
 | More than one voice | Gary, DJ Handbrake, Keith & Marge, Stavros, Priya, Zip, Gearshift, Evelyn Tide |
 | Changes its mind | Kev, Sister Bernadette, Gloria, Alex, Roxie, Viola, Professor Gillworthy |
-| Something isn't right | Norman, Nyx-9, Auntie Cassandra, The Smudge, Voltage, Clementine, Dollop, Agent Morrow |
+| Something isn't right | The Anthropomorph, Norman, Nyx-9, Auntie Cassandra, The Smudge, Voltage, Clementine, Dollop, Agent Morrow |
 
 The ones to check against each other by ear are Keith & Marge, Clementine, Zip and The Smudge, who've all got an
 echo in them, Priya and Gearshift, who both share a line out, and Carrie Mehome and The Examiner, who both keep

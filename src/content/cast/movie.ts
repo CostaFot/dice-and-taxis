@@ -368,7 +368,7 @@ export const MOVIE: readonly Driver[] = [
     stubborn: 1,
     patience: 5,
     cancels: 0.03,
-    car: '#B9C7A0',
+    car: '#6DB7C9',
     dice: '#6B5B95',
     quote: 'I’ve been in four hundred films. You may have seen my shoulder.',
     accept: ['Me? You mean me? Get in before you change your mind.', 'Lovely. Say when you’re ready. No, do say. I’ll wait.'],

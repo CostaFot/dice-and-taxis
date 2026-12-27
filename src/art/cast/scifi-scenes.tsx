@@ -4,7 +4,7 @@ import { At, Board, Limb, Person, Words } from '../props.tsx';
 import type { SceneArt } from '../scenes.tsx';
 import { YourFace } from '../You.tsx';
 
-/** What only happens to Mariner, DriverGuy, Flockhart and Una. */
+/** What only happens to Mariner, Driver Guy, Flockhart and Una. */
 
 /** Somebody who's come out to look for you, with a torch. */
 const Searcher = ({ x, y, s, top, skin, flip, hair }: { x: number; y: number; s: number; top: string; skin: string; flip?: boolean; hair: string }) => (

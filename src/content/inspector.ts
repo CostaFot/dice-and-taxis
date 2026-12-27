@@ -88,10 +88,10 @@ export const INSPECTOR = {
 
 /** What he says when it isn't the first time, wherever that was. It takes the place of the setup. */
 export const AGAIN: Record<CityId, string> = {
-  normal: '“Further to our last,” says the man in the filing cabinet. It’s still the permit.',
-  future: 'The office sits down in front of you. “Welcome back.” You’ve got the same number.',
-  fantasy: 'The dragon’s back, with your file. It’s got a ribbon on it now. “Where were we?”',
-  eldritch: 'A foghorn says your name, and gets it right. “Thank you for holding,” says the diving bell. You weren’t.',
+  normal: '“Further to our last,” says the man in the filing cabinet. It’s the same permit as before.',
+  future: 'The office sits down in front of you. “Welcome back,” says the inspector. It’s still your permit.',
+  fantasy: 'The dragon’s back. The inspector’s tied a ribbon round your file. “Now, where were we?”',
+  eldritch: 'A foghorn says your name. “It’s still the permit,” says the diving bell. “Thank you for holding.”',
 };
 
 const MISTAKE = 'His mistake';
@@ -105,26 +105,26 @@ export const INSPECTIONS: readonly Encounter[] = [
     scene: INSPECTOR.cities.normal.scene,
     press: { section: 'Politics', shows: 'The inspector' },
     chases: true,
-    setup: 'A filing cabinet pulls you over. Your permit was turned down before you asked for it.',
+    setup: 'A filing cabinet pulls you over. The man in it says your permit’s been refused. You haven’t applied yet.',
     choices: [
       { label: 'Let {driver} explain' },
       { label: 'Pay to have it looked into', cost: 30, costLabel: 'Handling fee', mod: 2 },
     ],
     outcomes: {
       disaster: {
-        text: 'He’s got to file the taxi. It goes under T, and then under C. You get it back when he’s done V, for vehicle.',
+        text: 'He files the taxi as evidence. He tries T for taxi, C for cab and V for vehicle. You’re sat in it all along.',
         news: 'Taxi filed under T, then C, then V',
         minutes: 16,
       },
-      rough: { text: 'There’s a form for not having the form. He reads it to you. Then he does the notes.', news: 'Man reads form to passenger', minutes: 14 },
+      rough: { text: 'There’s a form for having no permit. He has to read you all of it before you can go. Then the small print.', news: 'Man reads form to passenger', minutes: 14 },
       fine: {
-        text: 'You ask to see his permit. It ran out in 1908. He fines himself, and you’re the witness. Witnesses get paid.',
+        text: 'You ask to see his own permit. It ran out in 1908. He has to fine himself, and the fine goes to you.',
         news: 'Inspector fines himself, pays witness',
         money: 50,
         label: MISTAKE,
       },
       brilliant: {
-        text: 'He shows you which stamp means no. It’s the other one. You’re approved. He pays you for the trouble, and he’s got to clear the road for you.',
+        text: 'He picks up the wrong stamp, and approves your permit. He pays you for the bother, and clears the road for you.',
         news: 'Inspector approves taxi by mistake',
         minutes: -5,
         money: 75,
@@ -135,22 +135,22 @@ export const INSPECTIONS: readonly Encounter[] = [
       {
         when: 'future',
         scene: INSPECTOR.cities.future.scene,
-        setup: 'An office sits down in front of you. Your permit’s here. It’s from next year.',
+        setup: 'A walking office sits down in front of you. Your permit’s been refused. You’re going to apply next year.',
         outcomes: {
-          disaster: { text: 'You take a number. It’s a very long number. They’re starting from the other end.', news: 'Passenger given very long number', minutes: 16 },
+          disaster: { text: 'You have to take a number before he’ll see you. It’s very long, and he’s counting up from one.', news: 'Passenger given very long number', minutes: 16 },
           rough: {
-            text: 'He scans you, and then he scans the taxi. You don’t match. It takes him a while to agree that you wouldn’t.',
+            text: 'He scans you, and then the taxi. He expects you to match. It takes him a long time to accept that you don’t.',
             news: 'Passenger doesn’t match taxi',
             minutes: 14,
           },
           fine: {
-            text: 'If the permit’s from next year, so’s the offence. He can’t stop you until then. He pays you for the wait.',
+            text: 'If you don’t apply until next year, he can’t stop you until then. He lets you go, and pays for your time.',
             news: 'Offence put off until next year',
             money: 50,
             label: MISTAKE,
           },
           brilliant: {
-            text: '“Then I haven’t stopped you yet,” he says. He gives you the time back, and something for your trouble. The office holds up the traffic.',
+            text: '“So I haven’t stopped you yet,” he says. He gives you time and money back, and the office holds up the traffic.',
             news: 'Office gives passenger time back',
             minutes: -5,
             money: 75,
@@ -161,18 +161,18 @@ export const INSPECTIONS: readonly Encounter[] = [
       {
         when: 'fantasy',
         scene: INSPECTOR.cities.fantasy.scene,
-        setup: 'A dragon lands. It’s about your permit. The office for it isn’t built yet. They’ll wait.',
+        setup: 'A brass dragon lands. You need a permit from an office that hasn’t been built. Its rider’s happy to wait.',
         outcomes: {
-          disaster: { text: 'The dragon breathes on you. It’s forms. You sign the ones that you can reach. It breathes in again.', news: 'Dragon breathes forms on taxi', minutes: 16 },
-          rough: { text: 'You wait for the office with him. They lay the first stone. There’s a speech, and then there’s a second stone.', news: 'First stone laid for permit office', minutes: 14 },
+          disaster: { text: 'The dragon breathes forms all over you. You have to sign every one. Then it takes another breath.', news: 'Dragon breathes forms on taxi', minutes: 16 },
+          rough: { text: 'He makes you wait while they build the office. There’s a first stone, a long speech, and then a second stone.', news: 'First stone laid for permit office', minutes: 14 },
           fine: {
-            text: 'You ask if the dragon’s got a permit. He looks at it for a long time. He pays the fine himself. It hasn’t got pockets.',
+            text: 'You ask if the dragon’s got a permit. It hasn’t. He fines it, and pays you himself, as it hasn’t got pockets.',
             news: 'Dragon found to have no permit',
             money: 50,
             label: MISTAKE,
           },
           brilliant: {
-            text: 'You ask where the office is going. He looks at the plans. He’s parked in it. You’re seen at once, he pays you, and the dragon clears the road.',
+            text: 'You ask where they’ll build it. He checks. His dragon’s parked there. He fines himself, pays you, and clears the road.',
             news: 'Dragon parked in permit office',
             minutes: -5,
             money: 75,
@@ -183,22 +183,22 @@ export const INSPECTIONS: readonly Encounter[] = [
       {
         when: 'eldritch',
         scene: INSPECTOR.cities.eldritch.scene,
-        setup: 'A diving bell pulls you over. Your permit’s run out. It ran out in a place that nobody’s found yet.',
+        setup: 'A diving bell pulls you over. Your permit’s run out. It came from a place that nobody’s found yet.',
         outcomes: {
-          disaster: { text: 'The taxi has to be looked at under pressure. He lowers it into the sea. He lowers it a bit more. He asks if you can feel it yet.', news: 'Taxi looked at under pressure', minutes: 16 },
+          disaster: { text: 'He has to inspect the taxi under pressure. He lowers it into the sea, and keeps lowering until you can feel it.', news: 'Taxi looked at under pressure', minutes: 16 },
           rough: {
-            text: 'The form’s so waterproof that the ink runs off it. He tries all of his pens in order, and then in the other order.',
+            text: 'The form’s so waterproof that ink won’t stay on it. He tries every pen he’s got, and then tries them all again.',
             news: 'Ink runs off waterproof form',
             minutes: 14,
           },
           fine: {
-            text: 'You ask who turned you down. It’s somebody older than paper, and he can’t read the signature. He’s got to pay you until he can.',
+            text: 'You ask who refused you. The signature’s older than paper. He has to pay you while he tries to read it.',
             news: 'Signature on permit older than paper',
             money: 50,
             label: MISTAKE,
           },
           brilliant: {
-            text: 'You ask if anybody’s looked in that place. He goes and looks, and there’s your permit. You get costs, and a foghorn to clear the road.',
+            text: 'You ask if anybody’s looked for the place. He finds it, with your permit in it. He pays you, and foghorns the road clear.',
             news: 'Permit found where nobody had looked',
             minutes: -5,
             money: 75,

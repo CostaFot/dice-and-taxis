@@ -132,9 +132,9 @@ describe('rolls', () => {
   });
 
   it('that go badly sometimes come to nothing', () => {
-    give({ shrugs: { chance: 1, text: '{driver} shrugs.', news: 'Man shrugs' } });
+    give({ shrugs: { chance: 1, text: '{driver} shrugs.', news: 'Man shrugs', missed: '' } });
     expect(take2(meeting('geese'), 0, BAD as number[])).toMatchObject({ good: true, because: 'normal', outcome: { text: 'Steve shrugs.', minutes: 0 } });
-    give({ shrugs: { chance: 0, text: '', news: '' } });
+    give({ shrugs: { chance: 0, text: '', news: '', missed: '' } });
     expect(take2(meeting('geese'), 0, BAD as number[]).good).toBe(false);
   });
 });
@@ -342,12 +342,12 @@ describe('the road', () => {
   });
 
   it('has fewer things on it with somebody who doesn’t stop for them', () => {
-    give({ avoids: { chance: 1, text: 'Something happened. {driver} wasn’t in.' } });
+    give({ avoids: { chance: 1, text: 'Something happened. {driver} wasn’t in.', missed: '' } });
     const run = riding('steve');
     until(run, () => run.phase === 'results');
     expect(run.highlights).toEqual([]);
     expect(run.seen).toEqual([]);
-    give({ avoids: { chance: 0, text: '' } });
+    give({ avoids: { chance: 0, text: '', missed: '' } });
     const other = riding('steve');
     until(other, () => other.phase !== 'ride');
     expect(other.phase).toBe('encounter');

@@ -1109,7 +1109,7 @@ Tantrum. They drive taxis in every city like anybody else, and he settled which 
 
 ## Four from science fiction
 
-Costa's brother asked for them on 24 December 2026 (issue 34): Sergeant Mariner, DriverGuy, Commander Flockhart and Una
+Costa's brother asked for them on 24 December 2026 (issue 34): Sergeant Mariner, Driver Guy, Commander Flockhart and Una
 Ware. A lot of their lines are his, and so are their colours.
 
 - **They're ordinary drivers.** They're in every city, with the same kinds of skill as everybody else, an encounter each
@@ -1119,11 +1119,11 @@ Ware. A lot of their lines are his, and so are their colours.
 - **Mariner's in capitals,** all of it, and nobody else ever is. His lines are shorter to make up for it, and
   `shouts` puts a name in capitals when he's the one saying it. Where the game's talking about him it doesn't shout. In a
   headline he's written like anybody else.
-- **DriverGuy never speaks.** `silent` puts what he does in italics wherever anybody else would be quoted, and with no
+- **Driver Guy never speaks.** `silent` puts what he does in italics wherever anybody else would be quoted, and with no
   quotation marks: the card, the ride, the results, the front page, the chat and the gossip. You hear his armour instead of
   a voice, one move for each sentence. He's left out of two encounters where the driver says something.
 - **Una's sunglasses are never explained,** and there's never a joke about what she can see.
-- **DriverGuy's guitar is made the way that a real one is:** a string, turned up far too loud, squashed flat twice, and out
+- **Driver Guy's guitar is made the way that a real one is:** a string, turned up far too loud, squashed flat twice, and out
   through a speaker in a wooden box. It's in code like everything else that you hear, and the phone makes it once.
 - **Claude picked** which skills they've got, what they're each hiding, their prices, their encounters, what's in their
   dossiers and what's on their radios.
@@ -1141,8 +1141,9 @@ anybody chooses.
 From Michael, 26 December 2026. Some drivers go together, and the home screen shows them by pack under everybody else:
 the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 
-- **A full pack is eight,** 1, 1, 2, 2, 3, 3, 4 and 5 stars (Michael, 27 December 2026), so that one day a whole day could be played with it. Sci-fi still has six places until its turn.
+- **A full pack is eight,** 1, 1, 2, 2, 3, 3, 4 and 5 stars (Michael, 27 December 2026), so that one day a whole day could be played with it. Both packs are full.
 - **A place with nobody in it yet says it's to be released,** and isn't counted until there is somebody.
+- **The Sci-fi pack's newcomers** (Michael, 27 December 2026) are One-Shot Wally and The Anthropomorph on one star, and Anita Payday and Queen of Glades on two. Flockhart went up to four and Una Ware to three, on the same figures as before.
 - **It's only a way of showing them.** Nothing's locked or bought, and nobody turns up any more or less often.
   They're out of the main grid, and still count towards everybody you've met.
 - **Later:** playing a day with one pack, and anything to do with buying. Proposed, and not yet agreed: it opens once you've met all eight, only they turn up, three at a time with at least one of one or two stars, and they come back sooner.
@@ -1154,6 +1155,17 @@ the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 - **An ability fits the driver's joke** and reads in two short sentences (Michael, 27 December 2026).
 - **Changes are agreed one driver at a time,** and built only when Michael says “go” (27 December 2026).
 - **The Movie pack is the baseline** for the others: 21 stars, and about 20 appointments added up across the eight (27 December). That's 2,000 bot days each, with nobody else about, at the same price and dice, and with the bot told that everybody has three stars. It judges an offer by its stars, so without that a change of rating changes the answer.
+
+## Cutting in
+
+From Michael, 27 December 2026. Getting round an encounter, and stopping a bad result, used to be a line that was easy to
+miss. Now a card cuts in over the screen with the driver on it, like the ones in a fighting game (`CutIn.tsx`).
+
+- **Nobody taps it.** It's there for a couple of seconds, the clock stops, and it goes.
+- **The die is the real one.** Anything left to chance here is in sixths, and the card says what it needed. So it's a die
+  and not a percentage.
+- **A miss is shown too,** except when it's down to something the player hasn't found out about yet.
+- **A sure save gets the same card with no die.**
 
 ## Perks that change what's worth doing
 
@@ -1354,16 +1366,22 @@ Yesterday is after you for driving without a permit. It was sent in next year an
 brass man in every city, in a filing cabinet, an office with legs, a dragon with number plates or a diving bell.
 
 - **He comes every 4 to 6 days, and he's only in one city at a time.** It was 9 to 11 until 26 December 2026, when
-  MikeFot said he didn't show up often enough. On the 4th, 5th and 6th day since you last saw him, one city's marked “Unusual activity detected” on “Which city?”, a different one each day, and that's the only one
-  he can be in. The first time it's normal, future and then fantasy. After that it carries on from the last one, through
-  every city that's open, so a new one joins in by itself. From Costa's brother, in
+  MikeFot said he didn't show up often enough. On the 4th, 5th and 6th day since you last saw him, one city's marked
+  “Unusual activity detected” on “Which city?”, and that's the only one he can be in. From Costa's brother, in
   [issue 31](https://github.com/CostaFot/dice-and-taxis/issues/31).
+- **He starts where you were last,** from 27 December 2026. “Another day” leads to the same city again and again, so
+  somebody with a favourite could miss him for weeks. The day he's due, the mark is on the city you spent your last full
+  day in. MikeFot's idea.
+- **Every other day it's another city, picked at random,** and never the same as the mark before. Cities where he's
+  never caught you come first, because that's where there's still something of his to collect. It was each open city in
+  turn before.
 - **Which of the three days he's there from is picked after each visit,** so it's one chance in three on the first, evens
   on the second and certain on the third, if you're in the right city and the day lasts long enough. Once you've seen him,
   or the three days are over, the count starts again.
-- **Whether you meet him is up to you.** Somebody who follows the marks meets him as often as everybody used to. Somebody
-  who picks cities without looking meets him about two fifths as often, and somebody who stays away from the marks never does.
-- **If you lose him, he's back the next day.** He's in the next city that's open, for certain, and he's there again the day
+- **Whether you meet him is mostly up to you.** Somebody who follows the marks meets him as often as everybody used to, and so
+  does somebody who never leaves one city. Somebody who picks cities without looking meets him less than half as often, and
+  somebody who always goes anywhere but the mark never does.
+- **If you lose him, he's back the next day.** He's in another city that's open, for certain, and he's there again the day
   after that if you lose him again. Go anywhere else and he gives up, and the 4 to 6 days start from that day. Go where he
   is and have the day end before he turns up, and he's still looking. With only one city open, he comes back to that one.
   The bots have all four by the first time they meet him. From Costa's brother, in

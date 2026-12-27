@@ -5,7 +5,7 @@ import { driver, DRIVERS } from '../content/drivers.ts';
 import { INSPECTOR } from '../content/inspector.ts';
 import { LEVEL_NAMES, PERK_LIST } from '../content/perks.ts';
 import { POWERS } from '../content/powers.ts';
-import { gapAfter } from './chase.ts';
+import { gapAfter, pickFrom } from './chase.ts';
 import { knownBy, loyaltyAfter, NOBODY } from './companies.ts';
 import { sizeOf } from './paper.ts';
 import { shuffled } from './rng.ts';
@@ -79,8 +79,10 @@ export interface Save {
   inspectorDue: number | null;
   /** The day that's counted from: the last one they saw him on, or the last one they could have. Missing from saves older than the marks. */
   inspectorSince: number | null;
-  /** The city that gets marked next. */
+  /** The city that gets marked next, unless that's the day he's due. */
   inspectorNext: CityId;
+  /** Where they spent their last full day, which is where he starts. Missing from saves older than that. */
+  lastCity?: CityId;
   /** The gauges they've read the card for, `clock` once they've read what a stopped one looks like, `welcome` once they've read what they're here to do, and `short` once they've read what a short day is. Cards that aren't in here yet open by themselves. Missing from older saves, which haven't had any opened for them. */
   explained: (MeterId | 'clock' | 'welcome' | 'short')[];
   /** What each taxi company makes of them. Older saves haven't got it, and start from nothing. */
@@ -345,13 +347,17 @@ const countedFrom = ({ inspectorDue, inspectorSince, days }: Save): number | nul
 export const caughtIn = ({ inspector, inspectorCaught, heard }: Save): CityId[] =>
   inspectorCaught ?? (heard.includes(INSPECTOR.id) ? (Object.keys(inspector) as CityId[]) : []);
 
-/** The city that's marked on their next day, if one is. A different one each day, and he can't be in any of the others. */
+/**
+ * The city that's marked on their next day, if one is, and he can't be in any of the others. The day he's due, it's where
+ * they were last, so somebody who never goes anywhere else still meets him. Every other day it's a different one.
+ */
 export function markedIn(save: Save): CityId | null {
   const since = countedFrom(save);
   const gap = since === null ? 0 : save.days + 1 - since;
   if (!save.inspectorBack && (gap < CHASE.every[0] || gap > CHASE.every[1])) return null;
   const open = citiesFor(save);
-  return open.includes(save.inspectorNext) ? save.inspectorNext : (open[0] ?? null);
+  const city = !save.inspectorBack && save.days + 1 === save.inspectorDue ? (save.lastCity ?? save.inspectorNext) : save.inspectorNext;
+  return open.includes(city) ? city : (open[0] ?? null);
 }
 
 /** What their next day's got to do with the inspector, if they spend it here. He's there from the day he's due until he's been seen or the marks are over. */
@@ -364,9 +370,11 @@ export function chaseFor(save: Save, city: CityId): Pick<StartOptions, 'unusual'
 
 /**
  * The same once a day's over. Seeing him starts the count again, and so does the last of the three days. Losing him
- * doesn't get rid of him: he's in the next city the day after, until he's caught them or they've gone somewhere else.
+ * doesn't get rid of him: he's in another city the day after, until he's caught them or they've gone somewhere else.
+ * The next mark is picked from the other cities, and from the ones he's never caught them in while there are any,
+ * because that's who's still got something of his to collect.
  */
-function inspectorAfter(save: Save, run: Run): Pick<Save, 'inspector' | 'inspectorCaught' | 'inspectorBack' | 'inspectorDue' | 'inspectorSince' | 'inspectorNext'> {
+function inspectorAfter(save: Save, run: Run): Pick<Save, 'inspector' | 'inspectorCaught' | 'inspectorBack' | 'inspectorDue' | 'inspectorSince' | 'inspectorNext' | 'lastCity'> {
   const day = save.days + 1;
   const city = cityOf(run);
   const ended = run.chase?.ended;
@@ -377,14 +385,18 @@ function inspectorAfter(save: Save, run: Run): Pick<Save, 'inspector' | 'inspect
   const since = countedFrom(save) ?? (save.days === 0 ? 0 : day);
   const again = ended !== undefined || save.inspectorBack || day >= since + CHASE.every[1];
   const from = again ? day : since;
+  const caught = ended === 'caught' ? [...new Set([...caughtIn(save), city])] : caughtIn(save);
+  const others = open.filter((id) => id !== marked);
+  const unmet = others.filter((id) => !caught.includes(id));
   return {
     inspector: ended ? { ...save.inspector, [city]: day } : save.inspector,
-    inspectorCaught: ended === 'caught' ? [...new Set([...caughtIn(save), city])] : caughtIn(save),
+    inspectorCaught: caught,
     // Going where he was and being sent home before he turned up isn't getting away from him.
     inspectorBack: ended === 'away' || (run.chase?.back === true && !ended),
     inspectorDue: again || save.inspectorDue === null ? from + gapAfter(run.seed) : save.inspectorDue,
     inspectorSince: from,
-    inspectorNext: marked ? (open[(open.indexOf(marked) + 1) % open.length] ?? marked) : save.inspectorNext,
+    inspectorNext: marked ? (pickFrom(run.seed, unmet.length > 0 ? unmet : others) ?? marked) : save.inspectorNext,
+    lastCity: city,
   };
 }
 

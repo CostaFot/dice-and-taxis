@@ -64,12 +64,15 @@ const SUBJECTS: Record<Tag, Subject> = {
 
 const PARTS = [
   [0.1, 'a tenth'],
+  [0.167, 'a sixth'],
   [0.15, 'a seventh'],
   [0.2, 'a fifth'],
   [0.25, 'a quarter'],
   [0.333, 'a third'],
   [0.4, 'two fifths'],
   [0.5, 'half'],
+  [0.667, 'two thirds'],
+  [0.833, 'five sixths'],
 ] as const;
 
 const TIMES = [
