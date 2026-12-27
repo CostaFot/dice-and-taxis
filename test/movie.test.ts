@@ -155,11 +155,11 @@ describe('Mr Hush', () => {
 });
 
 describe('Gloria', () => {
-  it('slows down, and isn’t sure who she’s looking at', () => {
+  it('stops for photos, and isn’t sure who she’s looking at', () => {
     const work = atWork(riding('gloria'), rideOf(riding('gloria')));
     const found = work.find((source) => source.whim);
-    expect(found?.whim).toEqual([-2, -1, 0, 2]);
-    expect(found?.drive).toBe(1.1);
+    expect(found?.whim).toEqual([-1, 0, 1]);
+    expect(found?.minutes).toEqual({ stop: 1 });
   });
 });
 

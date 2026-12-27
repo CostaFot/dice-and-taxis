@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.59.1',
+    date: '2026-12-27',
+    changes: [
+      { says: 'Each pack now shows its drivers from fewest stars to most.' },
+      { says: 'Dennis Nobody is no longer slow. Things just take him longer to sort out.' },
+      { says: 'Gloria Flash is no longer slow either. She stops for photos.' },
+    ],
+  },
+  {
     version: '0.59.0',
     date: '2026-12-27',
     changes: [

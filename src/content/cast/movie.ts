@@ -6,14 +6,14 @@ import { he, she } from './pronouns.ts';
 
 export const MOVIE_TRAITS: readonly Trait[] = [
   /* Val Headfirst */
-  { id: 'bigFinish', name: 'Big finish', blurb: 'Drives 15% slower. Rolls three dice. Over 10 starts a fire, then one die.', keepsAll: true, overheats: 10, drive: 1.15 },
+  { id: 'bigFinish', name: 'Big finish', blurb: 'Drives 15% slower and rolls three dice. Over 10 starts a fire, then one die.', keepsAll: true, overheats: 10, drive: 1.15 },
   { id: 'stuntFee', name: 'Stunt fee', blurb: 'You get ƒ10 every time the car catches fire. Somebody was filming.', fireFee: { money: 10, label: 'Stunt fee' } },
   /* Shelley Rightback */
   { id: 'firstToGo', name: 'First to go', blurb: 'Takes 3 off her first roll of a ride. Adds 2 to every roll after it.', when: { first: -3 }, laterRolls: 2 },
   { id: 'finalGirl', name: 'Final girl', blurb: 'Adds 2 at the last stop of the day.', when: { finale: 2 } },
 
   /* Dash Sterling */
-  { id: 'ownStunts', name: 'Does his own stunts', short: 'Own stunts', blurb: 'Drives 25% faster. Late? Adds 3. Over 12 trips him: 25% slower.', when: { late: 3 }, trips: 12, drive: 0.75 },
+  { id: 'ownStunts', name: 'Does his own stunts', short: 'Own stunts', blurb: 'Drives 25% faster, adds 3 when late. Over 12 trips him: 25% slower.', when: { late: 3 }, trips: 12, drive: 0.75 },
   { id: 'noDouble', name: 'Won’t use a double', short: 'No double', blurb: 'You get ƒ10 when he trips. The insurers hate it.', tripFee: { money: 10, label: 'Insurance, to keep quiet' } },
 
   /* Colin */
@@ -21,7 +21,7 @@ export const MOVIE_TRAITS: readonly Trait[] = [
     id: 'neverHits',
     name: 'Never hits anything',
     short: 'Always misses',
-    blurb: 'Adds 1. No disasters or brilliants. Doubles miss. ƒ10 a stop.',
+    blurb: 'Adds 1, but never disasters or brilliants. Doubles miss, ƒ10 a stop.',
     middling: true,
     doubleMisses: true,
     when: { always: 1 },
@@ -53,7 +53,7 @@ export const MOVIE_TRAITS: readonly Trait[] = [
   { id: 'professionalCourtesy', name: 'Professional courtesy', short: 'Courtesy', blurb: 'Adds 3 to crime. Criminals are very polite to him.', mods: { crime: 3 } },
 
   /* Dennis Nobody */
-  { id: 'waitsForAction', name: 'Waits for action', blurb: 'Drives 15% slower. Takes 2 off his first roll of a ride.', drive: 1.15, when: { first: -2 } },
+  { id: 'waitsForAction', name: 'Waits for action', blurb: 'Delays last half as long again. Nobody notices him waiting.', minutes: { lost: 1.5 } },
   { id: 'backgroundArtist', name: 'Background artist', short: 'Background', blurb: 'Adds 3 to crowds. He blends right in.', mods: { crowd: 3 } },
 ];
 
