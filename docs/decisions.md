@@ -1501,3 +1501,17 @@ out of five.
   to after the name. Whoever's picked has a thick line round them instead of a tick. Somebody new is a yellow dot.
 - **Neither pack fits** one of each number of stars and a second one or two, and the roster is to be put right later.
 - **Barry Crumb is Terry Crumb,** because there were two Barrys. His id is still `barry`, which is what a save goes by.
+
+## Testers
+
+MikeFot asked for this on 27 December 2026, to find the choices that people always make the same way. The events are
+in `src/ui/events.ts` and the sending is in `src/ui/analytics.ts`.
+
+- **Only testers, and only after they've said yes.** `?tester=nickname` makes a phone a tester's. A card says it's a
+  test build and asks, by itself once and after that from the line on the home screen, which is also where to stop.
+  `?tester=off` undoes it. Nobody else's phone fetches any of it.
+- **Every choice goes with what else was on offer,** because an option that's always picked only means something next
+  to the one that wasn't.
+- **It's Google Analytics, exported every day to BigQuery,** which keeps each table for 60 days on the free plan.
+  Nothing's sent from `npm run dev`, or from a day started with `?seed`, `?city` or the like.
+

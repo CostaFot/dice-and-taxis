@@ -3144,3 +3144,11 @@ q > .mention:first-child {
     opacity: 0;
   }
 }
+
+/* Only testers see it. */
+.testing {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}

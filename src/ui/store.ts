@@ -13,6 +13,7 @@ import { chooseCompany, promisedIn } from '../game/track.ts';
 import { CHASE, STEP } from '../game/tuning.ts';
 import type { Action, CityId, CompanyId, ConditionId, DriverId, PerkId, Run, You } from '../game/types.ts';
 import { unlockedBy } from '../game/unlocked.ts';
+import { trackChange, trackDay, trackPerk } from './analytics.ts';
 import { depthOf, type Out, trail } from './back.ts';
 import { reading, shutCard, watchCards } from './cards.ts';
 import { speedOf } from './driving.ts';
@@ -157,7 +158,7 @@ function nextUp(run: Run): State['next'] {
 
 const screenOf = ({ phase, encounter }: Run): string => `${phase} ${encounter?.stage ?? ''}`;
 
-function update(change: (run: Run) => void): void {
+function update(change: (run: Run) => void, action?: Action): void {
   if (!state.run) return;
   const run = structuredClone(state.run);
   const { phase } = run;
@@ -172,6 +173,7 @@ function update(change: (run: Run) => void): void {
     game.breakDown();
     return;
   }
+  trackChange(state.run, run, action, state.save);
   if (run.phase === 'over') {
     const before = state.save;
     const save = bank(before, run);
@@ -252,6 +254,7 @@ export const game = {
     });
     set({ run, screen: 'day', finished: null });
     keep();
+    trackDay(run, save);
   },
   resume: (): void => set({ screen: 'day' }),
   home(): void {
@@ -265,7 +268,7 @@ export const game = {
   },
   act: (action: Action): void => {
     if (performance.now() - changed < SETTLES) return;
-    update((run) => perform(run, action));
+    update((run) => perform(run, action), action);
     keep();
   },
   /** Somebody else, for if the one who's thinking about it says no. */
@@ -274,7 +277,10 @@ export const game = {
     set({ next: { key, until: performance.now() + FEEL.taps.remembers * 1000 } });
   },
   perk(id: PerkId): void {
-    remember(takePerk(state.save, id));
+    const before = state.save;
+    const after = takePerk(before, id);
+    if (after !== before) trackPerk(id, before);
+    remember(after);
     const { finished, save } = state;
     // At the end of a day that's all there was to it, unless something else is new.
     if (finished && perksOwed(save) === 0 && unlockedBy(finished.before, save).length === 0) game.home();

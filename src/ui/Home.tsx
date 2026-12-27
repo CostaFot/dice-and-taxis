@@ -1,3 +1,4 @@
+import { Tester } from './Tester.tsx';
 import { useEffect, useState } from 'react';
 import { CompanyMark } from '../art/companies.tsx';
 import { Icon } from '../art/icons.tsx';
@@ -346,6 +347,7 @@ export function Home({ save, run }: { save: Save; run: Run | null }) {
             </button>
           )}
           {on === null && (run || (owed === 0 && !tied)) && <Quietly says={run ? 'carry on' : `start day ${today}`} onClick={go(run ? game.resume : start, false)} />}
+          <Tester />
           {(save.you || save.days > 0 || others) && <Profile save={save} run={run} onPhoto={() => setPosing('home')} onSwitch={others ? () => setSwitching(true) : undefined} />}
           <Companies save={save} run={run} />
           <People save={save} run={run} />

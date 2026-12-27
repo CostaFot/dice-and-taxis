@@ -32,6 +32,7 @@
     "@fontsource/unifrakturcook": "^5.3.1",
     "@fontsource/vt323": "^5.3.1",
     "@fontsource/zilla-slab": "^5.3.1",
+    "firebase": "^13.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

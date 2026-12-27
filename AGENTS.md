@@ -230,6 +230,8 @@ December 2026). Whoever did the work writes the entry, as part of the work.
   from the numbers, so it can't be wrong about them. `About` (`Card.tsx`) is what anything that opens during the day
   goes in, because it has the stopped clock in its corner. `Named.tsx` is an emblem and the label with its name on, and
   `CityEmblem.tsx` is that for a city.
+  `analytics.ts` sends what testers choose to Firebase, and `events.ts` reads that off a run. `Tester.tsx` asks them
+  first. Nobody else's phone sends anything (“Testers” in [docs/decisions.md](docs/decisions.md)).
   `back.ts` is what the phone's back button does. A new page of the home screen tells it with `onPage` (`store.ts`).
   `cards.ts` stops the clock for anything with `popover="auto"` on it
   and makes sure that a tap to close one doesn't press what's behind.
