@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useRef, useState } from 'react';
+import { type CSSProperties, Fragment, type ReactNode, useRef, useState } from 'react';
 import type { Mood } from '../art/kit.tsx';
 import { Icon, Picture } from '../art/icons.tsx';
 import { Windscreen } from '../art/Windscreen.tsx';
@@ -15,7 +15,7 @@ import { cityFor } from '../game/run.ts';
 import { isForegone, type Range, type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { DICE } from '../game/tuning.ts';
 import type { ActiveEncounter, Choice as Option, DriverId, Due, Encounter as Item, Outcome, Ride, Roll, Run, TraitId } from '../game/types.ts';
-import { RESULTS } from '../content/words.ts';
+import { NO_ROLL, RESULTS } from '../content/words.ts';
 import { SOMEBODY } from '../game/you.ts';
 import { bounce } from '../sound/desk.ts';
 import { Opens } from './Dossier.tsx';
@@ -143,19 +143,24 @@ const Because = ({ of, helps }: { of: TraitId; helps: boolean }) => (
   </span>
 );
 
-/** What the player needs to choose: how likely it is, what it costs whatever happens, then what each way it can go would do. */
-function Prospects({ run, option, choice }: { run: Run; option: Option; choice: number | null }) {
+/**
+ * What the player needs to choose: how likely it is, which is the stripe next to the name, then what it costs whatever
+ * happens and what each way it can go would do.
+ */
+function prospects(run: Run, option: Option, choice: number | null): { tag?: ReactNode; says: ReactNode } {
   const odds = oddsFor(run, choice);
   const stakes = stakesFor(run, choice);
   const refused = choice !== null && refusalOf(run, choice);
   if (refused) {
-    return (
-      <span className="choice-odds">
-        <Because of={refused} helps={false} /> Won’t hear of it
-      </span>
-    );
+    return {
+      says: (
+        <span className="choice-odds">
+          <Because of={refused} helps={false} /> Won’t hear of it
+        </span>
+      ),
+    };
   }
-  if (!stakes || !canChoose(run, option)) return <span className="choice-odds">You haven’t got ƒ{costOf(run, option)}</span>;
+  if (!stakes || !canChoose(run, option)) return { says: <span className="choice-odds">You haven’t got ƒ{costOf(run, option)}</span> };
   const { first, well, badly } = stakes;
   const id = (run.ride as Ride).driver;
   const before = (first.minutes !== 0 || first.money !== 0) && (
@@ -166,35 +171,51 @@ function Prospects({ run, option, choice }: { run: Run; option: Option; choice: 
   );
   const only = well ?? badly;
   if (only && (odds.trait || option.certain)) {
-    return (
-      <span className="choice-odds">
-        {odds.trait && <Because of={odds.trait} helps={odds.helps} />}
-        {before}
-        <What is={only} driver={id} />
-      </span>
-    );
+    return {
+      // A trait that's settled it says so itself. Without one there's nothing to throw.
+      tag: !odds.trait && <span className="stripe stripe-none">{NO_ROLL}</span>,
+      says: (
+        <span className="choice-odds">
+          {odds.trait && <Because of={odds.trait} helps={odds.helps} />}
+          {before}
+          <What is={only} driver={id} />
+        </span>
+      ),
+    };
   }
   // Nothing's certain with somebody who's still hiding something, unless they've seen how it ends.
   const certain = (odds.seen !== null || run.known.includes(id)) && (!well || !badly);
-  return (
-    <>
-      <span className="choice-odds">
-        {certain ? `Sure to go ${well ? 'well' : 'badly'}` : <Chance of={odds.good} />}
-        {before && <>{before} first</>}
+  return {
+    // What it costs up front goes with the stripe, so that a long name only ever pushes down one line.
+    tag: (
+      <span className="choice-tail">
+        {before && <span className="choice-odds">{before} first</span>}
+        {certain ? <span className={`stripe chance-${well ? 'high' : 'low'}`}>Sure to go {well ? 'well' : 'badly'}</span> : <Chance of={odds.good} striped />}
       </span>
-      {[well, badly].map(
-        (stake, i) =>
-          stake && (
-            <span key={i} className={certain ? 'choice-odds' : 'choice-goes'}>
-              {!certain && <span>{i === 0 ? 'Goes well' : 'Goes badly'}</span>}
-              <span className="choice-odds">
-                <What is={stake} driver={id} />
-              </span>
+    ),
+    says: (
+      <>
+        {[well, badly].map((stake, i) => {
+          if (!stake) return null;
+          const what = (
+            <span className="choice-odds">
+              <What is={stake} driver={id} />
             </span>
-          ),
-      )}
-    </>
-  );
+          );
+          if (certain) return <Fragment key={i}>{what}</Fragment>;
+          return (
+            <span key={i} className={`choice-goes ${i === 0 ? 'goes-well' : 'goes-badly'}`}>
+              <span className="goes-name">
+                <Icon name={i === 0 ? 'check' : 'cross'} size={12} />
+                {i === 0 ? 'Goes well' : 'Goes badly'}
+              </span>
+              {what}
+            </span>
+          );
+        })}
+      </>
+    ),
+  };
 }
 
 function Choices({ run, item }: { run: Run; item: Item }) {
@@ -206,11 +227,14 @@ function Choices({ run, item }: { run: Run; item: Item }) {
   };
   return (
     <div className="choices">
-      {optionsFor(run, item).map((option, i) => (
-        <Choice key={option.label} label={fill(option.label, d)} disabled={!canChoose(run, option) || refusalOf(run, i) !== null} onPick={() => choose(i)}>
-          <Prospects run={run} option={option} choice={item.choices ? i : null} />
-        </Choice>
-      ))}
+      {optionsFor(run, item).map((option, i) => {
+        const { tag, says } = prospects(run, option, item.choices ? i : null);
+        return (
+          <Choice key={option.label} label={fill(option.label, d)} tag={tag} disabled={!canChoose(run, option) || refusalOf(run, i) !== null} onPick={() => choose(i)}>
+            {says}
+          </Choice>
+        );
+      })}
     </div>
   );
 }

@@ -402,7 +402,7 @@ them from scratch (24 December 2026). Tell them before it goes live.
 
 - **Nobody sees a percentage.** `<Chance of={…} />` draws the label, wherever a chance turns up. It has
   to be the real chance, going by what the player knows. When something's certain, say what happens
-  instead of calling it high.
+  instead of calling it high. On a `<Choice>` it's the `tag`, as a slanted stripe.
 - **One tap does it.** Use `<Choice>` for each option, with what to expect under its name. No radio
   buttons and no confirming. The store ignores taps for a moment after the screen changes.
 - **The button says what can happen,** and works it out for itself. `whatComes` in `ride.ts` says what a roll

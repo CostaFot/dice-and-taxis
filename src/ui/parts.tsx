@@ -91,9 +91,9 @@ export function TraitLine({ id, city, hidden, now }: TraitLineProps) {
 }
 
 /** How likely something is, for anything that's down to luck. Nobody ever gets the number. */
-export function Chance({ of }: { of: number }) {
+export function Chance({ of, striped = false }: { of: number; striped?: boolean }) {
   const how = likely(of);
-  return <span className={`chance chance-${how}`}>{CHANCES[how]}</span>;
+  return <span className={`chance chance-${how} ${striped ? 'stripe' : ''}`}>{CHANCES[how]}</span>;
 }
 
 /**
@@ -146,6 +146,8 @@ interface ChoiceProps {
   label: string;
   /** What to compare it by, at the end of the line. */
   aside?: string;
+  /** A stripe at the end of the name's line, for how likely it is. */
+  tag?: ReactNode;
   /** It can still be pressed, for anybody who wants telling why not. */
   disabled?: boolean;
   onPick: () => void;
@@ -153,9 +155,16 @@ interface ChoiceProps {
 }
 
 /** One thing the player can do. Tapping it is doing it: nothing ever asks them to confirm. */
-export const Choice = ({ label, aside, disabled = false, onPick, children }: ChoiceProps) => (
+export const Choice = ({ label, aside, tag, disabled = false, onPick, children }: ChoiceProps) => (
   <button type="button" className={aside ? 'choice choice-beside' : 'choice'} aria-disabled={disabled} onClick={onPick}>
-    <span className="choice-label">{label}</span>
+    {tag ? (
+      <span className="choice-head">
+        <span className="choice-label">{label}</span>
+        {tag}
+      </span>
+    ) : (
+      <span className="choice-label">{label}</span>
+    )}
     {children}
     {aside && <span className="choice-aside">{aside}</span>}
   </button>
