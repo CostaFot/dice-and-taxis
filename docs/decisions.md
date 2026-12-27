@@ -1350,16 +1350,22 @@ Yesterday is after you for driving without a permit. It was sent in next year an
 brass man in every city, in a filing cabinet, an office with legs, a dragon with number plates or a diving bell.
 
 - **He comes every 4 to 6 days, and he's only in one city at a time.** It was 9 to 11 until 26 December 2026, when
-  MikeFot said he didn't show up often enough. On the 4th, 5th and 6th day since you last saw him, one city's marked “Unusual activity detected” on “Which city?”, a different one each day, and that's the only one
-  he can be in. The first time it's normal, future and then fantasy. After that it carries on from the last one, through
-  every city that's open, so a new one joins in by itself. From Costa's brother, in
+  MikeFot said he didn't show up often enough. On the 4th, 5th and 6th day since you last saw him, one city's marked
+  “Unusual activity detected” on “Which city?”, and that's the only one he can be in. From Costa's brother, in
   [issue 31](https://github.com/CostaFot/dice-and-taxis/issues/31).
+- **He starts where you were last,** from 27 December 2026. “Another day” leads to the same city again and again, so
+  somebody with a favourite could miss him for weeks. The day he's due, the mark is on the city you spent your last full
+  day in. MikeFot's idea.
+- **Every other day it's another city, picked at random,** and never the same as the mark before. Cities where he's
+  never caught you come first, because that's where there's still something of his to collect. It was each open city in
+  turn before.
 - **Which of the three days he's there from is picked after each visit,** so it's one chance in three on the first, evens
   on the second and certain on the third, if you're in the right city and the day lasts long enough. Once you've seen him,
   or the three days are over, the count starts again.
-- **Whether you meet him is up to you.** Somebody who follows the marks meets him as often as everybody used to. Somebody
-  who picks cities without looking meets him about two fifths as often, and somebody who stays away from the marks never does.
-- **If you lose him, he's back the next day.** He's in the next city that's open, for certain, and he's there again the day
+- **Whether you meet him is mostly up to you.** Somebody who follows the marks meets him as often as everybody used to, and so
+  does somebody who never leaves one city. Somebody who picks cities without looking meets him less than half as often, and
+  somebody who always goes anywhere but the mark never does.
+- **If you lose him, he's back the next day.** He's in another city that's open, for certain, and he's there again the day
   after that if you lose him again. Go anywhere else and he gives up, and the 4 to 6 days start from that day. Go where he
   is and have the day end before he turns up, and he's still looking. With only one city open, he comes back to that one.
   The bots have all four by the first time they meet him. From Costa's brother, in
