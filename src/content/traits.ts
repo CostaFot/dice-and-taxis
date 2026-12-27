@@ -87,10 +87,11 @@ const list: Trait[] = [
   {
     id: 'celebrityHunter',
     name: 'Celebrity hunter',
+    short: 'Celebrity',
     blurb: 'Will chase anyone off the telly, and sells the photos.',
     weights: { opportunity: 2.2 },
   },
-  { id: 'isThatSomeone', name: 'Is that someone?', short: 'Someone?', blurb: 'Drives 10% slower. Adds −2 to 2, depending who she sees.', drive: 1.1, whim: [-2, -1, 0, 2] },
+  { id: 'isThatSomeone', name: 'Is that someone?', short: 'Someone?', blurb: 'Drives 10% slower. Adds −2 to 2.', drive: 1.1, whim: [-2, -1, 0, 2] },
   {
     id: 'parksAnywhere',
     name: 'Parks anywhere',
