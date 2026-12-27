@@ -16,7 +16,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'The fog’s got into the car. It’s sitting next to you with a briefcase on its knee. It’s looking at its watch.',
     choices: [
       { label: 'Ask where it’s going' },
-      { label: 'Practise the question first', minutes: 3, mod: 2 },
+      { label: 'Rehearse it first', minutes: 3, mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'The fog’s going everywhere, it says. It would like to stop in every street, and it needs a receipt for each one.', news: 'Fog wants receipt for everywhere', minutes: 10 },
