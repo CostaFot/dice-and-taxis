@@ -1535,7 +1535,7 @@ out of five.
 - **One-stars were about 10% stronger from 27 December 2026** (Michael), who found that they felt too weak, and that
   Wally's −4 was too harsh. Wally takes 2 off later rolls, Carrie, Dennis and Wally’s delays are a quarter as long again and not half,
   Gloria adds 0 or 1, the Influencer and Reverend Tuesday are 5% slower and not 10%, Mr Gloopkins's hugs take half a
-  minute, Gillworthy adds 1 to conversations and animals, and the Anthropomorph rolls −1 to 2. Terry and Pablo were
+  minute, Gillworthy adds 1 to conversations and animals, and the Anthropomorph drives 5% faster. Terry and Pablo were
   already there. Queen of Glades, on two, takes 1 off in weather and not 3, and adds 2 to arguments and errands,
   which takes her a bit over the two-star line. Michael asked for that, so she keeps two stars
   though she measures 2.50.

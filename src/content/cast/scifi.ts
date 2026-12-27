@@ -56,8 +56,9 @@ export const SCIFI_TRAITS: readonly Trait[] = [
   {
     id: 'disguise',
     name: 'The disguise',
-    blurb: 'Adds anything from −1 to 2 to a roll. You pay ƒ10 at every stop, for slime.',
-    whim: [-1, 0, 1, 2],
+    blurb: 'Drives 5% faster. Adds −2 to 2 to a roll. You pay ƒ10 at every stop, for slime.',
+    drive: 0.95,
+    whim: [-2, -1, 0, 1, 2],
     stops: { money: -10, label: 'Slime damage' },
   },
   {

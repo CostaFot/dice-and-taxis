@@ -171,7 +171,7 @@ describe('when it gets said', () => {
   it.each(OPEN)('happens on about one ride in three (%s)', (city) => {
     let rides = 0;
     let told = 0;
-    for (const seed of seeds.slice(0, 100)) {
+    for (const seed of seeds) {
       const run = startRun({ seed, city, loadout: loadoutFor(newSave()) });
       const style = STYLES[seed % STYLES.length];
       if (style) play(run, style);
