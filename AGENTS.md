@@ -26,6 +26,7 @@ has the commands. Follow-ups become issues there before the session ends.
 | `npm run dev` | The game on http://localhost:5173 |
 | `npm test` | Rules and content checks |
 | `npm run simulate -- 400` | 400 days for each kind of player. `-- 400 future` plays them there. Run it after touching `tuning.ts`, or what any condition does |
+| `npm run balance` | What isn't what was expected of the drivers, the packs, each city and journey, how fast things open and the numbers in `tuning.ts`, going by `scripts/balance/rules.ts`. It never says what to do about it. `-- kev doris` does those two, and `-- kev=4` judges him as four stars. About an hour for everything. The `balance-police` agent runs it, and `driver-creator` makes drivers and checks them with it |
 | `npm run screens` | Every city to choose from, every driver, everything they can turn into, everything they say about each other, everything that can be going on in the city, the biggest sums, everything there is to choose, the wordiest front pages, with and without the city's two papers commenting, on up to five sizes of phone, then a few days through the real buttons. Lists whatever spills, overlaps, gets cut short or moves when you tap a driver. Needs Chromium and about half an hour. `ONLY=cast,choices npm run screens` does just those parts, and the parts are at the bottom of the script |
 | `npm run sounds` | Plays every sound into a file, sets how loud each one is in `src/sound/levels.ts`, and lists any that are silent, won't stop or can't be heard on a phone. Run it after touching a sound. Needs Chromium and up to three minutes |
 | `npm run themes` | Reads every driver's theme and says what's wrong with it on paper. Then it plays them all, turns each one up or down until they're as loud as each other (`src/sound/themes/volumes.ts`), and writes [docs/themes.md](docs/themes.md). `npm run themes -- doris kev` does only those, `--paper` doesn't play anything, `--balance` only says whose tune is buried under their own band, and `--save=folder` keeps the recordings with a picture of each. Run it after touching one. Needs Chromium and up to ten minutes |
@@ -268,6 +269,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 (no enums, no parameter properties).
 
 ## Adding things
+
+The `driver-creator` agent (`.claude/agents/`) takes a driver from pitch to portrait, words, music and figures.
 
 - **A driver:** who they are, in [docs/cast.md](docs/cast.md), before any of their lines.
   Then an id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
