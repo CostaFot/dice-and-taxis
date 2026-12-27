@@ -1139,6 +1139,8 @@ the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 - **No two drivers in a pack share a drawback** (Michael, 27 December 2026).
 - **An ability fits the driver's joke** and reads in two short sentences (Michael, 27 December 2026).
 - **Changes are agreed one driver at a time,** and built only when Michael says “go” (27 December 2026).
+- **The Movie pack was built before the last four,** and doesn't meet two of them yet: drivers share drawbacks
+  (being slow, a poor first roll), and some abilities run to more than two sentences.
 - **The Movie pack is the baseline** for the others: 21 stars, and about 19.8 appointments added up across the eight (27 December). That's 2,000 bot days each, with nobody else about, at the same price and dice, and with the bot told that everybody has three stars. It judges an offer by its stars, so without that a change of rating changes the answer.
 
 ## Perks that change what's worth doing
