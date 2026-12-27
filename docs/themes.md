@@ -686,7 +686,7 @@ Something enormous announces itself, and a man with a guitar answers as if he’
 - **Fantasy City:** An organ announces something very important. There’s a cittern outside on the steps, with its hat over its eyes.
 - **Eldritch City:** A tuba announces itself to the sea, and something answers. The guitar on the wall has heard worse.
 
-## DriverGuy
+## Driver Guy
 
 A great deal of noise, all at once, and then nothing at all. In the gap you can hear his helmet turn round. It does that every time, and he’s never once filled it in.
 
@@ -718,6 +718,50 @@ A question, in five, that always stops one note before the end of it. It isn’t
 - **Future City:** One clear note, in a very large building with the lights off. Something a long way down is keeping count.
 - **Fantasy City:** One viol, in a stone room that hums along. They’ve asked her if it’s a curse. She says that it’s only Tuesday.
 - **Eldritch City:** There’s a piano at the bottom of the sea. She asks it a question, and it asks her the same one back.
+
+## One-Shot Wally
+
+A hero’s fanfare that arrives, looks pleased with itself, and goes straight back to the start to tell it again.
+
+`G4*2 G4*2 C5*4 E5*4 G5*4 | A5*8 G5*8`
+
+- **Normal City:** A small brass band outside a village hall. It reaches the end and starts again, in case you missed it.
+- **Future City:** A fanfare from a machine that has only got the one, and is very proud of it.
+- **Fantasy City:** A herald with a long trumpet, announcing himself. Again. The drummer is being patient.
+- **Eldritch City:** A lifeboat station’s band, playing him home from something that nobody else saw.
+
+## The Anthropomorph
+
+A dance it has watched through a window. The steps are right, and then one note comes out as loud as a scream.
+
+`F4*4 A4*4 C5*4 | Bb4*4 G4*4 E4*4`
+
+- **Normal City:** An accordion in a tea room, keeping its elbows in, apart from once a line.
+- **Future City:** A polite machine learning to waltz, one square at a time. It gets excited on the last one.
+- **Fantasy City:** A buzzy old pipe leads a court dance. Nobody at court can tell that anything’s wrong.
+- **Eldritch City:** A hotel dance for two, with one of them having rather more feet than usual.
+
+## Anita Payday
+
+Somebody whistling, stopping, and looking round. The tune asks who goes there, and waits to see your face.
+
+`D5*6 A4*2 . . F5*6 | E5*4 D5*4 C#5*8`
+
+- **Normal City:** A whistle and a twangy guitar in a dusty street, at a quarter to shop closing.
+- **Future City:** A scanner sweeping a dark street. It beeps at every passer-by, and isn’t satisfied.
+- **Fantasy City:** A minstrel on the town wall with a wanted poster. The last verse is about a chin.
+- **Eldritch City:** A foghorn, a buoy and a woman with a lamp, checking every face that comes off the pier.
+
+## Queen of Glades
+
+It was written for conquering with. These days it gets distracted half way, by something nice in a hedge.
+
+`E4*8 B4*8 | C5*6 B4*2 A4*4 G4*4`
+
+- **Normal City:** A brass section built for marching on capitals, and a violin that keeps stopping to smell things.
+- **Future City:** A war fleet’s signal tune, with one tiny drone buzzing round it on its own business.
+- **Fantasy City:** A choir of old subjects, very solemn. A piccolo has got out and is visiting the flowers.
+- **Eldritch City:** A sunken throne room, an organ with water in it, and somebody humming to the bees.
 
 ## Val Headfirst
 

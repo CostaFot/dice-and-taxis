@@ -1105,7 +1105,7 @@ Tantrum. They drive taxis in every city like anybody else, and he settled which 
 
 ## Four from science fiction
 
-Costa's brother asked for them on 24 December 2026 (issue 34): Sergeant Mariner, DriverGuy, Commander Flockhart and Una
+Costa's brother asked for them on 24 December 2026 (issue 34): Sergeant Mariner, Driver Guy, Commander Flockhart and Una
 Ware. A lot of their lines are his, and so are their colours.
 
 - **They're ordinary drivers.** They're in every city, with the same kinds of skill as everybody else, an encounter each
@@ -1115,11 +1115,11 @@ Ware. A lot of their lines are his, and so are their colours.
 - **Mariner's in capitals,** all of it, and nobody else ever is. His lines are shorter to make up for it, and
   `shouts` puts a name in capitals when he's the one saying it. Where the game's talking about him it doesn't shout. In a
   headline he's written like anybody else.
-- **DriverGuy never speaks.** `silent` puts what he does in italics wherever anybody else would be quoted, and with no
+- **Driver Guy never speaks.** `silent` puts what he does in italics wherever anybody else would be quoted, and with no
   quotation marks: the card, the ride, the results, the front page, the chat and the gossip. You hear his armour instead of
   a voice, one move for each sentence. He's left out of two encounters where the driver says something.
 - **Una's sunglasses are never explained,** and there's never a joke about what she can see.
-- **DriverGuy's guitar is made the way that a real one is:** a string, turned up far too loud, squashed flat twice, and out
+- **Driver Guy's guitar is made the way that a real one is:** a string, turned up far too loud, squashed flat twice, and out
   through a speaker in a wooden box. It's in code like everything else that you hear, and the phone makes it once.
 - **Claude picked** which skills they've got, what they're each hiding, their prices, their encounters, what's in their
   dossiers and what's on their radios.
@@ -1137,8 +1137,9 @@ anybody chooses.
 From Michael, 26 December 2026. Some drivers go together, and the home screen shows them by pack under everybody else:
 the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 
-- **A full pack is eight,** 1, 1, 2, 2, 3, 3, 4 and 5 stars (Michael, 27 December 2026), so that one day a whole day could be played with it. Sci-fi still has six places until its turn.
+- **A full pack is eight,** 1, 1, 2, 2, 3, 3, 4 and 5 stars (Michael, 27 December 2026), so that one day a whole day could be played with it. Both packs are full.
 - **A place with nobody in it yet says it's to be released,** and isn't counted until there is somebody.
+- **The Sci-fi pack's newcomers** (Michael, 27 December 2026) are One-Shot Wally and The Anthropomorph on one star, and Anita Payday and Queen of Glades on two. Flockhart went up to four and Una Ware to three, on the same figures as before.
 - **It's only a way of showing them.** Nothing's locked or bought, and nobody turns up any more or less often.
   They're out of the main grid, and still count towards everybody you've met.
 - **Later:** playing a day with one pack, and anything to do with buying. Proposed, and not yet agreed: it opens once you've met all eight, only they turn up, three at a time with at least one of one or two stars, and they come back sooner.
@@ -1150,6 +1151,17 @@ the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 - **An ability fits the driver's joke** and reads in two short sentences (Michael, 27 December 2026).
 - **Changes are agreed one driver at a time,** and built only when Michael says “go” (27 December 2026).
 - **The Movie pack is the baseline** for the others: 21 stars, and about 20 appointments added up across the eight (27 December). That's 2,000 bot days each, with nobody else about, at the same price and dice, and with the bot told that everybody has three stars. It judges an offer by its stars, so without that a change of rating changes the answer.
+
+## Cutting in
+
+From Michael, 27 December 2026. Getting round an encounter, and stopping a bad result, used to be a line that was easy to
+miss. Now a card cuts in over the screen with the driver on it, like the ones in a fighting game (`CutIn.tsx`).
+
+- **Nobody taps it.** It's there for a couple of seconds, the clock stops, and it goes.
+- **The die is the real one.** Anything left to chance here is in sixths, and the card says what it needed. So it's a die
+  and not a percentage.
+- **A miss is shown too,** except when it's down to something the player hasn't found out about yet.
+- **A sure save gets the same card with no die.**
 
 ## Perks that change what's worth doing
 

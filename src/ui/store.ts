@@ -18,6 +18,7 @@ import { depthOf, type Out, trail } from './back.ts';
 import { reading, shutCard, watchCards } from './cards.ts';
 import { speedOf } from './driving.ts';
 import { sideways } from './hooks.ts';
+import { cutIn, cuttingIn, dropCutIn } from './cutin.ts';
 import { atRedLight } from './lights.ts';
 import * as slots from './slots.ts';
 
@@ -174,6 +175,7 @@ function update(change: (run: Run) => void, action?: Action): void {
     return;
   }
   trackChange(state.run, run, action, state.save);
+  if (run.cutIn && run.cutIn.n !== state.run.cutIn?.n) cutIn(run.cutIn);
   if (run.phase === 'over') {
     const before = state.save;
     const save = bank(before, run);
@@ -258,6 +260,7 @@ export const game = {
   },
   resume: (): void => set({ screen: 'day' }),
   home(): void {
+    dropCutIn();
     keep();
     set({ screen: 'home', finished: null });
   },
@@ -329,6 +332,7 @@ export const game = {
   },
   /** Somebody else on the same phone. Whoever it was keeps everything, and the day they were in the middle of. */
   switchTo(who: number): void {
+    dropCutIn();
     keep();
     slots.switchTo(who);
     set({ who, ...slots.sitIn(who), screen: 'home', finished: null, dossier: null });
@@ -359,6 +363,7 @@ const live = ({ screen, run, dossier }: State): boolean =>
   !sideways() &&
   !reading() &&
   !atRedLight() &&
+  !cuttingIn() &&
   !isHeld() &&
   run !== null &&
   !run.ride?.asking &&

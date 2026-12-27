@@ -64,13 +64,14 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   shoggoth: 'guild',
   gillworthy: 'guild',
   dennis: 'guild',
+  wally: 'crown',
+  anthropomorph: 'velocity',
 
   // Two.
   steve: 'crown',
   unit404: 'crown',
   mortimer: 'crown',
   examiner: 'crown',
-  una: 'crown',
   voss: 'crown',
   cabby: 'velocity',
   handbrake: 'velocity',
@@ -85,11 +86,13 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   altitude: 'guild',
   colin: 'crown',
   shelley: 'velocity',
+  anita: 'velocity',
+  queen: 'guild',
 
   // Three.
   snooze: 'crown',
   singh: 'crown',
-  flockhart: 'crown',
+  una: 'crown',
   doris: 'crown',
   gearshift: 'crown',
   overdrive: 'crown',
@@ -111,6 +114,7 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
 
   // Four.
   dunmores: 'crown',
+  flockhart: 'crown',
   brenda: 'crown',
   evelyn: 'crown',
   vito: 'crown',

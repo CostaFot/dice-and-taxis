@@ -92,13 +92,13 @@ describe('what a button says', () => {
     'doubles what it costs': { charges: 2 },
     'halves what it costs': { charges: 0.5 },
     'softens disasters': { softens: true },
-    'shrugs it off': { shrugs: { chance: 0.4, text: 'Fine.', news: 'Fine' } },
+    'shrugs it off': { shrugs: { chance: 0.4, text: 'Fine.', news: 'Fine', missed: 'Not fine.' } },
     'has whims': { whim: [-4, 0, 4] },
     'has no middle': { extremes: ['traffic', 'police', 'opportunity', 'route'] },
     'is better at it': { bestOfThree: true, when: { always: 2 } },
     'won’t hear of it': { refuses: true },
     'has seen it': { foresight: true },
-    'has seen it, and shrugs': { foresight: true, shrugs: { chance: 0.4, text: 'Fine.', news: 'Fine' }, softens: ['traffic'] },
+    'has seen it, and shrugs': { foresight: true, shrugs: { chance: 0.4, text: 'Fine.', news: 'Fine', missed: 'Not fine.' }, softens: ['traffic'] },
   };
   const NORMAL = { ...TRAITS.normal };
   const lend = (effects: Effects) => {

@@ -23,6 +23,20 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.61.0',
+    date: '2026-12-27',
+    changes: [
+      { says: 'The Sci-fi pack has its full eight: One-Shot Wally, The Anthropomorph, Anita Payday and Queen of Glades have joined.' },
+      { says: 'When a driver gets round something, or nearly does, a card cuts in with the die they needed.' },
+      { says: 'Chances of getting round things are now in sixths, to match the die. A few are a little better or worse.' },
+      { says: 'DriverGuy is now Driver Guy.' },
+      { says: 'Commander Flockhart has four stars and Una Ware has three.' },
+      { says: 'The Sci-fi drivers have some new things to say.' },
+      { says: 'Una Ware, Dennis Nobody and Shelley Rightback have been redrawn.' },
+      { says: 'The inspector now explains himself properly.' },
+    ],
+  },
+  {
     version: '0.60.1',
     date: '2026-12-27',
     changes: [{ says: 'Tidied up behind the scenes.' }],

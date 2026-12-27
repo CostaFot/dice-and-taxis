@@ -12,6 +12,7 @@ import './styles/art.css';
 import './styles/map.css';
 import './styles/app.css';
 import './styles/countdown.css';
+import './styles/cutin.css';
 import './styles/power.css';
 import './styles/inspector.css';
 import './styles/you.css';

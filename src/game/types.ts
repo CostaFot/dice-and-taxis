@@ -300,6 +300,10 @@ export type DriverId =
   | 'lyra'
   | 'viola'
   | 'mariner'
+  | 'wally'
+  | 'anthropomorph'
+  | 'anita'
+  | 'queen'
   | 'val'
   | 'driverGuy'
   | 'shelley'
@@ -534,6 +538,14 @@ export type TraitId =
   | 'makesAScene'
   | 'understudy'
   | 'missionContinues'
+  | 'oneShot'
+  | 'farmRaised'
+  | 'disguise'
+  | 'theScream'
+  | 'warrant'
+  | 'claimsReward'
+  | 'theSwarm'
+  | 'oldHabits'
   | 'noDetours'
   | 'medals'
   | 'saysNothing'
@@ -566,7 +578,7 @@ export interface Effects {
   /** Multiplies how likely encounters with these tags are. */
   weights?: Partial<Record<Tag, number>>;
   /** The chance that one with these tags, or any at all, never gets as far as the player. */
-  avoids?: { chance: number; tags?: readonly Tag[]; text: string };
+  avoids?: { chance: number; tags?: readonly Tag[]; text: string; missed: string };
 
   /** Added to rolls on encounters with these tags. */
   mods?: Partial<Record<Tag, number>>;
@@ -609,7 +621,7 @@ export interface Effects {
   /** Won't hear of the second option on these tags. `true` for any. */
   refuses?: readonly Tag[] | true;
   /** The chance that a bad result comes to nothing. */
-  shrugs?: { chance: number; text: string; news: string };
+  shrugs?: { chance: number; text: string; news: string; missed: string };
 
   /** Minutes: `lost` multiplies the ones an encounter costs, then every stop, or every roll that goes well, adds these. */
   minutes?: { lost?: number; stop?: number; good?: number; brilliant?: number };
@@ -1653,6 +1665,22 @@ export interface JourneyResult {
   partings?: Parting[];
 }
 
+/**
+ * Something a driver did that you'd miss if nothing said so: they got round an encounter, or a bad result stopped.
+ * It cuts in over the screen and goes away by itself. Anything left to chance is one die, and every chance is in
+ * sixths so that the die is the real thing.
+ */
+export interface CutIn {
+  /** One more than the last one, so that each is only shown once. */
+  n: number;
+  kind: 'dodged' | 'missed' | 'stopped' | 'saved';
+  driver: DriverId;
+  text: string;
+  /** What it came up, and the least that would have done. Missing when it was certain. */
+  die?: number;
+  need?: number;
+}
+
 export interface Notice {
   id: number;
   text: string;
@@ -1704,6 +1732,8 @@ export interface Run {
   journey: Journey;
   market: Market;
   ride: Ride | null;
+  /** The latest one. */
+  cutIn?: CutIn;
   encounter: ActiveEncounter | null;
   cooldowns: Partial<Record<AbilityId, number>>;
   sobStory: boolean;

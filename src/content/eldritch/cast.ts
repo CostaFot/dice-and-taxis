@@ -53,8 +53,8 @@ export const ELDRITCH_TRAITS: readonly Trait[] = [
   {
     id: 'onlyTheWind',
     name: 'Only the wind',
-    blurb: 'One thing in four never reaches you. She’s put it down as the wind. The form takes a minute a stop.',
-    avoids: { chance: 0.25, text: 'Something was about to happen. {driver} has put it down as the wind.' },
+    blurb: 'A third of things never reach you. She’s put it down as the wind. The form takes a minute a stop.',
+    avoids: { chance: 2 / 6, text: 'Something was about to happen. {driver} has put it down as the wind.', missed: 'It isn’t the wind. {driver} has checked.' },
     minutes: { stop: 1 },
   },
   {
@@ -76,8 +76,8 @@ export const ELDRITCH_TRAITS: readonly Trait[] = [
     id: 'outsideTheTerms',
     name: 'Outside the terms',
     short: 'The terms',
-    blurb: 'A quarter of bad results aren’t allowed. It’s in her terms.',
-    shrugs: { chance: 0.25, text: 'Madame Vellum checks her terms. Nothing can go wrong while a heron’s watching. She opens the boot, and lets the heron out.', news: 'Heron watches, nothing goes wrong' },
+    blurb: 'A third of bad results aren’t allowed. It’s in her terms.',
+    shrugs: { chance: 2 / 6, text: 'Madame Vellum checks her terms. Nothing can go wrong while a heron’s watching. She opens the boot, and lets the heron out.', news: 'Heron watches, nothing goes wrong', missed: '{driver} checks her terms. This one’s allowed.' },
   },
 
   /* Reverend Tuesday */
