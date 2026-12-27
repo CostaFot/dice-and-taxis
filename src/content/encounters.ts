@@ -382,7 +382,15 @@ const list: readonly Encounter[] = [
     setup: 'The parade’s coming straight at you. Everybody’s holding up a lid. They’d like to see yours.',
     choices: [
       { label: 'Join in' },
-      { label: 'Go round', certain: { text: 'You go round. It takes a while. You can still hear the lids.', news: 'Lids heard for miles', minutes: 4 } },
+      {
+        label: 'Sell them your own lid',
+        outcomes: {
+          disaster: { text: 'It isn’t your lid. It’s from the car. The car won’t go without it, and they won’t give it back.', news: 'Taxi will not start without lid', minutes: 10, money: -10, label: 'A new lid' },
+          rough: { text: 'There’s a lid inspector. She finds it’s a jar lid, and there’s a fine for that.', news: 'Jar lid fails inspection', minutes: 5, money: -15, label: 'Lid fine' },
+          fine: { text: 'Somebody buys it, and they make room for you out of respect.', news: 'Lid changes hands', minutes: 1, money: 10, label: 'Lid' },
+          brilliant: { text: 'It turns out to be a very old lid. Two floats bid for it, and one tows you out.', news: 'Old lid sparks bidding war', minutes: -2, money: 5, label: 'Lid' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'You’ve been crowned Grand Lid. There’s a speech. It’s yours.', news: 'Passenger crowned Grand Lid', minutes: 12 },
@@ -599,10 +607,7 @@ const list: readonly Encounter[] = [
     setup: 'There’s a bank robbery on, and the getaway car’s double-parked across both lanes. It’s got its hazard lights on, so it’s allowed.',
     choices: [
       { label: 'Beep at them' },
-      {
-        label: 'Wait for them to finish',
-        certain: { text: 'They come out with the money, then go back in for the pens. They wave.', news: 'Robbers go back for pens', minutes: 5 },
-      },
+      { label: 'Tip the lookout, then beep', cost: 5, costLabel: 'Lookout', mod: 1 },
     ],
     outcomes: {
       disaster: { text: 'They stop robbing the bank to talk to you about manners. Everybody has to say sorry.', news: 'Robbers hold talk on manners', minutes: 11 },
@@ -613,7 +618,6 @@ const list: readonly Encounter[] = [
     specials: [
       {
         trait: 'getaway',
-        choice: 0,
         good: true,
         outcome: {
           text: 'Doris gets out and parks it for them, backwards, in one go. They’ve heard of her.',
@@ -636,7 +640,6 @@ const list: readonly Encounter[] = [
       },
       {
         trait: 'protection',
-        choice: 0,
         good: true,
         outcome: {
           text: 'Don Meteretti winds his window down. “Wednesday,” he says. “I said Wednesday.” They’re very sorry, and they put it all back.',
@@ -646,7 +649,6 @@ const list: readonly Encounter[] = [
       },
       {
         trait: 'strict',
-        choice: 0,
         good: true,
         outcome: {
           text: 'The Examiner leans in and fails the driver. It’s his sixth go. He moves the car, and she fails him for that as well.',
@@ -656,7 +658,6 @@ const list: readonly Encounter[] = [
       },
       {
         trait: 'objectCollector',
-        choice: 0,
         good: true,
         outcome: {
           text: 'Zip’s been in and come out with all the pens, still on their chains. The robbers say there are limits, and leave.',
@@ -1095,11 +1096,8 @@ const list: readonly Encounter[] = [
     cities: ['normal', 'fantasy'],
     setup: 'You’re stuck behind a funeral. People on the pavement are taking their hats off to you.',
     choices: [
-      { label: 'Overtake' },
-      {
-        label: 'Follow respectfully',
-        certain: { text: 'Somebody hands you an order of service. You’re down for a reading.', news: 'Stranger gives reading at funeral', minutes: 4 },
-      },
+      { label: 'Overtake', mod: -1 },
+      { label: 'Buy a black hat, then overtake', cost: 5, costLabel: 'Black hat' },
     ],
     outcomes: {
       disaster: { text: 'You’re leading the funeral now. You do the eulogy.', news: 'Late passenger leads funeral', minutes: 10 },
@@ -1115,7 +1113,6 @@ const list: readonly Encounter[] = [
       },
       {
         trait: 'lucky',
-        choice: 0,
         good: true,
         outcome: { text: 'Sister Bernadette says a quick prayer through the window. They wave you past.', news: 'Nun does funeral through window', minutes: -4 },
       },
@@ -1126,7 +1123,6 @@ const list: readonly Encounter[] = [
       },
       {
         trait: 'amateurDj',
-        choice: 0,
         good: true,
         outcome: {
           text: 'DJ Handbrake plays something respectful. It’s got an airhorn in it. The family ask for it again.',
@@ -1353,7 +1349,7 @@ const list: readonly Encounter[] = [
     setup: 'A seagull’s got {driver}’s phone. It’s on the roof of the car. It’s scrolling.',
     choices: [
       { label: 'Negotiate' },
-      { label: 'Manage without it', certain: { text: 'You ask for directions. Everybody you ask is on holiday.', news: 'Nobody here is from here', minutes: 4 } },
+      { label: 'Buy it a chip first', cost: 5, costLabel: 'A chip', mod: 1 },
     ],
     outcomes: {
       disaster: { text: 'It’s booked its own cab. It’s taken yours.', news: 'Gull takes taxi', stranded: true, refund: 1 },
@@ -1364,7 +1360,6 @@ const list: readonly Encounter[] = [
     specials: [
       {
         trait: 'intimidating',
-        choice: 0,
         good: true,
         outcome: {
           text: 'Tiny holds out her hand. The gull gives her the phone, then two more phones.',
@@ -1375,7 +1370,6 @@ const list: readonly Encounter[] = [
       },
       {
         trait: 'lunch',
-        choice: 0,
         good: false,
         outcome: { text: 'Terry offers it a chip. They get talking. They’ve got a lot in common.', news: 'Man and gull get talking', minutes: 7, refund: 0.3 },
       },
@@ -1458,8 +1452,13 @@ const list: readonly Encounter[] = [
     choices: [
       { label: 'Pick a blue' },
       {
-        label: '“I don’t like football.”',
-        certain: { text: 'They explain it to you, using the car as a goalkeeper.', news: 'Taxi plays in goal', minutes: 5 },
+        label: 'Sell them a scarf',
+        outcomes: {
+          disaster: { text: 'It’s the third blue. Now there are three sides, and you’re in the middle of them.', news: 'Third blue found', minutes: 8, money: -10, label: 'Scarf damages' },
+          rough: { text: 'They want to see it washed first. There’s a launderette, and you’re paying.', news: 'Fans insist on clean scarf', minutes: 3, money: -15, label: 'Launderette' },
+          fine: { text: 'Somebody buys it for more than it cost. It was your sleeve.', news: 'Sleeve sold as scarf', minutes: 1, money: 10, label: 'Scarf' },
+          brilliant: { text: 'Both sides want it. The bidding goes on while {driver} drives gently away.', news: 'Rivals bid as taxi leaves', money: 10, label: 'Scarf' },
+        },
       },
     ],
     outcomes: {
@@ -1524,8 +1523,13 @@ const list: readonly Encounter[] = [
     choices: [
       { label: 'Let the drum in' },
       {
-        label: 'Lock the doors',
-        certain: { text: 'They rock the car, gently, until you’ve learned the words.', news: 'Passenger learns the words', minutes: 3 },
+        label: 'Take just the drummer',
+        outcomes: {
+          disaster: { text: 'The drummer won’t get in without the drum, and the drum won’t get in without the others.', news: 'Drum refuses to travel alone', minutes: 9 },
+          rough: { text: 'He practises all the way. He has to stop and start again whenever you turn.', news: 'Drummer practises in taxi', minutes: 3, money: -10, label: 'New headrest' },
+          fine: { text: 'He pays his share and taps along quietly. Nobody expected that of him.', news: 'Drummer quiet, say witnesses', minutes: 1, money: 15, label: 'Drummer' },
+          brilliant: { text: 'Six hundred people follow the drummer, and they all chip in for his seat.', news: 'Six hundred chip in for drummer', minutes: -4, money: 30, label: 'Whip-round' },
+        },
       },
     ],
     outcomes: {
@@ -1588,7 +1592,7 @@ const list: readonly Encounter[] = [
     setup: 'A beam of light lifts the car a foot off the road. A voice asks if you’re going anywhere near the government.',
     choices: [
       { label: '“We can drop you off.”' },
-      { label: '“We’re only locals.”', certain: { text: 'They scan the car, take a crisp for analysis and leave.', news: 'Aliens take crisp', minutes: 2 } },
+      { label: 'Sell them a map, at a loss', cost: 15, costLabel: 'A map', mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'They put you back in the wrong week. It gets sorted out, but there’s a form.', news: 'Taxi returned to wrong week', minutes: 10 },
@@ -1624,10 +1628,7 @@ const list: readonly Encounter[] = [
     setup: 'There’s a tentacle across the harbour road. It’s longer than the harbour road.',
     choices: [
       { label: 'Drive over it' },
-      {
-        label: 'Wait for it to finish',
-        certain: { text: 'It finds what it was feeling around for. It was a bus.', news: 'Tentacle was after a bus', minutes: 6 },
-      },
+      { label: 'Take a run-up', minutes: 2, mod: 1 },
     ],
     outcomes: {
       disaster: { text: 'It picks the car up, reads the number plate and puts you down facing the other way.', news: 'Tentacle turns taxi round', minutes: 13 },

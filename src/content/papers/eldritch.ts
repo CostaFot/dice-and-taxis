@@ -165,11 +165,6 @@ export const ELDRITCH: Press = {
       'It’s a lovely shop. It only sells things for the way down.',
       'They hung the shop’s sign upside down. It was easier to turn the stairs.',
     ],
-    'Fog leaves through window, politely': [
-      'Some fog got into a taxi, and then left through the window, so politely that it took four minutes.',
-      'The fog was too early for our party. It’ll come back when it’s dark.',
-      'It wasn’t fog. It was steam, from a very considerate kettle.',
-    ],
     'Fog gets out at bank': [
       'Some fog took a taxi to the bank, and went in, and nobody inside seemed to notice it.',
       'It’s opening an account for somebody who hasn’t got hands.',

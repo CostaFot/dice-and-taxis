@@ -12,11 +12,6 @@ export const NORMAL: Press = {
       'How many more taxis are hiding ducks? We demand a search of every engine!',
       'Dinner parties also improve once a certain guest has left.',
     ],
-    'Robbers go back for pens': [
-      'Bank robbers came out with the money, went back in for the pens, and waved to a taxi.',
-      'The bank chains up its pens and not its money. Heads must roll!',
-      'They waved as they left. One’s nephew takes far more, and never waves.',
-    ],
     'Gang only has one horse’s head': [
       'A gang left a horse’s head in a taxi as a threat, and then asked for it back, because they only had one.',
       'One head between a whole gang? This is what cuts have done to crime!',
@@ -356,11 +351,6 @@ export const NORMAL: Press = {
       'A hearse was late for its own funeral, so it raced a taxi through the city.',
       'Somebody lost a race to a dead man, and we want a name!',
       'One should never be early for a funeral, and least of all for one’s own.',
-    ],
-    'Stranger gives reading at funeral': [
-      'A taxi got stuck behind a funeral, and the passenger was asked to do one of the readings.',
-      'Nobody checked whether the passenger was sad.',
-      'One always has something ready. One never knows who will have died.',
     ],
     'Man with arrow in hat says he’s fine': [
       'A man with an arrow through his hat gave a taxi a thumbs up, and it took him a few goes.',

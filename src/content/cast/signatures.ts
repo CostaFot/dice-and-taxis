@@ -698,7 +698,7 @@ export const SIGNATURES: readonly Encounter[] = [
     weight: 3,
     setup: 'There’s a man in the car. He wasn’t there at the last lights. “Sixty years,” says Flashstep, “and you still breathe too loudly.”',
     choices: [
-      { label: 'Let them settle it' },
+      { label: 'Let them settle it', mod: 2 },
       {
         label: 'Introduce yourself',
         certain: { text: 'They both jump. Nobody’s made either of them jump since 1971. They need a minute.', news: 'Passenger makes two masters jump', minutes: 3 },

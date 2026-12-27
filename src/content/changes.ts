@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.60.0',
+    date: '2026-12-27',
+    changes: [
+      { says: 'On 30 stops, the sure thing has made way for a second roll.' },
+      { says: 'Some of those second rolls cost money or minutes, and give you better dice.' },
+      { says: 'A few long shots are less long.' },
+    ],
+  },
+  {
     version: '0.59.0',
     date: '2026-12-27',
     changes: [

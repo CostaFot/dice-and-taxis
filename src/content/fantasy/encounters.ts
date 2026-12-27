@@ -16,7 +16,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     setup: 'It’s raining frogs. One’s landed on the windscreen. He’s looking in. He looks as if he’s about to say something.',
     choices: [
       { label: 'Put the wipers on' },
-      { label: 'Let him in', certain: { text: 'He gets in the front. He says “Royal Palace”, and nothing else, the whole way.', news: 'Frog asks for Royal Palace', minutes: 4 } },
+      { label: 'Find the slow setting first', minutes: 3, mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'He’s enjoying it. He’s told the others. There’s a queue now, and a height limit.', news: 'Frogs queue for windscreen wiper', minutes: 10 },
@@ -79,8 +79,8 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     needs: ['tailwind'],
     setup: 'The wind’s behind you. It’s very close behind you. It’s just cleared its throat.',
     choices: [
-      { label: 'Ask what it wants' },
-      { label: 'Put your window up', certain: { text: 'It goes round to the other side and looks in at that one. You keep your eyes on the road.', news: 'Wind looks in at other window', minutes: 3 } },
+      { label: 'Ask what it wants', mod: -1 },
+      { label: 'Think of a polite way to ask', minutes: 5, mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'It’s written something. It’s four hundred pages long, and they’re all in the air.', news: 'Wind drops four hundred pages', minutes: 9 },
@@ -112,7 +112,15 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A clerk leans in. The rainbow’s granting minor wishes. He’s got a form, and a list of what’s left.',
     choices: [
       { label: 'Wish for something' },
-      { label: 'Let him have yours', certain: { text: 'He’s always wanted a cushion. He’s got a cushion. He can’t speak.', news: 'Clerk gets cushion', minutes: 3 } },
+      {
+        label: 'Sell him your turn',
+        outcomes: {
+          disaster: { text: 'He pays with a wish. It’s for a cushion. The cushion’s in the road and it’s very big.', news: 'Giant cushion blocks road', minutes: 8 },
+          rough: { text: 'There’s a form for selling a turn, and a fee for the form.', news: 'Turn sold at a loss', minutes: 3, money: -15, label: 'Form fee' },
+          fine: { text: 'He pays in cash, out of the petty rainbow.', news: 'Clerk dips into petty rainbow', minutes: 1, money: 10, label: 'Your turn' },
+          brilliant: { text: 'He’s wanted a turn for thirty years. He empties his drawer into your lap.', news: 'Clerk empties drawer for turn', money: 15, label: 'Your turn' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'You wished there wasn’t any traffic. There isn’t. There’s no road, either. It came as a set.', news: 'Traffic wished away, and road', minutes: 9 },
@@ -323,8 +331,8 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     needs: ['trollStrike'],
     setup: 'The troll’s sitting on the bridge with a sign. He’s on strike. You can cross for nothing, he says, but he’d like you to think about it.',
     choices: [
-      { label: 'Think about it' },
-      { label: 'Hold the end of his sign', certain: { text: 'You’ve got the end that says “BRIDGE”. You shout it when he nods.', news: 'Passenger shouts “BRIDGE”', minutes: 4 } },
+      { label: 'Think about it', mod: -1 },
+      { label: 'Read his leaflet first', minutes: 3, mod: 1 },
     ],
     outcomes: {
       disaster: { text: 'He’d like to hear what you thought. So would the other trolls.', news: 'Trolls ask passenger to say few words', minutes: 10 },
@@ -360,8 +368,8 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     needs: ['broomJam'],
     setup: 'There are sixty brooms stuck in a knot above the road. None of them will come down until somebody says sorry.',
     choices: [
-      { label: 'Say sorry' },
-      { label: 'Ask them what for', certain: { text: 'They can’t agree. They’ve gone into a smaller knot to discuss it.', news: 'Brooms go into smaller knot', minutes: 3 } },
+      { label: 'Say sorry', mod: -1 },
+      { label: 'Say sorry with flowers', cost: 5, costLabel: 'Flowers' },
     ],
     outcomes: {
       disaster: { text: 'They’d like it in writing. They’ve brought you a pen, a wizard and sixty copies.', news: 'Brooms want it in writing', minutes: 10 },
@@ -430,7 +438,7 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     setup: 'An inspector’s stopped you. She’s only doing brooms today, she says. She’s got to put you down as something.',
     choices: [
       { label: 'Say it’s a broom' },
-      { label: 'Say it’s a taxi', certain: { text: 'That’s a different queue. It’s the one behind you. You let it past.', news: 'Taxi in wrong queue', minutes: 4 } },
+      { label: 'Tie some twigs on first', minutes: 3, mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'She’d like to see it sweep. You’ve done the whole street. She says that you’ve missed a bit.', news: 'Taxi sweeps street, misses bit', minutes: 10 },
@@ -743,7 +751,15 @@ export const FANTASY_ENCOUNTERS: readonly Encounter[] = [
     setup: 'The cart in front’s broken down. The horse says that it isn’t the horse.',
     choices: [
       { label: 'Look under the cart' },
-      { label: 'Believe the horse', certain: { text: 'So does everybody. You all stand round the cart, nodding. The horse nods, too.', news: 'Everybody believes horse', minutes: 4 } },
+      {
+        label: 'Ask the horse to prove it',
+        outcomes: {
+          disaster: { text: 'The horse has papers. They take a long time to read, and there’s a fee for reading them.', news: 'Horse produces papers, charges fee', minutes: 6, money: -20, label: 'Reading fee' },
+          rough: { text: 'The horse does a sum to show you. It gets it wrong, and starts again.', news: 'Horse gets sum wrong', minutes: 5 },
+          fine: { text: 'The horse says that’s fair, and pulls the cart out of the way itself.', news: 'Horse admits to pulling', minutes: 1 },
+          brilliant: { text: 'It really isn’t the horse. There’s a reward out for finding the horse, and you split it.', news: 'Missing horse found nowhere near', money: 15, label: 'Reward' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'It’s the horse. It’s been waiting for somebody to say so. It’s got a list.', news: 'Horse has list', minutes: 10 },

@@ -32,11 +32,6 @@ export const FANTASY: Press = {
       'Trolls aren’t slow. They think about every word, even the small ones.',
       'The last troll to be asked one thought until 1450. We built round him.',
     ],
-    'Frog asks for Royal Palace': [
-      'It was raining frogs, and one got into a taxi and said nothing but Royal Palace for the whole journey.',
-      'He can’t be a prince. If he lived at the palace, he’d have said home.',
-      'We held a door for a frog in 1519, and he was only a frog.',
-    ],
     'Traffic stops for frog': [
       'It was raining frogs, and one on a taxi’s windscreen stuck out an arm and stopped all the traffic.',
       'Frogs have right of way, because nobody ever told them that they hadn’t.',
@@ -247,11 +242,6 @@ export const FANTASY: Press = {
       'It was never broken. It was waiting until nobody was looking.',
       'A horse used to give a month’s notice, and a reason.',
     ],
-    'Everybody believes horse': [
-      'A cart had broken down, the horse said that it wasn’t the horse’s fault, and everybody believed it.',
-      'You can always trust a horse. It’s got nowhere to keep a secret.',
-      'We believed a horse in 1066, and look how that went.',
-    ],
     'Horse stops chewing': [
       'A cart had broken down because a wheel was missing, and when a passenger said so, the horse stopped chewing.',
       'Perhaps it was saving the other three for later.',
@@ -331,11 +321,6 @@ export const FANTASY: Press = {
       'Police stopped a taxi, and let it go with a warning, which was about geese.',
       'Somebody should warn the geese about us. It’s only fair.',
       'We were warned about the geese in 1388. We lost the east gate.',
-    ],
-    'Stranger gives reading at funeral': [
-      'A taxi got stuck behind a funeral, and the passenger was asked to do one of the readings.',
-      'It has to be a stranger. Anybody else would know what to leave out.',
-      'We have read at four hundred funerals, and not one of them complained.',
     ],
     'Dragon moves ducks along': [
       'An inspector on a dragon was chasing a taxi, landed to move some ducks along, and lost the taxi.',

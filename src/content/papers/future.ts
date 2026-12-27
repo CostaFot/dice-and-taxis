@@ -107,11 +107,6 @@ export const FUTURE: Press = {
       'This is the first train here in sixty years, and it arrived as a taxi.',
       'There are no trains. So who’s still listening to the announcements?',
     ],
-    'Something goes past': [
-      'A passenger waited at a crossing with no tracks, and something that nobody could see went past for four minutes.',
-      'Our trains are now so quiet that you can’t see them.',
-      'It took four minutes to go past. That’s a lot of something.',
-    ],
     'Man in booth agrees completely': [
       'A man in a booth agreed with everything a passenger said about permits, and still needed to see a permit.',
       'Never before have so many complaints been agreed with so quickly.',
@@ -126,11 +121,6 @@ export const FUTURE: Press = {
       'A man in a booth asked the booth above his about a permit, and so on, until somebody at the top said yes.',
       'Every decision is now made at the top, as soon as the top can be found.',
       'We went up to see who’s at the top. There’s always one more booth.',
-    ],
-    'Form received for form': [
-      'A passenger asked for a permit, and was given a form for asking for the form.',
-      'There is now a form for everything, and a form in case there isn’t.',
-      'Count your forms. There’s one that they didn’t give you.',
     ],
     'Man in booth replaced by passenger': [
       'A man walked out of his booth after fourteen years, and a passenger has to sit in it until they find somebody.',
@@ -211,11 +201,6 @@ export const FUTURE: Press = {
       'A passenger closed an advert in the sky, and behind it there was a bit of real sky.',
       'The empty part of the sky is now available to rent.',
       'It’s blue back there. They never told us it was blue.',
-    ],
-    'City would now like mattress': [
-      'An advert for a mattress filled the whole sky, and a passenger watched it to the end and wanted one.',
-      'Our citizens have never been so tired, or so ready to buy.',
-      'You weren’t tired until you saw it. Think about that, standing up.',
     ],
     'Rain sorry to see taxi go': [
       'In a city where the rain is free to try, a passenger cancelled theirs, and it followed them for a bit.',
@@ -311,11 +296,6 @@ export const FUTURE: Press = {
       'A taxi’s app sent it past the same shop three times, because the shop’s a sponsor.',
       'You are never far from a sponsor now, and you never will be again.',
       'The map isn’t wrong. The map’s been paid.',
-    ],
-    'Robbers go back for pens': [
-      'Bank robbers came out with the money, went back in for the pens, and waved to a taxi.',
-      'The bank is now so easy to use that even robbers come back.',
-      'You take the pens because there’s something you need to sign.',
     ],
     'Robber directs traffic, very well': [
       'A bank robber came out of the bank and directed the traffic, and he was very good at it.',
