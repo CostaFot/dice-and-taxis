@@ -238,36 +238,44 @@ const Wally: Drawing = ({ mood }) => (
   </Ink>
 );
 
-/** Somebody's face, put on in a hurry, over something with more eyes. A tie, a hat and a newspaper's worth of effort. */
+/** An eye of the thing underneath. It's shut when it's pleased, and tiny when it isn't. */
+const peeper = (x: number, y: number, r: number, mood: string) => (
+  <g>
+    <circle cx={x} cy={y} r={r} fill="#FFF" />
+    {mood === 'good' ? <path d={`M${x - r * 0.55} ${y + 1}q${r * 0.55} ${-r * 0.8} ${r * 1.1} 0`} /> : <circle cx={x} cy={y} r={mood === 'bad' ? r * 0.22 : r * 0.42} fill={INK} stroke="none" />}
+  </g>
+);
+
+/** Far too much of something, holding up a face that it cut out of a magazine. */
 const Anthropomorph: Drawing = ({ mood }) => (
   <Ink>
-    <path d="M10 124c2-22 18-32 38-34h24c20 2 36 12 38 34z" fill="#6B6478" />
-    <path d="M44 90l16 12 16-12-4-6H48z" fill="#FFF" />
-    <path d="M55 100h10l5 22-10 6-10-6z" fill="#FF5A4A" />
-    {/* What it is, showing round the edges. */}
-    <path d="M28 66C14 44 26 18 60 18s46 26 32 48q10 24-8 26-6-6-10 0-6 8-14 2-8 6-14-2-4-6-10 0-18-2-8-26z" fill="#B79BE0" />
-    <path d="M30 88q-12 4-14 16M90 88q12 4 14 16" stroke="#B79BE0" strokeWidth={7} />
-    {/* What it's put on. It's slipped a bit. */}
-    <g transform="rotate(-6 60 58)">
-      <path d="M60 30c-16 0-23 11-23 27s10 30 23 30 23-14 23-30-7-27-23-27z" fill="#F1C7A6" />
-      <Eyes mood={mood} y={55} gap={10} />
-      <path d="M59 60q-2 6 3 6" strokeWidth={2.8} />
-      {mood === 'good' ? (
-        <path d="M45 70q15 18 30 0z" fill="#5A1030" />
-      ) : (
-        <path d={mood === 'bad' ? 'M49 72q11-8 22 0q2 14-11 14t-11-14z' : 'M47 71q13 12 26 0q0 10-13 10t-13-10z'} fill="#5A1030" />
-      )}
-      <path d="M51 73l3 4 3-3 3 4 3-4 3 3 3-4" stroke="#FFF" strokeWidth={2} />
-    </g>
-    {/* The third eye. It's hoping you won't count. */}
-    <circle cx={89} cy={42} r={7} fill="#FFF" />
-    <circle cx={89} cy={43} r={2.6} fill={INK} stroke="none" />
-    <path d="M36 32h46M44 32q0-20 15-20t15 20z" fill="#3A3346" />
-    {/* Slime. */}
+    <path d="M20 66Q2 58 8 38q2-8 9-4-5 12 8 18M100 66q18-8 12-28-2-8-9-4 5 12-8 18M34 34Q22 20 30 8M86 34q12-14 4-26" stroke={INK} strokeWidth={12} />
+    <path d="M20 66Q2 58 8 38q2-8 9-4-5 12 8 18M100 66q18-8 12-28-2-8-9-4 5 12-8 18M34 34Q22 20 30 8M86 34q12-14 4-26" stroke="#19D3C5" strokeWidth={6} />
+    <path d="M8 124c0-20 8-30 10-50 2-30 18-48 42-48s40 18 42 48c2 20 10 30 10 50z" fill="#19D3C5" />
+    {peeper(31, 49, 10, mood)}
+    {peeper(89, 49, 10, mood)}
+    {peeper(60, 35, 8, mood)}
+    {/* Its hat, and some slime. */}
+    <path d="M38 25h44M45 25q0-19 15-19t15 19z" fill="#3A3346" />
     <g fill="#C4F000" strokeWidth={2.2}>
-      <path d="M27 74q6 9 0 12t-5-3q1-4 5-9z" />
-      <path d="M94 76q5 8 0 11t-5-3q1-4 5-8z" />
+      <path d="M20 96q6 10 0 13t-6-3q1-5 6-10z" />
+      <path d="M101 98q5 9 0 12t-5-3q1-4 5-9z" />
     </g>
+    <path d="M18 82q10 26 26 16M102 82q-10 26-26 16" fill="none" />
+    <path d="M20 84l6 9 3-6 4 10 4-5 3 8M100 84l-6 9-3-6-4 10-4-5-3 8" stroke="#FFF" strokeWidth={3} />
+    {/* The stick, the hand, the face it cut out of a magazine. */}
+    <g transform={mood === 'bad' ? 'rotate(14 60 90) translate(10 6)' : 'rotate(-4 60 74)'}>
+      <path d="M60 94v30" stroke={INK} strokeWidth={9} />
+      <path d="M60 94v30" stroke="#C98B4B" strokeWidth={4} />
+      <path d="M60 46c-17 0-24 11-24 27s11 29 24 29 24-13 24-29-7-27-24-27z" fill="#FFD7B5" />
+      <path d="M36 66q-2-26 24-24t24 24q-12-4-18-14-12 14-30 14z" fill="#8A4B2A" />
+      <Eyes mood="calm" y={72} gap={9} />
+      <path d="M46 83q14 16 28 0z" fill="#FFF" />
+      <path d="M53 84v6M60 84v8M67 84v6" strokeWidth={1.6} />
+    </g>
+    <path d="M60 105l-13-7v14zM60 105l13-7v14z" fill="#FF5A4A" strokeWidth={2.8} />
+    <path d="M52 112q-10 2-8 9t16 5 15-7-9-8z" fill="#19D3C5" />
+    <path d="M50 114v6M57 113v7" strokeWidth={2.4} />
   </Ink>
 );
 

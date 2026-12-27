@@ -350,7 +350,7 @@ export const SCIFI: readonly Driver[] = [
     stubborn: 1,
     patience: 5,
     cancels: 0.04,
-    car: '#5E6B52',
+    car: '#FF8A3D',
     dice: '#A7C66B',
     quote: 'Screams warmly, and offers you a hand. It’s one of its hands.',
     accept: ['Screams. Pats the seat beside it.', 'Growls cheerfully, and puts on a tie.'],

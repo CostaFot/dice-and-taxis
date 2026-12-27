@@ -1661,7 +1661,8 @@ trying to be polite.
 - **People:** a night class on Mondays.
 - **Secret:** what the scream does to crowds and animals.
 - **Music:** a polite little waltz on whatever's nearest, with a note that's far too big at the end of every line.
-- **Not settled:** what it looks like underneath. Nobody in the game may describe it beyond the third eye and the slime.
+- **Drawn as:** something teal with too many parts, in a hat and a bow tie, holding up a face that it cut out, on a stick. Michael picked it (27 December 2026).
+- **Not settled:** what it is. Nobody in the game may describe it beyond the third eye and the slime.
 
 It's never to look or sound like a film monster: no banana head, no second mouth, no acid.
 
