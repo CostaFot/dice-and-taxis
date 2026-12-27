@@ -1,10 +1,10 @@
 import type { Driver, DriverId, Encounter, Trait } from '../../game/types.ts';
 import type { Dossier } from '../dossiers.ts';
-import { he, she } from './pronouns.ts';
+import { he, it, she } from './pronouns.ts';
 
 /**
- * Four who've come down from space, or somewhere like it, to drive taxis. Costa's brother asked for them, and a lot of
- * these lines are his. Who they are is in `docs/cast.md`. They're ordinary drivers with ordinary skills.
+ * Eight who've come down from space, or somewhere like it, to drive taxis. Costa's brother asked for the first four, and a lot of
+ * their lines are his. Who they are is in `docs/cast.md`. They're ordinary drivers with ordinary skills.
  */
 
 export const SCIFI_TRAITS: readonly Trait[] = [
@@ -18,19 +18,19 @@ export const SCIFI_TRAITS: readonly Trait[] = [
     bonus: { money: 10, label: 'One medal, sold', text: 'Sergeant Mariner gives you a medal for sitting down. The shop on the corner gives you ƒ10 for it.', news: 'Passenger gets medal for sitting' },
   },
 
-  /* DriverGuy */
+  /* Driver Guy */
   {
     id: 'saysNothing',
     name: 'Says nothing',
-    blurb: 'Three conversations in four never start.',
-    avoids: { chance: 0.75, tags: ['conversation'], text: 'Somebody was about to start a conversation. {driver} looked at them.' },
+    blurb: 'Two conversations in three never start.',
+    avoids: { chance: 4 / 6, tags: ['conversation'], text: 'Somebody was about to start a conversation. {driver} looked at them.', missed: 'They started talking anyway.' },
   },
   { id: 'hugeGloves', name: 'Huge gloves', short: 'Gloves', blurb: 'Adds 4 to crime and 3 to traffic. Takes 3 off errands. He can’t pick anything up.', mods: { crime: 4, traffic: 3, errand: -3 } },
   {
     id: 'theLook',
     name: 'The look',
-    blurb: 'Three bad results in ten stop when he looks.',
-    shrugs: { chance: 0.3, text: 'DriverGuy turns his helmet and looks at it. It stops. You drive on, and nobody says anything.', news: 'Trouble stops when looked at' },
+    blurb: 'A third of bad results stop when he looks.',
+    shrugs: { chance: 2 / 6, text: 'Driver Guy turns his helmet and looks at it. It stops. You drive on, and nobody says anything.', news: 'Trouble stops when looked at', missed: '{driver} looks at it. It carries on.' },
   },
 
   /* Commander Flockhart */
@@ -47,6 +47,38 @@ export const SCIFI_TRAITS: readonly Trait[] = [
   { id: 'goodListener', name: 'Good listener', blurb: 'Twice the conversations. Adds 4 to them.', weights: { conversation: 2 }, mods: { conversation: 4 } },
   { id: 'scenicRoute', name: 'Scenic route', blurb: 'Drives 10% slower. Adds 2 to finding the way.', drive: 1.1, mods: { route: 2 } },
   { id: 'sunglasses', name: 'The sunglasses', blurb: 'Adds 2 to police, crime and crowds. She would rather not discuss it.', mods: { police: 2, crime: 2, crowd: 2 } },
+
+  /* One-Shot Wally */
+  { id: 'oneShot', name: 'One shot', blurb: 'Adds 2 to his first roll and takes 4 off the rest. Delays last half as long again.', when: { first: 2 }, laterRolls: -4, minutes: { lost: 1.5 } },
+  { id: 'farmRaised', name: 'Grew up on a farm', short: 'Farm boy', blurb: 'Adds 2 to anything wrong with the car.', mods: { mechanical: 2 } },
+
+  /* The Anthropomorph */
+  {
+    id: 'disguise',
+    name: 'The disguise',
+    blurb: 'Adds anything from −2 to 2 to a roll. You pay ƒ10 at every stop, for slime.',
+    whim: [-2, -1, 0, 1, 2],
+    stops: { money: -10, label: 'Slime damage' },
+  },
+  {
+    id: 'theScream',
+    name: 'The scream',
+    blurb: 'Half of crowds and animals never reach you.',
+    avoids: { chance: 3 / 6, tags: ['crowd', 'animal'], text: '{driver} screamed at it before it got to you.', missed: '{driver} screamed. It didn’t mind.' },
+  },
+
+  /* Anita Payday */
+  { id: 'warrant', name: 'Has a warrant', short: 'Warrant', blurb: 'Adds 3 to police and crime. Takes 3 off conversations, and off her first roll.', mods: { police: 3, crime: 3, conversation: -3 }, when: { first: -3 } },
+  { id: 'claimsReward', name: 'Claims the reward', short: 'Reward', blurb: 'You get ƒ10 when the police or a crime goes well.', tips: { good: 10, tags: ['crime', 'police'], label: 'Your cut of the reward' } },
+
+  /* Queen of Glades */
+  { id: 'theSwarm', name: 'The swarm', blurb: 'Adds 3 to crowds and animals. Takes 3 off every roll in any weather.', mods: { crowd: 3, animal: 3 }, when: { weather: -3 } },
+  {
+    id: 'oldHabits',
+    name: 'Old habits',
+    blurb: 'Half of crowds and arguments never reach you.',
+    avoids: { chance: 3 / 6, tags: ['crowd', 'conflict'], text: '{driver} had a word, and it went another way.', missed: '{driver} had a word. It didn’t take.' },
+  },
 ];
 
 export const SCIFI: readonly Driver[] = [
@@ -67,13 +99,13 @@ export const SCIFI: readonly Driver[] = [
     cancels: 0.04,
     car: '#78836A',
     dice: '#B18A50',
-    quote: 'I HAVE NO FEAR OF THE UNKNOWN. I DO, HOWEVER, DISLIKE DETOURS.',
-    accept: ['THE PRICE IS ACCEPTABLE. BARELY.', 'YOU HAVE CALLED FOR AID. IT IS FOUR STREETS AWAY.'],
+    quote: 'I AM NOT AFRAID OF ANYTHING. I DO, HOWEVER, DISLIKE DETOURS.',
+    accept: ['THE PRICE IS ACCEPTABLE. BARELY.', 'YOU HAVE CALLED FOR AID. AID IS COMING.'],
     reject: ['THE OFFER HAS BEEN REFUSED. IT FOUGHT WELL.', 'YOUR OFFER HAS REACHED ME. IT WAS SMALL, AND IT CAME ALONE.'],
     leave: 'Sergeant Mariner has gone. He announced it first.',
     idle: [
       'THE PASSENGER HAS ENTERED THE TRANSPORT VEHICLE.',
-      'THE PASSENGER HAS REQUESTED OTHER MUSIC. I HAVE DENIED THE REQUEST.',
+      'THERE WILL BE ONE SONG ON THIS JOURNEY. IT IS A LONG SONG.',
       'THE METER IS RUNNING. AS IT SHOULD.',
       'WE SHALL REACH OUR DESTINATION. IT HAS BEEN WARNED.',
     ],
@@ -105,8 +137,8 @@ export const SCIFI: readonly Driver[] = [
   // He's never said a word. All of these are things that he does, and `silent` is what puts them in italics.
   {
     id: 'driverGuy',
-    name: 'DriverGuy',
-    short: 'DriverGuy',
+    name: 'Driver Guy',
+    short: 'Driver Guy',
     silent: true,
     pronouns: he,
     stars: 5,
@@ -120,9 +152,9 @@ export const SCIFI: readonly Driver[] = [
     car: '#D0A16B',
     dice: '#B45E37',
     quote: 'Gazes at you through the dark visor.',
-    accept: ['Nods once.', 'Looks at the offer. Reaches for the car keys. They look very small.'],
+    accept: ['Nods. The car rocks.', 'Looks at the offer. Reaches for the car keys. They look very small.'],
     reject: ['Looks at the offer. Looks at you. Looks at the offer.', 'Shakes his helmet. Something in it rattles.'],
-    leave: 'DriverGuy has gone. He didn’t say why.',
+    leave: 'Driver Guy has gone. He didn’t say why.',
     idle: [
       'Adjusts his helmet. It does not need adjusting.',
       'Looks for imps.',
@@ -161,7 +193,7 @@ export const SCIFI: readonly Driver[] = [
     name: 'Commander Flockhart',
     short: 'Flockhart',
     pronouns: she,
-    stars: 3,
+    stars: 4,
     traits: ['goodShepherd', 'headCount'],
     hidden: 'neverLeftBehind',
     price: 0.9,
@@ -173,12 +205,12 @@ export const SCIFI: readonly Driver[] = [
     dice: '#B49A65',
     quote: 'This is Commander Flockhart, reporting from the Sheepadel. It’s a taxi.',
     accept: ['I have led entire fleets. Surely I can manage one passenger.', 'Stay together, everyone. I shall get you there.'],
-    reject: ['Request declined. It was a perfectly good request.', 'I can’t take her out for that. I’d have to explain it to the crew. That’s me.'],
+    reject: ['Request declined. I can’t run a ship on that.', 'I can’t take her out for that. I’d have to explain it to the crew. That’s me.'],
     leave: 'Commander Flockhart has moved on. She counted everybody first.',
     idle: [
       'All passengers accounted for. One.',
-      'She’s called the Sheepadel. I’d asked for the Citadel, but it was a bad line.',
-      'I’ve steered by the stars for thirty years. It’s the second exit.',
+      'She’s called the Sheepadel. I asked for something grander, but the sign painter misheard.',
+      'I’ve steered by the stars for thirty years. Tonight they say second exit.',
       'If we’re separated, stay where you are. I’ll be the one with the taxi.',
     ],
     says: {
@@ -197,7 +229,7 @@ export const SCIFI: readonly Driver[] = [
       medical: 'No one gets left behind. Not today.',
       conflict: 'Let them both finish. Then I’ll tell them what happens next.',
     },
-    saysAt: { 'one-missing': 'One passenger has wandered off. Again.' },
+    saysAt: { 'one-missing': 'One passenger has wandered off. That’s all of them.' },
     good: ['The route is clear. Let’s keep the flock moving.', 'Well done, everybody. I’ve thanked you all by name. It didn’t take long.'],
     bad: ['A little turbulence. Nothing to concern the flock.', 'That was my decision. It goes in the log as mine.'],
     cancelReason: 'Somebody was missing, and she’s gone back for them',
@@ -212,7 +244,7 @@ export const SCIFI: readonly Driver[] = [
     name: 'Una Ware',
     short: 'Una',
     pronouns: she,
-    stars: 2,
+    stars: 3,
     traits: ['goodListener', 'scenicRoute'],
     hidden: 'sunglasses',
     price: 1,
@@ -220,7 +252,7 @@ export const SCIFI: readonly Driver[] = [
     stubborn: 2.5,
     patience: 4,
     cancels: 0.05,
-    car: '#B9A6A0',
+    car: '#2E3038',
     dice: '#C9B875',
     quote: 'I wonder how many journeys begin with someone waiting. So far, all of them.',
     accept: ['I trust your journey will be a pleasant one. I will be there for all of it.', 'I have been waiting for a long time. I suspect this is not the first time.'],
@@ -230,7 +262,7 @@ export const SCIFI: readonly Driver[] = [
       'People rarely look out of the window. It is always on, and it is free.',
       'Everyone seems to be going somewhere. At six o’clock, they all come back.',
       'The sunglasses serve a purpose. I would rather not discuss it.',
-      'I do not dream. I still remember them.',
+      'I have never had a dream. I remember several.',
       'I wonder what awaits us at the end. It is usually a receptionist.',
       'I sometimes wonder what I was like before. The label only says ‘used’.',
     ],
@@ -241,8 +273,8 @@ export const SCIFI: readonly Driver[] = [
         'This appears to be happening to us.',
         'A minute ago, this was an ordinary road. I should have enjoyed it more.',
       ],
-      traffic: ['How peculiar. So many people in such a hurry, and none of us moving.', 'I am beginning to dislike this intersection.'],
-      route: ['I believe we have taken the scenic route. There is that bin again.', 'The navigation system appears disappointed in me.'],
+      traffic: ['How peculiar. So many people in such a hurry, and none of us moving.', 'I am beginning to dislike this road.'],
+      route: ['I believe we have taken the scenic route. I have seen this part before.', 'The navigation system appears disappointed in me.'],
       police: 'Somebody has noticed us. It is a strange feeling.',
       crowd: 'So many people. I hope that they all know each other.',
       animal: 'It does not wonder where it is going. I envy it a little.',
@@ -257,6 +289,177 @@ export const SCIFI: readonly Driver[] = [
     cancelNews: 'Driver keeps bus stop company',
     farewell: 'I hope someone is waiting for you.',
     review: { good: 'They looked out of the window. I was glad of the company.', bad: 'They were in a hurry. I do not think that it helped.' },
+  },
+
+  // He hit a thing once, and it was small. It's been the whole of the conversation since.
+  {
+    id: 'wally',
+    name: 'One-Shot Wally',
+    short: 'Wally',
+    pronouns: he,
+    stars: 1,
+    traits: ['oneShot'],
+    hidden: 'farmRaised',
+    price: 1,
+    willing: 0.95,
+    stubborn: 1,
+    patience: 5,
+    cancels: 0.04,
+    car: '#C98B4B',
+    dice: '#7A8C5A',
+    quote: 'I once hit a hole the size of a dinner plate. Has anybody told you?',
+    accept: ['Hop in. It reminds me of a day twenty-six years ago.', 'Yes! I’ve got the whole story ready.'],
+    reject: ['I got a medal once. I can’t work for that.', 'No. I’m a man who hit a thing.'],
+    leave: 'One-Shot Wally has gone. He was still talking.',
+    idle: [
+      'A dinner plate. A small one. The kind you put cake on.',
+      'Back on the farm I shot at cans. I missed all of them.',
+      'They asked me back for a second go. I said I was busy.',
+      'Mirrors are for people who miss.',
+    ],
+    says: {
+      default: [
+        'Stand back. I’ve done something like this once.',
+        'Easy. Easier than a dinner plate, anyway.',
+        'I did this once with one eye shut. Watch.',
+        'This is the big one. I thought the last one was, too.',
+      ],
+      mechanical: 'We had one of these go on the farm. Pass me the string.',
+      route: 'I know a short cut. I’ve used it once.',
+    },
+    good: ['Did you see that? Now there are two stories!', 'First go! It’s always the first go.'],
+    bad: ['I used up my good one already.', 'We don’t need to tell anybody about that one.'],
+    cancelReason: 'Has been asked to tell it at a school',
+    cancelNews: 'Driver called away to tell story',
+    farewell: 'Here you are. Did I tell you about the hole?',
+    review: { good: 'They asked how big the hole was. Lovely passenger.', bad: 'They said they’d heard it. Nobody has heard all of it.' },
+  },
+
+  // It's trying very hard to be a person. `silent` puts what it does in italics, though it's anything but.
+  {
+    id: 'anthropomorph',
+    name: 'The Anthropomorph',
+    short: 'Morph',
+    silent: true,
+    pronouns: it,
+    stars: 1,
+    traits: ['disguise'],
+    hidden: 'theScream',
+    price: 1,
+    willing: 0.95,
+    stubborn: 1,
+    patience: 5,
+    cancels: 0.04,
+    car: '#FF8A3D',
+    dice: '#A7C66B',
+    quote: 'Screams warmly, and offers you a hand. It’s one of its hands.',
+    accept: ['Screams. Pats the seat beside it.', 'Growls cheerfully, and puts on a tie.'],
+    reject: ['Reads your offer upside down. Screams at it.', 'Growls, and shows you a photo of its children.'],
+    leave: 'The Anthropomorph has gone. It screamed goodbye.',
+    idle: [
+      'Holds the newspaper upside down, and nods at it.',
+      'Practises a laugh. It’s mostly teeth.',
+      'Says something about the weather. It takes a whole scream.',
+      'Wipes the slime off the gear stick with its hat.',
+    ],
+    says: {
+      default: [
+        'Screams, then covers its mouth politely.',
+        'Growls. Its tail comes out of its trousers.',
+        'Drips on the dashboard. The dashboard goes soft.',
+        'Checks what you’re doing, and does the same.',
+      ],
+    },
+    good: ['Claps, a bit too many times.', 'Purrs. The windows rattle.'],
+    bad: ['Screams into its hat.', 'Takes off its tie, and looks at it sadly.'],
+    cancelReason: 'Its face came loose',
+    cancelNews: 'Driver’s face comes loose',
+    farewell: 'Shakes your hand, and keeps practising.',
+    review: { good: 'Drew a person. It had the right number of heads.', bad: 'Drew a person, and then ate the drawing.' },
+  },
+
+  // Fourteen years after one man. Anybody with a head is a suspect.
+  {
+    id: 'anita',
+    name: 'Anita Payday',
+    short: 'Anita',
+    pronouns: she,
+    stars: 2,
+    traits: ['warrant'],
+    hidden: 'claimsReward',
+    price: 1,
+    willing: 0.85,
+    stubborn: 2.5,
+    patience: 4,
+    cancels: 0.04,
+    car: '#8E4A4A',
+    dice: '#D6A24C',
+    quote: 'I’ve been after one man for fourteen years. Turn sideways for me.',
+    accept: ['Get in. If you’re him, it saves us both a lot of time.', 'I’ll take the job. I take every job with a back seat.'],
+    reject: ['There’s no money in you. I checked.', 'No. Bring me a better number, or a wanted man.'],
+    leave: 'Anita Payday has gone. She saw a man with a similar hat.',
+    idle: [
+      'He’s got two ears and a chin. I’ll know him anywhere.',
+      'I’ve caught forty men who weren’t him. Most were nice about it.',
+      'The reward was big. It’s been in the bank so long that it’s bigger.',
+      'The doors lock from the front. Don’t take it personally.',
+    ],
+    says: {
+      default: [
+        'Stay in the car. I’m the dangerous one here.',
+        'This has him written all over it. So does everything.',
+        'Nobody move. I want a look at all of you.',
+        'Hold my handcuffs. No, from the other end.',
+      ],
+    },
+    good: ['Got it. I wish it was always that easy to get things.', 'Clean job. Somebody should be paying me for that.'],
+    bad: ['He’d have got away in that. He probably did.', 'That goes on the poster. Not yours. His.'],
+    cancelReason: 'A man with a chin, heading north',
+    cancelNews: 'Driver follows chin out of town',
+    farewell: 'You’re free to go. I don’t say that often.',
+    review: { good: 'Sat still and wasn’t him. A perfect job.', bad: 'They kept turning their head. Very suspicious.' },
+  },
+
+  // She used to eat planets. Now it's bees and marmalade, and she means it about the bees.
+  {
+    id: 'queen',
+    name: 'Queen of Glades',
+    short: 'Queen',
+    pronouns: she,
+    stars: 2,
+    traits: ['theSwarm'],
+    hidden: 'oldHabits',
+    price: 1,
+    willing: 0.85,
+    stubborn: 2.5,
+    patience: 4,
+    cancels: 0.04,
+    car: '#4F7A5B',
+    dice: '#E0B84A',
+    quote: 'I once ruled a swarm that ate worlds. These days it does marmalade.',
+    accept: ['You may get in. The bees have voted.', 'Very well. I’ve carried worse than you to their doom. This is just a lift.'],
+    reject: ['Planets have offered me more, and I ate them.', 'No. The bees are offended, and so am I.'],
+    leave: 'The Queen of Glades has gone. The humming went with her.',
+    idle: [
+      'I had a throne of bone. Now I’ve got a beaded seat cover. It’s better.',
+      'That’s Keith on your shoulder. He used to eat moons.',
+      'I gave up conquest on doctor’s orders.',
+      'If you see a nice hedge, shout.',
+    ],
+    says: {
+      default: [
+        'Calm yourselves, my children. I’m talking to the bees.',
+        'There was a time when I’d have dissolved this.',
+        'I shall try asking nicely. It’s new to me.',
+        'Keep very still. They can tell who started it.',
+      ],
+    },
+    good: ['Nobody was eaten. I’m so proud of everybody.', 'A victory, and the planet’s still there.'],
+    bad: ['I used to have billions for this sort of thing.', 'Never mind. There’s honey in the glovebox.'],
+    cancelReason: 'The swarm is asleep, and one does not wake it',
+    cancelNews: 'Taxi off as bees have a lie-in',
+    farewell: 'Off you go. You may keep your planet.',
+    review: { good: 'They did not swat anybody. I would spare them.', bad: 'They flapped a newspaper. It has been remembered.' },
   },
 ];
 
@@ -345,6 +548,42 @@ export const SCIFI_DOSSIERS = {
       },
     ],
   },
+  wally: {
+    role: 'Driver, and one-time hero',
+    about: 'He was a farm boy who went up once, and hit the thing first go. He’s been explaining it ever since.',
+    facts: [
+      { title: 'The medal', text: 'It lives in the glovebox, in a sock. He takes it out at red lights, and breathes on it.', says: 'It comes up lovely. You can see the hole in it.' },
+      { title: 'The second go', text: 'They’ve asked him back nine times. He’s had a cold for every one of them.', says: 'It’s a very long cold.' },
+      { title: 'The farm', text: 'He still goes home at harvest to mend the tractor. His aunt lets him tell it while he’s underneath, where she can’t hear.', says: 'She says the engine’s never sounded better.' },
+    ],
+  },
+  anthropomorph: {
+    role: 'Driver, and person',
+    about: 'It’s doing its best impression of somebody like you. It’s watched a lot of you, mostly through windows.',
+    facts: [
+      { title: 'The night class', text: 'It goes on Mondays, to learn small talk. It’s got as far as ‘nice day’, and it screams it beautifully.', says: 'Screams ‘nice day’. It’s raining.' },
+      { title: 'The briefcase', text: 'There’s nothing in it but a sandwich. It saw somebody carry one, and they looked very settled.', says: 'Offers you the sandwich. It’s been in there a while.' },
+      { title: 'The noise', text: 'Most things turn round and go home when they hear it. It thinks that they’ve just remembered an appointment.', says: 'Waves them off, politely.' },
+    ],
+  },
+  anita: {
+    role: 'Driver and bounty hunter',
+    about: 'She’s been after one man for fourteen years. The taxi’s so that he might get in by mistake.',
+    facts: [
+      { title: 'The poster', text: 'It’s been drawn again every year, to make him older. He’s now about eighty, and he’s got your eyes.', says: 'Hold still. I want to check the eyes.' },
+      { title: 'The handcuffs', text: 'She has seven pairs. She’s lost the key to all but one, and she can’t remember which.', says: 'It’s a fun evening, trying them.' },
+      { title: 'Small print', text: 'She claims every reward going, down to lost umbrellas. She shares it with whoever was in the car.', says: 'Fair’s fair. You did sit there.' },
+    ],
+  },
+  queen: {
+    role: 'Driver, retired from conquest',
+    about: 'She once ruled a swarm that ate worlds. She’s cut down to one hive and a small jam business.',
+    facts: [
+      { title: 'The market stall', text: 'She has it on Saturdays. Nobody’s ever asked for money off.', says: 'One lady tried. We talked it through.' },
+      { title: 'Keith', text: 'Keith is the last of the old guard. He’s an inch long, and he still has a little scar.', says: 'He took a moon once. It was a very small moon.' },
+      { title: 'The voice', text: 'She can still do the one that ended civilisations. She saves it for arguments and large crowds, and keeps it quiet.', says: 'You wouldn’t hear it. They do.' },
+    ],
+  },
 } satisfies Partial<Record<DriverId, Dossier>>;
 
 /** One encounter each, that nobody else can have. */
@@ -380,7 +619,7 @@ export const SCIFI_SIGNATURES: readonly Encounter[] = [
     press: { section: 'Technology', shows: 'The switch' },
     onlyTrait: 'saysNothing',
     weight: 1.5,
-    setup: 'There’s a big red switch on a wall. There’s no sign to say what it’s for. DriverGuy has stopped the car, and he’s looking at it.',
+    setup: 'There’s a big red switch on a wall. There’s no sign to say what it’s for. Driver Guy has stopped the car, and he’s looking at it.',
     choices: [
       { label: 'Let him push it' },
       {
@@ -391,8 +630,8 @@ export const SCIFI_SIGNATURES: readonly Encounter[] = [
     outcomes: {
       disaster: { text: 'He pushes it. All the lights in the street go off. He pushes it again, and all the lights in the next street go off.', news: 'Two streets switched off', minutes: 10 },
       rough: { text: 'He pushes it, and nothing happens. He pushes it harder. Now it’s on the other side of the wall, and somebody’s bringing it back.', news: 'Switch pushed through wall', minutes: 7 },
-      fine: { text: 'He pushes it. The green man comes on at the crossing. DriverGuy nods at the green man, and waits for him to finish.', news: 'Driver waits for green man', minutes: 2 },
-      brilliant: { text: 'He pushes it. The wall slides open, and there’s a road behind it that isn’t on any map. DriverGuy nods once.', news: 'Wall opens, road found behind it', minutes: -6 },
+      fine: { text: 'He pushes it. The green man comes on at the crossing. Driver Guy nods at the green man, and waits for him to finish.', news: 'Driver waits for green man', minutes: 2 },
+      brilliant: { text: 'He pushes it. The wall slides open, and there’s a road behind it that isn’t on any map. Driver Guy nods once.', news: 'Wall opens, road found behind it', minutes: -6 },
     },
   },
   {

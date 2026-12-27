@@ -12,7 +12,7 @@ import { refundOf, toFive } from './money.ts';
 import { shareAt, timeAt } from './pace.ts';
 import { atWork, catchesFire, changing, covers, formsOf, gaugeOf, isTurn, movesNow, partWays, settleDebt, type Source, stateOf, takeStock, useMove, useSaver } from './powers.ts';
 import { forBeingLeft } from './perks.ts';
-import { between, chance, pick, pickWeighted, whole } from './rng.ts';
+import { between, chance, pick, pickWeighted, whole, random } from './rng.ts';
 import { hasSaid, remark, unsaid } from './remark.ts';
 import { cityFor, facing, finishJourney, journeysIn, notify, passMinutes, pay, placeStops, strand } from './run.ts';
 import { sing } from './singing.ts';
@@ -23,6 +23,7 @@ import { CONDITIONS } from '../content/conditions.ts';
 import type {
   ActiveEncounter,
   Band,
+  CutIn,
   Choice,
   CityId,
   Condition,
@@ -249,13 +250,7 @@ function startEncounter(run: Run, ride: Ride): void {
   const weigh = (item: Encounter) => encounterWeight(run, ride, item);
   const found = calledIn ?? pickWeighted(run, waiting, weigh) ?? comeback(run, weigh) ?? pickWeighted(run, ORDINARY, weigh);
   if (!found) return;
-  const missed = calledIn
-    ? undefined
-    : work.find(({ avoids }) => avoids && covers(avoids.tags ?? true, found.tags) && chance(run, avoids.chance));
-  if (missed?.avoids) {
-    notify(run, fill(missed.avoids.text, d), 'good');
-    return;
-  }
+  if (!calledIn && dodges(run, ride, work, found)) return;
   begin(run, ride, found);
 }
 
@@ -292,6 +287,37 @@ function whileItLasts(run: Run, ride: Ride): string | null {
   if (!line || ride.said?.includes(line)) return null;
   hasSaid(ride, line);
   return line;
+}
+
+/** One die for a chance in sixths. It takes the same number off the run's dice as `chance` does, and says the same. */
+function throwFor(run: Run, odds: number): { die: number; need: number; hit: boolean } {
+  const die = 6 - Math.floor(random(run) * 6);
+  const need = 7 - Math.round(odds * 6);
+  return { die, need, hit: die >= need };
+}
+
+function cutIn(run: Run, ride: Ride, shown: Pick<CutIn, 'kind' | 'text' | 'die' | 'need'>): void {
+  run.cutIn = { n: (run.cutIn?.n ?? 0) + 1, driver: ride.driver, ...shown, text: fill(shown.text, driver(ride.driver)) };
+}
+
+/**
+ * Whether whoever's driving gets round this one. Each thing that might has a throw until one does. A miss is shown
+ * too, unless it's down to something the player hasn't found out about yet.
+ */
+function dodges(run: Run, ride: Ride, work: readonly Source[], item: Encounter): boolean {
+  const d = driver(ride.driver);
+  let miss: Parameters<typeof cutIn>[2] | null = null;
+  for (const { avoids, trait } of work) {
+    if (!avoids || !covers(avoids.tags ?? true, item.tags)) continue;
+    const { die, need, hit } = throwFor(run, avoids.chance);
+    if (hit) {
+      cutIn(run, ride, { kind: 'dodged', text: avoids.text, die, need });
+      return true;
+    }
+    if (trait !== d.hidden || run.known.includes(d.id)) miss ??= { kind: 'missed', text: avoids.missed, die, need };
+  }
+  if (miss) cutIn(run, ride, miss);
+  return false;
 }
 
 /** Stops the car for this. */
@@ -661,13 +687,38 @@ export function whatComes(
   return { outcome, good, because, aside, went: band, extras, meddled };
 }
 
+/** Cuts in if a bad result was saved or stopped, or might have been. */
+function announce(run: Run, ride: Ride, active: ActiveEncounter, work: readonly Source[], thrown: readonly { die: number; need: number; hit: boolean }[]): void {
+  const { because, outcome } = active;
+  if (because && TRAITS[because].saves && outcome) {
+    cutIn(run, ride, { kind: 'saved', text: outcome.text });
+    return;
+  }
+  const last = thrown.at(-1);
+  if (!last) return;
+  // They're asked in the order they're at work, and it stops at the first that does it.
+  const source = work.filter(({ shrugs }) => shrugs)[thrown.length - 1];
+  if (!source?.shrugs) return;
+  const { die, need, hit } = last;
+  const d = driver(ride.driver);
+  if (hit) cutIn(run, ride, { kind: 'stopped', text: source.shrugs.text, die, need });
+  else if (source.trait !== d.hidden || run.known.includes(d.id)) cutIn(run, ride, { kind: 'missed', text: source.shrugs.missed, die, need });
+}
+
 /** Works out what happened, but doesn't apply it: the player still gets to read it, or reroll. */
 function settle(run: Run, ride: Ride, active: ActiveEncounter): void {
   const work = atWork(run, ride);
   const alight = active.roll !== null && catchesFire(work, active.roll.dice);
   const how = { tripped: active.roll?.tripped, alight };
-  const { meddled, extras, ...came } = whatComes(run, ride, active.choice, active.roll?.band ?? null, work, (odds) => chance(run, odds), how);
+  const thrown: { die: number; need: number; hit: boolean }[] = [];
+  const lucky = (odds: number) => {
+    const throwing = throwFor(run, odds);
+    thrown.push(throwing);
+    return throwing.hit;
+  };
+  const { meddled, extras, ...came } = whatComes(run, ride, active.choice, active.roll?.band ?? null, work, lucky, how);
   Object.assign(active, came);
+  announce(run, ride, active, work, thrown);
   // Whoever held the dice to the middle owns up to it, or a double six that's only rough looks like a mistake.
   if (active.roll?.held) active.because ??= work.find(({ middling }) => middling)?.trait ?? null;
   if (extras.length > 0) active.extras = extras;

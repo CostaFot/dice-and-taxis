@@ -256,9 +256,10 @@ const list: Trait[] = [
     blurb: 'A third of bad results get mended. Animals can tell, and turn up twice as often.',
     weights: { animal: 2 },
     shrugs: {
-      chance: 0.33,
+      chance: 2 / 6,
       text: 'Hester mends it with string, nettles and something she won’t name. It’s fine now. You smell of turnips.',
       news: 'Taxi mended, smells of turnips',
+      missed: '{driver} has nothing in the bag for this one.',
     },
   },
   {

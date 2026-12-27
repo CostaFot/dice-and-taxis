@@ -1036,7 +1036,7 @@ export const CHAT: readonly Chat[] = [
     picked('shouted', 'YOU RAISED YOUR VOICE. IT WAS A GOOD START.', { chose: 'shouted' }),
     onTheWay('rain', 'IT IS RAINING. THE ARMOUR IS WATERPROOF. THE SERGEANT IS NOT.', { needs: ['rain', 'paidRain'] }),
     onTheWay('late', 'WE ARE LATE. THE CLOCK STARTED WITHOUT US.', { when: ['late'] }),
-    onTheWay('early', 'WE ARE EARLY. NOBODY WILL HAVE HAD BREAKFAST.', { when: ['early'] }),
+    onTheWay('early', 'WE ARE EARLY. OUR DESTINATION IS NOT READY FOR US.', { when: ['early'] }),
     justThem('squeak', 'YOU MAY HEAR A SQUEAK. IT IS THE LEFT KNEE. IT IS A PROUD KNEE.'),
   ]),
 
@@ -1069,6 +1069,70 @@ export const CHAT: readonly Chat[] = [
     onTheWay('late', 'We’re behind schedule. Nobody’s to worry about it except me.', { when: ['late'] }),
     onTheWay('last', 'Last trip of the day. Everybody did very well. You did very well.', { when: ['last'] }),
     justThem('wool', 'People ask me if it’s about sheep. I ask them to stay together.'),
+  ]),
+
+  // You're the new audience for it. He checks now and then that you're keeping up.
+  ...by('wally', [
+    toYou('asked', 'You haven’t asked about it. You can ask whenever you like.'),
+    toYou('face', 'You’ve got a good face for listening.'),
+    toYou('again', 'You’re back! Good. I hadn’t got to the middle.', { when: ['again'] }),
+    picked('go', 'Straight at it. That’s how I did it. Once.', { chose: 'risked' }),
+    picked('miss', 'Don’t feel bad. I’ve been not doing it again for years.', { chose: 'risked', went: 'bad' }),
+    picked('wait', 'You took your time. I didn’t have any. Did I mention?', { chose: 'safe' }),
+    picked('paid', 'You paid. I got a medal. Funny old world.', { chose: 'paid' }),
+    picked('shouted', 'You shouted. I whooped, at the time. Like this. Whoo.', { chose: 'shouted' }),
+    onTheWay('rain', 'It was raining like this on the day. No, it wasn’t.', { needs: ['rain', 'paidRain'] }),
+    onTheWay('late', 'We’re late. It only took me a second, you know.', { when: ['late'] }),
+    onTheWay('early', 'We’re early. There’s time for the long version.', { when: ['early'] }),
+    justThem('hum', 'Da da daaa. That’s the music I’d have had.'),
+  ]),
+
+  // It's copying what it's seen people do in cars. It's nearly right.
+  ...by('anthropomorph', [
+    toYou('mirror', 'Looks at you in the mirror. Tries your expression.'),
+    toYou('sweet', 'Offers you a mint, still in the tin. The tin too.'),
+    toYou('again', 'Screams with recognition. Gets your name nearly right.', { when: ['again'] }),
+    picked('thumb', 'Puts up a thumb. It’s had to grow one.', { chose: 'risked' }),
+    picked('there', 'Pats your knee. There, there. There, there, there.', { chose: 'risked', went: 'bad' }),
+    picked('nod', 'Nods wisely, and keeps nodding.', { chose: 'safe' }),
+    picked('paid', 'Writes down how you paid. It wants to try that.', { chose: 'paid' }),
+    picked('shouted', 'Listens to your shout. Saves it for later.', { chose: 'shouted' }),
+    onTheWay('rain', 'Puts up an umbrella, inside the car.', { needs: ['rain', 'paidRain'] }),
+    onTheWay('late', 'Looks at its wrist. There’s a watch drawn on it.', { when: ['late'] }),
+    onTheWay('early', 'Stops to admire a bin. Waves to it.', { when: ['early'] }),
+    justThem('song', 'Sings along. There isn’t any music on.'),
+  ]),
+
+  // You're not him. She'll just check that again.
+  ...by('anita', [
+    toYou('chin', 'Lift your chin. No. Not that one. You’re fine.'),
+    toYou('name', 'What did you say your name was? Say it slower.'),
+    toYou('again', 'You again. That’s just what he’d do.', { when: ['again'] }),
+    picked('nerve', 'You’ve got nerve. So has he. Just saying.', { chose: 'risked' }),
+    picked('down', 'That went badly. He’d have planned it better.', { chose: 'risked', went: 'bad' }),
+    picked('careful', 'Careful. I like careful. It’s easier to follow.', { chose: 'safe' }),
+    picked('paid', 'Cash. No name on it. Interesting.', { chose: 'paid' }),
+    picked('shouted', 'Good shout. Now do it in a deeper voice.', { chose: 'shouted' }),
+    onTheWay('fog', 'Fog. He loves fog. Everybody look like you.', { needs: ['fog'] }),
+    onTheWay('late', 'We’re late. He’s been late for fourteen years.', { when: ['late'] }),
+    onTheWay('early', 'We’re early. Sit low and watch the door with me.', { when: ['early'] }),
+    justThem('list', 'Two ears. One chin. No forwarding address.'),
+  ]),
+
+  // You're a small creature in her care. She hasn't had one of those on purpose before.
+  ...by('queen', [
+    toYou('still', 'Sit still. One of them likes your hair.'),
+    toYou('jar', 'You may hold the jar. Only hold it.'),
+    toYou('again', 'You have returned. The hive remembers, and so do I.', { when: ['again'] }),
+    picked('bold', 'Bold. I once rewarded that with a moon.', { chose: 'risked' }),
+    picked('fail', 'It failed. In the old days, so would you have.', { chose: 'risked', went: 'bad' }),
+    picked('wise', 'Wise. A good hive takes no risks before lunch.', { chose: 'safe' }),
+    picked('paid', 'Tribute. I remember tribute. It was bigger.', { chose: 'paid' }),
+    picked('shouted', 'You raised your voice. The bees are impressed.', { chose: 'shouted' }),
+    onTheWay('rain', 'It’s raining. Nobody is going out in that.', { needs: ['rain', 'paidRain'] }),
+    onTheWay('late', 'We are late. Once, time waited for me.', { when: ['late'] }),
+    onTheWay('early', 'We are early. There is a hedge I want to see.', { when: ['early'] }),
+    justThem('hum', 'Hush, little ones. Percy, that means you.'),
   ]),
 
   ...by('shelley', [
@@ -1177,7 +1241,7 @@ export const CHAT: readonly Chat[] = [
     picked('prepared', 'It worked. I had prepared something to say if it did not.', { chose: 'risked', went: 'good' }),
     picked('courage', 'It did not work. I still think that it was courage.', { chose: 'risked', went: 'bad' }),
     picked('careful', 'You were careful. Somebody will be glad of that.', { chose: 'safe' }),
-    picked('paid', 'It was only money. Some goodbyes take longer than others.', { chose: 'paid' }),
+    picked('paid', 'It was only money. I hope that it goes somewhere nice.', { chose: 'paid' }),
     onTheWay('night', 'The city feels different after dark. I think that it is the dark.', { when: ['night'] }),
     onTheWay('late', 'We are late. Somewhere, somebody has looked at a clock.', { when: ['late'] }),
     onTheWay('last', 'This is the last ride of the day. I never know what to say to it.', { when: ['last'] }),

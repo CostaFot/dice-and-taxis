@@ -2,6 +2,7 @@ import { Air } from '../fx/Burst.tsx';
 import { Booking } from './Booking.tsx';
 import { Brief } from './Brief.tsx';
 import { Boundary, Broken } from './Broken.tsx';
+import { CutInCard } from './CutIn.tsx';
 import { DayOver } from './DayOver.tsx';
 import { Dossier } from './Dossier.tsx';
 import { Encore } from './Encore.tsx';
@@ -51,6 +52,7 @@ export function App() {
       <main className="phone">
         <Boundary key={screen}>
           <Screen {...state} />
+          {screen === 'day' && run && <CutInCard resolving={run.phase === 'encounter'} />}
           {dossier && <Dossier {...dossier} />}
         </Boundary>
         <Air />

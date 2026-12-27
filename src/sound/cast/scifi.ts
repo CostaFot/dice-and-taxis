@@ -31,9 +31,22 @@ export const SCIFI_VOICES = {
       return near;
     },
   },
+  // Eager, and a bit up at the end of everything.
+  wally: { hz: 152, range: 6, speed: 1.14, size: 0.98, breath: 0.12 },
+  // Flat and quick. She's asking, even when it isn't a question.
+  anita: { hz: 172, range: 2.4, speed: 1.02, size: 0.9, breath: 0.1 },
+  // A very big voice that's being kept down, with a hall behind it.
+  queen: {
+    hz: 148, range: 5.6, speed: 0.84, size: 1.04, breath: 0.2,
+    via: (k) => {
+      const near = level(k, 0.9);
+      near.connect(level(k, 0.34, k.hall));
+      return near;
+    },
+  },
 } satisfies Partial<Record<DriverId, Voice>>;
 
-/* What DriverGuy does instead */
+/* What Driver Guy does instead */
 
 /** Something inside the armour, moving the armour. */
 const servo = (k: Kit, t: number, seconds: number, loud: number, from = 170, to = 330): void => {
@@ -112,7 +125,62 @@ const una: Sound = (k, t) => {
   return 1.35;
 };
 
-export const SCIFI_HORNS = { mariner, driverGuy, flockhart, una } satisfies Partial<Record<DriverId, Sound>>;
+/** The charge, on a bugle. One note of it is perfect, and it's the first. */
+const wally: Sound = (k, t) => {
+  for (const [at, note, long] of [[0, 'G4', 0.12], [0.14, 'C5', 0.12], [0.28, 'E5', 0.12], [0.42, 'G5', 0.5]] as const) brass(k, t + at, pitch(note), long, 0.4);
+  brass(k, t + 1.05, pitch('F#5'), 0.18, 0.18);
+  return 1.35;
+};
+
+/** It's heard that you beep, and it doesn't know how. */
+const anthropomorph: Sound = (k, t) => {
+  scream(k, t, 0.28, 0.6);
+  scream(k, t + 0.36, 0.55, 0.6);
+  return 1;
+};
+
+/** Two sharp pips, and the handcuffs. */
+const anita: Sound = (k, t) => {
+  for (const at of [0, 0.16]) beep(k, t + at, pitch('A5'), 0.08, 0.3);
+  clang(k, t + 0.4, about(1240, 0.04), 0.12, 0.3);
+  clang(k, t + 0.52, about(1100, 0.04), 0.2, 0.28);
+  return 0.85;
+};
+
+/** A great many small wings, and then a very old bell. */
+const queen: Sound = (k, t) => {
+  for (const hz of [196, 203, 247]) tone(k, t, { wave: 'sawtooth', hz, wobble: [23, 0.4], vol: [[0.3, 0.09], [0.8, 0.08], [1.05, 0]], to: through(k, t, [['bandpass', 900, 0.7]]) });
+  ding(k, t + 0.75, pitch('E4'), 1.1, 0.45);
+  return 1.9;
+};
+
+export const SCIFI_HORNS = { mariner, driverGuy, flockhart, una, wally, anthropomorph, anita, queen } satisfies Partial<Record<DriverId, Sound>>;
+
+/* What the Anthropomorph does instead */
+
+/** One scream, as polite as it can make it. It starts as a word and gets away from it. */
+const scream = (k: Kit, t: number, seconds: number, loud: number): void => {
+  mouth(k, t, { hz: [[0, 310], [seconds * 0.3, 640], [seconds * 0.75, 590], [seconds, 380]], vol: [[0.03, loud], [seconds * 0.8, loud * 0.8], [seconds, 0]], says: [[0, 'e'], [seconds * 0.3, 'a'], [seconds, 'o']], size: 1.25, breath: 0.55 });
+};
+
+/** From a long way down, between screams. */
+const growl = (k: Kit, t: number, seconds: number, loud: number): void => {
+  tone(k, t, { wave: 'sawtooth', hz: [[0, 74], [seconds, 58]], vol: [[0.05, loud * 0.4], [seconds * 0.8, loud * 0.35], [seconds, 0]], to: judder(k, t, seconds + 0.05, 27, 0.7, through(k, t, [['lowpass', 900]])) });
+};
+
+/** A scream for the first sentence, and a growl for whatever comes after. */
+export function screams(k: Kit, t: number, line: string): number {
+  const long = Math.min(0.75, 0.3 + line.length * 0.006);
+  scream(k, t, long, 0.6);
+  growl(k, t + long + 0.08, 0.4, 0.9);
+  return long + 0.55;
+}
+
+/** Thinking it over, which it does in the back of its throat. */
+export function purrs(k: Kit, t: number, seconds: number): number {
+  growl(k, t, Math.max(0.3, seconds), 0.8);
+  return seconds;
+}
 
 /* What's on in the car */
 
@@ -162,6 +230,39 @@ export const SCIFI_RADIOS = {
       part(static_, 0.05, `${rest(8)}| x - - - - . . . | ${rest(8)}| . . x - - - - .`),
       part(hum, 0.18, 'E3 - - - - - - - | E3 - - - - - . . | B2 - - - - - - - | B2 - - - - - . .'),
       part(recite({ ...SCIFI_VOICES.una, speed: 0.9 }, ['later', 'not here']), 0.5, `${rest(24)}| . . . . C3 . . . | ${rest(24)}| . . . . C#3 . . .`),
+    ],
+  },
+  /** Ours. A programme where people ring up with the thing they did once. */
+  wally: {
+    step: 0.17,
+    parts: [
+      part(brass, 0.3, 'G4 . C5 . E5 - G5 - | A5 - - - G5 - - - | G4 . C5 . E5 - G5 - | C6 - - - - - . .'),
+      part(bass, 0.4, 'C2 . G2 . C2 . G2 . | F2 . C3 . C2 . G2 . | C2 . G2 . C2 . G2 . | G2 . D3 . C2 . . .'),
+    ],
+  },
+  /** Ours. A language lesson. It's on the chapter about the weather. */
+  anthropomorph: {
+    step: 0.3,
+    parts: [
+      part(piano, 0.24, 'F4 . A4 . C5 . | Bb4 . G4 . E4 . | F4 . A4 . C5 . | F5 - . . . .'),
+      part(bass, 0.35, 'F2 . . . . . | C3 . . . . . | F2 . . . . . | F2 . . . . .'),
+    ],
+  },
+  /** Ours. Police descriptions, read out over a slow guitar. */
+  anita: {
+    step: 0.24,
+    parts: [
+      part(keys, 0.2, 'D4+F4+A4 . . . . . . . | A3+C#4+E4 . . . . . . . | G3+A#3+D4 . . . . . . . | D4+F4+A4 . . . . . . .'),
+      part(bass, 0.4, 'D2 . . . A2 . . . | A1 . . . E2 . . . | G1 . . . D2 . . . | D2 . . . . . . .'),
+      part(shaker, 0.14, '. . x . . . x .'),
+    ],
+  },
+  /** Ours. A gardening phone-in. She's on hold about greenfly. */
+  queen: {
+    step: 0.32,
+    parts: [
+      part(strings, 0.2, 'E3+G3+B3 - - - - - - - | C3+E3+A3 - - - - - - - | E3+G3+B3 - - - - - - - | E3+G3+B3 - - - - - . .'),
+      part(flute, 0.2, `${rest(8)}| . . E5 D5 E5 . . . | ${rest(8)}| . . G5 F#5 E5 . . .`),
     ],
   },
 } satisfies Partial<Record<DriverId, Tune>>;

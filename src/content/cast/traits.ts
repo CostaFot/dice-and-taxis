@@ -197,9 +197,10 @@ export const CAST_TRAITS: readonly Trait[] = [
     name: 'Resourceful',
     blurb: 'A third of bad results are already sorted.',
     shrugs: {
-      chance: 0.33,
+      chance: 2 / 6,
       text: 'Priya has already sorted it out. It took a hairgrip, two phone calls and somebody’s ladder.',
       news: 'Taxi trouble solved with hairgrip',
+      missed: '{driver} hadn’t got one of those sorted.',
     },
   },
   { id: 'negotiator', name: 'Negotiator', blurb: 'Halves whatever an encounter charges you.', charges: 0.5 },
@@ -358,18 +359,19 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'sleepsLucky',
     name: 'Oddly lucky',
-    blurb: 'Two bad rolls in five were only a dream.',
+    blurb: 'A third of bad rolls were only a dream.',
     shrugs: {
-      chance: 0.4,
+      chance: 2 / 6,
       text: 'Mr Snooze turns over. It was only a dream. You’re still in the car, and he’s still asleep.',
       news: 'It was all a dream',
+      missed: '{driver} checks. This one isn’t a dream.',
     },
   },
   {
     id: 'unconscious',
     name: 'Unconscious',
-    blurb: 'Three things in ten never happen. He’s drifted past them.',
-    avoids: { chance: 0.3, text: 'Something was about to happen. {driver} has drifted past it.' },
+    blurb: 'A third of things never happen. He’s drifted past them.',
+    avoids: { chance: 2 / 6, text: 'Something was about to happen. {driver} has drifted past it.', missed: '{driver} didn’t drift far enough.' },
   },
 
   /* Professor Chronos */
@@ -384,11 +386,12 @@ export const CAST_TRAITS: readonly Trait[] = [
   {
     id: 'paradox',
     name: 'Paradox',
-    blurb: 'Three bad results in ten never happened.',
+    blurb: 'A third of bad results never happened.',
     shrugs: {
-      chance: 0.3,
+      chance: 2 / 6,
       text: 'Professor Chronos pulls the lever. That never happened to you. It happened to somebody in 1642.',
       news: 'Accident fails to have happened',
+      missed: 'It happened. {driver} has checked twice.',
     },
   },
 
@@ -397,7 +400,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'strict',
     name: 'Strict',
     blurb: 'Half of the police, breakdowns and crime never happen. They’ve been told.',
-    avoids: { chance: 0.5, tags: ['police', 'mechanical', 'crime'], text: 'Something was about to happen. {driver} has told it not to.' },
+    avoids: { chance: 3 / 6, tags: ['police', 'mechanical', 'crime'], text: 'Something was about to happen. {driver} has told it not to.', missed: '{driver} told it not to. It didn’t listen.' },
   },
   {
     id: 'constantCommentary',
@@ -467,7 +470,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     id: 'escapeArtist',
     name: 'Escape artist',
     blurb: 'Half of the police, crowds, crime and arguments never catch her.',
-    avoids: { chance: 0.5, tags: ['police', 'crowd', 'crime', 'conflict'], text: '{driver} went past something. It’s still spinning.' },
+    avoids: { chance: 3 / 6, tags: ['police', 'crowd', 'crime', 'conflict'], text: '{driver} went past something. It’s still spinning.', missed: 'This one caught up with {driver}.' },
   },
   {
     id: 'noBrakes',
@@ -500,7 +503,7 @@ export const CAST_TRAITS: readonly Trait[] = [
     name: 'Silent arrival',
     blurb: 'Drives 10% faster. Half of the police, crowds and conversations never notice you.',
     drive: 0.9,
-    avoids: { chance: 0.5, tags: ['police', 'crowd', 'conversation'], text: 'Nobody saw you go by. {driver} was behind them.' },
+    avoids: { chance: 3 / 6, tags: ['police', 'crowd', 'conversation'], text: 'Nobody saw you go by. {driver} was behind them.', missed: 'Somebody noticed {driver}.' },
   },
   {
     id: 'ancientKnees',

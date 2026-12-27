@@ -208,7 +208,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
     'I’m leaving! I’m back. What did I miss?',
     'This is where you leave me. We’ll tell everybody that I left you.',
   ],
-  mariner: ['I HAVE NO FEAR OF THE UNKNOWN. I DO, HOWEVER, DISLIKE DETOURS.', 'A MINOR SETBACK. THE MISSION CONTINUES.', 'WE HAVE ARRIVED. VICTORY IS OURS.'],
+  mariner: ['I AM NOT AFRAID OF ANYTHING. I DO, HOWEVER, DISLIKE DETOURS.', 'A MINOR SETBACK. THE MISSION CONTINUES.', 'WE HAVE ARRIVED. VICTORY IS OURS.'],
   driverGuy: ['Gazes at you through the dark visor.', 'Silently approves.', 'Looks at the door. Looks at you. Nods once.'],
   flockhart: [
     'This is Commander Flockhart, reporting from the Sheepadel. It’s a taxi.',
@@ -223,6 +223,10 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
   dennis: ['I’ve been in four hundred films. You may have seen my shoulder.', 'Did anybody see that? Anybody at all?', 'This is you. I’ll wave. You needn’t look.'],
   val: ['I’ve gone through most kinds of window. Yours winds down, which is nice.', 'First take! I never get it on the first take.', 'Out you get. Remember to roll when you land.'],
   una: ['I wonder how many journeys begin with someone waiting. So far, all of them.', 'We made it. That is something. I am not sure what.', 'I hope someone is waiting for you.'],
+  wally: ['I once hit a hole the size of a dinner plate. Has anybody told you?', 'Did you see that? Now there are two stories!', 'Here you are. Did I tell you about the hole?'],
+  anthropomorph: ['Screams warmly, and offers you a hand. It’s one of its hands.', 'Claps, a bit too many times.', 'Shakes your hand, and keeps practising.'],
+  anita: ['I’ve been after one man for fourteen years. Turn sideways for me.', 'Got it. I wish it was always that easy to get things.', 'You’re free to go. I don’t say that often.'],
+  queen: ['I once ruled a swarm that ate worlds. These days it does marmalade.', 'Nobody was eaten. I’m so proud of everybody.', 'Off you go. You may keep your planet.'],
 };
 
 /** The same for the ones who only work in one city, from his note about those. These can turn up anywhere. */
@@ -357,7 +361,7 @@ describe('what they’re known for saying', () => {
 
   it('is there for everybody who says goodbye', () => {
     expect(DRIVERS.filter((d) => d.farewell && !d.city && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
-    expect(Object.keys(SAYINGS)).toHaveLength(50);
+    expect(Object.keys(SAYINGS)).toHaveLength(54);
   });
 });
 

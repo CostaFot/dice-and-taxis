@@ -1,7 +1,7 @@
 import type { DriverId } from '../../game/types.ts';
-import { Cheeks, type Drawing, INK, Ink, Mouth } from '../kit.tsx';
+import { Cheeks, type Drawing, Eyes, INK, Ink, Mouth } from '../kit.tsx';
 
-/** Four from science fiction, or thereabouts. How a portrait works is in `../portraits.tsx`. */
+/** Eight from science fiction, or thereabouts. How a portrait works is in `../portraits.tsx`. */
 
 const OLIVE = '#4C6350';
 const SAGE = '#78836A';
@@ -170,21 +170,23 @@ const VIOLET = '#6C687C';
 const SLATE = '#373B47';
 const CHAMPAGNE = '#D9C98A';
 const IVORY = '#EFE6D8';
+const SNOW = '#F4F4F7';
+const PALE = '#C9C9D4';
 
 /** She'd rather not discuss them. */
 const Una: Drawing = ({ mood }) => (
   <Ink>
-    {/* The coat was drawn by an architect. One side of it's still going up. */}
-    <path d="M14 124l4-20 26-12h34l28 14 4 18z" fill="#6E2F52" />
-    <path d="M78 26c18 4 24 20 22 40l-3 34-20-8z" fill={VIOLET} />
+    {/* The old grey dress. */}
+    <path d="M14 124l4-18 26-14h32l26 14 4 18z" fill={MAUVE} />
+    <path d="M78 26c18 4 24 20 22 40l-3 34-20-8z" fill={PALE} />
     <path d="M50 80h20v20H50z" fill="#CDBFB2" />
     <path d="M51 88h18M51 94h18" stroke={VIOLET} strokeWidth={2.4} />
     <g transform={mood === 'bad' ? 'rotate(-5 60 88)' : mood === 'good' ? 'rotate(3 60 88)' : undefined}>
       <path d="M38 54c0-17 8-27 22-27s22 10 22 27c0 18-9 34-22 34S38 72 38 54z" fill={IVORY} />
       {/* Where she was put together. You'd have to be looking. */}
       <path d="M44 74q4 7 9 10M41 68l5 2" stroke={MAUVE} strokeWidth={2.2} />
-      <path d="M36 50C32 26 44 14 62 14c20 0 32 14 30 38-1 14 2 26-2 40q-8-2-11-10c3-14 2-26-3-40-14 2-26-2-32-8-1 6-4 12-8 16z" fill={VIOLET} />
-      <path d="M52 22q10-5 20 0M84 40q3 18 1 40M76 30q8 8 9 20" stroke="#958FAB" strokeWidth={2.8} />
+      <path d="M36 50C32 26 44 14 62 14c20 0 32 14 30 38-1 14 2 26-2 40q-8-2-11-10c3-14 2-26-3-40-14 2-26-2-32-8-1 6-4 12-8 16z" fill={SNOW} />
+      <path d="M52 22q10-5 20 0M84 40q3 18 1 40M76 30q8 8 9 20" stroke={PALE} strokeWidth={2.8} />
       <path d="M36 42l-4 5 1 14 6 3" fill={SLATE} strokeWidth={2.8} />
       <circle cx={34.500} cy={54} r={2.2} fill={CHAMPAGNE} stroke="none" />
       <path d={mood === 'bad' ? 'M43 42l10-4M77 42l-10-4' : mood === 'good' ? 'M43 40q5-5 11-3M77 40q-5-5-11-3' : 'M43 41h10M77 41H67'} stroke={SLATE} strokeWidth={2.8} />
@@ -195,12 +197,145 @@ const Una: Drawing = ({ mood }) => (
       {/* The left end of it's been up since Tuesday. */}
       <path d={mood === 'good' ? 'M53 78q7 6 13-1' : mood === 'bad' ? 'M54 80q6-3 12 0' : 'M54 79h12'} stroke={SLATE} strokeWidth={3} />
     </g>
-    <path d="M22 124l16-30 24 30z" fill={SLATE} />
-    <path d="M62 124l14-32 14-26 14 6-4 52z" fill={IVORY} />
-    <path d="M76 92l22-6M71 104l28-4M67 115l32-2" stroke={MAUVE} strokeWidth={2.6} />
-    <path d="M38 94l24 30 14-32" strokeWidth={3} />
-    <path d="M27 116l7-13" stroke={CHAMPAGNE} strokeWidth={3} />
+    {/* Two straps of a collar, the same on both sides, and a clasp where they meet. */}
+    <path d="M32 95l20-6 14 35H40zM88 95l-20-6-14 35h26z" fill={SLATE} />
+    <circle cx={60} cy={115} r={4} fill={CHAMPAGNE} />
   </Ink>
 );
 
-export const SCIFI_ART = { mariner: Mariner, driverGuy: DriverGuy, flockhart: Flockhart, una: Una } satisfies Partial<Record<DriverId, Drawing>>;
+/** A flying helmet he's never given back, a neck scarf, and the face of somebody about to tell you something. */
+const Wally: Drawing = ({ mood }) => (
+  <Ink>
+    <path d="M10 124c2-22 18-32 38-34h24c20 2 36 12 38 34z" fill="#3E5C8A" />
+    <path d="M50 82h20v14H50z" fill="#E8B48C" />
+    <path d="M38 90q22 16 44 0l4 10q-26 18-52 0z" fill="#F2EDE0" />
+    <path d="M70 102l10 22H66l-3-20z" fill="#F2EDE0" />
+    <path d="M36 58c-7-3-8 11 1 12M84 58c7-3 8 11-1 12" fill="#E8B48C" />
+    <path d="M60 30c-17 0-25 12-25 30s11 33 25 33 25-15 25-33-8-30-25-30z" fill="#E8B48C" />
+    {/* Straw-coloured, and it won't go flat. */}
+    <path d="M38 46q2-12 16-12l-4-9 12 6 6-10 2 11q12 3 12 16-10-8-20-5-12-4-24 3z" fill="#F4CE5A" />
+    <Eyes mood={mood} y={62} gap={11} />
+    <path d={mood === 'bad' ? 'M42 51l12-3M78 51l-12-3' : 'M42 51q6-6 12-2M78 49q-6-4-12 1'} stroke="#B58A2E" strokeWidth={3.2} />
+    <path d="M59 67q-2 7 4 6" strokeWidth={2.8} />
+    <Mouth mood={mood} y={80} w={17} />
+    <Cheeks y={74} gap={16} />
+    <g fill="#8A6A4A" stroke="none">
+      <circle cx={45} cy={71} r={1.2} />
+      <circle cx={50} cy={74} r={1.2} />
+      <circle cx={75} cy={71} r={1.2} />
+      <circle cx={70} cy={74} r={1.2} />
+    </g>
+    {/* The goggles stay up. Mirrors are for people who miss. */}
+    <path d="M32 44q28-12 56 0" stroke="#3A2A1C" strokeWidth={6} />
+    <g fill="#BFE9FF" strokeWidth={3}>
+      <ellipse cx={49} cy={37} rx={10} ry={8} />
+      <ellipse cx={71} cy={37} rx={10} ry={8} />
+    </g>
+    <path d="M45 35l5-3M67 35l5-3" stroke="#FFF" strokeWidth={2.4} />
+    {/* The medal, out of its sock for the occasion. */}
+    <path d="M30 100l5 12 5-12z" fill="#FF5A6B" />
+    <circle cx={35} cy={116} r={6} fill="#FFD60A" />
+  </Ink>
+);
+
+/** An eye of the thing underneath. It's shut when it's pleased, and tiny when it isn't. */
+const peeper = (x: number, y: number, r: number, mood: string) => (
+  <g>
+    <circle cx={x} cy={y} r={r} fill="#FFF" />
+    {mood === 'good' ? <path d={`M${x - r * 0.55} ${y + 1}q${r * 0.55} ${-r * 0.8} ${r * 1.1} 0`} /> : <circle cx={x} cy={y} r={mood === 'bad' ? r * 0.22 : r * 0.42} fill={INK} stroke="none" />}
+  </g>
+);
+
+/** Far too much of something, holding up a face that it cut out of a magazine. */
+const Anthropomorph: Drawing = ({ mood }) => (
+  <Ink>
+    <path d="M20 66Q2 58 8 38q2-8 9-4-5 12 8 18M100 66q18-8 12-28-2-8-9-4 5 12-8 18M34 34Q22 20 30 8M86 34q12-14 4-26" stroke={INK} strokeWidth={12} />
+    <path d="M20 66Q2 58 8 38q2-8 9-4-5 12 8 18M100 66q18-8 12-28-2-8-9-4 5 12-8 18M34 34Q22 20 30 8M86 34q12-14 4-26" stroke="#19D3C5" strokeWidth={6} />
+    <path d="M8 124c0-20 8-30 10-50 2-30 18-48 42-48s40 18 42 48c2 20 10 30 10 50z" fill="#19D3C5" />
+    {peeper(31, 49, 10, mood)}
+    {peeper(89, 49, 10, mood)}
+    {peeper(60, 35, 8, mood)}
+    {/* Its hat, and some slime. */}
+    <path d="M38 25h44M45 25q0-19 15-19t15 19z" fill="#3A3346" />
+    <g fill="#C4F000" strokeWidth={2.2}>
+      <path d="M20 96q6 10 0 13t-6-3q1-5 6-10z" />
+      <path d="M101 98q5 9 0 12t-5-3q1-4 5-9z" />
+    </g>
+    <path d="M18 82q10 26 26 16M102 82q-10 26-26 16" fill="none" />
+    <path d="M20 84l6 9 3-6 4 10 4-5 3 8M100 84l-6 9-3-6-4 10-4-5-3 8" stroke="#FFF" strokeWidth={3} />
+    {/* The stick, the hand, the face it cut out of a magazine. */}
+    <g transform={mood === 'bad' ? 'rotate(14 60 90) translate(10 6)' : 'rotate(-4 60 74)'}>
+      <path d="M60 94v30" stroke={INK} strokeWidth={9} />
+      <path d="M60 94v30" stroke="#C98B4B" strokeWidth={4} />
+      <path d="M60 46c-17 0-24 11-24 27s11 29 24 29 24-13 24-29-7-27-24-27z" fill="#FFD7B5" />
+      <path d="M36 66q-2-26 24-24t24 24q-12-4-18-14-12 14-30 14z" fill="#8A4B2A" />
+      <Eyes mood="calm" y={72} gap={9} />
+      <path d="M46 83q14 16 28 0z" fill="#FFF" />
+      <path d="M53 84v6M60 84v8M67 84v6" strokeWidth={1.6} />
+    </g>
+    <path d="M60 105l-13-7v14zM60 105l13-7v14z" fill="#FF5A4A" strokeWidth={2.8} />
+    <path d="M52 112q-10 2-8 9t16 5 15-7-9-8z" fill="#19D3C5" />
+    <path d="M50 114v6M57 113v7" strokeWidth={2.4} />
+  </Ink>
+);
+
+/** A hat that casts a shadow, one eyepiece for reading faces, and a poster of a man who's mostly chin. */
+const Anita: Drawing = ({ mood }) => (
+  <Ink>
+    <path d="M8 124c2-22 18-32 40-34h24c22 2 38 12 40 34z" fill="#3C4A52" />
+    <path d="M14 108q8-18 28-18l4 12q-16 0-24 14zM106 108q-8-18-28-18l-4 12q16 0 24 14z" fill="#9AA7AE" strokeWidth={3} />
+    <path d="M50 82h20v14H50z" fill="#C98B62" />
+    <path d="M36 60c-8-2-12 30-4 36M84 60c8-2 12 30 4 36" fill="#2A1B14" />
+    <path d="M60 34c-17 0-24 11-24 28s10 31 24 31 24-14 24-31-7-28-24-28z" fill="#C98B62" />
+    <Eyes mood={mood} y={62} gap={11} />
+    <path d={mood === 'good' ? 'M42 52q6-5 12-1M78 50q-6-4-12 1' : 'M42 52l12 3M78 48q-6-2-12 5'} stroke="#2A1B14" strokeWidth={3.2} />
+    <path d="M59 67q-2 6 3 6" strokeWidth={2.8} />
+    <Mouth mood={mood} y={80} />
+    {/* The eyepiece. */}
+    <circle cx={71} cy={62} r={10} fill="#7FE3FF" fillOpacity={0.35} stroke="#FFD60A" strokeWidth={3.4} />
+    <path d="M81 62h9" stroke="#FFD60A" strokeWidth={3.4} />
+    <g transform="translate(0 -4)">
+    <path d="M14 46q46-14 92 0-10 8-20 4H34q-10 4-20-4z" fill="#E0A63C" />
+    <path d="M32 46c0-24 8-34 14-34q14 8 28 0c6 0 14 10 14 34q-28-8-56 0z" fill="#E0A63C" />
+    <path d="M33 40q27-8 54 0" stroke="#3C4A52" strokeWidth={6} />
+    </g>
+    <g transform="rotate(8 98 104)">
+      <path d="M84 88h26v32H84z" fill="#FFF3D9" />
+      <circle cx={97} cy={101} r={6} fill="#E8B48C" strokeWidth={2} />
+      <path d="M92 107q5 9 10 0" fill="#E8B48C" strokeWidth={2} />
+      <path d="M89 93h16M89 116h16" strokeWidth={2.2} />
+    </g>
+  </Ink>
+);
+
+/** A crown of honeycomb, a high collar from the old days, and Keith. */
+const Queen: Drawing = ({ mood }) => (
+  <Ink>
+    <path d="M28 96C10 80 14 52 30 46l8 40zM92 96c18-16 14-44-2-50l-8 40z" fill="#5B2A7A" />
+    <path d="M10 124c2-22 18-32 38-34h24c20 2 36 12 38 34z" fill="#8B3FB0" />
+    <path d="M44 92l16 20 16-20" fill="#FFD60A" />
+    <path d="M50 82h20v14l-10 10-10-10z" fill="#E2B08A" />
+    <path d="M34 56C24 80 30 92 40 96l4-40zM86 56c10 24 4 36-6 40l-4-40z" fill="#6A2440" />
+    <path d="M60 32c-16 0-24 12-24 29s10 31 24 31 24-14 24-31-8-29-24-29z" fill="#E2B08A" />
+    <path d="M36 52q2-18 24-18t24 18q-14 2-24-10-8 10-24 10z" fill="#6A2440" />
+    <Eyes mood={mood} y={61} gap={11} />
+    <path d="M44 55l-6-4M76 55l6-4" stroke="#C4F000" strokeWidth={3.4} />
+    <path d={mood === 'bad' ? 'M42 50l12 4M78 50l-12 4' : 'M42 50q6-4 12-1M78 50q-6-4-12-1'} stroke="#6A2440" strokeWidth={3} />
+    <path d="M59 66q-2 6 3 6" strokeWidth={2.8} />
+    <Mouth mood={mood} y={79} />
+    <Cheeks y={72} gap={15} />
+    {/* Honeycomb. It's what the gold ran to. */}
+    <path d="M36 36l-4-24 14 10 6-18 8 12 8-12 6 18 14-10-4 24q-24-10-48 0z" fill="#FFC53D" />
+    <path d="M52 24l8-5 8 5v7l-8 4-8-4z" fill="#FF9F1C" strokeWidth={2.4} />
+    {/* That's Keith. */}
+    <g transform="translate(99 72) rotate(-14)">
+      <ellipse cx={-2} cy={-8} rx={5} ry={7} fill="#E9FBFF" strokeWidth={2} />
+      <ellipse cx={6} cy={-7} rx={4} ry={6} fill="#E9FBFF" strokeWidth={2} />
+      <ellipse cx={1} cy={0} rx={11} ry={8} fill="#FFD60A" strokeWidth={2.6} />
+      <path d="M-1-7v14M6-6v12" strokeWidth={3} />
+      <circle cx={-6} cy={-2} r={1.4} fill={INK} stroke="none" />
+    </g>
+  </Ink>
+);
+
+export const SCIFI_ART = { mariner: Mariner, driverGuy: DriverGuy, flockhart: Flockhart, una: Una, wally: Wally, anthropomorph: Anthropomorph, anita: Anita, queen: Queen } satisfies Partial<Record<DriverId, Drawing>>;

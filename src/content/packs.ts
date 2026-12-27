@@ -16,7 +16,7 @@ export interface Pack {
 }
 
 export const PACKS: readonly Pack[] = [
-  { id: 'scifi', name: 'Sci-fi pack', places: 6, drivers: ['mariner', 'flockhart', 'driverGuy', 'una'] },
+  { id: 'scifi', name: 'Sci-fi pack', places: 8, drivers: ['mariner', 'flockhart', 'driverGuy', 'una', 'wally', 'anthropomorph', 'anita', 'queen'] },
   { id: 'movie', name: 'Movie pack', places: 8, drivers: ['val', 'shelley', 'colin', 'ruby', 'dash', 'hush', 'gloria', 'dennis'] },
 ];
 

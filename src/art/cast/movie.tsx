@@ -77,12 +77,12 @@ const Val: Drawing = ({ mood, forms }) => {
 /** Shower cap, a towel round her neck, and a dressing gown that's tied up to the chin. */
 const Shelley: Drawing = ({ mood }) => (
   <Ink>
-    <path d="M10 124c2-22 18-32 38-34h24c20 2 36 12 38 34z" fill="#FF5A92" />
-    <path d="M22 108l4 16M98 108l-4 16" stroke="#C92D68" strokeWidth={3} />
-    <path d="M50 82h20v14H50z" fill="#F0C3A0" />
+    {/* Straight out of the shower. */}
+    <path d="M50 82h20v9c4 6 14 7 24 9 14 3 20 10 21 24H5c1-14 7-21 21-24 10-2 20-3 24-9z" fill="#F0C3A0" />
+    <path d="M46 101l9 3M74 101l-9 3" stroke="#C99672" strokeWidth={2.4} />
     {/* The towel. She takes it seriously. */}
-    <path d="M36 89q24 14 48 0l8 8-8 27H70l-1-20q-9 3-18 0l-1 20H36l-8-27z" fill="#FFF" />
-    <path d="M38 112h11M71 112h11M38 117h11M71 117h11" stroke="#7C5CFF" strokeWidth={2.6} />
+    <path d="M27 108q33 11 66 0l3 16H24z" fill="#FFF" />
+    <path d="M26 115q34 10 68 0" stroke="#7C5CFF" strokeWidth={2.6} fill="none" />
     <path d="M36 58c-7-3-8 11 1 12M84 58c7-3 8 11-1 12" fill="#F0C3A0" />
     <path d="M60 30c-17 0-25 12-25 30s11 33 25 33 25-15 25-33-8-30-25-30z" fill="#F0C3A0" />
     {/* One bit got wet. */}
@@ -109,10 +109,10 @@ const Shelley: Drawing = ({ mood }) => (
       <circle cx={21} cy={74} r={3.2} />
       <circle cx={106} cy={52} r={3.8} />
     </g>
-    <g transform="translate(96 98)">
-      <path d="M-13 4q0 12 14 12t16-16q-6 5-12 3 4-5 2-10-3-7-10-5t-6 9q0 3 2 5-6-1-6 2z" fill="#FFD93D" strokeWidth={3} />
-      <path d="M-11-4l-9 2 9 5z" fill="#FF8A3D" strokeWidth={2.4} />
-      <circle cx={-4} cy={-8} r={1.8} fill={INK} stroke="none" />
+    <g transform="translate(93 101) scale(1.75)">
+      <path d="M-13 4q0 12 14 12t16-16q-6 5-12 3 4-5 2-10-3-7-10-5t-6 9q0 3 2 5-6-1-6 2z" fill="#FFD93D" strokeWidth={1.9} />
+      <path d="M-11-4l-9 2 9 5z" fill="#FF8A3D" strokeWidth={1.6} />
+      <circle cx={-4} cy={-8} r={1.6} fill={INK} stroke="none" />
     </g>
   </Ink>
 );
@@ -281,23 +281,27 @@ const Hush: Drawing = ({ mood }) => (
 /** A beige anorak, thinning hair and a paper number. Look straight at him. */
 const Dennis: Drawing = ({ mood }) => (
   <Ink>
-    <path d="M10 124c2-22 18-31 40-34h20c22 3 38 12 40 34z" fill="#8A7A66" />
+    {/* Wardrobe gave him the brown one. Wardrobe always gives him the brown one. */}
+    <path d="M10 124c2-22 18-31 40-34h20c22 3 38 12 40 34z" fill="#8A5F43" />
     <path d="M50 80h20v20H50z" fill="#E9B995" />
-    <path d="M40 90l20 12 20-12 6 8-26 18-26-18z" fill="#A89880" />
-    <path d="M60 114v10" strokeWidth={3} />
+    <path d="M42 90l18 34 18-34-8-3H50z" fill="#FFF8E8" />
+    <path d="M42 90l18 10-10 9zM78 90l-18 10 10 9z" fill="#FFF8E8" strokeWidth={3} />
+    <path d="M57 101h6l3 23H54z" fill="#E4573D" strokeWidth={2.8} />
     <path d="M36 58c-9-4-10 13 1 14M84 58c9-4 10 13-1 14" fill="#E9B995" />
     <path d="M60 28c-18 0-25 13-25 32s11 32 25 32 25-13 25-32-7-32-25-32z" fill="#E9B995" />
     {/* A side parting, doing its best. */}
-    <path d="M35 52c-2-18 10-27 25-27s27 9 25 27q-5-10-10-13-14 8-32 4-5 3-8 9z" fill="#7A5C45" />
+    <path d="M35 54c-4-22 8-31 27-31 18 0 27 11 23 31q-4-12-10-15-16 8-32 3-5 4-8 12z" fill="#6B4A32" />
     <path d="M45 31q14-6 30 3" stroke="#A8876B" strokeWidth={3} />
     <Eyes mood={mood} y={60} gap={11} />
     <path d={mood === 'good' ? 'M42 48q6-5 12-2M78 48q-6-5-12-2' : 'M42 52q6-5 12-4M78 52q-6-5-12-4'} stroke="#5E4535" strokeWidth={3} />
     <path d="M60 62q-3 10 3 10" strokeWidth={2.8} />
-    <Mouth mood={mood} y={81} w={9} />
+    <Mouth mood={mood} y={81} w={11} />
     <Cheeks y={73} gap={16} />
-    {/* Extra number 387. */}
-    <path d="M76 104h24v15H76z" fill="#FFF8E8" strokeWidth={2.8} />
-    <path d="M80 108h5l-3 8M88 108v8h3v-8h-3M95 108h4l-3 8" strokeWidth={2} />
+    {/* Extra number 37, pinned on well inside the picture, so it can be read by whoever never looks. */}
+    <circle cx={83} cy={104} r={11} fill="#FFD60A" strokeWidth={3} />
+    <text x={83} y={108.5} textAnchor="middle" fontSize={13} fontWeight={900} fontFamily="system-ui, sans-serif" fill={INK} stroke="none">
+      37
+    </text>
   </Ink>
 );
 

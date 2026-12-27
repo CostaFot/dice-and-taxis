@@ -29,8 +29,8 @@ export const ONAIR_TRAITS: readonly Trait[] = [
   {
     id: 'straightThrough',
     name: 'Straight through',
-    blurb: 'Two in five arguments and crimes miss.',
-    avoids: { chance: 0.4, tags: ['conflict', 'crime'], text: 'Something was about to happen to {driver}. It went straight through her.' },
+    blurb: 'A third of arguments and crimes miss.',
+    avoids: { chance: 2 / 6, tags: ['conflict', 'crime'], text: 'Something was about to happen to {driver}. It went straight through her.', missed: 'This one didn’t go through {driver}.' },
   },
 
   /* Viola Tantrum */
