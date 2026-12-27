@@ -144,6 +144,10 @@ From Costa's notes on the choices, 23 December 2026.
 - **A chance is High, Even or Low,** and never a percentage. 72% that goes wrong twice running feels
   like a cheat, and a number asks for sums. Even is anything between about one in three and two in
   three, and two dice never land near either edge. It's the same for a driver saying yes.
+- **On a stop it's a slanted stripe at the end of the name's line,** in the colours of the dice, and “Goes well” and
+  “Goes badly” are tinted green and red with a tick and a cross. Michael picked that out of three on 27 December 2026,
+  because it was all small brown writing. Something with no dice gets a grey stripe that says “No roll”, and something
+  certain says “Sure to go well” or badly on it. A driver saying yes and the inspector are still words in a sentence.
 - **It's the real chance, as far as you know.** What a driver's hiding is left out until you've found
   out, because a label that knew would give it away.
 - **Every button says what it could do to you:** the time and money if it goes well, and if it goes badly.

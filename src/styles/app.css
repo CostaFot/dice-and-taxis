@@ -1988,8 +1988,12 @@ q > .mention:first-child {
   color: var(--on-press);
 }
 
-.choice:active:not([aria-disabled='true']) :is(.choice-says, .choice-odds, .choice-odds *, .choice-goes) {
+.choice:active:not([aria-disabled='true']) :is(.choice-says, .choice-odds, .choice-odds *, .choice-goes, .goes-name) {
   color: inherit;
+}
+
+.choice:active:not([aria-disabled='true']) .choice-goes {
+  background: none;
 }
 
 /* Faded, apart from the reason. */
@@ -2036,13 +2040,64 @@ q > .mention:first-child {
 }
 
 /* The first is as wide as the longer one, so what they'd do lines up. */
+/* The name, with the stripe at the other end of its line. A long name pushes it onto the next one. */
+.choice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+
+.choice-tail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Tinted green or red, so which way is which can be seen without reading it. It reaches out into the button's padding,
+   so what they'd do has as much room as it did without. */
 .choice-goes {
   display: grid;
-  grid-template-columns: 66px 1fr;
-  gap: 8px;
+  grid-template-columns: 78px 1fr;
+  align-items: center;
+  gap: 4px;
+  margin-inline: -8px;
+  padding: 0 4px 1px;
+  border-radius: 5px;
   font-size: 15px;
   line-height: 1.1;
   color: var(--ink-2);
+}
+
+.goes-well {
+  background: var(--good-soft);
+}
+
+.goes-badly {
+  background: var(--bad-soft);
+}
+
+.goes-name {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.goes-name svg {
+  stroke-width: 4;
+}
+
+.goes-well .goes-name {
+  color: var(--good);
+}
+
+.goes-badly .goes-name {
+  color: var(--bad);
 }
 
 /* The words say how likely it is. The colour's only there to help. */
@@ -2050,16 +2105,43 @@ q > .mention:first-child {
   font-weight: 700;
 }
 
-.choice .chance-high {
-  color: var(--good);
+/* A slanted stripe in the colours of the dice, which are the same at any hour. It isn't a button, so what's under it is
+   a line and not an edge. */
+.stripe {
+  position: relative;
+  isolation: isolate;
+  margin-left: auto;
+  padding: 2px 11px 4px;
+  color: var(--outline);
+  font: italic 800 16px/1 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.choice .chance-even {
-  color: var(--warn);
+.stripe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-bottom: 3px solid var(--outline);
+  background: var(--stripe);
+  transform: skewX(-14deg);
 }
 
-.choice .chance-low {
-  color: var(--bad);
+.chance-high {
+  --stripe: var(--brilliant);
+}
+
+.chance-even {
+  --stripe: var(--cab);
+}
+
+.chance-low {
+  --stripe: var(--disaster);
+}
+
+.stripe-none {
+  --stripe: var(--no-roll);
 }
 
 .odds-good,
@@ -3064,23 +3146,14 @@ q > .mention:first-child {
   }
 }
 
-/* Two buttons that both roll are four lines each, which leaves too little for what's happening. On a short screen
-   how likely it is goes up next to the name. */
+/* Two buttons that both roll leave too little for what's happening on a short screen, so the question goes. */
 @container phone (max-height: 740px) {
-  .choices:has(.choice:nth-child(2) .choice-goes) .choice:has(.choice-goes) {
-    grid-template-columns: 1fr auto;
-    column-gap: 8px;
+  .stripe {
+    padding: 0 9px 2px;
+    font-size: 14px;
   }
-  .choices:has(.choice:nth-child(2) .choice-goes) .choice:has(.choice-goes) > * {
-    grid-column: 1 / -1;
-  }
-  .choices:has(.choice:nth-child(2) .choice-goes) .choice:has(.choice-goes) > .choice-label {
-    grid-column: 1;
-  }
-  .choices:has(.choice:nth-child(2) .choice-goes) .choice:has(.choice-goes) > .choice-label + .choice-odds {
-    grid-column: 2;
-    justify-content: flex-end;
-    align-self: center;
+  .choice-head {
+    row-gap: 0;
   }
   .sheet-encounter .actions:has(.choice:nth-child(2) .choice-goes) .asks-you {
     display: none;
