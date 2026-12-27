@@ -1542,8 +1542,8 @@ day was no decision. He wants booking them to be something you try for, without 
 - **Four stars started at ƒ10 extra and went to ƒ20** the same day, because at about ƒ45 they were still an easy
   choice. Now they usually ask about ƒ55 on that first journey.
 - **Every appointment pays ƒ10 more,** to make up for it. Over 1,000 new players' days in Normal City, the bot that
-  reads the cards finishes 33 in 100, where it was 36, and the quicker one 36, where it was 42. In Eldritch City it's
-  20, where it was 24, and 26, where it was 30.
+  reads the cards finishes 33 in 100, where it was 34, and the quicker one 39, where it was 40. In Eldritch City it's
+  22, where it was 25, and 26, where it was 29.
 - **The bots book five stars about half as often** on the first journey.
 
 ## Testers
