@@ -1135,6 +1135,10 @@ the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 - **A pack mixes its abilities** (Michael, 27 December 2026): some fixed, which are always the same, some random, and some
   situational, which count when something's true.
 - **Not many slow drivers** (Michael, 27 December 2026). The Movie pack has three out of eight, so treat that as the most.
+- **Every driver tests inside their star band** (Michael, 27 December 2026), measured the way the Movie pack was, below.
+- **No two drivers in a pack share a drawback** (Michael, 27 December 2026).
+- **An ability fits the driver's joke** and reads in two short sentences (Michael, 27 December 2026).
+- **Changes are agreed one driver at a time,** and built only when Michael says “go” (27 December 2026).
 - **The Movie pack is the baseline** for the others: 21 stars, and about 19.8 appointments added up across the eight (27 December). That's 2,000 bot days each, with nobody else about, at the same price and dice, and with the bot told that everybody has three stars. It judges an offer by its stars, so without that a change of rating changes the answer.
 
 ## Perks that change what's worth doing
