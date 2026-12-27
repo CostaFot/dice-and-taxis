@@ -278,4 +278,27 @@ const Hush: Drawing = ({ mood }) => (
   </Ink>
 );
 
-export const MOVIE_ART = { val: Val, shelley: Shelley, dash: Dash, colin: Colin, ruby: Ruby, hush: Hush } satisfies Partial<Record<DriverId, Drawing>>;
+/** A beige anorak, thinning hair and a paper number. Look straight at him. */
+const Dennis: Drawing = ({ mood }) => (
+  <Ink>
+    <path d="M10 124c2-22 18-31 40-34h20c22 3 38 12 40 34z" fill="#8A7A66" />
+    <path d="M50 80h20v20H50z" fill="#E9B995" />
+    <path d="M40 90l20 12 20-12 6 8-26 18-26-18z" fill="#A89880" />
+    <path d="M60 114v10" strokeWidth={3} />
+    <path d="M36 58c-9-4-10 13 1 14M84 58c9-4 10 13-1 14" fill="#E9B995" />
+    <path d="M60 28c-18 0-25 13-25 32s11 32 25 32 25-13 25-32-7-32-25-32z" fill="#E9B995" />
+    {/* A side parting, doing its best. */}
+    <path d="M35 52c-2-18 10-27 25-27s27 9 25 27q-5-10-10-13-14 8-32 4-5 3-8 9z" fill="#7A5C45" />
+    <path d="M45 31q14-6 30 3" stroke="#A8876B" strokeWidth={3} />
+    <Eyes mood={mood} y={60} gap={11} />
+    <path d={mood === 'good' ? 'M42 48q6-5 12-2M78 48q-6-5-12-2' : 'M42 52q6-5 12-4M78 52q-6-5-12-4'} stroke="#5E4535" strokeWidth={3} />
+    <path d="M60 62q-3 10 3 10" strokeWidth={2.8} />
+    <Mouth mood={mood} y={81} w={9} />
+    <Cheeks y={73} gap={16} />
+    {/* Extra number 387. */}
+    <path d="M76 104h24v15H76z" fill="#FFF8E8" strokeWidth={2.8} />
+    <path d="M80 108h5l-3 8M88 108v8h3v-8h-3M95 108h4l-3 8" strokeWidth={2} />
+  </Ink>
+);
+
+export const MOVIE_ART = { val: Val, shelley: Shelley, dash: Dash, colin: Colin, ruby: Ruby, hush: Hush, dennis: Dennis } satisfies Partial<Record<DriverId, Drawing>>;

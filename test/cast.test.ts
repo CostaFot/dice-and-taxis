@@ -220,6 +220,7 @@ const SAYINGS: Partial<Record<DriverId, readonly [string, string, string]>> = {
   colin: ['I’ve shot at thirty heroes, and they’re all doing really well.', 'Missed! Don’t worry, I always do.', 'Mind how you go. If you hear of a job with a pension, do say.'],
   ruby: ['I’m a normal person with a normal car. Please don’t look at either.', 'Cut! Sorry. Habit.', 'Goodbye, darling. You never saw me. Tell nobody called anything.'],
   hush: ['Somebody moved my mug. I’m making enquiries.', 'Nobody else needs to move anything.', 'You were never in my car. It was a pleasure.'],
+  dennis: ['I’ve been in four hundred films. You may have seen my shoulder.', 'Did anybody see that? Anybody at all?', 'This is you. I’ll wave. You needn’t look.'],
   val: ['I’ve gone through most kinds of window. Yours winds down, which is nice.', 'First take! I never get it on the first take.', 'Out you get. Remember to roll when you land.'],
   una: ['I wonder how many journeys begin with someone waiting. So far, all of them.', 'We made it. That is something. I am not sure what.', 'I hope someone is waiting for you.'],
 };
@@ -356,7 +357,7 @@ describe('what they’re known for saying', () => {
 
   it('is there for everybody who says goodbye', () => {
     expect(DRIVERS.filter((d) => d.farewell && !d.city && !SAYINGS[d.id]).map((d) => d.id)).toEqual([]);
-    expect(Object.keys(SAYINGS)).toHaveLength(49);
+    expect(Object.keys(SAYINGS)).toHaveLength(50);
   });
 });
 

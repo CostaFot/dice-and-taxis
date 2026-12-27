@@ -9,7 +9,7 @@ import { RELEASES, VERSION } from '../content/changes.ts';
 import { CITIES } from '../content/cities.ts';
 import { COMPANIES } from '../content/companies.ts';
 import { DRIVERS } from '../content/drivers.ts';
-import { PACK_PLACES, PACKED, PACKS } from '../content/packs.ts';
+import { PACKED, PACKS } from '../content/packs.ts';
 import { POWERS } from '../content/powers.ts';
 import { introduced } from '../game/companies.ts';
 import { isOpenBook, outAfter, tripsSoFar } from '../game/familiar.ts';
@@ -176,7 +176,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
           </div>
         )}
       </section>
-      {packs.map(({ id, name, people }) => (
+      {packs.map(({ id, name, places, people }) => (
         <section key={id} className="people pack">
           <h2>
             {name}
@@ -187,7 +187,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
           </h2>
           <div className="people-grid">
             {people.map((d) => (save.met.includes(d.id) ? face(d) : <Unmet key={d.id} who={d} save={save} />))}
-            {Array.from({ length: PACK_PLACES - people.length }, (_, i) => (
+            {Array.from({ length: places - people.length }, (_, i) => (
               <button key={i} type="button" className="unreleased" aria-label="To be released" popoverTarget={UNRELEASED}>
                 <Icon name="hourglass" size={22} />
               </button>

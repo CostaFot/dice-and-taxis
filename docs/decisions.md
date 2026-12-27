@@ -1127,12 +1127,12 @@ anybody chooses.
 From Michael, 26 December 2026. Some drivers go together, and the home screen shows them by pack under everybody else:
 the Sci-fi pack and the Movie pack. `packs.ts` has who's in which.
 
-- **A pack has six places,** one for each number of stars and a second for one star or two, so that one day a whole day could be played with it.
+- **A full pack is eight,** 1, 1, 2, 2, 3, 3, 4 and 5 stars (Michael, 27 December 2026), so that one day a whole day could be played with it. Sci-fi still has six places until its turn.
 - **A place with nobody in it yet says it's to be released,** and isn't counted until there is somebody.
 - **It's only a way of showing them.** Nothing's locked or bought, and nobody turns up any more or less often.
   They're out of the main grid, and still count towards everybody you've met.
-- **Later:** playing a day with one pack, once you've got all of it, and anything to do with buying.
-- Neither pack fits that since everybody was rated again. It waits for the roster to be put right.
+- **Later:** playing a day with one pack, and anything to do with buying. Proposed, and not yet agreed: it opens once you've met all eight, only they turn up, three at a time with at least one of one or two stars, and they come back sooner.
+- **The Movie pack is the baseline** for the others: 21 stars, and about 20.5 appointments added up across the eight (27 December). That's 2,000 bot days each, with nobody else about, at the same price and dice, and with the bot told that everybody has three stars. It judges an offer by its stars, so without that a change of rating changes the answer.
 
 ## Perks that change what's worth doing
 
@@ -1451,17 +1451,23 @@ carried on with like any other (`src/ui/back.ts`).
 
 ## The Movie pack
 
-Michael, 26 December 2026. Who they are is in [cast.md](cast.md).
+Michael, 26 and 27 December 2026. Who they are is in [cast.md](cast.md). The ratings and abilities were agreed one at a time.
 
-- **Shelley** takes 1 off her first roll of a ride and adds 4 to the rest. A choice with no roll doesn't use the 1 up.
-  On the day’s last ride her first roll gets 2 added, and that’s hidden. It was 2 off and 3 on, until Michael said that she
-  was too weak, the same day.
-- **Dash** adds 3 while you’re going to be late. A total over 12 then, with stars and everything, trips him, and the rest
-  of the road takes a quarter longer. It’s decided when the dice are thrown, and happens once a ride. He’s a driver with a
-  meter, so like the others he doesn’t turn up until level 4.
-- **Colin** never rolls a disaster or a brilliant, adds 2, and two dice the same are rough.
-- **Ruby** drives 25% faster, and a brilliant roll costs 3 minutes of autographs.
-- **Mr Hush** adds 3 to every roll after a rough one or a disaster, until you get out.
+| Stars | Driver | What they do |
+| --- | --- | --- |
+| 1 | Dennis Nobody, new | Takes 2 off his first roll of a ride and drives 15% slower. Hiding: adds 3 to crowds. |
+| 1 | Gloria Flash | As she was. |
+| 2 | Shelley | Takes 1 off her first roll of a ride, adds 2 to the rest, drives 10% slower. Hiding: adds 2 at the last stop of the day. |
+| 2 | Colin | Never a disaster or brilliant, adds 2, two dice the same are rough, drives 15% slower. |
+| 3 | Ruby | Drives 15% faster, and a brilliant roll costs 3 minutes of autographs. |
+| 3 | Val | Three dice, kept. Over 10 sets the car on fire. Drives 15% slower. |
+| 4 | Dash | Drives 20% faster, adds 1, and 3 more while late. Over 12 then trips him. |
+| 5 | Mr Hush | Adds 2 to every roll, and 3 more once anything's gone wrong. |
+
+- **Final girl** used to add 2 to her first roll of the day's last ride. A final girl makes it to the end.
+- **What a driver says about being on fire** is said once a ride, now that Val is alight more often.
+- **Val and Dash changed companies,** to the Crown and the Guild, to keep the three level. Dennis drives for the Guild.
+- **Dennis's two lines of his sheet** were approved. Claude wrote the rest of him, and drew and scored him.
 - **Claude picked** their prices and temperaments, their lines beyond the ones Michael approved, their pictures and music.
   Claude also took Flockhart’s price down from 1.05 to 0.9, to go with her two stars, and Good shepherd now adds 4 to
   crowds, animals, traffic and finding the way, where it added 3 to the first two, because Michael said that she was too

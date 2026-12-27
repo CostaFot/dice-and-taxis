@@ -63,6 +63,7 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   missBehave: 'velocity',
   shoggoth: 'guild',
   gillworthy: 'guild',
+  dennis: 'guild',
 
   // Two.
   steve: 'crown',
@@ -74,7 +75,6 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   cabby: 'velocity',
   handbrake: 'velocity',
   gary: 'velocity',
-  dash: 'velocity',
   rex: 'velocity',
   lyra: 'velocity',
   cardboard: 'guild',
@@ -83,18 +83,17 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   stavros: 'guild',
   teddy: 'guild',
   altitude: 'guild',
+  colin: 'crown',
+  shelley: 'velocity',
 
   // Three.
-  colin: 'crown',
   snooze: 'crown',
   singh: 'crown',
   flockhart: 'crown',
   doris: 'crown',
   gearshift: 'crown',
   overdrive: 'crown',
-  hush: 'crown',
   kev: 'velocity',
-  shelley: 'velocity',
   ruby: 'velocity',
   alex: 'velocity',
   momentum: 'velocity',
@@ -108,6 +107,7 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   madoria: 'guild',
   mariner: 'guild',
   morrow: 'guild',
+  val: 'crown',
 
   // Four.
   dunmores: 'crown',
@@ -122,12 +122,12 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   priya: 'velocity',
   kenji: 'velocity',
   vellum: 'velocity',
-  val: 'guild',
   norman: 'guild',
   maximus: 'guild',
   bernadette: 'guild',
   flashstep: 'guild',
   hexa: 'guild',
+  dash: 'guild',
 
   // Five.
   blur: 'crown',
@@ -137,4 +137,5 @@ export const WORKS_FOR: Record<DriverId, CompanyId> = {
   hester: 'guild',
   grit: 'guild',
   pompom: 'guild',
+  hush: 'crown',
 };

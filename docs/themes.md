@@ -785,6 +785,17 @@ A slow, heavy night-club beat that waits, then drops. It’s in no hurry until s
 - **Fantasy City:** Low viols and one great drum, waiting. Somebody is about to be sorry.
 - **Eldritch City:** The hotel band keeps very quiet, and then the whole cellar comes in at once.
 
+## Dennis Nobody
+
+A polite little phrase with a long wait after it, in case anybody was going to answer.
+
+`G4*2 A4*2 B4*4 . . . . G4*2 A4*2 | C5*4 B4*4 . . . . . . . .`
+
+- **Normal City:** A café trio. The clarinet plays a bit, waits for somebody to notice, and tries again.
+- **Future City:** A polite machine says its bit, waits for a reply, and says it again.
+- **Fantasy City:** One small recorder at the back of the pit. It stops to see whether anybody heard.
+- **Eldritch City:** A seaside tea dance, for a guest the waiter keeps walking past.
+
 ## Inspector Yesterday
 
 This one goes under whatever the driver's playing, in their time and in a key that suits it. Low, slow and in no doubt at all, because he’s got the form. It’s the same backwards as forwards, and so’s his clockwork. He never hurries. There just gets to be more of him.

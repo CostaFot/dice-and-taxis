@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { PACK_PLACES, PACKED, PACKS } from '../src/content/packs.ts';
+import { driver } from '../src/content/drivers.ts';
+import { PACKED, PACKS } from '../src/content/packs.ts';
 
 describe('packs', () => {
   it('never have the same driver twice', () => {
@@ -7,10 +8,13 @@ describe('packs', () => {
   });
 
   it('only have so many places', () => {
-    for (const pack of PACKS) expect(pack.drivers.length, pack.name).toBeLessThanOrEqual(PACK_PLACES);
+    for (const pack of PACKS) expect(pack.drivers.length, pack.name).toBeLessThanOrEqual(pack.places);
   });
 
-  // One of each number of stars, and a second with one or two. Neither pack fits that since everybody was rated
-  // again, and it waits for the roster to be put right.
-  it.todo('have one of each number of stars and a second one or two, once they’re full');
+  // The other packs wait their turn.
+  it('has two of each of the lower ratings in a full pack of eight', () => {
+    for (const pack of PACKS.filter(({ places, drivers }) => places === 8 && drivers.length === 8)) {
+      expect(pack.drivers.map((id) => driver(id).stars).toSorted(), pack.name).toEqual([1, 1, 2, 2, 3, 3, 4, 5]);
+    }
+  });
 });

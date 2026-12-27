@@ -53,14 +53,22 @@ describe('Shelley', () => {
     const run = riding('shelley');
     past(run, [3, 3]);
     stop(run, [3, 3]);
-    expect(active(run).roll!.total).toBe(6 + 4);
+    expect(active(run).roll!.total).toBe(6 + 2);
   });
 
-  it('adds 1 to her first roll on the day’s last ride', () => {
+  it('gets 2 more at the last stop of the day, and not before', () => {
     const run = riding('shelley');
     run.journeys = run.index + 1;
+    rideOf(run).stops = [0.9];
+    past(run, [3, 3]);
+    rideOf(run).stops = [];
     stop(run, [3, 3]);
-    expect(active(run).roll!.total).toBe(6 + 1);
+    expect(active(run).roll!.total).toBe(6 + 2 + 2);
+    const early = riding('shelley');
+    early.journeys = early.index + 1;
+    rideOf(early).stops = [0.9];
+    stop(early, [3, 3]);
+    expect(active(early).roll!.total).toBe(6 - 1);
   });
 });
 
@@ -92,7 +100,7 @@ describe('Dash', () => {
         return active(run).roll!.tripped;
       }).length;
     expect(trips(() => {})).toBe(0);
-    expect(trips(late)).toBe(6);
+    expect(trips(late)).toBe(15);
   });
 
   it('drives the rest of the way a quarter slower, once, and pays ƒ10 the once', () => {

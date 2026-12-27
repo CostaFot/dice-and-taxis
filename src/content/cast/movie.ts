@@ -6,14 +6,14 @@ import { he, she } from './pronouns.ts';
 
 export const MOVIE_TRAITS: readonly Trait[] = [
   /* Val Headfirst */
-  { id: 'bigFinish', name: 'Big finish', blurb: 'Rolls three dice. Over 12, the car catches fire, and the next roll is one die.', keepsAll: true, overheats: 12 },
+  { id: 'bigFinish', name: 'Big finish', blurb: 'Drives 15% slower. Rolls three dice. Over 10 starts a fire, then one die.', keepsAll: true, overheats: 10, drive: 1.15 },
   { id: 'stuntFee', name: 'Stunt fee', blurb: 'You get ƒ10 every time the car catches fire. Somebody was filming.', fireFee: { money: 10, label: 'Stunt fee' } },
   /* Shelley Rightback */
-  { id: 'firstToGo', name: 'First to go', blurb: 'Takes 1 off her first roll of a ride. Adds 4 to every roll after it.', when: { first: -1 }, laterRolls: 4 },
-  { id: 'finalGirl', name: 'Final girl', blurb: 'On the day’s last ride, adds 2 to her first roll.', when: { finale: 2 } },
+  { id: 'firstToGo', name: 'First to go', blurb: 'Drives 10% slower. Takes 1 off her first roll, and adds 2 after it.', when: { first: -1 }, laterRolls: 2, drive: 1.1 },
+  { id: 'finalGirl', name: 'Final girl', blurb: 'Adds 2 at the last stop of the day.', when: { finale: 2 } },
 
   /* Dash Sterling */
-  { id: 'ownStunts', name: 'Does his own stunts', short: 'Own stunts', blurb: 'Late? Adds 3. Go over 12 and he trips, then drives 25% slower.', when: { late: 3 }, trips: 12 },
+  { id: 'ownStunts', name: 'Does his own stunts', short: 'Own stunts', blurb: 'Drives 20% faster. Adds 1, and 3 more if late. Over 12 trips him: 25% slower.', when: { always: 1, late: 3 }, trips: 12, drive: 0.8 },
   { id: 'noDouble', name: 'Won’t use a double', short: 'No double', blurb: 'You get ƒ10 when he trips. The insurers hate it.', tripFee: { money: 10, label: 'Insurance, to keep quiet' } },
 
   /* Colin */
@@ -21,9 +21,10 @@ export const MOVIE_TRAITS: readonly Trait[] = [
     id: 'neverHits',
     name: 'Never hits anything',
     short: 'Always misses',
-    blurb: 'Never a disaster or brilliant. Adds 2, but a double always misses.',
+    blurb: 'Drives 15% slower. Adds 2. No disasters or brilliants. Doubles miss.',
     middling: true,
     doubleMisses: true,
+    drive: 1.15,
     when: { always: 2 },
     remarks: { double: 'Point blank! That’s a personal best.' },
   },
@@ -33,8 +34,8 @@ export const MOVIE_TRAITS: readonly Trait[] = [
   {
     id: 'autographs',
     name: 'Autographs',
-    blurb: 'Drives 25% faster. A brilliant roll makes her laugh, and autographs cost 3 minutes.',
-    drive: 0.75,
+    blurb: 'Drives 15% faster. A brilliant roll makes her laugh, and autographs cost 3 minutes.',
+    drive: 0.85,
     minutes: { brilliant: 3 },
     aside: 'Somebody knew that laugh. {driver} signed some autographs.',
     remarks: { brilliant: 'Oh, fine. Who’s got a pen?' },
@@ -45,11 +46,15 @@ export const MOVIE_TRAITS: readonly Trait[] = [
   {
     id: 'goodMug',
     name: 'The good mug',
-    blurb: 'Once anything goes wrong, adds 3 to every roll after it.',
-    when: { sinceWrong: 3 },
+    blurb: 'Adds 2 to every roll. Once anything goes wrong, adds 3 more.',
+    when: { always: 2, sinceWrong: 3 },
     remarks: { wrong: 'I was retired. I want you to remember that.' },
   },
   { id: 'professionalCourtesy', name: 'Professional courtesy', short: 'Courtesy', blurb: 'Adds 3 to crime. Criminals are very polite to him.', mods: { crime: 3 } },
+
+  /* Dennis Nobody */
+  { id: 'waitsForAction', name: 'Waits for action', blurb: 'Drives 15% slower. Takes 2 off his first roll of a ride.', drive: 1.15, when: { first: -2 } },
+  { id: 'backgroundArtist', name: 'Background artist', short: 'Background', blurb: 'Adds 3 to crowds. He blends right in.', mods: { crowd: 3 } },
 ];
 
 export const MOVIE: readonly Driver[] = [
@@ -59,7 +64,7 @@ export const MOVIE: readonly Driver[] = [
     name: 'Val Headfirst',
     short: 'Val',
     pronouns: she,
-    stars: 4,
+    stars: 3,
     traits: ['bigFinish'],
     hidden: 'stuntFee',
     price: 1.05,
@@ -108,7 +113,7 @@ export const MOVIE: readonly Driver[] = [
     name: 'Shelley Rightback',
     short: 'Shelley',
     pronouns: she,
-    stars: 3,
+    stars: 2,
     traits: ['firstToGo'],
     hidden: 'finalGirl',
     price: 0.75,
@@ -157,7 +162,7 @@ export const MOVIE: readonly Driver[] = [
     name: 'Dash Sterling',
     short: 'Dash',
     pronouns: he,
-    stars: 2,
+    stars: 4,
     traits: ['ownStunts'],
     hidden: 'noDouble',
     price: 1,
@@ -207,7 +212,7 @@ export const MOVIE: readonly Driver[] = [
     onCard: 'Colin, Henchman No. 4',
     short: 'Colin',
     pronouns: he,
-    stars: 3,
+    stars: 2,
     traits: ['neverHits'],
     hidden: 'notWorthArresting',
     price: 0.85,
@@ -306,7 +311,7 @@ export const MOVIE: readonly Driver[] = [
     name: 'Mr Hush',
     short: 'Mr Hush',
     pronouns: he,
-    stars: 3,
+    stars: 5,
     traits: ['goodMug'],
     hidden: 'professionalCourtesy',
     price: 1.15,
@@ -348,6 +353,55 @@ export const MOVIE: readonly Driver[] = [
     cancelNews: 'Retired man asks about mug',
     farewell: 'You were never in my car. It was a pleasure.',
     review: { good: 'Sat still. Moved nothing. Excellent.', bad: 'Picked things up to look at them.' },
+  },
+  // Four hundred films, and never a line. Waiters can't see him either.
+  {
+    id: 'dennis',
+    name: 'Dennis Nobody',
+    short: 'Dennis',
+    pronouns: he,
+    stars: 1,
+    traits: ['waitsForAction'],
+    hidden: 'backgroundArtist',
+    price: 1,
+    willing: 0.95,
+    stubborn: 1,
+    patience: 5,
+    cancels: 0.03,
+    car: '#B9C7A0',
+    dice: '#6B5B95',
+    quote: 'I’ve been in four hundred films. You may have seen my shoulder.',
+    accept: ['Me? You mean me? Get in before you change your mind.', 'Lovely. Say when you’re ready. No, do say. I’ll wait.'],
+    reject: ['Sorry, no. I got more than that for standing still.', 'No, thank you. I do hope somebody else notices your offer.'],
+    leave: 'Dennis Nobody has gone. It is not clear when.',
+    idle: [
+      'I’ve been waiting to order since a wrap party in the spring.',
+      'Automatic doors don’t open for me. I go in behind somebody.',
+      'My big scene was crossing a road. I still practise it.',
+      'I’ve got a menu in the glovebox, in case a waiter comes.',
+    ],
+    says: {
+      default: [
+        'Sorry. Are you ready for me?',
+        'Shall I do something, or just stand there?',
+        'I’ve seen this happen. I was at the back.',
+        'When you’ve got a moment, there’s a thing.',
+        'I’ll act natural. It’s my best one.',
+      ],
+      traffic: 'A queue. I’m very good in a queue.',
+      route: 'I know this road. I walked across it for a week.',
+      police: 'I’m only passing through, officer. It’s what I do.',
+      crowd: 'A crowd! Now this I can do.',
+      animal: 'The dog can see me. That’s nice of it.',
+      mechanical: 'The car’s stopped. Did somebody say cut?',
+      conversation: 'Were you talking to me? Really?',
+    },
+    good: ['Did anybody see that? Anybody at all?', 'That went well. I hope it was filmed.'],
+    bad: ['Don’t worry. Nobody will have seen. I was driving.', 'Sorry. Can we go again from the top?'],
+    cancelReason: 'Still waiting to be told to start',
+    cancelNews: 'Nobody turns up for passenger',
+    farewell: 'This is you. I’ll wave. You needn’t look.',
+    review: { good: 'They looked right at me. Twice.', bad: 'They talked to the window. I get that a lot.' },
   },
 ];
 
@@ -432,6 +486,15 @@ export const MOVIE_DOSSIERS = {
       { title: 'The mug', text: 'It’s got a chip, and he knows exactly who did it.', says: 'We’ve spoken.' },
       { title: 'The old job', text: 'People still cross the road when they see him, and then apologise to the road.', says: 'Lovely people. Very quick on their feet.' },
       { title: 'The present', text: 'The mug was a gift from his dog. The dog paid for it. He never asked how.', says: 'He’s a good boy. I don’t pry.' },
+    ],
+  },
+  dennis: {
+    role: 'Film extra',
+    about: 'Quiet, hopeful and hard to spot. Has been in the back of four hundred films.',
+    facts: [
+      { title: 'The waiters', text: 'He once sat in a café until it closed. They put a chair on his table.', says: 'It’s a nice view from under a chair.' },
+      { title: 'The shoulder', text: 'He owns every film that it’s in, and he pauses them all at the right place.', says: 'There. No, you’ve missed it.' },
+      { title: 'The line', text: 'He had a line once. It was “Taxi!”, and they cut it. So he got one of his own.', says: 'Nobody can cut it now.' },
     ],
   },
 } satisfies Partial<Record<DriverId, Dossier>>;

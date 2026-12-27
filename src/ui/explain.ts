@@ -118,7 +118,7 @@ const faster = (drive: number): string => `${Math.round(Math.abs(1 - drive) * 10
 const WHEN: Record<Moment, [string, RegExp]> = {
   always: ['every roll', /every roll/i],
   first: ['the first roll of a ride', /first roll/i],
-  finale: ['the first roll of the day’s last ride', /last ride/i],
+  finale: ['the last stop of the day', /last stop of the day/i],
   afterGood: ['the roll after a good one', /the next/i],
   afterBad: ['the roll after a bad one', /after a bad/i],
   hurried: [`every roll when you’ve got fewer than ${SOON} minutes to spare`, /to spare/i],

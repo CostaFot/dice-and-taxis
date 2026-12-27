@@ -20,6 +20,8 @@ export const MOVIE_VOICES = {
   ruby: { hz: 214, range: 3.8, speed: 1.02, size: 0.94, breath: 0.2 },
   // Low, level and in no hurry.
   hush: { hz: 94, range: 0.9, speed: 0.78, size: 1.14, breath: 0.16 },
+  // Small, and it trails off.
+  dennis: { hz: 168, range: 1.4, speed: 0.94, size: 0.96, breath: 0.34 },
 } satisfies Partial<Record<DriverId, Voice>>;
 
 /** Instead of a horn she runs a shower, and the water hits the floor. */
@@ -68,7 +70,15 @@ const val: Sound = (k, t) => {
   return 1.6;
 };
 
-export const MOVIE_HORNS = { val, shelley, dash, colin, ruby, hush } satisfies Partial<Record<DriverId, Sound>>;
+/** A shop bell, from somebody coming in behind somebody else, and a small cough of an engine. */
+const dennis: Sound = (k, t) => {
+  bell(k, t, 990, 0.3, 0.3);
+  bell(k, t + 0.3, 1320, 0.25, 0.25);
+  engine(k, t + 0.55, { revs: [[0, 80], [0.35, 130]], vol: [[0.05, 0.3], [0.25, 0.25], [0.4, 0]] });
+  return 1.1;
+};
+
+export const MOVIE_HORNS = { val, shelley, dash, colin, ruby, hush, dennis } satisfies Partial<Record<DriverId, Sound>>;
 
 export const MOVIE_RADIOS = {
   /** Very gentle easy listening. She says she's had enough excitement. */
@@ -110,6 +120,15 @@ export const MOVIE_RADIOS = {
     parts: [
       part(strings, 0.22, 'C5 - - - E5 - G5 - | A5 - - - G5 - - - | F5 - E5 - D5 - C5 - | D5 - - - - - . .'),
       part(piano, 0.2, 'C3 G3 E4 G3 C3 G3 E4 G3 | F3 C4 A4 C4 C3 G3 E4 G3 | D3 A3 F4 A3 A2 E3 C4 E3 | G2 D3 B3 D3 G3 . . .'),
+    ],
+  },
+  /** What plays in a café while nobody takes your order. */
+  dennis: {
+    step: 0.24,
+    parts: [
+      part(clarinet, 0.22, 'G4 - A4 - B4 - - . | E4 - G4 - F#4 - - . | A4 - B4 - C5 - B4 - | A4 - - - - - . .'),
+      part(keys, 0.16, 'C4+E4 . . . C4+E4 . . . | A3+C4 . . . A3+C4 . . . | F3+A3 . . . F3+A3 . . . | G3+B3 . . . G3+B3 . . .'),
+      part(bass, 0.28, `C3 . . . . . . . | A2 . . . . . . . | F2 . . . . . . . | G2 . . . ${rest(4)}`),
     ],
   },
   /** Very soft piano, and no interruptions. */

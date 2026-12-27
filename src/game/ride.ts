@@ -286,6 +286,14 @@ function catchUp(run: Run, ride: Ride): void {
   });
 }
 
+/** What they say about the state they're in, the first time something starts while they're in it. */
+function whileItLasts(run: Run, ride: Ride): string | null {
+  const line = stateOf(run, ride)?.during;
+  if (!line || ride.said?.includes(line)) return null;
+  hasSaid(ride, line);
+  return line;
+}
+
 /** Stops the car for this. */
 function begin(run: Run, ride: Ride, item: Encounter): void {
   const work = atWork(run, ride);
@@ -294,7 +302,7 @@ function begin(run: Run, ride: Ride, item: Encounter): void {
     id: item.id,
     stage: 'setup',
     timer: 0,
-    says: stateOf(run, ride)?.during ?? remark(run, ride, item),
+    says: whileItLasts(run, ride) ?? remark(run, ride, item),
     choice: null,
     roll: null,
     outcome: null,
@@ -318,7 +326,7 @@ const momentsNow = (run: Run, ride: Ride, item: Encounter, conditions: readonly 
   'always',
   ...(ride.rolls === 0 ? (['first'] as const) : []),
   ...(ride.last === 'good' ? (['afterGood'] as const) : ride.last === 'bad' ? (['afterBad'] as const) : []),
-  ...(ride.rolls === 0 && run.index === journeysIn(run) - 1 ? (['finale'] as const) : []),
+  ...(ride.stops.length === 0 && run.index === journeysIn(run) - 1 ? (['finale'] as const) : []),
   ...(timeLeft(run).hurry === 'calm' ? [] : (['hurried'] as const)),
   ...(timeLeft(run).hurry === 'late' ? (['late'] as const) : []),
   ...(conditions.length > 0 ? (['happening'] as const) : []),

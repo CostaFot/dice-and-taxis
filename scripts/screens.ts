@@ -4,7 +4,7 @@ import { CHAT } from '../src/content/chat.ts';
 import { CITIES, OPEN } from '../src/content/cities.ts';
 import { CONDITION_LIST } from '../src/content/conditions.ts';
 import { driver, DRIVERS } from '../src/content/drivers.ts';
-import { PACK_PLACES, PACKED, PACKS } from '../src/content/packs.ts';
+import { PACKED, PACKS } from '../src/content/packs.ts';
 import { ENCOUNTERS } from '../src/content/encounters.ts';
 import { GOSSIP } from '../src/content/gossip.ts';
 import { PERK_LIST } from '../src/content/perks.ts';
@@ -1403,7 +1403,7 @@ async function home(page: Page): Promise<void> {
       await sleep(40);
       if (save.met.length < DRIVERS.length && save.days > 0 && (await page.ask<number>(`document.querySelectorAll('.people-grid .stranger').length`)) !== DRIVERS.length - save.met.length) report('not everybody you haven’t met is there', where);
       await check(page, `${where}, with everybody`);
-      const unreleased = save.days === 0 ? 0 : PACKS.reduce((sum, { drivers }) => sum + PACK_PLACES - drivers.length, 0);
+      const unreleased = save.days === 0 ? 0 : PACKS.reduce((sum, { places, drivers }) => sum + places - drivers.length, 0);
       if ((await page.ask<number>(`document.querySelectorAll('.pack .unreleased').length`)) !== unreleased) report('the packs have the wrong number of places still to come', where);
       if ((await page.ask<number>(`document.querySelectorAll('.company').length`)) !== (save.days < LOYALTY.quiet ? 0 : COMPANY_IDS.length)) report('the wrong number of companies', where);
       if ((await page.ask<number>(`new Set([...document.querySelectorAll('.company')].map((card) => Math.round(card.getBoundingClientRect().top))).size`)) > 1) report('the companies aren’t side by side', where);

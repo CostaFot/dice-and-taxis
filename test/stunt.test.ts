@@ -33,8 +33,8 @@ function past(run: Run, dice: number[]): void {
 }
 const fees = (run: Run) => (active(run).extras ?? []).filter(({ label }) => label === 'Stunt fee');
 
-const TWELVE = [6, 5, 1];
-const THIRTEEN = [6, 5, 2];
+const TEN = [6, 3, 1];
+const ELEVEN = [6, 3, 2];
 
 describe('a stunt driver’s car', () => {
   it('rolls three dice and keeps them all', () => {
@@ -44,17 +44,17 @@ describe('a stunt driver’s car', () => {
     expect(active(run).roll?.kept).toEqual([0, 1, 2]);
   });
 
-  it('catches fire over 12 on the dice, and not at 12', () => {
+  it('catches fire over 10 on the dice, and not at 10', () => {
     const run = riding('val');
-    past(run, TWELVE);
+    past(run, TEN);
     expect(fire(run)).toBe(0);
-    past(run, THIRTEEN);
+    past(run, ELEVEN);
     expect(fire(run)).toBe(1);
   });
 
   it('rolls one die next, and then three again', () => {
     const run = riding('val');
-    past(run, THIRTEEN);
+    past(run, ELEVEN);
     expect(hand(run)).toBe(1);
     past(run, [6]);
     expect(fire(run)).toBe(0);
@@ -63,7 +63,7 @@ describe('a stunt driver’s car', () => {
 
   it('stays alight through a choice with no roll', () => {
     const run = riding('val');
-    past(run, THIRTEEN);
+    past(run, ELEVEN);
     meet(run, 'roadworks');
     perform(run, { type: 'choose', choice: 1 });
     perform(run, { type: 'continue' });
@@ -75,7 +75,7 @@ describe('a stunt driver’s car', () => {
     meet(run, 'geese');
     expect(stakesFor(run, 0)?.well?.money[1]).toBe(0);
     perform(run, { type: 'choose', choice: 0 });
-    for (const dice of [THIRTEEN, [1], THIRTEEN]) {
+    for (const dice of [ELEVEN, [1], ELEVEN]) {
       if (run.encounter) perform(run, { type: 'continue' });
       stop(run, dice);
       expect(fees(run)).toHaveLength(dice.length === 3 ? 1 : 0);
@@ -100,7 +100,7 @@ describe('a stunt driver’s car', () => {
 
   it('starts the next ride unlit', () => {
     const run = riding('val');
-    past(run, THIRTEEN);
+    past(run, ELEVEN);
     rideOf(run).stops = [];
     until(run, () => run.phase === 'results');
     expect(run.gauges?.val).toBeUndefined();
@@ -108,24 +108,24 @@ describe('a stunt driver’s car', () => {
 
   it('says so when something starts while it’s still on fire', () => {
     const run = riding('val');
-    past(run, THIRTEEN);
+    past(run, ELEVEN);
     until(run, () => run.phase === 'encounter');
     expect(active(run).says).toBe(FORMS.alight.during);
   });
 
   it('goes by the dice that stand after a reroll, into a fire and out of one', () => {
-    for (const [first, second] of [[TWELVE, THIRTEEN], [THIRTEEN, TWELVE]] as const) {
+    for (const [first, second] of [[TEN, ELEVEN], [ELEVEN, TEN]] as const) {
       const run = riding('val');
       stop(run, [...first]);
-      expect(fees(run)).toHaveLength(first === THIRTEEN ? 1 : 0);
+      expect(fees(run)).toHaveLength(first === ELEVEN ? 1 : 0);
       // What `reroll` comes to, with the dice chosen.
       active(run).stage = 'setup';
       active(run).dice = [...second];
       perform(run, { type: 'choose', choice: 0 });
       until(run, () => active(run).stage === 'result', 60);
-      expect(fees(run)).toHaveLength(second === THIRTEEN ? 1 : 0);
+      expect(fees(run)).toHaveLength(second === ELEVEN ? 1 : 0);
       perform(run, { type: 'continue' });
-      expect(fire(run)).toBe(second === THIRTEEN ? 1 : 0);
+      expect(fire(run)).toBe(second === ELEVEN ? 1 : 0);
     }
   });
 });

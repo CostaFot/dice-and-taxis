@@ -1113,6 +1113,20 @@ export const CHAT: readonly Chat[] = [
     justThem('lunch', 'I always bring a packed lunch. Lairs are a long way out.'),
   ]),
 
+  ...by('dennis', [
+    toYou('seen', 'You’re looking at me. Is something wrong?'),
+    toYou('name', 'What’s your name? I like to hear them used.'),
+    toYou('again', 'You booked me again. Did you mean to?', { when: ['again'] }),
+    picked('bold', 'Very brave. I’d have stood at the back.', { chose: 'risked' }),
+    picked('oh', 'That went wrong. We can say you weren’t there.', { chose: 'risked', went: 'bad' }),
+    picked('safe', 'Good. Nothing ever happens to people at the back.', { chose: 'safe' }),
+    picked('paid', 'You paid. They noticed you straight away.', { chose: 'paid' }),
+    onTheWay('late', 'We’re late. I once waited two days to be called.', { when: ['late'] }),
+    onTheWay('night', 'Night shoots are lovely. It’s no worse being unseen.', { when: ['night'] }),
+    justThem('menu', 'I’ve decided on the soup. I decided in April.'),
+    justThem('door', 'A door opened for me today. It was broken.'),
+  ]),
+
   ...by('ruby', [
     toYou('nobody', 'You don’t know me? How lovely.'),
     toYou('lead', 'You’d play my best friend.'),

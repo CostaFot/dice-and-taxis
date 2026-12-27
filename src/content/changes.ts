@@ -23,6 +23,17 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.59.0',
+    date: '2026-12-27',
+    changes: [
+      { says: 'The movie pack has eight places now, and they’re all taken.' },
+      { says: 'Dennis Nobody is a new driver. He’s a film extra, and he’d love to be noticed.' },
+      { says: 'Gloria Flash has joined the movie pack.' },
+      { says: 'Dash Sterling and Mr Hush have gained stars. Val Headfirst, Shelley Rightback and Colin have lost one.' },
+      { says: 'Most of the movie pack drive and roll differently. Their badges say how.' },
+    ],
+  },
+  {
     version: '0.58.0',
     date: '2026-12-26',
     changes: [

@@ -1741,6 +1741,27 @@ about every fall and very careful with small things: she puts goggles on to open
   with itself, a big fill, a crash, one beat of silence, and the bass carries on. It's an original tune.
 - **Not settled:** why she retired, either time.
 
+### Dennis Nobody
+
+*The Office (US).* A film extra who's been in four hundred films and never had a line. Nobody sees him, waiters
+least of all, and he's very nice about it.
+
+- **In the data:** `dennis` · Waits for action · hiding Background artist.
+- **Sounds:** quiet and hopeful. “Sorry” and “when you've got a moment”.
+- **Notices:** who's looking at whom, and it's never him.
+- **Gets wrong:** why. He assumes that everybody's very busy.
+- **Takes seriously:** his marks, his cue and the menu.
+- **Laughs at:** himself, a little late. Never at anybody who's left out.
+- **Pleased:** “You looked at me. Was that on purpose?”
+- **When it goes wrong:** “Don't worry. Nobody'll have seen it. I was driving.”
+- **Caught out:** he freezes and pretends to be a passer-by.
+- **Means it:** he says your name, because he likes hearing names used. He hasn't got yours, so he asks.
+- **People:** waiters, who can't see him, and automatic doors, which don't open for him. He's been waiting to
+  order since a wrap party in the spring.
+- **Secret:** he had a line once, and it was cut.
+- **Music:** a small polite phrase that stops to see if anybody's listening, and then tries again a bit higher.
+- **Not settled:** what the line was.
+
 ## All the music at once
 
 They're meant to be as different as the drivers are, and not all of them are tunes.

@@ -993,6 +993,10 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'shelley-hush', category: 'reputation', segments: say`${'hush'} stood behind me. I did my best scream.` },
   ]),
   ...by('dash', [
+    { id: 'dash-voltage', category: 'opinion', segments: say`${'voltage'} sparks! Love it!` },
+    { id: 'dash-teddy', category: 'respect', segments: say`${'teddy'} waves! What a star!` },
+    { id: 'dash-rex', category: 'opinion', segments: say`${'rex'} waved! Great wave!` },
+    { id: 'dash-gloria', category: 'opinion', segments: say`${'gloria'} snaps! I smile!` },
     { id: 'dash-val', category: 'shared_history', segments: say`${'val'} was hired as my double. I wouldn’t let her!` },
     { id: 'dash-zip', category: 'rivalry', segments: say`I raced ${'zip'}! I was on foot. Great day.` },
     { id: 'dash-kenji', category: 'respect', segments: say`${'kenji'} drifts. I clapped out the window!` },
@@ -1009,6 +1013,17 @@ export const GOSSIP: readonly Gossip[] = [
     { id: 'colin-examiner', category: 'shared_history', segments: say`${'examiner'} failed me. I did hit the kerb once.` },
     { id: 'colin-hush', category: 'respect', segments: say`${'hush'} trained for one afternoon. Then taught it.` },
   ]),
+  ...by('dennis', [
+    { id: 'dennis-shelley', category: 'respect', segments: say`${'shelley'} screams, and people look. Lovely.` },
+    { id: 'dennis-ruby', category: 'opinion', segments: say`${'ruby'} wants to go unseen. I could teach her.` },
+    { id: 'dennis-dash', category: 'shared_history', segments: say`I stood behind ${'dash'} once. He ran off.` },
+    { id: 'dennis-hush', category: 'respect', segments: say`${'hush'} saw me at once. It gave me a turn.` },
+    { id: 'dennis-colin', category: 'opinion', segments: say`${'colin'} and I are both Number Four.` },
+    { id: 'dennis-influencer', category: 'opinion', segments: say`${'influencer'} films everything. Never me.` },
+  ]),
+  ...by('shelley', [{ id: 'shelley-dennis', category: 'opinion', segments: say`${'dennis'} stood by me. I didn’t see him.` }]),
+  ...by('gloria', [{ id: 'gloria-dennis', category: 'opinion', segments: say`I photographed ${'dennis'}. It’s a wall.` }]),
+  ...by('val', [{ id: 'val-dennis', category: 'respect', segments: say`${'dennis'} clapped my fall. I think.` }]),
   ...by('ruby', [
     { id: 'ruby-tattie', category: 'reputation', segments: say`Hide me. ${'tattie'} is live.` },
     { id: 'ruby-gloria', category: 'opinion', segments: say`${'gloria'} got my left side.` },
