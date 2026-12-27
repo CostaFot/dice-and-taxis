@@ -3,8 +3,8 @@ import { priceOf } from '../game/booking.ts';
 import { likely } from '../game/likely.ts';
 import { movesNow } from '../game/powers.ts';
 import { scoreRun } from '../game/progress.ts';
-import { canChoose, costOf, oddsFor, refusalOf } from '../game/ride.ts';
-import { type Stake, stakesFor } from '../game/stakes.ts';
+import { canChoose, oddsFor, refusalOf } from '../game/ride.ts';
+import { type Stake, stakesFor, upFront } from '../game/stakes.ts';
 import { journeysIn } from '../game/run.ts';
 import type { Action, Choice, Run } from '../game/types.ts';
 
@@ -31,12 +31,14 @@ const sides = (well: Stake | null, badly: Stake | null, of: 'minutes' | 'money')
 function button(run: Run, option: Choice, choice: number, at: 'a' | 'b'): Tracked['values'] {
   const stakes = stakesFor(run, choice);
   const can = refusalOf(run, choice) ? 'refused' : canChoose(run, option) ? 'yes' : 'poor';
+  const first = upFront(run, option);
   return {
-    [`${at}_kind`]: option.certain ? 'safe' : option.cost ? 'paid' : 'risked',
+    [`${at}_kind`]: option.certain ? 'safe' : option.cost || option.minutes ? 'paid' : 'risked',
     [`${at}_odds`]: option.certain ? 'sure' : likely(oddsFor(run, choice).good),
     [`${at}_time`]: stakes ? sides(stakes.well, stakes.badly, 'minutes') : '',
     [`${at}_cash`]: stakes ? sides(stakes.well, stakes.badly, 'money') : '',
-    [`${at}_cost`]: costOf(run, option),
+    // What it takes before anything's happened, as `money|minutes`.
+    [`${at}_first`]: `${first.money}|${first.minutes}`,
     [`${at}_can`]: can,
   };
 }

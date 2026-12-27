@@ -16,7 +16,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'The fog’s got into the car. It’s sitting next to you with a briefcase on its knee. It’s looking at its watch.',
     choices: [
       { label: 'Ask where it’s going' },
-      { label: 'Open a window', certain: { text: 'The fog goes out through the window. It’s so polite about it that it takes four minutes. It’s left you its card, and the card’s damp.', news: 'Fog leaves through window, politely', minutes: 4 } },
+      { label: 'Rehearse it first', minutes: 3, mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'The fog’s going everywhere, it says. It would like to stop in every street, and it needs a receipt for each one.', news: 'Fog wants receipt for everywhere', minutes: 10 },
@@ -47,8 +47,8 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     needs: ['secondMoon'],
     setup: 'The second moon’s come down for a closer look. It’s in the road, and it’s about as big as a bus.',
     choices: [
-      { label: 'Go round the back of it' },
-      { label: 'Tell it that it’s lovely', certain: { text: 'All day, the moon’s wanted somebody to call it lovely. It’s so happy that it glows. Nobody can see to drive for four minutes.', news: 'Moon told it’s lovely, glows', minutes: 4 } },
+      { label: 'Go round the back of it', mod: -1 },
+      { label: 'Check the map, then go round', minutes: 3, mod: 1 },
     ],
     outcomes: {
       disaster: { text: 'There’s a door in the back of the moon, and you’ve driven in through it. It’s very hard to reverse out of a moon.', news: 'Taxi has to reverse out of moon', minutes: 10 },
@@ -85,7 +85,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'The rain’s falling upwards. It’s coming in through the floor of the taxi, and going out through the roof. You’re in its way.',
     choices: [
       { label: 'Sit on your umbrella' },
-      { label: 'Wait for it to stop', certain: { text: 'The rain stops, and hangs in the air. It hasn’t decided which way to go next. You drive off while it’s still thinking.', news: 'Rain stops halfway up', minutes: 4 } },
+      { label: 'Tie the umbrella down first', minutes: 3, mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'Your umbrella opens. The rain pushes it up, and the taxi goes with it. You’re over the chimneys. It’s never worked so well before.', news: 'Umbrella works, taxi over chimneys', minutes: 10 },
@@ -154,7 +154,15 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'The sun’s out, and it’s green. Everybody’s lying on a towel in the middle of the road. They ask if you’re stopping.',
     choices: [
       { label: 'Drive between the towels' },
-      { label: 'Stop for a minute', certain: { text: 'It’s a very nice minute, and it lasts for four. You’ve caught a bit of the sun. The sun says that it’d like it back.', news: 'Passenger catches sun, returns it', minutes: 4 } },
+      {
+        label: 'Rent them some shade',
+        outcomes: {
+          disaster: { text: 'The shade’s the taxi. They all move into it, and they’ve paid for the hour.', news: 'Taxi booked as shade for an hour', minutes: 8 },
+          rough: { text: 'They haggle, lying down. It takes ages, and then they haven’t got pockets.', news: 'Sunbathers have no pockets', minutes: 6 },
+          fine: { text: 'One man pays, and everybody rolls over to make a path.', news: 'Sunbathers roll aside', minutes: 2, money: 5, label: 'Shade' },
+          brilliant: { text: 'It’s the best shade anybody’s had. They pay well and carry the taxi to the far side.', news: 'Sunbathers carry taxi', minutes: -1, money: 5, label: 'Shade' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'Everybody turns over at once. They’ve done their backs, and now they’re doing their fronts. That’s going to take another hour.', news: 'Everybody turns over', minutes: 9 },
@@ -254,8 +262,8 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     needs: ['returnsDay'],
     setup: 'An armchair’s walking back to the shop by itself. It wants its money back, and it’s decided that you’re the one who’s got it.',
     choices: [
-      { label: 'Ask what was wrong' },
-      { label: 'Give it a refund', cost: 10, costLabel: 'A refund', certain: { text: 'The armchair counts the money. Then it sits down again, a bit further over. It’s much happier, and you can get past.', news: 'Armchair gets refund, moves over', minutes: 2 } },
+      { label: 'Ask what was wrong', mod: -1 },
+      { label: 'Bring it a cushion first', cost: 5, costLabel: 'A cushion' },
     ],
     outcomes: {
       disaster: { text: 'The armchair’s made a list of what was wrong. It starts with the man who sat in it, and then it goes through his whole family.', news: 'Armchair complains about family', minutes: 10 },
@@ -324,7 +332,15 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A wardrobe’s stopped at the side of the river. It’s winning the race. It needs somebody to sit at the front and shout.',
     choices: [
       { label: 'Get in' },
-      { label: 'Shout from here', certain: { text: 'You shout “left” at the wardrobe for four minutes. It’s a wardrobe. It does what it can.', news: 'Passenger shouts at wardrobe', minutes: 4 } },
+      {
+        label: 'Bet on the piano',
+        outcomes: {
+          disaster: { text: 'The piano sinks, playing. You stay to the end, because it’d be rude to leave.', news: 'Piano goes down playing', minutes: 8, money: -20, label: 'Lost bet' },
+          rough: { text: 'It’s a photo finish. Somebody has to go and get the photo developed.', news: 'Race held up for photo', minutes: 5, money: -5, label: 'Lost bet' },
+          fine: { text: 'The piano comes second. You get your money back, and a bit extra.', news: 'Piano places, punter pleased', minutes: 1, money: 5, label: 'Winnings' },
+          brilliant: { text: 'The piano wins at long odds. The man taking bets gives you his hat to hold it all.', news: 'Piano wins at long odds', money: 20, label: 'Winnings' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'You win. Now the judges have to be sure that the wardrobe isn’t a boat. They’re taking it apart, one plank at a time.', news: 'Judges take winning wardrobe apart', minutes: 10 },
@@ -751,7 +767,7 @@ export const ELDRITCH_ENCOUNTERS: readonly Encounter[] = [
     onlyTrait: 'literal',
     setup: 'There’s a sign that says “NO STOPPING”, so Mr Gloopkins hasn’t. He’s been driving you round this fountain for quite a while.',
     choices: [
-      { label: 'Tell him that he can stop' },
+      { label: 'Tell him that he can stop', mod: 2 },
       { label: 'Take the sign down', certain: { text: 'You take the sign down, and put it in the boot. Mr Gloopkins is so relieved. He waves goodbye to the fountain.', news: 'Sign down, driver relieved', minutes: 4 } },
     ],
     outcomes: {

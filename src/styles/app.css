@@ -3064,6 +3064,29 @@ q > .mention:first-child {
   }
 }
 
+/* Two buttons that both roll are four lines each, which leaves too little for what's happening. On a short screen
+   how likely it is goes up next to the name. */
+@container phone (max-height: 740px) {
+  .choices:has(.choice:nth-child(2) .choice-goes) .choice:has(.choice-goes) {
+    grid-template-columns: 1fr auto;
+    column-gap: 8px;
+  }
+  .choices:has(.choice:nth-child(2) .choice-goes) .choice:has(.choice-goes) > * {
+    grid-column: 1 / -1;
+  }
+  .choices:has(.choice:nth-child(2) .choice-goes) .choice:has(.choice-goes) > .choice-label {
+    grid-column: 1;
+  }
+  .choices:has(.choice:nth-child(2) .choice-goes) .choice:has(.choice-goes) > .choice-label + .choice-odds {
+    grid-column: 2;
+    justify-content: flex-end;
+    align-self: center;
+  }
+  .sheet-encounter .actions:has(.choice:nth-child(2) .choice-goes) .asks-you {
+    display: none;
+  }
+}
+
 @container phone (max-height: 650px) {
   .rows {
     --least: 56px;

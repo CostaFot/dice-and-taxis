@@ -172,6 +172,16 @@ From Costa's notes on the choices, 23 December 2026.
   On the bigger map there's nearly always a street as good as the next one, so the festival's only in Old Toll
   now, and takes twice as long to get through.
 
+From MikeFot, 27 December 2026. A lot of stops had an option with no roll, and pressing the same button was usually
+right.
+
+- **30 everyday and city events that leaned one way have two rolls now,** and no sure thing. Twelve have a second gamble
+  with its own results, mostly for money. Eighteen are the same gamble, bought into with money or minutes for better dice.
+- **The five driver events whose gamble always lost got better dice on it.** `both-phones` still leans to the sure thing.
+- **Driver events whose gamble nearly always wins are left alone.** That's the driver showing off.
+- **Lean is measured across every driver,** with a minute worth ƒ2, ƒ4 and ƒ8. One option being better for three in
+  four of them at all three is too much.
+
 ## Who to book
 
 From Costa's UX brief, 23 December 2026. Nobody should have to do sums while the clock's running.

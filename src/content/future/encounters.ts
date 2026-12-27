@@ -14,8 +14,8 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     needs: ['aurora'],
     setup: 'Everybody’s stopped to look at the sky. It’s showing a mattress. There’s an X in the corner. It’s very small, and about a mile up.',
     choices: [
-      { label: 'Press the X' },
-      { label: 'Watch to the end', certain: { text: 'You watch all of it. You’d like a mattress now. You didn’t before.', news: 'City would now like mattress', minutes: 4 } },
+      { label: 'Press the X', mod: -1 },
+      { label: 'Read the small print first', minutes: 5, mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'You’ve bought it. It’s on its way down.', news: 'Mattress falls on taxi', minutes: 10 },
@@ -188,7 +188,15 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A woman from the parade knocks on the window. They’ve just bought the taxi. She’d like to know what it is you do.',
     choices: [
       { label: 'Say you’re the boss' },
-      { label: 'Hand in your notice', certain: { text: 'There’s a card, and everybody’s signed it. You’ve only been here a minute. Somebody’s crying.', news: 'Much-loved passenger leaves firm', minutes: 4 } },
+      {
+        label: 'Ask about redundancy',
+        outcomes: {
+          disaster: { text: 'There’s a consultation. You’re on the panel, and you have to interview yourself.', news: 'Passenger interviews self', minutes: 8 },
+          rough: { text: 'There’s a package. You have to buy the box to carry it in.', news: 'Leaving staff charged for box', minutes: 3, money: -15, label: 'A box' },
+          fine: { text: 'They give you a mug and a small cheque, and shake your hand through the window.', news: 'Passenger leaves firm with mug', minutes: 1, money: 10, label: 'Severance' },
+          brilliant: { text: 'You’ve been there so long, they say. It’s been four minutes. The payout’s enormous.', news: 'Four minute career pays off', money: 30, label: 'Severance' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'You’ve got four hundred staff. They’ve all got a question. It’s the same question. It’s about the chairs.', news: 'Taxi boss asked about chairs', minutes: 10 },
@@ -272,8 +280,8 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     needs: ['rationing'],
     setup: 'The queue for water goes right across the road. It goes past a fountain. Nobody’s allowed to look at the fountain.',
     choices: [
-      { label: 'Look at the fountain' },
-      { label: 'Join the queue', certain: { text: 'You get a cup. There’s a line on it. You’re not to go past the line.', news: 'Cup has line on it', minutes: 4 } },
+      { label: 'Look at the fountain', mod: -1 },
+      { label: 'Polish your glasses first', minutes: 5, mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'You’ve been seen looking. They send you to the back of the queue. It’s four miles away, and it’s getting further.', news: 'Passenger caught looking at fountain', minutes: 10 },
@@ -298,8 +306,8 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     needs: ['drones'],
     setup: 'Four hundred delivery drones are sitting in the road with their arms folded. They’ve had to borrow the arms.',
     choices: [
-      { label: 'Offer them a snack' },
-      { label: 'Sign the petition', certain: { text: 'It’s for better crisps. You put a false address. They know it’s false. They’ve been to yours.', news: 'Drones want better crisps', minutes: 3 } },
+      { label: 'Offer them a snack', mod: -1 },
+      { label: 'Have a proper look for a snack', minutes: 5, mod: 2 },
     ],
     outcomes: {
       disaster: { text: 'It’s half a biscuit. There are four hundred of them. They’ve set up a committee, and you’re on it.', news: 'Half a biscuit goes to committee', minutes: 10 },
@@ -390,7 +398,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     weight: 3,
     setup: 'Unit 404 has stopped to give a bollard a ticket. It’s told the bollard not to move.',
     choices: [
-      { label: 'Speak up for the bollard' },
+      { label: 'Speak up for the bollard', mod: 2 },
       { label: 'Let the law take its course', certain: { text: 'The bollard has the right to remain silent. It’s very good at it.', news: 'Bollard says nothing', minutes: 4 } },
     ],
     outcomes: {
@@ -410,7 +418,7 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     weight: 3,
     setup: 'Nyx-9’s visor’s gone blue. There’s a small circle going round on it. You’re still doing seventy.',
     choices: [
-      { label: 'Take the wheel' },
+      { label: 'Take the wheel', mod: 2 },
       { label: 'Wait for the circle', certain: { text: 'You end up breathing in time with it. “Sorry,” she says. “Where were we?”', news: 'Circle goes round, then stops', minutes: 3 } },
     ],
     outcomes: {
@@ -547,7 +555,15 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     setup: 'The barrier’s down at a level crossing. There haven’t been any tracks here for sixty years.',
     choices: [
       { label: 'Go round the barrier' },
-      { label: 'Wait for it', certain: { text: 'Something goes past. It takes four minutes. You don’t see it. It moves your hair.', news: 'Something goes past', minutes: 4 } },
+      {
+        label: 'Ask at the signal box',
+        outcomes: {
+          disaster: { text: 'The man in the box has been waiting sixty years for somebody to talk to. He starts at the beginning.', news: 'Signal man starts at beginning', minutes: 8, money: -10, label: 'Platform ticket' },
+          rough: { text: 'He’d love to help. He sells you a timetable from 1964 and goes through it with you.', news: 'Passenger sold old timetable', minutes: 3, money: -5, label: 'Timetable' },
+          fine: { text: 'He pulls a lever. The barrier goes up. He looks as surprised as you do.', news: 'Lever still works', minutes: 1 },
+          brilliant: { text: 'He pays you the refund that’s been waiting for a passenger since the last train.', news: 'Refund paid for train of 1964', minutes: 1, money: 20, label: 'Refund' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'It’s the 8:14. You’re on it. It doesn’t stop until the coast.', news: 'Taxi catches train by mistake', minutes: 10 },
@@ -575,7 +591,15 @@ export const FUTURE_ENCOUNTERS: readonly Encounter[] = [
     setup: 'You need a permit for this street. They’re free, says the man in the booth. The office is at the other end of the street.',
     choices: [
       { label: 'Point out the problem' },
-      { label: 'Fill in a form', certain: { text: 'It’s the form for asking for the form. You’ve got lovely handwriting by the end of it.', news: 'Form received for form', minutes: 4 } },
+      {
+        label: 'Buy a permit off a man',
+        outcomes: {
+          disaster: { text: 'It’s a permit for a boat. The man in the booth would like to see the boat.', news: 'Taxi asked to produce boat', minutes: 7, money: -15, label: 'Permit' },
+          rough: { text: 'It’s a real permit, for somebody called Linda. You have to be Linda for a while.', news: 'Passenger is Linda for a while', minutes: 5 },
+          fine: { text: 'The booth man looks at it upside down and waves you through.', news: 'Permit passes upside down', minutes: 1 },
+          brilliant: { text: 'It’s the only permit ever issued. The city buys it back for its museum.', news: 'Only permit goes to museum', money: 15, label: 'Museum' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'He sees the problem. He’s been there fourteen years, and he finally sees it. He’s gone. You’re in the booth until they find somebody.', news: 'Man in booth replaced by passenger', minutes: 10 },

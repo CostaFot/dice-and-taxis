@@ -196,7 +196,15 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     setup: 'You’ve been following the diversion signs. You’ve now passed the same one four times. It’s got your name on it.',
     choices: [
       { label: 'Go where it doesn’t point' },
-      { label: 'Keep following them', certain: { text: 'You get there in the end. You’ve seen all of it now.', news: 'Diversion ends eventually', minutes: 4 } },
+      {
+        label: 'Ask a sign for directions',
+        outcomes: {
+          disaster: { text: 'The sign points at you. So do the others. You wait until they lose interest.', news: 'Signs point at passenger', minutes: 8 },
+          rough: { text: 'It’s a toll sign. It only tells you that, after you’ve paid it.', news: 'Sign turns out to be toll', minutes: 3, money: -15, label: 'Toll' },
+          fine: { text: 'It says “Not this way” and it’s right. You go the other way.', news: 'Sign is correct', minutes: 1 },
+          brilliant: { text: 'It’s been waiting for somebody to ask. It gives you directions and its collection tin.', news: 'Road sign hands over tin', minutes: -2, money: 20, label: 'Collection tin' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'The diversion’s got a diversion. You meet some people who’ve been on it since spring. They’re married now.', news: 'Couple meet and marry on diversion', minutes: 11 },
@@ -228,7 +236,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     setup: 'A man leans in through the window with a marrow. It’s his last one. He’d like to go home.',
     choices: [
       { label: 'Haggle' },
-      { label: 'Buy the marrow', cost: 10, costLabel: 'A marrow', certain: { text: 'It’s a good marrow. You put its seatbelt on.', news: 'Marrow buckled up' } },
+      { label: 'Haggle with cash on show', cost: 5, costLabel: 'Deposit', mod: 1 },
     ],
     outcomes: {
       disaster: { text: 'He’s talked you into buying the whole stall. It’s yours. People want carrots.', news: 'Passenger now runs vegetable stall', minutes: 10 },
@@ -244,7 +252,6 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
       },
       {
         trait: 'connected',
-        choice: 0,
         good: true,
         outcome: { text: 'It’s Gary’s uncle. He says it isn’t. You get the marrow and a bit for your trouble.', news: 'Man isn’t driver’s uncle, he says', minutes: 1, money: 30, label: 'Not an uncle' },
       },
@@ -319,7 +326,15 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     setup: 'You turn a corner into the marathon. A woman gives you water and sticks a number on the door. It’s 1.',
     choices: [
       { label: 'Go for it' },
-      { label: 'Let them all past', certain: { text: 'They take a while. The last one’s dressed as a wardrobe. You clap him.', news: 'Wardrobe finishes last', minutes: 4 } },
+      {
+        label: 'Sell the number',
+        outcomes: {
+          disaster: { text: 'The man who bought it is being chased by the officials. They’ve got your description.', news: 'Number seller chased from marathon', minutes: 7, money: -10, label: 'Entry fine' },
+          rough: { text: 'Nobody wants number 1. It’s too much pressure. You try to give it away to a nun.', news: 'Nobody will take number one', minutes: 5 },
+          fine: { text: 'A man dressed as a sausage buys it for some damp notes.', news: 'Sausage buys winning number', minutes: 1, money: 15, label: 'Race number' },
+          brilliant: { text: 'There’s an auction, in the road. It goes to a sponsor, who also clears you a lane.', news: 'Race number sold at auction', minutes: -2, money: 5, label: 'Race number' },
+        },
+      },
     ],
     outcomes: {
       disaster: { text: 'You’ve won. There’s a podium, an anthem and a drugs test. They need it in a cup.', news: 'Taxi wins marathon', minutes: 11 },
@@ -371,7 +386,7 @@ export const NORMAL_ENCOUNTERS: readonly Encounter[] = [
     weight: 3,
     setup: 'Both of Gary’s phones are ringing. He answers one of them and hands you the other.',
     choices: [
-      { label: '“Gary speaking.”' },
+      { label: '“Gary speaking.”', mod: 3 },
       { label: 'Let it ring', certain: { text: 'It rings for six streets. You learn the tune. You’ll never stop hearing it.', news: 'Phone rings for six streets', minutes: 3 } },
     ],
     outcomes: {
