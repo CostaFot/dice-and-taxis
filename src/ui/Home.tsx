@@ -133,7 +133,7 @@ function People({ save, run }: { save: Save; run: Run | null }) {
       </p>
     );
   }
-  const packs = PACKS.map((pack) => ({ ...pack, people: DRIVERS.filter((d) => pack.drivers.includes(d.id)) }));
+  const packs = PACKS.map((pack) => ({ ...pack, people: DRIVERS.filter((d) => pack.drivers.includes(d.id)).sort((a, b) => a.stars - b.stars) }));
   // Everybody there's a picture of, in the order they're on the screen, which is the order a dossier's arrows go in.
   const among = [regulars, ...packs.map(({ people }) => people)].flatMap((group) => group.filter((d) => save.met.includes(d.id)).map(({ id }) => id));
   const face = ({ id }: Driver) => {

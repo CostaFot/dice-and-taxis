@@ -38,7 +38,7 @@ describe('encounters', () => {
   });
 
   it('skip the dice when the player takes the certain option', () => {
-    const run = riding('gloria');
+    const run = riding('kev');
     meet(run, 'roadworks');
     perform(run, { type: 'choose', choice: 1 });
     expect(run.encounter?.stage).toBe('result');
