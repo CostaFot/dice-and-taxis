@@ -74,7 +74,7 @@ export const FARE = {
    * Florins on top for the best, by stars, whatever the distance. So one of them takes most of what you start with,
    * and weighs less once you've been paid a few times.
    */
-  premium: { 1: 0, 2: 0, 3: 0, 4: 10, 5: 35 } satisfies Record<Stars, number>,
+  premium: { 1: 0, 2: 0, 3: 0, 4: 20, 5: 35 } satisfies Record<Stars, number>,
   /** Each asking price is nudged by up to this much either way. */
   spread: 0.12,
   /** Nobody asks for less than this, whatever they're driving. */
