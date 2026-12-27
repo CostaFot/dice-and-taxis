@@ -188,9 +188,9 @@ const Viola: Drawing = ({ mood }) => (
     <path d="M10 88q-4 14 0 28 11 3 20-1 2-15-2-27zM110 88q4 14 0 28-11 3-20-1-2-15 2-27z" fill="#9B63E6" />
     <path d="M48 22C36 34 27 50 23 76M36 22c-8 10-13 24-14 40M72 22c12 12 21 28 25 54M84 22c8 10 13 24 14 40M17 94v20M24 95l1 18M103 94v20M96 95l-1 18" stroke="#6A3BB0" strokeWidth={2.8} />
     <path d="M44 24q-10 9-14 20" stroke="#D7B8FF" strokeWidth={3.4} />
-    <path d="M7 78q12 8 25 3l-1 10q-13 4-25-2zM113 78q-12 8-25 3l1 10q13 4 25-2z" fill="#FFCF5C" strokeWidth={3} />
+    <path d="M7 78q12 8 25 3l-1 10q-13 4-25-2zM113 78q-12 8-25 3l1 10q13 4 25-2z" fill="#C22B50" strokeWidth={3} />
     {/* A pelmet. It came with the hair. */}
-    <path d="M22 20C30 6 90 6 98 20q-5 10-13 1-6 11-13 1-6 10-12 1-6 9-12-1-7 10-13-1-8 9-13-1z" fill="#FFCF5C" />
+    <path d="M22 20C30 6 90 6 98 20q-5 10-13 1-6 11-13 1-6 10-12 1-6 9-12-1-7 10-13-1-8 9-13-1z" fill="#C22B50" />
     {/* It's a ruff. It gets her to the front of any queue. */}
     <path d="M28 104q-1-10 8-10 3-8 12-3 6-7 12 0 6-7 12 0 9-5 12 3 9 0 8 10-4 9-11 4-4 8-11 3-5 7-10 1-5 6-10-1-7 5-11-3-7 5-11-4z" fill="#F7EAF7" />
     <path d="M42 94l2 9M54 92l1 11M66 92l-1 11M78 94l-2 9" stroke="#B99ACB" strokeWidth={2.4} />

@@ -23,6 +23,14 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.61.3',
+    date: '2026-12-27',
+    changes: [
+      { says: 'On a stop, how it went is now stamped on, and what happened appears underneath.' },
+      { says: 'Viola Tantrum’s trimmings are red, so they can be told apart from her car.' },
+    ],
+  },
+  {
     version: '0.61.2',
     date: '2026-12-27',
     changes: [{ says: 'Four and five star drivers charge more. Every appointment pays ƒ10 more.' }],

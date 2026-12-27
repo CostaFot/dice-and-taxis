@@ -2322,6 +2322,32 @@ q > .mention:first-child {
   animation: speak 0.3s;
 }
 
+/* It's only just happened, so the name of it is stamped on and the rest is uncovered from the top while it lands. */
+.outcome-live {
+  animation: none;
+}
+
+.outcome-live > h1 {
+  /* It grows to the right, or the sheet would cut its edge off. */
+  transform-origin: left center;
+  animation: stamp var(--falls) cubic-bezier(0.5, 0, 0.8, 0.6) var(--wait) backwards;
+}
+
+.outcome-live > :not(h1) {
+  animation: uncover 0.4s ease-out calc(var(--wait) + var(--falls) / 2) backwards;
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 /* How a roll went. The same five words, colours and size in every list there is, so they line up and the names after them do. */
 .result {
   display: inline-block;
