@@ -54,6 +54,8 @@ Text is read by somebody on a bus. Read every line you wrote, together, against 
 `npm test` holds lengths, blanks, headlines, `docs/cast.md` against the data and clothes against the car colour. It can't
 hear a flat joke or a wrong fact, so passing it isn't the check.
 
+If you were started by somebody who can start agents, ask them to run `words-checker` on the finished text as a second read.
+
 ## Verify the picture
 
 Look, don't assume. Run `npm run dev`, open `/gallery.html?only=portraits` (and `?only=forms`), and screenshot them with
