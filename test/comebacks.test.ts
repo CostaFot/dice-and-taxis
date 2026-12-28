@@ -4,7 +4,6 @@ import { loadoutFor, tighterAt } from '../src/game/progress.ts';
 import { advanceEncounter, choose, encounterWeight } from '../src/game/ride.ts';
 import { CITY_GROWS, CITY_TIGHTER, COMEBACK, OPENS_AT } from '../src/game/tuning.ts';
 import { cityTighter } from '../src/game/run.ts';
-import { timeLeft } from '../src/game/time.ts';
 import type { Ride } from '../src/game/types.ts';
 import { play, STYLES } from '../scripts/bot.ts';
 import { at, meet, newRun, riding } from './helpers.ts';
@@ -72,11 +71,20 @@ describe('deadlines at high levels', () => {
 });
 
 describe('the cities', () => {
+  const cities = ['normal', 'future', 'fantasy', 'eldritch'] as const;
+
   it('give you a little less time, in the order they open', () => {
-    const cities = ['normal', 'future', 'fantasy', 'eldritch'] as const;
-    expect(cities.map((city) => CITY_TIGHTER[city])).toEqual([0, 1, 2, 2.5]);
-    const spare = cities.map((city) => timeLeft(newRun({ city })).full);
-    expect(spare.map((full) => (spare[0] as number) - full)).toEqual([0, 1, 2, 2.5]);
+    // The first and last journeys, which are all there is to a short day.
+    const ends = cities.map((city) => CITY_TIGHTER[city][0] + CITY_TIGHTER[city][4]);
+    const all = cities.map((city) => CITY_TIGHTER[city].reduce((sum, minutes) => sum + minutes, 0));
+    for (const totals of [ends, all]) expect(totals).toEqual([...totals].sort((a, b) => a - b));
+  });
+
+  it('take the minutes for the journey it is, on a short day too', () => {
+    const run = newRun({ city: 'fantasy' });
+    expect(cityTighter(run)).toBe(CITY_TIGHTER.fantasy[0]);
+    expect(cityTighter({ ...run, index: 3 })).toBe(CITY_TIGHTER.fantasy[3]);
+    expect(cityTighter({ ...run, quick: true, index: 1 })).toBe(CITY_TIGHTER.fantasy[4]);
   });
 });
 
@@ -84,6 +92,6 @@ describe('the city ramp at a high level', () => {
   it('doubles from level 18', () => {
     expect(loadoutFor(at(CITY_GROWS.from - 1)).cityRamp).toBeUndefined();
     const run = newRun({ city: 'fantasy', loadout: loadoutFor(at(CITY_GROWS.from)) });
-    expect(cityTighter(run)).toBe(CITY_TIGHTER.fantasy * CITY_GROWS.times);
+    expect(cityTighter(run)).toBe(CITY_TIGHTER.fantasy[0] * CITY_GROWS.times);
   });
 });

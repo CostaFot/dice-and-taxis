@@ -304,8 +304,18 @@ export const COMEBACK = { chance: 0.35, dice: -1 };
 /** Deadlines get tighter past `from`: `minutes` less on every journey for each `every` levels, and never more than `most`. */
 export const TIGHTER = { from: 12, every: 3, minutes: 1, most: 6 };
 
-/** Minutes off every deadline for where the day is. Normal City is the easy one, and each one that opens after it is a bit harder. */
-export const CITY_TIGHTER: Record<CityId, number> = { normal: 0, future: 1, fantasy: 2, eldritch: 2.5 };
+/**
+ * Minutes off each deadline for where the day is, journey by journey. Normal City is the easy one, and each one that opens
+ * after it is a bit harder. Below zero is time given back. A short day goes by the first and the last (`slotOf`).
+ * `TYPICAL` in `scripts/balance/rules.ts` has what they're meant to come to. Deadlines are whole minutes, so measure
+ * after touching one.
+ */
+export const CITY_TIGHTER: Record<CityId, readonly [number, number, number, number, number]> = {
+  normal: [0, 0, 0, 0, -0.5],
+  future: [1.25, 1.5, 1.25, 1, 1.75],
+  fantasy: [2, 2, 2.25, 2.75, 2.5],
+  eldritch: [2.75, 2.5, 2.25, 2, 2.75],
+};
 
 /** From this level the ramp grows by this much, because a regular doesn't notice the small one. `times: 1` keeps it flat. */
 export const CITY_GROWS = { from: 18, times: 2 };

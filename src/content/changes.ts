@@ -23,6 +23,15 @@ export interface Release {
 
 export const RELEASES: readonly [Release, ...Release[]] = [
   {
+    version: '0.61.5',
+    date: '2026-12-28',
+    changes: [
+      { says: 'Future and Fantasy City give you a bit less time for some appointments.' },
+      { says: 'Eldritch City gives you a bit more time in the middle of the day, and a bit less at each end.' },
+      { says: 'Normal City sometimes gives you an extra minute for the last appointment.' },
+    ],
+  },
+  {
     version: '0.61.4',
     date: '2026-12-27',
     changes: [

@@ -60,8 +60,8 @@ import type {
 /** How many appointments there are today. */
 export const journeysIn = (run: Pick<Run, 'journeys'>): number => run.journeys ?? JOURNEYS;
 
-/** Minutes the city takes off every deadline. */
-export const cityTighter = (run: Pick<Run, 'city' | 'loadout'>): number => CITY_TIGHTER[run.city ?? 'normal'] * (run.loadout.cityRamp ?? 1);
+/** Minutes the city takes off this journey's deadline. */
+export const cityTighter = (run: Pick<Run, 'city' | 'loadout' | 'quick' | 'index'>): number => (CITY_TIGHTER[run.city ?? 'normal'][slotOf(run)] ?? 0) * (run.loadout.cityRamp ?? 1);
 
 /** Which of a full day's five this journey is like, counting from 0. It's what decides the time of day. */
 export const slotOf = ({ quick, index }: Pick<Run, 'quick' | 'index'>): number => (quick ? (QUICK.slots[index] ?? index) : index);
