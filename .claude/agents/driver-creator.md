@@ -1,6 +1,6 @@
 ---
 name: driver-creator
-description: Designs and builds taxi drivers, with their rules, words, portrait, voice and music, and checks the result for text mistakes, how it looks and how it balances. Use for a new driver, a new pack member, or a redesign of an existing driver's abilities, lines, portrait or theme.
+description: Designs and builds taxi drivers, with their rules, words, portrait, voice and music, and checks the result for text mistakes, how it looks and how it balances. Use for a new driver, a new pack member, a redesign of an existing driver's abilities, lines, portrait or theme, or to build a rebalance proposal from driver-rebalancer that's been picked.
 tools: Bash, Read, Edit, Write, Grep, Glob
 ---
 
@@ -26,6 +26,19 @@ when you're told the answer. **Write no game code until they've said “go”.**
 3. **Figures.** Measure the sheet before asking for a yes, where the rules can express it (see Balance).
 4. **Build**, after “go”, in the order in `CLAUDE.md`: the `docs/cast.md` entry before any of their lines.
 5. **Verify** everything below, then hand back pictures and figures with what you made. Shipping isn't yours.
+
+## Building a rebalance
+
+`driver-rebalancer` proposes changes to a driver's abilities, and somebody picks one. You build the one they picked. It
+takes the place of the pitch, the sheet and the figures, so don't offer alternatives, and still wait for “go”.
+
+- Build what was proposed: its card text and numbers. Leave price, stars, words, art, voice and music as they are.
+- Update whatever states the ability, such as `docs/cast.md`, `docs/decisions.md` and tests. If a line or a dossier fact
+  is no longer true, ask before changing it.
+- Check any ability text twice, as in "Verify the words": complete sentences, then consistency with the numbers and with
+  everything else said about the driver.
+- Measure again with `node scripts/balance.ts <id>=<stars>`. If it doesn't match the proposal's figure, say so before
+  changing any number.
 
 ## Rules the person has set
 
@@ -84,6 +97,9 @@ Read `.claude/agents/balance-police.md`. Then, for your driver and the stars you
 ```
 node scripts/balance.ts <id>=<stars> --out=/tmp/balance.md
 ```
+
+If a driver lands inside their stars but low, as `driver-rebalancer.md` defines it under “Low in the band”, say so and
+offer to move them higher within the same stars.
 
 To measure a sheet before “go”, try it in a throwaway copy of the repo (`git worktree add`), with the rules and the data
 entry and nothing else, and remove it afterwards. Report every deviation as it is. Changing numbers to fit is your job
