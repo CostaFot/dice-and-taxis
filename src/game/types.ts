@@ -407,7 +407,6 @@ export type TraitId =
   | 'knightErrant'
   | 'codeOfHonour'
   | 'readsLips'
-  | 'perfectPitch'
   | 'everyTurning'
   | 'smallTalk'
   | 'almostFree'

@@ -1148,8 +1148,19 @@ the packs. They've had good feedback. `REGULARS` in `packs.ts` has who.
 - **Vesper only works nights,** so there are eleven by day.
 - **They don't gossip about anybody who can't turn up yet.**
 - **The card for more drivers shows twelve of them,** because there's no room for the rest.
-- **Their stars and abilities are still to be rebalanced.** Agreed as the aim: three on one star, three on two, three on
-  three, two on four and one on five.
+- **Rebalanced on 28 December 2026,** one at a time, with Michael picking each change. Three have one star (Terry, CABBY,
+  Dr Voss), three two (Doris, DJ Handbrake, Steve), three three (Vesper, Norman, Tiny), two four (Kev, Keith & Marge) and
+  Sister Bernadette has five.
+  - CABBY loses a minute at every stop, while its terms are accepted, and takes 2 off traffic and finding the way.
+  - Dr Voss takes 3 off later rolls, and was 2. You buy her a ƒ5 coffee at every stop.
+  - DJ Handbrake has no talent any more. Perfect pitch is gone.
+  - Steve takes 2 minutes to write up a roll that goes well.
+  - Norman's Local expert adds 1, and was 3.
+  - Tiny's delays last 25% longer, while she apologises.
+  - Kev drives 15% faster, and was 25%. His price came down from 1.3 to 1.1.
+  - Keith & Marge drive 15% slower, and were 10%.
+  - Voss and Keith & Marge moved to the Guild, Norman to Crown and Bernadette to Velocity, so that the three companies
+    stay level at every rating.
 - **Later:** unlocking packs one at a time.
 
 ## Character packs

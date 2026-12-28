@@ -23,8 +23,8 @@ const list: Trait[] = [
   {
     id: 'speedDemon',
     name: 'Speed demon',
-    blurb: 'Drives 25% faster. The police notice.',
-    drive: 0.75,
+    blurb: 'Drives 15% faster. The police notice.',
+    drive: 0.85,
     weights: { police: 2 },
     mods: { police: -2 },
   },
@@ -50,8 +50,8 @@ const list: Trait[] = [
   {
     id: 'localExpert',
     name: 'Local expert',
-    blurb: 'Adds 3 to any roll about traffic or finding the way.',
-    mods: { traffic: 3, route: 3 },
+    blurb: 'Adds 1 to any roll about traffic or finding the way.',
+    mods: { traffic: 1, route: 1 },
   },
   {
     id: 'lucky',
@@ -116,7 +116,8 @@ const list: Trait[] = [
   {
     id: 'normal',
     name: 'Completely normal',
-    blurb: 'No further information. He was very clear about that.',
+    blurb: 'No further information. A roll that goes well takes 2 minutes to write up.',
+    minutes: { good: 2 },
   },
   {
     id: 'undercover',
@@ -127,7 +128,8 @@ const list: Trait[] = [
   {
     id: 'intimidating',
     name: 'Intimidating',
-    blurb: 'Things get out of her way. Vans, queues, geese.',
+    blurb: 'Things get out of her way. Delays last 25% longer while she apologises.',
+    minutes: { lost: 1.25 },
     weights: { conflict: 1.8, animal: 1.8 },
     mods: { conflict: 4, animal: 4, traffic: 1 },
   },
@@ -140,21 +142,22 @@ const list: Trait[] = [
   {
     id: 'onCall',
     name: 'On call',
-    blurb: 'Medical emergencies go well, and they pay.',
+    blurb: 'Medical emergencies go well, and they pay. You buy her coffee, ƒ5 a stop.',
     weights: { medical: 4 },
     mods: { medical: 4 },
+    stops: { money: -5, label: 'Coffee' },
   },
   {
     id: 'awake',
     name: 'Awake since Tuesday',
-    blurb: 'Takes 2 off every roll after the first one of the ride.',
-    laterRolls: -2,
+    blurb: 'Takes 3 off every roll after the first one of the ride.',
+    laterRolls: -3,
   },
   {
     id: 'bickering',
     name: 'Bickering',
-    blurb: 'Drives 10% slower. Nobody wants to interrupt.',
-    drive: 1.1,
+    blurb: 'Drives 15% slower. Nobody wants to interrupt.',
+    drive: 1.15,
     mods: { conflict: 3 },
   },
   {
@@ -166,9 +169,10 @@ const list: Trait[] = [
   {
     id: 'selfDriving',
     name: 'Self-driving (beta)',
-    blurb: 'Takes the asking price, always, and nothing less. Has never broken a law.',
+    blurb: 'Takes the asking price, always. Has never broken a law. You accept its terms at every stop.',
     fixedPrice: true,
-    mods: { police: 5 },
+    mods: { police: 5, route: -2, traffic: -2 },
+    minutes: { stop: 1 },
   },
   {
     id: 'updates',
@@ -285,12 +289,6 @@ const list: Trait[] = [
     name: 'Reads lips',
     blurb: 'Adds 2 to any roll about a conversation or the police.',
     mods: { conversation: 2, police: 2 },
-  },
-  {
-    id: 'perfectPitch',
-    name: 'Perfect pitch',
-    blurb: 'Adds 2 to any roll about traffic or the engine.',
-    mods: { traffic: 2, mechanical: 2 },
   },
   {
     id: 'everyTurning',

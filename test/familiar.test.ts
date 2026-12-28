@@ -123,9 +123,9 @@ describe('a talent', () => {
   });
 
   it('comes out at the end of a journey and not in the middle of one', () => {
-    const run = riding('handbrake', { trips: { handbrake: FAMILIAR.talent - 1 } });
-    expect(knowsTalent(run, 'handbrake')).toBe(false);
-    expect(knowsTalent(arrive(run), 'handbrake')).toBe(true);
+    const run = riding('cabby', { trips: { cabby: FAMILIAR.talent - 1 } });
+    expect(knowsTalent(run, 'cabby')).toBe(false);
+    expect(knowsTalent(arrive(run), 'cabby')).toBe(true);
   });
 
   it('is somebody’s, and somebody’s only', () => {

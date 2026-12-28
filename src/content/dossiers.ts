@@ -181,10 +181,6 @@ export const DOSSIERS: Partial<Record<DriverId, Dossier>> = {
         says: 'We’ve never raised our voices. There’s a sign.',
       },
     ],
-    talent: {
-      text: 'Every horn in the city’s a note to him. He can hear a gap in the traffic before there is one.',
-      says: 'That’s a van, in B flat. He’s about to brake.',
-    },
   },
   steve: {
     role: 'Taxi driver, definitely',

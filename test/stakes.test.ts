@@ -9,6 +9,9 @@ import { FAMILIAR, START_MONEY } from '../src/game/tuning.ts';
 import type { Band, DriverId, Effects, Encounter, Outcome, Run } from '../src/game/types.ts';
 import { meet, riding } from './helpers.ts';
 
+// Steve stands in for a plain driver here, so writing his rides up comes off him.
+delete TRAITS.normal.minutes;
+
 /** Everybody who could turn up in one of these. */
 const castOf = ({ onlyTrait, not }: Encounter) =>
   DRIVERS.filter((d) => !not?.includes(d.id) && (!onlyTrait || [...d.traits, d.hidden].includes(onlyTrait)));

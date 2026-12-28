@@ -54,10 +54,15 @@ function solo({ id, city, how, stars, days }: Extract<Job, { kind: 'solo' }>): S
   const list = DRIVERS as Driver[];
   const found = driver(id ?? 'steve');
   const before = { ...found };
+  const written = TRAITS.normal.minutes;
   const market = { memory: MARKET.memory, again: MARKET.again };
   const nights = Object.values(TRAITS).filter((trait) => trait.nightsOnly);
   try {
-    if (!id) Object.assign(found, { traits: [], hidden: 'normal', talent: undefined });
+    if (!id) {
+      // A plain taxi does nothing at all, so what Steve's own trait does comes off it.
+      delete TRAITS.normal.minutes;
+      Object.assign(found, { traits: [], hidden: 'normal', talent: undefined });
+    }
     Object.assign(found, how === 'equal' ? { stars: 3, price: 1 } : { stars });
     // Somebody who's the only one there has to be allowed back straight away, and in the morning.
     Object.assign(MARKET, { memory: 0, again: 1 });
@@ -77,6 +82,7 @@ function solo({ id, city, how, stars, days }: Extract<Job, { kind: 'solo' }>): S
     }
     return { kept: kept / days, journeys: journeys.map((n) => n / days) };
   } finally {
+    if (written) TRAITS.normal.minutes = written;
     list.splice(0, list.length, ...everybody);
     Object.assign(found, before);
     Object.assign(MARKET, market);

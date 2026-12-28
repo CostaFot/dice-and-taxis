@@ -18,6 +18,8 @@ import { booking, meet, newRun, riding, until } from './helpers.ts';
  * What each of the things a trait can do does, one at a time. Steve lends us his: he's completely
  * normal, so nothing else gets in the way.
  */
+// Writing his rides up is the one thing he does do, so that comes off first.
+delete TRAITS.normal.minutes;
 const NORMAL = { ...TRAITS.normal };
 
 function give(effects: Partial<Trait>): void {

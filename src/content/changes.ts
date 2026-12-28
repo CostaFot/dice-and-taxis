@@ -28,6 +28,11 @@ export const RELEASES: readonly [Release, ...Release[]] = [
     changes: [
       { says: 'Twelve regulars have a section of their own on the home screen.' },
       { says: 'A new passenger starts with the regulars. Everybody else in Normal City joins at level 8.' },
+      { says: 'The regulars have new star ratings, from one to five.' },
+      { says: 'CABBY now has terms for you to accept at every stop, and Dr Voss has a coffee habit, which you pay for.' },
+      { says: 'Steve writes things up, Tiny apologises and Norman knows a bit less than Norman thought.' },
+      { says: 'Kev is slower and cheaper, Keith & Marge are slower, and DJ Handbrake has lost a talent.' },
+      { says: 'Four regulars have moved to a different taxi company.' },
     ],
   },
   {

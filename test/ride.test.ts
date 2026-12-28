@@ -57,7 +57,7 @@ describe('encounters', () => {
       if (!roll) throw new Error('No roll');
       const dice = roll.kept.reduce((sum, i) => sum + (roll.dice[i] as number), 0);
       expect(roll.total).toBe(dice + roll.steps.reduce((sum, step) => sum + step.value, 0));
-      expect(roll.steps.map((step) => step.label)).toEqual(['Speed demon', 'Summer Cloudburst']);
+      expect(roll.steps.map((step) => step.label)).toEqual(['Driver skill', 'Speed demon', 'Summer Cloudburst']);
     }
   });
 
@@ -82,7 +82,7 @@ describe('encounters', () => {
       throw new Error(`No disaster for ${id}`);
     };
     const speeds = (run: Run) => atWork(run, run.ride as Ride).reduce((all, { drive = 1 }) => all * drive, 1);
-    for (const [id, times] of [['kev', 1 / 0.75], ['viola', 1]] as const) {
+    for (const [id, times] of [['kev', 1 / 0.85], ['viola', 1]] as const) {
       const run = helped(id);
       expect(run.encounter).toMatchObject({ good: true, outcome: { minutes: 1 } });
       const { left } = run.ride as Ride;
