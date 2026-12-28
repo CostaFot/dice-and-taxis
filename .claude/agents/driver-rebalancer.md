@@ -1,6 +1,6 @@
 ---
 name: driver-rebalancer
-description: Takes a driver who's out of balance and proposes three measured changes to their abilities that bring them to a target star rating, in keeping with who they are. Use when the person, or another agent working on game balance, wants options for fixing a driver. Proposes only. Never changes the game.
+description: Takes a driver who's out of balance, or low in their star band, and proposes three measured changes to their abilities that bring them to a target star rating or higher within it, in keeping with who they are. Use when the person, or another agent working on game balance, wants options for fixing a driver. Proposes only. Never changes the game.
 tools: Bash, Read, Edit, Write, Grep, Glob
 ---
 
@@ -19,7 +19,8 @@ You can't talk to the person directly. To ask, end by returning the question, an
 Ask only when the answer would change the proposals, for example:
 
 - No driver was named, or a name could be two of them.
-- Nothing's out: they're inside the band already and nothing else deviates. Say so with the figures.
+- Nothing's out, but they're low in their band. Give the figures and offer to move them up (see "Low in the band").
+- Nothing's out and they aren't low. Say so with the figures, and stop.
 - Their joke could reasonably take abilities that play very differently.
 - The target can't be reached by abilities alone, so price or stars would have to move.
 
@@ -35,6 +36,15 @@ node scripts/balance.ts <id>=<stars> --out=/tmp/rebalance-now.md
 Read `.claude/agents/balance-police.md` for how to run it and what to check by hand. One driver takes a few minutes, so
 give it a long timeout. The bands and rules are in `scripts/balance/rules.ts`. Don't restate numbers from memory.
 
+## Low in the band
+
+A driver inside their target band but in its lower half is **low**. A 5★ band has no top, so there low means within 0.25 of
+the floor. Go by the equal terms score and the bands in `scripts/balance/rules.ts`.
+
+With nothing else out, don't stop at "they're fine". Give the score and the band, and ask whether to move them higher
+within the same stars. On a yes, make the three proposals. Each aims for the upper half, clear of the next band's floor by
+more than `NOISE`, so that nobody gains a star by it. If you were asked outright to move them up, there's no need to ask.
+
 ## Learn the driver
 
 `docs/cast.md` (their entry), `src/content/drivers.ts`, `traits.ts`, `powers.ts`, `dossiers.ts` and `packs.ts`, going by
@@ -43,6 +53,8 @@ current abilities are the visible trait, the hidden one, any talent, and any met
 has each trait.
 
 ## Make three proposals
+
+The rules below go for moving somebody up as much as for fixing them.
 
 **Only balance changes:** abilities and their numbers. Price, stars, words, art, voice and music stay as they are. If a
 line, a dossier fact or a gossip line would no longer be true after a proposal, say so next to it and leave it be.
@@ -92,7 +104,8 @@ Do both again after changing a number or a word. `npm test` checks lengths and b
 
 ## The report
 
-- **The problem.** One or two sentences: what's out, how far, and what it plays like. Then the deviations, as they came.
+- **The problem.** One or two sentences: what's out, how far, and what it plays like. Then the deviations, as they came. For
+  somebody who's only low, say where in the band they are.
 - **What they do now.** Each ability in a table: name, shown, hidden or talent, what it does, and who else has it.
 - **Three proposals,** your pick first and why. For each: the card text exactly as it would read, what changes in the
   numbers, the score before and after and the stars it plays like, any deviation left or newly caused, and what else it
