@@ -1578,4 +1578,5 @@ perks, and not for somebody brand new. `TYPICAL` in `scripts/balance/rules.ts` h
 `node scripts/difficulty.ts --typical` plays full and short days with them.
 
 - **Cities get harder in even steps,** one for each difficulty star. A full day goes by how many are
-  finished, and a short day by how many keep both appointments. `TYPICAL` has the numbers.
+  finished, and a short day by how many keep both appointments. `TYPICAL` has the numbers. Michael picked the gentle steps the same
+  day: full days 55, 51, 47 and 43 in a hundred, and short days 46, 43, 40 and 37.
