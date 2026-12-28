@@ -273,7 +273,8 @@ Files run in Node as they are, so imports carry their `.ts` or `.tsx` and types 
 
 The `driver-creator` agent (`.claude/agents/`) takes a driver from pitch to portrait, words, music and figures.
 The other agents there are `words-checker` for anything a player reads, `screen-checker` for anything they see,
-`balance-police`, `difficulty-evaluator`, and `ship`, which puts finished work live when somebody's asked for that.
+`balance-police`, `driver-rebalancer`, which proposes three measured fixes for a driver who's out of balance,
+`difficulty-evaluator`, and `ship`, which puts finished work live when somebody's asked for that.
 
 - **A driver:** who they are, in [docs/cast.md](docs/cast.md), before any of their lines.
   Then an id in `DriverId` (`types.ts`), an entry in `drivers.ts` and a portrait in
