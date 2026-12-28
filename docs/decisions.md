@@ -1586,3 +1586,13 @@ in `src/ui/events.ts` and the sending is in `src/ui/analytics.ts`.
 - **It's Google Analytics, exported every day to BigQuery,** which keeps each table for 60 days on the free plan.
   Nothing's sent from `npm run dev`, or from a day started with `?seed`, `?city` or the like.
 
+
+## What a typical player has
+
+Michael, 28 December 2026. Short days open after the first few days, so the cities are balanced for somebody with a few
+perks, and not for somebody brand new. `TYPICAL` in `scripts/balance/rules.ts` has each city's level and perks, and
+`node scripts/difficulty.ts --typical` plays full and short days with them.
+
+- **Cities get harder in even steps,** one for each difficulty star. A full day goes by how many are
+  finished, and a short day by how many keep both appointments. `TYPICAL` has the numbers. Michael picked the gentle steps the same
+  day: full days 55, 51, 47 and 43 in a hundred, and short days 46, 43, 40 and 37.
