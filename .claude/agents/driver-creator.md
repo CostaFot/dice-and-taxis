@@ -50,6 +50,7 @@ takes the place of the pitch, the sheet and the figures, so don't offer alternat
 - **Nothing avoids for certain by chance.** A chance to dodge is never 100%, and the player is told what happened.
 - **Packs:** eight places, stars 1, 1, 2, 2, 3, 3, 4, 5, three slow drivers at most, no shared drawback, a mix of fixed,
   chance and situational abilities. A pack day can be in any city, so nobody in a pack has a `city`.
+- **Four and five stars are meant to be hard to get.** Don't lower a price because a new player can't afford them.
 - **Stars are earned by play**, not chosen. If the figure and the stars disagree, say so and let the person decide.
 
 ## Verify the words

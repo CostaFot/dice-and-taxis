@@ -56,6 +56,9 @@ has each trait.
 
 The rules below go for moving somebody up as much as for fixing them.
 
+**Four and five stars are meant to be hard to get.** Don't count it against a driver that a new player can't afford
+them, and don't suggest a lower price for that reason.
+
 **Only balance changes:** abilities and their numbers. Price, stars, words, art, voice and music stay as they are. If a
 line, a dossier fact or a gossip line would no longer be true after a proposal, say so next to it and leave it be.
 

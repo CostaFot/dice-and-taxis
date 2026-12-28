@@ -1560,6 +1560,9 @@ out of five.
 
 ## The best aren’t a given
 
+Michael, 28 December 2026: higher stars are meant to be harder to get, so a new player not affording a four or five
+star driver is no reason to make one cheaper. The balance of money is to be looked at again later.
+
 Michael, 27 December 2026. A five-star driver asked about ƒ45 of a new player's ƒ80, so booking one on the first
 day was no decision. He wants booking them to be something you try for, without spoiling the balance.
 
