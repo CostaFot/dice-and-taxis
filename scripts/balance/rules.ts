@@ -45,6 +45,30 @@ export const DIFFICULTY = {
   journeys: { from: 'docs/decisions.md, “How hard it is”: the first two appointments are gentle, and the last one is the hardest' },
 };
 
+/**
+ * What somebody has by the time they can choose between a short day and a full one, city by city. It's the level they're on
+ * when each opens, and about as many perks as the bot has by then. Which perks is a fair pick and not the only one.
+ */
+export const TYPICAL = {
+  from: 'docs/decisions.md, “What a typical player has” (Michael, 28 December 2026)',
+  /**
+   * One step for each difficulty star, in per cent of days. A full day goes by how many are finished. A short day is
+   * nearly always finished, so it goes by how many keep both appointments.
+   */
+  targets: {
+    fullFinished: { normal: 55, future: 51, fantasy: 47, eldritch: 43 },
+    shortAllKept: { normal: 46, future: 43, fantasy: 40, eldritch: 37 },
+  },
+  /** Points of a percentage either way, on 2,000 days. About half a step. */
+  within: { full: 2, short: 1.5 },
+  cities: {
+    normal: { level: 5, perks: { savings: 1, early: 1, backseat: 1, voucher: 1 } },
+    future: { level: 5, perks: { savings: 1, early: 1, backseat: 1, voucher: 1 } },
+    fantasy: { level: 6, perks: { savings: 1, early: 1, backseat: 1, voucher: 1, letter: 1, insurance: 1 } },
+    eldritch: { level: 7, perks: { savings: 1, early: 1, backseat: 1, voucher: 1, letter: 1, insurance: 1, handshake: 1 } },
+  },
+} as const;
+
 /** The day by which half of new players, and nine in ten, have opened each thing. */
 export const PROGRESSION = {
   from: 'docs/decisions.md, “What opens, and when”',
