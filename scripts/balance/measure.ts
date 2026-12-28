@@ -105,7 +105,7 @@ function day({ city, days, quick, perks }: Extract<Job, { kind: 'day' }>): Day {
 
 function careers({ careers: many, days }: Extract<Job, { kind: 'careers' }>): Careers {
   const opens: [string, number][] = [
-    ['powers', OPENS_AT.powers],
+    ['drivers', OPENS_AT.everyone],
     ...Object.entries(OPENS_AT.cities).filter(([, level]) => level > 1),
   ];
   const all = Array.from({ length: many }, (_, career) => {

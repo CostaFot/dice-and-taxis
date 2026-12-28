@@ -48,7 +48,7 @@ export const DIFFICULTY = {
 /** The day by which half of new players, and nine in ten, have opened each thing. */
 export const PROGRESSION = {
   from: 'docs/decisions.md, “What opens, and when”',
-  opens: { powers: [2, 3], future: [3, 4], fantasy: [5, 6], eldritch: [6, 7] } as Record<string, readonly [number, number]>,
+  opens: { drivers: [7, 8], future: [3, 4], fantasy: [5, 6], eldritch: [6, 7] } as Record<string, readonly [number, number]>,
 };
 
 /** What the better ones ask on a new player's first journey, out of the ƒ80 they start with. */

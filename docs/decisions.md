@@ -1144,6 +1144,7 @@ the packs. They've had good feedback. `REGULARS` in `packs.ts` has who.
   Steve, Vesper, Norman, Tiny, Kev, Keith & Marge and Sister Bernadette.
 - **Nobody else in Normal City turns up until level 8,** which is after the last city. Brenda and Gary wait too. Another
   city brings its own local drivers as well as the regulars. A passenger from before 25 December 2026 has everybody.
+  Half of new players get there on day 7 and nine in ten by day 8, in the balance check's bot games.
 - **Vesper only works nights,** so there are eleven by day.
 - **They don't gossip about anybody who can't turn up yet.**
 - **The card for more drivers shows twelve of them,** because there's no room for the rest.
