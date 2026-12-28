@@ -1491,9 +1491,10 @@ and none of the trait specials. At most one a journey. `returns.ts` has them and
 Deadlines tighten too (MikeFot, 26 December 2026): from level 15, a minute comes off every journey for each three levels
 past 12, six at most (`TIGHTER`). Every two levels was too big a drop.
 
-The cities ramp as well (MikeFot, same day), so there's a reason to take a high level somewhere harder. Normal City keeps
-its deadlines, and Future, Fantasy and Eldritch City take 1, 2 and 2.5 minutes off every journey (`CITY_TIGHTER`), for
-everybody. Before this the other cities were a little easier than Normal City in the simulator. From level 18 the ramp
+The cities ramp as well (MikeFot, same day), so there's a reason to take a high level somewhere harder. Each city takes
+minutes off its deadlines (`CITY_TIGHTER`), for everybody, and since 28 December 2026 (Michael) each journey has its own,
+so that full and short days both get harder in even steps (“What a typical player has”). Normal City gives half a minute
+back on the last journey. Future City takes 1 to 1.75, Fantasy City 2 to 2.75 and Eldritch City 2 to 2.75. From level 18 the ramp
 doubles (`CITY_GROWS`), because at a high level the small one didn't show. Each city's card has stars for it
 (`DIFFICULTY`) and the best day there (`bestIn`).
 

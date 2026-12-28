@@ -34,6 +34,9 @@ Run one at a time, because each uses every core, and give them long timeouts. A 
 further from its target than `within`, or when it isn't harder than the city with one star fewer. Say which, and what's
 going on in the city when days go wrong. `difficulty-evaluator.md` says how to read the tables.
 
+**If you get stuck, do one city at a time.** When a run stalls, hits its time limit or is too slow with several cities,
+finish one city, from measuring to proposals, before you start the next. Keep the figures you've already got.
+
 If nothing's out, say so with the figures and stop.
 
 ## Make three proposals
